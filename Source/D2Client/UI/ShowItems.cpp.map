@@ -68,7 +68,7 @@
       "calledFunctions": [
         "DrawAltItems",
         "IsPerspectiveActive",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "UnitGetRoom",
         "GetSelectedUnit",
         "GetMouseX",
@@ -89,7 +89,7 @@
         "DrawGroundItemTooltip",
         "TextTooltipSetAttributes",
         "ClearSelectedUnit",
-        "SELECT_UpdateUnitSelection",
+        "UpdateUnitSelection",
         "GetItemQuality",
         "CheckItemFlag",
         "GetItemsTxtHasInv",

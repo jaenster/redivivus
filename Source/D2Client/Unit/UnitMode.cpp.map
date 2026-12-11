@@ -4,7 +4,7 @@
   "file": "Source/D2Client/Unit/UnitMode.cpp",
   "functions": [
     {
-      "name": "INTERACT_AnyObject",
+      "name": "InteractAnyObject",
       "address": "00480930",
       "lines": [
         {
@@ -14,24 +14,24 @@
       ],
       "namespace": "D2Client::UNIT::UnitMode",
       "calledFunctions": [
-        "INTERACT_AnyObject",
-        "GetPlayerUnit_UI",
-        "UNITS_FindClientSideUnit",
+        "InteractAnyObject",
+        "GetPlayerUnitUI",
+        "UnitGetFromId",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
         "UpdateDirectionAndSpeed",
-        "NET_D2GS_CLIENT_Send_INT_INT",
+        "D2GSSendIntInt",
         "GetTickCount",
         "GetUIFlag",
-        "NET_D2GS_CLIENT_Send_INT_INT_INT",
+        "D2GSSendIntIntInt",
         "SetTarget",
         "GetSkillByEnum",
         "GetSkillId",
         "GetEquipedWeapon",
         "GetItemsTxtCode",
-        "UNITSND_PlayPlayerSound",
+        "PlayPlayerSound",
         "GetSkillByIdAndOwner",
-        "SKILLS_CltStartSkillCast"
+        "CltStartSkillCast"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -65,8 +65,8 @@
       "namespace": "D2Client::UNIT::UnitMode",
       "calledFunctions": [
         "ClickWithSkillOnUnitOrCoord",
-        "NET_D2GS_CLIENT_Send_INT_INT",
-        "NET_D2GS_CLIENT_Send_SHORT_SHORT"
+        "D2GSSendIntInt",
+        "D2GSSendShortShort"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -99,7 +99,7 @@
       ]
     },
     {
-      "name": "UNITMODE_CanInterruptSkill",
+      "name": "sCanInterruptSkill",
       "address": "00480ba0",
       "lines": [
         {
@@ -109,7 +109,7 @@
       ],
       "namespace": "D2Client::UNIT::UnitMode",
       "calledFunctions": [
-        "UNITMODE_CanInterruptSkill",
+        "sCanInterruptSkill",
         "GetCurrentSkill",
         "GetSkillId"
       ],
@@ -170,7 +170,7 @@
       ]
     },
     {
-      "name": "UNITMODE_IsTargetInActionRange",
+      "name": "sIsTargetInActionRange",
       "address": "00480c80",
       "lines": [
         {
@@ -180,11 +180,11 @@
       ],
       "namespace": "D2Client::UNIT::UnitMode",
       "calledFunctions": [
-        "UNITMODE_IsTargetInActionRange",
+        "sIsTargetInActionRange",
         "GetLeftSkill",
         "GetRightSkill",
         "GetSkillsTxt",
-        "SKILL_CheckAuraRange",
+        "SkillCheckAuraRange",
         "IsObjectInInteractRange",
         "TestCollisionBetweenInteractingUnits",
         "IsInMovingModeEx",
@@ -214,7 +214,7 @@
       ]
     },
     {
-      "name": "UNITMODE_ShowElementalHitOverlay",
+      "name": "ShowElementalHitOverlay",
       "address": "00480d20",
       "lines": [
         {
@@ -224,8 +224,8 @@
       ],
       "namespace": "D2Client::UNIT::UnitMode",
       "calledFunctions": [
-        "UNITMODE_ShowElementalHitOverlay",
-        "GFX_AddOverlayToUnit"
+        "ShowElementalHitOverlay",
+        "AddOverlayToUnit"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -245,7 +245,7 @@
       ]
     },
     {
-      "name": "UNITMODE_SetModeAndLoadCof",
+      "name": "sSetModeAndLoadCof",
       "address": "00480e30",
       "lines": [
         {
@@ -255,10 +255,10 @@
       ],
       "namespace": "D2Client::UNIT::UnitMode",
       "calledFunctions": [
-        "UNITMODE_SetModeAndLoadCof",
-        "UTILS_OnUnitModeChange_NoOp",
+        "sSetModeAndLoadCof",
+        "OnUnitModeChangeNoOp",
         "ChangeAnimMode",
-        "GFX_LoadUnitModeCof"
+        "LoadUnitModeCof"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -277,7 +277,7 @@
       ]
     },
     {
-      "name": "UNITMODE_SetAnimMode",
+      "name": "SetAnimMode",
       "address": "00480e70",
       "lines": [
         {
@@ -287,12 +287,12 @@
       ],
       "namespace": "D2Client::UNIT::UnitMode",
       "calledFunctions": [
-        "UNITMODE_SetAnimMode",
-        "UTILS_OnUnitModeChange_NoOp",
+        "SetAnimMode",
+        "OnUnitModeChangeNoOp",
         "ChangeAnimMode",
-        "GFX_LoadUnitModeCof",
-        "UNITMODE_ShowElementalHitOverlay",
-        "UNITSND_DispatchModeChangeSound"
+        "LoadUnitModeCof",
+        "ShowElementalHitOverlay",
+        "DispatchModeChangeSound"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -311,7 +311,7 @@
       ]
     },
     {
-      "name": "UNITMODE_SetAnimModeSilent",
+      "name": "SetAnimModeSilent",
       "address": "00480ec0",
       "lines": [
         {
@@ -321,10 +321,10 @@
       ],
       "namespace": "D2Client::UNIT::UnitMode",
       "calledFunctions": [
-        "UNITMODE_SetAnimModeSilent",
-        "UTILS_OnUnitModeChange_NoOp",
+        "SetAnimModeSilent",
+        "OnUnitModeChangeNoOp",
         "ChangeAnimMode",
-        "GFX_LoadUnitModeCof"
+        "LoadUnitModeCof"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -343,7 +343,7 @@
       ]
     },
     {
-      "name": "UNITMODE_SendWalkToPosition",
+      "name": "SendWalkToPosition",
       "address": "00480ef0",
       "lines": [
         {
@@ -353,12 +353,12 @@
       ],
       "namespace": "D2Client::UNIT::UnitMode",
       "calledFunctions": [
-        "PATH_MoveUnitToPoint",
-        "UNITMODE_SendWalkToPosition",
+        "MoveUnitToPoint",
+        "SendWalkToPosition",
         "GetXPos",
         "GetYPos",
         "GetSomeMonsterStatFlag",
-        "GetPlayerUnit_Net",
+        "UnitGetControlUnit",
         "HandleMessage",
         "SetUnsetFlags0x20"
       ],
@@ -390,7 +390,7 @@
       ]
     },
     {
-      "name": "UNITMODE_ExecuteSkillAction",
+      "name": "ExecuteSkillAction",
       "address": "00481030",
       "lines": [
         {
@@ -400,8 +400,8 @@
       ],
       "namespace": "D2Client::UNIT::UnitMode",
       "calledFunctions": [
-        "UNITMODE_ExecuteSkillAction",
-        "UNITMODE_CanInterruptSkill",
+        "ExecuteSkillAction",
+        "sCanInterruptSkill",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -409,7 +409,7 @@
         "GetSkillId",
         "GetOwnerGUID",
         "GetRightSkill",
-        "UNITS_FindClientSideUnit",
+        "UnitGetFromId",
         "CheckFlags",
         "HandleMessage",
         "GetUnitStat",
@@ -449,7 +449,7 @@
       ]
     },
     {
-      "name": "UNITMODE_HandleMoveAction",
+      "name": "sHandleMoveAction",
       "address": "004812e0",
       "lines": [
         {
@@ -459,11 +459,11 @@
       ],
       "namespace": "D2Client::UNIT::UnitMode",
       "calledFunctions": [
-        "UNITMODE_HandleMoveAction",
+        "sHandleMoveAction",
         "GetMouseClickFlags",
-        "UNITMODE_CanInterruptSkill",
+        "sCanInterruptSkill",
         "HandleMessage",
-        "NET_D2GS_CLIENT_Send_INT_INT"
+        "D2GSSendIntInt"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -492,7 +492,7 @@
       ]
     },
     {
-      "name": "UNITMODE_HandleItemOrObjectInteraction",
+      "name": "sHandleItemOrObjectInteraction",
       "address": "00481400",
       "lines": [
         {
@@ -502,13 +502,13 @@
       ],
       "namespace": "D2Client::UNIT::UnitMode",
       "calledFunctions": [
-        "UNITMODE_HandleItemOrObjectInteraction",
+        "sHandleItemOrObjectInteraction",
         "IsActive",
-        "UNITMODE_IsTargetInActionRange",
-        "UNITMODE_HandleMoveAction",
-        "ROSTER_CheckPlayerCanLoot",
-        "UNITMODE_ExecuteSkillAction",
-        "SELECT_UpdateUnitSelection"
+        "sIsTargetInActionRange",
+        "sHandleMoveAction",
+        "CheckPlayerCanLoot",
+        "ExecuteSkillAction",
+        "UpdateUnitSelection"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -540,7 +540,7 @@
       ]
     },
     {
-      "name": "UNITMODE_HandleSkillTargetInteraction",
+      "name": "sHandleSkillTargetInteraction",
       "address": "004814a0",
       "lines": [
         {
@@ -550,14 +550,14 @@
       ],
       "namespace": "D2Client::UNIT::UnitMode",
       "calledFunctions": [
-        "UNITMODE_HandleSkillTargetInteraction",
+        "sHandleSkillTargetInteraction",
         "IsActive",
-        "SELECT_UpdateUnitSelection",
+        "UpdateUnitSelection",
         "GetLeftSkill",
         "GetRightSkill",
         "GetSkillId",
-        "UNITMODE_IsTargetInActionRange",
-        "UNITMODE_HandleMoveAction"
+        "sIsTargetInActionRange",
+        "sHandleMoveAction"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -592,7 +592,7 @@
       ]
     },
     {
-      "name": "UNITMODE_TryInteractWithObject",
+      "name": "sTryInteractWithObject",
       "address": "004815a0",
       "lines": [
         {
@@ -602,10 +602,10 @@
       ],
       "namespace": "D2Client::UNIT::UnitMode",
       "calledFunctions": [
-        "UNITMODE_TryInteractWithObject",
-        "UNITMODE_IsTargetInActionRange",
-        "UNITMODE_HandleMoveAction",
-        "SELECT_UpdateUnitSelection"
+        "sTryInteractWithObject",
+        "sIsTargetInActionRange",
+        "sHandleMoveAction",
+        "UpdateUnitSelection"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -637,7 +637,7 @@
       ]
     },
     {
-      "name": "UNITMODE_ExecuteDeferredAction",
+      "name": "ExecuteDeferredAction",
       "address": "00481600",
       "lines": [
         {
@@ -647,17 +647,17 @@
       ],
       "namespace": "D2Client::UNIT::UnitMode",
       "calledFunctions": [
-        "UNITMODE_ExecuteDeferredAction",
-        "UNITS_FindClientSideUnit",
-        "SCMD_ClearPlayerTradeFields",
-        "GAMEDATA_GetGlobalTickCount",
-        "GAME_SetSyncTickCount",
-        "UNITMODE_HandleItemOrObjectInteraction",
-        "UNITMODE_HandleSkillTargetInteraction",
+        "ExecuteDeferredAction",
+        "UnitGetFromId",
+        "ClearPlayerTradeFields",
+        "GetGlobalTickCount",
+        "SetSyncTickCount",
+        "sHandleItemOrObjectInteraction",
+        "sHandleSkillTargetInteraction",
         "CheckFlags",
-        "SELECT_UpdateUnitSelection",
-        "UNITMODE_TryInteractWithObject",
-        "UNITMODE_ExecuteSkillAction"
+        "UpdateUnitSelection",
+        "sTryInteractWithObject",
+        "ExecuteSkillAction"
       ],
       "usedTypes": [
         "D2UnitDataPlayerStrc",

@@ -98,7 +98,7 @@ struct D2UnitDataClientSide {
     /* 0x18 */ uint32_t dwSfxTicks; // Tick count for general SFX timing
     /* 0x1C */ uint32_t dwSfxAsyncTicks; // Tick count for async SFX (neutral sounds etc)
     /* 0x20 */ uint32_t dwSfxStepTicks; // Tick count for footstep SFX timing
-    /* 0x24 */ BOOL bHasActiveSound; // True if unit currently has active sounds playing; dword-wide: UNITSND_HasActiveSound reads [unit+0x88] (004cac93), SetHasActiveSound writes it (004cacc9); was bool
+    /* 0x24 */ BOOL bHasActiveSound; // True if unit currently has active sounds playing; dword-wide: HasActiveSound reads [unit+0x88] (004cac93), SetHasActiveSound writes it (004cacc9); was bool
     /* 0x28 */ uint16_t nLastClickX; // Last click X coordinate
     /* 0x2A */ uint16_t nLastClickY; // Last click Y coordinate
     /* 0x2C */ struct D2CUnitEventStrc * pCUnitEventList; // Linked list of client unit events (state GFX callbacks)

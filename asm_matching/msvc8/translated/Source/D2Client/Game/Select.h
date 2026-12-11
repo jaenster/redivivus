@@ -38,21 +38,21 @@ namespace D2Client { namespace GAME { namespace Select {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
-int __stdcall SELECT_GetConstant13_X();
-int __stdcall SELECT_GetConstant13_Y();
+int __stdcall GetConstant13X();
+int __stdcall GetConstant13Y();
 void __stdcall ClearSelectedUnit();
 void __stdcall SetCanBeSelectedToFalse();
-int __stdcall SELECT_HasSelectedUnit();
-void __fastcall SELECT_SetPetSeedTimestamp(struct D2UnitStrc * bEnabled, struct D2UnitStrc * pUnit, int32_t nTimestamp);
-void __fastcall SELECT_SetExclusionRect(RECT * pRect);
+int __stdcall HasSelectedUnit();
+void __fastcall SetPetSeedTimestamp(struct D2UnitStrc * bEnabled, struct D2UnitStrc * pUnit, int32_t nTimestamp);
+void __fastcall SetExclusionRect(RECT * pRect);
 int __fastcall UnitIsOfTypeMonster(struct D2UnitStrc * pUnit, ::SGAMEDATA * pGame);
-// Client-side skill targeting resolver (D2Game::Game::Select). Given a candidate target unit and the requested cast position (*pX/*pY), returns the unit/coords the skill should actually act on. If the candidate is an already-active player it is kept as-is; otherwise (for non-flags4&1 skills) the candidate is dropped and its dynamic-path coords are substituted. If the requested position equals the local player's own position, it is nudged to the tile in front of the player (GetPositionNextToPlayerDirection). Suppresses targeting while moving for certain bUseFlags combos. Finally, if the player can use the skill (PLRSKILLS_CanUseSkillCheck) it applies skill-flag-driven target selection: flag 0x40 -> SKILL_FindTargetInRange, flag 0x20 + bAllowDirectional -> facing-direction target, flag 0x80 -> ground coords. Returns the resolved target unit (may be null) and writes resolved coords back through pX/pY.
-struct D2UnitStrc * __fastcall SKILL_ValidateTarget(struct D2SkillStrc * pSkill, struct D2UnitStrc * pUnit, int32_t * pX, int32_t * pY, uint8_t bUseFlags, int32_t bAllowDirectional);
-void __stdcall SELECT_InitConstants();
+// Client-side skill targeting resolver (D2Game::Game::Select). Given a candidate target unit and the requested cast position (*pX/*pY), returns the unit/coords the skill should actually act on. If the candidate is an already-active player it is kept as-is; otherwise (for non-flags4&1 skills) the candidate is dropped and its dynamic-path coords are substituted. If the requested position equals the local player's own position, it is nudged to the tile in front of the player (GetPositionNextToPlayerDirection). Suppresses targeting while moving for certain bUseFlags combos. Finally, if the player can use the skill (CanUseSkillCheck) it applies skill-flag-driven target selection: flag 0x40 -> sSkillFindTargetInRange, flag 0x20 + bAllowDirectional -> facing-direction target, flag 0x80 -> ground coords. Returns the resolved target unit (may be null) and writes resolved coords back through pX/pY.
+struct D2UnitStrc * __fastcall CheckTarget(struct D2SkillStrc * pSkill, struct D2UnitStrc * pUnit, int32_t * pX, int32_t * pY, uint8_t bUseFlags, int32_t bAllowDirectional);
+void __stdcall InitConstants();
 struct D2UnitStrc * __stdcall GetSelectedUnit();
-void __fastcall SELECT_UpdateUnitSelection(struct D2UnitStrc * pUnit);
-// Client-side hover/selection update: recomputes which unit the cursor is over. No-op while bCanSelectUnit lock is set. Reads mouse via SELECT_HandleMouseInput; if the currently selected unit still passes HitTestScreen it is kept. Otherwise scans the player's room plus adjacent rooms, hit-testing every candidate and choosing the best by per-unit-type priority (gnSelectTimeout), with special handling: skips items when suppressed, demotes dead monsters and attached-state monsters, resolves OBJECT vs door occlusion (SELECT_IsUnitBehindDoor / SELECT_IsDoorBlockingUnit), and breaks ties by squared distance to the player. Commits the winner via SetSelectedUnit_I. Resets the warp double-click id when the player changes room.
-void __stdcall SELECT_UpdateSelectedUnit();
+void __fastcall UpdateUnitSelection(struct D2UnitStrc * pUnit);
+// Client-side hover/selection update: recomputes which unit the cursor is over. No-op while bCanSelectUnit lock is set. Reads mouse via sHandleMouseInput; if the currently selected unit still passes HitTestScreen it is kept. Otherwise scans the player's room plus adjacent rooms, hit-testing every candidate and choosing the best by per-unit-type priority (gnSelectTimeout), with special handling: skips items when suppressed, demotes dead monsters and attached-state monsters, resolves OBJECT vs door occlusion (sIsUnitBehindDoor / sIsDoorBlockingUnit), and breaks ties by squared distance to the player. Commits the winner via sSetSelectedUnitI. Resets the warp double-click id when the player changes room.
+void __stdcall UpdateSelectedUnit();
 #endif // D2_MODULE_D2Client
 // 9 internal functions (defined in .cpp)
 

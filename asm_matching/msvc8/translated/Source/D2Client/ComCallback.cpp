@@ -8,7 +8,7 @@
 
 namespace D2Client { namespace ComCallback {
 
-void __fastcall COMCALLBACK_UpdateUserFlags(uint8_t * pbHexChar, int byKeyByte, uint32_t * pdwShiftReg) {
+void __fastcall UpdateUserFlags(uint8_t * pbHexChar, int byKeyByte, uint32_t * pdwShiftReg) {
     int nUpper = toupper((int)(char)*pbHexChar);
     uint8_t byUpper = (uint8_t)nUpper;
     *pbHexChar = byUpper;

@@ -68,45 +68,45 @@ namespace D2Client::Draw::Weather {
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
 float __stdcall Abs(float fValue);
 float Abs2(float fValue);
-void __stdcall WEATHER_Init();
+void __stdcall Init();
 void __stdcall Free();
 void __stdcall LoadCustomSettingsPerAreaAct5();
 // Re-initialises the pEnvironmentParticles data array and halts (Env.cpp line 347, spParticleData->nTotalCount == 0) if entries remain in use.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-void __stdcall WEATHER_ResetEnvironmentParticles();
-void __stdcall WEATHER_InitializeRngParams();
-void __fastcall MISC_PrepareWeatherOverlay(eD2LevelId eLevel);
-void __stdcall WEATHER_FreeDC6Graphics();
-void __fastcall WEATHER_ClearParticleArrays(int bUpdateAct5);
-void __fastcall WEATHER_InitBlizzardState(int nSpellId);
+void __stdcall ResetEnvironmentParticles();
+void __stdcall InitRngParams();
+void __fastcall PrepareWeatherOverlay(eD2LevelId eLevel);
+void __stdcall FreeDC6Graphics();
+void __fastcall ClearParticleArrays(int bUpdateAct5);
+void __fastcall InitBlizzardState(int nSpellId);
 // Registers: pSeed (ECX) is passed by WeatherEffects but not read.
-void __fastcall WEATHER_UpdateSplashes(struct D2SeedStrc * pSeed);
+void __fastcall UpdateSplashes(struct D2SeedStrc * pSeed);
 // Registers: pSeed (ECX) is passed by WeatherEffects but not read.
-void __fastcall WEATHER_UpdateBubbles(struct D2SeedStrc * pSeed);
-void __fastcall WEATHER_SpawnSplash(int nScreenX, int nScreenY, int nWorldX, int nWorldY);
-void __fastcall WEATHER_SpawnBubble(int nScreenX, int nScreenY, int nWorldX, int nWorldY);
-void __stdcall WEATHER_UpdateParticles(struct D2SeedStrc * pSeed);
-void __stdcall WEATHER_DrawParticles();
-uint32_t __stdcall WEATHER_GetCurrentLevelWeatherFlags();
-void __stdcall DRAW_Overlay_Weather();
-void __fastcall WEATHER_DrawBubbles(struct D2DataArrayStrc * pBubbleArray, struct DC6 * * pDC6Table);
-void __stdcall DRAW_WORLD_RainEffectOnFloor();
-uint32_t __stdcall WEATHER_CanHaveRain();
-float __stdcall WEATHER_FloatPassthrough();
-void __fastcall WEATHER_SetGlobalFlag(int nValue);
-void __fastcall ENV_Rcv0x54_NoOp(char * pBytes);
-void __fastcall ENV_Rcv0x54_NoOp_Unref_00473cb0(char * pBytes);
-void __fastcall ENV_Rcv0x54_NoOp_Unref_00473cc0(char * pBytes);
-void __stdcall ENV_InitClientSide_NoOp_Unref_00473cd0();
-void __stdcall ENV_InitClientSide_NoOp();
-void __stdcall ENV_FreeClientSide_NoOp();
-void __fastcall WEATHER_TransitionState(uint32_t nState);
-// Flips gnWeatherTransitionLock. Unlocking calls WEATHER_UpdateStateAct5(1). Locking zeroes the Act 5 and transition weather states, requires the player unit (halt, Env.cpp line 311), clears gnWeatherParticleState and resets the particle array (halt, line 347, if entries remain).
+void __fastcall UpdateBubbles(struct D2SeedStrc * pSeed);
+void __fastcall SpawnSplash(int nScreenX, int nScreenY, int nWorldX, int nWorldY);
+void __fastcall SpawnBubble(int nScreenX, int nScreenY, int nWorldX, int nWorldY);
+void __stdcall UpdateParticles(struct D2SeedStrc * pSeed);
+void __stdcall DrawParticles();
+uint32_t __stdcall GetCurrentLevelWeatherFlags();
+void __stdcall OverlayWeather();
+void __fastcall DrawBubbles(struct D2DataArrayStrc * pBubbleArray, struct DC6 * * pDC6Table);
+void __stdcall RainEffectOnFloor();
+uint32_t __stdcall CanHaveRain();
+float __stdcall FloatPassthrough();
+void __fastcall SetGlobalFlag(int nValue);
+void __fastcall ReceiveNoOp(char * pBytes);
+void __fastcall ReceiveNoOp2(char * pBytes);
+void __fastcall ReceiveNoOp3(char * pBytes);
+void __stdcall EnvInitClientSideNoOp();
+void __stdcall EnvInitClientSideNoOp2();
+void __stdcall EnvFreeClientSideNoOp();
+void __fastcall TransitionState(uint32_t nState);
+// Flips gnWeatherTransitionLock. Unlocking calls UpdateStateAct5(1). Locking zeroes the Act 5 and transition weather states, requires the player unit (halt, Env.cpp line 311), clears gnWeatherParticleState and resets the particle array (halt, line 347, if entries remain).
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-void __stdcall WEATHER_ToggleTransitionLock();
-void __stdcall WEATHER_UpdateTransition(struct D2SeedStrc * pSeed);
+void __stdcall ToggleTransitionLock();
+void __stdcall UpdateTransition(struct D2SeedStrc * pSeed);
 void __stdcall WeatherEffects();
-int __fastcall WEATHER_ApproximateDistance(int nDeltaX, int nDeltaY);
+int __fastcall ApproximateDistance(int nDeltaX, int nDeltaY);
 #endif // D2_MODULE_D2Client
 // 5 internal functions (defined in .cpp)
 

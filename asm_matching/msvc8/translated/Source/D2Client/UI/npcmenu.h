@@ -166,7 +166,7 @@ int __stdcall IsNpcMenuStateActive();
 int __stdcall IsAnyNpcDialogOpen();
 // Returns gnNpcMenuShopMode.
 int __stdcall GetCurrentShopMode();
-// Packet S->C 0x91 body, called by NET_D2GS_CLIENT_Incoming0x91_WELCOME_BACK.
+// Packet S->C 0x91 body, called by SCmdWelcomeBack.
 // Reads 12 word NPC class ids from the packet at +2. For each id below the MonStats count, sets bUpdated = 1 on every D2NPCSpeech entry with that nNpcID. Nothing in it is about trade or money.
 void __fastcall MarkNpcSpeechesUpdated(struct D2GSPacketSrv0x91 * pBytes);
 uint8_t * __fastcall Unknown1(uint8_t * pData);
@@ -182,7 +182,7 @@ int __stdcall EnableLarzukSocketOption();
 // Anya (monstats 512) menu row 41: adds option string 22749 (Personalizeui) with the item-service callback 004b35b0.
 // NPC quest table entry 6: quest 38, state flag 1 (Betrayal of Harrogath).
 int __stdcall EnableAnyaPersonalizeOption();
-// Resets the NPC interaction state for the NPC with GUID nNpcGuid: finds the client-side monster unit, clears the mercenary hire list and the NPC's hire inventory (ClearHireInventory), and stops the NPC sound if one is playing (SOUND_StopById), clearing gnNpcMenuNpcClassId and gnNpcMenuNpcSoundIndex.
+// Resets the NPC interaction state for the NPC with GUID nNpcGuid: finds the client-side monster unit, clears the mercenary hire list and the NPC's hire inventory (ClearHireInventory), and stops the NPC sound if one is playing (StopById), clearing gnNpcMenuNpcClassId and gnNpcMenuNpcSoundIndex.
 // Called when an NPC dialog or interaction ends (ShowNpcDialog, DrawMessageLogAndOverhead, sHandleMenuSelection, HandleNpcInteractionPacket).
 void __fastcall ClearHireListAndStopNpcSound(int32_t nNpcGuid);
 int __fastcall ShopAction(struct D2UnitStrc * pUnit, struct D2UnitStrc * pItem, DWORD dwSell, DWORD unk, DWORD dwItemCost, DWORD dwMode, DWORD _2, DWORD _3);
@@ -276,7 +276,7 @@ int __stdcall EnableMeshifSailEastOption();
 // Qual-Kehk (monstats 515) menu row 43: adds option string 3397 (NPCMenuHire) with callback BuildMercHireMenu.
 // NPC quest table entry 7: quest 36, state flag 0 (Rescue on Mount Arreat).
 int __stdcall EnableQualKehkHireOption();
-// Tyrael (monstats 367) menu row 21: if CLIENT_CheckExpansion, adds option string 22738 (Travel_To_Harrogath) with callback 004b5200. Always returns 1.
+// Tyrael (monstats 367) menu row 21: if CheckExpansion, adds option string 22738 (Travel_To_Harrogath) with callback 004b5200. Always returns 1.
 // NPC quest table entry 8: quest 28, state flag 0.
 int __stdcall EnableTyraelTravelToHarrogathOption();
 void __fastcall SetPlayersMercInfo(uint16_t wMercNameId, int32_t nReviveCost);

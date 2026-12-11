@@ -15,7 +15,7 @@
       "namespace": "D2Client::UI::Spinner::SpinnerImplementation",
       "calledFunctions": [
         "Destructor",
-        "DC6_FreeAndDelete"
+        "DC6FreeAndDelete"
       ],
       "usedTypes": [
         "SpinnerImplementation",
@@ -444,7 +444,7 @@
       "calledFunctions": [
         "Constructor",
         "sprintf",
-        "IMAGE_LoadDC6Ex",
+        "ImageLoadDC6Ex",
         "memset",
         "CELCMP_GetDC6BlockFromGfxData",
         "GetDC6Height",

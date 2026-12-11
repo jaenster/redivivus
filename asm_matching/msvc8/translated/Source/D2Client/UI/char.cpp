@@ -461,8 +461,8 @@ static void __fastcall DrawStatWindowIii(int32_t nX, int32_t nY, int32_t nValue)
       return;
     }
 
-    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnit_Net();
-    BOOL bExpansion = GAME::Game::CLIENT_CheckExpansion();
+    D2UnitStrc* pUnit = UNIT::Player::UnitGetControlUnit();
+    BOOL bExpansion = GAME::Game::CheckExpansion();
     int32_t nBlockRateOrDescStrId = D2Common::Units::GetBlockRate(pUnit, bExpansion);
     if (nBlockRateOrDescStrId <= 0) {
       nBlockRateOrDescStrId = sGetStatDescriptionStringId(pUnit);
@@ -474,7 +474,7 @@ static void __fastcall DrawStatWindowIii(int32_t nX, int32_t nY, int32_t nValue)
       }
     }
 
-    iClearIdx = GAME::Select::SELECT_GetConstant13_Y();
+    iClearIdx = GAME::Select::GetConstant13Y();
     D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(iClearIdx);
     if (!pMonStatsTxt) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x15c);
@@ -511,7 +511,7 @@ int32_t __stdcall GetStatValueForDisplay(int32_t nUnit) {
       return 0;
     }
 
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
+    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
     int nHitChance = 100;
     int nDifficulty = GAME::Game::GetDificulity();
     if (nDifficulty >= 3) {
@@ -519,7 +519,7 @@ int32_t __stdcall GetStatValueForDisplay(int32_t nUnit) {
       exit(-1);
     }
 
-    int nMonStatsId = GAME::Select::SELECT_GetConstant13_X();
+    int nMonStatsId = GAME::Select::GetConstant13X();
     D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nMonStatsId);
     if (!pMonStatsTxt) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x193);
@@ -528,9 +528,9 @@ int32_t __stdcall GetStatValueForDisplay(int32_t nUnit) {
 
     D2MonStatsInitStrc stMonStatsInit;
     memset(&stMonStatsInit, 0, sizeof(stMonStatsInit));
-    D2Common::DATATBLS::MonsterTbls::CalcLevelScaledStats(nMonStatsId, GAME::Game::GAMEDATA_GetLadderOrGameType(), nDifficulty, pMonStatsTxt->aLevel[nDifficulty], 2, &stMonStatsInit);
+    D2Common::DATATBLS::MonsterTbls::CalcLevelScaledStats(nMonStatsId, GAME::Game::GetLadderOrGameType(), nDifficulty, pMonStatsTxt->aLevel[nDifficulty], 2, &stMonStatsInit);
     int nDefense = stMonStatsInit.nAC;
-    if (pMonStatsTxt->Align != 1 && !GAME::Game::CLIENT_CheckExpansion() && GAME::Game::GetDificulity()) {
+    if (pMonStatsTxt->Align != 1 && !GAME::Game::CheckExpansion() && GAME::Game::GetDificulity()) {
       nDefense = nDefense * 10 / 12;
     }
 
@@ -564,7 +564,7 @@ int32_t __stdcall GetStatValueForDisplay(int32_t nUnit) {
 
 int32_t __stdcall BuildStatWindowDescriptions() {
     D2MonStatsInitStrc sMonStats;
-    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnit_UI();
+    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
     int nChance = 100;
     int nDefense = D2Common::Units::GetDefense(pUnit);
     nDefense += D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_armorclass_vs_hth, 0);
@@ -574,27 +574,27 @@ int32_t __stdcall BuildStatWindowDescriptions() {
       exit(-1);
     }
 
-    int nMonIdx = GAME::Select::SELECT_GetConstant13_Y();
+    int nMonIdx = GAME::Select::GetConstant13Y();
     D2MonStatsTxt* pMonStatsTxt = nMonIdx >= 0 && nMonIdx < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonIdx : nullptr;
     if (!pMonStatsTxt) {
       return 0;
     }
 
     memset(&sMonStats, 0, sizeof(sMonStats));
-    D2Common::DATATBLS::MonsterTbls::CalcLevelScaledStats(nMonIdx, GAME::Game::GAMEDATA_GetLadderOrGameType(), nDifficulty, pMonStatsTxt->aLevel[nDifficulty], 8, &sMonStats);
+    D2Common::DATATBLS::MonsterTbls::CalcLevelScaledStats(nMonIdx, GAME::Game::GetLadderOrGameType(), nDifficulty, pMonStatsTxt->aLevel[nDifficulty], 8, &sMonStats);
     int nAttackRating = sMonStats.nTH;
     if (!nAttackRating) {
       memset(&sMonStats, 0, sizeof(sMonStats));
-      D2Common::DATATBLS::MonsterTbls::CalcLevelScaledStats(nMonIdx, GAME::Game::GAMEDATA_GetLadderOrGameType(), nDifficulty, pMonStatsTxt->aLevel[nDifficulty], 0x10, &sMonStats);
+      D2Common::DATATBLS::MonsterTbls::CalcLevelScaledStats(nMonIdx, GAME::Game::GetLadderOrGameType(), nDifficulty, pMonStatsTxt->aLevel[nDifficulty], 0x10, &sMonStats);
       nAttackRating = sMonStats.nTH;
       if (!nAttackRating) {
         memset(&sMonStats, 0, sizeof(sMonStats));
-        D2Common::DATATBLS::MonsterTbls::CalcLevelScaledStats(nMonIdx, GAME::Game::GAMEDATA_GetLadderOrGameType(), nDifficulty, pMonStatsTxt->aLevel[nDifficulty], 0x20, &sMonStats);
+        D2Common::DATATBLS::MonsterTbls::CalcLevelScaledStats(nMonIdx, GAME::Game::GetLadderOrGameType(), nDifficulty, pMonStatsTxt->aLevel[nDifficulty], 0x20, &sMonStats);
         nAttackRating = sMonStats.nTH;
       }
     }
 
-    if (pMonStatsTxt->Align != 1 && !GAME::Game::CLIENT_CheckExpansion() && GAME::Game::GetDificulity()) {
+    if (pMonStatsTxt->Align != 1 && !GAME::Game::CheckExpansion() && GAME::Game::GetDificulity()) {
       nAttackRating = nAttackRating * 10 / 0xf;
     }
     if (nDefense < 0) {
@@ -668,20 +668,20 @@ void __stdcall InputStatScreenMouseDown(D2UIMouseMsgStrc * pMsg) {
       gbUIStatScreenMouseDown = 1;
       pMsg->bHandled = 1;
       pMsg->dwResult = 0;
-      Sound::SOUND_PlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
+      Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
       Storm::SMsgBreakHandlerChain(pMsg);
       return;
     }
     if (nMouseX >= Inv::gnPanelOffsetX && nMouseX <= ScreenSizeX / 2 - 1 && nMouseY >= Inv::gnPanelOffsetY && nMouseY <= Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0x31) {
-      D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
+      D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
       if (D2Common::Stats::StatsEx::GetUnitStat(pPlayer, UNITSTAT_statpts, 0)) {
         for (int nBtnIdx = 0; nBtnIdx < (int)_countof(gaStatScreenButtons); nBtnIdx++) {
           if (nMouseY > gaStatScreenButtons[nBtnIdx].nY + Inv::gnPanelOffsetY + Inv::ScreenSizeY - 0x1f6 && nMouseY < gaStatScreenButtons[nBtnIdx].nY + Inv::gnPanelOffsetY + Inv::ScreenSizeY - 0x1e0 && nMouseX > gaStatScreenButtons[nBtnIdx].nX + Inv::gnPanelOffsetX && nMouseX < gaStatScreenButtons[nBtnIdx].nX + Inv::gnPanelOffsetX + 0x28) {
             gaStatScreenButtons[nBtnIdx].bHitTest = 1;
-            Cursor::UI_HandleCursorMouseMove(pMsg);
+            Cursor::UIHandleCursorMouseMove(pMsg);
             pMsg->bHandled = 1;
             pMsg->dwResult = 0;
-            Sound::SOUND_PlaySound(SOUND_CURSOR_POINT_DROP, nullptr, 0, 0, 0);
+            Sound::SoundPlaySound(SOUND_CURSOR_POINT_DROP, nullptr, 0, 0, 0);
             Storm::SMsgBreakHandlerChain(pMsg);
             return;
           }
@@ -702,14 +702,14 @@ void __stdcall InputStatScreenMouseDown(D2UIMouseMsgStrc * pMsg) {
 void __stdcall InputStatScreenMouseUp(D2UIMouseMsgStrc * pMsg) {
     int32_t nMouseX = pMsg->uLParam.sMousePos.nMouseX;
     int32_t nMouseY = pMsg->uLParam.sMousePos.nMouseY;
-    Cursor::UI_HandleCursorMouseUp(pMsg);
+    Cursor::UIHandleCursorMouseUp(pMsg);
     gbUIStatScreenMouseDown = 0;
     if (nMouseX >= Inv::gnPanelOffsetX + 0x80 && nMouseX <= Inv::gnPanelOffsetX + 0xa0 && nMouseY >= Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0x5c && nMouseY <= Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0x3c) {
       SetUIFlag(UI_STATSCREEN, UI_RESET, 0);
       return;
     }
     if (nMouseX >= Inv::gnPanelOffsetX && nMouseX <= ScreenSizeX / 2 - 1 && nMouseY >= Inv::gnPanelOffsetY && nMouseY <= Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0x31) {
-      D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
+      D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
       if (D2Common::Stats::StatsEx::GetUnitStat(pPlayer, UNITSTAT_statpts, 0)) {
         int nScreenSizeY = Inv::ScreenSizeY;
         for (int nBtnIdx = 0; nBtnIdx < (int)_countof(gaStatScreenButtons); nBtnIdx++) {
@@ -725,14 +725,14 @@ void __stdcall InputStatScreenMouseUp(D2UIMouseMsgStrc * pMsg) {
             do {
               int nSpend = nPoints < 0x20 ? nPoints : 0x20;
               nPoints -= nSpend;
-              GAME::Msg::NET_D2GS_CLIENT_Send_SHORT(':', (uint8_t)(nSpend - 1) << 8 | gaStatScreenButtons[nBtnIdx].nStatId);
+              GAME::Msg::D2GSSendShort(':', (uint8_t)(nSpend - 1) << 8 | gaStatScreenButtons[nBtnIdx].nStatId);
             } while (nPoints);
             break;
           }
         }
       }
 
-      GAME::Game::GAMEDATA_ClearQueuedClicks();
+      GAME::Game::ClearQueuedClicks();
       pMsg->bHandled = 1;
       pMsg->dwResult = 0;
       Storm::SMsgBreakHandlerChain(pMsg);
@@ -824,11 +824,11 @@ static void __stdcall sDrawStatWindowII(int32_t bUpperEnabled, int32_t bLowerEna
       nValue = 0x5f;
     }
 
-    Engine::Gfx::D2GFX_DrawSolidRectExBySize(gaStatWindowRowLayout[nBtnIndex * 6] + Inv::gnPanelOffsetX, gaStatWindowRowLayout[nBtnIndex * 6 + 1] + Inv::gnPanelOffsetY - 0x1e0 + Inv::ScreenSizeY, 0x9b, 0x1e, (uint32_t)gbUIStatWindowDrawFlag, DRAW_LESSTRANSPARENT);
+    Engine::Gfx::DrawSolidRectExBySize(gaStatWindowRowLayout[nBtnIndex * 6] + Inv::gnPanelOffsetX, gaStatWindowRowLayout[nBtnIndex * 6 + 1] + Inv::gnPanelOffsetY - 0x1e0 + Inv::ScreenSizeY, 0x9b, 0x1e, (uint32_t)gbUIStatWindowDrawFlag, DRAW_LESSTRANSPARENT);
     int nY = gaStatWindowRowLayout[nBtnIndex * 6 + 3] + Inv::gnPanelOffsetY - 0x1e0 + Inv::ScreenSizeY; // steer-ok: the original loads the y row before the x row, both ahead of the GetLocaleString call; argument order is unspecified
     int nX = gaStatWindowRowLayout[nBtnIndex * 6 + 2] + Inv::gnPanelOffsetX;
     D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x103f), nX, nY, 0, 0);
-    int nMonsterIdx = GAME::Select::SELECT_GetConstant13_X();
+    int nMonsterIdx = GAME::Select::GetConstant13X();
     D2MonStatsTxt* pMonStatsTxt = nMonsterIdx >= 0 && nMonsterIdx < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonsterIdx : nullptr;
     if (!pMonStatsTxt) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xec);
@@ -978,7 +978,7 @@ void __stdcall DrawStatWindowI() {
     }
 }; D2_STATIC_GUARD(gaStatPanelRows, "D2Client::UI::ui::DrawStatWindowI::gaStatPanelRows");
 
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
+    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
     int nColor = 0;
     int nTextWidth;
     D2GfxDataStrc sGfxData;
@@ -1141,7 +1141,7 @@ void __stdcall DrawStatWindowI() {
           break;
         case UNITSTAT_hitpoints: {
           nValue >>= 8;
-          D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnit_UI();
+          D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
           if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pUnit->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::Dead && (uint32_t)nValue <= 1) {
             nValue = 1;
           }
@@ -1235,7 +1235,7 @@ void __stdcall DrawStatWindowI() {
                 break;
           }
 
-          if (GAME::Game::CLIENT_CheckExpansion()) {
+          if (GAME::Game::CheckExpansion()) {
             nValue += pDifficultyLevelsTxt->ResistPenalty;
           } else {
             switch (GAME::Game::GetDificulity()) {

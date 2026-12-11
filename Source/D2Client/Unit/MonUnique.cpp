@@ -50,7 +50,7 @@ uint8_t * __fastcall GetMonUModList(D2UnitStrc * pUnit) {
     return pUnit->pUnitData.pUnitDataMonster->MonUModList;
 }
 
-// Unreferenced_004ac760 as its callers expand it: the monster's name seed, 0 without monster data.
+// GetNameSeed as its callers expand it: the monster's name seed, 0 without monster data.
 static inline uint16_t MONUNIQUE_GetNameSeedInline(D2UnitStrc * pUnit) {
     if (!MONUNIQUE_GetMonsterData(pUnit)) {
       return 0;
@@ -68,7 +68,7 @@ static inline int16_t MONUNIQUE_GetBossIdInline(D2UnitStrc * pUnit) {
     return pUnit->pUnitData.pUnitDataMonster->nBossNo;
 }
 
-uint16_t __fastcall Unreferenced_004ac760(D2UnitStrc * pUnit) {
+uint16_t __fastcall GetNameSeed(D2UnitStrc * pUnit) {
     if (!MONUNIQUE_GetMonsterData(pUnit)) {
       return 0;
     }
@@ -132,7 +132,7 @@ void __fastcall SetUnsetMonsterType(D2UnitStrc * pUnit, uint16_t eMonsterType, B
 }
 
 // 1.14d mac: 0011c95f
-void __fastcall MONSTER_SetUniqueMonsterFlag0x100(D2UnitStrc * pUnit, int32_t bApply) {
+void __fastcall MonsterSetUniqueMonsterFlag0x100(D2UnitStrc * pUnit, int32_t bApply) {
     if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER)) {
       return;
     }
@@ -265,7 +265,7 @@ void __fastcall DefineSuperMonster(D2UnitStrc * pUnit, int32_t eModifier, int32_
 
 // Applies the Bish/Bosh unique-monster modifier: frees any existing light map on pUnit, then allocates a new colored light (radius 7, alpha 0xFF). If the monster has the spectral-hit quest flag set (byte6 bit 2 of quest record), derives RGB from the unit seed; otherwise reads RGB from MonStats2 txt. Stores the new light map and updates the unit's light radius. No-op if bApply == 0.
 // 1.14d mac: 0011cdf0
-void __fastcall MONUNIQUE_ApplyModifierBishbosh(D2UnitStrc * pUnit, int32_t eModifier, int32_t bApply) {
+void __fastcall ApplyModifierBishbosh(D2UnitStrc * pUnit, int32_t eModifier, int32_t bApply) {
     D2LightMapStrc* pLightMap;
     int nClassId;
     uint64_t uSeedStep1;
@@ -309,7 +309,7 @@ namespace D2Client {
 using ::D2Common::Units::GetTypeInline;
 
 // 1.14d mac: 0011d318
-void __fastcall MONUNIQUE_Clt_ClearMonsterOverride(D2UnitStrc * pUnit, int32_t eModifier, int32_t bApply) {
+void __fastcall MonUniqueCltClearMonsterOverride(D2UnitStrc * pUnit, int32_t eModifier, int32_t bApply) {
     if (!(GetTypeInline(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster)) {
       return;
     }
@@ -322,7 +322,7 @@ void __fastcall MONUNIQUE_Clt_ClearMonsterOverride(D2UnitStrc * pUnit, int32_t e
 namespace D2Client::UNIT::MonUnique {
 
 // 1.14d mac: 0011d337
-void __fastcall MONUNIQUE_ApplyModifierBloodRaven(D2UnitStrc * pUnit, int32_t eModifier, int32_t bApply) {
+void __fastcall ApplyModifierBloodRaven(D2UnitStrc * pUnit, int32_t eModifier, int32_t bApply) {
     if (!bApply) {
       return;
     }
@@ -481,14 +481,14 @@ static D2_FORCEINLINE uint32_t MONUNIQUE_TestMonTypeFlag(D2UnitStrc * pUnit, uin
 
 // Dispatches unique/champion modifier init callbacks for a monster unit. Iterates gapMonUniqueModInitFuncs for all active global modifiers, then iterates the unit's MonUModList (up to 9 entries) calling the corresponding init function with the champion flag. Guards: pUnit must be non-null, UNIT_MONSTER, have valid pUnitDataMonster with a non-empty MonUModList.
 // 1.14d mac: 0011c994
-void __fastcall MONUNIQUE_ApplyModifierEffects(D2UnitStrc * pUnit) {
+void __fastcall ApplyModifierEffects(D2UnitStrc * pUnit) {
     // Static local variables (originally global data)
-    static int gaMonUniqueBaseModIds[4] = { 0x1, 0x2, 0x3, 0x4 }; D2_STATIC_GUARD(gaMonUniqueBaseModIds, "D2Client::UNIT::MonUnique::MONUNIQUE_ApplyModifierEffects::gaMonUniqueBaseModIds");
+    static int gaMonUniqueBaseModIds[4] = { 0x1, 0x2, 0x3, 0x4 }; D2_STATIC_GUARD(gaMonUniqueBaseModIds, "D2Client::UNIT::MonUnique::ApplyModifierEffects::gaMonUniqueBaseModIds");
     static pfnMonUniqueModInit gapMonUniqueModInitFuncs[44] = {
     nullptr,
     &D2Client::UNIT::MonUnique::DefineSuperMonster,
     nullptr,
-    &D2Client::UNIT::MonUnique::MONUNIQUE_ApplyModifierBishbosh,
+    &D2Client::UNIT::MonUnique::ApplyModifierBishbosh,
     nullptr,
     nullptr,
     nullptr,
@@ -496,7 +496,7 @@ void __fastcall MONUNIQUE_ApplyModifierEffects(D2UnitStrc * pUnit) {
     &D2Client::UNIT::MonUnique::SetResistances,
     &D2Client::UNIT::MonUnique::SetResistances,
     nullptr,
-    &D2Client::MONUNIQUE_Clt_ClearMonsterOverride,
+    &D2Client::MonUniqueCltClearMonsterOverride,
     &D2Client::UNIT::MonUnique::DefineSuperMonster,
     nullptr,
     nullptr,
@@ -511,7 +511,7 @@ void __fastcall MONUNIQUE_ApplyModifierEffects(D2UnitStrc * pUnit) {
     &D2Client::UNIT::MonUnique::SetResistances,
     nullptr,
     &D2Client::UNIT::MonUnique::SetResistances,
-    &D2Client::UNIT::MonUnique::MONUNIQUE_ApplyModifierBloodRaven,
+    &D2Client::UNIT::MonUnique::ApplyModifierBloodRaven,
     &D2Client::UNIT::MonUnique::SetResistances,
     &D2Client::UNIT::MonUnique::SetResistances,
     nullptr,
@@ -529,7 +529,7 @@ void __fastcall MONUNIQUE_ApplyModifierEffects(D2UnitStrc * pUnit) {
     nullptr,
     nullptr,
     nullptr
-}; D2_STATIC_GUARD(gapMonUniqueModInitFuncs, "D2Client::UNIT::MonUnique::MONUNIQUE_ApplyModifierEffects::gapMonUniqueModInitFuncs");
+}; D2_STATIC_GUARD(gapMonUniqueModInitFuncs, "D2Client::UNIT::MonUnique::ApplyModifierEffects::gapMonUniqueModInitFuncs");
 
     uint32_t bApply;
     D2UnitDataMonsterStrc* pMonData = MONUNIQUE_GetMonsterDataOfType(pUnit);
@@ -584,7 +584,7 @@ void __fastcall MakeFireExposionAttack(D2UnitStrc * pUnit, int32_t nUMod, int32_
     Missile::CastAttack(pUnit, MISSILE_Fireexplosion, nX + 1, nY - 1, SKILL_Attack, 1);
     Missile::CastAttack(pUnit, MISSILE_Fireexplosion, nX - 1, nYp1, SKILL_Attack, 1);
     Missile::CastAttack(pUnit, MISSILE_Fireexplosion, nX - 1, nY - 1, SKILL_Attack, 1);
-    Sound::SOUND_PlaySound(SOUND_NECROMANCER_NEEDMANA_1, pUnit, 0, 0, 0);
+    Sound::SoundPlaySound(SOUND_NECROMANCER_NEEDMANA_1, pUnit, 0, 0, 0);
 }
 
 // 1.14d mac: 0011d829
@@ -619,7 +619,7 @@ void __fastcall MakeMonsterCorpseExplodeAttack(D2UnitStrc * pUnit, int32_t nUMod
     nX = nXm1;
     Missile::CastAttack(pUnit, MISSILE_Fireexplosion, nXm1, nYp1_copy, SKILL_Attack, 1);
     Missile::CastAttack(pUnit, MISSILE_Fireexplosion, nX, nY, SKILL_Attack, 1);
-    Sound::SOUND_PlaySound(SOUND_NECROMANCER_NEEDMANA_1, pUnit, 0, 0, 0);
+    Sound::SoundPlaySound(SOUND_NECROMANCER_NEEDMANA_1, pUnit, 0, 0, 0);
 }
 
 } // namespace D2Client::UNIT::MonUnique
@@ -627,11 +627,11 @@ void __fastcall MakeMonsterCorpseExplodeAttack(D2UnitStrc * pUnit, int32_t nUMod
 namespace D2Client {
 
 // 1.14d mac: 0011df22
-void __fastcall MONUNIQUE_DispatchDeathEffect(D2UnitStrc * pUnit, int32_t nUMod, int32_t bIsChampion) {
+void __fastcall MonUniqueDispatchDeathEffect(D2UnitStrc * pUnit, int32_t nUMod, int32_t bIsChampion) {
     /* @data MONUNIQUE_DispatchDeathEffect_body
-                         @wasnamed MONUNIQUE_DispatchDeathEffect
+                         @wasnamed MonUniqueDispatchDeathEffect
                          @evidence A stray label two bytes inside the function
-                         MONUNIQUE_DispatchDeathEffect @004ad2f0, carrying the function's own name.
+                         MonUniqueDispatchDeathEffect @004ad2f0, carrying the function's own name.
                          Not a second object. */ if (!pUnit) {
       return;
     }
@@ -640,69 +640,69 @@ void __fastcall MONUNIQUE_DispatchDeathEffect(D2UnitStrc * pUnit, int32_t nUMod,
     switch (nClassId) {
       case 0x9c:
         if (pUnit->eAnimMode.ePlayerMode == Death) {
-          Source::ClientEngine::CLIENT_BossDeath_Andariel(pUnit);
+          Source::ClientEngine::BossDeathAndariel(pUnit);
         }
         break;
       case 0x2d:
         if (pUnit->eAnimMode.ePlayerMode == Death) {
-          Source::ClientEngine::CLIENT_SpawnTowerMistEffect(pUnit);
+          Source::ClientEngine::SpawnTowerMistEffect(pUnit);
         }
         break;
       case 0xe5:
         if (pUnit->eAnimMode.ePlayerMode == Death) {
-          Source::ClientEngine::CLIENT_BossDeath_Radament(pUnit);
+          Source::ClientEngine::BossDeathRadament(pUnit);
         }
         break;
       case 0xd3:
         if (pUnit->eAnimMode.ePlayerMode == Death) {
-          Source::ClientEngine::CLIENT_BossDeath_Duriel(pUnit);
+          Source::ClientEngine::BossDeathDuriel(pUnit);
         }
         break;
       case 0xf2:
         if (pUnit->eAnimMode.ePlayerMode == Death) {
-          Source::ClientEngine::CLIENT_BossDeath_Mephisto(pUnit);
+          Source::ClientEngine::BossDeathMephisto(pUnit);
         }
         break;
       case 0xf3:
         if (pUnit->eAnimMode.ePlayerMode == Death) {
-          Source::ClientEngine::CLIENT_StoreUnitGuidForQuestTracking(pUnit);
+          Source::ClientEngine::StoreUnitGuidForQuestTracking(pUnit);
         }
         break;
       case 0x100:
         if (pUnit->eAnimMode.ePlayerMode == Death) {
-          Source::ClientEngine::CLIENT_BossDeath_Izual(pUnit);
+          Source::ClientEngine::BossDeathIzual(pUnit);
         }
         break;
       case 0x16e:
         if (pUnit->eAnimMode.ePlayerMode == Death) {
-          Source::ClientEngine::CLIENT_SpawnOrbMistEffect(pUnit);
+          Source::ClientEngine::SpawnOrbMistEffect(pUnit);
         }
         break;
       case 0x11c:
         if (pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Skill2) {
-          Source::ClientEngine::CLIENT_BossDeath_SandMaggotQueen(pUnit);
+          Source::ClientEngine::BossDeathSandMaggotQueen(pUnit);
         }
         break;
       case 0x10b:
         if (pUnit->eAnimMode.ePlayerMode == Death) {
-          Source::ClientEngine::CLIENT_BossDeath_BloodRaven(pUnit);
+          Source::ClientEngine::BossDeathBloodRaven(pUnit);
         }
         break;
       case 0x1df:
         if (pUnit->eAnimMode.ePlayerMode == Death) {
-          Source::ClientEngine::CLIENT_SpawnOverseerControlMissile(pUnit);
+          Source::ClientEngine::SpawnOverseerControlMissile(pUnit);
         }
         break;
       case 0x220:
         if (pUnit->eAnimMode.ePlayerMode == Death) {
-          Source::ClientEngine::CLIENT_BossDeath_Baal();
+          Source::ClientEngine::BossDeathBaal();
         }
         break;
       case 0x21c:
       case 0x21d:
       case 0x21e:
         if (pUnit->eAnimMode.ePlayerMode == Death) {
-          Source::ClientEngine::CLIENT_SpawnAncientDeathMissile(pUnit);
+          Source::ClientEngine::SpawnAncientDeathMissile(pUnit);
         }
         break;
     }
@@ -713,7 +713,7 @@ void __fastcall MONUNIQUE_DispatchDeathEffect(D2UnitStrc * pUnit, int32_t nUMod,
 namespace D2Client::UNIT::MonUnique {
 
 // 1.14d mac: 0011dabf
-void __fastcall MONUNIQUE_SpawnDeathMissile(D2UnitStrc * pUnit, int32_t eModifier, int32_t bApply) {
+void __fastcall SpawnDeathMissile(D2UnitStrc * pUnit, int32_t eModifier, int32_t bApply) {
     int32_t nVelocity;
     int32_t nTotalFrames;
     eD2Skills eSkill;
@@ -722,7 +722,7 @@ void __fastcall MONUNIQUE_SpawnDeathMissile(D2UnitStrc * pUnit, int32_t eModifie
     }
     if (eModifier == 0x2a && (!pUnit || pUnit->eAnimMode.ePlayerMode == Death)) {
       nVelocity = D2Common::DATATBLS::MissileTbls::CalcVelocity(0x5a, 0);
-      SKILLS::Skills::SKILL_SpawnMissilesAtTarget(pUnit, pUnit, MISSILE_Nova, ~MISSILE_Arrow, SKILL_Attack, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0), nVelocity);
+      SKILLS::Skills::SpawnMissilesAtTarget(pUnit, pUnit, MISSILE_Nova, ~MISSILE_Arrow, SKILL_Attack, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0), nVelocity);
     }
 
     D2Common::Units::GetShiftedFrameMetrics(pUnit, &bApply, &nTotalFrames);
@@ -733,7 +733,7 @@ void __fastcall MONUNIQUE_SpawnDeathMissile(D2UnitStrc * pUnit, int32_t eModifie
       int nLevel;
       nLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0);
       eSkill = SKILL_Attack;
-      Missile::MakeMissileAtXY(pUnit, MISSILE_Corpsepoisoncloud, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), eSkill, nLevel);
+      Missile::CreateMissileAtXY(pUnit, MISSILE_Corpsepoisoncloud, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), eSkill, nLevel);
       return;
     }
     if (eModifier != 0x12) {
@@ -741,11 +741,11 @@ void __fastcall MONUNIQUE_SpawnDeathMissile(D2UnitStrc * pUnit, int32_t eModifie
     }
 
     nVelocity = D2Common::DATATBLS::MissileTbls::CalcVelocity(0x77, 0);
-    SKILLS::Skills::SKILL_SpawnMissilesAtTarget(pUnit, pUnit, MISSILE_Coldunique, ~MISSILE_Arrow, SKILL_Attack, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0), nVelocity);
+    SKILLS::Skills::SpawnMissilesAtTarget(pUnit, pUnit, MISSILE_Coldunique, ~MISSILE_Arrow, SKILL_Attack, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0), nVelocity);
 }
 
 // 1.14d mac: 0011dc9a
-void __fastcall MONUNIQUE_DurielDeathAndSpawn(D2UnitStrc * pUnit, int32_t nUMod, int32_t nParam2) {
+void __fastcall DurielDeathAndSpawn(D2UnitStrc * pUnit, int32_t nUMod, int32_t nParam2) {
     int nCurrentFrame;
     uint32_t sNewSeed;
     if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER)) {
@@ -760,9 +760,9 @@ void __fastcall MONUNIQUE_DurielDeathAndSpawn(D2UnitStrc * pUnit, int32_t nUMod,
       int nTotalFrames;
       D2Common::Units::GetShiftedFrameMetrics(pUnit, &nCurrentFrame, &nTotalFrames);
       if (nCurrentFrame == 0xd) {
-        Engine::Gfx::GFX_RemoveAllOverlays(pUnit);
-        Engine::Gfx::GFX_AddOverlayToUnit(pUnit, OVERLAY_durieldead_fwd, 5, 0, 0, 0, 0, 0);
-        Engine::Gfx::GFX_AddOverlayToUnit(pUnit, OVERLAY_durieldead_rear, 5, 0, 0, 0, 0, 0);
+        Engine::Gfx::RemoveAllOverlays(pUnit);
+        Engine::Gfx::AddOverlayToUnit(pUnit, OVERLAY_durieldead_fwd, 5, 0, 0, 0, 0, 0);
+        Engine::Gfx::AddOverlayToUnit(pUnit, OVERLAY_durieldead_rear, 5, 0, 0, 0, 0, 0);
         pUnit->nActionFrame = 0;
         return;
       }
@@ -771,15 +771,15 @@ void __fastcall MONUNIQUE_DurielDeathAndSpawn(D2UnitStrc * pUnit, int32_t nUMod,
       if (sNewSeed % 100 == 0 && pMonData->nDurielUnk < 100) {
         D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
         D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-        Source::ClientEngine::CLIENT_SpawnMonstersAroundUnit(pUnit, 0xe3, 4);
+        Source::ClientEngine::SpawnMonstersAroundUnit(pUnit, 0xe3, 4);
         pMonData->nDurielUnk += 4;
       }
     }
 }
 
-// Fires a ring of 4 directional missiles (N/S/E/W, 2 copies each = 8 total) from a unique monster. Skips MISSILE_Lightunique unless the monster has the 0x100 unique-type flag. For each of 4 cardinal directions, places sSkillArg.nUnitX/Y at unitPos + direction offset and calls MakeMissile twice (pMissileEx index 0 and 1). Uses SKILLSMON_SetMissilePathLinear for all except MISSILE_Queenpoisoncloud. nToHit defaults to 1 if passed as 0.
+// Fires a ring of 4 directional missiles (N/S/E/W, 2 copies each = 8 total) from a unique monster. Skips MISSILE_Lightunique unless the monster has the 0x100 unique-type flag. For each of 4 cardinal directions, places sSkillArg.nUnitX/Y at unitPos + direction offset and calls MakeMissile twice (pMissileEx index 0 and 1). Uses SetMissilePathLinear for all except MISSILE_Queenpoisoncloud. nToHit defaults to 1 if passed as 0.
 // 1.14d mac: 0011e7c9
-static void __stdcall MONUNIQUE_SpawnDirectionalMissiles(D2UnitStrc * pUnit, eMissilesId eMissileId, int32_t nToHit) {
+static void __stdcall sSpawnDirectionalMissiles(D2UnitStrc * pUnit, eMissilesId eMissileId, int32_t nToHit) {
     int nPosX;
     int nPosY;
     D2SkillArgStrc sSkillArg;
@@ -801,7 +801,7 @@ static void __stdcall MONUNIQUE_SpawnDirectionalMissiles(D2UnitStrc * pUnit, eMi
     sSkillArg.nSkillLevel = nToHit;
     sSkillArg.nMissileTxtNo = eMissileId;
     if (eMissileId != MISSILE_Queenpoisoncloud) {
-      sSkillArg.fpFunction = SKILLS::SkillsMon::SKILLSMON_SetMissilePathLinear;
+      sSkillArg.fpFunction = SKILLS::SkillsMon::SetMissilePathLinear;
     }
 
     int anDirX[4] = {0, 1, 0, -1};
@@ -819,7 +819,7 @@ static void __stdcall MONUNIQUE_SpawnDirectionalMissiles(D2UnitStrc * pUnit, eMi
         sSkillArg.nFunctionParam = nMissileCopyIdx;
         sSkillArg.nUnitX = nDirX;
         sSkillArg.nUnitY = nDirY;
-        Missile::MakeMissile(&sSkillArg);
+        Missile::CreateMissile(&sSkillArg);
         nMissileCopyIdx++;
       } while (nMissileCopyIdx < 2);
 
@@ -828,7 +828,7 @@ static void __stdcall MONUNIQUE_SpawnDirectionalMissiles(D2UnitStrc * pUnit, eMi
 }
 
 // 1.14d mac: 0011de0f
-void __fastcall MONUNIQUE_ApplyModifierGriswold(D2UnitStrc * pUnit, int32_t nUMod, int32_t bIsChampion) {
+void __fastcall ApplyModifierGriswold(D2UnitStrc * pUnit, int32_t nUMod, int32_t bIsChampion) {
     D2UnitStrc* nFrameCount;
     if (!bIsChampion) {
       return;
@@ -840,21 +840,21 @@ void __fastcall MONUNIQUE_ApplyModifierGriswold(D2UnitStrc * pUnit, int32_t nUMo
     }
 
     int nLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0) >> 1;
-    MONUNIQUE_SpawnDirectionalMissiles(pUnit, MISSILE_Lightunique, nLevel);
+    sSpawnDirectionalMissiles(pUnit, MISSILE_Lightunique, nLevel);
 }
 
 // 1.14d mac: 0011de76
-void __fastcall MONUNIQUE_ApplyModifierTheSmith(D2UnitStrc * pUnit, int32_t nUMod, int32_t bIsChampion) {
+void __fastcall ApplyModifierTheSmith(D2UnitStrc * pUnit, int32_t nUMod, int32_t bIsChampion) {
     if (!(bIsChampion && (!pUnit || pUnit->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::Run))) {
       return;
     }
 
     int nLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0) >> 1;
-    MONUNIQUE_SpawnDirectionalMissiles(pUnit, MISSILE_Lightunique, nLevel);
+    sSpawnDirectionalMissiles(pUnit, MISSILE_Lightunique, nLevel);
 }
 
 // 1.14d mac: 0011debf
-void __fastcall MONUNIQUE_SpawnBugLightning(D2UnitStrc * pUnit, int32_t nUMod, int32_t nParam2) {
+void __fastcall SpawnBugLightning(D2UnitStrc * pUnit, int32_t nUMod, int32_t nParam2) {
     int nFrameCount;
     int nCurFrame;
     D2Common::Units::GetShiftedFrameMetrics(pUnit, &nCurFrame, &nFrameCount);
@@ -863,12 +863,12 @@ void __fastcall MONUNIQUE_SpawnBugLightning(D2UnitStrc * pUnit, int32_t nUMod, i
     }
 
     int nLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0);
-    MONUNIQUE_SpawnDirectionalMissiles(pUnit, MISSILE_Buglightning, nLevel);
+    sSpawnDirectionalMissiles(pUnit, MISSILE_Buglightning, nLevel);
 }
 
 // Nihlathak unique-modifier callback invoked when a missile he owns hits. When bIsChampion is non-zero and the unit is a missile whose txt has no MULTISHOT-owner flag, fires two flanking sub-missiles offset ±1 tile orthogonally from the original target direction using MakeMissile. Temporarily sets MONTYPE bit 0x80 on the owner monster to suppress recursion, then clears it.
 // 1.14d mac: 0011e0b9
-void __fastcall MONUNIQUE_ApplyModifierNihlathak(D2UnitStrc * pUnit, int32_t nUMod, int32_t bIsChampion) {
+void __fastcall ApplyModifierNihlathak(D2UnitStrc * pUnit, int32_t nUMod, int32_t bIsChampion) {
     uint32_t nMissileTargetY;
     D2SeedStrc sSeed;
     uint32_t nMissileTargetX;
@@ -880,7 +880,7 @@ void __fastcall MONUNIQUE_ApplyModifierNihlathak(D2UnitStrc * pUnit, int32_t nUM
     eMissilesId eMissileClass = UnitGetClass(pUnit);
     eMissilesId eMissileId = eMissileClass;
     D2UnitStrc* pMissileSelf = pUnit;
-    D2UnitStrc* pOwnerUnit = CUnit::MISSILE_GetOwnerUnit(pUnit);
+    D2UnitStrc* pOwnerUnit = CUnit::MissileGetOwnerUnit(pUnit);
     D2MissilesTxt* pMissilesTxt;
     if (!(pOwnerUnit && (pMissilesTxt = (int)eMissileClass >= 0 && (int)eMissileClass < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + eMissileClass : nullptr) && !(pMissilesTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[4]))) {
       return;
@@ -928,9 +928,9 @@ void __fastcall MONUNIQUE_ApplyModifierNihlathak(D2UnitStrc * pUnit, int32_t nUM
     }
 
     nOwnerPos = D2Common::Units::Missile::GetLevel(pMissileSelf);
-    Missile::MakeMissileAtXY(pOwnerUnit, eMissileId, nMissileTargetX - nDirX, nDirY + nMissileTargetY, D2Common::Units::Missile::GetSkillId(pMissileSelf), nOwnerPos);
+    Missile::CreateMissileAtXY(pOwnerUnit, eMissileId, nMissileTargetX - nDirX, nDirY + nMissileTargetY, D2Common::Units::Missile::GetSkillId(pMissileSelf), nOwnerPos);
     nOwnerPos = D2Common::Units::Missile::GetLevel(pMissileSelf);
-    Missile::MakeMissileAtXY(pOwnerUnit, eMissileId, nDirX + nMissileTargetX, nMissileTargetY - nDirY, D2Common::Units::Missile::GetSkillId(pMissileSelf), nOwnerPos);
+    Missile::CreateMissileAtXY(pOwnerUnit, eMissileId, nDirX + nMissileTargetX, nMissileTargetY - nDirY, D2Common::Units::Missile::GetSkillId(pMissileSelf), nOwnerPos);
     if (!(UnitGetType(pOwnerUnit) == UNIT_MONSTER && pOwnerUnit->pUnitData.pUnitDataMonster)) {
       return;
     }
@@ -940,7 +940,7 @@ void __fastcall MONUNIQUE_ApplyModifierNihlathak(D2UnitStrc * pUnit, int32_t nUM
 }
 
 // 1.14d mac: 0011e503
-void __fastcall MONUNIQUE_SpawnExplodingArrowDeath(D2UnitStrc * pUnit, int32_t nUMod, uint32_t nParam2) {
+void __fastcall SpawnExplodingArrowDeath(D2UnitStrc * pUnit, int32_t nUMod, uint32_t nParam2) {
     int nPosY;
     int32_t nPosX;
     int nTotalFrames;
@@ -968,12 +968,12 @@ void __fastcall MONUNIQUE_SpawnExplodingArrowDeath(D2UnitStrc * pUnit, int32_t n
       nPosX = 0;
     }
 
-    Missile::MakeMissileAtXY(pUnit, MISSILE_Explodingarrowexp, nPosX, nPosY, SKILL_Attack, 1);
+    Missile::CreateMissileAtXY(pUnit, MISSILE_Explodingarrowexp, nPosX, nPosY, SKILL_Attack, 1);
 }
 
 // Per-frame callback for suicide-exploder monsters (e.g. Flesh Beast). Fires only at Death animation frame 4. Reads the monster's treasure class index (difficulty-adjusted) to decide the explosion type: index 1 spawns MISSILE_Suicidefireexplode, index>=2 spawns MISSILE_Suicideiceexplode. Always spawns MISSILE_Suicidecorpseexplode at the unit's position as the secondary corpse-burst effect.
 // 1.14d mac: 0011e5bd
-void __fastcall MONUNIQUE_SpawnSuicideExplosion(D2UnitStrc * pUnit, int32_t nUMod, uint32_t nParam2) {
+void __fastcall SpawnSuicideExplosion(D2UnitStrc * pUnit, int32_t nUMod, uint32_t nParam2) {
     int32_t nPosY;
     eMissilesId eMissileId;
     D2MonStatsTxt* pMonStatsTxt;
@@ -1001,7 +1001,7 @@ void __fastcall MONUNIQUE_SpawnSuicideExplosion(D2UnitStrc * pUnit, int32_t nUMo
     if (nClassId == 1) {
       eSkill = SKILL_Attack;
       eMissileId = MISSILE_Suicidefireexplode;
-      Missile::MakeMissileAtXY(pUnit, eMissileId, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), eSkill, nClassId);
+      Missile::CreateMissileAtXY(pUnit, eMissileId, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), eSkill, nClassId);
     } else {
       if (nClassId < 2) {
         goto spawn_corpse_explosion;
@@ -1010,7 +1010,7 @@ void __fastcall MONUNIQUE_SpawnSuicideExplosion(D2UnitStrc * pUnit, int32_t nUMo
       nClassId = 1;
       eSkill = SKILL_Attack;
       eMissileId = MISSILE_Suicideiceexplode;
-      Missile::MakeMissileAtXY(pUnit, eMissileId, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), eSkill, nClassId);
+      Missile::CreateMissileAtXY(pUnit, eMissileId, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), eSkill, nClassId);
     }
 
     spawn_corpse_explosion:
@@ -1032,11 +1032,11 @@ void __fastcall MONUNIQUE_SpawnSuicideExplosion(D2UnitStrc * pUnit, int32_t nUMo
       nPosY = 0;
     }
 
-    Missile::MakeMissileAtXY(pUnit, MISSILE_Suicidecorpseexplode, nPosY, nClassId, SKILL_Attack, 1);
+    Missile::CreateMissileAtXY(pUnit, MISSILE_Suicidecorpseexplode, nPosY, nClassId, SKILL_Attack, 1);
 }
 
 // 1.14d mac: 0011d3a5
-void __fastcall MONUNIQUE_PregnantCorpseBurst(D2UnitStrc * pUnit) {
+void __fastcall PregnantCorpseBurst(D2UnitStrc * pUnit) {
     int nPosX;
     int nPosY;
     eD2UnitType eUnitType = UnitGetType(pUnit);
@@ -1059,7 +1059,7 @@ void __fastcall MONUNIQUE_PregnantCorpseBurst(D2UnitStrc * pUnit) {
 
     Missile::CastAttack(pUnit, MISSILE_Monstercorpseexplode, nPosX, nPosY, SKILL_Attack, 1);
     Missile::CastAttack(pUnit, MISSILE_PainWormAppear, nPosX, nPosY, SKILL_Attack, 1);
-    Sound::SOUND_PlaySound(SOUND_NECROMANCER_NEEDMANA_1, pUnit, 0, 0, 0);
+    Sound::SoundPlaySound(SOUND_NECROMANCER_NEEDMANA_1, pUnit, 0, 0, 0);
 }
 
 } // namespace D2Client::UNIT::MonUnique
@@ -1068,7 +1068,7 @@ namespace D2Client::UNIT::Monster {
 
 // Iterates the monster's MonUModList (up to 9 modifiers) and calls, for each slot, the function pointer at gapMonUniqueModDispatchTable[modIdx*5 + nIndex], passing bIsChampion. nIndex selects the lifecycle phase (e.g. apply, remove). Skips null entries. Guards: unit must be a monster with valid pMonData and a non-null mod list.
 // 1.14d mac: 0011d4a5
-void __stdcall MONUNIQUE_DispatchModifierByIndex(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, int32_t nIndex) {
+void __stdcall MonUniqueDispatchModifierByIndex(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, int32_t nIndex) {
     // Static local variables (originally global data)
     static fnMonUniqueModCallback gapMonUniqueModDispatchTable[216] = {
     nullptr,
@@ -1123,12 +1123,12 @@ void __stdcall MONUNIQUE_DispatchModifierByIndex(D2UnitStrc * pUnit, D2UnitStrc 
     nullptr,
     nullptr,
     nullptr,
-    &D2Client::UNIT::MonUnique::MONUNIQUE_SpawnDeathMissile,
+    &D2Client::UNIT::MonUnique::SpawnDeathMissile,
     nullptr,
     nullptr,
     nullptr,
     nullptr,
-    &D2Client::UNIT::MonUnique::MONUNIQUE_DurielDeathAndSpawn,
+    &D2Client::UNIT::MonUnique::DurielDeathAndSpawn,
     nullptr,
     nullptr,
     nullptr,
@@ -1158,12 +1158,12 @@ void __stdcall MONUNIQUE_DispatchModifierByIndex(D2UnitStrc * pUnit, D2UnitStrc 
     nullptr,
     nullptr,
     nullptr,
-    &D2Client::UNIT::MonUnique::MONUNIQUE_ApplyModifierGriswold,
-    &D2Client::UNIT::MonUnique::MONUNIQUE_ApplyModifierTheSmith,
+    &D2Client::UNIT::MonUnique::ApplyModifierGriswold,
+    &D2Client::UNIT::MonUnique::ApplyModifierTheSmith,
     nullptr,
     nullptr,
     nullptr,
-    &D2Client::UNIT::MonUnique::MONUNIQUE_SpawnDeathMissile,
+    &D2Client::UNIT::MonUnique::SpawnDeathMissile,
     nullptr,
     nullptr,
     nullptr,
@@ -1173,7 +1173,7 @@ void __stdcall MONUNIQUE_DispatchModifierByIndex(D2UnitStrc * pUnit, D2UnitStrc 
     nullptr,
     nullptr,
     nullptr,
-    &D2Client::UNIT::MonUnique::MONUNIQUE_SpawnBugLightning,
+    &D2Client::UNIT::MonUnique::SpawnBugLightning,
     nullptr,
     nullptr,
     nullptr,
@@ -1182,11 +1182,11 @@ void __stdcall MONUNIQUE_DispatchModifierByIndex(D2UnitStrc * pUnit, D2UnitStrc 
     nullptr,
     nullptr,
     nullptr,
-    &D2Client::MONUNIQUE_DispatchDeathEffect,
+    &D2Client::MonUniqueDispatchDeathEffect,
     nullptr,
     nullptr,
     nullptr,
-    &D2Client::UNIT::MonUnique::MONUNIQUE_ApplyModifierGriswold,
+    &D2Client::UNIT::MonUnique::ApplyModifierGriswold,
     nullptr,
     nullptr,
     nullptr,
@@ -1220,7 +1220,7 @@ void __stdcall MONUNIQUE_DispatchModifierByIndex(D2UnitStrc * pUnit, D2UnitStrc 
     nullptr,
     nullptr,
     nullptr,
-    &D2Client::UNIT::MonUnique::MONUNIQUE_ApplyModifierNihlathak,
+    &D2Client::UNIT::MonUnique::ApplyModifierNihlathak,
     nullptr,
     nullptr,
     nullptr,
@@ -1233,17 +1233,12 @@ void __stdcall MONUNIQUE_DispatchModifierByIndex(D2UnitStrc * pUnit, D2UnitStrc 
     nullptr,
     nullptr,
     nullptr,
-    (fnMonUniqueModCallback)&D2Client::UNIT::MonUnique::MONUNIQUE_SpawnExplodingArrowDeath,
+    (fnMonUniqueModCallback)&D2Client::UNIT::MonUnique::SpawnExplodingArrowDeath,
     nullptr,
     nullptr,
     nullptr,
     nullptr,
-    (fnMonUniqueModCallback)&D2Client::UNIT::MonUnique::MONUNIQUE_SpawnSuicideExplosion,
-    nullptr,
-    nullptr,
-    nullptr,
-    nullptr,
-    nullptr,
+    (fnMonUniqueModCallback)&D2Client::UNIT::MonUnique::SpawnSuicideExplosion,
     nullptr,
     nullptr,
     nullptr,
@@ -1273,7 +1268,12 @@ void __stdcall MONUNIQUE_DispatchModifierByIndex(D2UnitStrc * pUnit, D2UnitStrc 
     nullptr,
     nullptr,
     nullptr,
-    &D2Client::MONUNIQUE_Clt_SpawnPainWormDeathExplosion,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    &D2Client::MonUniqueCltSpawnPainWormDeathExplosion,
     nullptr,
     nullptr,
     nullptr,
@@ -1283,11 +1283,11 @@ void __stdcall MONUNIQUE_DispatchModifierByIndex(D2UnitStrc * pUnit, D2UnitStrc 
     nullptr,
     nullptr,
     nullptr,
-    &D2Client::UNIT::MonUnique::MONUNIQUE_SpawnDeathMissile,
+    &D2Client::UNIT::MonUnique::SpawnDeathMissile,
     nullptr,
     nullptr,
     nullptr
-}; D2_STATIC_GUARD(gapMonUniqueModDispatchTable, "D2Client::UNIT::Monster::MONUNIQUE_DispatchModifierByIndex::gapMonUniqueModDispatchTable");
+}; D2_STATIC_GUARD(gapMonUniqueModDispatchTable, "D2Client::UNIT::Monster::MonUniqueDispatchModifierByIndex::gapMonUniqueModDispatchTable");
 
     // codegen-chosen: the mod list and the champion flag come from forced-inline accessors that each test the unit afresh
     D2UnitDataMonsterStrc* pMonData = UNIT::MonUnique::MONUNIQUE_GetMonsterDataOfType(pUnit);
@@ -1315,37 +1315,37 @@ void __stdcall MONUNIQUE_DispatchModifierByIndex(D2UnitStrc * pUnit, D2UnitStrc 
 }
 
 // 1.14d mac: 0011d489
-void __fastcall MONUNIQUE_DispatchModIdle(D2UnitStrc * pUnit) {
-    MONUNIQUE_DispatchModifierByIndex(pUnit, nullptr, 0);
+void __fastcall MonUniqueDispatchModIdle(D2UnitStrc * pUnit) {
+    MonUniqueDispatchModifierByIndex(pUnit, nullptr, 0);
 }
 
 // 1.14d mac: 0011d572
-void __fastcall MONUNIQUE_DispatchModWalk(D2UnitStrc * pUnit) {
-    MONUNIQUE_DispatchModifierByIndex(pUnit, nullptr, 1);
+void __fastcall MonUniqueDispatchModWalk(D2UnitStrc * pUnit) {
+    MonUniqueDispatchModifierByIndex(pUnit, nullptr, 1);
 }
 
 // 1.14d mac: 0011d58e
-void __fastcall MONUNIQUE_DispatchModGetHit(D2UnitStrc * pUnit) {
-    MONUNIQUE_DispatchModifierByIndex(pUnit, nullptr, 2);
+void __fastcall MonUniqueDispatchModGetHit(D2UnitStrc * pUnit) {
+    MonUniqueDispatchModifierByIndex(pUnit, nullptr, 2);
 }
 
 // 1.14d mac: 0011d5aa
-void __fastcall MONUNIQUE_DispatchModDeath(D2UnitStrc * pUnit) {
-    MONUNIQUE_DispatchModifierByIndex(pUnit, nullptr, 3);
+void __fastcall MonUniqueDispatchModDeath(D2UnitStrc * pUnit) {
+    MonUniqueDispatchModifierByIndex(pUnit, nullptr, 3);
 }
 
 // 1.14d mac: 0011d5c6
-void __fastcall MONUNIQUE_DispatchModAttack(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
+void __fastcall MonUniqueDispatchModAttack(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
     if (!(pUnit && pUnit2 && UnitGetType(pUnit) == UNIT_MONSTER)) {
       return;
     }
 
-    MONUNIQUE_DispatchModifierByIndex(pUnit, pUnit2, 4);
+    MonUniqueDispatchModifierByIndex(pUnit, pUnit2, 4);
 }
 
 // Builds the localized display name string (into wszText) for a unique/champion monster by concatenating its rolled affix string-table entries (mods stored in the monster's UnitData pWaypoint array) plus an optional title/suffix string id. Minions get a simpler "<suffix> minion of <owner>" form (string ids 0xf9b/0xc95). For regular uniques it sets font 6, appends the suffix then each modifier's localized word (separated by gnMonsterUniqueNameBuffer), bounded by nPrefixId-1 max characters and a ~0x1e0-pixel width budget measured via DrawText0, then restores the prior font. No-op for non-monsters or monsters without unit data; class ids 0x2c0-0x2c5 skip the modifier loop.
 // 1.14d mac: 0011d5f0
-void __fastcall MONSTER_BuildUniqueName(D2UnitStrc * pUnit, uint16_t * wszText, int32_t nPrefixId, uint16_t nSuffixId) {
+void __fastcall BuildUniqueName(D2UnitStrc * pUnit, uint16_t * wszText, int32_t nPrefixId, uint16_t nSuffixId) {
     // Static local variables (originally global data)
     static uint16_t gwMonsterSoundTableSize[44] = {
     0x0,
@@ -1392,7 +1392,7 @@ void __fastcall MONSTER_BuildUniqueName(D2UnitStrc * pUnit, uint16_t * wszText, 
     0x0,
     0x0,
     0x0
-}; D2_STATIC_GUARD(gwMonsterSoundTableSize, "D2Client::UNIT::Monster::MONSTER_BuildUniqueName::gwMonsterSoundTableSize");
+}; D2_STATIC_GUARD(gwMonsterSoundTableSize, "D2Client::UNIT::Monster::BuildUniqueName::gwMonsterSoundTableSize");
 
     *wszText = L'\0';
     if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) != UNIT_MONSTER) {
@@ -1476,7 +1476,7 @@ void __fastcall MONSTER_BuildUniqueName(D2UnitStrc * pUnit, uint16_t * wszText, 
 
 namespace D2Client::UNIT::MonUnique {
 
-void __fastcall SetNameSeed_Unref_005a0160(D2UnitStrc * pUnit, uint16_t nNameSeed) {
+void __fastcall SetNameSeed2(D2UnitStrc * pUnit, uint16_t nNameSeed) {
     if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster)) {
       return;
     }

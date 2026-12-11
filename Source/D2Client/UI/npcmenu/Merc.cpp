@@ -95,7 +95,7 @@ void __fastcall MercItemFoundCallback(D2UnitStrc * pUnit) {
 
 void __fastcall HandleMercListPacket(D2GSPacketSrv0x8A * pPacket) {
     D2UnitStrc* pInteractedNpc;
-    D2UnitStrc* pUnit = UNIT::CUnit::UNITS_FindClientSideUnit(pPacket->nUnitGUID, (eD2UnitType)pPacket->nUnitType);
+    D2UnitStrc* pUnit = UNIT::CUnit::UnitGetFromId(pPacket->nUnitGUID, (eD2UnitType)pPacket->nUnitType);
     if (!pUnit) {
       return;
     }
@@ -103,15 +103,15 @@ void __fastcall HandleMercListPacket(D2GSPacketSrv0x8A * pPacket) {
       int32_t nOwnerGUID;
       nOwnerGUID = UNIT::Monster::GetOwnerGUID(pUnit);
       if (nOwnerGUID != -1) {
-        Sound::SOUND_PlaySound(0x11fb, pUnit, 0, 0, 0);
+        Sound::SoundPlaySound(0x11fb, pUnit, 0, 0, 0);
         return;
       }
 
-      Sound::SOUND_PlaySound(0x11ff, pUnit, 0, 0, 0);
+      Sound::SoundPlaySound(0x11ff, pUnit, 0, 0, 0);
       return;
     }
     if (gNpcMenuState.bInteractingWithNpc) {
-      pInteractedNpc = UNIT::CUnit::UNITS_FindClientSideUnit(gNpcMenuState.nCurrentInteractedNpcGUID, UNIT_MONSTER);
+      pInteractedNpc = UNIT::CUnit::UnitGetFromId(gNpcMenuState.nCurrentInteractedNpcGUID, UNIT_MONSTER);
     } else {
       pInteractedNpc = 0;
     }
@@ -119,7 +119,7 @@ void __fastcall HandleMercListPacket(D2GSPacketSrv0x8A * pPacket) {
       return;
     }
 
-    Engine::Gfx::GFX_AddOverlayToUnit(pUnit, OVERLAY_npcalert, 3, 0, 0, 0, 0, 0);
+    Engine::Gfx::AddOverlayToUnit(pUnit, OVERLAY_npcalert, 3, 0, 0, 0, 0, 0);
     if (UnitGetClass(pUnit) != 0x14b) {
       return;
     }
@@ -140,12 +140,12 @@ void __fastcall HandleMercListPacket(D2GSPacketSrv0x8A * pPacket) {
     }
 
     gnNpcMenuMercListCount = '\0';
-    UNIT::CUnit::CUNIT_IterateItemsWithCallback((fnUnitIterCallback)MercItemFoundCallback);
+    UNIT::CUnit::IterateItemsWithCallback((fnUnitIterCallback)MercItemFoundCallback);
     if (gnNpcMenuMercListCount != '\0') {
       return;
     }
 
-    Sound::SOUND_PlaySound(SOUND_MUSIC_QUEST_MEPHISTO | SOUND_EXPLOSION_LARGE_3, pUnit, 0, 0, 0);
+    Sound::SoundPlaySound(SOUND_MUSIC_QUEST_MEPHISTO | SOUND_EXPLOSION_LARGE_3, pUnit, 0, 0, 0);
 }
 
 void __stdcall ResurrectMerc() {
@@ -165,7 +165,7 @@ void __stdcall ResurrectMerc() {
 
 // 1.14d mac: 000ca934
 int __stdcall ShowMercResurrectDialog() {
-    Sound::SOUND_PlaySound(SOUND_CURSOR_SELECT, nullptr, 0, 0, 0);
+    Sound::SoundPlaySound(SOUND_CURSOR_SELECT, nullptr, 0, 0, 0);
     gnNpcMenuMercHireCost1 = gNpcMenuState.pMercListBox->pVtable->GetValue(gNpcMenuState.pMercListBox);
     gnNpcMenuMercHireCost2 = gNpcMenuState.nCurrentInteractedNpcGUID;
     if ((int)gnNpcMenuMercHireCost1 >= 10) {
@@ -177,7 +177,7 @@ int __stdcall ShowMercResurrectDialog() {
       return 0;
     }
 
-    if (GAME::RosterPets::GetRosterPetGUID(UNIT::Player::GetPlayerUnit_UI(), 7, 0) == -1 && (!GAME::Game::CLIENT_CheckExpansion() || !GAME::RosterPets::CountRostersForUnitFilterBySkill(UNIT::Player::GetPlayerUnit_UI(), 7) && (uint16_t)nMercNameId == 0xffff)) {
+    if (GAME::RosterPets::GetRosterPetGUID(UNIT::Player::GetPlayerUnitUI(), 7, 0) == -1 && (!GAME::Game::CheckExpansion() || !GAME::RosterPets::CountRostersForUnitFilterBySkill(UNIT::Player::GetPlayerUnitUI(), 7) && (uint16_t)nMercNameId == 0xffff)) {
       HireMerc();
       return 0;
     }

@@ -4,7 +4,7 @@
   "file": "Source/D2Client/Unit/Item.cpp",
   "functions": [
     {
-      "name": "ITEM_ApplySocketableAndEquipStats",
+      "name": "sItemApplySocketableAndEquipStats",
       "address": "004c0d20",
       "lines": [
         {
@@ -15,7 +15,7 @@
       "namespace": "D2Client::UNIT::Item",
       "calledFunctions": [
         "ApplyRuneAndGemStats",
-        "ITEM_ApplySocketableAndEquipStats",
+        "sItemApplySocketableAndEquipStats",
         "ITEMSIsA",
         "ItemProcessSetItemEquip",
         "ItemsGetLine",
@@ -53,7 +53,7 @@
       ]
     },
     {
-      "name": "ITEM_RemoveItemStatsFromOwner",
+      "name": "ItemRemoveItemStatsFromOwner",
       "address": "004c0ec0",
       "lines": [
         {
@@ -63,7 +63,7 @@
       ],
       "namespace": "D2Client::UNIT::Item",
       "calledFunctions": [
-        "ITEM_RemoveItemStatsFromOwner",
+        "ItemRemoveItemStatsFromOwner",
         "GetEquipedWeapon",
         "CheckItemFlag",
         "RemoveFromOwnerAndRecalc",
@@ -94,7 +94,7 @@
       ]
     },
     {
-      "name": "ITEM_CreateItemFromGroundPacket",
+      "name": "sItemCreateItemFromGroundPacket",
       "address": "004c0f20",
       "lines": [
         {
@@ -104,15 +104,15 @@
       ],
       "namespace": "D2Client::UNIT::Item",
       "calledFunctions": [
-        "ITEM_CreateItemFromGroundPacket",
+        "sItemCreateItemFromGroundPacket",
         "ExtractItemDetails",
-        "UNIT_CreateWarp",
+        "CreateWarp",
         "LoadFromSaveData",
         "RemoveObjectFromServerObjectTable",
         "CheckFlag",
         "EditItemDataItemFlag",
         "CheckItemFlag",
-        "NET_D2GS_CLIENT_Send_INT"
+        "D2GSSendInt"
       ],
       "usedTypes": [
         "D2UnitDataItemDetailsStrc",
@@ -147,7 +147,7 @@
       ]
     },
     {
-      "name": "ITEM_CreateItemFromBodyPacket",
+      "name": "sItemCreateItemFromBodyPacket",
       "address": "004c0ff0",
       "lines": [
         {
@@ -157,15 +157,15 @@
       ],
       "namespace": "D2Client::UNIT::Item",
       "calledFunctions": [
-        "ITEM_CreateItemFromBodyPacket",
+        "sItemCreateItemFromBodyPacket",
         "ExtractItemDetails",
-        "UNIT_CreateWarp",
+        "CreateWarp",
         "LoadFromSaveData",
         "RemoveObjectFromServerObjectTable",
         "CheckFlag",
         "EditItemDataItemFlag",
         "CheckItemFlag",
-        "NET_D2GS_CLIENT_Send_INT"
+        "D2GSSendInt"
       ],
       "usedTypes": [
         "D2UnitDataItemDetailsStrc",
@@ -200,7 +200,7 @@
       ]
     },
     {
-      "name": "Unreferenced_004c10c0",
+      "name": "CanUseSkill",
       "address": "004c10c0",
       "lines": [
         {
@@ -210,8 +210,8 @@
       ],
       "namespace": "D2Client::UNIT::Item",
       "calledFunctions": [
-        "Unreferenced_004c10c0",
-        "PLRSKILLS_CanUseSkillCheck"
+        "CanUseSkill",
+        "CanUseSkillCheck"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -230,7 +230,7 @@
       ]
     },
     {
-      "name": "ITEM_CheckItemEquipRequirements",
+      "name": "ItemCheckItemEquipRequirements",
       "address": "004c10e0",
       "lines": [
         {
@@ -240,7 +240,7 @@
       ],
       "namespace": "D2Client::UNIT::Item",
       "calledFunctions": [
-        "ITEM_CheckItemEquipRequirements",
+        "ItemCheckItemEquipRequirements",
         "CheckEquipRequirements",
         "GetTxtItemTypesQuiver",
         "GetItemByGridOffset",
@@ -266,7 +266,7 @@
       ]
     },
     {
-      "name": "ITEM_SaveSkillSelections",
+      "name": "sItemSaveSkillSelections",
       "address": "004c1160",
       "lines": [
         {
@@ -276,7 +276,7 @@
       ],
       "namespace": "D2Client::UNIT::Item",
       "calledFunctions": [
-        "ITEM_SaveSkillSelections",
+        "sItemSaveSkillSelections",
         "StatsGetCurrentStat",
         "GetLeftSkill",
         "GetOwnerGUID",
@@ -302,7 +302,7 @@
       ]
     },
     {
-      "name": "ITEM_RestoreSkillSelections",
+      "name": "sItemRestoreSkillSelections",
       "address": "004c1200",
       "lines": [
         {
@@ -312,10 +312,10 @@
       ],
       "namespace": "D2Client::UNIT::Item",
       "calledFunctions": [
-        "ITEM_RestoreSkillSelections",
+        "sItemRestoreSkillSelections",
         "GetSkillByIdAndOwner",
         "GetLeftSkill",
-        "PLRSKILLS_CanUseSkillCheck",
+        "CanUseSkillCheck",
         "SelectSkillLeft",
         "GetRightSkill",
         "SelectSkillRight"
@@ -338,7 +338,7 @@
       ]
     },
     {
-      "name": "ITEM_RemoveItemFromBodyAndRecalc",
+      "name": "sItemRemoveItemFromBodyAndRecalc",
       "address": "004c1290",
       "lines": [
         {
@@ -348,12 +348,12 @@
       ],
       "namespace": "D2Client::UNIT::Item",
       "calledFunctions": [
-        "ITEM_RemoveItemFromBodyAndRecalc",
+        "sItemRemoveItemFromBodyAndRecalc",
         "SwapPrimaryWeaponOnRemoval",
         "GetEquipedWeapon",
         "CheckItemFlag",
         "RemoveFromOwnerAndRecalc",
-        "GFX_ClearAllModeFlags"
+        "ClearAllModeFlags"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -376,7 +376,7 @@
       ]
     },
     {
-      "name": "ITEM_ReequipItemOnBody",
+      "name": "sItemReequipItemOnBody",
       "address": "004c12f0",
       "lines": [
         {
@@ -386,12 +386,12 @@
       ],
       "namespace": "D2Client::UNIT::Item",
       "calledFunctions": [
-        "ITEM_ReequipItemOnBody",
+        "sItemReequipItemOnBody",
         "GetBodyLocation",
         "SwapPrimaryWeaponOnRemoval",
-        "GFX_ClearAllModeFlags",
+        "ClearAllModeFlags",
         "SeverItemGetOwner",
-        "ITEM_ApplySocketableAndEquipStats",
+        "sItemApplySocketableAndEquipStats",
         "UpdatePrimaryWeapon"
       ],
       "usedTypes": [
@@ -421,7 +421,7 @@
       ]
     },
     {
-      "name": "ITEM_RecalcAllEquippedItems_EBX",
+      "name": "sItemRecalcAllEquippedItemsEBX",
       "address": "004c1350",
       "lines": [
         {
@@ -432,31 +432,31 @@
       "namespace": "D2Client::UNIT::Item",
       "calledFunctions": [
         "MonsterMessage",
-        "ITEM_RecalcAllEquippedItems_EBX",
-        "ITEM_SaveSkillSelections",
+        "sItemRecalcAllEquippedItemsEBX",
+        "sItemSaveSkillSelections",
         "GetFirstItem",
         "GetNextItem",
         "GetCarriedItem",
         "ItemGetItemDataD2InventoryGridType",
         "IsActiveCharm",
         "SeverItemGetOwner",
-        "ITEM_CheckItemEquipRequirements",
+        "ItemCheckItemEquipRequirements",
         "EditItemDataItemFlag",
-        "ITEM_ApplySocketableAndEquipStats",
+        "sItemApplySocketableAndEquipStats",
         "GetItemByGridOffset",
         "CheckItemFlag",
         "GetItemComponent",
-        "ITEM_RemoveItemFromBodyAndRecalc",
+        "sItemRemoveItemFromBodyAndRecalc",
         "GetBodyLocation",
         "SwapPrimaryWeaponOnRemoval",
-        "GFX_ClearAllModeFlags",
+        "ClearAllModeFlags",
         "UpdatePrimaryWeapon",
         "GetItemQuality",
         "GetEquipedWeapon",
         "RemoveFromOwnerAndRecalc",
-        "ITEM_RestoreSkillSelections",
+        "sItemRestoreSkillSelections",
         "IfPlayer",
-        "GFX_LoadUnitModeCof"
+        "LoadUnitModeCof"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -475,7 +475,7 @@
       ]
     },
     {
-      "name": "thunk_ITEM_RecalcAllEquippedItems_Unref_004c16c0",
+      "name": "ItemRecalcAllEquippedItemsThunk",
       "address": "004c16c0",
       "lines": [
         {
@@ -485,8 +485,8 @@
       ],
       "namespace": "D2Client::UNIT::Item",
       "calledFunctions": [
-        "thunk_ITEM_RecalcAllEquippedItems_Unref_004c16c0",
-        "ITEM_RecalcAllEquippedItems_EBX"
+        "ItemRecalcAllEquippedItemsThunk",
+        "sItemRecalcAllEquippedItemsEBX"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -500,7 +500,7 @@
       ]
     },
     {
-      "name": "ITEM_GetItemDropSound",
+      "name": "sItemGetItemDropSound",
       "address": "004c16d0",
       "lines": [
         {
@@ -510,7 +510,7 @@
       ],
       "namespace": "D2Client::UNIT::Item",
       "calledFunctions": [
-        "ITEM_GetItemDropSound",
+        "sItemGetItemDropSound",
         "ItemsGetLine",
         "GetItemQuality",
         "GetItemDataFileIndex"
@@ -536,7 +536,7 @@
       ]
     },
     {
-      "name": "ITEM_GetItemUseSound",
+      "name": "sItemGetItemUseSound",
       "address": "004c17f0",
       "lines": [
         {
@@ -546,7 +546,7 @@
       ],
       "namespace": "D2Client::UNIT::Item",
       "calledFunctions": [
-        "ITEM_GetItemUseSound",
+        "sItemGetItemUseSound",
         "ItemsGetLine",
         "GetItemQuality",
         "GetItemDataFileIndex"
@@ -568,7 +568,7 @@
       ]
     },
     {
-      "name": "ITEM_PlayItemDropSound",
+      "name": "sItemPlayItemDropSound",
       "address": "004c18b0",
       "lines": [
         {
@@ -578,10 +578,10 @@
       ],
       "namespace": "D2Client::UNIT::Item",
       "calledFunctions": [
-        "ITEM_PlayItemDropSound",
-        "ITEM_GetItemDropSound",
-        "SOUND_PlaySound",
-        "SOUND_SetChannelPriority"
+        "sItemPlayItemDropSound",
+        "sItemGetItemDropSound",
+        "SoundPlaySound",
+        "SetChannelPriority"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -597,7 +597,7 @@
       ]
     },
     {
-      "name": "ITEM_SetAnimModeAndPlace",
+      "name": "ItemSetAnimModeAndPlace",
       "address": "004c1910",
       "lines": [
         {
@@ -607,15 +607,15 @@
       ],
       "namespace": "D2Client::UNIT::Item",
       "calledFunctions": [
-        "ITEM_SetAnimModeAndPlace",
+        "ItemSetAnimModeAndPlace",
         "RemoveCollisionVector",
         "DrlgRoomClearUnitRoomLink",
         "InitStaticPath",
         "BlockCollisionPath",
         "DrlgRoomAddUnitToRoom",
         "InitAnimMode",
-        "SOUND_PlaySound",
-        "ITEM_PlayItemDropSound",
+        "SoundPlaySound",
+        "sItemPlayItemDropSound",
         "EditItemDataItemFlag",
         "AllocStatListEx",
         "AllocStatList",
@@ -658,7 +658,7 @@
       ]
     },
     {
-      "name": "ITEM_FreeItemUnit",
+      "name": "ItemFreeItemUnit",
       "address": "004c1a70",
       "lines": [
         {
@@ -668,10 +668,10 @@
       ],
       "namespace": "D2Client::UNIT::Item",
       "calledFunctions": [
-        "ITEM_FreeItemUnit",
+        "ItemFreeItemUnit",
         "FreeGfxInfo",
         "GetItemsTxtHasInv",
-        "CleanupInventory",
+        "FreeInventory",
         "FreeInventory",
         "RemoveCollisionVector",
         "UnitGetRoom",
@@ -691,7 +691,7 @@
       ]
     },
     {
-      "name": "ITEM_UpdateItemAnimation",
+      "name": "ItemUpdateItemAnimation",
       "address": "004c1ad0",
       "lines": [
         {
@@ -701,11 +701,11 @@
       ],
       "namespace": "D2Client::UNIT::Item",
       "calledFunctions": [
-        "ITEM_UpdateItemAnimation",
-        "GFX_HasOverlayOfType",
+        "ItemUpdateItemAnimation",
+        "HasOverlayOfType",
         "IsAtEndOfFrameCycle",
         "UpdateFrame",
-        "GFX_AddOverlayToUnit",
+        "AddOverlayToUnit",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -762,7 +762,7 @@
       ]
     },
     {
-      "name": "ITEM_CltRecalcAllEquippedItems",
+      "name": "ItemCltRecalcAllEquippedItems",
       "address": "004c1bc0",
       "lines": [
         {
@@ -772,9 +772,9 @@
       ],
       "namespace": "D2Client::UNIT::Item",
       "calledFunctions": [
-        "ITEM_CltRecalcAllEquippedItems",
-        "UNITS_FindClientSideUnit",
-        "ITEM_RecalcAllEquippedItems_EBX"
+        "ItemCltRecalcAllEquippedItems",
+        "UnitGetFromId",
+        "sItemRecalcAllEquippedItemsEBX"
       ],
       "usedTypes": [
         "D2GSPacketSrv0x47",
@@ -794,7 +794,7 @@
       ]
     },
     {
-      "name": "thunk_ITEM_RecalcAllEquippedItems_Unref_004c1be0",
+      "name": "ItemRecalcAllEquippedItemsThunk2",
       "address": "004c1be0",
       "lines": [
         {
@@ -804,8 +804,8 @@
       ],
       "namespace": "D2Client::UNIT::Item",
       "calledFunctions": [
-        "thunk_ITEM_RecalcAllEquippedItems_Unref_004c1be0",
-        "ITEM_RecalcAllEquippedItems_EBX"
+        "ItemRecalcAllEquippedItemsThunk2",
+        "sItemRecalcAllEquippedItemsEBX"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -819,7 +819,7 @@
       ]
     },
     {
-      "name": "ITEM_CltRecalcAllEquippedItems2",
+      "name": "ItemCltRecalcAllEquippedItems2",
       "address": "004c1bf0",
       "lines": [
         {
@@ -829,10 +829,10 @@
       ],
       "namespace": "D2Client::UNIT::Item",
       "calledFunctions": [
-        "ITEM_CltRecalcAllEquippedItems",
-        "ITEM_CltRecalcAllEquippedItems2",
-        "UNITS_FindClientSideUnit",
-        "ITEM_RecalcAllEquippedItems_EBX"
+        "ItemCltRecalcAllEquippedItems",
+        "ItemCltRecalcAllEquippedItems2",
+        "UnitGetFromId",
+        "sItemRecalcAllEquippedItemsEBX"
       ],
       "usedTypes": [
         "D2GSPacketSrv0x48",
@@ -847,7 +847,7 @@
       ]
     },
     {
-      "name": "ITEM_RecalcAllEquippedItems_ECX",
+      "name": "ItemRecalcAllEquippedItemsECX",
       "address": "004c1c10",
       "lines": [
         {
@@ -857,8 +857,8 @@
       ],
       "namespace": "D2Client::UNIT::Item",
       "calledFunctions": [
-        "ITEM_RecalcAllEquippedItems_ECX",
-        "ITEM_RecalcAllEquippedItems_EBX"
+        "ItemRecalcAllEquippedItemsECX",
+        "sItemRecalcAllEquippedItemsEBX"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -872,7 +872,7 @@
       ]
     },
     {
-      "name": "ITEM_SaveWeaponHandClassId",
+      "name": "sItemSaveWeaponHandClassId",
       "address": "004c1c20",
       "lines": [
         {
@@ -882,7 +882,7 @@
       ],
       "namespace": "D2Client::UNIT::Item",
       "calledFunctions": [
-        "ITEM_SaveWeaponHandClassId",
+        "sItemSaveWeaponHandClassId",
         "GetWeaponAnimClass"
       ],
       "usedTypes": [
@@ -902,7 +902,7 @@
       ]
     },
     {
-      "name": "ITEM_SetItemInBodyLocation",
+      "name": "ItemSetItemInBodyLocation",
       "address": "004c1c50",
       "lines": [
         {
@@ -912,7 +912,7 @@
       ],
       "namespace": "D2Client::UNIT::Item",
       "calledFunctions": [
-        "ITEM_SetItemInBodyLocation",
+        "ItemSetItemInBodyLocation",
         "GetItemByGridOffset",
         "Unknown5",
         "GetItemAtBodyLoc"
@@ -939,7 +939,7 @@
       ]
     },
     {
-      "name": "ITEM_RemoveEquippedItemForSwap",
+      "name": "sItemRemoveEquippedItemForSwap",
       "address": "004c1c90",
       "lines": [
         {
@@ -949,11 +949,11 @@
       ],
       "namespace": "D2Client::UNIT::Item",
       "calledFunctions": [
-        "ITEM_RemoveEquippedItemForSwap",
+        "sItemRemoveEquippedItemForSwap",
         "GetBodyLocation",
         "SwapPrimaryWeaponOnRemoval",
         "GetItemComponent",
-        "GFX_ClearAllModeFlags",
+        "ClearAllModeFlags",
         "GetCurrentItemOnBodyLocation",
         "RemoveItem",
         "GetEquipedWeapon",
@@ -981,7 +981,7 @@
       ]
     },
     {
-      "name": "SOUND_GetIdFromUnit",
+      "name": "SoundGetIdFromUnit",
       "address": "004c1d60",
       "lines": [
         {
@@ -991,7 +991,7 @@
       ],
       "namespace": "D2Client::UNIT::Item",
       "calledFunctions": [
-        "SOUND_GetIdFromUnit",
+        "SoundGetIdFromUnit",
         "ItemsGetLine",
         "GetItemQuality",
         "GetItemDataFileIndex"
@@ -1011,7 +1011,7 @@
       ]
     },
     {
-      "name": "ITEM_PlayItemUseSound",
+      "name": "ItemPlayItemUseSound",
       "address": "004c1e20",
       "lines": [
         {
@@ -1021,8 +1021,8 @@
       ],
       "namespace": "D2Client::UNIT::Item",
       "calledFunctions": [
-        "ITEM_PlayItemUseSound",
-        "ITEM_GetItemUseSound"
+        "ItemPlayItemUseSound",
+        "sItemGetItemUseSound"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1037,7 +1037,7 @@
       ]
     },
     {
-      "name": "ITEM_ResetWeaponHandClassIds",
+      "name": "ItemResetWeaponHandClassIds",
       "address": "004c1e30",
       "lines": [
         {
@@ -1047,12 +1047,12 @@
       ],
       "namespace": "D2Client::UNIT::Item",
       "calledFunctions": [
-        "ITEM_ResetWeaponHandClassIds"
+        "ItemResetWeaponHandClassIds"
       ],
       "dh": "0afcf035"
     },
     {
-      "name": "ITEM_UpdateChargedSkillStat",
+      "name": "ItemUpdateChargedSkillStat",
       "address": "004c1e40",
       "lines": [
         {
@@ -1062,7 +1062,7 @@
       ],
       "namespace": "D2Client::UNIT::Item",
       "calledFunctions": [
-        "ITEM_UpdateChargedSkillStat",
+        "ItemUpdateChargedSkillStat",
         "GetStatsByFlags",
         "FindStatListWithFlags",
         "GetBaseStatValue",
@@ -1098,7 +1098,7 @@
       ]
     },
     {
-      "name": "ITEM_HandleStatUpdatePacket",
+      "name": "ItemHandleStatUpdatePacket",
       "address": "004c1f30",
       "lines": [
         {
@@ -1108,12 +1108,12 @@
       ],
       "namespace": "D2Client::UNIT::Item",
       "calledFunctions": [
-        "ITEM_HandleStatUpdatePacket",
-        "UNITS_FindClientSideUnit",
-        "GetPlayerUnit_UI",
-        "ITEM_UpdateChargedSkillStat",
+        "ItemHandleStatUpdatePacket",
+        "UnitGetFromId",
+        "GetPlayerUnitUI",
+        "ItemUpdateChargedSkillStat",
         "SetUnitStat",
-        "ITEM_RecalcAllEquippedItems_EBX",
+        "sItemRecalcAllEquippedItemsEBX",
         "CheckItemFlag",
         "EditItemDataItemFlag"
       ],
@@ -1148,7 +1148,7 @@
       ]
     },
     {
-      "name": "ITEM_HandleItemFlagEditPacket",
+      "name": "ItemHandleItemFlagEditPacket",
       "address": "004c2020",
       "lines": [
         {
@@ -1158,8 +1158,8 @@
       ],
       "namespace": "D2Client::UNIT::Item",
       "calledFunctions": [
-        "ITEM_HandleItemFlagEditPacket",
-        "UNITS_FindClientSideUnit",
+        "ItemHandleItemFlagEditPacket",
+        "UnitGetFromId",
         "EditItemDataItemFlag"
       ],
       "usedTypes": [
@@ -1175,7 +1175,7 @@
       ]
     },
     {
-      "name": "ITEM_HandleCursorItemRemoval",
+      "name": "ItemHandleCursorItemRemoval",
       "address": "004c2050",
       "lines": [
         {
@@ -1185,12 +1185,12 @@
       ],
       "namespace": "D2Client::UNIT::Item",
       "calledFunctions": [
-        "ITEM_HandleCursorItemRemoval",
-        "UNITS_FindClientSideUnit",
-        "GetPlayerUnit_UI",
+        "ItemHandleCursorItemRemoval",
+        "UnitGetFromId",
+        "GetPlayerUnitUI",
         "INVENTORYGetHandItem",
         "SetCursorItem",
-        "ITEM_SetItemOnHand",
+        "ItemSetItemOnHand",
         "RemoveObjectFromServerObjectTable",
         "OnCursorItemRemoved"
       ],
@@ -1220,13 +1220,13 @@
       "calledFunctions": [
         "HandleItemToCursor",
         "ExtractItemDetails",
-        "GetPlayerUnit_UI",
-        "UNITS_FindClientSideUnit",
+        "GetPlayerUnitUI",
+        "UnitGetFromId",
         "RemoveObjectFromServerObjectTable",
-        "ITEM_CreateItemFromGroundPacket",
+        "sItemCreateItemFromGroundPacket",
         "SetCursorItem",
         "INVENTORYGetHandItem",
-        "ITEM_SetItemOnHand",
+        "ItemSetItemOnHand",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1247,7 +1247,7 @@
       ]
     },
     {
-      "name": "Unreferenced_004c2150",
+      "name": "Unknown1",
       "address": "004c2150",
       "lines": [
         {
@@ -1257,7 +1257,7 @@
       ],
       "namespace": "D2Client::UNIT::Item",
       "calledFunctions": [
-        "Unreferenced_004c2150"
+        "Unknown1"
       ],
       "dh": "ccc59521",
       "paramStorage": [
@@ -1268,7 +1268,7 @@
       ]
     },
     {
-      "name": "ITEM_RemoveUninterruptableState",
+      "name": "ItemRemoveUninterruptableState",
       "address": "004c2180",
       "lines": [
         {
@@ -1278,7 +1278,7 @@
       ],
       "namespace": "D2Client::UNIT::Item",
       "calledFunctions": [
-        "ITEM_RemoveUninterruptableState",
+        "ItemRemoveUninterruptableState",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -1302,7 +1302,7 @@
       ]
     },
     {
-      "name": "ITEM_ClearUnitState",
+      "name": "ItemClearUnitState",
       "address": "004c21e0",
       "lines": [
         {
@@ -1312,7 +1312,7 @@
       ],
       "namespace": "D2Client::UNIT::Item",
       "calledFunctions": [
-        "ITEM_ClearUnitState",
+        "ItemClearUnitState",
         "SetState"
       ],
       "usedTypes": [
@@ -1337,7 +1337,7 @@
       ]
     },
     {
-      "name": "ITEM_RemoveClientSide",
+      "name": "ItemRemoveClientSide",
       "address": "004c21f0",
       "lines": [
         {
@@ -1347,7 +1347,7 @@
       ],
       "namespace": "D2Client::UNIT::Item",
       "calledFunctions": [
-        "ITEM_RemoveClientSide",
+        "ItemRemoveClientSide",
         "GetStatsByState",
         "AllocStatList",
         "SetState",
@@ -1380,7 +1380,7 @@
       "calledFunctions": [
         "PlayerIsUnInterruptable",
         "GetStatsByFlags",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "StatsGetState"
       ],
       "usedTypes": [
@@ -1396,7 +1396,7 @@
       ]
     },
     {
-      "name": "ITEM_HandleItemRepairBreak",
+      "name": "ItemHandleItemRepairBreak",
       "address": "004c2270",
       "lines": [
         {
@@ -1406,16 +1406,16 @@
       ],
       "namespace": "D2Client::UNIT::Item",
       "calledFunctions": [
-        "ITEM_HandleItemRepairBreak",
-        "UNITS_FindClientSideUnit",
+        "ItemHandleItemRepairBreak",
+        "UnitGetFromId",
         "GetItemComponent",
         "EditItemDataItemFlag",
         "IfPlayer",
-        "ITEM_RemoveItemFromBodyAndRecalc",
-        "GFX_LoadUnitModeCof",
+        "sItemRemoveItemFromBodyAndRecalc",
+        "LoadUnitModeCof",
         "ItemProcessSetItemEquip",
-        "ITEM_RecalcAllEquippedItems_EBX",
-        "ITEM_ReequipItemOnBody"
+        "sItemRecalcAllEquippedItemsEBX",
+        "sItemReequipItemOnBody"
       ],
       "usedTypes": [
         "D2GSPacketSrv0x7D",
@@ -1432,7 +1432,7 @@
       ]
     },
     {
-      "name": "ITEM_HandleItemCopyToCursor",
+      "name": "ItemHandleItemCopyToCursor",
       "address": "004c2340",
       "lines": [
         {
@@ -1442,18 +1442,18 @@
       ],
       "namespace": "D2Client::UNIT::Item",
       "calledFunctions": [
-        "ITEM_HandleItemCopyToCursor",
+        "ItemHandleItemCopyToCursor",
         "ExtractItemDetails",
-        "UNITS_FindClientSideUnit",
+        "UnitGetFromId",
         "RemoveObjectFromServerObjectTable",
-        "ITEM_CreateItemFromBodyPacket",
+        "sItemCreateItemFromBodyPacket",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "SetUnitStat",
         "SetCursorItem",
         "INVENTORYGetHandItem",
-        "ITEM_SetItemOnHand"
+        "ItemSetItemOnHand"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -1471,7 +1471,7 @@
       ]
     },
     {
-      "name": "ITEM_HandleUnsocketItems",
+      "name": "ItemHandleUnsocketItems",
       "address": "004c23e0",
       "lines": [
         {
@@ -1482,7 +1482,7 @@
       "namespace": "D2Client::UNIT::Item",
       "calledFunctions": [
         "MonsterMessage",
-        "ITEM_HandleUnsocketItems",
+        "ItemHandleUnsocketItems",
         "GetFirstItem",
         "GetNextItem",
         "GetCarriedItem",
@@ -1497,7 +1497,7 @@
         "GetEquipedWeapon",
         "CheckItemFlag",
         "RemoveFromOwnerAndRecalc",
-        "ITEM_RecalcAllEquippedItems_EBX",
+        "sItemRecalcAllEquippedItemsEBX",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -1518,7 +1518,7 @@
       ]
     },
     {
-      "name": "ITEM_DropItemToGroundWithMode",
+      "name": "sItemDropItemToGroundWithMode",
       "address": "004c2540",
       "lines": [
         {
@@ -1528,12 +1528,12 @@
       ],
       "namespace": "D2Client::UNIT::Item",
       "calledFunctions": [
-        "ITEM_DropItemToGroundWithMode",
+        "sItemDropItemToGroundWithMode",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "FindRoom",
-        "ITEM_SetAnimModeAndPlace",
+        "ItemSetAnimModeAndPlace",
         "SetItemDataPage"
       ],
       "usedTypes": [
@@ -1584,14 +1584,14 @@
       "calledFunctions": [
         "HandleItemAddToGround",
         "ExtractItemDetails",
-        "ITEM_CreateItemFromGroundPacket",
+        "sItemCreateItemFromGroundPacket",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "ITEM_RemoveUninterruptableState",
+        "ItemRemoveUninterruptableState",
         "CheckItemFlag",
         "ChangeAnimMode",
-        "ITEM_PlayItemDropSound"
+        "sItemPlayItemDropSound"
       ],
       "usedTypes": [
         "D2UnitDataItemDetailsStrc",
@@ -1620,13 +1620,13 @@
       "calledFunctions": [
         "HandleItemPickedFromGround",
         "ExtractItemDetails",
-        "GetPlayerUnit_UI",
-        "UNITS_FindClientSideUnit",
-        "ITEM_CreateItemFromGroundPacket",
+        "GetPlayerUnitUI",
+        "UnitGetFromId",
+        "sItemCreateItemFromGroundPacket",
         "SetCursorItem",
         "INVENTORYGetHandItem",
-        "ITEM_SetItemOnHand",
-        "ITEM_RemoveUninterruptableState",
+        "ItemSetItemOnHand",
+        "ItemRemoveUninterruptableState",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1659,17 +1659,17 @@
       "calledFunctions": [
         "HandleItemDroppedToGround",
         "ExtractItemDetails",
-        "GetPlayerUnit_UI",
-        "UNITS_FindClientSideUnit",
+        "GetPlayerUnitUI",
+        "UnitGetFromId",
         "INVENTORYGetHandItem",
         "SetCursorItem",
-        "ITEM_SetItemOnHand",
+        "ItemSetItemOnHand",
         "CheckFlag",
         "RemoveObjectFromServerObjectTable",
-        "ITEM_CreateItemFromGroundPacket",
-        "ITEM_RemoveUninterruptableState",
+        "sItemCreateItemFromGroundPacket",
+        "ItemRemoveUninterruptableState",
         "FindRoom",
-        "ITEM_SetAnimModeAndPlace",
+        "ItemSetAnimModeAndPlace",
         "SetItemDataPage",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -1705,12 +1705,12 @@
       "calledFunctions": [
         "HandleItemOnGround",
         "ExtractItemDetails",
-        "UNITS_FindClientSideUnit",
-        "GetPlayerUnit_UI",
+        "UnitGetFromId",
+        "GetPlayerUnitUI",
         "IfPlayer",
         "SwapPrimaryWeaponOnRemoval",
         "GetItemComponent",
-        "GFX_ClearAllModeFlags",
+        "ClearAllModeFlags",
         "GetBodyLocation",
         "GetCurrentItemOnBodyLocation",
         "RemoveItem",
@@ -1718,11 +1718,11 @@
         "GetEquipedWeapon",
         "CheckItemFlag",
         "RemoveFromOwnerAndRecalc",
-        "ITEM_RecalcAllEquippedItems_EBX",
-        "GFX_LoadUnitModeCof",
+        "sItemRecalcAllEquippedItemsEBX",
+        "LoadUnitModeCof",
         "RemoveObjectFromServerObjectTable",
-        "ITEM_CreateItemFromGroundPacket",
-        "ITEM_RemoveUninterruptableState",
+        "sItemCreateItemFromGroundPacket",
+        "ItemRemoveUninterruptableState",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1745,7 +1745,7 @@
       ]
     },
     {
-      "name": "ITEM_PlaceItemInContainer",
+      "name": "sItemPlaceItemInContainer",
       "address": "004c2970",
       "lines": [
         {
@@ -1755,7 +1755,7 @@
       ],
       "namespace": "D2Client::UNIT::Item",
       "calledFunctions": [
-        "ITEM_PlaceItemInContainer",
+        "sItemPlaceItemInContainer",
         "SetXForStaticUnit",
         "SetYForStaticUnit",
         "GetInstructionPointer",
@@ -1764,15 +1764,15 @@
         "PutItemInInventory",
         "GetYPos",
         "GetXPos",
-        "CLIENT_CheckExpansion",
+        "CheckExpansion",
         "GetInventoryRecordId",
         "PlaceItemAtCoords",
-        "GetPlayerUnit_UI",
-        "SOUND_GetIdFromUnit",
-        "SOUND_PlaySound",
+        "GetPlayerUnitUI",
+        "SoundGetIdFromUnit",
+        "SoundPlaySound",
         "SetCursorItem",
         "INVENTORYGetHandItem",
-        "ITEM_SetItemOnHand",
+        "ItemSetItemOnHand",
         "ItemsGetLine",
         "StartCubeTransmuteAnim"
       ],
@@ -1822,16 +1822,16 @@
       "calledFunctions": [
         "HandleItemPutInContainer",
         "ExtractItemDetails",
-        "GetPlayerUnit_UI",
-        "UNITS_FindClientSideUnit",
-        "ITEM_CreateItemFromGroundPacket",
+        "GetPlayerUnitUI",
+        "UnitGetFromId",
+        "sItemCreateItemFromGroundPacket",
         "CheckFlag",
-        "ITEM_SetAnimModeAndPlace",
+        "ItemSetAnimModeAndPlace",
         "SetItemDataPage",
         "EditItemDataItemFlag",
         "RemoveItem",
         "GetContainingInventoryPage",
-        "CLIENT_CheckExpansion",
+        "CheckExpansion",
         "GetInventoryRecordId",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
@@ -1841,11 +1841,11 @@
         "CheckItemFlag",
         "RemoveFromOwnerAndRecalc",
         "RemoveObjectFromServerObjectTable",
-        "ITEM_PlaceItemInContainer",
+        "sItemPlaceItemInContainer",
         "IsActiveCharm",
-        "ITEM_ApplySocketableAndEquipStats",
+        "sItemApplySocketableAndEquipStats",
         "SendMouseMoveMessage",
-        "ITEM_RemoveUninterruptableState",
+        "ItemRemoveUninterruptableState",
         "OnItemPutInContainer"
       ],
       "usedTypes": [
@@ -1877,14 +1877,14 @@
       "calledFunctions": [
         "HandleItemRemoveFromContainer",
         "ExtractItemDetails",
-        "UNITS_FindClientSideUnit",
-        "GetPlayerUnit_UI",
+        "UnitGetFromId",
+        "GetPlayerUnitUI",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "RemoveItem",
         "GetContainingInventoryPage",
-        "CLIENT_CheckExpansion",
+        "CheckExpansion",
         "GetInventoryRecordId",
         "Debug",
         "ResetHoverAndContextState",
@@ -1892,15 +1892,15 @@
         "CheckItemFlag",
         "RemoveFromOwnerAndRecalc",
         "CheckFlag",
-        "ITEM_DropItemToGroundWithMode",
+        "sItemDropItemToGroundWithMode",
         "RemoveObjectFromServerObjectTable",
-        "ITEM_CreateItemFromBodyPacket",
+        "sItemCreateItemFromBodyPacket",
         "SetItemDataPage",
         "SetCursorItem",
         "INVENTORYGetHandItem",
-        "ITEM_SetItemOnHand",
-        "ITEM_RemoveUninterruptableState",
-        "SOUND_PlaySound",
+        "ItemSetItemOnHand",
+        "ItemRemoveUninterruptableState",
+        "SoundPlaySound",
         "OnItemRemovedFromContainer"
       ],
       "usedTypes": [
@@ -1933,29 +1933,29 @@
       "calledFunctions": [
         "HandleItemEquip",
         "ExtractItemDetails",
-        "GetPlayerUnit_UI",
-        "UNITS_FindClientSideUnit",
+        "GetPlayerUnitUI",
+        "UnitGetFromId",
         "CheckFlag",
-        "ITEM_SetAnimModeAndPlace",
+        "ItemSetAnimModeAndPlace",
         "SetItemDataPage",
-        "ITEM_RemoveEquippedItemForSwap",
-        "ITEM_CreateItemFromBodyPacket",
+        "sItemRemoveEquippedItemForSwap",
+        "sItemCreateItemFromBodyPacket",
         "SetBodyLoc",
         "PutItemInInventory",
-        "ITEM_SetItemInBodyLocation",
+        "ItemSetItemInBodyLocation",
         "IfPlayer",
         "UpdatePrimaryWeapon",
-        "GFX_SetAllGfxInfoFlags",
-        "GFX_ClearAllModeFlags",
-        "GFX_LoadUnitModeCof",
-        "ITEM_SaveWeaponHandClassId",
+        "SetAllGfxInfoFlags",
+        "ClearAllModeFlags",
+        "LoadUnitModeCof",
+        "sItemSaveWeaponHandClassId",
         "SetCursorItem",
         "INVENTORYGetHandItem",
-        "ITEM_SetItemOnHand",
-        "ITEM_ApplySocketableAndEquipStats",
-        "ITEM_RecalcAllEquippedItems_EBX",
+        "ItemSetItemOnHand",
+        "sItemApplySocketableAndEquipStats",
+        "sItemRecalcAllEquippedItemsEBX",
         "SendMouseMoveMessage",
-        "ITEM_RemoveUninterruptableState",
+        "ItemRemoveUninterruptableState",
         "OnItemEquip"
       ],
       "usedTypes": [
@@ -1986,39 +1986,39 @@
       "calledFunctions": [
         "HandleItemIndirectSwapBodyItem",
         "ExtractItemDetails",
-        "GetPlayerUnit_UI",
-        "UNITS_FindClientSideUnit",
+        "GetPlayerUnitUI",
+        "UnitGetFromId",
         "IfPlayer",
         "GetItemByGridOffset",
         "SwapPrimaryWeaponOnRemoval",
         "GetItemComponent",
-        "GFX_ClearAllModeFlags",
+        "ClearAllModeFlags",
         "GetCurrentItemOnBodyLocation",
         "RemoveItem",
         "GetEquipedWeapon",
         "CheckItemFlag",
         "RemoveFromOwnerAndRecalc",
         "Unknown5",
-        "GFX_LoadUnitModeCof",
+        "LoadUnitModeCof",
         "ResetHoverAndContextState",
-        "ITEM_SetAnimModeAndPlace",
+        "ItemSetAnimModeAndPlace",
         "SetItemDataPage",
         "SetBodyLoc",
         "SetCursorItem",
         "INVENTORYGetHandItem",
-        "ITEM_SetItemOnHand",
-        "ITEM_RemoveUninterruptableState",
-        "ITEM_CreateItemFromBodyPacket",
+        "ItemSetItemOnHand",
+        "ItemRemoveUninterruptableState",
+        "sItemCreateItemFromBodyPacket",
         "CheckFlag",
-        "ITEM_DropItemToGroundWithMode",
+        "sItemDropItemToGroundWithMode",
         "RemoveObjectFromServerObjectTable",
         "PutItemInInventory",
-        "ITEM_SetItemInBodyLocation",
+        "ItemSetItemInBodyLocation",
         "UpdatePrimaryWeapon",
-        "GFX_SetAllGfxInfoFlags",
-        "ITEM_SaveWeaponHandClassId",
-        "ITEM_ApplySocketableAndEquipStats",
-        "ITEM_RecalcAllEquippedItems_EBX",
+        "SetAllGfxInfoFlags",
+        "sItemSaveWeaponHandClassId",
+        "sItemApplySocketableAndEquipStats",
+        "sItemRecalcAllEquippedItemsEBX",
         "SendMouseMoveMessage",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -2054,15 +2054,15 @@
       "calledFunctions": [
         "HandleItemUnequip",
         "ExtractItemDetails",
-        "GetPlayerUnit_UI",
-        "UNITS_FindClientSideUnit",
+        "GetPlayerUnitUI",
+        "UnitGetFromId",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "GetItemByGridOffset",
         "IfPlayer",
         "SwapPrimaryWeaponOnRemoval",
-        "GFX_ClearAllModeFlags",
+        "ClearAllModeFlags",
         "GetCurrentItemOnBodyLocation",
         "RemoveItem",
         "Unknown5",
@@ -2070,19 +2070,19 @@
         "GetEquipedWeapon",
         "CheckItemFlag",
         "RemoveFromOwnerAndRecalc",
-        "ITEM_RecalcAllEquippedItems_EBX",
-        "GFX_LoadUnitModeCof",
+        "sItemRecalcAllEquippedItemsEBX",
+        "LoadUnitModeCof",
         "OnItemUnequip",
         "ResetHoverAndContextState",
         "CheckFlag",
         "RemoveObjectFromServerObjectTable",
-        "ITEM_DropItemToGroundWithMode",
-        "ITEM_CreateItemFromBodyPacket",
+        "sItemDropItemToGroundWithMode",
+        "sItemCreateItemFromBodyPacket",
         "SetBodyLoc",
         "SetCursorItem",
         "INVENTORYGetHandItem",
-        "ITEM_SetItemOnHand",
-        "ITEM_RemoveUninterruptableState",
+        "ItemSetItemOnHand",
+        "ItemRemoveUninterruptableState",
         "EditItemDataItemFlag"
       ],
       "usedTypes": [
@@ -2102,7 +2102,7 @@
       ]
     },
     {
-      "name": "ITEM_HandleSwapBodyEquipItem",
+      "name": "ItemHandleSwapBodyEquipItem",
       "address": "004c35f0",
       "lines": [
         {
@@ -2112,25 +2112,25 @@
       ],
       "namespace": "D2Client::UNIT::Item",
       "calledFunctions": [
-        "ITEM_HandleSwapBodyEquipItem",
-        "UNITS_FindClientSideUnit",
+        "ItemHandleSwapBodyEquipItem",
+        "UnitGetFromId",
         "CheckFlag",
-        "ITEM_SetAnimModeAndPlace",
+        "ItemSetAnimModeAndPlace",
         "SetItemDataPage",
         "RemoveObjectFromServerObjectTable",
-        "ITEM_CreateItemFromBodyPacket",
+        "sItemCreateItemFromBodyPacket",
         "SetBodyLoc",
         "PutItemInInventory",
-        "ITEM_SetItemInBodyLocation",
+        "ItemSetItemInBodyLocation",
         "IfPlayer",
         "UpdatePrimaryWeapon",
-        "GFX_SetAllGfxInfoFlags",
-        "ITEM_ApplySocketableAndEquipStats",
-        "ITEM_RecalcAllEquippedItems_EBX",
-        "ITEM_SaveWeaponHandClassId",
-        "GFX_LoadUnitModeCof",
+        "SetAllGfxInfoFlags",
+        "sItemApplySocketableAndEquipStats",
+        "sItemRecalcAllEquippedItemsEBX",
+        "sItemSaveWeaponHandClassId",
+        "LoadUnitModeCof",
         "SendMouseMoveMessage",
-        "ITEM_RemoveUninterruptableState",
+        "ItemRemoveUninterruptableState",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -2157,7 +2157,7 @@
       ]
     },
     {
-      "name": "ITEM_HandleSwapBodyUnequipItem",
+      "name": "sItemHandleSwapBodyUnequipItem",
       "address": "004c3760",
       "lines": [
         {
@@ -2167,12 +2167,12 @@
       ],
       "namespace": "D2Client::UNIT::Item",
       "calledFunctions": [
-        "ITEM_HandleSwapBodyUnequipItem",
-        "UNITS_FindClientSideUnit",
+        "sItemHandleSwapBodyUnequipItem",
+        "UnitGetFromId",
         "GetItemByGridOffset",
         "IfPlayer",
         "SwapPrimaryWeaponOnRemoval",
-        "GFX_ClearAllModeFlags",
+        "ClearAllModeFlags",
         "GetCurrentItemOnBodyLocation",
         "RemoveItem",
         "GetEquipedWeapon",
@@ -2181,16 +2181,16 @@
         "ItemProcessSetItemEquip",
         "Unknown5",
         "CheckFlag",
-        "ITEM_DropItemToGroundWithMode",
+        "sItemDropItemToGroundWithMode",
         "RemoveObjectFromServerObjectTable",
-        "GetPlayerUnit_UI",
-        "ITEM_CreateItemFromBodyPacket",
+        "GetPlayerUnitUI",
+        "sItemCreateItemFromBodyPacket",
         "ResetHoverAndContextState",
         "SetBodyLoc",
         "SetCursorItem",
         "INVENTORYGetHandItem",
-        "ITEM_SetItemOnHand",
-        "ITEM_RemoveUninterruptableState",
+        "ItemSetItemOnHand",
+        "ItemRemoveUninterruptableState",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -2229,8 +2229,8 @@
         "HandleItemSwapBodyItem",
         "ExtractItemDetails",
         "CheckFlag",
-        "ITEM_HandleSwapBodyEquipItem",
-        "ITEM_HandleSwapBodyUnequipItem"
+        "ItemHandleSwapBodyEquipItem",
+        "sItemHandleSwapBodyUnequipItem"
       ],
       "usedTypes": [
         "D2UnitDataItemDetailsStrc",
@@ -2246,7 +2246,7 @@
       ]
     },
     {
-      "name": "ITEM_HandleWeaponSwitchItems",
+      "name": "sItemHandleWeaponSwitchItems",
       "address": "004c3980",
       "lines": [
         {
@@ -2256,24 +2256,24 @@
       ],
       "namespace": "D2Client::UNIT::Item",
       "calledFunctions": [
-        "ITEM_HandleWeaponSwitchItems",
-        "UNITS_FindClientSideUnit",
+        "sItemHandleWeaponSwitchItems",
+        "UnitGetFromId",
         "CheckFlag",
         "IfPlayer",
-        "ITEM_RemoveEquippedItemForSwap",
+        "sItemRemoveEquippedItemForSwap",
         "GetItemByGridOffset",
-        "ITEM_CreateItemFromBodyPacket",
+        "sItemCreateItemFromBodyPacket",
         "SetBodyLoc",
         "PutItemInInventory",
         "GetItemAtBodyLoc",
         "UpdatePrimaryWeapon",
-        "GFX_SetAllGfxInfoFlags",
-        "ITEM_ApplySocketableAndEquipStats",
-        "ITEM_RecalcAllEquippedItems_EBX",
-        "ITEM_SaveWeaponHandClassId",
-        "GFX_LoadUnitModeCof",
+        "SetAllGfxInfoFlags",
+        "sItemApplySocketableAndEquipStats",
+        "sItemRecalcAllEquippedItemsEBX",
+        "sItemSaveWeaponHandClassId",
+        "LoadUnitModeCof",
         "SendMouseMoveMessage",
-        "ITEM_RemoveUninterruptableState",
+        "ItemRemoveUninterruptableState",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -2311,7 +2311,7 @@
       "calledFunctions": [
         "HandleItemWeaponSwitch",
         "ExtractItemDetails",
-        "ITEM_HandleWeaponSwitchItems"
+        "sItemHandleWeaponSwitchItems"
       ],
       "usedTypes": [
         "D2UnitDataItemDetailsStrc",
@@ -2326,7 +2326,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_CLIENT_HandleItemAddQuantity",
+      "name": "D2GSHandleItemAddQuantity",
       "address": "004c3b30",
       "lines": [
         {
@@ -2336,17 +2336,17 @@
       ],
       "namespace": "D2Client::UNIT::Item",
       "calledFunctions": [
-        "NET_D2GS_CLIENT_HandleItemAddQuantity",
-        "UNITS_FindClientSideUnit",
+        "D2GSHandleItemAddQuantity",
+        "UnitGetFromId",
         "LoadFromSaveData",
         "RemoveObjectFromServerObjectTable",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "GetItemDataD2ItemFlag",
         "CheckFlag",
         "SetCursorItem",
         "INVENTORYGetHandItem",
-        "ITEM_SetItemOnHand",
-        "ITEM_RemoveUninterruptableState",
+        "ItemSetItemOnHand",
+        "ItemRemoveUninterruptableState",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -2381,26 +2381,26 @@
         "HandleItemInShop",
         "ExtractItemDetails",
         "GetInteractedUnitGuid",
-        "UNITS_FindClientSideUnit",
+        "UnitGetFromId",
         "IsShopActive",
         "ResetHoverAndContextState",
         "RemoveItem",
         "GetContainingInventoryPage",
-        "CLIENT_CheckExpansion",
+        "CheckExpansion",
         "GetInventoryRecordId",
         "Debug",
         "SendMouseMoveMessage",
         "RemoveObjectFromServerObjectTable",
         "OnItemInShop",
-        "ITEM_CreateItemFromGroundPacket",
+        "sItemCreateItemFromGroundPacket",
         "CheckDoItemBelongToInventory",
         "CheckFlag",
-        "ITEM_SetAnimModeAndPlace",
+        "ItemSetAnimModeAndPlace",
         "SetItemDataPage",
         "CheckGridCollisions",
-        "ITEM_PlaceItemInContainer",
+        "sItemPlaceItemInContainer",
         "SetInventoryNeedsRefreshThunk",
-        "ITEM_RemoveUninterruptableState"
+        "ItemRemoveUninterruptableState"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -2420,7 +2420,7 @@
       ]
     },
     {
-      "name": "ITEM_HandleSwapContainerNewItem",
+      "name": "sItemHandleSwapContainerNewItem",
       "address": "004c3e00",
       "lines": [
         {
@@ -2430,27 +2430,27 @@
       ],
       "namespace": "D2Client::UNIT::Item",
       "calledFunctions": [
-        "ITEM_HandleSwapContainerNewItem",
-        "GetPlayerUnit_UI",
-        "UNITS_FindClientSideUnit",
+        "sItemHandleSwapContainerNewItem",
+        "GetPlayerUnitUI",
+        "UnitGetFromId",
         "CheckFlag",
-        "ITEM_SetAnimModeAndPlace",
+        "ItemSetAnimModeAndPlace",
         "SetItemDataPage",
         "RemoveObjectFromServerObjectTable",
-        "ITEM_CreateItemFromGroundPacket",
+        "sItemCreateItemFromGroundPacket",
         "SetXForStaticUnit",
         "SetYForStaticUnit",
         "PutItemInInventory",
         "GetContainingInventoryPage",
-        "CLIENT_CheckExpansion",
+        "CheckExpansion",
         "GetInventoryRecordId",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
         "PlaceItemAtCoords",
         "IsActiveCharm",
-        "ITEM_ApplySocketableAndEquipStats",
+        "sItemApplySocketableAndEquipStats",
         "SendMouseMoveMessage",
-        "ITEM_RemoveUninterruptableState",
+        "ItemRemoveUninterruptableState",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -2477,7 +2477,7 @@
       ]
     },
     {
-      "name": "ITEM_HandleSwapContainerOldItem",
+      "name": "sItemHandleSwapContainerOldItem",
       "address": "004c3f60",
       "lines": [
         {
@@ -2487,26 +2487,26 @@
       ],
       "namespace": "D2Client::UNIT::Item",
       "calledFunctions": [
-        "ITEM_HandleSwapContainerOldItem",
-        "GetPlayerUnit_UI",
-        "UNITS_FindClientSideUnit",
+        "sItemHandleSwapContainerOldItem",
+        "GetPlayerUnitUI",
+        "UnitGetFromId",
         "GetContainingInventoryPage",
         "GetEquipedWeapon",
         "CheckItemFlag",
         "RemoveFromOwnerAndRecalc",
         "RemoveItem",
-        "CLIENT_CheckExpansion",
+        "CheckExpansion",
         "GetInventoryRecordId",
         "Debug",
         "ResetHoverAndContextState",
         "CheckFlag",
-        "ITEM_DropItemToGroundWithMode",
+        "sItemDropItemToGroundWithMode",
         "RemoveObjectFromServerObjectTable",
-        "ITEM_CreateItemFromGroundPacket",
+        "sItemCreateItemFromGroundPacket",
         "SetCursorItem",
         "INVENTORYGetHandItem",
-        "ITEM_SetItemOnHand",
-        "ITEM_RemoveUninterruptableState",
+        "ItemSetItemOnHand",
+        "ItemRemoveUninterruptableState",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -2545,9 +2545,9 @@
       "calledFunctions": [
         "HandleItemSwapInContainer",
         "ExtractItemDetails",
-        "UNITS_FindClientSideUnit",
-        "ITEM_HandleSwapContainerOldItem",
-        "ITEM_HandleSwapContainerNewItem"
+        "UnitGetFromId",
+        "sItemHandleSwapContainerOldItem",
+        "sItemHandleSwapContainerNewItem"
       ],
       "usedTypes": [
         "D2UnitDataItemDetailsStrc",
@@ -2575,10 +2575,10 @@
       "calledFunctions": [
         "HandleItemPutInBelt",
         "ExtractItemDetails",
-        "GetPlayerUnit_UI",
-        "UNITS_FindClientSideUnit",
-        "ITEM_CreateItemFromGroundPacket",
-        "ITEM_SetAnimModeAndPlace",
+        "GetPlayerUnitUI",
+        "UnitGetFromId",
+        "sItemCreateItemFromGroundPacket",
+        "ItemSetAnimModeAndPlace",
         "SetItemDataPage",
         "SetXForStaticUnit",
         "SetYForStaticUnit",
@@ -2586,15 +2586,15 @@
         "GetXPosFromDynamicPathUnit",
         "CanPlaceItemInBelt",
         "IsActiveCharm",
-        "ITEM_ApplySocketableAndEquipStats",
+        "sItemApplySocketableAndEquipStats",
         "EditItemDataItemFlag",
         "SetCursorItem",
         "INVENTORYGetHandItem",
-        "ITEM_SetItemOnHand",
+        "ItemSetItemOnHand",
         "GetXPos",
         "SetBeltSlotHasItem",
         "SendMouseMoveMessage",
-        "ITEM_RemoveUninterruptableState",
+        "ItemRemoveUninterruptableState",
         "OnItemPutInBelt",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -2630,8 +2630,8 @@
       "calledFunctions": [
         "HandleItemRemoveFromBelt",
         "ExtractItemDetails",
-        "GetPlayerUnit_UI",
-        "UNITS_FindClientSideUnit",
+        "GetPlayerUnitUI",
+        "UnitGetFromId",
         "RemoveItem",
         "OnBeltChangedNoOp",
         "ClearBeltSlotHover",
@@ -2640,11 +2640,11 @@
         "CheckItemFlag",
         "RemoveFromOwnerAndRecalc",
         "CheckFlag",
-        "ITEM_DropItemToGroundWithMode",
+        "sItemDropItemToGroundWithMode",
         "SetCursorItem",
         "INVENTORYGetHandItem",
-        "ITEM_SetItemOnHand",
-        "ITEM_RemoveUninterruptableState",
+        "ItemSetItemOnHand",
+        "ItemRemoveUninterruptableState",
         "RemoveObjectFromServerObjectTable",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -2667,7 +2667,7 @@
       ]
     },
     {
-      "name": "ITEM_HandleSwapBeltNewItem",
+      "name": "sItemHandleSwapBeltNewItem",
       "address": "004c43e0",
       "lines": [
         {
@@ -2677,23 +2677,23 @@
       ],
       "namespace": "D2Client::UNIT::Item",
       "calledFunctions": [
-        "ITEM_HandleSwapBeltNewItem",
-        "GetPlayerUnit_UI",
+        "sItemHandleSwapBeltNewItem",
+        "GetPlayerUnitUI",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "UNITS_FindClientSideUnit",
-        "ITEM_SetAnimModeAndPlace",
+        "UnitGetFromId",
+        "ItemSetAnimModeAndPlace",
         "SetItemDataPage",
         "SetXForStaticUnit",
         "SetYForStaticUnit",
         "ITEMSIsA",
-        "ITEM_ApplySocketableAndEquipStats",
+        "sItemApplySocketableAndEquipStats",
         "PutItemInInventory",
         "GetXPosFromDynamicPathUnit",
         "CanPlaceItemInBelt",
         "SendMouseMoveMessage",
-        "ITEM_RemoveUninterruptableState"
+        "ItemRemoveUninterruptableState"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -2717,7 +2717,7 @@
       ]
     },
     {
-      "name": "ITEM_HandleSwapBeltOldItem",
+      "name": "ItemHandleSwapBeltOldItem",
       "address": "004c44d0",
       "lines": [
         {
@@ -2728,18 +2728,18 @@
       "namespace": "D2Client::UNIT::Item",
       "calledFunctions": [
         "RemoveFromOwnerAndRecalc",
-        "ITEM_HandleSwapBeltOldItem",
-        "GetPlayerUnit_UI",
-        "UNITS_FindClientSideUnit",
+        "ItemHandleSwapBeltOldItem",
+        "GetPlayerUnitUI",
+        "UnitGetFromId",
         "RemoveItem",
         "GetEquipedWeapon",
         "CheckItemFlag",
         "OnBeltChangedNoOp",
-        "ITEM_DropItemToGroundWithMode",
+        "sItemDropItemToGroundWithMode",
         "SetCursorItem",
         "INVENTORYGetHandItem",
-        "ITEM_SetItemOnHand",
-        "ITEM_RemoveUninterruptableState",
+        "ItemSetItemOnHand",
+        "ItemRemoveUninterruptableState",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -2776,9 +2776,9 @@
       "calledFunctions": [
         "HandleItemSwapInBelt",
         "ExtractItemDetails",
-        "UNITS_FindClientSideUnit",
-        "ITEM_HandleSwapBeltOldItem",
-        "ITEM_HandleSwapBeltNewItem"
+        "UnitGetFromId",
+        "ItemHandleSwapBeltOldItem",
+        "sItemHandleSwapBeltNewItem"
       ],
       "usedTypes": [
         "D2UnitDataItemDetailsStrc",
@@ -2794,7 +2794,7 @@
       ]
     },
     {
-      "name": "ITEM_HandleItemCursorAssign",
+      "name": "ItemHandleItemCursorAssign",
       "address": "004c4620",
       "lines": [
         {
@@ -2804,14 +2804,14 @@
       ],
       "namespace": "D2Client::UNIT::Item",
       "calledFunctions": [
-        "ITEM_SetItemOnHand",
-        "ITEM_HandleItemCursorAssign",
-        "UNITS_FindClientSideUnit",
+        "ItemSetItemOnHand",
+        "ItemHandleItemCursorAssign",
+        "UnitGetFromId",
         "EditItemDataItemFlag",
-        "ITEM_RemoveUninterruptableState",
+        "ItemRemoveUninterruptableState",
         "GetFlag",
         "SetUIFlag",
-        "CURSOR_SetCursorItem"
+        "SetCursorItem"
       ],
       "usedTypes": [
         "D2GSPacketSrv0x3F",
@@ -2839,35 +2839,35 @@
       "calledFunctions": [
         "HandleItemAutoUnequip",
         "ExtractItemDetails",
-        "UNITS_FindClientSideUnit",
-        "CLIENT_CheckExpansion",
+        "UnitGetFromId",
+        "CheckExpansion",
         "GetInventoryRecordId",
         "GetItemByGridOffset",
         "IfPlayer",
         "SwapPrimaryWeaponOnRemoval",
-        "GFX_ClearAllModeFlags",
+        "ClearAllModeFlags",
         "GetCurrentItemOnBodyLocation",
         "RemoveItem",
         "GetEquipedWeapon",
         "CheckItemFlag",
         "RemoveFromOwnerAndRecalc",
         "ItemProcessSetItemEquip",
-        "ITEM_RemoveUninterruptableState",
+        "ItemRemoveUninterruptableState",
         "Unknown5",
-        "GFX_LoadUnitModeCof",
+        "LoadUnitModeCof",
         "CheckFlag",
-        "ITEM_DropItemToGroundWithMode",
+        "sItemDropItemToGroundWithMode",
         "RemoveObjectFromServerObjectTable",
-        "GetPlayerUnit_UI",
-        "ITEM_CreateItemFromBodyPacket",
+        "GetPlayerUnitUI",
+        "sItemCreateItemFromBodyPacket",
         "ResetHoverAndContextState",
         "PlaceItemAtCoords",
         "PutItemInInventory",
         "SetBodyLoc",
         "SetCursorItem",
         "INVENTORYGetHandItem",
-        "ITEM_SetItemOnHand",
-        "ITEM_RecalcAllEquippedItems_EBX",
+        "ItemSetItemOnHand",
+        "sItemRecalcAllEquippedItemsEBX",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -2902,21 +2902,21 @@
       "calledFunctions": [
         "HandleItemInSocket",
         "ExtractItemDetails",
-        "UNITS_FindClientSideUnit",
-        "ITEM_CreateItemFromBodyPacket",
-        "ITEM_SetAnimModeAndPlace",
+        "UnitGetFromId",
+        "sItemCreateItemFromBodyPacket",
+        "ItemSetAnimModeAndPlace",
         "SetItemDataPage",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "PutItemInInventory",
         "CheckFlag",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "SetCursorItem",
         "INVENTORYGetHandItem",
-        "ITEM_SetItemOnHand",
-        "ITEM_ApplySocketableAndEquipStats",
-        "ITEM_RemoveUninterruptableState"
+        "ItemSetItemOnHand",
+        "sItemApplySocketableAndEquipStats",
+        "ItemRemoveUninterruptableState"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -2935,7 +2935,7 @@
       ]
     },
     {
-      "name": "ITEM_HandleItemMoveToBodyLoc",
+      "name": "ItemHandleItemMoveToBodyLoc",
       "address": "004c4aa0",
       "lines": [
         {
@@ -2945,33 +2945,33 @@
       ],
       "namespace": "D2Client::UNIT::Item",
       "calledFunctions": [
-        "ITEM_HandleItemMoveToBodyLoc",
+        "ItemHandleItemMoveToBodyLoc",
         "ExtractItemDetails",
-        "GetPlayerUnit_UI",
-        "UNITS_FindClientSideUnit",
+        "GetPlayerUnitUI",
+        "UnitGetFromId",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "RemoveItem",
-        "CLIENT_CheckExpansion",
+        "CheckExpansion",
         "GetInventoryRecordId",
         "Debug",
         "ResetHoverAndContextState",
         "SendMouseMoveMessage",
         "CheckFlag",
-        "ITEM_CreateItemFromBodyPacket",
-        "ITEM_SetAnimModeAndPlace",
+        "sItemCreateItemFromBodyPacket",
+        "ItemSetAnimModeAndPlace",
         "SetItemDataPage",
         "RemoveObjectFromServerObjectTable",
         "SetBodyLoc",
         "PutItemInInventory",
-        "ITEM_SetItemInBodyLocation",
+        "ItemSetItemInBodyLocation",
         "IfPlayer",
         "UpdatePrimaryWeapon",
-        "GFX_LoadUnitModeCof",
-        "ITEM_ApplySocketableAndEquipStats",
-        "ITEM_RecalcAllEquippedItems_EBX",
-        "ITEM_RemoveUninterruptableState"
+        "LoadUnitModeCof",
+        "sItemApplySocketableAndEquipStats",
+        "sItemRecalcAllEquippedItemsEBX",
+        "ItemRemoveUninterruptableState"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -3004,40 +3004,40 @@
       "calledFunctions": [
         "HandleItemUpdateStats",
         "ExtractItemDetails",
-        "GetPlayerUnit_UI",
-        "UNITS_FindClientSideUnit",
+        "GetPlayerUnitUI",
+        "UnitGetFromId",
         "RemoveItem",
         "GetEquipedWeapon",
         "CheckItemFlag",
         "RemoveFromOwnerAndRecalc",
         "RemoveObjectFromServerObjectTable",
         "ResetHoverAndContextState",
-        "CLIENT_CheckExpansion",
+        "CheckExpansion",
         "GetInventoryRecordId",
         "Debug",
-        "ITEM_CreateItemFromBodyPacket",
-        "ITEM_PlaceItemInContainer",
+        "sItemCreateItemFromBodyPacket",
+        "sItemPlaceItemInContainer",
         "IsActiveCharm",
-        "ITEM_ApplySocketableAndEquipStats",
+        "sItemApplySocketableAndEquipStats",
         "GetItemByGridOffset",
         "IfPlayer",
         "SwapPrimaryWeaponOnRemoval",
-        "GFX_ClearAllModeFlags",
+        "ClearAllModeFlags",
         "GetCurrentItemOnBodyLocation",
         "ItemProcessSetItemEquip",
         "Unknown5",
-        "GFX_LoadUnitModeCof",
+        "LoadUnitModeCof",
         "SetBodyLoc",
         "PutItemInInventory",
-        "ITEM_SetItemInBodyLocation",
+        "ItemSetItemInBodyLocation",
         "UpdatePrimaryWeapon",
-        "GFX_SetAllGfxInfoFlags",
-        "ITEM_SaveWeaponHandClassId",
+        "SetAllGfxInfoFlags",
+        "sItemSaveWeaponHandClassId",
         "CheckFlag",
         "SetCursorItem",
         "INVENTORYGetHandItem",
-        "ITEM_SetItemOnHand",
-        "ITEM_RecalcAllEquippedItems_EBX",
+        "ItemSetItemOnHand",
+        "sItemRecalcAllEquippedItemsEBX",
         "GetXPosFromDynamicPathUnit",
         "OnBeltChangedNoOp",
         "SetBeltSlotHasItem",
@@ -3048,13 +3048,13 @@
         "SetXForStaticUnit",
         "SetYForStaticUnit",
         "CanPlaceItemInBelt",
-        "NET_D2GS_CLIENT_Send_0x69",
-        "D2CLIENT_SetExitVar1",
-        "D2CLIENT_SetExitVar2",
-        "D2CLIENT_SetExitVar3ToTrue",
+        "SendLeaveGame",
+        "SetExitVar1",
+        "SetExitVar2",
+        "SetExitVar3ToTrue",
         "SendMouseMoveMessage",
-        "GFX_AddOverlayToUnit",
-        "ITEM_RemoveUninterruptableState"
+        "AddOverlayToUnit",
+        "ItemRemoveUninterruptableState"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -3076,7 +3076,7 @@
       ]
     },
     {
-      "name": "ITEM_HandleServerItemAction",
+      "name": "ItemHandleServerItemAction",
       "address": "004c51b0",
       "lines": [
         {
@@ -3086,9 +3086,9 @@
       ],
       "namespace": "D2Client::UNIT::Item",
       "calledFunctions": [
-        "ITEM_HandleServerItemAction",
-        "UNITS_FindClientSideUnit",
-        "ITEM_RemoveUninterruptableState"
+        "ItemHandleServerItemAction",
+        "UnitGetFromId",
+        "ItemRemoveUninterruptableState"
       ],
       "usedTypes": [
         "D2GSPacketSrv0x7C",

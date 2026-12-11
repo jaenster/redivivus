@@ -4,7 +4,7 @@
   "file": "Source/D2Client/Skills/SkillsBar.cpp",
   "functions": [
     {
-      "name": "Skills_CltStFunc_CheckTargetCorpseForRevive",
+      "name": "CltStFuncCheckTargetCorpseForRevive",
       "address": "004c7c90",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsBar",
       "calledFunctions": [
-        "Skills_CltStFunc_CheckTargetCorpseForRevive",
+        "CltStFuncCheckTargetCorpseForRevive",
         "GetConfirmedTargetUnit",
         "IsCorpseValidForRevive"
       ],
@@ -41,7 +41,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_Bar_BloodParticlesOnTarget",
+      "name": "CltDoFuncBarBloodParticlesOnTarget",
       "address": "004c7cb0",
       "lines": [
         {
@@ -51,9 +51,9 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsBar",
       "calledFunctions": [
-        "Skills_CltDoFunc_Bar_BloodParticlesOnTarget",
+        "CltDoFuncBarBloodParticlesOnTarget",
         "GetConfirmedTargetUnit",
-        "MONSTER_SpawnBloodParticles"
+        "SpawnBloodParticles"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -77,7 +77,7 @@
       ]
     },
     {
-      "name": "Skills_CltStFunc_AllocStatListByCltCalc",
+      "name": "CltStFuncAllocStatListByCltCalc",
       "address": "004c7cf0",
       "lines": [
         {
@@ -87,9 +87,9 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsBar",
       "calledFunctions": [
-        "Skills_CltStFunc_AllocStatListByCltCalc",
+        "CltStFuncAllocStatListByCltCalc",
         "D2GetSkillCalc",
-        "SKILLS_CltAllocStatListForSkill"
+        "CltAllocStatListForSkill"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -113,7 +113,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_Bar_DoubleSwing_Sound",
+      "name": "CltDoFuncBarDoubleSwingSound",
       "address": "004c7d50",
       "lines": [
         {
@@ -123,11 +123,11 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsBar",
       "calledFunctions": [
-        "SKILL_FindClosestTargetWithStats",
-        "Skills_CltDoFunc_Bar_DoubleSwing_Sound",
+        "FindClosestTargetWithStats",
+        "CltDoFuncBarDoubleSwingSound",
         "GetHitClassForPlayerOrMonster",
-        "UNITSND_GetSkillCastSound",
-        "SOUND_PlaySound",
+        "GetSkillCastSound",
+        "SoundPlaySound",
         "GetConfirmedTargetUnit",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
@@ -157,7 +157,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_Bar_ThrowItem",
+      "name": "CltDoFuncBarThrowItem",
       "address": "004c7e10",
       "lines": [
         {
@@ -167,14 +167,14 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsBar",
       "calledFunctions": [
-        "Skills_CltDoFunc_Bar_ThrowItem",
+        "CltDoFuncBarThrowItem",
         "GetWeaponBySkill",
         "GetTxtItemTypesThrowable",
         "UnitGetStatValueUnchecked",
         "GetItemsTxtMissileType",
         "ITEMSIsA",
-        "MakeMissileAtSkillTarget",
-        "MISSILE_CreateFromUnitWithOffset"
+        "CreateMissileAtSkillTarget",
+        "CreateFromUnitWithOffset"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -201,7 +201,7 @@
       ]
     },
     {
-      "name": "Skills_CltStFunc_CheckTargetIsSelectableCorpse",
+      "name": "CltStFuncCheckTargetIsSelectableCorpse",
       "address": "004c7ee0",
       "lines": [
         {
@@ -211,7 +211,7 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsBar",
       "calledFunctions": [
-        "Skills_CltStFunc_CheckTargetIsSelectableCorpse",
+        "CltStFuncCheckTargetIsSelectableCorpse",
         "GetConfirmedTargetUnit",
         "IsSelectableCorpse"
       ],
@@ -237,7 +237,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_Bar_SoftMonster_BloodParticles",
+      "name": "CltDoFuncBarSoftMonsterBloodParticles",
       "address": "004c7f00",
       "lines": [
         {
@@ -247,10 +247,10 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsBar",
       "calledFunctions": [
-        "Skills_CltDoFunc_Bar_SoftMonster_BloodParticles",
+        "CltDoFuncBarSoftMonsterBloodParticles",
         "GetConfirmedTargetUnit",
         "IsSoftMonster",
-        "MONSTER_SpawnBloodParticles"
+        "SpawnBloodParticles"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -274,7 +274,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_Bar_GrimWard",
+      "name": "CltDoFuncBarGrimWard",
       "address": "004c7f50",
       "lines": [
         {
@@ -284,7 +284,7 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsBar",
       "calledFunctions": [
-        "Skills_CltDoFunc_Bar_GrimWard",
+        "CltDoFuncBarGrimWard",
         "GetConfirmedTargetUnit",
         "IsSoftMonster",
         "GetXPosFromDynamicPathUnit",
@@ -294,7 +294,7 @@
         "GetFreeCoordinatesWithNeighboorRooms",
         "MonStatsGetMonStats2",
         "memset",
-        "MakeMissile"
+        "CreateMissile"
       ],
       "usedTypes": [
         "D2MonStats2Txt",
@@ -324,7 +324,7 @@
       ]
     },
     {
-      "name": "SKILL_ValidateTeleportDestination",
+      "name": "sCheckTeleportDestination",
       "address": "004c80d0",
       "lines": [
         {
@@ -334,7 +334,7 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsBar",
       "calledFunctions": [
-        "SKILL_ValidateTeleportDestination",
+        "sCheckTeleportDestination",
         "GetXPos",
         "GetYPos",
         "D2GetSkillCalc",
@@ -346,7 +346,7 @@
         "GetUnitCollisionPattern",
         "CheckCollisionBlockPlayerType",
         "HasLineOfSight",
-        "UNITSND_PlayPlayerSound"
+        "PlayPlayerSound"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -385,7 +385,7 @@
       ]
     },
     {
-      "name": "SKILL_CanUseAtLocation",
+      "name": "sCanUseAtLocation",
       "address": "004c8350",
       "lines": [
         {
@@ -395,7 +395,7 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsBar",
       "calledFunctions": [
-        "SKILL_CanUseAtLocation",
+        "sCanUseAtLocation",
         "UnitGetRoom",
         "DungeonFindRoomGame",
         "DrlgRoomIsRoomInTown"
@@ -428,7 +428,7 @@
       ]
     },
     {
-      "name": "Skills_CltStFunc_SetupLeapTeleportDest",
+      "name": "CltStFuncInitLeapTeleportDest",
       "address": "004c83c0",
       "lines": [
         {
@@ -438,15 +438,15 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsBar",
       "calledFunctions": [
-        "Skills_CltStFunc_SetupLeapTeleportDest",
+        "CltStFuncInitLeapTeleportDest",
         "GetCurrentSkill",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "StatsGetState",
         "GetSkillId",
         "GetFlags",
         "GetCooordinates",
-        "SKILL_CanUseAtLocation",
-        "SKILL_ValidateTeleportDestination",
+        "sCanUseAtLocation",
+        "sCheckTeleportDestination",
         "GetConfirmedTargetUnit",
         "SetParam4",
         "GetXPosFromDynamicPathUnit",
@@ -461,7 +461,7 @@
         "SetParam2",
         "SetParam3",
         "SetFlags",
-        "SKILL_CreateActiveSkillStatList"
+        "CreateActiveSkillStatList"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -490,7 +490,7 @@
       ]
     },
     {
-      "name": "SKILL_SetupLeapPath",
+      "name": "InitLeapPath",
       "address": "004c85b0",
       "lines": [
         {
@@ -500,7 +500,7 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsBar",
       "calledFunctions": [
-        "SKILL_SetupLeapPath",
+        "InitLeapPath",
         "GetParam1",
         "GetParam2",
         "SetFlags",
@@ -535,7 +535,7 @@
       ]
     },
     {
-      "name": "SKILL_CreateLeapArcParticle",
+      "name": "CreateLeapArcParticle",
       "address": "004c8670",
       "lines": [
         {
@@ -545,14 +545,14 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsBar",
       "calledFunctions": [
-        "SKILL_CreateLeapArcParticle",
+        "CreateLeapArcParticle",
         "GetParam1",
         "GetParam2",
         "GetVelocity",
         "GetDistanceToXY",
         "AllocParticle",
-        "PARTICLE_SetVelocityOffset",
-        "PARTICLE_InitProjectile"
+        "SetVelocityOffset",
+        "InitProjectile"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -574,7 +574,7 @@
       ]
     },
     {
-      "name": "CLIENT_UpdateSkillMissilePosition",
+      "name": "sUpdateSkillMissilePosition",
       "address": "004c8750",
       "lines": [
         {
@@ -584,10 +584,10 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsBar",
       "calledFunctions": [
-        "CLIENT_UpdateSkillMissilePosition",
+        "sUpdateSkillMissilePosition",
         "GetParam3",
         "GetParam4",
-        "UNITS_FindClientSideUnit",
+        "UnitGetFromId",
         "SetFlags",
         "SetSequenceFrame",
         "SetOrClearFlag0x2000",
@@ -633,7 +633,7 @@
       ]
     },
     {
-      "name": "PATH_ResetCollisionOnLanding",
+      "name": "sPathResetCollisionOnLanding",
       "address": "004c8890",
       "lines": [
         {
@@ -643,7 +643,7 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsBar",
       "calledFunctions": [
-        "PATH_ResetCollisionOnLanding",
+        "sPathResetCollisionOnLanding",
         "UnitGetRoom",
         "GetUnitCollisionPattern",
         "RemoveCollisionType",
@@ -678,7 +678,7 @@
       ]
     },
     {
-      "name": "CLIENT_PlaySkillSound",
+      "name": "sPlaySkillSound",
       "address": "004c8970",
       "lines": [
         {
@@ -688,16 +688,16 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsBar",
       "calledFunctions": [
-        "CLIENT_PlaySkillSound",
+        "sPlaySkillSound",
         "GetParam1",
         "GetParam2",
-        "PARTICLE_GetPosZShifted",
-        "PATH_ResetCollisionOnLanding",
+        "GetPosZShifted",
+        "sPathResetCollisionOnLanding",
         "SetPosVectorShifted",
-        "GFX_AddOverlayToUnit",
-        "UNITSND_GetFootstepSound",
-        "SOUND_PlaySound",
-        "CLIENT_UpdateSkillMissilePosition",
+        "AddOverlayToUnit",
+        "GetFootstepSound",
+        "SoundPlaySound",
+        "sUpdateSkillMissilePosition",
         "GetXPos",
         "GetYPos",
         "SetSequenceFrame",
@@ -728,7 +728,7 @@
       ]
     },
     {
-      "name": "SKILL_HandleTeleportLanding",
+      "name": "HandleTeleportLanding",
       "address": "004c8b80",
       "lines": [
         {
@@ -738,7 +738,7 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsBar",
       "calledFunctions": [
-        "SKILL_HandleTeleportLanding",
+        "HandleTeleportLanding",
         "GetCollisionType",
         "GetCurrentSkill",
         "GetXPos",
@@ -748,8 +748,8 @@
         "GetUnitCollisionPattern",
         "UnitGetRoom",
         "RemoveCollisionType",
-        "CLIENT_TeleportUnitToPosition",
-        "PATH_ResetCollisionOnLanding"
+        "TeleportUnitToPosition",
+        "sPathResetCollisionOnLanding"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -769,7 +769,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_Bar_Leap_ArcParticle",
+      "name": "CltDoFuncBarLeapArcParticle",
       "address": "004c8c60",
       "lines": [
         {
@@ -780,15 +780,15 @@
       "namespace": "D2Client::SKILLS::SkillsBar",
       "calledFunctions": [
         "SetFlags",
-        "Skills_CltDoFunc_Bar_Leap_ArcParticle",
+        "CltDoFuncBarLeapArcParticle",
         "GetSkillByEnum",
         "GetFlags",
-        "CLIENT_PlaySkillSound",
-        "SKILL_SetupLeapPath",
-        "SKILL_CreateLeapArcParticle",
+        "sPlaySkillSound",
+        "InitLeapPath",
+        "CreateLeapArcParticle",
         "GetYPos",
         "GetXPos",
-        "PATH_ResetCollisionOnLanding"
+        "sPathResetCollisionOnLanding"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -815,7 +815,7 @@
       ]
     },
     {
-      "name": "Skills_CltStFunc_FindTeleportPositionForTarget",
+      "name": "CltStFuncFindTeleportPositionForTarget",
       "address": "004c8d90",
       "lines": [
         {
@@ -825,17 +825,17 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsBar",
       "calledFunctions": [
-        "Skills_CltStFunc_FindTeleportPositionForTarget",
+        "CltStFuncFindTeleportPositionForTarget",
         "GetSkillByEnum",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "StatsGetState",
         "GetSkillId",
         "GetFlags",
         "GetConfirmedTargetUnit",
         "FindTeleportPosition",
         "IsInMeleeRange",
-        "CLIENT_HandleUnitMessage0x16",
-        "UNITSND_PlayPlayerSound",
+        "HandleUnitMessage0x16",
+        "PlayPlayerSound",
         "UnitGetRoom",
         "GetUnitCollisionPattern",
         "AddCollisionType",
@@ -844,7 +844,7 @@
         "SetParam3",
         "SetParam4",
         "SetFlags",
-        "SKILL_CreateActiveSkillStatList"
+        "CreateActiveSkillStatList"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -872,7 +872,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_Bar_LeapAttack_ArcParticle",
+      "name": "CltDoFuncBarLeapAttackArcParticle",
       "address": "004c8ed0",
       "lines": [
         {
@@ -882,25 +882,25 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsBar",
       "calledFunctions": [
-        "Skills_CltDoFunc_Bar_LeapAttack_ArcParticle",
+        "CltDoFuncBarLeapAttackArcParticle",
         "GetSkillByEnum",
         "GetFlags",
-        "CLIENT_PlaySkillSound",
+        "sPlaySkillSound",
         "GetParam3",
         "GetParam4",
-        "UNITS_FindClientSideUnit",
-        "SKILL_FindClosestTargetWithStats",
+        "UnitGetFromId",
+        "FindClosestTargetWithStats",
         "SetTargetUnitForDynamicUnit",
         "FaceTarget",
         "GetHitClassForPlayerOrMonster",
-        "UNITSND_GetSkillCastSound",
-        "SOUND_PlaySound",
+        "GetSkillCastSound",
+        "SoundPlaySound",
         "SetFlags",
-        "SKILL_SetupLeapPath",
-        "SKILL_CreateLeapArcParticle",
+        "InitLeapPath",
+        "CreateLeapArcParticle",
         "GetYPos",
         "GetXPos",
-        "PATH_ResetCollisionOnLanding"
+        "sPathResetCollisionOnLanding"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -928,7 +928,7 @@
       ]
     },
     {
-      "name": "SKILL_DrawUnitAtRotatedAngle",
+      "name": "DrawUnitAtRotatedAngle",
       "address": "004c9060",
       "lines": [
         {
@@ -938,7 +938,7 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsBar",
       "calledFunctions": [
-        "SKILL_DrawUnitAtRotatedAngle",
+        "DrawUnitAtRotatedAngle",
         "GetDirection",
         "SetDirectionAndNewDirection",
         "IsPerspectiveActive",
@@ -949,7 +949,7 @@
         "PerspecitveScalePosition",
         "DrawGetWorldOffsetX",
         "DrawGetWorldOffsetY",
-        "DRAW_WORLD_Unit_1"
+        "DrawWorldUnit1"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -976,7 +976,7 @@
       ]
     },
     {
-      "name": "Skills_CltStFunc_CalcWhirlwindDestViaPathfind",
+      "name": "CltStFuncCalcWhirlwindDestViaPathfind",
       "address": "004c9120",
       "lines": [
         {
@@ -986,16 +986,16 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsBar",
       "calledFunctions": [
-        "Skills_CltStFunc_CalcWhirlwindDestViaPathfind",
+        "CltStFuncCalcWhirlwindDestViaPathfind",
         "GetSkillByEnum",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "GetSkillId",
         "GetFlags",
         "StatsGetState",
         "GetCooordinates",
         "GetConfirmedTargetUnit",
         "IsInMeleeRange",
-        "CLIENT_HandleUnitMessage0x16",
+        "HandleUnitMessage0x16",
         "SetMoveTestCollisionMask",
         "SetPathType",
         "CalcPath",
@@ -1009,7 +1009,7 @@
         "SetFlags",
         "SetParam1",
         "SetParam2",
-        "SKILL_CreateActiveSkillStatList"
+        "CreateActiveSkillStatList"
       ],
       "usedTypes": [
         "D2CharStatsTxt",
@@ -1040,7 +1040,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_Bar_Whirlwind_EndCollision",
+      "name": "CltDoFuncBarWhirlwindEndCollision",
       "address": "004c9320",
       "lines": [
         {
@@ -1050,7 +1050,7 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsBar",
       "calledFunctions": [
-        "Skills_CltDoFunc_Bar_Whirlwind_EndCollision",
+        "CltDoFuncBarWhirlwindEndCollision",
         "GetSkillByEnum",
         "GetParam1",
         "GetParam2",
@@ -1061,8 +1061,8 @@
         "ChangeCollisionType",
         "SetMoveTestCollisionMask",
         "SetFlags",
-        "UNITSND_GetMissileSound",
-        "SOUND_StopById",
+        "GetMissileSound",
+        "StopById",
         "SetSequenceFrame"
       ],
       "usedTypes": [
@@ -1092,7 +1092,7 @@
       ]
     },
     {
-      "name": "SKILL_StopAndClearSound",
+      "name": "StopAndClearSound",
       "address": "004c9420",
       "lines": [
         {
@@ -1102,12 +1102,12 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsBar",
       "calledFunctions": [
-        "SKILL_StopAndClearSound",
+        "StopAndClearSound",
         "GetSkillByEnum",
         "GetFlags",
         "SetFlags",
-        "UNITSND_GetMissileSound",
-        "SOUND_StopById"
+        "GetMissileSound",
+        "StopById"
       ],
       "usedTypes": [
         "D2SkillStrc",

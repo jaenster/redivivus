@@ -116,46 +116,46 @@ namespace D2Client::Engine::GfxUtil {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
-uint8_t __fastcall GFXUTIL_GetCompositePaletteIndex(struct D2UnitStrc * pUnit, uint8_t byComponent);
-void __stdcall InitializeModeTokens();
+uint8_t __fastcall GetCompositePaletteIndex(struct D2UnitStrc * pUnit, uint8_t byComponent);
+void __stdcall InitModeTokens();
 // @sourcefile .\ENGINE\GfxUtil.cpp
 void __fastcall AllocGfxUtil(void * * ppListHead, uint32_t dwParam, uint32_t dwValue1, uint32_t dwValue2, int * pnNodeCount, int * pnBytesAllocated);
-struct D2GfxUtilNodeStrc * __fastcall GFXUTIL_FindGfxNodeByTypeAndId(struct D2GfxUtilNodeStrc * pNode, int32_t nType, int32_t nId);
+struct D2GfxUtilNodeStrc * __fastcall FindGfxNodeByTypeAndId(struct D2GfxUtilNodeStrc * pNode, int32_t nType, int32_t nId);
 // @sourcefile .\ENGINE\GfxUtil.cpp
-void __fastcall GFXUTIL_FreeGfxNodeList(struct D2GfxUtilNodeStrc * * ppListHead, int * pnBytesAllocated);
+void __fastcall FreeGfxNodeList(struct D2GfxUtilNodeStrc * * ppListHead, int * pnBytesAllocated);
 // NOTE: Register param types inferred (medium confidence): pUnitStrc (ECX): D2UnitStrc *, eUnitType (EDX): eD2UnitType
-int32_t __fastcall GFXUTIL_GetUnitToken(struct D2UnitStrc * pUnitStrc, eD2UnitType eUnitType, int nId);
+int32_t __fastcall GetUnitToken(struct D2UnitStrc * pUnitStrc, eD2UnitType eUnitType, int nId);
 // Register params: pUnitStrc (ECX): D2UnitStrc *, pnMode (EDX): uint32_t *
-void __fastcall GFXUTIL_NormalizeItemMode(struct D2UnitStrc * pUnitStrc, uint32_t * pnMode);
+void __fastcall NormalizeItemMode(struct D2UnitStrc * pUnitStrc, uint32_t * pnMode);
 // NOTE: Register param types inferred (medium confidence): pUnitStrc (ECX): D2UnitStrc *, pInventory (EDX): D2InventoryStrc *
-void __fastcall GFXUTIL_GetArmorAppearanceFromTorso(struct D2UnitStrc * pUnitStrc, struct D2InventoryStrc * pInventory, BOOL bCheckBroken, uint8_t * pOutAppearance);
-uint32_t __fastcall GFXUTIL_IsDC6BlockOnScreen(struct DC6Block * pDC6Block, int32_t nDrawX, int32_t nScreenY, BOOL bFlipped);
+void __fastcall GetArmorAppearanceFromTorso(struct D2UnitStrc * pUnitStrc, struct D2InventoryStrc * pInventory, BOOL bCheckBroken, uint8_t * pOutAppearance);
+uint32_t __fastcall IsDC6BlockOnScreen(struct DC6Block * pDC6Block, int32_t nDrawX, int32_t nScreenY, BOOL bFlipped);
 // Returns 1 if the unit supports animation mode nMode (0–15), 0 otherwise. Accounts for shape-shift/transform GFX overrides via GetStateTransformGfx. For players, always accepts modes 0–4, 8, 9. For monsters, checks the MonStats2 bitmask (HD/TR/LG/RA/LA/RH/LH/SH flags). For objects, checks ObjectsTxt->Mode[nMode+0x12]. Items accept mode 1 only.
 // @sourcefile .\ENGINE\GfxUtil.cpp
-BOOL __fastcall GFXUTIL_UnitHasAnimMode(struct D2UnitStrc * pUnit, uint32_t nMode);
-void * __fastcall GFXUTIL_Identity(void * pData);
-uint32_t __fastcall GFXUTIL_GetCofFrameCount(uint8_t * pbCof, uint32_t nComponent);
-uint32_t __fastcall GFXUTIL_GetCofAnimSpeed(uint8_t * pbCof, uint32_t nComponent);
-uint32_t __fastcall GFXUTIL_GetCofDirection(uint8_t * pbCof, uint32_t nComponent);
-uint8_t * __fastcall GFXUTIL_GetCofLayerData(uint8_t * pbCof, int32_t nDirection, int32_t nLayerOffset);
-uint32_t __fastcall GFXUTIL_GetCofDrawOrder(uint8_t * pbCof, uint32_t nComponent);
-int __fastcall GFXUTIL_IsValidUnitType(struct D2UnitStrc * pUnit);
-uint8_t __fastcall GFXUTIL_GetGfxInfoComponent(struct D2UnitStrc * pUnit, int32_t nComponent);
-void __fastcall GFXUTIL_SetGfxInfoComponent(struct D2UnitStrc * pUnit, int32_t nComponentIndex, uint8_t byComponentVal);
-void __fastcall GFXUTIL_CalcDirectionAndFrame(struct D2UnitStrc * pUnit, int32_t nAnimDir, int32_t nTypeId, int32_t nCofComponent, uint32_t * pnDirection, uint32_t * pnFrameHandler, int * pnNumDirections, uint32_t nNumDirs, int32_t nAnimMode);
+BOOL __fastcall UnitHasAnimMode(struct D2UnitStrc * pUnit, uint32_t nMode);
+void * __fastcall Identity(void * pData);
+uint32_t __fastcall GetCofFrameCount(uint8_t * pbCof, uint32_t nComponent);
+uint32_t __fastcall GetCofAnimSpeed(uint8_t * pbCof, uint32_t nComponent);
+uint32_t __fastcall GetCofDirection(uint8_t * pbCof, uint32_t nComponent);
+uint8_t * __fastcall GetCofLayerData(uint8_t * pbCof, int32_t nDirection, int32_t nLayerOffset);
+uint32_t __fastcall GetCofDrawOrder(uint8_t * pbCof, uint32_t nComponent);
+int __fastcall IsValidUnitType(struct D2UnitStrc * pUnit);
+uint8_t __fastcall GetGfxInfoComponent(struct D2UnitStrc * pUnit, int32_t nComponent);
+void __fastcall SetGfxInfoComponent(struct D2UnitStrc * pUnit, int32_t nComponentIndex, uint8_t byComponentVal);
+void __fastcall CalcDirectionAndFrame(struct D2UnitStrc * pUnit, int32_t nAnimDir, int32_t nTypeId, int32_t nCofComponent, uint32_t * pnDirection, uint32_t * pnFrameHandler, int * pnNumDirections, uint32_t nNumDirs, int32_t nAnimMode);
 // @sourcefile .\ENGINE\GfxUtil.cpp
-BOOL __fastcall GFXUTIL_GetEtherealTransparency(struct D2UnitStrc * pUnit, int32_t nComponent, uint32_t * pOutTransTable, uint32_t nItemClassId);
+BOOL __fastcall GetEtherealTransparency(struct D2UnitStrc * pUnit, int32_t nComponent, uint32_t * pOutTransTable, uint32_t nItemClassId);
 // @sourcefile .\ENGINE\GfxUtil.cpp
-uint8_t * __fastcall GFXUTIL_GetItemColorForBodyLoc(struct D2UnitStrc * pUnit, int32_t nBodyLoc, uint8_t * pDefaultColor);
-uint32_t __fastcall GFXUTIL_GetUnitCofDirectionOnScreen(struct D2UnitStrc * pUnit, uint32_t nUnitDirection);
-int32_t __fastcall DC6_AssignParams(struct D2GfxDataStrc * pGfxData, struct D2UnitStrc * pUnit, struct DC6 * pDC6, int32_t nDirection, int32_t nFrameNumber, int * pnOutItemClassId, uint8_t nComponentType, int32_t nMode);
-int32_t __fastcall GFXUTIL_InitAndBuildMonsterCofParams(struct D2GfxDataStrc * pGfxData, int32_t nDirection, int32_t nFrameNumber, uint8_t nComponentType, int32_t nAnimMode, int32_t nWeaponClass, struct D2CofTextureCacheEntryStrc * pCofFile, short * pComponentTable, struct D2MonStatsTxt * pMonStatsTxt, int32_t nComponentRow);
-int32_t __fastcall GFXUTIL_CalcMaxSpriteHeight(struct D2UnitStrc * pUnit, uint8_t * pbyLayerCount, uint8_t * pLayerArray, int * pOutMaxY, int32_t nPaletteShift, uint32_t nFrame);
-int32_t __fastcall GFXUTIL_GetOverlayFrameDelay(struct D2UnitStrc * pUnit, struct D2GfxUnknown_0xa8 * pOverlayEntry);
-void __fastcall GFXUTIL_GetOverlayDimensions(struct D2UnitStrc * pUnit, int nPaletteShift, uint32_t nAnimMode, uint32_t * pOutWidth, uint32_t * pOutHeight);
-uint32_t __fastcall GFXUTIL_IsUnitSpriteOnScreen(struct D2UnitStrc * pUnit, int32_t nWorldX, int32_t nWorldY);
-void * __fastcall GFXUTIL_Identity_Unref_005641e0(void * pData);
-void * __fastcall GFXUTIL_Identity_Unref_006c40c0(void * pData);
+uint8_t * __fastcall GetItemColorForBodyLoc(struct D2UnitStrc * pUnit, int32_t nBodyLoc, uint8_t * pDefaultColor);
+uint32_t __fastcall GetUnitCofDirectionOnScreen(struct D2UnitStrc * pUnit, uint32_t nUnitDirection);
+int32_t __fastcall DC6AssignParams(struct D2GfxDataStrc * pGfxData, struct D2UnitStrc * pUnit, struct DC6 * pDC6, int32_t nDirection, int32_t nFrameNumber, int * pnOutItemClassId, uint8_t nComponentType, int32_t nMode);
+int32_t __fastcall InitAndBuildMonsterCofParams(struct D2GfxDataStrc * pGfxData, int32_t nDirection, int32_t nFrameNumber, uint8_t nComponentType, int32_t nAnimMode, int32_t nWeaponClass, struct D2CofTextureCacheEntryStrc * pCofFile, short * pComponentTable, struct D2MonStatsTxt * pMonStatsTxt, int32_t nComponentRow);
+int32_t __fastcall CalcMaxSpriteHeight(struct D2UnitStrc * pUnit, uint8_t * pbyLayerCount, uint8_t * pLayerArray, int * pOutMaxY, int32_t nPaletteShift, uint32_t nFrame);
+int32_t __fastcall GetOverlayFrameDelay(struct D2UnitStrc * pUnit, struct D2GfxUnknown_0xa8 * pOverlayEntry);
+void __fastcall GetOverlayDimensions(struct D2UnitStrc * pUnit, int nPaletteShift, uint32_t nAnimMode, uint32_t * pOutWidth, uint32_t * pOutHeight);
+uint32_t __fastcall IsUnitSpriteOnScreen(struct D2UnitStrc * pUnit, int32_t nWorldX, int32_t nWorldY);
+void * __fastcall Identity2(void * pData);
+void * __fastcall Identity3(void * pData);
 #endif // D2_MODULE_D2Client
 // 10 internal functions (defined in .cpp)
 

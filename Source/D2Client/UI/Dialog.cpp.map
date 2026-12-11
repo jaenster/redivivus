@@ -33,7 +33,7 @@
       "namespace": "D2Client::UI::Dialog",
       "calledFunctions": [
         "sScrollNpcMenuList",
-        "SOUND_PlaySound"
+        "SoundPlaySound"
       ],
       "usedTypes": [
         "D2DialogStrc",
@@ -112,7 +112,7 @@
         "UnrecoverableInternalErrorHalt",
         "exit",
         "sHandleMouseUpEvent",
-        "SOUND_PlaySound"
+        "SoundPlaySound"
       ],
       "usedTypes": [
         "D2DialogStrc",
@@ -610,7 +610,7 @@
       "calledFunctions": [
         "ShutdownSystem",
         "GetHwnd",
-        "MESSAGE_UnregisterEventHandlerBatch",
+        "UnregisterEventHandlerBatch",
         "FreeClientMemory"
       ],
       "usedTypes": [
@@ -720,18 +720,18 @@
         "AllocDialogStrcWithBackground",
         "RegisterAutoMapEventHandlers",
         "SetInventoryActive",
-        "UI_ResetInputState",
+        "UIResetInputState",
         "AllocClientMemory",
         "memset",
         "GetTickCount",
         "sprintf",
-        "IMAGE_LoadDC6Ex",
+        "ImageLoadDC6Ex",
         "CELCMP_GetDC6BlockFromGfxData",
         "GetDC6Width",
         "GetDC6Height",
         "RegisterHandler",
         "GetHwnd",
-        "MESSAGE_RegisterEventHandlerBatch",
+        "RegisterEventHandlerBatch",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -786,13 +786,13 @@
         "AllocDialogStrc",
         "RegisterAutoMapEventHandlers",
         "SetInventoryActive",
-        "UI_ResetInputState",
+        "UIResetInputState",
         "AllocClientMemory",
         "memset",
         "GetTickCount",
         "RegisterHandler",
         "GetHwnd",
-        "MESSAGE_RegisterEventHandlerBatch",
+        "RegisterEventHandlerBatch",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -864,11 +864,11 @@
         "FreeDialogStrc",
         "RegisterAutoMapEventHandlers",
         "GetHwnd",
-        "MESSAGE_UnregisterEventHandlerBatch",
+        "UnregisterEventHandlerBatch",
         "SetInventoryActive",
-        "SELECT_SetExclusionRect",
+        "SetExclusionRect",
         "FreeClientMemory",
-        "DC6_FreeAndDelete",
+        "DC6FreeAndDelete",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -899,7 +899,7 @@
       "calledFunctions": [
         "DrawBackground",
         "memset",
-        "D2GFX_DrawSolidRectExBySize",
+        "DrawSolidRectExBySize",
         "DrawDirectRectFrame",
         "DrawImage",
         "SetAndReturnLastFont",
@@ -1164,7 +1164,7 @@
         "strncpy",
         "sCenterStringLine",
         "RecalculateLayout",
-        "SELECT_SetExclusionRect",
+        "SetExclusionRect",
         "SetSelectedLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",

@@ -16,12 +16,12 @@
       "calledFunctions": [
         "ToggleRunMode",
         "SetRunKeyDown",
-        "GetPlayerUnit_UI",
-        "GAMEDATA_GetExitFlag3",
+        "GetPlayerUnitUI",
+        "GetExitFlag3",
         "IsPlayerDead",
         "StatsGetCurrentStat",
-        "UNITMODE_SetAnimMode",
-        "NET_D2GS_CLIENT_Send_CMD"
+        "SetAnimMode",
+        "D2GSSendCmd"
       ],
       "usedTypes": [
         "uint32_t"
@@ -57,7 +57,7 @@
       "namespace": "D2Client::UI::CmdTbl",
       "calledFunctions": [
         "SetClickModifier",
-        "GAMEDATA_SetClickModifier"
+        "SetClickModifier"
       ],
       "dh": "b448ed02"
     },
@@ -97,7 +97,7 @@
       "namespace": "D2Client::UI::CmdTbl",
       "calledFunctions": [
         "CyclePrevSkill",
-        "GAMEDATA_GetExitFlag3",
+        "GetExitFlag3",
         "IsPlayerDead",
         "CycleRightHandSkills"
       ],
@@ -118,7 +118,7 @@
       "namespace": "D2Client::UI::CmdTbl",
       "calledFunctions": [
         "CycleNextSkill",
-        "GAMEDATA_GetExitFlag3",
+        "GetExitFlag3",
         "IsPlayerDead",
         "CycleRightHandSkills"
       ],
@@ -156,8 +156,8 @@
       "namespace": "D2Client::UI::CmdTbl",
       "calledFunctions": [
         "ToggleMercInventory",
-        "CLIENT_CheckExpansion",
-        "GetPlayerUnit_UI",
+        "CheckExpansion",
+        "GetPlayerUnitUI",
         "GetRosterPetGUID",
         "D2CheckExpansionGame",
         "SetUIFlag"
@@ -886,8 +886,8 @@
       "calledFunctions": [
         "ToggleKeyConfigMode",
         "GetHwnd",
-        "MESSAGE_UnregisterEventHandlerBatch",
-        "MESSAGE_RegisterEventHandlerBatch"
+        "UnregisterEventHandlerBatch",
+        "RegisterEventHandlerBatch"
       ],
       "usedTypes": [
         "int32_t"
@@ -945,7 +945,7 @@
         "InitKeyBindings",
         "LoadUserKeyBindings",
         "GetHwnd",
-        "MESSAGE_RegisterEventHandlerBatch"
+        "RegisterEventHandlerBatch"
       ],
       "usedTypes": [
         "int32_t"
@@ -965,7 +965,7 @@
       "calledFunctions": [
         "ExitKeyConfigMode",
         "GetHwnd",
-        "MESSAGE_UnregisterEventHandlerBatch"
+        "UnregisterEventHandlerBatch"
       ],
       "usedTypes": [
         "int32_t"

@@ -394,7 +394,7 @@ void TestSpatialise() {
     Run(0, 0, 0, 2, 100, 1, false);
     CheckNear(fLeft, 1.0, 1e-6, "at the listener: centred, full");
     CheckNear(fRight, 1.0, 1e-6, "at the listener: right");
-    // The game's own numbers (SOUND_CalculateUnitDirection, D2Client Sound.cpp): a unit at the
+    // The game's own numbers (sCalcUnitDirection, D2Client Sound.cpp): a unit at the
     // right edge of an 800-wide screen is x = 400/320, z = 640/320, min 2, max 100.
     Run(1.25f, 0, 2, 2, 100, 1, false);
     double fDistance = sqrt(1.25 * 1.25 + 4.0);

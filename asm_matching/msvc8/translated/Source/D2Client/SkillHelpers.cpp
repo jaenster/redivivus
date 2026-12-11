@@ -10,7 +10,7 @@
 namespace D2Client { namespace _SkillHelpers {
 
 // 1.14d mac: 000ab474
-uint16_t * __fastcall INV_SkipColorCodeSuffix(uint16_t * wszText) {
+uint16_t * __fastcall InvSkipColorCodeSuffix(uint16_t * wszText) {
     int nCharIndex;
     for (nCharIndex = D2Lang::Unicode::UNISYS::strlen(wszText); nCharIndex > 0; nCharIndex--) {
       if (wszText[nCharIndex] == L']') {
@@ -30,7 +30,7 @@ uint16_t * __fastcall INV_SkipColorCodeSuffix(uint16_t * wszText) {
 }
 
 // 1.14d mac: 000ab4ba
-void __fastcall INV_SubstituteFormatToken(uint16_t * wszText, int32_t nTokenIndex, uint16_t * wszReplacement) {
+void __fastcall InvSubstituteFormatToken(uint16_t * wszText, int32_t nTokenIndex, uint16_t * wszReplacement) {
     uint16_t wszWorkBuffer[400];
     for (int i = 0; i < (int)_countof(wszWorkBuffer); i++) {
         wszWorkBuffer[i] = L'\0';

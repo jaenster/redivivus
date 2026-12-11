@@ -265,9 +265,9 @@ void __stdcall InitializeiInventoryPages() {
     }
 
     BOOL bIsExpansion;
-    bIsExpansion = GAME::Game::CLIENT_CheckExpansion();
+    bIsExpansion = GAME::Game::CheckExpansion();
     int32_t iVar1;
-    iVar1 = D2Common::Units::GetInventoryRecordId(UNIT::Player::GetPlayerUnit_UI(), '\0', bIsExpansion);
+    iVar1 = D2Common::Units::GetInventoryRecordId(UNIT::Player::GetPlayerUnitUI(), '\0', bIsExpansion);
     D2Common::DATATBLS::TokTbls::GetInvDimensions(iVar1, nScreenMode, &pInventoryScreenCoordinates);
     D2Common::DATATBLS::TokTbls::GetGridDimensions(iVar1, nScreenMode, &pInventoryGridScreenCoordinated);
     D2Common::DATATBLS::TokTbls::GetBodyDimensions(iVar1, nScreenMode, gaPlayerBodySlotScreenCoords + 4, BODY_rArm);
@@ -311,9 +311,9 @@ void __stdcall InitializeiInventoryPages() {
     if (!gbInvNpcScreenCoordsInitialized && g_nCurrentInventoryPage) {
       bIsExpansion = npcmenu::GetInteractedUnitGuid(&nInteractedNpcGUID);
       if (bIsExpansion) {
-        pNpc = UNIT::CUnit::UNITS_FindClientSideUnit(nInteractedNpcGUID, UNIT_MONSTER);
+        pNpc = UNIT::CUnit::UnitGetFromId(nInteractedNpcGUID, UNIT_MONSTER);
         if (pNpc) {
-          bIsExpansion = GAME::Game::CLIENT_CheckExpansion();
+          bIsExpansion = GAME::Game::CheckExpansion();
           iVar1 = D2Common::Units::GetInventoryRecordId(pNpc, '\0', bIsExpansion);
           D2Common::DATATBLS::TokTbls::GetInvDimensions(iVar1, nScreenMode, &pNpcInventoryScreenCoordinates);
           D2Common::DATATBLS::TokTbls::GetGridDimensions(iVar1, nScreenMode, &pNpcInventoryGridScreenCoordinates);
@@ -339,7 +339,7 @@ static void __stdcall sDrawItemSolidBackground(D2GridScreenCoordinates * pCoords
         int nStartX = pCoords->nCellWidth * nColumn + pCoords->nPixelLeft;
         int nStartY = pCoords->nCellHeight * nRow + pCoords->nTop;
         if (nStartX >= 0 && nStartX < SpellSel::WindowSizeX && nStartY >= 0 && nStartY < ui::WindowSizeY) {
-          Engine::Gfx::D2GFX_DrawSolidRectExBySize(nStartX, nStartY, pCoords->nCellWidth, pCoords->nCellHeight, gaInvHighlightColors[nColorIndex], DRAW_VERYTRANSPARENT);
+          Engine::Gfx::DrawSolidRectExBySize(nStartX, nStartY, pCoords->nCellWidth, pCoords->nCellHeight, gaInvHighlightColors[nColorIndex], DRAW_VERYTRANSPARENT);
         }
       }
     }
@@ -357,7 +357,7 @@ static inline void sDrawBodySlotHighlight(D2InventoryEntryStrc * pSlotRect, int3
       return;
     }
 
-    Engine::Gfx::D2GFX_DrawSolidRectExBySize(nStartX, nStartY, (uint32_t)pSlotRect->nWidth, (uint32_t)pSlotRect->nHeight, (uint32_t)gaInvHighlightColors[nColorIndex], DRAW_VERYTRANSPARENT);
+    Engine::Gfx::DrawSolidRectExBySize(nStartX, nStartY, (uint32_t)pSlotRect->nWidth, (uint32_t)pSlotRect->nHeight, (uint32_t)gaInvHighlightColors[nColorIndex], DRAW_VERYTRANSPARENT);
 }
 
 BOOL __fastcall IsInInventoryScreenRange(int32_t nX, int32_t nY) {
@@ -386,7 +386,7 @@ static BOOL __stdcall sIsInTradePage2ScreenRange(int32_t nX, int32_t nY) {
 
 // 1.14d mac: 000b5bf7
 static BOOL sIsInBankPageScreenRange(int32_t nX, int32_t nY) {
-    if (GAME::Game::CLIENT_CheckExpansion()) {
+    if (GAME::Game::CheckExpansion()) {
       if (nX > pBigBankPageGridScreenCoordinates.nPixelLeft && nX <= pBigBankPageGridScreenCoordinates.nRight && nY >= pBigBankPageGridScreenCoordinates.nTop && nY <= pBigBankPageGridScreenCoordinates.nBottom) {
         return 1;
       }
@@ -401,7 +401,7 @@ static BOOL sIsInBankPageScreenRange(int32_t nX, int32_t nY) {
 }
 
 static BOOL sIsInBankPageScreenRangeOpenTop(int32_t nX, int32_t nY) {
-    if (GAME::Game::CLIENT_CheckExpansion()) {
+    if (GAME::Game::CheckExpansion()) {
       if (nX >= BigBankPageScreenCoordinates.nLeft && nX < BigBankPageScreenCoordinates.nRight && nY >= 0 && nY <= BigBankPageScreenCoordinates.nBottom) {
         return 1;
       }
@@ -1014,7 +1014,7 @@ static BOOL sIsQuestItemConsumable(D2ItemsTxt * pUnit) {
 // 1.14d mac: 000afd3b
 void __stdcall DrawInventoryContent(D2UnitStrc * pUnit) {
     InitializeiInventoryPages();
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
+    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
     D2GridScreenCoordinates* pCoords;
     switch (!pUnit ? UNIT_COUNT : UnitGetType(pUnit)) {
       case UNIT_MONSTER:
@@ -1029,7 +1029,7 @@ void __stdcall DrawInventoryContent(D2UnitStrc * pUnit) {
             pCoords = &pTradePage2GridScreenCoordinates;
             break;
           case INVPAGE_STASH:
-            pCoords = GAME::Game::CLIENT_CheckExpansion() ? &pBigBankPageGridScreenCoordinates : &pBankPageGridScreenCoordinates;
+            pCoords = GAME::Game::CheckExpansion() ? &pBigBankPageGridScreenCoordinates : &pBankPageGridScreenCoordinates;
             break;
           case INVPAGE_CUBE:
             pCoords = &pTransmogrifyBoxGridScreenCoordinates;
@@ -1048,7 +1048,7 @@ void __stdcall DrawInventoryContent(D2UnitStrc * pUnit) {
       return;
     }
 
-    int32_t nGridIndex = D2Common::Units::GetInventoryRecordId(pUnit, CurrentInventoryPage, GAME::Game::CLIENT_CheckExpansion());
+    int32_t nGridIndex = D2Common::Units::GetInventoryRecordId(pUnit, CurrentInventoryPage, GAME::Game::CheckExpansion());
     // A walk with one shared advance at next_node, except the page check, which advances on its
     // own: that is the block layout of the original. codegen-chosen: while loop with goto
     D2UnitStrc* pNode = D2Common::INVENTORY::Inventory::GetFirstItem(pInventory);
@@ -1215,7 +1215,7 @@ static void sDrawBodySlotCursorHighlight(D2InventoryStrc * pInventory) {
     char nItemWidth;
     char nItemHeight;
     D2Common::ITEMS::Items::GetItemsTxtWidthAndHeight(pCursorItem, &nItemWidth, &nItemHeight, "d:\\diablo2\\Diablo2\\Source\\D2Common/CmnItems.h", 0x6dc);
-    if (D2Common::ITEMS::Items::CheckBodyLocationFit(pCursorItem, gnInvBodySlotUnderCursor) && D2Common::ITEMS::Items::CheckEquipRequirements(pCursorItem, UNIT::Player::GetPlayerUnit_UI(), 0, nullptr, nullptr, nullptr)) {
+    if (D2Common::ITEMS::Items::CheckBodyLocationFit(pCursorItem, gnInvBodySlotUnderCursor) && D2Common::ITEMS::Items::CheckEquipRequirements(pCursorItem, UNIT::Player::GetPlayerUnitUI(), 0, nullptr, nullptr, nullptr)) {
       sDrawBodySlotHighlight(&gaPlayerBodySlotScreenCoords[gnInvBodySlotUnderCursor], 1);
     } else if (ItemCanTheseBeSocketed(pCursorItem, D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, gnInvBodySlotUnderCursor))) {
       sDrawBodySlotHighlight(&gaPlayerBodySlotScreenCoords[gnInvBodySlotUnderCursor], 1);
@@ -1232,14 +1232,14 @@ void __fastcall InitInventory() {
     int nBodyLoc;
     int nXpacOffsetX = 0;
     int nXpacOffsetY = 0;
-    if (GAME::Game::CLIENT_CheckExpansion() && gbInvExpansionTabVisible) {
+    if (GAME::Game::CheckExpansion() && gbInvExpansionTabVisible) {
       nXpacOffsetX = 4;
       nXpacOffsetY = -4;
     }
 
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
+    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
     D2InventoryStrc* pInventory = pPlayer->pInventory;
-    D2Common::Units::GetInventoryRecordId(pPlayer, 0, GAME::Game::CLIENT_CheckExpansion());
+    D2Common::Units::GetInventoryRecordId(pPlayer, 0, GAME::Game::CheckExpansion());
     InitializeiInventoryPages();
     for (nBodyLoc = 0; nBodyLoc < 11; nBodyLoc++) {
       pOtherHandItem = nullptr;
@@ -1709,7 +1709,7 @@ void __stdcall PrintfBuffer(D2UnitStrc * pUnit, uint16_t * wszText) {
 
     uint16_t* pwszSpace = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
     uint16_t* pwszNewLine = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
+    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
 
     if (D2Common::ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_MissilePotion)) {
       nMinDamage = D2Common::ITEMS::Items::GetItemsTxtMissileType(pUnit);
@@ -1906,7 +1906,7 @@ static void __stdcall sFormatBlockChanceText(uint16_t * wszText, D2ItemsTxt * pI
     int nBlockChance;
     nBlockChance = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_toblock, 0);
     D2UnitStrc* pPlayerUnit_lcl;
-    pPlayerUnit_lcl = UNIT::Player::GetPlayerUnit_UI();
+    pPlayerUnit_lcl = UNIT::Player::GetPlayerUnitUI();
     if (pPlayerUnit_lcl) {
       D2CharStatsTxt* pCharStats;
       nClassIdOrLevel = UnitGetClass(pPlayerUnit_lcl);
@@ -1979,7 +1979,7 @@ static void __stdcall sFormatDefenseRangeText(D2UnitStrc * pUnit, D2ItemsTxt * p
     int nStringId;
     if (D2Common::ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_AnyShield)) {
       nStringId = 0xd8c;
-      D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_Net();
+      D2UnitStrc* pPlayer = UNIT::Player::UnitGetControlUnit();
       D2SkillStrc* pSkill = D2Common::Skills::GetSkillByEnum(pPlayer, SKILL_HolyShield);
       if (pSkill && D2Common::DATATBLS::ItemStats::StatsGetState(pPlayer, STATE_holyshield)) {
         int nSkillLevel = D2Common::Skills::GetSkillLevel(pPlayer, pSkill, 1);
@@ -2312,7 +2312,7 @@ static void __stdcall sFormatAttackSpeedText(uint16_t * wszText, D2UnitStrc * pU
     uint16_t* pwszSpace = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
     uint16_t* pwszNewline = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
     uint16_t* pwszColon = D2Lang::StrTable::strtable::GetLocaleString(0xf9c);
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_Net();
+    D2UnitStrc* pPlayer = UNIT::Player::UnitGetControlUnit();
     int nWeaponSpeed = D2Common::ITEMS::Items::CalcWeaponAttackSpeed(pPlayer, pUnit);
     BOOL bHasFasterAttack = 0;
     if (D2Common::Stats::StatsEx::GetStatBonusFromLists(pUnit, UNITSTAT_item_fasterattackrate, 0)) {
@@ -2324,7 +2324,7 @@ static void __stdcall sFormatAttackSpeedText(uint16_t * wszText, D2UnitStrc * pU
     } else if (nWeaponSpeed < 10) {
       nSpeedClass = 1;
     } else {
-      pPlayer = UNIT::Player::GetPlayerUnit_Net();
+      pPlayer = UNIT::Player::UnitGetControlUnit();
       BOOL bIsRanged = D2Common::ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_Crossbow) || D2Common::ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_Bow);
       nSpeedClass = gnInventoryCursorX[nWeaponSpeed * 5 - 0x32 + gnInventoryCursorX[bIsRanged + (!pPlayer ? -1 : UnitGetClass(pPlayer)) * 2 + 0x5a]];
     }
@@ -2362,7 +2362,7 @@ static void __stdcall sFormatItemSpellDescText(D2UnitStrc * pItem, D2ItemsTxt * 
       return;
     }
 
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
+    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
     if (!pPlayer || pItemsTxt->wSpellDescStr == 0x1506) {
       return;
     }
@@ -2572,7 +2572,7 @@ void __stdcall LoadBodySlotImages() {
     gpInvGoldCoinImage = ui::ArchiveLoadOverlayImageUsedInGame("Panel\\goldcoinbtn");
     BOOL bExpansion = Fog::D2CheckExpansionGame();
     if (bExpansion) {
-      bExpansion = GAME::Game::CLIENT_CheckExpansion();
+      bExpansion = GAME::Game::CheckExpansion();
       if (bExpansion) {
         gpInvBodySlotImage4 = ui::ArchiveLoadOverlayImageUsedInGame("Panel\\invchar6Tab");
         gbInvExpansionTabVisible = 0;
@@ -2589,56 +2589,56 @@ void __stdcall LoadBodySlotImages() {
 // 1.14d mac: 000acd34
 void __stdcall FreeBodySlotImages() {
     if (gpInvCubeImage4) {
-      Core::Archive::DC6_FreeAndDelete(gpInvCubeImage4);
+      Core::Archive::DC6FreeAndDelete(gpInvCubeImage4);
       gpInvCubeImage4 = 0;
     }
     if (gpInvMercHelmetSlotImage) {
-      Core::Archive::DC6_FreeAndDelete(gpInvMercHelmetSlotImage);
+      Core::Archive::DC6FreeAndDelete(gpInvMercHelmetSlotImage);
       gpInvMercHelmetSlotImage = 0;
     }
     if (gpInvMercArmorSlotImage) {
-      Core::Archive::DC6_FreeAndDelete(gpInvMercArmorSlotImage);
+      Core::Archive::DC6FreeAndDelete(gpInvMercArmorSlotImage);
       gpInvMercArmorSlotImage = 0;
     }
     if (gpInvMercWeaponSlotImage1) {
-      Core::Archive::DC6_FreeAndDelete(gpInvMercWeaponSlotImage1);
+      Core::Archive::DC6FreeAndDelete(gpInvMercWeaponSlotImage1);
       gpInvMercWeaponSlotImage1 = 0;
     }
     if (gpInvMercWeaponSlotImage2) {
-      Core::Archive::DC6_FreeAndDelete(gpInvMercWeaponSlotImage2);
+      Core::Archive::DC6FreeAndDelete(gpInvMercWeaponSlotImage2);
       gpInvMercWeaponSlotImage2 = 0;
     }
     if (gpInvBodySlotImage1) {
-      Core::Archive::DC6_FreeAndDelete(gpInvBodySlotImage1);
+      Core::Archive::DC6FreeAndDelete(gpInvBodySlotImage1);
       gpInvBodySlotImage1 = 0;
     }
     if (gpInvBodySlotImage2) {
-      Core::Archive::DC6_FreeAndDelete(gpInvBodySlotImage2);
+      Core::Archive::DC6FreeAndDelete(gpInvBodySlotImage2);
       gpInvBodySlotImage2 = 0;
     }
     if (gpInvBodySlotImage3) {
-      Core::Archive::DC6_FreeAndDelete(gpInvBodySlotImage3);
+      Core::Archive::DC6FreeAndDelete(gpInvBodySlotImage3);
       gpInvBodySlotImage3 = 0;
     }
     if (gpInvGoldCoinImage) {
-      Core::Archive::DC6_FreeAndDelete(gpInvGoldCoinImage);
+      Core::Archive::DC6FreeAndDelete(gpInvGoldCoinImage);
       gpInvGoldCoinImage = 0;
     }
 
     BOOL bExpansion = Fog::D2CheckExpansionGame();
     if (bExpansion) {
-      bExpansion = GAME::Game::CLIENT_CheckExpansion();
+      bExpansion = GAME::Game::CheckExpansion();
       if (bExpansion && gpInvBodySlotImage4) {
-        Core::Archive::DC6_FreeAndDelete(gpInvBodySlotImage4);
+        Core::Archive::DC6FreeAndDelete(gpInvBodySlotImage4);
         gpInvBodySlotImage4 = 0;
       }
     }
     if (gpInvMercBodyImage) {
-      Core::Archive::DC6_FreeAndDelete(gpInvMercBodyImage);
+      Core::Archive::DC6FreeAndDelete(gpInvMercBodyImage);
       gpInvMercBodyImage = 0;
     }
     if (gpInvCubeRecipeScrollImage) {
-      Core::Archive::DC6_FreeAndDelete(gpInvCubeRecipeScrollImage);
+      Core::Archive::DC6FreeAndDelete(gpInvCubeRecipeScrollImage);
       gpInvCubeRecipeScrollImage = 0;
     }
 
@@ -2661,7 +2661,7 @@ uint8_t ToggleImageLoadFlag() {
 }
 
 int32_t __stdcall GetGoldButtonX() {
-    BOOL bExpansion = GAME::Game::CLIENT_CheckExpansion();
+    BOOL bExpansion = GAME::Game::CheckExpansion();
     if (!bExpansion) {
       return gnPanelOffsetX + 0x113;
     }
@@ -2671,7 +2671,7 @@ int32_t __stdcall GetGoldButtonX() {
 
 // 1.14d mac: 000b0624
 int32_t __stdcall GetGoldButtonY() {
-    BOOL bExpansion = GAME::Game::CLIENT_CheckExpansion();
+    BOOL bExpansion = GAME::Game::CheckExpansion();
     if (!bExpansion) {
       return gnPanelOffsetY - 0x41 + ScreenSizeY;
     }
@@ -2751,7 +2751,7 @@ static void __stdcall sCalcGridCellFromMouse(D2UnitStrc * pUnit, int32_t nMouseX
     D2Common::ITEMS::Items::GetItemsTxtWidthAndHeight(pUnit, (char*)&nItemWidth, (char*)&nItemHeight, "d:\\diablo2\\Diablo2\\Source\\D2Common/CmnItems.h", 0x6dc);
     uint32_t nOverlayWidth;
     uint32_t nOverlayHeight;
-    Engine::GfxUtil::GFXUTIL_GetOverlayDimensions(pUnit, 0, 0, &nOverlayWidth, &nOverlayHeight);
+    Engine::GfxUtil::GetOverlayDimensions(pUnit, 0, 0, &nOverlayWidth, &nOverlayHeight);
     if (!(nItemWidth % 2)) {
       nCol = (nOverlayWidth / 4 - pGridLayout->left + nMouseX) / pGridLayout->SlotPixelWidth;
     }
@@ -2784,12 +2784,12 @@ static void __stdcall sCalcGridCellFromMouse(D2UnitStrc * pUnit, int32_t nMouseX
 // 1.14d mac: 000b3c98
 int __stdcall CheckActionThrottle() {
     DWORD dwNow;
-    eD2GSGameType eGameType = GAME::Game::CLIENT_GetD2GSGameType();
+    eD2GSGameType eGameType = GAME::Game::GetD2GSGameType();
     if (eGameType != GAMETYPE_SINGLEPLAYER) {
-      eGameType = GAME::Game::CLIENT_GetD2GSGameType();
+      eGameType = GAME::Game::GetD2GSGameType();
       if (eGameType != GAMETYPE_SINGLEPLAYER_UNCAPPED) {
         int bTradeThrottled;
-        bTradeThrottled = TRADE_IsTradeThrottled();
+        bTradeThrottled = TradeIsTradeThrottled();
         if (bTradeThrottled) {
           Trade::CancelTrade();
           return 0;
@@ -2836,7 +2836,7 @@ namespace D2Client::UI::Inv {
 
 // 1.14d mac: 000b43b7
 static BOOL sIsMouseOverGoldButton(int32_t nX, int32_t nY) {
-    D2UnitStrc* pCursorItem_lcl = UNIT::Player::GetPlayerUnit_UI();
+    D2UnitStrc* pCursorItem_lcl = UNIT::Player::GetPlayerUnitUI();
     pCursorItem_lcl = D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pCursorItem_lcl->pInventory);
     if (!pCursorItem_lcl && nY >= gnPanelOffsetY - 0x57 + ScreenSizeY && nY <= gnPanelOffsetY - 0x45 + ScreenSizeY && nX >= ui::ScreenSizeX - gnPanelOffsetX - 0xed && nX <= ui::ScreenSizeX - gnPanelOffsetX - 0xd9) {
       return 1;
@@ -2895,7 +2895,7 @@ void __stdcall HandleInventoryRightClick(D2UIMouseMsgStrc * pMsg) {
     int32_t nX = (int32_t)pMsg->uLParam.sMousePos.nMouseX;
     gbInvPanelButtonPressed = 0;
     gnInvUnusedClearedOnClick = 0;
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
+    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
     D2InventoryStrc* pInventory = pPlayer->pInventory;
     BOOL nResult = Panel::CalcBeltSlotIndex(pMsg);
     if (!nResult) {
@@ -2914,7 +2914,7 @@ void __stdcall HandleInventoryRightClick(D2UIMouseMsgStrc * pMsg) {
       }
     }
 
-    GAME::Game::GAMEDATA_ClearQueuedClicks();
+    GAME::Game::ClearQueuedClicks();
     if (!(nX >= pInventoryScreenCoordinates.nLeft && nX < pInventoryScreenCoordinates.nRight && nY >= pInventoryScreenCoordinates.nTop && nY <= pInventoryScreenCoordinates.nBottom)) {
       return;
     }
@@ -2931,7 +2931,7 @@ void __stdcall HandleInventoryRightClick(D2UIMouseMsgStrc * pMsg) {
 
 // 1.14d mac: 000b592a
 static void __stdcall sUpdateItemUnderCursor(D2UnitStrc * pUnit, D2InventoryStrc * pInventory, D2UnitStrc * pCursorItem, uint32_t nMouseX, uint32_t nMouseY, uint32_t nPage, D2GridScreenCoordinates * pGridLayout) {
-    const int nRecordId = D2Common::Units::GetInventoryRecordId(pUnit, nPage, GAME::Game::CLIENT_CheckExpansion());
+    const int nRecordId = D2Common::Units::GetInventoryRecordId(pUnit, nPage, GAME::Game::CheckExpansion());
     int nCellX = (nMouseX - pGridLayout->nPixelLeft) / pGridLayout->nCellWidth;
     int nCellY = (nMouseY - pGridLayout->nTop) / pGridLayout->nCellHeight;
     if (pCursorItem) {
@@ -2940,7 +2940,7 @@ static void __stdcall sUpdateItemUnderCursor(D2UnitStrc * pUnit, D2InventoryStrc
       uint32_t nOverlayWidth;
       uint32_t nOverlayHeight;
       D2Common::ITEMS::Items::GetItemsTxtWidthAndHeight(pCursorItem, (char*)&nWidth, (char*)&nHeight, "d:\\diablo2\\Diablo2\\Source\\D2Common/CmnItems.h", 0x6dc);
-      Engine::GfxUtil::GFXUTIL_GetOverlayDimensions(pCursorItem, 0, 0, &nOverlayWidth, &nOverlayHeight);
+      Engine::GfxUtil::GetOverlayDimensions(pCursorItem, 0, 0, &nOverlayWidth, &nOverlayHeight);
       if (nWidth % 2 == 0) {
         nCellX = ((nOverlayWidth >> 2) - pGridLayout->nPixelLeft + nMouseX) / pGridLayout->nCellWidth;
       }
@@ -3058,7 +3058,7 @@ static void __stdcall sUpdateBodySlotUnderCursor(int32_t nBodyLoc, D2UnitStrc * 
 
 // 1.14d mac: 000b5338
 void __stdcall HandleMouseMove(D2UIMouseMsgStrc * pMsg) {
-    if (GAME::Game::GAMEDATA_GetExitFlag3() || UNIT::Player::IsPlayerDead()) {
+    if (GAME::Game::GetExitFlag3() || UNIT::Player::IsPlayerDead()) {
       pMsg->bHandled = 0;
       return;
     }
@@ -3069,7 +3069,7 @@ void __stdcall HandleMouseMove(D2UIMouseMsgStrc * pMsg) {
 
     const int nX = pMsg->uLParam.sMousePos.nMouseX;
     const int nY = pMsg->uLParam.sMousePos.nMouseY;
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
+    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
     InitializeiInventoryPages();
     D2InventoryStrc* pInventory = pPlayer->pInventory;
     BOOL bHandled = FALSE;
@@ -3131,7 +3131,7 @@ void __stdcall HandleMouseMove(D2UIMouseMsgStrc * pMsg) {
       if (sIsInBankPageScreenRange(nX, nY)) {
         CurrentInventoryPage = 4;
         D2UnitStrc* pCursorItem = D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pInventory);
-        if (GAME::Game::CLIENT_CheckExpansion()) {
+        if (GAME::Game::CheckExpansion()) {
           sUpdateItemUnderCursor(pPlayer, pInventory, pCursorItem, nX, nY, 4, &pBigBankPageGridScreenCoordinates);
         } else {
           sUpdateItemUnderCursor(pPlayer, pInventory, pCursorItem, nX, nY, 4, &pBankPageGridScreenCoordinates);
@@ -3187,11 +3187,11 @@ static int32_t __stdcall sClickItemRight(int32_t nMouseX, int32_t nMouseY, uint8
     uint32_t nRow;
     int nCellX;
     int nCellY;
-    int32_t nInventoryRecordId = D2Common::Units::GetInventoryRecordId(pPlayer, nPage, GAME::Game::CLIENT_CheckExpansion());
+    int32_t nInventoryRecordId = D2Common::Units::GetInventoryRecordId(pPlayer, nPage, GAME::Game::CheckExpansion());
     if (nPage == '\0') {
       nCol = (uint32_t)(nMouseX - pInventoryGridScreenCoordinated.nPixelLeft) / (uint32_t)pInventoryGridScreenCoordinated.nCellWidth;
       nRow = (uint32_t)(nMouseY - pInventoryGridScreenCoordinated.nTop) / (uint32_t)pInventoryGridScreenCoordinated.nCellHeight;
-    } else if (GAME::Game::CLIENT_CheckExpansion()) {
+    } else if (GAME::Game::CheckExpansion()) {
       nCol = (uint32_t)(nMouseX - pBigBankPageGridScreenCoordinates.nPixelLeft) / (uint32_t)pBigBankPageGridScreenCoordinates.nCellWidth;
       nRow = (uint32_t)(nMouseY - pBigBankPageGridScreenCoordinates.nTop) / (uint32_t)pBigBankPageGridScreenCoordinates.nCellHeight;
     } else {
@@ -3206,8 +3206,8 @@ static int32_t __stdcall sClickItemRight(int32_t nMouseX, int32_t nMouseY, uint8
 
     if (!D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pInventory) && D2Common::ITEMS::Items::CheckItemsTxtTransmogrify(pItem)) {
       if (!UNIT::PlayerIsUnInterruptable(pItem)) {
-        GAME::Msg::NET_D2GS_CLIENT_Send_INT(0x4c, UnitGetId(pItem));
-        UNIT::ITEM_RemoveClientSide(pItem);
+        GAME::Msg::D2GSSendInt(0x4c, UnitGetId(pItem));
+        UNIT::ItemRemoveClientSide(pItem);
         return 1;
       }
 
@@ -3240,9 +3240,9 @@ static int32_t __stdcall sClickItemRight(int32_t nMouseX, int32_t nMouseY, uint8
           gnInvCubeCloseClickState = 1;
         }
 
-        GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT_INT(0x20, UnitGetId(pItem), nPosX, nPosY);
-        UNIT::ITEM_RemoveClientSide(pItem);
-        Sound::SOUND_PlaySound(UNIT::ITEM_PlayItemUseSound(pItem), nullptr, 0, 0, 0);
+        GAME::Msg::D2GSSendIntIntInt(0x20, UnitGetId(pItem), nPosX, nPosY);
+        UNIT::ItemRemoveClientSide(pItem);
+        Sound::SoundPlaySound(UNIT::ItemPlayItemUseSound(pItem), nullptr, 0, 0, 0);
         gbInvItemUnderCursorExists = 0;
         return 1;
       }
@@ -3306,7 +3306,7 @@ void __stdcall SetShopPageFromNpc(uint8_t byPage) {
       return;
     }
 
-    D2UnitStrc* pNpc = UNIT::CUnit::UNITS_FindClientSideUnit(nNpcGuid, UNIT_MONSTER);
+    D2UnitStrc* pNpc = UNIT::CUnit::UnitGetFromId(nNpcGuid, UNIT_MONSTER);
     if (!pNpc || !pNpc->pInventory) {
       return;
     }
@@ -3352,7 +3352,7 @@ void __stdcall ResetInventoryState() {
     gnInvMouseX = 0;
     gnInvMouseY = 0;
     if (gpInvShopTabImage) {
-      Core::Archive::DC6_FreeAndDelete(gpInvShopTabImage);
+      Core::Archive::DC6FreeAndDelete(gpInvShopTabImage);
       gpInvShopTabImage = 0;
     }
 
@@ -3384,7 +3384,7 @@ static inline void __stdcall sHandleShopAction(DWORD nAction, D2UnitStrc * pTarg
       g_nCurrentInventoryPage = 5;
     }
 
-    Cursor::ITEM_SetItemOnHand(nullptr);
+    Cursor::ItemSetItemOnHand(nullptr);
 }
 
 // 1.14d mac: 000b60ae
@@ -3395,15 +3395,15 @@ D2_INLINE int __stdcall EnterShopMode() {
     gaNpcShopButtons[3].nDrawCallback = 0;
     g_nCurrentInventoryPage = 1;
     // codegen-chosen: the inventory held in its own local
-    D2InventoryStrc* pInventory = UNIT::Player::GetPlayerUnit_UI()->pInventory;
-    Cursor::ITEM_SetItemOnHand(D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pInventory));
+    D2InventoryStrc* pInventory = UNIT::Player::GetPlayerUnitUI()->pInventory;
+    Cursor::ItemSetItemOnHand(D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pInventory));
     return 1;
 }
 
 // 1.14d mac: 000b6afc
 D2_INLINE BOOL __stdcall CanReturnToShop() {
     if (g_nCurrentInventoryPage == 1 || g_nCurrentInventoryPage == 2 || g_nCurrentInventoryPage == 4 || g_nCurrentInventoryPage == 3) {
-      D2UnitStrc* pCursorItem_lcl = UNIT::Player::GetPlayerUnit_UI();
+      D2UnitStrc* pCursorItem_lcl = UNIT::Player::GetPlayerUnitUI();
       pCursorItem_lcl = D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pCursorItem_lcl->pInventory);
       if (pCursorItem_lcl) {
         return 0;
@@ -3526,7 +3526,7 @@ void __stdcall InitNpcButtonsByClass() {
       return;
     }
 
-    D2UnitStrc* pNpcUnit = UNIT::CUnit::UNITS_FindClientSideUnit(nNpcGuid, UNIT_MONSTER);
+    D2UnitStrc* pNpcUnit = UNIT::CUnit::UnitGetFromId(nNpcGuid, UNIT_MONSTER);
     if (!pNpcUnit) {
       return;
     }
@@ -3629,9 +3629,9 @@ void __fastcall DrawGold(int32_t nGoldPanelMode) {
     uint32_t nCoinFrame;
     switch (nGoldPanelMode) {
       case 0:
-        nGoldAmount = D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnit_UI(), UNITSTAT_goldbank, 0);
+        nGoldAmount = D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnitUI(), UNITSTAT_goldbank, 0);
         nTextX = gnPanelOffsetX + 0xa5;
-        if (GAME::Game::CLIENT_CheckExpansion()) {
+        if (GAME::Game::CheckExpansion()) {
           nTextY = ScreenSizeY + gnPanelOffsetY - 0x1b8;
           nCoinY = ScreenSizeY + gnPanelOffsetY - 0x1b6;
         } else {
@@ -3640,7 +3640,7 @@ void __fastcall DrawGold(int32_t nGoldPanelMode) {
         }
         nCoinX = gnPanelOffsetX + 0x49;
         nCoinFrame = gnInvStashGold != 0;
-        if (GAME::Game::CLIENT_CheckExpansion()) {
+        if (GAME::Game::CheckExpansion()) {
           if (sIsMouseInRect(gnPanelOffsetX + 0x49, ScreenSizeY + gnPanelOffsetY - 0x1b6, 0x14, 0x12)) {
             D2Win::Src::D2WinFont::TextTooltipSetAttributes(D2Lang::StrTable::strtable::GetLocaleString(0x101c), gnPanelOffsetX + 0x35, ScreenSizeY + gnPanelOffsetY - 0x1ca, 0, 0);
           }
@@ -3652,7 +3652,7 @@ void __fastcall DrawGold(int32_t nGoldPanelMode) {
         break;
 
       case 1:
-        nGoldAmount = D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnit_UI(), UNITSTAT_gold, 0);
+        nGoldAmount = D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnitUI(), UNITSTAT_gold, 0);
         nTextX = ui::ScreenSizeX - gnPanelOffsetX - 0xd4;
         nTextY = ScreenSizeY + gnPanelOffsetY - 0x48;
         nCoinY = ScreenSizeY + gnPanelOffsetY - 0x45;
@@ -3661,7 +3661,7 @@ void __fastcall DrawGold(int32_t nGoldPanelMode) {
         break;
 
       default:
-        nGoldAmount = D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnit_UI(), UNITSTAT_goldbank, 0);
+        nGoldAmount = D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnitUI(), UNITSTAT_goldbank, 0);
         nTextX = D2Win::Src::D2WinFont::DrawText0(D2Lang::StrTable::strtable::GetLocaleString(0xcf3)) + gnPanelOffsetX + 0x15;
         nTextY = ScreenSizeY + gnPanelOffsetY - 0x6a;
         nCoinX = 0;
@@ -3722,8 +3722,8 @@ void __stdcall DrawInventoryDrawShop() {
       gaNpcShopButtons[2].nDrawCallback = 0;
       gaNpcShopButtons[3].nDrawCallback = 0;
       g_nCurrentInventoryPage = 1;
-      D2InventoryStrc* pInventory = UNIT::Player::GetPlayerUnit_UI()->pInventory;
-      Cursor::ITEM_SetItemOnHand(D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pInventory));
+      D2InventoryStrc* pInventory = UNIT::Player::GetPlayerUnitUI()->pInventory;
+      Cursor::ItemSetItemOnHand(D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pInventory));
       DrawShopRelated = 0;
     }
 
@@ -3742,7 +3742,7 @@ void __stdcall DrawInventoryDrawShop() {
 
     int32_t nNpcGuid;
     if (npcmenu::GetInteractedUnitGuid(&nNpcGuid)) {
-      D2UnitStrc* pNpc = UNIT::CUnit::UNITS_FindClientSideUnit(nNpcGuid, UNIT_MONSTER);
+      D2UnitStrc* pNpc = UNIT::CUnit::UnitGetFromId(nNpcGuid, UNIT_MONSTER);
       if (pNpc) {
         DrawInventoryContent(pNpc);
       }
@@ -3811,7 +3811,7 @@ void __stdcall DrawNpcButtonTooltip() {
     if (gaNpcShopButtons[nButtonIdx].wStringId == 0x276f) {
       D2UnitStrc* pUnit;
       Fog::File::CONTAINER_InitializeBuffer(wszTooltipText, 2, 0x100, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
-      pUnit = UNIT::Player::GetPlayerUnit_UI();
+      pUnit = UNIT::Player::GetPlayerUnitUI();
       pNpcUnit = npcmenu::GetInteractedUnit();
       if (pUnit && pNpcUnit) {
         nNpcTypeId = UnitGetClass(pNpcUnit);
@@ -3845,9 +3845,9 @@ void __stdcall HandleShopEscapeKey(D2UIMouseMsgStrc * pMsg) {
     }
 
     gbInvNpcScreenCoordsInitialized = 0;
-    D2UnitStrc* pCursorItem_lcl = UNIT::Player::GetPlayerUnit_UI();
+    D2UnitStrc* pCursorItem_lcl = UNIT::Player::GetPlayerUnitUI();
     pCursorItem_lcl = D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pCursorItem_lcl->pInventory);
-    Cursor::ITEM_SetItemOnHand(pCursorItem_lcl);
+    Cursor::ItemSetItemOnHand(pCursorItem_lcl);
     pMsg->bHandled = 1;
     pMsg->dwResult = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
@@ -3888,7 +3888,7 @@ void __stdcall HandleShopMouseMove(D2UIMouseMsgStrc * pMsg) {
       BOOL bHasGuid;
       bHasGuid = npcmenu::GetInteractedUnitGuid((int*)&nMsg);
       if (bHasGuid) {
-        pUnit = UNIT::CUnit::UNITS_FindClientSideUnit(nMsg, UNIT_MONSTER);
+        pUnit = UNIT::CUnit::UnitGetFromId(nMsg, UNIT_MONSTER);
         if (pUnit) {
           pInventory = pUnit->pInventory;
           if (nMouseX >= pNpcInventoryScreenCoordinates.nLeft && nMouseX <= pNpcInventoryScreenCoordinates.nRight && nMouseY >= pNpcInventoryScreenCoordinates.nTop && nMouseY <= pNpcInventoryScreenCoordinates.nBottom) {
@@ -3936,9 +3936,9 @@ void __stdcall HandleShopLeftClick(D2UIMouseMsgStrc * pMsg) {
               pMsg->dwResult = 0;
               Storm::SMsgBreakHandlerChain(pMsg);
               gShopTradeUIState = 0;
-              D2InventoryStrc* pInventory = UNIT::Player::GetPlayerUnit_UI()->pInventory;
+              D2InventoryStrc* pInventory = UNIT::Player::GetPlayerUnitUI()->pInventory;
               if (!D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pInventory)) {
-                Cursor::ITEM_SetItemOnHand(nullptr);
+                Cursor::ItemSetItemOnHand(nullptr);
               }
               npcmenu::CloseShopUI();
               gnInvMouseX = 0;
@@ -3963,10 +3963,10 @@ void __stdcall HandleShopLeftClick(D2UIMouseMsgStrc * pMsg) {
               bButtonHandled = TRUE;
               if (wSelection == 0x12) {
                 gbInvGambleMode = 1;
-                npcmenu::ShopAction(UNIT::Player::GetPlayerUnit_UI(), nullptr, 1, nMouseX, nMouseY, 0, 1, 1);
+                npcmenu::ShopAction(UNIT::Player::GetPlayerUnitUI(), nullptr, 1, nMouseX, nMouseY, 0, 1, 1);
                 gbInvGambleMode = 0;
               } else {
-                Cursor::UI_SetCursorToSpecialIcon(pButton->nIconId, 0);
+                Cursor::UISetCursorToSpecialIcon(pButton->nIconId, 0);
                 gnInvShopButton = i;
                 gnInvShopButton2 = pButton->wCurrentSelection;
               }
@@ -3977,8 +3977,8 @@ void __stdcall HandleShopLeftClick(D2UIMouseMsgStrc * pMsg) {
 
       if (!bButtonHandled) {
         if (CanReturnToShop()) {
-          D2InventoryStrc* pInventory = UNIT::Player::GetPlayerUnit_UI()->pInventory;
-          Cursor::ITEM_SetItemOnHand(D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pInventory));
+          D2InventoryStrc* pInventory = UNIT::Player::GetPlayerUnitUI()->pInventory;
+          Cursor::ItemSetItemOnHand(D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pInventory));
         }
         for (int i = 0; i < gaNpcShopButtonTable[0]; ++i) {
           if (gaNpcShopButtons[i].nDrawCallback == 1) {
@@ -3993,10 +3993,10 @@ void __stdcall HandleShopLeftClick(D2UIMouseMsgStrc * pMsg) {
       gShopTradeUIState = 0;
     }
 
-    D2InventoryStrc* pInventory = UNIT::Player::GetPlayerUnit_UI()->pInventory;
+    D2InventoryStrc* pInventory = UNIT::Player::GetPlayerUnitUI()->pInventory;
     if (!Panel::CalcBeltSlotIndex(pMsg) && !D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pInventory) && IsMouseOverCloseButton(nMouseX, nMouseY)) {
-      D2InventoryStrc* pPlayerInventory = UNIT::Player::GetPlayerUnit_UI()->pInventory;
-      Cursor::ITEM_SetItemOnHand(D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pPlayerInventory));
+      D2InventoryStrc* pPlayerInventory = UNIT::Player::GetPlayerUnitUI()->pInventory;
+      Cursor::ItemSetItemOnHand(D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pPlayerInventory));
       npcmenu::CloseShopUI();
     }
 }
@@ -4059,12 +4059,12 @@ void __stdcall HandleShopReturnAction() {
       const int nActionType = gaNpcShopButtons[gnInvShopButton].nActionType;
       const int nIconId = *(volatile int32_t*)&gaNpcShopButtons[gnInvShopButton].nIconId;
       g_nCurrentInventoryPage = nActionType;
-      Cursor::UI_SetCursorToSpecialIcon(nIconId, 0);
+      Cursor::UISetCursorToSpecialIcon(nIconId, 0);
     }
 
     int32_t nInteractedUnitGuid;
     if (npcmenu::GetInteractedUnitGuid(&nInteractedUnitGuid)) {
-      D2UnitStrc* pNpc = UNIT::CUnit::UNITS_FindClientSideUnit(nInteractedUnitGuid, UNIT_MONSTER);
+      D2UnitStrc* pNpc = UNIT::CUnit::UnitGetFromId(nInteractedUnitGuid, UNIT_MONSTER);
       if (pNpc) {
         const int32_t nMouseX = Cursor::GetMouseX();
         const int32_t nMouseY = Cursor::GetMouseY();
@@ -4141,17 +4141,17 @@ BOOL __fastcall HandleInventoryLeftDown(D2UIMouseMsgStrc * pMsg) {
     return 0;
 }
 
-// Loads shop tab UI images (invshop1.dc6, invshop2.dc6, invshop3.dc6) from DATA\GLOBAL directory. Constructs file paths using format strings from global text pool and loads DC6 graphics via IMAGE_LoadDC6Ex. Third tab only loads in Expansion mode.
+// Loads shop tab UI images (invshop1.dc6, invshop2.dc6, invshop3.dc6) from DATA\GLOBAL directory. Constructs file paths using format strings from global text pool and loads DC6 graphics via ImageLoadDC6Ex. Third tab only loads in Expansion mode.
 // 1.14d mac: 000b7c57
 void __stdcall LoadShopTabImages() {
     char szPathBuffer[260];
     if (!UI_GFX) {
       Storm::Source::SSTR::SStrPrintf(szPathBuffer, 0x104, "%s\\ui\\panel\\buyselltabs", "DATA\\GLOBAL");
-      UI_GFX = Core::Archive::IMAGE_LoadDC6Ex(szPathBuffer, 0);
+      UI_GFX = Core::Archive::ImageLoadDC6Ex(szPathBuffer, 0);
     }
     if (!gpInvShopTab1Image) {
       Storm::Source::SSTR::SStrPrintf(szPathBuffer, 0x104, "%s\\ui\\panel\\miniconvert", "DATA\\GLOBAL");
-      gpInvShopTab1Image = Core::Archive::IMAGE_LoadDC6Ex(szPathBuffer, 0);
+      gpInvShopTab1Image = Core::Archive::ImageLoadDC6Ex(szPathBuffer, 0);
     }
     if (gpInvShopTab2Image) {
       return;
@@ -4162,36 +4162,36 @@ void __stdcall LoadShopTabImages() {
       return;
     }
 
-    bIsExpansion = GAME::Game::CLIENT_CheckExpansion();
+    bIsExpansion = GAME::Game::CheckExpansion();
     if (!bIsExpansion) {
       return;
     }
 
     Storm::Source::SSTR::SStrPrintf(szPathBuffer, 0x104, "%s\\ui\\panel\\invchar6tab", "DATA\\GLOBAL");
-    gpInvShopTab2Image = Core::Archive::IMAGE_LoadDC6Ex(szPathBuffer, 0);
+    gpInvShopTab2Image = Core::Archive::ImageLoadDC6Ex(szPathBuffer, 0);
 }
 
 // 1.14d mac: 000b7d81
 void __stdcall FreeShopTabImages() {
     if (gpInvShopTabImage) {
-      Core::Archive::DC6_FreeAndDelete(gpInvShopTabImage);
+      Core::Archive::DC6FreeAndDelete(gpInvShopTabImage);
       gpInvShopTabImage = 0;
     }
     if (UI_GFX) {
-      Core::Archive::DC6_FreeAndDelete(UI_GFX);
+      Core::Archive::DC6FreeAndDelete(UI_GFX);
       UI_GFX = 0;
     }
     if (gpInvShopTab1Image) {
-      Core::Archive::DC6_FreeAndDelete(gpInvShopTab1Image);
+      Core::Archive::DC6FreeAndDelete(gpInvShopTab1Image);
       gpInvShopTab1Image = 0;
     }
 
-    BOOL bIsExpansion = GAME::Game::CLIENT_CheckExpansion();
+    BOOL bIsExpansion = GAME::Game::CheckExpansion();
     if (!(bIsExpansion && gpInvShopTab2Image)) {
       return;
     }
 
-    Core::Archive::DC6_FreeAndDelete(gpInvShopTab2Image);
+    Core::Archive::DC6FreeAndDelete(gpInvShopTab2Image);
     gpInvShopTab2Image = 0;
 }
 
@@ -4199,7 +4199,7 @@ void __stdcall FreeShopTabImages() {
 // 1.14d mac: 000b7e0b
 void __fastcall InitTradeMode(int32_t nTradeMode) {
     if (gbInvTradeWindowOpen || gbInvTradeWindowOpen2) {
-      Sound::SOUND_PlaySound(SOUND_CURSOR_ERROR, nullptr, 0, 0, 0);
+      Sound::SoundPlaySound(SOUND_CURSOR_ERROR, nullptr, 0, 0, 0);
     }
 
     gbInvTradeWindowOpen = 0;
@@ -4212,7 +4212,7 @@ void __fastcall InitTradeMode(int32_t nTradeMode) {
       Path::TypeOfUiOverlayOverWorld(3);
       if (!gpInvShopTabImage) {
         Storm::Source::SSTR::SStrPrintf(szPathBuf, 0x104, "%s\\ui\\panel\\trade", "DATA\\GLOBAL");
-        gpInvShopTabImage = Core::Archive::IMAGE_LoadDC6Ex(szPathBuf, 0);
+        gpInvShopTabImage = Core::Archive::ImageLoadDC6Ex(szPathBuf, 0);
       }
     } else {
       g_nCurrentInventoryPage = 10;
@@ -4278,7 +4278,7 @@ void __stdcall HandleTradeLeftClick(D2UIMouseMsgStrc * pMsg) {
     gbInvPanelButtonPressed = 0;
     gnInvUnusedClearedOnClick = 0;
     D2UnitStrc* pCursorItem_lcl;
-    pCursorItem_lcl = UNIT::Player::GetPlayerUnit_UI();
+    pCursorItem_lcl = UNIT::Player::GetPlayerUnitUI();
     D2InventoryStrc* pTradeInventory;
     pTradeInventory = pCursorItem_lcl->pInventory;
     BOOL nBodyLoc;
@@ -4405,9 +4405,9 @@ void __stdcall HandleTradeEscapeKey(D2UIMouseMsgStrc * pMsg) {
 // 1.14d mac: 000b863d
 void __fastcall PlayTradeStatusSound(int32_t bLocalAcceptState, int32_t bPartnerAcceptState) {
     if ((gbInvTradeWindowOpen || gbInvTradeWindowOpen2) && (!bLocalAcceptState || !bPartnerAcceptState)) {
-      Sound::SOUND_PlaySound(SOUND_CURSOR_ERROR, nullptr, 0, 0, 0);
+      Sound::SoundPlaySound(SOUND_CURSOR_ERROR, nullptr, 0, 0, 0);
     } else if ((!gbInvTradeWindowOpen && bLocalAcceptState) || (bPartnerAcceptState && !gbInvTradeWindowOpen2)) {
-      Sound::SOUND_PlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
+      Sound::SoundPlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
     }
 
     gbInvTradeWindowOpen = bLocalAcceptState;
@@ -4473,7 +4473,7 @@ void __fastcall SetInventoryActive(int32_t bActive) {
 
 // 1.14d mac: 000b8bcc
 static BOOL sIsMouseOverStashCloseBtn(int32_t nMouseX, int32_t nMouseY) {
-    if (GAME::Game::CLIENT_CheckExpansion()) {
+    if (GAME::Game::CheckExpansion()) {
       if (nMouseY >= gnPanelOffsetY - 0x1c7 + ScreenSizeY && nMouseY <= gnPanelOffsetY - 0x1b6 + ScreenSizeY && nMouseX >= gnPanelOffsetX + 0x49 && nMouseX <= gnPanelOffsetX + 0x96) {
         return 1;
       }
@@ -4487,7 +4487,7 @@ static BOOL sIsMouseOverStashCloseBtn(int32_t nMouseX, int32_t nMouseY) {
 // 1.14d mac: 000b8c52
 static BOOL sIsMouseOverStashGoldBtn(int32_t nMouseX, int32_t nMouseY) {
     int nBtnBound;
-    BOOL bIsExpansion = GAME::Game::CLIENT_CheckExpansion();
+    BOOL bIsExpansion = GAME::Game::CheckExpansion();
     if (!bIsExpansion) {
       nBtnBound = gnPanelOffsetX + 0x113;
     } else {
@@ -4495,14 +4495,14 @@ static BOOL sIsMouseOverStashGoldBtn(int32_t nMouseX, int32_t nMouseY) {
     }
     if (nMouseX > nBtnBound) {
       int32_t nGoldButtonY;
-      bIsExpansion = GAME::Game::CLIENT_CheckExpansion();
+      bIsExpansion = GAME::Game::CheckExpansion();
       if (!bIsExpansion) {
         nBtnBound = gnPanelOffsetX + 0x113;
       } else {
         nBtnBound = gnPanelOffsetX + 0x110;
       }
       if (nMouseX < nBtnBound + 0x28) {
-        bIsExpansion = GAME::Game::CLIENT_CheckExpansion();
+        bIsExpansion = GAME::Game::CheckExpansion();
         if (!bIsExpansion) {
           nBtnBound = gnPanelOffsetY - 0x41 + ScreenSizeY;
         } else {
@@ -4522,7 +4522,7 @@ static BOOL sIsMouseOverStashGoldBtn(int32_t nMouseX, int32_t nMouseY) {
 
 void CloseStash3() {
     ui::SetUIFlag(UI_STASH, UI_RESET, 0);
-    GAME::Msg::NET_D2GS_CLIENT_Send_SHORT_SHORT_SHORT(0x4f, 0x12, 0, 0);
+    GAME::Msg::D2GSSendShortShortShort(0x4f, 0x12, 0, 0);
 }
 
 // 1.14d mac: 000b8814
@@ -4565,7 +4565,7 @@ void __stdcall HandleStashLeftClick(D2UIMouseMsgStrc * pMsg) {
     gnInvMouseX = uMouseX;
     gnInvMouseY = uMouseY;
     D2UnitStrc* pPlayerOrCursorItem;
-    pPlayerOrCursorItem = UNIT::Player::GetPlayerUnit_UI();
+    pPlayerOrCursorItem = UNIT::Player::GetPlayerUnitUI();
     D2InventoryStrc* pInventory;
     pInventory = pPlayerOrCursorItem->pInventory;
     uint32_t bHoverFlag;
@@ -4592,7 +4592,7 @@ void __stdcall HandleStashLeftClick(D2UIMouseMsgStrc * pMsg) {
       if (gbInvStashPageOpen) {
         gbInvStashPageOpen = 0;
         ui::SetUIFlag(UI_STASH, UI_RESET, 0);
-        GAME::Msg::NET_D2GS_CLIENT_Send_SHORT_SHORT_SHORT(0x4f, 0x12, 0, 0);
+        GAME::Msg::D2GSSendShortShortShort(0x4f, 0x12, 0, 0);
       }
 
       gbInvStashDepositClicked = 0;
@@ -4674,7 +4674,7 @@ void __stdcall HandleStashEscapeKey(D2UIMouseMsgStrc * pMsg) {
     }
 
     ui::SetUIFlag(UI_STASH, UI_RESET, 0);
-    GAME::Msg::NET_D2GS_CLIENT_Send_SHORT_SHORT_SHORT(0x4f, 0x12, 0, 0);
+    GAME::Msg::D2GSSendShortShortShort(0x4f, 0x12, 0, 0);
     gaInventoryItemSlots = -1;
     gaInventoryState = -1;
     nInventoryContextMode = -1;
@@ -4709,7 +4709,7 @@ void __fastcall SetStashNpcGuid(D2UnitStrc * pUnit) {
       return;
     }
 
-    D2RoomStrc* pPlayerRoom = D2Common::Units::UnitGetRoom(UNIT::Player::GetPlayerUnit_UI());
+    D2RoomStrc* pPlayerRoom = D2Common::Units::UnitGetRoom(UNIT::Player::GetPlayerUnitUI());
     if (!pPlayerRoom) {
       return;
     }
@@ -4728,16 +4728,16 @@ void __stdcall CloseStash2() {
     }
 
     gnInvCubeCloseClickState = 0;
-    UNIT::CUnit::CUNIT_IterateItemsWithCallback((fnUnitIterCallback)SetStashNpcGuid);
+    UNIT::CUnit::IterateItemsWithCallback((fnUnitIterCallback)SetStashNpcGuid);
     g_nCurrentInventoryPage = 0xc;
-    GAME::Game::UI_ResetInputState();
+    GAME::Game::UIResetInputState();
     gnInvInventoryGold = 0;
     gnInvStashGold = 0;
     gbInvStashPageOpen = 0;
     gbInvStashDepositClicked = 0;
 }
 
-// Loads stash UI images (invstash.dc6 and invstashex.dc6 for Expansion) from DATA\GLOBAL directory. Clears the inventory overlay flag and constructs file paths using format strings from global text pool before loading DC6 graphics via IMAGE_LoadDC6Ex.
+// Loads stash UI images (invstash.dc6 and invstashex.dc6 for Expansion) from DATA\GLOBAL directory. Clears the inventory overlay flag and constructs file paths using format strings from global text pool before loading DC6 graphics via ImageLoadDC6Ex.
 // 1.14d mac: 000b9175
 void __stdcall LoadStashImages() {
     char szPathBuffer[260];
@@ -4747,14 +4747,14 @@ void __stdcall LoadStashImages() {
     }
 
     Storm::Source::SSTR::SStrPrintf(szPathBuffer, 0x104, "%s\\ui\\panel\\bank", "DATA\\GLOBAL");
-    gpInvStashImage1 = Core::Archive::IMAGE_LoadDC6Ex(szPathBuffer, 0);
+    gpInvStashImage1 = Core::Archive::ImageLoadDC6Ex(szPathBuffer, 0);
     BOOL bIsExpansion = Fog::D2CheckExpansionGame();
     if (!bIsExpansion) {
       return;
     }
 
     Storm::Source::SSTR::SStrPrintf(szPathBuffer, 0x104, "%s\\ui\\panel\\TradeStash", "DATA\\GLOBAL");
-    gpInvStashImage2 = Core::Archive::IMAGE_LoadDC6Ex(szPathBuffer, 0);
+    gpInvStashImage2 = Core::Archive::ImageLoadDC6Ex(szPathBuffer, 0);
 }
 
 // 1.14d mac: 000b923e
@@ -4762,17 +4762,17 @@ void __stdcall FreeStashImages() {
     if (g_nCurrentInventoryPage == 0xc || g_nCurrentInventoryPage == 0xd) {
       g_nCurrentInventoryPage = 0;
       ui::SetUIFlag(UI_STASH, UI_RESET, 0);
-      GAME::Msg::NET_D2GS_CLIENT_Send_SHORT_SHORT_SHORT(0x4f, 0x12, 0, 0);
+      GAME::Msg::D2GSSendShortShortShort(0x4f, 0x12, 0, 0);
     }
     if (gpInvStashImage1) {
-      Core::Archive::DC6_FreeAndDelete(gpInvStashImage1);
+      Core::Archive::DC6FreeAndDelete(gpInvStashImage1);
       gpInvStashImage1 = 0;
     }
     if (!gpInvStashImage2) {
       return;
     }
 
-    Core::Archive::DC6_FreeAndDelete(gpInvStashImage2);
+    Core::Archive::DC6FreeAndDelete(gpInvStashImage2);
     gpInvStashImage2 = 0;
 }
 
@@ -4783,14 +4783,14 @@ void __stdcall CloseStash() {
       ui::SetUIFlag(UI_STASH, UI_RESET, 0);
     }
     if (gpInvStashImage1) {
-      Core::Archive::DC6_FreeAndDelete(gpInvStashImage1);
+      Core::Archive::DC6FreeAndDelete(gpInvStashImage1);
       gpInvStashImage1 = 0;
     }
     if (!gpInvStashImage2) {
       return;
     }
 
-    Core::Archive::DC6_FreeAndDelete(gpInvStashImage2);
+    Core::Archive::DC6FreeAndDelete(gpInvStashImage2);
     gpInvStashImage2 = 0;
 }
 
@@ -4817,23 +4817,23 @@ void __stdcall CloseCube() {
     gpInvCubeImage1 = 0;
     ui::SetUIFlag(UI_CUBE, UI_RESET, 0);
     if (!gnInvCubeTransmuteClickState) {
-      GAME::Msg::NET_D2GS_CLIENT_Send_SHORT_SHORT_SHORT(0x4f, 0x17, 0, 0);
+      GAME::Msg::D2GSSendShortShortShort(0x4f, 0x17, 0, 0);
       gnInvCubeTransmuteClickState = 1;
     }
     if (!gnInvCubeCloseClickState) {
       return;
     }
 
-    D2UnitStrc* pNpcUnit = UNIT::CUnit::UNITS_FindClientSideUnit(gnStashNpcGuid, UNIT_OBJECT);
+    D2UnitStrc* pNpcUnit = UNIT::CUnit::UnitGetFromId(gnStashNpcGuid, UNIT_OBJECT);
     if (pNpcUnit) {
-      UNIT::UnitMode::INTERACT_AnyObject(2, gnStashNpcGuid);
+      UNIT::UnitMode::InteractAnyObject(2, gnStashNpcGuid);
     }
 
     gnInvCubeCloseClickState = 0;
 }
 
 void __fastcall Transmute(int32_t nParam) {
-    GAME::Msg::NET_D2GS_CLIENT_Send_SHORT_SHORT_SHORT(0x4f, 0x18, 0, 0);
+    GAME::Msg::D2GSSendShortShortShort(0x4f, 0x18, 0, 0);
 }
 
 // The inventory screens' point-in-box test: left and top inclusive, right exclusive, bottom inclusive.
@@ -4875,7 +4875,7 @@ void __stdcall HandleCubeLeftClick(D2UIMouseMsgStrc * pMsg) {
     gnInvUnusedClearedOnClick = 0;
     gnInvMouseX = nMouseX;
     gnInvMouseY = nMouseY;
-    D2InventoryStrc* pInventory = UNIT::Player::GetPlayerUnit_UI()->pInventory;
+    D2InventoryStrc* pInventory = UNIT::Player::GetPlayerUnitUI()->pInventory;
     if (!Panel::GetBeltSlotHoverFlag() && !D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pInventory) && IsMouseOverCloseButton(nMouseX, nMouseY)) {
       ui::SetUIFlag(UI_CUBE, UI_RESET, 0);
       return;
@@ -4897,7 +4897,7 @@ void __stdcall HandleCubeLeftClick(D2UIMouseMsgStrc * pMsg) {
     if (sCheckSomeCoords(nMouseX, nMouseY)) {
       if (gbInvCubePageOpen2) {
         gbInvCubePageOpen2 = 0;
-        GAME::Msg::NET_D2GS_CLIENT_Send_SHORT_SHORT_SHORT(0x4f, 0x18, 0, 0);
+        GAME::Msg::D2GSSendShortShortShort(0x4f, 0x18, 0, 0);
       }
       gbInvCubeWithdrawClicked = 0;
       gShopTradeUIState = 0;
@@ -4998,9 +4998,9 @@ void __stdcall HandleCubeEscapeKey(D2UIMouseMsgStrc * pMsg) {
 // Calls SetUIFlag(UI_CUBE, UI_SET, 0) - and
 // SetUIFlag @00455f20 writes 1 into GFX_bShowUIFlag[eUI] for UI_SET, returning 1/0 for
 // accepted/rejected, not the previous state. On acceptance it initialises the cube page:
-// g_nCurrentInventoryPage = 0xE, gnInvCubeTransmuteClickState = 0, UI_ResetInputState(),
+// g_nCurrentInventoryPage = 0xE, gnInvCubeTransmuteClickState = 0, UIResetInputState(),
 // and clears gbInvCubePageOpen/gbInvCubeTransmuteClicked/gbInvCubeWithdrawClicked.
-// Sole caller is NET_D2GS_CLIENT_Incoming0x77, subcommand 0x15.
+// Sole caller is SCmdTradeRequest, subcommand 0x15.
 // 0048a050 (CloseCube) is the close - SetUIFlag(UI_CUBE, UI_RESET, 0), plus the client-to-server
 // 0x4F/0x17 notify and the stash-NPC interact.
 // 1.14d mac: 000b9b0f
@@ -5012,7 +5012,7 @@ void __stdcall OpenCube() {
 
     gnInvCubeTransmuteClickState = 0;
     g_nCurrentInventoryPage = 0xe;
-    GAME::Game::UI_ResetInputState();
+    GAME::Game::UIResetInputState();
     gnInvInventoryGold = 0;
     gbInvCubePageOpen = 0;
     gbInvCubeTransmuteClicked = 0;
@@ -5029,7 +5029,7 @@ void __stdcall LoadCubeImages() {
     }
 
     Storm::Source::SSTR::SStrPrintf(szPathBuffer, 0x104, "%s\\ui\\panel\\supertransmogrifier", "DATA\\GLOBAL");
-    gpInvCubeBgImage = Core::Archive::IMAGE_LoadDC6Ex(szPathBuffer, 0);
+    gpInvCubeBgImage = Core::Archive::ImageLoadDC6Ex(szPathBuffer, 0);
 }
 
 // 1.14d mac: 000b9bfb
@@ -5042,7 +5042,7 @@ void __stdcall FreeCubeImages() {
       return;
     }
 
-    Core::Archive::DC6_FreeAndDelete(gpInvCubeBgImage);
+    Core::Archive::DC6FreeAndDelete(gpInvCubeBgImage);
     gpInvCubeBgImage = 0;
 }
 
@@ -5088,12 +5088,12 @@ void __fastcall StartCubeTransmuteAnim(int32_t nMenuActionId) {
     }
 
     Storm::Source::SSTR::SStrPrintf(szPathBuffer, 0x104, "%s\\ui\\menu\\horadric", "DATA\\GLOBAL");
-    gpInvCubeImage4 = Core::Archive::IMAGE_LoadDC6Ex(szPathBuffer, 0);
+    gpInvCubeImage4 = Core::Archive::ImageLoadDC6Ex(szPathBuffer, 0);
 }
 
 void __stdcall FreeItemGfxCache() {
     if (gpInvCubeImage4) {
-      Core::Archive::DC6_FreeAndDelete(gpInvCubeImage4);
+      Core::Archive::DC6FreeAndDelete(gpInvCubeImage4);
       gpInvCubeImage4 = 0;
     }
 
@@ -5107,9 +5107,9 @@ void __stdcall FreeItemGfxCache() {
 void HandleGambleMessage() {
     D2Packet0x5aEventStructure byMsgType;
     g_nCurrentInventoryPage = 1;
-    D2UnitStrc* pCursorItem_lcl = UNIT::Player::GetPlayerUnit_UI();
+    D2UnitStrc* pCursorItem_lcl = UNIT::Player::GetPlayerUnitUI();
     pCursorItem_lcl = D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pCursorItem_lcl->pInventory);
-    Cursor::ITEM_SetItemOnHand(pCursorItem_lcl);
+    Cursor::ItemSetItemOnHand(pCursorItem_lcl);
     byMsgType.nPacketId = 'Z';
     byMsgType.nColor = '\x01';
     byMsgType.nArg = 0;
@@ -5139,7 +5139,7 @@ void __stdcall ResetShopState() {
     g_nCurrentInventoryPage = 0;
     gnInvMouseX = 0;
     gnInvMouseY = 0;
-    D2UnitStrc* pPlayerOrCursorItem = UNIT::Player::GetPlayerUnit_UI();
+    D2UnitStrc* pPlayerOrCursorItem = UNIT::Player::GetPlayerUnitUI();
     if (pPlayerOrCursorItem) {
       pPlayerOrCursorItem = D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pPlayerOrCursorItem->pInventory);
       if (pPlayerOrCursorItem) {
@@ -5147,7 +5147,7 @@ void __stdcall ResetShopState() {
       }
     }
 
-    Cursor::ITEM_SetItemOnHand(nullptr);
+    Cursor::ItemSetItemOnHand(nullptr);
 }
 
 void __stdcall SetItemDescPending() {
@@ -5166,7 +5166,7 @@ void __stdcall ToggleExpansionTab() {
       return;
     }
 
-    bIsExpansion = GAME::Game::CLIENT_CheckExpansion();
+    bIsExpansion = GAME::Game::CheckExpansion();
     if (!bIsExpansion) {
       return;
     }
@@ -5181,18 +5181,18 @@ void __stdcall SwapWeaponSet() {
       return;
     }
 
-    bIsExpansion = GAME::Game::CLIENT_CheckExpansion();
+    bIsExpansion = GAME::Game::CheckExpansion();
     if (!bIsExpansion) {
       return;
     }
 
-    Sound::SOUND_PlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
-    GAME::Msg::NET_D2GS_CLIENT_Send_CMD(0x60);
-    D2UnitStrc* pWeaponItem = UNIT::Player::GetPlayerUnit_UI();
+    Sound::SoundPlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
+    GAME::Msg::D2GSSendCmd(0x60);
+    D2UnitStrc* pWeaponItem = UNIT::Player::GetPlayerUnitUI();
     D2InventoryStrc* pInventory = pWeaponItem->pInventory;
     pWeaponItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 4);
     if (pWeaponItem) {
-      UNIT::ITEM_RemoveClientSide(pWeaponItem);
+      UNIT::ItemRemoveClientSide(pWeaponItem);
     }
 
     pWeaponItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 5);
@@ -5200,7 +5200,7 @@ void __stdcall SwapWeaponSet() {
       return;
     }
 
-    UNIT::ITEM_RemoveClientSide(pWeaponItem);
+    UNIT::ItemRemoveClientSide(pWeaponItem);
 }
 
 D2_INLINE BOOL __stdcall IsMouseInRectLTRB(int32_t nLeft, int32_t nTop, int32_t nRight, int32_t nBottom) {
@@ -5589,7 +5589,7 @@ static void sDrawHirelingStats(D2UnitStrc * pUnit) {
               break;
           }
 
-          if (GAME::Game::CLIENT_CheckExpansion()) {
+          if (GAME::Game::CheckExpansion()) {
             nValue += pDifficultyTxt->ResistPenalty;
           } else {
             switch (GAME::Game::GetDificulity()) {
@@ -5689,7 +5689,7 @@ void __stdcall DrawHirelingEmptySlots(D2UnitStrc * pUnit) {
 // 1.14d mac: 000ba02f
 static int32_t __stdcall sCanHirelingEquipItem(D2UnitStrc * pUnit, D2UnitStrc * pItem, int32_t * pbSlotMatch) {
     *pbSlotMatch = 0;
-    if (!GAME::Game::CLIENT_CheckExpansion()) {
+    if (!GAME::Game::CheckExpansion()) {
       return 0;
     }
 
@@ -5761,7 +5761,7 @@ static int32_t __stdcall sCanHirelingEquipItem(D2UnitStrc * pUnit, D2UnitStrc * 
 
 // 1.14d mac: 000b9ee5
 void __fastcall DrawHirelingCursorHighlight(D2UnitStrc * pUnit) {
-    D2UnitStrc* pCursorItem = D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(UNIT::Player::GetPlayerUnit_UI()->pInventory);
+    D2UnitStrc* pCursorItem = D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(UNIT::Player::GetPlayerUnitUI()->pInventory);
     if (!pCursorItem) {
       return;
     }
@@ -5805,13 +5805,13 @@ static void sDrawHirelingEquippedItems(D2UnitStrc * pMercUnit) {
 
 // 1.14d mac: 000ba2b4
 D2_INLINE D2UnitStrc * GetMercenaryUnit() {
-    uint32_t nMercGuid = GAME::RosterPets::GetRosterPetGUID(UNIT::Player::GetPlayerUnit_UI(), 7, 0);
+    uint32_t nMercGuid = GAME::RosterPets::GetRosterPetGUID(UNIT::Player::GetPlayerUnitUI(), 7, 0);
     if (nMercGuid == 0xffffffff) {
       ui::SetUIFlag(UI_MERCINV, UI_TOGGLE, 0);
       return nullptr;
     }
 
-    D2UnitStrc* pMercUnit = UNIT::CUnit::UNITS_FindClientSideUnit(nMercGuid, UNIT_MONSTER);
+    D2UnitStrc* pMercUnit = UNIT::CUnit::UnitGetFromId(nMercGuid, UNIT_MONSTER);
     if (!pMercUnit) {
       ui::SetUIFlag(UI_MERCINV, UI_TOGGLE, 0);
       return nullptr;
@@ -5836,7 +5836,7 @@ void __stdcall HandleMercInvLeftDown(D2UIMouseMsgStrc * pMsg) {
       gnInvMercBodySlot2 = 1;
       pMsg->bHandled = 1;
       pMsg->dwResult = 0;
-      Sound::SOUND_PlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
+      Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
       Storm::SMsgBreakHandlerChain(pMsg);
       return;
     }
@@ -5855,7 +5855,7 @@ void __stdcall HandleMercInvLeftClick(D2UIMouseMsgStrc * pMsg) {
     }
 
     pMsg->bHandled = 0;
-    Cursor::UI_HandleCursorMouseUp(pMsg);
+    Cursor::UIHandleCursorMouseUp(pMsg);
     gnInvMercBodySlot2 = 0;
     if (!IsMouseInRectLTRB(0, 0, ui::ScreenSizeX / 2, ScreenSizeY - 0x31)) {
       return;
@@ -5868,19 +5868,19 @@ void __stdcall HandleMercInvLeftClick(D2UIMouseMsgStrc * pMsg) {
       return;
     }
 
-    D2UnitStrc* pCursorItem = D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(UNIT::Player::GetPlayerUnit_UI()->pInventory);
+    D2UnitStrc* pCursorItem = D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(UNIT::Player::GetPlayerUnitUI()->pInventory);
     for (int i = 0; i < 11; i++) {
       if (gaHirelingBodySlotScreenCoords[i].nLeft > 0 && IsMouseInRectLTRB(gaHirelingBodySlotScreenCoords[i].nLeft, gaHirelingBodySlotScreenCoords[i].nTop, gaHirelingBodySlotScreenCoords[i].nRight, gaHirelingBodySlotScreenCoords[i].nBottom)) {
         if (pCursorItem) {
           int32_t bSlotMatch = 0;
           if (D2Common::ITEMS::Items::CheckBodyLocationFit(pCursorItem, i) && D2Common::ITEMS::Items::CheckEquipRequirements(pCursorItem, pMercUnit, 0, nullptr, nullptr, nullptr) && sCanHirelingEquipItem(pMercUnit, pCursorItem, &bSlotMatch)) {
-            UNIT::ITEM_RemoveClientSide(pCursorItem);
-            Sound::SOUND_PlaySound(UNIT::SOUND_GetIdFromUnit(pCursorItem), nullptr, 0, 0, 0);
-            GAME::Msg::NET_D2GS_CLIENT_Send_SHORT('a', 0);
+            UNIT::ItemRemoveClientSide(pCursorItem);
+            Sound::SoundPlaySound(UNIT::SoundGetIdFromUnit(pCursorItem), nullptr, 0, 0, 0);
+            GAME::Msg::D2GSSendShort('a', 0);
           } else if (D2Common::ITEMS::Items::CheckBodyLocationFit(pCursorItem, i) && sCanHirelingEquipItem(pMercUnit, pCursorItem, &bSlotMatch) && bSlotMatch) {
-            UNIT::UnitSnd::UNITSND_PlaySoundForMercenary(D2Common::Units::GetGUIDInline(pMercUnit), 1, 0x56);
+            UNIT::UnitSnd::PlaySoundForMercenary(D2Common::Units::GetGUIDInline(pMercUnit), 1, 0x56);
           } else {
-            UNIT::UnitSnd::UNITSND_PlaySoundForMercenary(D2Common::Units::GetGUIDInline(pMercUnit), 1, 0x55);
+            UNIT::UnitSnd::PlaySoundForMercenary(D2Common::Units::GetGUIDInline(pMercUnit), 1, 0x55);
           }
 
           pMsg->bHandled = 1;
@@ -5892,8 +5892,8 @@ void __stdcall HandleMercInvLeftClick(D2UIMouseMsgStrc * pMsg) {
         if (pMercUnit->pInventory) {
           D2UnitStrc* pEquippedItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pMercUnit->pInventory, i);
           if (pEquippedItem) {
-            UNIT::ITEM_RemoveClientSide(pEquippedItem);
-            GAME::Msg::NET_D2GS_CLIENT_Send_SHORT('a', i);
+            UNIT::ItemRemoveClientSide(pEquippedItem);
+            GAME::Msg::D2GSSendShort('a', i);
             gbInvItemUnderCursorExists = 0;
             gbInvBodySlotUnderCursorExists = 0;
             pItemToDescribe = 0;
@@ -5902,7 +5902,7 @@ void __stdcall HandleMercInvLeftClick(D2UIMouseMsgStrc * pMsg) {
       }
     }
 
-    GAME::Game::GAMEDATA_ClearQueuedClicks();
+    GAME::Game::ClearQueuedClicks();
     pMsg->bHandled = 1;
     pMsg->dwResult = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
@@ -5930,7 +5930,7 @@ void __stdcall HandleMercInvMouseMove(D2UIMouseMsgStrc * pMsg) {
     }
 
     ResetHoverAndContextState();
-    if (D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(UNIT::Player::GetPlayerUnit_UI()->pInventory)) {
+    if (D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(UNIT::Player::GetPlayerUnitUI()->pInventory)) {
       return;
     }
 
@@ -5964,7 +5964,7 @@ void __fastcall CloseScrollOfWhatever(uint16_t * pThis, int32_t nLanguage, int32
 // 1.14d mac: 000bbd7b
 void __stdcall DrawRecipeScroll() {
     D2GfxDataStrc sGfxData;
-    BOOL bResult = GAME::Game::CLIENT_CheckExpansion();
+    BOOL bResult = GAME::Game::CheckExpansion();
     if (!bResult) {
       return;
     }
@@ -6002,7 +6002,7 @@ void __stdcall HandleRecipeScrollClick(D2UIMouseMsgStrc * pMsg) {
     }
 
     ui::SetUIFlag(UI_RECIPESCROLL, UI_RESET, 0);
-    GAME::Game::GAMEDATA_ClearQueuedClicks();
+    GAME::Game::ClearQueuedClicks();
     pMsg->bHandled = 1;
     pMsg->dwResult = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
@@ -6116,7 +6116,7 @@ void wsprintf(uint16_t * wszDest, uint16_t * wszFormat, ...) {
       D2Lang::Unicode::UNISYS::strcpy(wszDest, pwSource);
 
       for (int i = 0; i < nTotalArgs; ++i) {
-        _SkillHelpers::INV_SubstituteFormatToken(wszDest, i, awszArgs[i]);
+        _SkillHelpers::InvSubstituteFormatToken(wszDest, i, awszArgs[i]);
       }
     }
 }
@@ -6162,7 +6162,7 @@ void __fastcall GetItemName(D2UnitStrc * pUnit, uint16_t * wBuffer, int nSize) {
       uint16_t wszName[0x200];
       Fog::File::CONTAINER_InitializeBuffer(wszName, sizeof(wszName[0]), _countof(wszName), D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
       D2Lang::Unicode::UNISYS::strcpy(wszName, D2Lang::StrTable::strtable::GetLocaleString(pItemsTxt->wNameStr));
-      D2Lang::Unicode::UNISYS::strcpy(wszPrefix, _SkillHelpers::INV_SkipColorCodeSuffix(wszName));
+      D2Lang::Unicode::UNISYS::strcpy(wszPrefix, _SkillHelpers::InvSkipColorCodeSuffix(wszName));
       D2Lang::Unicode::UNISYS::toUnicode(wszPrefix, wszNewLine);
       uint16_t* wszRunewordName = D2Lang::StrTable::strtable::GetLocaleString(D2Common::ITEMS::Items::GetMagicPrefix(pUnit, 0));
       if (wszRunewordName) {
@@ -6231,7 +6231,7 @@ void __fastcall GetItemName(D2UnitStrc * pUnit, uint16_t * wBuffer, int nSize) {
                 uint16_t wszName[0x200];
                 Fog::File::CONTAINER_InitializeBuffer(wszName, sizeof(wszName[0]), _countof(wszName), D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
                 D2Lang::Unicode::UNISYS::strcpy(wszName, D2Lang::StrTable::strtable::GetLocaleString(pItemsTxt->wNameStr));
-                D2Lang::Unicode::UNISYS::strcpy(wBuffer, _SkillHelpers::INV_SkipColorCodeSuffix(wszName));
+                D2Lang::Unicode::UNISYS::strcpy(wBuffer, _SkillHelpers::InvSkipColorCodeSuffix(wszName));
               }
             }
           } else {
@@ -6321,7 +6321,7 @@ void __fastcall GetItemName(D2UnitStrc * pUnit, uint16_t * wBuffer, int nSize) {
           uint16_t wszName[0x200];
           Fog::File::CONTAINER_InitializeBuffer(wszName, sizeof(wszName[0]), _countof(wszName), D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
           D2Lang::Unicode::UNISYS::strcpy(wszName, D2Lang::StrTable::strtable::GetLocaleString(pItemsTxt->wNameStr));
-          D2Lang::Unicode::UNISYS::strcpy(wszLine, _SkillHelpers::INV_SkipColorCodeSuffix(wszName));
+          D2Lang::Unicode::UNISYS::strcpy(wszLine, _SkillHelpers::InvSkipColorCodeSuffix(wszName));
           D2Lang::Unicode::UNISYS::toUnicode(wszLine, wszNewLine);
           uint16_t wszRareName[200];
           wszRareName[0] = L'\0';
@@ -6342,24 +6342,24 @@ void __fastcall GetItemName(D2UnitStrc * pUnit, uint16_t * wBuffer, int nSize) {
           Fog::File::CONTAINER_InitializeBuffer(wszName, sizeof(wszName[0]), _countof(wszName), D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
           D2Lang::Unicode::UNISYS::strcpy(wszName, D2Lang::StrTable::strtable::GetLocaleString(pItemsTxt->wNameStr));
           if (D2Common::ITEMS::Items::GetItemDataFileIndex(pUnit) < 0) {
-            D2Lang::Unicode::UNISYS::strcpy(wBuffer, _SkillHelpers::INV_SkipColorCodeSuffix(wszName));
+            D2Lang::Unicode::UNISYS::strcpy(wBuffer, _SkillHelpers::InvSkipColorCodeSuffix(wszName));
             break;
           }
           D2UniqueItemsTxt* pUniqueItemsTxt = D2Common::DATATBLS::ItemTbls::InvGetUniqueItemsTxtLine(D2Common::ITEMS::Items::GetItemDataFileIndex(pUnit));
           if (!pUniqueItemsTxt) {
-            D2Lang::Unicode::UNISYS::strcpy(wBuffer, _SkillHelpers::INV_SkipColorCodeSuffix(wszName));
+            D2Lang::Unicode::UNISYS::strcpy(wBuffer, _SkillHelpers::InvSkipColorCodeSuffix(wszName));
             break;
           }
           if (!pItemsTxt->bSkipName) {
-            D2Lang::Unicode::UNISYS::strcpy(wBuffer, _SkillHelpers::INV_SkipColorCodeSuffix(wszName));
+            D2Lang::Unicode::UNISYS::strcpy(wBuffer, _SkillHelpers::InvSkipColorCodeSuffix(wszName));
             D2Lang::Unicode::UNISYS::toUnicode(wBuffer, wszNewLine);
           }
           uint16_t wszOwnedName[0x200];
           Fog::File::CONTAINER_InitializeBuffer(wszOwnedName, sizeof(wszOwnedName[0]), _countof(wszOwnedName), D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
-          if (sFormatPlayerNameWithBase(pUnit, wszOwnedName, _SkillHelpers::INV_SkipColorCodeSuffix(D2Lang::StrTable::strtable::GetLocaleString(pUniqueItemsTxt->wNameStr)))) {
+          if (sFormatPlayerNameWithBase(pUnit, wszOwnedName, _SkillHelpers::InvSkipColorCodeSuffix(D2Lang::StrTable::strtable::GetLocaleString(pUniqueItemsTxt->wNameStr)))) {
             D2Lang::Unicode::UNISYS::toUnicode(wBuffer, wszOwnedName);
           } else {
-            D2Lang::Unicode::UNISYS::toUnicode(wBuffer, _SkillHelpers::INV_SkipColorCodeSuffix(D2Lang::StrTable::strtable::GetLocaleString(pUniqueItemsTxt->wNameStr)));
+            D2Lang::Unicode::UNISYS::toUnicode(wBuffer, _SkillHelpers::InvSkipColorCodeSuffix(D2Lang::StrTable::strtable::GetLocaleString(pUniqueItemsTxt->wNameStr)));
           }
           break;
         }
@@ -6369,7 +6369,7 @@ void __fastcall GetItemName(D2UnitStrc * pUnit, uint16_t * wBuffer, int nSize) {
             uint16_t wszName[0x200];
             Fog::File::CONTAINER_InitializeBuffer(wszName, sizeof(wszName[0]), _countof(wszName), D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
             D2Lang::Unicode::UNISYS::strcpy(wszName, D2Lang::StrTable::strtable::GetLocaleString(pItemsTxt->wNameStr));
-            D2Lang::Unicode::UNISYS::strcpy(wBuffer, _SkillHelpers::INV_SkipColorCodeSuffix(wszName));
+            D2Lang::Unicode::UNISYS::strcpy(wBuffer, _SkillHelpers::InvSkipColorCodeSuffix(wszName));
             D2Lang::Unicode::UNISYS::toUnicode(wBuffer, wszNewLine);
             if (pSetItemsTxt->stringId) {
               uint16_t wszOwnedName[0x200];
@@ -6449,7 +6449,7 @@ void __fastcall GetItemName(D2UnitStrc * pUnit, uint16_t * wBuffer, int nSize) {
       uint16_t wszName[0x200];
       Fog::File::CONTAINER_InitializeBuffer(wszName, sizeof(wszName[0]), _countof(wszName), D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
       D2Lang::Unicode::UNISYS::strcpy(wszName, D2Lang::StrTable::strtable::GetLocaleString(pItemsTxt->wNameStr));
-      D2Lang::Unicode::UNISYS::strcpy(wBuffer, _SkillHelpers::INV_SkipColorCodeSuffix(wszName));
+      D2Lang::Unicode::UNISYS::strcpy(wBuffer, _SkillHelpers::InvSkipColorCodeSuffix(wszName));
     }
 
     sFormatPlayerNameOnItem(pUnit, wBuffer);
@@ -6662,7 +6662,7 @@ void __fastcall ItemBuildSetItemTooltip(D2UnitStrc * pUnit) {
 
     D2UnitStrc* pOwner = pUnit;
     if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && !D2Common::Monsters::MONSTERS::GetMercType(pUnit)) {
-      pOwner = UNIT::Player::GetPlayerUnit_UI();
+      pOwner = UNIT::Player::GetPlayerUnitUI();
     }
 
     D2InventoryStrc* pInventory = pUnit->pInventory;
@@ -7092,8 +7092,8 @@ void __stdcall LoadItemDesc(D2UnitStrc * pUnit, int32_t bUsePlayer) {
     int nClassReqColor = 0;
     uint16_t* pwszNewLine = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
     D2UnitStrc* pOwnerUnit = pUnit;
-    if (bUsePlayer && UNIT::Player::GetPlayerUnit_UI()) {
-      pOwnerUnit = UNIT::Player::GetPlayerUnit_UI();
+    if (bUsePlayer && UNIT::Player::GetPlayerUnitUI()) {
+      pOwnerUnit = UNIT::Player::GetPlayerUnitUI();
     }
 
     BOOL bBeltHover = Panel::GetBeltSlotHoverFlag();
@@ -7128,7 +7128,7 @@ void __stdcall LoadItemDesc(D2UnitStrc * pUnit, int32_t bUsePlayer) {
           D2Win::Src::D2WinFont::TextTooltipSetAttributes(D2Lang::StrTable::strtable::GetLocaleString(wStringId), ui::ScreenSizeX - gnPanelOffsetX - 0xde, ScreenSizeY + (gnPanelOffsetY - 0x59), 0, 1);
         }
 
-        if (Fog::D2CheckExpansionGame() && GAME::Game::CLIENT_CheckExpansion() && sIsMouseOverWeaponSwapSlot(Cursor::GetMouseX(), Cursor::GetMouseY())) {
+        if (Fog::D2CheckExpansionGame() && GAME::Game::CheckExpansion() && sIsMouseOverWeaponSwapSlot(Cursor::GetMouseX(), Cursor::GetMouseY())) {
           uint16_t wszWeaponSwapTip[0x200];
           Fog::File::CONTAINER_InitializeBuffer(wszWeaponSwapTip, 2, 0x200, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
           D2Lang::Unicode::UNISYS::strcpy(wszWeaponSwapTip, D2Lang::StrTable::strtable::GetLocaleString(0x58c6));
@@ -7474,7 +7474,7 @@ void __stdcall DrawInventory() {
 
     switch (g_nCurrentInventoryPage) {
       case 14:
-        if (!GAME::Game::GAMEDATA_GetExitFlag3() && !UNIT::Player::IsPlayerDead()) {
+        if (!GAME::Game::GetExitFlag3() && !UNIT::Player::IsPlayerDead()) {
           if (gpInvCubeBgImage) {
             sGfxData.pDC6 = gpInvCubeBgImage;
             sGfxData.nFrameNumber = 0;
@@ -7490,7 +7490,7 @@ void __stdcall DrawInventory() {
           uint8_t nPrevPage = CurrentInventoryPage;
           if (!gpInvCubeImage1 || gpInvCubeImage2 >= 14) {
             CurrentInventoryPage = 3;
-            DrawInventoryContent(UNIT::Player::GetPlayerUnit_UI());
+            DrawInventoryContent(UNIT::Player::GetPlayerUnitUI());
             CurrentInventoryPage = nPrevPage;
           }
 
@@ -7507,7 +7507,7 @@ void __stdcall DrawInventory() {
               if (++gpInvCubeImage2 >= 30) {
                 gpInvCubeImage1 = 0;
                 if (gpInvCubeImage4) {
-                  Core::Archive::DC6_FreeAndDelete(gpInvCubeImage4);
+                  Core::Archive::DC6FreeAndDelete(gpInvCubeImage4);
                   gpInvCubeImage4 = 0;
                 }
                 goto cube_anim_done;
@@ -7530,14 +7530,14 @@ void __stdcall DrawInventory() {
           }
         } else {
           ui::SetUIFlag(UI_CUBE, UI_RESET, 0);
-          GAME::Msg::NET_D2GS_CLIENT_Send_SHORT_SHORT_SHORT(0x4f, 0x17, 0, 0);
+          GAME::Msg::D2GSSendShortShortShort(0x4f, 0x17, 0, 0);
           return;
         }
         break;
       case 12:
       case 13: {
         if (gpInvStashImage1) {
-          if (GAME::Game::CLIENT_CheckExpansion()) {
+          if (GAME::Game::CheckExpansion()) {
             sGfxData.pDC6 = gpInvStashImage2;
           } else {
             sGfxData.pDC6 = gpInvStashImage1;
@@ -7552,11 +7552,11 @@ void __stdcall DrawInventory() {
           D2gfx::D2GFX::DrawImage(&sGfxData, gnPanelOffsetX + 0x100, ScreenSizeY + gnPanelOffsetY - 0x30, -1, DRAW_SOLID, nullptr);
         }
 
-        uint32_t nGoldLimit = D2Common::Units::GetStashGoldLimit(UNIT::Player::GetPlayerUnit_UI());
+        uint32_t nGoldLimit = D2Common::Units::GetStashGoldLimit(UNIT::Player::GetPlayerUnitUI());
         uint16_t wszGoldLimit[100];
         Fog::File::CONTAINER_InitializeBuffer(wszGoldLimit, 2, 100, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
         D2Lang::Unicode::UNISYS::sprintf(100, wszGoldLimit, D2Lang::StrTable::strtable::GetLocaleString(0xfd3), nGoldLimit);
-        if (GAME::Game::CLIENT_CheckExpansion()) {
+        if (GAME::Game::CheckExpansion()) {
           D2Win::Src::D2WinFont::D2WinFontDrawText(wszGoldLimit, gnPanelOffsetX + 0x4e, ScreenSizeY + gnPanelOffsetY - 0x19f, 0, 0);
         } else {
           D2Win::Src::D2WinFont::D2WinFontDrawText(wszGoldLimit, gnPanelOffsetX + 0x4e, ScreenSizeY + gnPanelOffsetY - 0xdb, 0, 0);
@@ -7564,18 +7564,18 @@ void __stdcall DrawInventory() {
 
         uint8_t nPrevPage = CurrentInventoryPage;
         CurrentInventoryPage = 4;
-        DrawInventoryContent(UNIT::Player::GetPlayerUnit_UI());
+        DrawInventoryContent(UNIT::Player::GetPlayerUnitUI());
         CurrentInventoryPage = nPrevPage;
 
         sGfxData.pDC6 = ui::GetBuySellBtnDC6();
         sGfxData.nFrameNumber = gbInvStashPageOpen + 10;
-        int nButtonX = !GAME::Game::CLIENT_CheckExpansion() ? gnPanelOffsetX + 0x113 : gnPanelOffsetX + 0x110;
+        int nButtonX = !GAME::Game::CheckExpansion() ? gnPanelOffsetX + 0x113 : gnPanelOffsetX + 0x110;
         D2gfx::D2GFX::DrawImage(&sGfxData, nButtonX, GetGoldButtonY(), -1, DRAW_SOLID, nullptr);
 
         DrawGold(0);
         int nCursorX = Cursor::GetMouseX();
         int nCursorY = Cursor::GetMouseY();
-        int nButtonLeft = !GAME::Game::CLIENT_CheckExpansion() ? gnPanelOffsetX + 0x113 : gnPanelOffsetX + 0x110;
+        int nButtonLeft = !GAME::Game::CheckExpansion() ? gnPanelOffsetX + 0x113 : gnPanelOffsetX + 0x110;
         if (nCursorX >= nButtonLeft && nCursorX <= GetGoldButtonX() + 0x28 && nCursorY >= GetGoldButtonY() - 0x23 && nCursorY <= GetGoldButtonY() + 5) {
           uint16_t* pwszText = D2Lang::StrTable::strtable::GetLocaleString(0x1030);
           D2Win::Src::D2WinFont::TextTooltipSetAttributes(pwszText, GetGoldButtonX() - D2Win::Src::D2WinFont::DrawText0(pwszText) / 2 + 12, GetGoldButtonY() - 0x23, 0, 0);
@@ -7596,7 +7596,7 @@ void __stdcall DrawInventory() {
 
     InitializeiInventoryPages();
 
-    if (gbInvExpansionTabVisible && Fog::D2CheckExpansionGame() && GAME::Game::CLIENT_CheckExpansion()) {
+    if (gbInvExpansionTabVisible && Fog::D2CheckExpansionGame() && GAME::Game::CheckExpansion()) {
       sGfxData.pDC6 = gpInvBodySlotImage4;
       sGfxData.nFrameNumber = 0;
       D2gfx::D2GFX::DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[5].nLeft + gShopItemNameOffsetA, gaPlayerBodySlotScreenCoords[5].nBottom + gShopItemNameOffsetX, -1, DRAW_SOLID, nullptr);
@@ -7605,7 +7605,7 @@ void __stdcall DrawInventory() {
       D2gfx::D2GFX::DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[4].nLeft + gShopItemNameOffsetC, gaPlayerBodySlotScreenCoords[4].nBottom + gShopItemNameOffsetB, -1, DRAW_SOLID, nullptr);
     }
 
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
+    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
     D2InventoryStrc* pInventory = pPlayer->pInventory;
 
     if (!D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 3)) {
@@ -7651,7 +7651,7 @@ void __stdcall DrawInventory() {
 
     int nOffsetX = 0;
     int nOffsetY = 0;
-    if (GAME::Game::CLIENT_CheckExpansion() && gbInvExpansionTabVisible) {
+    if (GAME::Game::CheckExpansion() && gbInvExpansionTabVisible) {
       nOffsetX = 4;
       nOffsetY = -4;
     }
@@ -7744,15 +7744,15 @@ void __stdcall DrawInventory() {
 
       uint8_t nPrevPage = CurrentInventoryPage;
       CurrentInventoryPage = 1;
-      DrawInventoryContent(UNIT::Player::GetPlayerUnit_UI());
+      DrawInventoryContent(UNIT::Player::GetPlayerUnitUI());
       CurrentInventoryPage = 2;
-      DrawInventoryContent(UNIT::Player::GetPlayerUnit_UI());
+      DrawInventoryContent(UNIT::Player::GetPlayerUnitUI());
       CurrentInventoryPage = nPrevPage;
       D2Win::Src::D2WinFont::SetAndReturnLastFont(1);
 
       uint16_t wszPlayerName[0x17];
       Fog::File::CONTAINER_InitializeBuffer(wszPlayerName, 2, 0x17, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
-      D2UnitStrc* pLocalPlayer = UNIT::Player::GetPlayerUnit_UI();
+      D2UnitStrc* pLocalPlayer = UNIT::Player::GetPlayerUnitUI();
       if (pLocalPlayer) {
         char* pszName = GAME::Roster::GetPlayerRosterName(pLocalPlayer);
         if (pszName) {
@@ -7783,20 +7783,20 @@ void __stdcall DrawInventory() {
       uint16_t wszGold[0xf];
       Fog::File::CONTAINER_InitializeBuffer(wszGold, 2, 0xf, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
       char szGold[16];
-      Storm::Source::SSTR::SStrPrintf(szGold, 0xf, "%d", D2CLIENT_GetTradeAcceptedFlags());
+      Storm::Source::SSTR::SStrPrintf(szGold, 0xf, "%d", GetTradeAcceptedFlags());
       D2Lang::Unicode::UNISYS::win2Unicode(wszGold, szGold, 0xf);
       D2Win::Src::D2WinFont::D2WinFontDrawText(wszGold, gnPanelOffsetX - D2Win::Src::D2WinFont::DrawText0(wszGold) + 0x124, 0x1b - gnPanelOffsetY, 0, 0);
 
       D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x8a7), gnPanelOffsetX - D2Win::Src::D2WinFont::DrawText0(D2Lang::StrTable::strtable::GetLocaleString(0x8a7)) / 2 + 0xbb, 0xf2 - gnPanelOffsetY, 0, 0);
 
-      Storm::Source::SSTR::SStrPrintf(szGold, 0xf, "%d", D2CLIENT_GetTradePlayerGoldAmount());
+      Storm::Source::SSTR::SStrPrintf(szGold, 0xf, "%d", GetTradePlayerGoldAmount());
       D2Lang::Unicode::UNISYS::win2Unicode(wszGold, szGold, 0xf);
       D2Win::Src::D2WinFont::D2WinFontDrawText(wszGold, gnPanelOffsetX - D2Win::Src::D2WinFont::DrawText0(wszGold) + 0x124, 0xf2 - gnPanelOffsetY, 0, 0);
     }
 
     uint8_t nPrevPage = CurrentInventoryPage;
     CurrentInventoryPage = 0;
-    DrawInventoryContent(UNIT::Player::GetPlayerUnit_UI());
+    DrawInventoryContent(UNIT::Player::GetPlayerUnitUI());
     CurrentInventoryPage = nPrevPage;
 
     InitInventory();
@@ -7809,12 +7809,12 @@ void __stdcall DrawInventory() {
     sGfxData.nFrameNumber = (gbInvPanelButtonPressed != 0) + 10;
     D2gfx::D2GFX::DrawImage(&sGfxData, ui::ScreenSizeX - gnPanelOffsetX - 0x12e, ScreenSizeY + gnPanelOffsetY - 0x40, -1, DRAW_SOLID, nullptr);
 
-    D2UnitStrc* pDescUnit = UNIT::Player::GetPlayerUnit_UI();
+    D2UnitStrc* pDescUnit = UNIT::Player::GetPlayerUnitUI();
     BOOL bOtherUnit = 0;
     if (g_nCurrentInventoryPage >= 1 && g_nCurrentInventoryPage <= 9 && nMouseX < ui::ScreenSizeX / 2) {
       int nUnitGuid;
       if (npcmenu::GetInteractedUnitGuid(&nUnitGuid)) {
-        D2UnitStrc* pMonster = UNIT::CUnit::UNITS_FindClientSideUnit(nUnitGuid, UNIT_MONSTER);
+        D2UnitStrc* pMonster = UNIT::CUnit::UnitGetFromId(nUnitGuid, UNIT_MONSTER);
         if (pMonster) {
           pDescUnit = pMonster;
           bOtherUnit = 1;
@@ -7833,7 +7833,7 @@ static BOOL __stdcall sClickItemLeft(D2UnitStrc * pUnit, D2InventoryStrc * pInve
     }
 
     D2UnitStrc* pHandItem = D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pInventory);
-    const int32_t nInvRecord = D2Common::Units::GetInventoryRecordId(pUnit, nPage, GAME::Game::CLIENT_CheckExpansion());
+    const int32_t nInvRecord = D2Common::Units::GetInventoryRecordId(pUnit, nPage, GAME::Game::CheckExpansion());
     const uint32_t nGridX = (x - pInvLayout->left) / (uint32_t)pInvLayout->SlotPixelWidth;
     const uint32_t nGridY = (y - pInvLayout->top) / (uint32_t)pInvLayout->SlotPixelHeigth;
     int nItemX;
@@ -7845,9 +7845,9 @@ static BOOL __stdcall sClickItemLeft(D2UnitStrc * pUnit, D2InventoryStrc * pInve
       if (pCursorItem && pItem) {
         bResult = 1;
         if (!UNIT::PlayerIsUnInterruptable(pItem)) {
-          if (pUnit == UNIT::Player::GetPlayerUnit_UI() && nPage != 1 && nPage != 2 && CheckActionThrottle()) {
-            GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x27, !pItem ? -1 : UnitGetId(pItem), !pCursorItem ? -1 : UnitGetId(pCursorItem));
-            UNIT::ITEM_RemoveClientSide(pItem);
+          if (pUnit == UNIT::Player::GetPlayerUnitUI() && nPage != 1 && nPage != 2 && CheckActionThrottle()) {
+            GAME::Msg::D2GSSendIntInt(0x27, !pItem ? -1 : UnitGetId(pItem), !pCursorItem ? -1 : UnitGetId(pCursorItem));
+            UNIT::ItemRemoveClientSide(pItem);
           } else {
             bResult = 0;
           }
@@ -7858,9 +7858,9 @@ static BOOL __stdcall sClickItemLeft(D2UnitStrc * pUnit, D2InventoryStrc * pInve
       if (pItem) {
         bResult = 1;
         if (!UNIT::PlayerIsUnInterruptable(pItem)) {
-          if (pUnit == UNIT::Player::GetPlayerUnit_UI() && nPage != 1 && nPage != 2 && CheckActionThrottle()) {
-            GAME::Msg::NET_D2GS_CLIENT_Send_INT(0x4c, UnitGetId(pItem));
-            UNIT::ITEM_RemoveClientSide(pItem);
+          if (pUnit == UNIT::Player::GetPlayerUnitUI() && nPage != 1 && nPage != 2 && CheckActionThrottle()) {
+            GAME::Msg::D2GSSendInt(0x4c, UnitGetId(pItem));
+            UNIT::ItemRemoveClientSide(pItem);
           } else {
             bResult = 0;
           }
@@ -7869,32 +7869,32 @@ static BOOL __stdcall sClickItemLeft(D2UnitStrc * pUnit, D2InventoryStrc * pInve
     } else if (!pHandItem) {
       D2UnitStrc* pItem = D2Common::INVENTORY::Inventory::GetUnitAndXAndY(pInventory, nGridX, nGridY, &nItemX, &nItemY, nInvRecord, nPage);
       if (pItem) {
-        const BOOL bIsPlayer = pUnit == UNIT::Player::GetPlayerUnit_UI();
+        const BOOL bIsPlayer = pUnit == UNIT::Player::GetPlayerUnitUI();
         if (IsInteractiveMode() && bIsPlayer == 1) {
           if (!UNIT::PlayerIsUnInterruptable(pItem) && CheckActionThrottle()) {
             if (GetAsyncKeyState(0x11 /* VK_CONTROL */) & 0x8000) {
               int nNpcGuid;
               if (npcmenu::GetInteractedUnitGuid(&nNpcGuid)) {
-                D2UnitStrc* pNpc = UNIT::CUnit::UNITS_FindClientSideUnit(nNpcGuid, UNIT_MONSTER);
+                D2UnitStrc* pNpc = UNIT::CUnit::UnitGetFromId(nNpcGuid, UNIT_MONSTER);
                 if (pNpc) {
                   if (D2Common::ITEMS::Items::CheckItemDataD2ItemFlagMonster(pItem)) {
-                    const int32_t nCost = D2Common::ITEMS::Items::CalcTransactionCostThunk(UNIT::Player::GetPlayerUnit_Net(), pItem, GAME::Game::GetDificulity(), npcmenu::GetQuestInfo(), !pNpc ? -1 : UnitGetClass(pNpc), 1);
-                    /* sell the item to the NPC */ GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT_INT_INT(0x33, !pNpc ? -1 : UnitGetId(pNpc), !pItem ? -1 : UnitGetId(pItem), !pItem ? -1 : pItem->eAnimMode.ePlayerMode, nCost);
+                    const int32_t nCost = D2Common::ITEMS::Items::CalcTransactionCostThunk(UNIT::Player::UnitGetControlUnit(), pItem, GAME::Game::GetDificulity(), npcmenu::GetQuestInfo(), !pNpc ? -1 : UnitGetClass(pNpc), 1);
+                    /* sell the item to the NPC */ GAME::Msg::D2GSSendIntIntIntInt(0x33, !pNpc ? -1 : UnitGetId(pNpc), !pItem ? -1 : UnitGetId(pItem), !pItem ? -1 : pItem->eAnimMode.ePlayerMode, nCost);
                   } else {
-                    UNIT::UnitSnd::UNITSND_PlayPlayerSound(pUnit, 0x13);
+                    UNIT::UnitSnd::PlayPlayerSound(pUnit, 0x13);
                   }
                 }
               }
             } else if ((targetItem & 4) && D2Common::ITEMS::Items::GetTxtItemTypesBeltable(pItem) && !D2Common::ITEMS::Items::GetContainingInventoryPage(pItem)) {
-              /* shift left-click: to the belt */ GAME::Msg::NET_D2GS_CLIENT_Send_INT(99, UnitGetId(pItem));
-              Sound::SOUND_PlaySound(SOUND_ITEM_WAND, nullptr, 0, 0, 0);
+              /* shift left-click: to the belt */ GAME::Msg::D2GSSendInt(99, UnitGetId(pItem));
+              Sound::SoundPlaySound(SOUND_ITEM_WAND, nullptr, 0, 0, 0);
             } else {
-              /* pick the item up */ GAME::Msg::NET_D2GS_CLIENT_Send_INT(0x19, UnitGetId(pItem));
+              /* pick the item up */ GAME::Msg::D2GSSendInt(0x19, UnitGetId(pItem));
               DrawShopRelated = 1;
             }
 
             bResult = 1;
-            UNIT::ITEM_RemoveClientSide(pItem);
+            UNIT::ItemRemoveClientSide(pItem);
           }
         } else if (g_nCurrentInventoryPage < 0x13) {
           sHandleShopAction(y, pItem, pUnit, bIsPlayer, x, 0, 0);
@@ -7918,16 +7918,16 @@ static BOOL __stdcall sClickItemLeft(D2UnitStrc * pUnit, D2InventoryStrc * pInve
       if (pTarget && nCollisions == 1) {
         if (D2Common::ITEMS::Items::AreStackablesEqual(pHandItem, pTarget)) {
           if (!UNIT::PlayerIsUnInterruptable(pHandItem) && CheckActionThrottle() && g_nCurrentInventoryPage != 0xb && nPage != 2) {
-            GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x21, !pHandItem ? -1 : UnitGetId(pHandItem), !pTarget ? -1 : UnitGetId(pTarget));
-            UNIT::ITEM_RemoveClientSide(pHandItem);
-            Sound::SOUND_PlaySound(UNIT::SOUND_GetIdFromUnit(pHandItem), nullptr, 0, 0, 0);
+            GAME::Msg::D2GSSendIntInt(0x21, !pHandItem ? -1 : UnitGetId(pHandItem), !pTarget ? -1 : UnitGetId(pTarget));
+            UNIT::ItemRemoveClientSide(pHandItem);
+            Sound::SoundPlaySound(UNIT::SoundGetIdFromUnit(pHandItem), nullptr, 0, 0, 0);
             bResult = 1;
           }
         } else if (gpInventoryContextUi >= 0 && gaInventorySelectState >= 0) {
           if (ItemCanTheseBeSocketed(pHandItem, pTarget) && !UNIT::PlayerIsUnInterruptable(pHandItem) && CheckActionThrottle()) {
-            GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x28, !pHandItem ? -1 : UnitGetId(pHandItem), !pTarget ? -1 : UnitGetId(pTarget));
-            UNIT::ITEM_RemoveClientSide(pHandItem);
-            Sound::SOUND_PlaySound(UNIT::SOUND_GetIdFromUnit(pTarget), nullptr, 0, 0, 0);
+            GAME::Msg::D2GSSendIntInt(0x28, !pHandItem ? -1 : UnitGetId(pHandItem), !pTarget ? -1 : UnitGetId(pTarget));
+            UNIT::ItemRemoveClientSide(pHandItem);
+            Sound::SoundPlaySound(UNIT::SoundGetIdFromUnit(pTarget), nullptr, 0, 0, 0);
             bPlace = 0;
             bResult = 1;
           }
@@ -7936,9 +7936,9 @@ static BOOL __stdcall sClickItemLeft(D2UnitStrc * pUnit, D2InventoryStrc * pInve
               && D2Common::ITEMS::Items::GetMagicSuffix(pHandItem, 0) == D2Common::ITEMS::Items::GetMagicSuffix(pTarget, 0)
               && !UNIT::PlayerIsUnInterruptable(pHandItem) && CheckActionThrottle() && g_nCurrentInventoryPage != 0xb) {
             SpellSel::ClearChargedSkillBindings();
-            /* scroll into its book */ GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x29, !pHandItem ? -1 : UnitGetId(pHandItem), !pTarget ? -1 : UnitGetId(pTarget));
-            UNIT::ITEM_RemoveClientSide(pHandItem);
-            Sound::SOUND_PlaySound(UNIT::SOUND_GetIdFromUnit(pTarget), nullptr, 0, 0, 0);
+            /* scroll into its book */ GAME::Msg::D2GSSendIntInt(0x29, !pHandItem ? -1 : UnitGetId(pHandItem), !pTarget ? -1 : UnitGetId(pTarget));
+            UNIT::ItemRemoveClientSide(pHandItem);
+            Sound::SoundPlaySound(UNIT::SoundGetIdFromUnit(pTarget), nullptr, 0, 0, 0);
             bPlace = 0;
             bResult = 1;
           }
@@ -7948,14 +7948,14 @@ put_in_cube:
             if (!UNIT::PlayerIsUnInterruptable(pHandItem) && CheckActionThrottle()) {
               int nFreeX;
               int nFreeY;
-              const int32_t nCubeRecord = D2Common::Units::GetInventoryRecordId(pUnit, 3, GAME::Game::CLIENT_CheckExpansion());
+              const int32_t nCubeRecord = D2Common::Units::GetInventoryRecordId(pUnit, 3, GAME::Game::CheckExpansion());
               if (D2Common::INVENTORY::Inventory::FindItemGridPosition(pInventory, pHandItem, nCubeRecord, &nFreeX, &nFreeY, 3)) {
-                /* into the cube */ GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x2a, !pHandItem ? -1 : UnitGetId(pHandItem), !pTarget ? -1 : UnitGetId(pTarget));
-                UNIT::ITEM_RemoveClientSide(pHandItem);
-                Sound::SOUND_PlaySound(UNIT::SOUND_GetIdFromUnit(pTarget), nullptr, 0, 0, 0);
+                /* into the cube */ GAME::Msg::D2GSSendIntInt(0x2a, !pHandItem ? -1 : UnitGetId(pHandItem), !pTarget ? -1 : UnitGetId(pTarget));
+                UNIT::ItemRemoveClientSide(pHandItem);
+                Sound::SoundPlaySound(UNIT::SoundGetIdFromUnit(pTarget), nullptr, 0, 0, 0);
                 bResult = 1;
               } else {
-                UNIT::UnitSnd::UNITSND_PlayPlayerSound(pUnit, 0x13);
+                UNIT::UnitSnd::PlayPlayerSound(pUnit, 0x13);
               }
               goto placed;
             }
@@ -7963,9 +7963,9 @@ put_in_cube:
 
           if (bPlace && D2Common::INVENTORY::Inventory::CheckGridOccupancy(pInventory, pHandItem, gpInventoryContextUi, gaInventorySelectState, nInvRecord, &pSwapItem, nPage, 0)
               && !UNIT::PlayerIsUnInterruptable(pHandItem) && CheckActionThrottle() && nPage != 2) {
-            /* swap with the item under it */ GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT_INT_INT(0x1f, !pHandItem ? -1 : UnitGetId(pHandItem), !pSwapItem ? -1 : UnitGetId(pSwapItem), gpInventoryContextUi, gaInventorySelectState);
-            UNIT::ITEM_RemoveClientSide(pHandItem);
-            Sound::SOUND_PlaySound(UNIT::SOUND_GetIdFromUnit(pHandItem), nullptr, 0, 0, 0);
+            /* swap with the item under it */ GAME::Msg::D2GSSendIntIntIntInt(0x1f, !pHandItem ? -1 : UnitGetId(pHandItem), !pSwapItem ? -1 : UnitGetId(pSwapItem), gpInventoryContextUi, gaInventorySelectState);
+            UNIT::ItemRemoveClientSide(pHandItem);
+            Sound::SoundPlaySound(UNIT::SoundGetIdFromUnit(pHandItem), nullptr, 0, 0, 0);
             bResult = 1;
           }
 placed:
@@ -7990,9 +7990,9 @@ placed:
         int nExchangeCount;
         if (D2Common::INVENTORY::Inventory::CheckGridCollisions(pInventory, pHandItem, nCellX, nCellY, nInvRecord, &pExchangeItem, &nExchangeCount, nPage)
             && !UNIT::PlayerIsUnInterruptable(pHandItem) && CheckActionThrottle()) {
-          /* put the item into the grid */ GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT_INT_INT(0x18, !pHandItem ? -1 : UnitGetId(pHandItem), nCellX, nCellY, nPage);
-          UNIT::ITEM_RemoveClientSide(pHandItem);
-          Sound::SOUND_PlaySound(UNIT::SOUND_GetIdFromUnit(pHandItem), nullptr, 0, 0, 0);
+          /* put the item into the grid */ GAME::Msg::D2GSSendIntIntIntInt(0x18, !pHandItem ? -1 : UnitGetId(pHandItem), nCellX, nCellY, nPage);
+          UNIT::ItemRemoveClientSide(pHandItem);
+          Sound::SoundPlaySound(UNIT::SoundGetIdFromUnit(pHandItem), nullptr, 0, 0, 0);
           bResult = 1;
         }
       }
@@ -8010,14 +8010,14 @@ uint32_t __fastcall EquipItemRight(D2UnitStrc * pUnit, D2InventoryStrc * pInvent
     if (Cursor::GetItemType() == 6) {
       D2UnitStrc* pCursorItem = Cursor::GetCursorItem();
       if (pCursorItem && pRightArmItem && !UNIT::PlayerIsUnInterruptable(pRightArmItem) && CheckActionThrottle()) {
-        GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x27, D2Common::Units::GetGUIDInline(pRightArmItem), D2Common::Units::GetGUIDInline(pCursorItem));
-        UNIT::ITEM_RemoveClientSide(pRightArmItem);
+        GAME::Msg::D2GSSendIntInt(0x27, D2Common::Units::GetGUIDInline(pRightArmItem), D2Common::Units::GetGUIDInline(pCursorItem));
+        UNIT::ItemRemoveClientSide(pRightArmItem);
         bResult = 1;
       }
     } else if (Cursor::GetItemType() == 8) {
       if (pRightArmItem && !UNIT::PlayerIsUnInterruptable(pRightArmItem) && CheckActionThrottle()) {
-        GAME::Msg::NET_D2GS_CLIENT_Send_INT(0x4c, D2Common::Units::GetGUIDInline(pRightArmItem));
-        UNIT::ITEM_RemoveClientSide(pRightArmItem);
+        GAME::Msg::D2GSSendInt(0x4c, D2Common::Units::GetGUIDInline(pRightArmItem));
+        UNIT::ItemRemoveClientSide(pRightArmItem);
         bResult = 1;
       }
     }
@@ -8028,27 +8028,27 @@ uint32_t __fastcall EquipItemRight(D2UnitStrc * pUnit, D2InventoryStrc * pInvent
           if (D2Common::INVENTORY::Inventory::GetEquipActionForBodySlot(pUnit, nBodySlot, pItem, 1)) {
             const eD2PlayerClassIDDWORD eItemClass = D2Common::ITEMS::Items::ItemTypesGetClass(pItem);
             if (eItemClass == CLASS_COUNT || eItemClass == D2Common::Units::GetClassIdInline(pUnit)) {
-              UNIT::UnitSnd::UNITSND_PlayPlayerSound(pUnit, 0x14);
+              UNIT::UnitSnd::PlayPlayerSound(pUnit, 0x14);
               return 1;
             }
           }
-          UNIT::UnitSnd::UNITSND_PlayPlayerSound(pUnit, 0x13);
+          UNIT::UnitSnd::PlayPlayerSound(pUnit, 0x13);
         }
         return 1;
       case 1:
         if (!UNIT::PlayerIsUnInterruptable(pItem) && CheckActionThrottle()) {
-          GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x1a, D2Common::Units::GetGUIDInline(pItem), BODYLOC_R_ARM);
-          UNIT::ITEM_RemoveClientSide(pItem);
-          Sound::SOUND_PlaySound(UNIT::SOUND_GetIdFromUnit(pItem), nullptr, 0, 0, 0);
+          GAME::Msg::D2GSSendIntInt(0x1a, D2Common::Units::GetGUIDInline(pItem), BODYLOC_R_ARM);
+          UNIT::ItemRemoveClientSide(pItem);
+          Sound::SoundPlaySound(UNIT::SoundGetIdFromUnit(pItem), nullptr, 0, 0, 0);
           bResult = 1;
         }
         break;
       case 2:
         if (!UNIT::PlayerIsUnInterruptable(pItem) && !UNIT::PlayerIsUnInterruptable(pLeftArmItem) && CheckActionThrottle()) {
-          GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x1b, D2Common::Units::GetGUIDInline(pItem), BODYLOC_R_ARM);
-          UNIT::ITEM_RemoveClientSide(pLeftArmItem);
-          UNIT::ITEM_RemoveClientSide(pItem);
-          Sound::SOUND_PlaySound(UNIT::SOUND_GetIdFromUnit(pItem), nullptr, 0, 0, 0);
+          GAME::Msg::D2GSSendIntInt(0x1b, D2Common::Units::GetGUIDInline(pItem), BODYLOC_R_ARM);
+          UNIT::ItemRemoveClientSide(pLeftArmItem);
+          UNIT::ItemRemoveClientSide(pItem);
+          Sound::SoundPlaySound(UNIT::SoundGetIdFromUnit(pItem), nullptr, 0, 0, 0);
           DrawShopRelated = 1;
           bResult = 1;
         }
@@ -8056,8 +8056,8 @@ uint32_t __fastcall EquipItemRight(D2UnitStrc * pUnit, D2InventoryStrc * pInvent
       case 3:
         if (IsInteractiveModeEx()) {
           if (!UNIT::PlayerIsUnInterruptable(pRightArmItem) && CheckActionThrottle()) {
-            GAME::Msg::NET_D2GS_CLIENT_Send_SHORT(0x1c, BODYLOC_R_ARM);
-            UNIT::ITEM_RemoveClientSide(pRightArmItem);
+            GAME::Msg::D2GSSendShort(0x1c, BODYLOC_R_ARM);
+            UNIT::ItemRemoveClientSide(pRightArmItem);
             DrawShopRelated = 1;
             bResult = 1;
           }
@@ -8069,34 +8069,34 @@ uint32_t __fastcall EquipItemRight(D2UnitStrc * pUnit, D2InventoryStrc * pInvent
         if (g_nCurrentInventoryPage == 4) {
           sHandleShopAction(gnInvMouseY, pLeftArmItem, pUnit, 1, gnInvMouseX, 0, 0);
         } else if (!UNIT::PlayerIsUnInterruptable(pLeftArmItem) && CheckActionThrottle()) {
-          GAME::Msg::NET_D2GS_CLIENT_Send_SHORT(0x1c, BODYLOC_L_ARM);
-          UNIT::ITEM_RemoveClientSide(pLeftArmItem);
+          GAME::Msg::D2GSSendShort(0x1c, BODYLOC_L_ARM);
+          UNIT::ItemRemoveClientSide(pLeftArmItem);
           DrawShopRelated = 1;
           bResult = 1;
         }
         break;
       case 5:
         if (!UNIT::PlayerIsUnInterruptable(pRightArmItem) && CheckActionThrottle()) {
-          GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x1d, D2Common::Units::GetGUIDInline(pItem), BODYLOC_R_ARM);
-          UNIT::ITEM_RemoveClientSide(pItem);
-          Sound::SOUND_PlaySound(UNIT::SOUND_GetIdFromUnit(pItem), nullptr, 0, 0, 0);
+          GAME::Msg::D2GSSendIntInt(0x1d, D2Common::Units::GetGUIDInline(pItem), BODYLOC_R_ARM);
+          UNIT::ItemRemoveClientSide(pItem);
+          Sound::SoundPlaySound(UNIT::SoundGetIdFromUnit(pItem), nullptr, 0, 0, 0);
           bResult = 1;
         }
         break;
       case 7:
         if (!UNIT::PlayerIsUnInterruptable(pItem) && !UNIT::PlayerIsUnInterruptable(pRightArmItem) && !UNIT::PlayerIsUnInterruptable(pLeftArmItem) && CheckActionThrottle()) {
-          GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x1e, D2Common::Units::GetGUIDInline(pItem), BODYLOC_R_ARM);
-          UNIT::ITEM_RemoveClientSide(pItem);
-          UNIT::ITEM_RemoveClientSide(pRightArmItem);
-          UNIT::ITEM_RemoveClientSide(pLeftArmItem);
+          GAME::Msg::D2GSSendIntInt(0x1e, D2Common::Units::GetGUIDInline(pItem), BODYLOC_R_ARM);
+          UNIT::ItemRemoveClientSide(pItem);
+          UNIT::ItemRemoveClientSide(pRightArmItem);
+          UNIT::ItemRemoveClientSide(pLeftArmItem);
           bResult = 1;
         }
         break;
       case 6:
         if (!UNIT::PlayerIsUnInterruptable(pItem) && CheckActionThrottle() && g_nCurrentInventoryPage != 0xb) {
-          GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x21, D2Common::Units::GetGUIDInline(pItem), D2Common::Units::GetGUIDInline(pRightArmItem));
-          UNIT::ITEM_RemoveClientSide(pItem);
-          Sound::SOUND_PlaySound(UNIT::SOUND_GetIdFromUnit(pItem), nullptr, 0, 0, 0);
+          GAME::Msg::D2GSSendIntInt(0x21, D2Common::Units::GetGUIDInline(pItem), D2Common::Units::GetGUIDInline(pRightArmItem));
+          UNIT::ItemRemoveClientSide(pItem);
+          Sound::SoundPlaySound(UNIT::SoundGetIdFromUnit(pItem), nullptr, 0, 0, 0);
           bResult = 1;
         }
         break;
@@ -8115,14 +8115,14 @@ uint32_t __fastcall EquipItemLeft(D2UnitStrc * pUnit, D2InventoryStrc * pInvento
     if (Cursor::GetItemType() == 6) {
       D2UnitStrc* pCursorItem = Cursor::GetCursorItem();
       if (pCursorItem && pLeftArmItem && !UNIT::PlayerIsUnInterruptable(pLeftArmItem) && CheckActionThrottle()) {
-        GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x27, D2Common::Units::GetGUIDInline(pLeftArmItem), D2Common::Units::GetGUIDInline(pCursorItem));
-        UNIT::ITEM_RemoveClientSide(pLeftArmItem);
+        GAME::Msg::D2GSSendIntInt(0x27, D2Common::Units::GetGUIDInline(pLeftArmItem), D2Common::Units::GetGUIDInline(pCursorItem));
+        UNIT::ItemRemoveClientSide(pLeftArmItem);
         bResult = 1;
       }
     } else if (Cursor::GetItemType() == 8) {
       if (pLeftArmItem && !UNIT::PlayerIsUnInterruptable(pLeftArmItem) && CheckActionThrottle()) {
-        GAME::Msg::NET_D2GS_CLIENT_Send_INT(0x4c, D2Common::Units::GetGUIDInline(pLeftArmItem));
-        UNIT::ITEM_RemoveClientSide(pLeftArmItem);
+        GAME::Msg::D2GSSendInt(0x4c, D2Common::Units::GetGUIDInline(pLeftArmItem));
+        UNIT::ItemRemoveClientSide(pLeftArmItem);
         bResult = 1;
       }
     }
@@ -8133,27 +8133,27 @@ uint32_t __fastcall EquipItemLeft(D2UnitStrc * pUnit, D2InventoryStrc * pInvento
           if (D2Common::INVENTORY::Inventory::GetEquipActionForBodySlot(pUnit, nBodySlot, pItem, 1)) {
             const eD2PlayerClassIDDWORD eItemClass = D2Common::ITEMS::Items::ItemTypesGetClass(pItem);
             if (eItemClass == CLASS_COUNT || eItemClass == D2Common::Units::GetClassIdInline(pUnit)) {
-              UNIT::UnitSnd::UNITSND_PlayPlayerSound(pUnit, 0x14);
+              UNIT::UnitSnd::PlayPlayerSound(pUnit, 0x14);
               return 1;
             }
           }
-          UNIT::UnitSnd::UNITSND_PlayPlayerSound(pUnit, 0x13);
+          UNIT::UnitSnd::PlayPlayerSound(pUnit, 0x13);
         }
         return 1;
       case 1:
         if (!UNIT::PlayerIsUnInterruptable(pItem) && CheckActionThrottle()) {
-          GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x1a, D2Common::Units::GetGUIDInline(pItem), BODYLOC_L_ARM);
-          UNIT::ITEM_RemoveClientSide(pItem);
-          Sound::SOUND_PlaySound(UNIT::SOUND_GetIdFromUnit(pItem), nullptr, 0, 0, 0);
+          GAME::Msg::D2GSSendIntInt(0x1a, D2Common::Units::GetGUIDInline(pItem), BODYLOC_L_ARM);
+          UNIT::ItemRemoveClientSide(pItem);
+          Sound::SoundPlaySound(UNIT::SoundGetIdFromUnit(pItem), nullptr, 0, 0, 0);
           bResult = 1;
         }
         break;
       case 2:
         if (!UNIT::PlayerIsUnInterruptable(pItem) && !UNIT::PlayerIsUnInterruptable(pRightArmItem) && CheckActionThrottle()) {
-          GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x1b, D2Common::Units::GetGUIDInline(pItem), BODYLOC_L_ARM);
-          UNIT::ITEM_RemoveClientSide(pRightArmItem);
-          UNIT::ITEM_RemoveClientSide(pItem);
-          Sound::SOUND_PlaySound(UNIT::SOUND_GetIdFromUnit(pItem), nullptr, 0, 0, 0);
+          GAME::Msg::D2GSSendIntInt(0x1b, D2Common::Units::GetGUIDInline(pItem), BODYLOC_L_ARM);
+          UNIT::ItemRemoveClientSide(pRightArmItem);
+          UNIT::ItemRemoveClientSide(pItem);
+          Sound::SoundPlaySound(UNIT::SoundGetIdFromUnit(pItem), nullptr, 0, 0, 0);
           DrawShopRelated = 1;
           bResult = 1;
         }
@@ -8161,8 +8161,8 @@ uint32_t __fastcall EquipItemLeft(D2UnitStrc * pUnit, D2InventoryStrc * pInvento
       case 3:
         if (IsInteractiveModeEx()) {
           if (!UNIT::PlayerIsUnInterruptable(pLeftArmItem) && CheckActionThrottle()) {
-            GAME::Msg::NET_D2GS_CLIENT_Send_SHORT(0x1c, BODYLOC_L_ARM);
-            UNIT::ITEM_RemoveClientSide(pLeftArmItem);
+            GAME::Msg::D2GSSendShort(0x1c, BODYLOC_L_ARM);
+            UNIT::ItemRemoveClientSide(pLeftArmItem);
             DrawShopRelated = 1;
             bResult = 1;
           }
@@ -8174,34 +8174,34 @@ uint32_t __fastcall EquipItemLeft(D2UnitStrc * pUnit, D2InventoryStrc * pInvento
         if (g_nCurrentInventoryPage == 4) {
           sHandleShopAction(gnInvMouseY, pRightArmItem, pUnit, 1, gnInvMouseX, 0, 0);
         } else if (!UNIT::PlayerIsUnInterruptable(pRightArmItem) && CheckActionThrottle()) {
-          GAME::Msg::NET_D2GS_CLIENT_Send_SHORT(0x1c, BODYLOC_R_ARM);
-          UNIT::ITEM_RemoveClientSide(pRightArmItem);
+          GAME::Msg::D2GSSendShort(0x1c, BODYLOC_R_ARM);
+          UNIT::ItemRemoveClientSide(pRightArmItem);
           DrawShopRelated = 1;
           bResult = 1;
         }
         break;
       case 5:
         if (!UNIT::PlayerIsUnInterruptable(pLeftArmItem) && CheckActionThrottle()) {
-          GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x1d, D2Common::Units::GetGUIDInline(pItem), BODYLOC_L_ARM);
-          UNIT::ITEM_RemoveClientSide(pItem);
-          Sound::SOUND_PlaySound(UNIT::SOUND_GetIdFromUnit(pItem), nullptr, 0, 0, 0);
+          GAME::Msg::D2GSSendIntInt(0x1d, D2Common::Units::GetGUIDInline(pItem), BODYLOC_L_ARM);
+          UNIT::ItemRemoveClientSide(pItem);
+          Sound::SoundPlaySound(UNIT::SoundGetIdFromUnit(pItem), nullptr, 0, 0, 0);
           bResult = 1;
         }
         break;
       case 7:
         if (!UNIT::PlayerIsUnInterruptable(pItem) && !UNIT::PlayerIsUnInterruptable(pRightArmItem) && !UNIT::PlayerIsUnInterruptable(pLeftArmItem) && CheckActionThrottle()) {
-          GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x1e, D2Common::Units::GetGUIDInline(pItem), BODYLOC_L_ARM);
-          UNIT::ITEM_RemoveClientSide(pItem);
-          UNIT::ITEM_RemoveClientSide(pRightArmItem);
-          UNIT::ITEM_RemoveClientSide(pLeftArmItem);
+          GAME::Msg::D2GSSendIntInt(0x1e, D2Common::Units::GetGUIDInline(pItem), BODYLOC_L_ARM);
+          UNIT::ItemRemoveClientSide(pItem);
+          UNIT::ItemRemoveClientSide(pRightArmItem);
+          UNIT::ItemRemoveClientSide(pLeftArmItem);
           bResult = 1;
         }
         break;
       case 6:
         if (!UNIT::PlayerIsUnInterruptable(pItem) && CheckActionThrottle() && g_nCurrentInventoryPage != 0xb) {
-          GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x21, D2Common::Units::GetGUIDInline(pItem), D2Common::Units::GetGUIDInline(pLeftArmItem));
-          UNIT::ITEM_RemoveClientSide(pItem);
-          Sound::SOUND_PlaySound(UNIT::SOUND_GetIdFromUnit(pItem), nullptr, 0, 0, 0);
+          GAME::Msg::D2GSSendIntInt(0x21, D2Common::Units::GetGUIDInline(pItem), D2Common::Units::GetGUIDInline(pLeftArmItem));
+          UNIT::ItemRemoveClientSide(pItem);
+          Sound::SoundPlaySound(UNIT::SoundGetIdFromUnit(pItem), nullptr, 0, 0, 0);
           bResult = 1;
         }
         break;
@@ -8218,15 +8218,15 @@ uint32_t __fastcall EquipItemDefault(D2UnitStrc * pUnit, D2InventoryStrc * pInve
       D2UnitStrc* pCursorItem = Cursor::GetCursorItem();
       pItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, bodyLocation);
       if (pCursorItem && pItem && !UNIT::PlayerIsUnInterruptable(pItem) && CheckActionThrottle()) {
-        GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x27, UnitGetId(pItem), D2Common::Units::GetGUIDInline(pCursorItem));
-        UNIT::ITEM_RemoveClientSide(pItem);
+        GAME::Msg::D2GSSendIntInt(0x27, UnitGetId(pItem), D2Common::Units::GetGUIDInline(pCursorItem));
+        UNIT::ItemRemoveClientSide(pItem);
         bResult = 1;
       }
     } else if (Cursor::GetItemType() == 8) {
       pItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, bodyLocation);
       if (pItem && !UNIT::PlayerIsUnInterruptable(pItem) && CheckActionThrottle()) {
-        GAME::Msg::NET_D2GS_CLIENT_Send_INT(0x4c, UnitGetId(pItem));
-        UNIT::ITEM_RemoveClientSide(pItem);
+        GAME::Msg::D2GSSendInt(0x4c, UnitGetId(pItem));
+        UNIT::ItemRemoveClientSide(pItem);
         bResult = 1;
       }
     } else {
@@ -8236,18 +8236,18 @@ uint32_t __fastcall EquipItemDefault(D2UnitStrc * pUnit, D2InventoryStrc * pInve
             if (D2Common::INVENTORY::Inventory::GetEquipActionForBodySlot(pUnit, bodyLocation, pItem, 1)) {
               eD2PlayerClassIDDWORD eItemClass = D2Common::ITEMS::Items::ItemTypesGetClass(pItem);
               if (eItemClass == CLASS_COUNT || eItemClass == D2Common::Units::GetClassIdInline(pUnit)) {
-                UNIT::UnitSnd::UNITSND_PlayPlayerSound(pUnit, 0x14);
+                UNIT::UnitSnd::PlayPlayerSound(pUnit, 0x14);
                 return 1;
               }
             }
-            UNIT::UnitSnd::UNITSND_PlayPlayerSound(pUnit, 0x13);
+            UNIT::UnitSnd::PlayPlayerSound(pUnit, 0x13);
           }
           return 1;
         case 1:
           if (!UNIT::PlayerIsUnInterruptable(pItem) && CheckActionThrottle()) {
-            GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x1a, D2Common::Units::GetGUIDInline(pItem), (uint16_t)bodyLocation);
-            UNIT::ITEM_RemoveClientSide(pItem);
-            Sound::SOUND_PlaySound(UNIT::SOUND_GetIdFromUnit(pItem), nullptr, 0, 0, 0);
+            GAME::Msg::D2GSSendIntInt(0x1a, D2Common::Units::GetGUIDInline(pItem), (uint16_t)bodyLocation);
+            UNIT::ItemRemoveClientSide(pItem);
+            Sound::SoundPlaySound(UNIT::SoundGetIdFromUnit(pItem), nullptr, 0, 0, 0);
             DrawShopRelated = 1;
             bResult = 1;
           }
@@ -8255,7 +8255,7 @@ uint32_t __fastcall EquipItemDefault(D2UnitStrc * pUnit, D2InventoryStrc * pInve
         case 3:
           if (IsInteractiveModeEx()) {
             if (CheckActionThrottle()) {
-              GAME::Msg::NET_D2GS_CLIENT_Send_SHORT(0x1c, (uint16_t)bodyLocation);
+              GAME::Msg::D2GSSendShort(0x1c, (uint16_t)bodyLocation);
               DrawShopRelated = 1;
               bResult = 1;
             }
@@ -8266,9 +8266,9 @@ uint32_t __fastcall EquipItemDefault(D2UnitStrc * pUnit, D2InventoryStrc * pInve
           break;
         case 5:
           if (!UNIT::PlayerIsUnInterruptable(pItem) && CheckActionThrottle()) {
-            GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x1d, D2Common::Units::GetGUIDInline(pItem), (uint16_t)bodyLocation);
-            UNIT::ITEM_RemoveClientSide(pItem);
-            Sound::SOUND_PlaySound(UNIT::SOUND_GetIdFromUnit(pItem), nullptr, 0, 0, 0);
+            GAME::Msg::D2GSSendIntInt(0x1d, D2Common::Units::GetGUIDInline(pItem), (uint16_t)bodyLocation);
+            UNIT::ItemRemoveClientSide(pItem);
+            Sound::SoundPlaySound(UNIT::SoundGetIdFromUnit(pItem), nullptr, 0, 0, 0);
             bResult = 1;
           }
           break;
@@ -8296,7 +8296,7 @@ void __stdcall ClickItemHandler(D2UIMouseMsgStrc * pMsg) {
     /* .rightSecondary = */ nullptr
 }; D2_STATIC_GUARD(BodyClickTable, "D2Client::UI::Inv::ClickItemHandler::BodyClickTable");
 
-    if (GAME::Game::GAMEDATA_GetExitFlag3() || UNIT::Player::IsPlayerDead()) {
+    if (GAME::Game::GetExitFlag3() || UNIT::Player::IsPlayerDead()) {
       pMsg->bHandled = 0;
       return;
     }
@@ -8309,21 +8309,21 @@ void __stdcall ClickItemHandler(D2UIMouseMsgStrc * pMsg) {
       Storm::SMsgBreakHandlerChain(pMsg);
     }
 
-    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnit_UI();
+    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
     InitializeiInventoryPages();
     D2InventoryStrc* pInventory = pUnit->pInventory;
     BOOL bHandled = FALSE;
     if (!Panel::GetBeltSlotHoverFlag()) {
       if (sIsMouseOverGoldButton(nMouseX, nMouseY) && (!g_nCurrentInventoryPage || g_nCurrentInventoryPage == 0xb || g_nCurrentInventoryPage == 0xc || g_nCurrentInventoryPage == 0xf)) {
         gnInvInventoryGold = 1;
-        Sound::SOUND_PlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
+        Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
       }
 
       if (IsMouseOverCloseButton(nMouseX, nMouseY) && (!g_nCurrentInventoryPage || g_nCurrentInventoryPage == 0x13)) {
         gbInvPanelButtonPressed = 1;
         pMsg->bHandled = 1;
         pMsg->dwResult = 0;
-        Sound::SOUND_PlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
+        Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
         Storm::SMsgBreakHandlerChain(pMsg);
         return;
       }
@@ -8353,7 +8353,7 @@ void __stdcall ClickItemHandler(D2UIMouseMsgStrc * pMsg) {
           int nLeft;
           int nRight;
           int nBottom;
-          if (GAME::Game::CLIENT_CheckExpansion()) {
+          if (GAME::Game::CheckExpansion()) {
             nLeft = pBigBankPageGridScreenCoordinates.nPixelLeft;
             nRight = pBigBankPageGridScreenCoordinates.nRight;
             nTop = pBigBankPageGridScreenCoordinates.nTop;
@@ -8366,7 +8366,7 @@ void __stdcall ClickItemHandler(D2UIMouseMsgStrc * pMsg) {
           }
 
           if (nMouseX >= nLeft && nMouseX <= nRight && nMouseY >= nTop && nMouseY <= nBottom) {
-            if (GAME::Game::CLIENT_CheckExpansion()) {
+            if (GAME::Game::CheckExpansion()) {
               sClickItemLeft(pUnit, pInventory, nMouseX, nMouseY, (DWORD)pMsg->nWParam, (D2InventoryLayout*)&pBigBankPageGridScreenCoordinates, '\x04');
             } else {
               sClickItemLeft(pUnit, pInventory, nMouseX, nMouseY, (DWORD)pMsg->nWParam, (D2InventoryLayout*)&pBankPageGridScreenCoordinates, '\x04');
@@ -8407,7 +8407,7 @@ void __stdcall ClickItemHandler(D2UIMouseMsgStrc * pMsg) {
       ui::SetUIFlag(UI_INVENTORY, UI_RESET, 0);
       pMsg->bHandled = 1;
       pMsg->dwResult = 0;
-      Sound::SOUND_PlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
+      Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
       Storm::SMsgBreakHandlerChain(pMsg);
       return;
     }
@@ -8426,9 +8426,9 @@ void __stdcall ClickItemHandler(D2UIMouseMsgStrc * pMsg) {
             D2UnitStrc* pSlotItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, nBodySlot);
             if (ItemCanTheseBeSocketed(pCursorItem, pSlotItem)) {
               if (!UNIT::PlayerIsUnInterruptable(pCursorItem) && CheckActionThrottle()) {
-                /* 28 [DWORD item to socket id] [DWORD socketable item id] */ GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x28, !pCursorItem ? -1 : UnitGetId(pCursorItem), !pSlotItem ? -1 : UnitGetId(pSlotItem));
-                UNIT::ITEM_RemoveClientSide(pCursorItem);
-                Sound::SOUND_PlaySound(UNIT::SOUND_GetIdFromUnit(pSlotItem), nullptr, 0, 0, 0);
+                /* 28 [DWORD item to socket id] [DWORD socketable item id] */ GAME::Msg::D2GSSendIntInt(0x28, !pCursorItem ? -1 : UnitGetId(pCursorItem), !pSlotItem ? -1 : UnitGetId(pSlotItem));
+                UNIT::ItemRemoveClientSide(pCursorItem);
+                Sound::SoundPlaySound(UNIT::SoundGetIdFromUnit(pSlotItem), nullptr, 0, 0, 0);
                 bHandled = TRUE;
               }
 
@@ -8443,7 +8443,7 @@ void __stdcall ClickItemHandler(D2UIMouseMsgStrc * pMsg) {
         }
       }
 
-      if (!bHandled && GAME::Game::CLIENT_CheckExpansion() && sIsMouseOverWeaponSwapSlot(nMouseX, nMouseY)) {
+      if (!bHandled && GAME::Game::CheckExpansion() && sIsMouseOverWeaponSwapSlot(nMouseX, nMouseY)) {
         pMsg->bHandled = 1;
         SwapWeaponSet();
         Storm::SMsgBreakHandlerChain(pMsg);
@@ -8457,7 +8457,7 @@ void __stdcall ClickItemHandler(D2UIMouseMsgStrc * pMsg) {
       if (Cursor::GetItemType() == 6) {
         ui::DropCursorItemOnGround();
       } else if (Cursor::GetItemType() == 8) {
-        GAME::Msg::NET_D2GS_CLIENT_Send_INT(0x4c, -1);
+        GAME::Msg::D2GSSendInt(0x4c, -1);
       }
     }
 
@@ -8473,14 +8473,14 @@ void __stdcall ClickItemHandler(D2UIMouseMsgStrc * pMsg) {
 
 // 1.14d mac: 000b5c72
 void __stdcall InputInventoryRightClick(D2UIMouseMsgStrc * pMsg) {
-    if (GAME::Game::GAMEDATA_GetExitFlag3() || UNIT::Player::IsPlayerDead()) {
+    if (GAME::Game::GetExitFlag3() || UNIT::Player::IsPlayerDead()) {
       pMsg->bHandled = 0;
       return;
     }
 
     int32_t nMouseY = pMsg->uLParam.sMousePos.nMouseY;
     int32_t nMouseX = pMsg->uLParam.sMousePos.nMouseX;
-    D2UnitStrc* pPlayerUnit = UNIT::Player::GetPlayerUnit_UI();
+    D2UnitStrc* pPlayerUnit = UNIT::Player::GetPlayerUnitUI();
     InitializeiInventoryPages();
     D2InventoryStrc* pInventory = pPlayerUnit->pInventory;
     if (Panel::CalcBeltSlotIndex(pMsg)) {
@@ -8509,7 +8509,7 @@ void __stdcall InputInventoryRightClick(D2UIMouseMsgStrc * pMsg) {
         return;
       }
       if (Cursor::GetItemType() == 8) {
-        GAME::Msg::NET_D2GS_CLIENT_Send_INT(0x4c, -1);
+        GAME::Msg::D2GSSendInt(0x4c, -1);
         Storm::SMsgBreakHandlerChain(pMsg);
         return;
       }
@@ -8521,7 +8521,7 @@ void __stdcall InputInventoryRightClick(D2UIMouseMsgStrc * pMsg) {
     } else if (Cursor::GetItemType() == 6) {
       ui::DropCursorItemOnGround();
     } else if (Cursor::GetItemType() == 8) {
-      GAME::Msg::NET_D2GS_CLIENT_Send_INT(0x4c, -1);
+      GAME::Msg::D2GSSendInt(0x4c, -1);
     }
 }
 
@@ -8554,7 +8554,7 @@ void __stdcall SelectDefaultTabForNPC() {
       return;
     }
 
-    D2UnitStrc* pNpcUnit = UNIT::CUnit::UNITS_FindClientSideUnit(nNpcGuid, UNIT_MONSTER);
+    D2UnitStrc* pNpcUnit = UNIT::CUnit::UnitGetFromId(nNpcGuid, UNIT_MONSTER);
     BOOL bPageSelected = FALSE;
     if (pNpcUnit) {
       switch ((uint32_t)UnitGetClass(pNpcUnit)) {
@@ -8603,8 +8603,8 @@ static D2_FORCEINLINE int INV_IsShopPageInline(int nPage) {
 }
 
 void __stdcall HandleRightClick(D2UIMouseMsgStrc * pMsg) {
-    D2UnitStrc* pMyUnit = UNIT::Player::GetPlayerUnit_UI();
-    if (GAME::Game::GAMEDATA_GetExitFlag3() || !pMyUnit || UNIT::Player::IsPlayerDead()) {
+    D2UnitStrc* pMyUnit = UNIT::Player::GetPlayerUnitUI();
+    if (GAME::Game::GetExitFlag3() || !pMyUnit || UNIT::Player::IsPlayerDead()) {
       return;
     }
 
@@ -8622,7 +8622,7 @@ void __stdcall HandleRightClick(D2UIMouseMsgStrc * pMsg) {
     if (Cursor::GetItemType() == 6) {
       ui::DropCursorItemOnGround();
     } else if (Cursor::GetItemType() == 8) {
-      GAME::Msg::NET_D2GS_CLIENT_Send_INT(0x4c, -1);
+      GAME::Msg::D2GSSendInt(0x4c, -1);
     } else if (!D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pMyUnit->pInventory)) {
       if (g_nCurrentInventoryPage == 1 || g_nCurrentInventoryPage == 2) {
         if (nMouseX >= 0 && nMouseX <= pInventoryScreenCoordinates.nLeft && nMouseY >= 0 && nMouseY <= pInventoryScreenCoordinates.nBottom) {
@@ -8634,7 +8634,7 @@ void __stdcall HandleRightClick(D2UIMouseMsgStrc * pMsg) {
             if (!npcmenu::GetInteractedUnitGuid((int*)&nNpcGUID)) {
               EnterShopMode();
             } else {
-              D2UnitStrc* pNpcUnit = UNIT::CUnit::UNITS_FindClientSideUnit(nNpcGUID, UNIT_MONSTER);
+              D2UnitStrc* pNpcUnit = UNIT::CUnit::UnitGetFromId(nNpcGUID, UNIT_MONSTER);
               if (!pNpcUnit) {
                 EnterShopMode();
               } else {
@@ -8650,7 +8650,7 @@ void __stdcall HandleRightClick(D2UIMouseMsgStrc * pMsg) {
         }
       } else if (g_nCurrentInventoryPage == 0xe) {
         if (sIsInTransmogrifyScreenRange(nMouseX, nMouseY)) {
-          UNIT::UnitSnd::UNITSND_PlayPlayerSound(pMyUnit, 0x13);
+          UNIT::UnitSnd::PlayPlayerSound(pMyUnit, 0x13);
         }
       } else if (g_nCurrentInventoryPage == 0xc && sIsInBankPageScreenRange(nMouseX, nMouseY)) {
         if (IsInInventoryScreenRange(nMouseX, nMouseY)) {
@@ -8658,7 +8658,7 @@ void __stdcall HandleRightClick(D2UIMouseMsgStrc * pMsg) {
         } else if (sIsInBankPageScreenRange(nMouseX, nMouseY)) {
           sClickItemRight(nMouseX, nMouseY, '\x04', pMyUnit, pMyUnit->pInventory);
         } else {
-          UNIT::UnitSnd::UNITSND_PlayPlayerSound(pMyUnit, 0x13);
+          UNIT::UnitSnd::PlayPlayerSound(pMyUnit, 0x13);
         }
       } else if (INV_IsShopPageInline(g_nCurrentInventoryPage)) {
         EnterShopMode();
@@ -8690,7 +8690,7 @@ void __stdcall InputInventoryLeftClick(D2UIMouseMsgStrc * pMsg) {
       gbInvPanelButtonPressed = 1;
       pMsg->bHandled = 1;
       pMsg->dwResult = 0;
-      Sound::SOUND_PlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
+      Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
       Storm::SMsgBreakHandlerChain(pMsg);
       return;
     }
@@ -8715,7 +8715,7 @@ void __stdcall InputInventoryLeftClick(D2UIMouseMsgStrc * pMsg) {
         return;
       }
 
-      D2UnitStrc* pNpc = UNIT::CUnit::UNITS_FindClientSideUnit(nNpcGuid, UNIT_MONSTER);
+      D2UnitStrc* pNpc = UNIT::CUnit::UnitGetFromId(nNpcGuid, UNIT_MONSTER);
       if (!pNpc) {
         return;
       }
@@ -8742,25 +8742,25 @@ void __stdcall InputInventoryLeftClick(D2UIMouseMsgStrc * pMsg) {
     if (x >= gnPanelOffsetX && x <= ui::ScreenSizeX / 2 - 1 && y >= ScreenSizeY + gnPanelOffsetY - 0x1df && y <= gnPanelOffsetY + ScreenSizeY - 0x1c1) {
       if (x >= gnPanelOffsetX && x <= gnPanelOffsetX + 0x50) {
         if (gaNpcShopTabs[0].nHasItems && CurrentInventoryPage != 0) {
-          Sound::SOUND_PlaySound(SOUND_CURSOR_SWITCH, nullptr, 0, 0, 0);
+          Sound::SoundPlaySound(SOUND_CURSOR_SWITCH, nullptr, 0, 0, 0);
           gnInvShopPage = 0;
           SetShopPageFromNpc(0);
         }
       } else if (x >= gnPanelOffsetX + 0x50 && x <= gnPanelOffsetX + 0xa0) {
         if (gaNpcShopTabs[1].nHasItems && CurrentInventoryPage != 1) {
-          Sound::SOUND_PlaySound(SOUND_CURSOR_SWITCH, nullptr, 0, 0, 0);
+          Sound::SoundPlaySound(SOUND_CURSOR_SWITCH, nullptr, 0, 0, 0);
           gnInvShopPage = 0;
           SetShopPageFromNpc(1);
         }
       } else if (x >= gnPanelOffsetX + 0xa0 && x <= gnPanelOffsetX + 0xf0) {
         if (gaNpcShopTabs[2].nHasItems && CurrentInventoryPage != 2) {
-          Sound::SOUND_PlaySound(SOUND_CURSOR_SWITCH, nullptr, 0, 0, 0);
+          Sound::SoundPlaySound(SOUND_CURSOR_SWITCH, nullptr, 0, 0, 0);
           gnInvShopPage = 0;
           SetShopPageFromNpc(2);
         }
       } else if (x > gnPanelOffsetX + 0xf0 && x < gnPanelOffsetX + 0x140) {
         if (gaNpcShopTabs[3].nHasItems && CurrentInventoryPage != 3) {
-          Sound::SOUND_PlaySound(SOUND_CURSOR_SWITCH, nullptr, 0, 0, 0);
+          Sound::SoundPlaySound(SOUND_CURSOR_SWITCH, nullptr, 0, 0, 0);
           gnInvShopPage = 0;
           SetShopPageFromNpc(3);
         }
@@ -8799,15 +8799,15 @@ void __stdcall InputInventoryLeftClick(D2UIMouseMsgStrc * pMsg) {
 
         if (nClicked != -1) {
           if (gaNpcShopButtons[nClicked].nSelectedState == 1) {
-            Sound::SOUND_PlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
+            Sound::SoundPlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
             if (bHasSelected == 1) {
               if (nClicked == nSelected) {
                 gaNpcShopButtons[nClicked].nDrawCallback = 0;
                 g_nCurrentInventoryPage = 1;
-                if (UNIT::Player::GetPlayerUnit_UI()) {
-                  D2InventoryStrc* pInventory = UNIT::Player::GetPlayerUnit_UI()->pInventory;
+                if (UNIT::Player::GetPlayerUnitUI()) {
+                  D2InventoryStrc* pInventory = UNIT::Player::GetPlayerUnitUI()->pInventory;
                   if (pInventory && !D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pInventory)) {
-                    Cursor::ITEM_SetItemOnHand(nullptr);
+                    Cursor::ItemSetItemOnHand(nullptr);
                   }
                 }
               } else {
@@ -8839,7 +8839,7 @@ void __stdcall InputInventoryLeftClick(D2UIMouseMsgStrc * pMsg) {
     {
       int nNpcGuid;
       if ((g_nCurrentInventoryPage == 1 || g_nCurrentInventoryPage == 2) && x >= pNpcInventoryGridScreenCoordinates.nPixelLeft && x <= pNpcInventoryGridScreenCoordinates.nRight && y >= pNpcInventoryGridScreenCoordinates.nTop && y <= pNpcInventoryGridScreenCoordinates.nBottom && npcmenu::GetInteractedUnitGuid(&nNpcGuid)) {
-        D2UnitStrc* pNpc = UNIT::CUnit::UNITS_FindClientSideUnit(nNpcGuid, UNIT_MONSTER);
+        D2UnitStrc* pNpc = UNIT::CUnit::UnitGetFromId(nNpcGuid, UNIT_MONSTER);
         if (pNpc) {
           sClickItemLeft(pNpc, pNpc->pInventory, x, y, (DWORD)pMsg->nWParam, (D2InventoryLayout*)&pNpcInventoryGridScreenCoordinates, CurrentInventoryPage);
         }
@@ -8888,7 +8888,7 @@ void __stdcall InputTradeScreenLeftClick(D2UIMouseMsgStrc * pMsg) {
       gbInvPanelButtonPressed = 1;
       pMsg->bHandled = 1;
       pMsg->dwResult = 0;
-      Sound::SOUND_PlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
+      Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
       Storm::SMsgBreakHandlerChain(pMsg);
       return;
     }
@@ -8903,7 +8903,7 @@ void __stdcall InputTradeScreenLeftClick(D2UIMouseMsgStrc * pMsg) {
       return;
     }
 
-    if (D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(UNIT::Player::GetPlayerUnit_UI()->pInventory)) {
+    if (D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(UNIT::Player::GetPlayerUnitUI()->pInventory)) {
       gbInventoryDragInProgress = 0;
       gbTradeConfirmationPending = 0;
       gShopTradeUIState = 0;
@@ -8923,7 +8923,7 @@ void __stdcall InputTradeScreenLeftClick(D2UIMouseMsgStrc * pMsg) {
       } else {
         gbTradeConfirmationPending = 1;
         gShopTradeUIState = 1;
-        Sound::SOUND_PlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
+        Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
       }
 
       pMsg->bHandled = 1;
@@ -8938,7 +8938,7 @@ void __stdcall InputTradeScreenLeftClick(D2UIMouseMsgStrc * pMsg) {
       gShopTradeUIState = 1;
       pMsg->bHandled = 1;
       pMsg->dwResult = 0;
-      Sound::SOUND_PlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
+      Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
       Storm::SMsgBreakHandlerChain(pMsg);
       return;
     }
@@ -8949,7 +8949,7 @@ void __stdcall InputTradeScreenLeftClick(D2UIMouseMsgStrc * pMsg) {
       gbTradeConfirmationPending = 0;
       gShopTradeUIState = 0;
       gbInvTradeAcceptClicked = 0;
-      Sound::SOUND_PlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
+      Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
     } else if (Panel::CalcBeltSlotIndex(pMsg) == 1) {
       gbTradeConfirmationPending = 0;
       gShopTradeUIState = 0;
@@ -8980,7 +8980,7 @@ void __stdcall InputStashLeftClick(D2UIMouseMsgStrc * pMsg) {
       gbInvPanelButtonPressed = 1;
       pMsg->bHandled = 1;
       pMsg->dwResult = 0;
-      Sound::SOUND_PlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
+      Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
       Storm::SMsgBreakHandlerChain(pMsg);
       return;
     }
@@ -8988,7 +8988,7 @@ void __stdcall InputStashLeftClick(D2UIMouseMsgStrc * pMsg) {
       gnInvStashGold = 1;
       pMsg->bHandled = 1;
       pMsg->dwResult = 0;
-      Sound::SOUND_PlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
+      Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
       Storm::SMsgBreakHandlerChain(pMsg);
       return;
     }
@@ -8998,7 +8998,7 @@ void __stdcall InputStashLeftClick(D2UIMouseMsgStrc * pMsg) {
       gShopTradeUIState = 1;
       pMsg->bHandled = 1;
       pMsg->dwResult = 0;
-      Sound::SOUND_PlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
+      Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
       Storm::SMsgBreakHandlerChain(pMsg);
       return;
     }
@@ -9037,7 +9037,7 @@ void __stdcall InputStashLeftClick(D2UIMouseMsgStrc * pMsg) {
       gbInvStashPageOpen = 0;
       pMsg->bHandled = 1;
       pMsg->dwResult = 0;
-      Sound::SOUND_PlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
+      Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
       Storm::SMsgBreakHandlerChain(pMsg);
       gbInventoryDragInProgress = 0;
       gbInvStashDepositClicked = 0;
@@ -9051,7 +9051,7 @@ void __stdcall InputStashLeftClick(D2UIMouseMsgStrc * pMsg) {
       gbInvStashPageOpen = 0;
       pMsg->bHandled = 1;
       pMsg->dwResult = 0;
-      Sound::SOUND_PlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
+      Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
       Storm::SMsgBreakHandlerChain(pMsg);
       gbInvStashDepositClicked = 0;
       return;
@@ -9075,7 +9075,7 @@ void __stdcall InputStashLeftClick(D2UIMouseMsgStrc * pMsg) {
 
 // 1.14d mac: 000b903d
 void __stdcall InputWeaponSwap(D2UIMouseMsgStrc * pMsg) {
-    BOOL bIsExpansion = GAME::Game::CLIENT_CheckExpansion();
+    BOOL bIsExpansion = GAME::Game::CheckExpansion();
     if (!bIsExpansion) {
       return;
     }
@@ -9112,7 +9112,7 @@ void __stdcall InputCubeLeftClick(D2UIMouseMsgStrc * pMsg) {
         gbInvPanelButtonPressed = 1;
         pMsg->dwResult = 0;
         pMsg->bHandled = 1;
-        Sound::SOUND_PlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
+        Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
         Storm::SMsgBreakHandlerChain(pMsg);
         return;
       }
@@ -9127,7 +9127,7 @@ void __stdcall InputCubeLeftClick(D2UIMouseMsgStrc * pMsg) {
       gShopTradeUIState = 1;
       pMsg->dwResult = 0;
       pMsg->bHandled = 1;
-      Sound::SOUND_PlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
+      Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
       Storm::SMsgBreakHandlerChain(pMsg);
       return;
     }
@@ -9143,7 +9143,7 @@ void __stdcall InputCubeLeftClick(D2UIMouseMsgStrc * pMsg) {
         gbInvCubePageOpen2 = 1;
         gShopTradeUIState = 1;
         pMsg->bHandled = 1;
-        Sound::SOUND_PlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
+        Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
       }
 
       pMsg->dwResult = 0;
@@ -9175,7 +9175,7 @@ void __stdcall InputCubeLeftClick(D2UIMouseMsgStrc * pMsg) {
         gnInvInventoryGold = 1;
         pMsg->bHandled = 1;
         pMsg->dwResult = 0;
-        Sound::SOUND_PlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
+        Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
       } else {
         if (IsInTransmogrifyBoxScreenRange(nX, nY)) {
           gbInventoryDragInProgress = 0;
@@ -9212,7 +9212,7 @@ void __stdcall InputCubeLeftClick(D2UIMouseMsgStrc * pMsg) {
 // 1.14d mac: 000ba313
 void __stdcall DrawMercInventory() {
     D2GfxDataStrc sGfxData;
-    BOOL bIsExpansion = GAME::Game::CLIENT_CheckExpansion();
+    BOOL bIsExpansion = GAME::Game::CheckExpansion();
     if (!bIsExpansion) {
       return;
     }

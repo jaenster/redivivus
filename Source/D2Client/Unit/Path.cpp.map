@@ -17,7 +17,7 @@
         "ConfirmTarget",
         "GetTargetUnit",
         "GetTargetTypeAndGUID",
-        "UNITS_FindClientSideUnit",
+        "UnitGetFromId",
         "SetTarget",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -38,7 +38,7 @@
       ]
     },
     {
-      "name": "thunk_PATH_SnapPositionToTile",
+      "name": "SnapPositionToTileThunk",
       "address": "00480490",
       "lines": [
         {
@@ -48,7 +48,7 @@
       ],
       "namespace": "D2Client::UNIT::Path",
       "calledFunctions": [
-        "thunk_PATH_SnapPositionToTile",
+        "SnapPositionToTileThunk",
         "SnapPositionToTile"
       ],
       "usedTypes": [
@@ -63,7 +63,7 @@
       ]
     },
     {
-      "name": "PATH_SetTargetAndCalculate",
+      "name": "SetTargetAndCalc",
       "address": "004804a0",
       "lines": [
         {
@@ -73,7 +73,7 @@
       ],
       "namespace": "D2Client::UNIT::Path",
       "calledFunctions": [
-        "PATH_SetTargetAndCalculate",
+        "SetTargetAndCalc",
         "SetSP1",
         "CalcPath"
       ],
@@ -99,7 +99,7 @@
       ]
     },
     {
-      "name": "Unreferenced_004804d0",
+      "name": "CalcPingDelay",
       "address": "004804d0",
       "lines": [
         {
@@ -109,13 +109,13 @@
       ],
       "namespace": "D2Client::UNIT::Path",
       "calledFunctions": [
-        "Unreferenced_004804d0",
+        "CalcPingDelay",
         "GetPing"
       ],
       "dh": "dd94d169"
     },
     {
-      "name": "PATH_MoveUnitToPoint",
+      "name": "MoveUnitToPoint",
       "address": "004804e0",
       "lines": [
         {
@@ -125,22 +125,22 @@
       ],
       "namespace": "D2Client::UNIT::Path",
       "calledFunctions": [
-        "PATH_MoveUnitToPoint",
+        "MoveUnitToPoint",
         "IsActive",
         "UnitGetRoom",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "GetPing",
         "GetDistanceSquaredXY",
         "GetScreenX",
         "GetScreenY",
         "CoordsMapToScreen",
-        "GFXUTIL_IsUnitSpriteOnScreen",
+        "IsUnitSpriteOnScreen",
         "DungeonFindRoomGame",
         "FindRoomBySubtileCoordinates",
-        "NET_D2GS_CLIENT_Send_SHORT_SHORT",
-        "CLIENT_WarpPlayerAndContinueMove",
+        "D2GSSendShortShort",
+        "WarpPlayerAndContinueMove",
         "MoveUnitToRoomPosition"
       ],
       "usedTypes": [
@@ -180,7 +180,7 @@
       ]
     },
     {
-      "name": "PATH_SetTargetUnitAndCalculate",
+      "name": "SetTargetUnitAndCalc",
       "address": "00480780",
       "lines": [
         {
@@ -190,8 +190,8 @@
       ],
       "namespace": "D2Client::UNIT::Path",
       "calledFunctions": [
-        "PATH_SetTargetUnitAndCalculate",
-        "UNITS_FindClientSideUnit",
+        "SetTargetUnitAndCalc",
+        "UnitGetFromId",
         "SetTarget",
         "CalcPath"
       ],
@@ -219,7 +219,7 @@
       ]
     },
     {
-      "name": "PATH_StepAndCreateTrailEffects",
+      "name": "StepAndCreateTrailEffects",
       "address": "004807c0",
       "lines": [
         {
@@ -229,11 +229,11 @@
       ],
       "namespace": "D2Client::UNIT::Path",
       "calledFunctions": [
-        "PATH_StepAndCreateTrailEffects",
+        "StepAndCreateTrailEffects",
         "ConfirmTarget",
         "StatsGetState",
-        "SKILLSSOR_CltCreateBlazeMissile",
-        "SKILLSMON_CltCreateSpiderLay",
+        "CltCreateBlazeMissile",
+        "CltCreateSpiderLay",
         "GetStepsOfMissileMovement",
         "AdvanceUnitAlongPath"
       ],
@@ -251,7 +251,7 @@
       ]
     },
     {
-      "name": "CLIENT_UpdateUnitFrame",
+      "name": "UpdateUnitFrame",
       "address": "00480810",
       "lines": [
         {
@@ -261,21 +261,21 @@
       ],
       "namespace": "D2Client::UNIT::Path",
       "calledFunctions": [
-        "CLIENT_UpdateUnitFrame",
-        "GetPlayerUnit_UI",
+        "UpdateUnitFrame",
+        "GetPlayerUnitUI",
         "RemoveStatListAfterTimeout",
-        "PARTICLE_UpdatePosition",
-        "GFX_UpdateOverlayAnimations",
-        "PLAYER_ProcessPlayerModeSimulation",
-        "CLIENT_UpdateUnitNameplate",
-        "OBJECT_UpdateAndExecuteClient",
-        "MISSILE_ClientFrameUpdate",
-        "ITEM_UpdateItemAnimation",
-        "UNITS_FindClientSideUnit",
-        "UNITS_FindServerSideUnit",
-        "SCMD_ProcessIncomingPacketBuffer",
-        "NET_D2GS_CLIENT_Send_INT_INT",
-        "UNITS_RemoveFromClientHashTable"
+        "UpdatePosition",
+        "UpdateOverlayAnimations",
+        "UnitProcessPlayerModeSimulation",
+        "UpdateUnitNameplate",
+        "UpdateAndExecuteClient",
+        "ClientFrameUpdate",
+        "ItemUpdateItemAnimation",
+        "UnitGetFromId",
+        "FindServerSideUnit",
+        "ProcessIncomingPacketBuffer",
+        "D2GSSendIntInt",
+        "RemoveFromClientHashTable"
       ],
       "usedTypes": [
         "D2UnitStrc",

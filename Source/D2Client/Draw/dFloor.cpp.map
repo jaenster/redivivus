@@ -4,7 +4,7 @@
   "file": "Source/D2Client/Draw/dFloor.cpp",
   "functions": [
     {
-      "name": "DRAW_ShouldDrawEdges",
+      "name": "DrawShouldDrawEdges",
       "address": "004dde00",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "DRAW_ShouldDrawEdges",
+        "DrawShouldDrawEdges",
         "GetCurrentRoom",
         "DrlgRoomGetLevelIdFromRoom",
         "LevelsGetLine",
@@ -35,7 +35,7 @@
       ]
     },
     {
-      "name": "DFLOOR_IsPointInRect",
+      "name": "DfloorIsPointInRect",
       "address": "004dde40",
       "lines": [
         {
@@ -45,7 +45,7 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "DFLOOR_IsPointInRect",
+        "DfloorIsPointInRect",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -70,7 +70,7 @@
       ]
     },
     {
-      "name": "DRAW_UpdateTileVisibilityBounds",
+      "name": "UpdateTileVisibilityBounds",
       "address": "004dde80",
       "lines": [
         {
@@ -80,7 +80,7 @@
       ],
       "namespace": "D2Client::GAME::Draw",
       "calledFunctions": [
-        "DRAW_UpdateTileVisibilityBounds"
+        "UpdateTileVisibilityBounds"
       ],
       "usedTypes": [
         "D2DrawFloorStrc",
@@ -122,7 +122,7 @@
       ]
     },
     {
-      "name": "GetIntensityFlagsForTile",
+      "name": "sGetIntensityFlagsForTile",
       "address": "004ddef0",
       "lines": [
         {
@@ -132,10 +132,10 @@
       ],
       "namespace": "D2Client::GAME::Draw",
       "calledFunctions": [
-        "GetIntensityFlagsForTile",
+        "sGetIntensityFlagsForTile",
         "DrlgEnvGetIntensityFromAct",
         "DrlgEnvGetLightColorFromAct",
-        "DRAW_CoordIsInCoord"
+        "DrawCoordIsInCoord"
       ],
       "usedTypes": [
         "D2GfxLightExStrc",
@@ -162,7 +162,7 @@
       ]
     },
     {
-      "name": "DRAW_CalcRoofLightGridOrtho",
+      "name": "sCalcRoofLightGridOrtho",
       "address": "004ddfd0",
       "lines": [
         {
@@ -172,7 +172,7 @@
       ],
       "namespace": "D2Client::GAME::Draw",
       "calledFunctions": [
-        "DRAW_CalcRoofLightGridOrtho"
+        "sCalcRoofLightGridOrtho"
       ],
       "usedTypes": [
         "D2GfxLightExStrc",
@@ -203,7 +203,7 @@
       ]
     },
     {
-      "name": "DRAW_CalcRoofLightOrtho",
+      "name": "CalcRoofLightOrtho",
       "address": "004de070",
       "lines": [
         {
@@ -213,10 +213,10 @@
       ],
       "namespace": "D2Client::GAME::Draw",
       "calledFunctions": [
-        "DRAW_CalcRoofLightOrtho",
+        "CalcRoofLightOrtho",
         "DrlgEnvGetIntensityFromAct",
         "DrlgEnvGetLightColorFromAct",
-        "DRAW_CoordIsInCoord"
+        "DrawCoordIsInCoord"
       ],
       "usedTypes": [
         "D2GfxLightExStrc",
@@ -259,7 +259,7 @@
       ]
     },
     {
-      "name": "DRAW_CalcRoofLightGridPerspective",
+      "name": "sCalcRoofLightGridPerspective",
       "address": "004de190",
       "lines": [
         {
@@ -269,7 +269,7 @@
       ],
       "namespace": "D2Client::GAME::Draw",
       "calledFunctions": [
-        "DRAW_CalcRoofLightGridPerspective",
+        "sCalcRoofLightGridPerspective",
         "AdjustPerspectivePosition"
       ],
       "usedTypes": [
@@ -305,7 +305,7 @@
       ]
     },
     {
-      "name": "DRAW_CalcRoofLightPerspective",
+      "name": "CalcRoofLightPerspective",
       "address": "004de260",
       "lines": [
         {
@@ -316,8 +316,8 @@
       "namespace": "D2Client::GAME::Draw",
       "calledFunctions": [
         "AdjustPerspectivePosition",
-        "DRAW_CoordIsInCoord",
-        "DRAW_CalcRoofLightPerspective",
+        "DrawCoordIsInCoord",
+        "CalcRoofLightPerspective",
         "DrlgEnvGetIntensityFromAct",
         "DrlgEnvGetLightColorFromAct"
       ],
@@ -370,16 +370,16 @@
         "UnrecoverableInternalErrorHalt",
         "exit",
         "GetCurrentEngine",
-        "GetIntensityFlagsForTile",
-        "DRAW_CalcRoofLightOrtho",
-        "DRAW_CalcRoofLightGridOrtho",
-        "DRAW_CalcRoofLightPerspective",
-        "DRAW_CalcRoofLightGridPerspective",
+        "sGetIntensityFlagsForTile",
+        "CalcRoofLightOrtho",
+        "sCalcRoofLightGridOrtho",
+        "CalcRoofLightPerspective",
+        "sCalcRoofLightGridPerspective",
         "DrawGroundTile",
         "RollBetweenMinAndMax",
-        "WEATHER_SpawnSplash",
-        "WEATHER_SpawnBubble",
-        "DRAW_UpdateTileVisibilityBounds"
+        "SpawnSplash",
+        "SpawnBubble",
+        "UpdateTileVisibilityBounds"
       ],
       "usedTypes": [
         "D2DrawFloorStrc",
@@ -422,7 +422,7 @@
       ]
     },
     {
-      "name": "DRAW_DrawEdgeFloorTile",
+      "name": "DrawEdgeFloorTile",
       "address": "004de630",
       "lines": [
         {
@@ -432,7 +432,7 @@
       ],
       "namespace": "D2Client::GAME::Draw",
       "calledFunctions": [
-        "DRAW_DrawEdgeFloorTile",
+        "DrawEdgeFloorTile",
         "CoordsMapToScreen",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -473,7 +473,7 @@
       "namespace": "D2Client::GAME::Draw",
       "calledFunctions": [
         "DrawSubTile",
-        "DRAW_DrawEdgeFloorTile"
+        "DrawEdgeFloorTile"
       ],
       "usedTypes": [
         "D2DrawFloorStrc",
@@ -517,15 +517,15 @@
         "DrawFloorByViewAndFloor",
         "GetLowQuality",
         "IsPerspectiveActive",
-        "gnRecordingIndex",
-        "WEATHER_FloatPassthrough",
+        "GnRecordingIndex",
+        "FloatPassthrough",
         "DrawGetTypeOfBorder",
         "GetCurrentRoom",
         "DrlgRoomGetLevelIdFromRoom",
         "LevelsGetLine",
         "GetResolutionMode",
-        "WEATHER_GetCurrentLevelWeatherFlags",
-        "GetPlayerUnit_UI",
+        "GetCurrentLevelWeatherFlags",
+        "GetPlayerUnitUI",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -533,7 +533,7 @@
         "DrlgRoomGetRoomCoordinates",
         "DrlgRoomGetFloorTilesFromRoom",
         "DrawFloorTile",
-        "GetPlayerUnit_Net",
+        "UnitGetControlUnit",
         "GetXPos",
         "GetYPos",
         "DrawSubTile"
@@ -564,7 +564,7 @@
       ]
     },
     {
-      "name": "dRoofDraw",
+      "name": "DRoofDraw",
       "address": "004dea70",
       "lines": [
         {
@@ -574,7 +574,7 @@
       ],
       "namespace": "D2Client::GAME::Draw",
       "calledFunctions": [
-        "dRoofDraw",
+        "DRoofDraw",
         "GetTickCount",
         "GetCurrentEngine",
         "IsPerspectiveActive",
@@ -583,9 +583,9 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "GetIntensityFlagsForTile",
-        "DRAW_CalcRoofLightOrtho",
-        "DRAW_CalcRoofLightPerspective",
+        "sGetIntensityFlagsForTile",
+        "CalcRoofLightOrtho",
+        "CalcRoofLightPerspective",
         "DrawGroundTile"
       ],
       "usedTypes": [

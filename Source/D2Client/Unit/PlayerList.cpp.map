@@ -207,7 +207,7 @@
       ]
     },
     {
-      "name": "Unreferenced_004dc480",
+      "name": "GetRosterFlags",
       "address": "004dc480",
       "lines": [
         {
@@ -217,7 +217,7 @@
       ],
       "namespace": "D2Client::UNIT::PlayerList",
       "calledFunctions": [
-        "Unreferenced_004dc480",
+        "GetRosterFlags",
         "GetPlayerList"
       ],
       "usedTypes": [

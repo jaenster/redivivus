@@ -21,7 +21,7 @@ struct D2UnitStrc;
 #ifndef D2_DEFINED_D2GamePalShiftGreenBloodStrc
 #define D2_DEFINED_D2GamePalShiftGreenBloodStrc
 struct D2GamePalShiftGreenBloodStrc {
-    /* 0x00 */ uint8_t abyRemap[256]; // palette index remap read whole from GreenBlood.dat; AllocPalShift_GreenBlood allocs/memsets/reads 0x100 bytes
+    /* 0x00 */ uint8_t abyRemap[256]; // palette index remap read whole from GreenBlood.dat; AllocPalShiftGreenBlood allocs/memsets/reads 0x100 bytes
 };
 
 #endif // D2_DEFINED_D2GamePalShiftGreenBloodStrc
@@ -47,21 +47,21 @@ namespace D2Client { namespace GAME { namespace PalShift {
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
 // @sourcefile .\GAME\PalShift.cpp
-void __stdcall AllocPalShift_GreenBlood();
+void __stdcall AllocPalShiftGreenBlood();
 // @sourcefile .\GAME\PalShift.cpp
 void __stdcall InitPal();
 // @sourcefile .\GAME\PalShift.cpp
 void __stdcall FreeGamePalShift();
-struct D2PalShiftEntryStrc * __fastcall PALSHIFT_FindPalShiftByToken(int32_t nToken);
+struct D2PalShiftEntryStrc * __fastcall FindPalShiftByToken(int32_t nToken);
 // Loads a monster's palshift.dat color-remapping table on demand. Looks up MonStats for nMonsterId, returns early if missing or if a palshift entry already exists. Builds the path Data\\Global\\Monsters\\<2-char monster code>\\Cof\\palshift.dat, opens it if present, allocates a 0x1008-byte client-memory entry, reads the file into it, applies the green-blood palette transform, links it into the global palshift list, and registers it in gpMonsterPalShiftList by monster index. Side effects: client-memory alloc, MPQ file read, mutates global palshift list/array.
 // @sourcefile .\GAME\PalShift.cpp
-void __fastcall PALSHIFT_LoadMonsterPalShift(int32_t nMonsterId);
+void __fastcall LoadMonsterPalShift(int32_t nMonsterId);
 // @sourcefile .\GAME\PalShift.cpp
-void __stdcall PALSHIFT_InitPalShiftTable();
+void __stdcall InitPalShiftTable();
 // Returns a pointer into the monster's palette-shift transform table for the given unit's current pal-shift index. Returns null for non-monster units or those without a palette-shift entry. For random transforms (index 8-37) uses PalShift_RandTransform; for blood-palette indices (2-7) returns the green-blood sub-table offset if blood is enabled and the monster uses local blood; otherwise returns the base palette-shift offset. Halts if the random index is out of the 30-entry range.
-struct D2GamePalShiftRandTransformStrc * * __fastcall PALSHIFT_GetMonsterTransform(struct D2UnitStrc * pUnit);
-int32_t __fastcall PALSHIFT_GenerateShiftDuration(struct D2UnitStrc * pUnitSeedBase, uint16_t nSeedInput);
-struct D2GamePalShiftGreenBloodStrc * __stdcall PALSHIFT_GetGreenBloodTable();
+struct D2GamePalShiftRandTransformStrc * * __fastcall GetMonsterTransform(struct D2UnitStrc * pUnit);
+int32_t __fastcall GenerateShiftDuration(struct D2UnitStrc * pUnitSeedBase, uint16_t nSeedInput);
+struct D2GamePalShiftGreenBloodStrc * __stdcall GetGreenBloodTable();
 #endif // D2_MODULE_D2Client
 // 1 internal function (defined in .cpp)
 

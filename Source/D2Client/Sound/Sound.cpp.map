@@ -4,25 +4,25 @@
   "file": "Source/D2Client/Sound/Sound.cpp",
   "functions": [
     {
-      "name": "SOUND_IsDirectSoundAvailable_For3DSoundItem",
+      "name": "IsDirectSoundAvailableFor3DSoundItem",
       "address": "0047ce30",
       "lines": [],
       "namespace": "D2Client::Sound",
       "calledFunctions": [
-        "SOUND_IsDirectSoundAvailable"
+        "IsDirectSoundAvailable"
       ]
     },
     {
-      "name": "SOUND_IsEaxAvailable_ForEaxItem",
+      "name": "IsEaxAvailableForEaxItem",
       "address": "0047ceb0",
       "lines": [],
       "namespace": "D2Client::Sound",
       "calledFunctions": [
-        "SOUND_IsEaxAvailable"
+        "IsEaxAvailable"
       ]
     },
     {
-      "name": "SOUND_CalculateAngle1",
+      "name": "CalcAngle1",
       "address": "004b9340",
       "lines": [
         {
@@ -32,7 +32,7 @@
       ],
       "namespace": "D2Client::Sound",
       "calledFunctions": [
-        "SOUND_CalculateAngle1"
+        "CalcAngle1"
       ],
       "dh": "d8421f90",
       "paramStorage": [
@@ -47,7 +47,7 @@
       ]
     },
     {
-      "name": "SOUND_CalculateAngle2",
+      "name": "CalcAngle2",
       "address": "004b9370",
       "lines": [
         {
@@ -57,7 +57,7 @@
       ],
       "namespace": "D2Client::Sound",
       "calledFunctions": [
-        "SOUND_CalculateAngle2"
+        "CalcAngle2"
       ],
       "dh": "2508acbf",
       "paramStorage": [
@@ -72,7 +72,7 @@
       ]
     },
     {
-      "name": "SOUND_CalculatePanning",
+      "name": "CalcPanning",
       "address": "004b93a0",
       "lines": [
         {
@@ -82,7 +82,7 @@
       ],
       "namespace": "D2Client::Sound",
       "calledFunctions": [
-        "SOUND_CalculatePanning"
+        "CalcPanning"
       ],
       "dh": "94477875",
       "paramStorage": [
@@ -101,7 +101,7 @@
       ]
     },
     {
-      "name": "SOUND_StopById",
+      "name": "StopById",
       "address": "004ba840",
       "lines": [
         {
@@ -111,9 +111,9 @@
       ],
       "namespace": "D2Client::Sound",
       "calledFunctions": [
-        "SOUND_StopById",
-        "TXT_sounds_GetLineBySoundId",
-        "SOUND_StopChannelGracefully"
+        "StopById",
+        "SoundsGetLineBySoundId",
+        "StopChannelGracefully"
       ],
       "usedTypes": [
         "D2SoundChannelNodeStrc",
@@ -131,7 +131,7 @@
       ]
     },
     {
-      "name": "SOUND_FadeOutMusic",
+      "name": "FadeOutMusic",
       "address": "004ba890",
       "lines": [
         {
@@ -141,9 +141,9 @@
       ],
       "namespace": "D2Client::Sound",
       "calledFunctions": [
-        "SOUND_FadeOutMusic",
-        "TXT_sounds_GetLineBySoundId",
-        "SOUND_StopChannelGracefully"
+        "FadeOutMusic",
+        "SoundsGetLineBySoundId",
+        "StopChannelGracefully"
       ],
       "usedTypes": [
         "D2SoundChannelStrc",
@@ -159,7 +159,7 @@
       ]
     },
     {
-      "name": "SOUND_StopMusic",
+      "name": "StopMusic",
       "address": "004ba8f0",
       "lines": [
         {
@@ -169,11 +169,11 @@
       ],
       "namespace": "D2Client::Sound",
       "calledFunctions": [
-        "SOUND_StopMusic",
-        "SOUNDHDR_GetGlobal0",
-        "SOUNDHDR_GetGlobal1",
-        "TXT_sounds_GetLineBySoundId",
-        "SOUND_StopChannelGracefully"
+        "StopMusic",
+        "GetGlobal0",
+        "GetGlobal1",
+        "SoundsGetLineBySoundId",
+        "StopChannelGracefully"
       ],
       "usedTypes": [
         "D2SoundChannelStrc",
@@ -182,7 +182,7 @@
       "dh": "4b05a8ac"
     },
     {
-      "name": "SOUND_SetLeftVolume",
+      "name": "SetLeftVolume",
       "address": "004ba950",
       "lines": [
         {
@@ -192,10 +192,10 @@
       ],
       "namespace": "D2Client::Sound",
       "calledFunctions": [
-        "SOUND_SetLeftVolume",
-        "SOUNDHDR_GetSoundField0x60",
-        "TXT_sounds_GetLineBySoundId",
-        "SOUND_StopChannelGracefully"
+        "SetLeftVolume",
+        "GetSoundField0x60",
+        "SoundsGetLineBySoundId",
+        "StopChannelGracefully"
       ],
       "usedTypes": [
         "D2SoundChannelStrc",
@@ -215,7 +215,7 @@
       ]
     },
     {
-      "name": "SOUND_SetRightVolume",
+      "name": "SetRightVolume",
       "address": "004ba9d0",
       "lines": [
         {
@@ -225,10 +225,10 @@
       ],
       "namespace": "D2Client::Sound",
       "calledFunctions": [
-        "SOUND_SetRightVolume",
-        "SOUNDHDR_GetSoundField0x60",
-        "TXT_sounds_GetLineBySoundId",
-        "SOUND_StopChannelGracefully"
+        "SetRightVolume",
+        "GetSoundField0x60",
+        "SoundsGetLineBySoundId",
+        "StopChannelGracefully"
       ],
       "usedTypes": [
         "D2SoundChannelStrc",
@@ -248,7 +248,7 @@
       ]
     },
     {
-      "name": "SOUND_DebugPrintChannels",
+      "name": "DebugPrintChannels",
       "address": "004baa50",
       "lines": [
         {
@@ -258,9 +258,9 @@
       ],
       "namespace": "D2Client::Sound",
       "calledFunctions": [
-        "SOUND_DebugPrintChannels",
-        "TXT_sounds_GetLineBySoundId",
-        "SOUND_StopChannelGracefully"
+        "DebugPrintChannels",
+        "SoundsGetLineBySoundId",
+        "StopChannelGracefully"
       ],
       "usedTypes": [
         "D2SoundChannelStrc",
@@ -270,7 +270,7 @@
       "dh": "1032b966"
     },
     {
-      "name": "SOUND_ShutdownSystem",
+      "name": "ShutdownSystem",
       "address": "004baab0",
       "lines": [
         {
@@ -280,10 +280,10 @@
       ],
       "namespace": "D2Client::Sound",
       "calledFunctions": [
-        "SOUND_ShutdownSystem",
-        "TXT_sounds_GetLineBySoundId",
-        "SOUNDHDR_GetGlobal3",
-        "SOUND_SetChannelPriority"
+        "ShutdownSystem",
+        "SoundsGetLineBySoundId",
+        "GetGlobal3",
+        "SetChannelPriority"
       ],
       "usedTypes": [
         "D2SoundChannelNodeStrc",
@@ -308,12 +308,12 @@
       "namespace": "D2Client::Sound",
       "calledFunctions": [
         "SoundChaosDebug",
-        "SOUND_DebugPrintChannels"
+        "DebugPrintChannels"
       ],
       "dh": "f5ef30e0"
     },
     {
-      "name": "SOUND_ToggleSoundMixerBinary",
+      "name": "ToggleSoundMixerBinary",
       "address": "004e00d0",
       "lines": [
         {
@@ -323,10 +323,10 @@
       ],
       "namespace": "D2Client::Sound",
       "calledFunctions": [
-        "SOUND_ToggleSoundMixerBinary",
+        "ToggleSoundMixerBinary",
         "GetSoundMixer",
         "FreeSoundBuffer",
-        "SOUND_SetSoundMixer",
+        "SetSoundMixer",
         "SetGlobalVolume"
       ],
       "usedTypes": [
@@ -346,7 +346,7 @@
       ]
     },
     {
-      "name": "SOUND_CycleSoundMixerMode",
+      "name": "CycleSoundMixerMode",
       "address": "004e0140",
       "lines": [
         {
@@ -356,10 +356,10 @@
       ],
       "namespace": "D2Client::Sound",
       "calledFunctions": [
-        "SOUND_CycleSoundMixerMode",
+        "CycleSoundMixerMode",
         "GetSoundMixer",
         "FreeSoundBuffer",
-        "SOUND_SetSoundMixer",
+        "SetSoundMixer",
         "SetGlobalVolume"
       ],
       "usedTypes": [
@@ -379,7 +379,7 @@
       ]
     },
     {
-      "name": "SOUND_PlayFootstepSound",
+      "name": "PlayFootstepSound",
       "address": "004e4180",
       "lines": [
         {
@@ -389,7 +389,7 @@
       ],
       "namespace": "D2Client::Sound",
       "calledFunctions": [
-        "SOUND_PlayFootstepSound"
+        "PlayFootstepSound"
       ],
       "usedTypes": [
         "int32_t",
@@ -412,7 +412,7 @@
       ]
     },
     {
-      "name": "Unreferenced_004e41e0",
+      "name": "Unknown1",
       "address": "004e41e0",
       "lines": [
         {
@@ -422,13 +422,13 @@
       ],
       "namespace": "D2Client::Sound",
       "calledFunctions": [
-        "Unreferenced_004e41e0",
+        "Unknown1",
         "DrlgEnvGetCycleIndexFromAct"
       ],
       "dh": "123d8cfa"
     },
     {
-      "name": "Unreferenced_004e4200",
+      "name": "GetRainIntensity",
       "address": "004e4200",
       "lines": [
         {
@@ -438,14 +438,14 @@
       ],
       "namespace": "D2Client::Sound",
       "calledFunctions": [
-        "Unreferenced_004e4200",
-        "WEATHER_CanHaveRain",
-        "WEATHER_FloatPassthrough"
+        "GetRainIntensity",
+        "CanHaveRain",
+        "FloatPassthrough"
       ],
       "dh": "750887f6"
     },
     {
-      "name": "Unreferenced_004e4220",
+      "name": "ClearSoundReferenceCounts",
       "address": "004e4220",
       "lines": [
         {
@@ -455,13 +455,13 @@
       ],
       "namespace": "D2Client::Sound",
       "calledFunctions": [
-        "Unreferenced_004e4220",
-        "SOUNDHDR_ClearReferenceCounts"
+        "ClearSoundReferenceCounts",
+        "ClearReferenceCounts"
       ],
       "dh": "008ee439"
     },
     {
-      "name": "SOUND_SetVolumeForChannel",
+      "name": "sSetVolumeForChannel",
       "address": "004e4240",
       "lines": [
         {
@@ -471,8 +471,8 @@
       ],
       "namespace": "D2Client::Sound",
       "calledFunctions": [
-        "SOUND_SetVolumeForChannel",
-        "SOUNDHDR_AdjustReferenceCount"
+        "sSetVolumeForChannel",
+        "AdjustReferenceCount"
       ],
       "usedTypes": [
         "int32_t"
@@ -486,7 +486,7 @@
       ]
     },
     {
-      "name": "SOUND_TogglePauseAll",
+      "name": "TogglePauseAll",
       "address": "004e4280",
       "lines": [
         {
@@ -496,13 +496,13 @@
       ],
       "namespace": "D2Client::Sound",
       "calledFunctions": [
-        "SOUND_TogglePauseAll",
-        "SOUND_StopById"
+        "TogglePauseAll",
+        "StopById"
       ],
       "dh": "ca3c6fc8"
     },
     {
-      "name": "SOUND_UpdateEnvironmentAmbience",
+      "name": "UpdateEnvironmentAmbience",
       "address": "004e42e0",
       "lines": [
         {
@@ -512,28 +512,28 @@
       ],
       "namespace": "D2Client::Sound",
       "calledFunctions": [
-        "SOUND_UpdateEnvironmentAmbience",
-        "SOUND_IsInitialized",
-        "SOUND_GetCurrentLevelId",
+        "UpdateEnvironmentAmbience",
+        "IsInitialized",
+        "GetCurrentLevelId",
         "DrlgEnvGetCycleIndexFromAct",
         "GetSoundEnv",
         "GetSoundEnvironLine",
-        "WEATHER_CanHaveRain",
-        "WEATHER_FloatPassthrough",
-        "SOUND_StopChannelGracefully",
-        "SOUND_SetLeftVolume",
-        "SOUND_SetRightVolume",
-        "SOUND_PlaySound",
-        "SOUND_SetChannelPriority",
-        "SOUND_StopById",
-        "SOUND_SetMasterVolume",
-        "SOUND_SetEaxEnvironment",
+        "CanHaveRain",
+        "FloatPassthrough",
+        "StopChannelGracefully",
+        "SetLeftVolume",
+        "SetRightVolume",
+        "SoundPlaySound",
+        "SetChannelPriority",
+        "StopById",
+        "SetMasterVolume",
+        "SetEaxEnvironment",
         "RollRandomNumberTimesTwo",
         "RollRandomNumerUpToArgument",
         "RollRandomNumber",
-        "SOUND_PlayEnvironmentSound",
-        "SOUNDHDR_ClearReferenceCounts",
-        "SOUND_SetVolumeForChannel"
+        "PlayEnvironmentSound",
+        "ClearReferenceCounts",
+        "sSetVolumeForChannel"
       ],
       "usedTypes": [
         "D2SoundEnvironTxt",

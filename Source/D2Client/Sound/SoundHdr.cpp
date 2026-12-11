@@ -128,7 +128,7 @@ static uint8_t geCutsceneCurrentSoundId = 0; D2_STATIC_GUARD(geCutsceneCurrentSo
 namespace D2Client::Sound::SoundHdr {
 
 // 1.14d mac: 0009597c
-static void SOUNDHDR_CompleteAsyncLoad(D2SoundsTxt * pSoundHdr) {
+static void sCompleteAsyncLoad(D2SoundsTxt * pSoundHdr) {
     void* nAddress;
     if (pSoundHdr->nLoadState != 1) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x40);
@@ -140,12 +140,12 @@ static void SOUNDHDR_CompleteAsyncLoad(D2SoundsTxt * pSoundHdr) {
     size_t nReadSize = Fog::Src::AsyncData::GetReadSize((D2AsyncData_Line0x128*)pSoundHdr->pAsyncData);
     pSoundHdr->nSoundDataBytes = nReadSize;
     pSoundHdr->nLoadState = 2;
-    GAME::Sound::SOUND_ParseStreamWavHeader(pSoundHdr);
+    GAME::Sound::ParseStreamWavHeader(pSoundHdr);
     gnSoundAsyncLoadCount--;
 }
 
-eD2LevelId __stdcall SOUND_GetCurrentLevelId() {
-    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnit_UI();
+eD2LevelId __stdcall GetCurrentLevelId() {
+    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
     if (!pUnit) {
       return LEVEL_None;
     }
@@ -161,7 +161,7 @@ eD2LevelId __stdcall SOUND_GetCurrentLevelId() {
 
 // 1.14d mac: 00094d9a
 uint32_t __stdcall GetSoundEnv() {
-    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnit_UI();
+    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
     D2RoomStrc* pRoom = pUnit ? D2Common::Units::UnitGetRoom(pUnit) : nullptr;
     eD2LevelId eLevel = pRoom ? D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom) : LEVEL_None;
     if (eLevel == LEVEL_None) {
@@ -172,50 +172,50 @@ uint32_t __stdcall GetSoundEnv() {
     return (uint32_t)pLevelsTxt->SoundEnv;
 }
 
-int __stdcall SOUNDHDR_GetTxtSoundsSize() {
+int __stdcall GetTxtSoundsSize() {
     return nTxtSoundsSize;
 }
 
-int __stdcall SOUNDHDR_GetTxtSoundEnvironSize() {
+int __stdcall GetTxtSoundEnvironSize() {
     return nTxtSoundEnvironSize;
 }
 
 // 1.14d mac: 00094df0
-int __stdcall SOUNDHDR_GetGlobal0() {
+int __stdcall GetGlobal0() {
     return gpSoundHdrGlobal;
 }
 
 // 1.14d mac: 00094e01
-int __stdcall SOUNDHDR_GetGlobal1() {
+int __stdcall GetGlobal1() {
     return gnSoundIdRangeMax;
 }
 
 // 1.14d mac: 00094e12
-int * __stdcall SOUNDHDR_GetGlobal2() {
+int * __stdcall GetGlobal2() {
     return (int*)pSoundChannelDataArray;
 }
 
 // 1.14d mac: 000959f5
-uint32_t __stdcall SOUNDHDR_GetGlobal3() {
+uint32_t __stdcall GetGlobal3() {
     return gnCurrentGameAudioVolume;
 }
 
 // 1.14d mac: 0009534c
-void __stdcall Cleanup() {
+void __stdcall Shutdown() {
     GAME::Sound::CleanUpGame();
-    SOUND_ShutdownSystem();
+    ShutdownSystem();
 }
 
-void __fastcall SOUNDHDR_SetGlobal4(uint32_t nMaxBytes) {
+void __fastcall SetGlobal4(uint32_t nMaxBytes) {
     gnSoundBufferMaxBytes = nMaxBytes;
 }
 
-void __stdcall SOUNDHDR_Nop() {
+void __stdcall Unknown1() {
 
 }
 
 // 1.14d mac: 00094cc6
-D2SoundsTxt * __fastcall TXT_sounds_GetLineBySoundId(int32_t nSoundId) {
+D2SoundsTxt * __fastcall SoundsGetLineBySoundId(int32_t nSoundId) {
     if (pTxtSounds && nSoundId >= 0 && nSoundId < nTxtSoundsSize) {
       return pTxtSounds + nSoundId;
     }
@@ -224,7 +224,7 @@ D2SoundsTxt * __fastcall TXT_sounds_GetLineBySoundId(int32_t nSoundId) {
 }
 
 // 1.14d mac: 00094cf8
-int __fastcall SOUNDHDR_GetSoundField0x60(int32_t nSoundId) {
+int __fastcall GetSoundField0x60(int32_t nSoundId) {
     D2SoundsTxt* pSound = pTxtSounds;
     if (!pSound) {
       return 0;
@@ -241,7 +241,7 @@ int __fastcall SOUNDHDR_GetSoundField0x60(int32_t nSoundId) {
 }
 
 // 1.14d mac: 00094d1e
-uint8_t __fastcall SOUNDHDR_GetSoundGroupSize(int32_t nSoundId) {
+uint8_t __fastcall GetSoundGroupSize(int32_t nSoundId) {
     D2SoundsTxt* pSound = pTxtSounds;
     if (!pSound) {
       return 0;
@@ -257,7 +257,7 @@ uint8_t __fastcall SOUNDHDR_GetSoundGroupSize(int32_t nSoundId) {
     return pRow->Group_Size;
 }
 
-uint32_t __fastcall SOUNDHDR_GetSoundLoopFlag(int32_t nSoundId) {
+uint32_t __fastcall GetSoundLoopFlag(int32_t nSoundId) {
     D2SoundsTxt* pSound = pTxtSounds;
     if (!pSound) {
       return 0;
@@ -282,7 +282,7 @@ D2SoundEnvironTxt * __fastcall GetSoundEnvironLine(int32_t nSoundEnviron) {
 }
 
 // @sourcefile .\Sound\SoundHdr.cpp
-void __stdcall TXT_AllocTxt_sounds_soundenviron() {
+void __stdcall AllocTxtSoundsSoundenviron() {
     char* pD2File;
     D2BinFieldExcelStrc* pBinExcel;
     D2SoundsTxt* pSounds;
@@ -443,17 +443,17 @@ void __stdcall TXT_AllocTxt_sounds_soundenviron() {
 }
 
 // 1.14d mac: 00094e23
-void __fastcall SOUNDHDR_Init(BOOL bBackgroundActive) {
+void __fastcall Init(BOOL bBackgroundActive) {
     IDirectSound* nSpeakerCfg = D2Sound::GetDirectSoundDevice();
     if (!nSpeakerCfg) {
       return;
     }
 
-    TXT_AllocTxt_sounds_soundenviron();
-    GAME::Sound::SOUND_SetBackgroundSoundsActive(bBackgroundActive);
-    SOUND_PauseAll();
-    GAME::Wall2::WALL2_ResetAmbientSound();
-    SOUND_ClearGlobalState();
+    AllocTxtSoundsSoundenviron();
+    GAME::Sound::SetBackgroundSoundsActive(bBackgroundActive);
+    PauseAll();
+    GAME::Wall2::ResetAmbientSound();
+    SoundClearGlobalState();
     D2Sound::Src::D2SoundSmp::SetGlobalVolume(0xff);
     gnCurrentGameAudioVolume = 0;
     gdwLastSoundAsyncLoadTick = 0;
@@ -461,7 +461,7 @@ void __fastcall SOUNDHDR_Init(BOOL bBackgroundActive) {
     gnSoundAsyncLoadCount = 0;
 }
 
-void __fastcall SOUNDHDR_AdjustReferenceCount(int32_t nSoundId, int32_t nDelta) {
+void __fastcall AdjustReferenceCount(int32_t nSoundId, int32_t nDelta) {
     D2SoundsTxt* pSoundsTxt;
     if (!nSoundId) {
       return;
@@ -492,7 +492,7 @@ void __fastcall SOUNDHDR_AdjustReferenceCount(int32_t nSoundId, int32_t nDelta) 
 }
 
 // 1.14d mac: 00095475
-void __fastcall SOUNDHDR_ClearReferenceCounts(eD2Sounds eSound) {
+void __fastcall ClearReferenceCounts(eD2Sounds eSound) {
     int nSoundsCount = nTxtSoundsSize;
     D2SoundsTxt* pSound = eSound != SOUND_NONE && pTxtSounds && (int)eSound >= 0 && (int)eSound < nTxtSoundsSize ? pTxtSounds + eSound : nullptr;
     if (!pSound) {
@@ -514,7 +514,7 @@ void __fastcall SOUNDHDR_ClearReferenceCounts(eD2Sounds eSound) {
 
 // @sourcefile .\Sound\SoundHdr.cpp
 // 1.14d mac: 00095a6f
-void __fastcall SOUNDHDR_FreeSoundBuffer(int32_t nSoundId) {
+void __fastcall FreeSoundBuffer(int32_t nSoundId) {
     D2SoundsTxt* pSound;
     if (!pTxtSounds || nSoundId < 0 || nSoundId >= nTxtSoundsSize) {
       pSound = 0;
@@ -525,7 +525,7 @@ void __fastcall SOUNDHDR_FreeSoundBuffer(int32_t nSoundId) {
       return;
     }
 
-    D2ClientSoundChannelStrc* pPlaying = GAME::Sound::SOUND_FindPlayingByIdSafe(nSoundId);
+    D2ClientSoundChannelStrc* pPlaying = GAME::Sound::SoundChannelFind(nSoundId);
     if (pPlaying) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x259);
       exit(-1);
@@ -545,7 +545,7 @@ void __fastcall SOUNDHDR_FreeSoundBuffer(int32_t nSoundId) {
     pSound->nLoadState = 0;
 }
 
-BOOL __stdcall SOUNDHDR_EvictLeastRecentlyUsed(int32_t nBytesNeeded, int32_t bMultiPass, int32_t bRespectRecency) {
+BOOL __stdcall EvictLeastRecentlyUsed(int32_t nBytesNeeded, int32_t bMultiPass, int32_t bRespectRecency) {
     uint32_t nBytesTarget = gnSoundBufferBytesLoaded - nBytesNeeded;
     int nNowVolume = gnCurrentGameAudioVolume;
     while (gnSoundBufferBytesLoaded > nBytesTarget) {
@@ -566,11 +566,11 @@ BOOL __stdcall SOUNDHDR_EvictLeastRecentlyUsed(int32_t nBytesNeeded, int32_t bMu
             continue;
           }
 
-          if (GAME::Sound::SOUND_FindPlayingByIdSafe(nId)) {
+          if (GAME::Sound::SoundChannelFind(nId)) {
             continue;
           }
 
-          SOUNDHDR_FreeSoundBuffer(nId);
+          FreeSoundBuffer(nId);
           bFreedAny = TRUE;
           break;
         }
@@ -589,7 +589,7 @@ BOOL __stdcall SOUNDHDR_EvictLeastRecentlyUsed(int32_t nBytesNeeded, int32_t bMu
 }
 
 // 1.14d mac: 00095c98
-float __fastcall SOUNDHDR_GetFalloffMin(int32_t nSoundId) {
+float __fastcall GetFalloffMin(int32_t nSoundId) {
     D2SoundsTxt* pSound = !pTxtSounds || nSoundId < 0 || nSoundId >= nTxtSoundsSize ? 0 : pTxtSounds + nSoundId; // steer-ok: row select before the field load, as the asm computes it
     switch (pSound->Falloff) {
       case 0:
@@ -606,7 +606,7 @@ float __fastcall SOUNDHDR_GetFalloffMin(int32_t nSoundId) {
 }
 
 // 1.14d mac: 00095cc8
-float __fastcall SOUNDHDR_GetFalloffMax(int32_t nSoundId) {
+float __fastcall GetFalloffMax(int32_t nSoundId) {
     D2SoundsTxt* pSound = !pTxtSounds || nSoundId < 0 || nSoundId >= nTxtSoundsSize ? 0 : pTxtSounds + nSoundId;
     switch (pSound->Falloff) {
       case 0:
@@ -623,7 +623,7 @@ float __fastcall SOUNDHDR_GetFalloffMax(int32_t nSoundId) {
 }
 
 // 1.14d mac: 00095cf8
-int32_t __fastcall SOUNDHDR_RandomizeSoundFromGroup(int32_t nSoundId) {
+int32_t __fastcall RandomizeSoundFromGroup(int32_t nSoundId) {
     int32_t nRoll;
     int nHistIdx;
     D2SoundsTxt* pSound;
@@ -669,7 +669,7 @@ int32_t __fastcall SOUNDHDR_RandomizeSoundFromGroup(int32_t nSoundId) {
 }
 
 // 1.14d mac: 00095b59
-void __fastcall SOUNDHDR_BuildSoundPath(int32_t nSoundId, char * pszOutPath) {
+void __fastcall BuildSoundPath(int32_t nSoundId, char * pszOutPath) {
     D2SoundsTxt* pSound;
     if (!pTxtSounds || nSoundId < 0 || nSoundId >= nTxtSoundsSize) {
       pSound = 0;
@@ -695,7 +695,7 @@ void __fastcall SOUNDHDR_BuildSoundPath(int32_t nSoundId, char * pszOutPath) {
 }
 
 // 1.14d mac: 00095c4c
-void __fastcall SOUNDHDR_UpdateLRUTimestamp(int32_t nSoundId) {
+void __fastcall UpdateLRUTimestamp(int32_t nSoundId) {
     D2SoundsTxt* pSound = !pTxtSounds || nSoundId < 0 || nSoundId >= nTxtSoundsSize ? 0 : pTxtSounds + nSoundId;
     pSound->nLRUTimestamp = gnCurrentGameAudioVolume;
     D2Sound::D2SoundUntil::D2SoundSmpFree(&gpSoundLRUListHead, nSoundId);
@@ -703,7 +703,7 @@ void __fastcall SOUNDHDR_UpdateLRUTimestamp(int32_t nSoundId) {
 }
 
 // @sourcefile .\Sound\SoundHdr.cpp
-void __stdcall SOUNDHDR_Shutdown() {
+void __stdcall Shutdown2() {
     if (pTxtSoundEnviron) {
       D2_FREE_AT(pTxtSoundEnviron, ".\\Sound\\SoundHdr.cpp", 0x181);
       pTxtSoundEnviron = 0;
@@ -712,7 +712,7 @@ void __stdcall SOUNDHDR_Shutdown() {
     if (pTxtSounds) {
       int nSoundId;
       for (nSoundId = 1; nSoundId < nTxtSoundsSize; nSoundId++) {
-        SOUNDHDR_FreeSoundBuffer(nSoundId);
+        FreeSoundBuffer(nSoundId);
       }
 
       D2_FREE_AT(pTxtSounds, ".\\Sound\\SoundHdr.cpp", 0x18e);
@@ -725,22 +725,22 @@ void __stdcall SOUNDHDR_Shutdown() {
 }
 
 // 1.14d mac: 0009525a
-void __stdcall SOUNDHDR_ShutdownCleanup() {
+void __stdcall ShutdownCleanup() {
     IDirectSound* nSpeakerCfg = D2Sound::GetDirectSoundDevice();
     if (!nSpeakerCfg) {
       return;
     }
 
     GAME::Sound::CleanUpGame();
-    SOUND_ShutdownSystem();
-    SOUND_ResumeAll();
-    GAME::Sound::SOUND_ShutdownAudio_Thunk();
-    SOUNDHDR_Shutdown();
+    ShutdownSystem();
+    ResumeAll();
+    GAME::Sound::ShutdownAudioThunk();
+    Shutdown2();
 }
 
 // @sourcefile .\Sound\SoundHdr.cpp
 // 1.14d mac: 000955f7
-void __fastcall SOUNDHDR_LoadSoundFile(int32_t nSoundId, int32_t bForceSync, int32_t bRespectRecency) {
+void __fastcall LoadSoundFile(int32_t nSoundId, int32_t bForceSync, int32_t bRespectRecency) {
     D2SoundsTxt* pSound;
     if (pTxtSounds && nSoundId >= 0 && nSoundId < nTxtSoundsSize) {
       pSound = &pTxtSounds[nSoundId];
@@ -762,7 +762,7 @@ void __fastcall SOUNDHDR_LoadSoundFile(int32_t nSoundId, int32_t bForceSync, int
     }
 
     if (pSound->nLoadState == 1 && bForceSync) {
-      SOUNDHDR_CompleteAsyncLoad(pSound);
+      sCompleteAsyncLoad(pSound);
       return;
     }
 
@@ -772,7 +772,7 @@ void __fastcall SOUNDHDR_LoadSoundFile(int32_t nSoundId, int32_t bForceSync, int
 
     char szPath[0x50];
     D2MPQFileStrc* pMpqFile;
-    SOUNDHDR_BuildSoundPath(nSoundId, szPath);
+    BuildSoundPath(nSoundId, szPath);
     if (!Fog::Source::SFile::ArchiveOpenD2FileWrap(szPath, &pMpqFile)) {
       pSound->bFileNotFound = 1;
       return;
@@ -782,7 +782,7 @@ void __fastcall SOUNDHDR_LoadSoundFile(int32_t nSoundId, int32_t bForceSync, int
     Fog::Source::SFile::ErrorManagerFCloseFile(pMpqFile);
     if (gnSoundBufferBytesLoaded + nFileSize > gnSoundBufferMaxBytes) {
       DWORD nBytesToFree = gnSoundBufferBytesLoaded - gnSoundBufferMaxBytes + nFileSize;
-      if (!SOUNDHDR_EvictLeastRecentlyUsed(nBytesToFree, bForceSync, bRespectRecency)) {
+      if (!EvictLeastRecentlyUsed(nBytesToFree, bForceSync, bRespectRecency)) {
         gnSoundEvictedAudioVolume = nSavedVolume;
         return;
       }
@@ -796,9 +796,9 @@ void __fastcall SOUNDHDR_LoadSoundFile(int32_t nSoundId, int32_t bForceSync, int
       }
 
       gnSoundBufferBytesLoaded += pSound->nSoundDataBytes;
-      SOUNDHDR_UpdateLRUTimestamp(nSoundId);
+      UpdateLRUTimestamp(nSoundId);
       pSound->nLoadState = 2;
-      GAME::Sound::SOUND_ParseStreamWavHeader(pSound);
+      GAME::Sound::ParseStreamWavHeader(pSound);
       return;
     }
 
@@ -807,14 +807,14 @@ void __fastcall SOUNDHDR_LoadSoundFile(int32_t nSoundId, int32_t bForceSync, int
       size_t nReadSize = Fog::Src::AsyncData::GetReadSize((D2AsyncData_Line0x128*)pSound->pAsyncData);
       gnSoundBufferBytesLoaded += nReadSize;
       pSound->nSoundDataBytes = nReadSize;
-      SOUNDHDR_UpdateLRUTimestamp(nSoundId);
+      UpdateLRUTimestamp(nSoundId);
       gnSoundAsyncLoadCount += 1;
       pSound->nLoadState = 1;
     }
 }
 
 // 1.14d mac: 000954f1
-void __fastcall SOUNDHDR_ProcessAsyncLoads(int32_t dwTick) {
+void __fastcall ProcessAsyncLoads(int32_t dwTick) {
     if (pTxtSounds) {
       BOOL bForce = !dwTick;
       if (!dwTick || (uint32_t)(dwTick - gdwLastSoundAsyncLoadTick) >= 0x19) {
@@ -822,13 +822,13 @@ void __fastcall SOUNDHDR_ProcessAsyncLoads(int32_t dwTick) {
           D2SoundsTxt* pSoundRow = &pTxtSounds[nRowIndex];
           if (!pSoundRow->nLoadState && (pSoundRow->nRefCount || pSoundRow->Cache)) {
             if (bForce || gnSoundAsyncLoadCount < 0xf && (uint32_t)(dwTick - gnSoundEvictedAudioVolume) >= 0xfa) {
-              SOUNDHDR_LoadSoundFile(nRowIndex, bForce, 1);
+              LoadSoundFile(nRowIndex, bForce, 1);
             } else {
               continue;
             }
           }
           if (pSoundRow->nLoadState == 1 && Fog::Src::AsyncData::IsComplete((D2AsyncData_Line0x128*)pSoundRow->pAsyncData)) {
-            SOUNDHDR_CompleteAsyncLoad(pSoundRow);
+            sCompleteAsyncLoad(pSoundRow);
           }
         }
         gdwLastSoundAsyncLoadTick = dwTick;
@@ -836,17 +836,17 @@ void __fastcall SOUNDHDR_ProcessAsyncLoads(int32_t dwTick) {
     }
 }
 
-void __stdcall DRAW_AfterDraw() {
-    BOOL bSoundInitialized = GAME::Sound::SOUND_IsInitialized();
+void __stdcall DrawAfterDraw() {
+    BOOL bSoundInitialized = GAME::Sound::IsInitialized();
     if (!bSoundInitialized) {
       return;
     }
 
-    SOUND_UpdateEnvironmentAmbience(gnCurrentGameAudioVolume);
-    GAME::Wall2::WALL2_UpdateAmbientMusic(gnCurrentGameAudioVolume);
-    SOUNDHDR_ProcessAsyncLoads(gnCurrentGameAudioVolume);
-    SOUND_UpdateAllChannels(gnCurrentGameAudioVolume);
-    GAME::Sound::SOUND_UpdateNonLoopingStreams();
+    UpdateEnvironmentAmbience(gnCurrentGameAudioVolume);
+    GAME::Wall2::UpdateAmbientMusic(gnCurrentGameAudioVolume);
+    ProcessAsyncLoads(gnCurrentGameAudioVolume);
+    UpdateAllChannels(gnCurrentGameAudioVolume);
+    GAME::Sound::UpdateNonLoopingStreams();
     gnCurrentGameAudioVolume++;
     /* DWORD dwMilliseconds for Sleep */ Sleep(0);
 }
@@ -876,7 +876,7 @@ static inline uint8_t SOUNDHDR_GetVersionFlag(uint8_t nBuild) {
 }
 
 // 1.14d mac: 0005d300
-void __fastcall SOUNDHDR_UpdateRegistryVersion(int32_t nSoundHeaderIndex) {
+void __fastcall UpdateRegistryVersion(int32_t nSoundHeaderIndex) {
     uint8_t byRequiredVersionFlag;
     uint8_t byCurrentVersionFlag;
     char szVersionString[100];
@@ -955,7 +955,7 @@ namespace D2Client::Sound {
 #if defined(_MSC_VER) && _MSC_VER < 1800
 static __attribute__((noinline))
 #endif
-BOOL __fastcall SOUND_FileExists(char * szFileName) {
+BOOL __fastcall FileExists(char * szFileName) {
     D2MPQFileStrc* pFile;
     int bOpened = Storm::Source::SFile::SFileOpenFileEx(nullptr, szFileName, 0, (void**)&pFile);
     if (!bOpened) {
@@ -968,7 +968,7 @@ BOOL __fastcall SOUND_FileExists(char * szFileName) {
 
 #if defined(_MSC_VER) && _MSC_VER < 1800
 void __fastcall SOUND_KeepFileExists(char * szFileName) {
-    SOUND_FileExists(szFileName);
+    FileExists(szFileName);
 }
 #endif
 
@@ -976,7 +976,7 @@ void __fastcall SOUND_KeepFileExists(char * szFileName) {
 
 namespace D2Client {
 
-static void SOUND_LocalizeSoundPath(char * pszOutPath, char * szFormat, char * pTmp) {
+static void sSoundLocalizeSoundPath(char * pszOutPath, char * szFormat, char * pTmp) {
     char szLangAbbrev[4];
     D2Lang::StrTable::strtable::TablesGetLangAbbreviation(szLangAbbrev, 0);
     sprintf(pszOutPath, szFormat, "DATA\\LOCAL", szLangAbbrev, pTmp);
@@ -1006,13 +1006,13 @@ static void SOUND_LocalizeSoundPath(char * pszOutPath, char * szFormat, char * p
 }
 
 // The ECX slot that carries a function pointer was one variable holding three callees with two
-// different conventions - fpRequiredUserAction (BOOL __cdecl(void)), UI_ShowPopupDialog and
-// NET_D2GS_CLIENT_Send_0x6D_PING (void __stdcall(void)). Typing it void * split it into two register
+// different conventions - fpRequiredUserAction (BOOL __cdecl(void)), UIShowPopupDialog and
+// SendPing (void __stdcall(void)). Typing it void * split it into two register
 // variables with disjoint live ranges: pfnCallback, which reaches MPQLoadVideoMpqFiles, and pfFrame,
 // which reaches PlayCutScene and only ever holds PING or 0. void * is the honest type for both -
 // it is what PlayCutScene declares for the parameter - and no call is made through either slot
 // here.
-// Passes LOADER_RunInsertDiscPopup by address.
+// Passes LoaderRunInsertDiscPopup by address.
 void __fastcall ExitGamePlayCutScene(int32_t nCutsceneId) {
     // Static local variables (originally global data)
     static int gnCutsceneCount = 0x8; D2_STATIC_GUARD(gnCutsceneCount, "D2Client::ExitGamePlayCutScene::gnCutsceneCount");
@@ -1031,13 +1031,13 @@ void __fastcall ExitGamePlayCutScene(int32_t nCutsceneId) {
     }
 
     gbItemDescDirtyFlag = 1;
-    Sound::SoundHdr::SOUNDHDR_UpdateRegistryVersion(nCutsceneId);
+    Sound::SoundHdr::UpdateRegistryVersion(nCutsceneId);
     if (bExitCutsceneActive) {
       return;
     }
 
     if (nCutsceneId >= gnCutsceneCount) {
-      GAME::Msg::NET_D2GS_CLIENT_Send_CMD(0x48);
+      GAME::Msg::D2GSSendCmd(0x48);
       gbItemDescDirtyFlag = 0;
       return;
     }
@@ -1054,8 +1054,8 @@ void __fastcall ExitGamePlayCutScene(int32_t nCutsceneId) {
       strcpy(szVideoPath, gdwSoundHeaderCacheIndex[nCutsceneId].pszVideoPath);
     }
 
-    Sound::SoundHdr::Cleanup();
-    GAME::Wall2::WALL2_ResetAmbientSound();
+    Sound::SoundHdr::Shutdown();
+    GAME::Wall2::ResetAmbientSound();
     D2Win::Src::D2WinArchive::MPQUnloadAllMediaMpqFiles();
 
     bExpansion = 0;
@@ -1077,23 +1077,23 @@ void __fastcall ExitGamePlayCutScene(int32_t nCutsceneId) {
       bExpansion = 1;
     }
 
-    Engine::LOADER_SetConnectionLostFlag(bExpansion);
-    if (D2Win::Src::D2WinArchive::MPQLoadVideoMpqFiles(bExpansion ? (::fpRequiredUserAction)Engine::RequiredUserAction : (::fpRequiredUserAction)(void*)Engine::UI_ShowPopupDialog, 0, bExpansion)) {
+    Engine::LoaderSetConnectionLostFlag(bExpansion);
+    if (D2Win::Src::D2WinArchive::MPQLoadVideoMpqFiles(bExpansion ? (::fpRequiredUserAction)Engine::RequiredUserAction : (::fpRequiredUserAction)(void*)Engine::UIShowPopupDialog, 0, bExpansion)) {
       bVideoLoaded = 1;
       if (gdwSoundHeaderCacheIndex[nCutsceneId].bHasAltSoundPath) {
-        SOUND_LocalizeSoundPath(szSoundPath, "%s\\video\\%s\\%s", szVideoPath);
+        sSoundLocalizeSoundPath(szSoundPath, "%s\\video\\%s\\%s", szVideoPath);
       } else {
         sprintf(szSoundPath, "%s\\video\\%s", "DATA\\GLOBAL", szVideoPath);
       }
 
       bExitCutsceneActive = 1;
-      DRAW_WORLD_ClearWarpFadeTimer();
+      DrawWorldClearWarpFadeTimer();
       UI::ui::SetUIFlag(UI_NODRAW, UI_SET, 0);
       if (D2Win::D2GFX::BeginCutSceneAtResolutionMode0()) {
         if (gbCutsceneActive) {
           D2gfx::D2GFX::PlayCutScene(szSoundPath, nPlayMode, 0);
         } else {
-          D2gfx::D2GFX::PlayCutScene(szSoundPath, nPlayMode, (void*)GAME::Msg::NET_D2GS_CLIENT_Send_0x6D_PING);
+          D2gfx::D2GFX::PlayCutScene(szSoundPath, nPlayMode, (void*)GAME::Msg::SendPing);
         }
         bCutscenePlayed = 1;
       }
@@ -1113,7 +1113,7 @@ void __fastcall ExitGamePlayCutScene(int32_t nCutsceneId) {
         D2Win::D2GFX::SetResolutionModeWithEndCutScene(D2gfx::D2GFX::GetResolutionMode());
       }
 
-      Engine::LOADER_SetConnectionLostFlag(1);
+      Engine::LoaderSetConnectionLostFlag(1);
       if (D2Win::Src::D2WinArchive::MPQLoadVideoMpqFiles((::fpRequiredUserAction)Engine::RequiredUserAction, 0, 1)) {
         nCutsceneId = 6;
         if (gbLoggerStateInactive) {
@@ -1124,14 +1124,14 @@ void __fastcall ExitGamePlayCutScene(int32_t nCutsceneId) {
         }
 
         if (gdwSoundHeaderCacheIndex[nCutsceneId].bHasAltSoundPath) {
-          SOUND_LocalizeSoundPath(szSoundPath, "%s\\video\\%s\\%s", szVideoPath);
+          sSoundLocalizeSoundPath(szSoundPath, "%s\\video\\%s\\%s", szVideoPath);
         } else {
           sprintf(szSoundPath, "%s\\video\\%s", "DATA\\GLOBAL", szVideoPath);
         }
 
         if (D2Win::D2GFX::BeginCutSceneAtResolutionMode0()) {
-          D2gfx::D2GFX::PlayCutScene(szSoundPath, nPlayMode, (void*)GAME::Msg::NET_D2GS_CLIENT_Send_0x6D_PING);
-          Sound::SoundHdr::SOUNDHDR_UpdateRegistryVersion(nCutsceneId);
+          D2gfx::D2GFX::PlayCutScene(szSoundPath, nPlayMode, (void*)GAME::Msg::SendPing);
+          Sound::SoundHdr::UpdateRegistryVersion(nCutsceneId);
         }
       }
 
@@ -1142,30 +1142,30 @@ void __fastcall ExitGamePlayCutScene(int32_t nCutsceneId) {
       D2Win::Src::D2WinPalette::LoadActPalette(4);
     }
 
-    GAME::Msg::NET_D2GS_CLIENT_Send_CMD(0x48);
+    GAME::Msg::D2GSSendCmd(0x48);
     if (gbCutsceneActive) {
       gbCutsceneActive = 0;
       // codegen-chosen: called without loading its unused argument, as the original does
-      ((void (__fastcall *)())&GAME::Game::D2CLIENT_ExitGame)();
+      ((void (__fastcall *)())&GAME::Game::ExitGame)();
     } else if (nCutsceneId == 7) {
 expansion_missing:
       GAME::Game::SetPendingExitCutsceneId(0);
       gbCutsceneActive = 0;
       GAME::Game::SetExitCutscenePlayed();
-      ((void (__fastcall *)())&GAME::Game::D2CLIENT_ExitGame)();
+      ((void (__fastcall *)())&GAME::Game::ExitGame)();
     }
 
     D2Win::Src::D2WinArchive::MPQUnloadAllMediaMpqFiles();
-    D2Win::Src::D2WinArchive::MPQLoadAllMediaMpqFiles((::fpRequiredUserAction)Engine::RequiredUserAction, (::fpRequiredUserAction)Engine::LOADER_RunInsertDiscPopup, 0, ClientModeInGame::D2IniData_client);
+    D2Win::Src::D2WinArchive::MPQLoadAllMediaMpqFiles((::fpRequiredUserAction)Engine::RequiredUserAction, (::fpRequiredUserAction)Engine::LoaderRunInsertDiscPopup, 0, ClientModeInGame::D2IniData_client);
     gbItemDescDirtyFlag = 0;
 }
 
 // 1.14d mac: 0005da07
-void __stdcall INV_SetItemDescFlag() {
+void __stdcall InvSetItemDescFlag() {
     gbCutsceneActive = '\x01';
 }
 
-void __stdcall INV_ResetItemDescFlags() {
+void __stdcall InvResetItemDescFlags() {
     gbCutsceneActive = '\0';
     BOOL nLoggerState = Fog::Src::LogManager::GetLoggerStateStub();
     gbLoggerStateInactive = !nLoggerState;
@@ -1174,12 +1174,12 @@ void __stdcall INV_ResetItemDescFlags() {
 }
 
 // 1.14d mac: 0005da4d
-void __stdcall INV_SetItemDescHighlight() {
+void __stdcall InvSetItemDescHighlight() {
     geCutsceneCurrentSoundId = '\x01';
 }
 
 // 1.14d mac: 0005da5f
-uint8_t __stdcall INV_GetItemDescDirtyFlag() {
+uint8_t __stdcall InvGetItemDescDirtyFlag() {
     return gbItemDescDirtyFlag;
 }
 
@@ -1187,7 +1187,7 @@ uint8_t __stdcall INV_GetItemDescDirtyFlag() {
 
 namespace D2Client::Sound::SoundHdr {
 
-void __stdcall Cleanup_Unref_00522c20() {
+void __stdcall Shutdown3() {
     Bnclient::_net_sid::IdeaDestroy();
     Bnclient::_net_sid::ShaDestroy();
 }

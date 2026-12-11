@@ -4,7 +4,7 @@
   "file": "Source/D2Client/Engine/GfxUtil.cpp",
   "functions": [
     {
-      "name": "GFXUTIL_PadTokenString",
+      "name": "sPadTokenString",
       "address": "004da720",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Client::Engine::GfxUtil",
       "calledFunctions": [
-        "GFXUTIL_PadTokenString"
+        "sPadTokenString"
       ],
       "dh": "aa0ed7fb",
       "paramStorage": [
@@ -29,7 +29,7 @@
       ]
     },
     {
-      "name": "GFXUTIL_GetCompositePaletteIndex",
+      "name": "GetCompositePaletteIndex",
       "address": "004da770",
       "lines": [
         {
@@ -39,7 +39,7 @@
       ],
       "namespace": "D2Client::Engine::GfxUtil",
       "calledFunctions": [
-        "GFXUTIL_GetCompositePaletteIndex"
+        "GetCompositePaletteIndex"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -58,7 +58,7 @@
       ]
     },
     {
-      "name": "InitializeModeTokens",
+      "name": "InitModeTokens",
       "address": "004da790",
       "lines": [
         {
@@ -68,7 +68,7 @@
       ],
       "namespace": "D2Client::Engine::GfxUtil",
       "calledFunctions": [
-        "InitializeModeTokens",
+        "InitModeTokens",
         "memset",
         "TxtCompositGetLine",
         "TxtGetPlrTypeModeLine",
@@ -91,7 +91,7 @@
       "dh": "f29eda46"
     },
     {
-      "name": "GFXUTIL_SetMissileCelFile",
+      "name": "sSetMissileCelFile",
       "address": "004da8e0",
       "lines": [
         {
@@ -101,7 +101,7 @@
       ],
       "namespace": "D2Client::Engine::GfxUtil",
       "calledFunctions": [
-        "GFXUTIL_SetMissileCelFile"
+        "sSetMissileCelFile"
       ],
       "usedTypes": [
         "D2GfxDataStrc",
@@ -169,7 +169,7 @@
       ]
     },
     {
-      "name": "GFXUTIL_FindGfxNodeByTypeAndId",
+      "name": "FindGfxNodeByTypeAndId",
       "address": "004da990",
       "lines": [
         {
@@ -179,7 +179,7 @@
       ],
       "namespace": "D2Client::Engine::GfxUtil",
       "calledFunctions": [
-        "GFXUTIL_FindGfxNodeByTypeAndId"
+        "FindGfxNodeByTypeAndId"
       ],
       "usedTypes": [
         "D2GfxUtilNodeStrc",
@@ -202,7 +202,7 @@
       ]
     },
     {
-      "name": "GFXUTIL_FreeGfxNodeList",
+      "name": "FreeGfxNodeList",
       "address": "004da9c0",
       "lines": [
         {
@@ -212,7 +212,7 @@
       ],
       "namespace": "D2Client::Engine::GfxUtil",
       "calledFunctions": [
-        "GFXUTIL_FreeGfxNodeList",
+        "FreeGfxNodeList",
         "FreeClientMemory"
       ],
       "usedTypes": [
@@ -232,7 +232,7 @@
       ]
     },
     {
-      "name": "GFXUTIL_GetUnitToken",
+      "name": "GetUnitToken",
       "address": "004daa00",
       "lines": [
         {
@@ -242,7 +242,7 @@
       ],
       "namespace": "D2Client::Engine::GfxUtil",
       "calledFunctions": [
-        "GFXUTIL_GetUnitToken",
+        "GetUnitToken",
         "TxtGetPlrTypeModeLine",
         "TxtGetObjTypeModeLine"
       ],
@@ -269,7 +269,7 @@
       ]
     },
     {
-      "name": "GFXUTIL_NormalizeItemMode",
+      "name": "NormalizeItemMode",
       "address": "004daa70",
       "lines": [
         {
@@ -279,7 +279,7 @@
       ],
       "namespace": "D2Client::Engine::GfxUtil",
       "calledFunctions": [
-        "GFXUTIL_NormalizeItemMode"
+        "NormalizeItemMode"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -298,7 +298,7 @@
       ]
     },
     {
-      "name": "GFXUTIL_GetArmorAppearanceFromTorso",
+      "name": "GetArmorAppearanceFromTorso",
       "address": "004daab0",
       "lines": [
         {
@@ -308,7 +308,7 @@
       ],
       "namespace": "D2Client::Engine::GfxUtil",
       "calledFunctions": [
-        "GFXUTIL_GetArmorAppearanceFromTorso",
+        "GetArmorAppearanceFromTorso",
         "GetItemByGridOffset",
         "CheckIfItemIsNotBrokenAndNotDisabled",
         "ItemsGetLine"
@@ -341,7 +341,7 @@
       ]
     },
     {
-      "name": "GFXUTIL_IsDC6BlockOnScreen",
+      "name": "IsDC6BlockOnScreen",
       "address": "004dab40",
       "lines": [
         {
@@ -351,7 +351,7 @@
       ],
       "namespace": "D2Client::Engine::GfxUtil",
       "calledFunctions": [
-        "GFXUTIL_IsDC6BlockOnScreen",
+        "IsDC6BlockOnScreen",
         "GetDC6Height",
         "GetDC6OffsetY",
         "GetDC6OffsetX",
@@ -383,7 +383,7 @@
       ]
     },
     {
-      "name": "GFXUTIL_SetItemGfxFile",
+      "name": "sSetItemGfxFile",
       "address": "004dabc0",
       "lines": [
         {
@@ -393,8 +393,8 @@
       ],
       "namespace": "D2Client::Engine::GfxUtil",
       "calledFunctions": [
-        "GFXUTIL_SetItemGfxFile",
-        "CLIENT_GetEffectiveClassId",
+        "sSetItemGfxFile",
+        "GetEffectiveClassId",
         "ItemsGetLine",
         "GetItemQuality",
         "GetItemDataFileIndex",
@@ -441,7 +441,7 @@
       ]
     },
     {
-      "name": "GFXUTIL_GetOverlayNumDirections",
+      "name": "sGetOverlayNumDirections",
       "address": "004dad50",
       "lines": [
         {
@@ -451,7 +451,7 @@
       ],
       "namespace": "D2Client::Engine::GfxUtil",
       "calledFunctions": [
-        "GFXUTIL_GetOverlayNumDirections"
+        "sGetOverlayNumDirections"
       ],
       "usedTypes": [
         "int32_t"
@@ -465,7 +465,7 @@
       ]
     },
     {
-      "name": "GFXUTIL_GetBodyLocWeaponToken",
+      "name": "sGetBodyLocWeaponToken",
       "address": "004dad80",
       "lines": [
         {
@@ -475,9 +475,9 @@
       ],
       "namespace": "D2Client::Engine::GfxUtil",
       "calledFunctions": [
-        "GFXUTIL_GetBodyLocWeaponToken",
+        "sGetBodyLocWeaponToken",
         "CheckUnitHasStateFlagIndex",
-        "MISSILE_GetOwnerUnit",
+        "MissileGetOwnerUnit",
         "GetWeaponClassWithTransform",
         "StatsGetState",
         "GetEquippedShield",
@@ -504,7 +504,7 @@
       ]
     },
     {
-      "name": "GFXUTIL_UnitHasAnimMode",
+      "name": "UnitHasAnimMode",
       "address": "004dae60",
       "lines": [
         {
@@ -514,7 +514,7 @@
       ],
       "namespace": "D2Client::Engine::GfxUtil",
       "calledFunctions": [
-        "GFXUTIL_UnitHasAnimMode",
+        "UnitHasAnimMode",
         "GetAnimOrSeqMode",
         "GetStateTransformGfx",
         "MonStatsGetMonStats2",
@@ -541,7 +541,7 @@
       ]
     },
     {
-      "name": "GFXUTIL_GetNumDirectionsForUnit",
+      "name": "sGetNumDirectionsForUnit",
       "address": "004daf70",
       "lines": [
         {
@@ -551,12 +551,12 @@
       ],
       "namespace": "D2Client::Engine::GfxUtil",
       "calledFunctions": [
-        "GFXUTIL_GetNumDirectionsForUnit",
-        "GetPlayerUnit_UI",
+        "sGetNumDirectionsForUnit",
+        "GetPlayerUnitUI",
         "MonStatsGetMonStats2",
-        "GFX_GetModeStatusEntry",
+        "GetModeStatusEntry",
         "GetMissleById",
-        "GFXUTIL_GetOverlayNumDirections"
+        "sGetOverlayNumDirections"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -589,7 +589,7 @@
       ]
     },
     {
-      "name": "GFXUTIL_Identity",
+      "name": "Identity",
       "address": "004db040",
       "lines": [
         {
@@ -599,7 +599,7 @@
       ],
       "namespace": "D2Client::Engine::GfxUtil",
       "calledFunctions": [
-        "GFXUTIL_Identity"
+        "Identity"
       ],
       "dh": "a297cc66",
       "paramStorage": [
@@ -610,7 +610,7 @@
       ]
     },
     {
-      "name": "GFXUTIL_GetCofFrameCount",
+      "name": "GetCofFrameCount",
       "address": "004db050",
       "lines": [
         {
@@ -620,7 +620,7 @@
       ],
       "namespace": "D2Client::Engine::GfxUtil",
       "calledFunctions": [
-        "GFXUTIL_GetCofFrameCount"
+        "GetCofFrameCount"
       ],
       "usedTypes": [
         "uint32_t",
@@ -639,7 +639,7 @@
       ]
     },
     {
-      "name": "GFXUTIL_GetCofAnimSpeed",
+      "name": "GetCofAnimSpeed",
       "address": "004db090",
       "lines": [
         {
@@ -649,7 +649,7 @@
       ],
       "namespace": "D2Client::Engine::GfxUtil",
       "calledFunctions": [
-        "GFXUTIL_GetCofAnimSpeed"
+        "GetCofAnimSpeed"
       ],
       "usedTypes": [
         "uint32_t",
@@ -668,7 +668,7 @@
       ]
     },
     {
-      "name": "GFXUTIL_GetCofDirection",
+      "name": "GetCofDirection",
       "address": "004db0d0",
       "lines": [
         {
@@ -678,7 +678,7 @@
       ],
       "namespace": "D2Client::Engine::GfxUtil",
       "calledFunctions": [
-        "GFXUTIL_GetCofDirection"
+        "GetCofDirection"
       ],
       "usedTypes": [
         "uint32_t",
@@ -697,7 +697,7 @@
       ]
     },
     {
-      "name": "GFXUTIL_GetCofLayerData",
+      "name": "GetCofLayerData",
       "address": "004db110",
       "lines": [
         {
@@ -707,7 +707,7 @@
       ],
       "namespace": "D2Client::Engine::GfxUtil",
       "calledFunctions": [
-        "GFXUTIL_GetCofLayerData"
+        "GetCofLayerData"
       ],
       "usedTypes": [
         "int32_t",
@@ -730,7 +730,7 @@
       ]
     },
     {
-      "name": "GFXUTIL_GetCofDrawOrder",
+      "name": "GetCofDrawOrder",
       "address": "004db140",
       "lines": [
         {
@@ -740,7 +740,7 @@
       ],
       "namespace": "D2Client::Engine::GfxUtil",
       "calledFunctions": [
-        "GFXUTIL_GetCofDrawOrder"
+        "GetCofDrawOrder"
       ],
       "usedTypes": [
         "uint32_t",
@@ -759,7 +759,7 @@
       ]
     },
     {
-      "name": "GFXUTIL_IsValidUnitType",
+      "name": "IsValidUnitType",
       "address": "004db180",
       "lines": [
         {
@@ -769,7 +769,7 @@
       ],
       "namespace": "D2Client::Engine::GfxUtil",
       "calledFunctions": [
-        "GFXUTIL_IsValidUnitType"
+        "IsValidUnitType"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -783,7 +783,7 @@
       ]
     },
     {
-      "name": "GFXUTIL_GetGfxInfoComponent",
+      "name": "GetGfxInfoComponent",
       "address": "004db1a0",
       "lines": [
         {
@@ -793,7 +793,7 @@
       ],
       "namespace": "D2Client::Engine::GfxUtil",
       "calledFunctions": [
-        "GFXUTIL_GetGfxInfoComponent",
+        "GetGfxInfoComponent",
         "GetGfxInfo"
       ],
       "usedTypes": [
@@ -815,7 +815,7 @@
       ]
     },
     {
-      "name": "GFXUTIL_SetGfxInfoComponent",
+      "name": "SetGfxInfoComponent",
       "address": "004db1c0",
       "lines": [
         {
@@ -825,7 +825,7 @@
       ],
       "namespace": "D2Client::Engine::GfxUtil",
       "calledFunctions": [
-        "GFXUTIL_SetGfxInfoComponent",
+        "SetGfxInfoComponent",
         "GetGfxInfo"
       ],
       "usedTypes": [
@@ -851,7 +851,7 @@
       ]
     },
     {
-      "name": "GFXUTIL_UpdateDirectionForMode",
+      "name": "sUpdateDirectionForMode",
       "address": "004db1e0",
       "lines": [
         {
@@ -861,7 +861,7 @@
       ],
       "namespace": "D2Client::Engine::GfxUtil",
       "calledFunctions": [
-        "GFXUTIL_UpdateDirectionForMode",
+        "sUpdateDirectionForMode",
         "GetAnimOrSeqMode",
         "GetStateTransformGfx",
         "SetDirectionAndNewDirection"
@@ -897,7 +897,7 @@
       ]
     },
     {
-      "name": "GFXUTIL_ConvertDirectionBits",
+      "name": "sConvertDirectionBits",
       "address": "004db290",
       "lines": [
         {
@@ -907,7 +907,7 @@
       ],
       "namespace": "D2Client::Engine::GfxUtil",
       "calledFunctions": [
-        "GFXUTIL_ConvertDirectionBits",
+        "sConvertDirectionBits",
         "GetPaletteShiftValue"
       ],
       "usedTypes": [
@@ -931,7 +931,7 @@
       ]
     },
     {
-      "name": "GFXUTIL_CalcDirectionAndFrame",
+      "name": "CalcDirectionAndFrame",
       "address": "004db2e0",
       "lines": [
         {
@@ -941,10 +941,10 @@
       ],
       "namespace": "D2Client::Engine::GfxUtil",
       "calledFunctions": [
-        "GFXUTIL_CalcDirectionAndFrame",
-        "GFXUTIL_GetNumDirectionsForUnit",
-        "GFXUTIL_ConvertDirectionBits",
-        "GFXUTIL_UpdateDirectionForMode",
+        "CalcDirectionAndFrame",
+        "sGetNumDirectionsForUnit",
+        "sConvertDirectionBits",
+        "sUpdateDirectionForMode",
         "GetFrameDecodeHandlerReverse"
       ],
       "usedTypes": [
@@ -993,7 +993,7 @@
       ]
     },
     {
-      "name": "GFXUTIL_GetEtherealTransparency",
+      "name": "GetEtherealTransparency",
       "address": "004db360",
       "lines": [
         {
@@ -1003,8 +1003,8 @@
       ],
       "namespace": "D2Client::Engine::GfxUtil",
       "calledFunctions": [
-        "GFXUTIL_GetEtherealTransparency",
-        "CLIENT_GetEffectiveUnitType",
+        "GetEtherealTransparency",
+        "GetEffectiveUnitType",
         "StatsGetCurrentStat",
         "GetFirstItem",
         "GetCarriedItem",
@@ -1012,7 +1012,7 @@
         "GetNextItem",
         "ItemsGetLine",
         "CheckUnitHasStateFlagIndex",
-        "MISSILE_GetOwnerUnit",
+        "MissileGetOwnerUnit",
         "FindWornItemByType"
       ],
       "usedTypes": [
@@ -1044,7 +1044,7 @@
       ]
     },
     {
-      "name": "GFXUTIL_GetItemColorForBodyLoc",
+      "name": "GetItemColorForBodyLoc",
       "address": "004db570",
       "lines": [
         {
@@ -1054,10 +1054,10 @@
       ],
       "namespace": "D2Client::Engine::GfxUtil",
       "calledFunctions": [
-        "GFXUTIL_GetItemColorForBodyLoc",
-        "CLIENT_GetEffectiveUnitType",
+        "GetItemColorForBodyLoc",
+        "GetEffectiveUnitType",
         "CheckUnitHasStateFlagIndex",
-        "MISSILE_GetOwnerUnit",
+        "MissileGetOwnerUnit",
         "FindWornItemByType",
         "DoesBodyHaveAppearanceColors",
         "CheckItemFlag",
@@ -1088,7 +1088,7 @@
       ]
     },
     {
-      "name": "GFXUTIL_GetUnitCofDirectionOnScreen",
+      "name": "GetUnitCofDirectionOnScreen",
       "address": "004db670",
       "lines": [
         {
@@ -1098,7 +1098,7 @@
       ],
       "namespace": "D2Client::Engine::GfxUtil",
       "calledFunctions": [
-        "GFXUTIL_GetUnitCofDirectionOnScreen",
+        "GetUnitCofDirectionOnScreen",
         "IsPerspectiveActive",
         "GetScreenX",
         "DrawGetWorldOffsetX",
@@ -1108,15 +1108,15 @@
         "GetPrecisionX",
         "AdjustPerspectivePosition",
         "DrawGetTypeOfBorder",
-        "GFX_IsUnitOnScreen",
+        "IsUnitOnScreen",
         "CheckUnitHasStateFlagIndex",
-        "MISSILE_GetOwnerUnit",
+        "MissileGetOwnerUnit",
         "GetWeaponClassWithTransform",
-        "GFX_FindGfxInfoByModeAndWeapon",
-        "GFX_EnsureUnitCofLoaded",
-        "CLIENT_GetEffectiveAnimMode",
-        "GFX_GetGfxInfoCofData",
-        "GFXUTIL_GetCofDirection"
+        "FindGfxInfoByModeAndWeapon",
+        "EnsureUnitCofLoaded",
+        "GetEffectiveAnimMode",
+        "GetGfxInfoCofData",
+        "GetCofDirection"
       ],
       "usedTypes": [
         "D2GfxInfoUnkStrc",
@@ -1139,7 +1139,7 @@
       ]
     },
     {
-      "name": "GFXUTIL_BuildCofParams",
+      "name": "sBuildCofParams",
       "address": "004db7b0",
       "lines": [
         {
@@ -1149,32 +1149,32 @@
       ],
       "namespace": "D2Client::Engine::GfxUtil",
       "calledFunctions": [
-        "GFXUTIL_BuildCofParams",
+        "sBuildCofParams",
         "GetAnimOrSeqMode",
         "GetStateTransformGfx",
-        "CLIENT_GetEffectiveInventory",
+        "GetEffectiveInventory",
         "GetWeaponClassWithTransform",
-        "GFX_FindGfxInfoByModeAndWeapon",
-        "GFX_EnsureUnitCofLoaded",
-        "GFX_GetGfxInfoCofData",
+        "FindGfxInfoByModeAndWeapon",
+        "EnsureUnitCofLoaded",
+        "GetGfxInfoCofData",
         "GetGfxInfo",
-        "GFXUTIL_GetUnitToken",
-        "GFXUTIL_GetCompositePaletteIndex",
+        "GetUnitToken",
+        "GetCompositePaletteIndex",
         "MonStatsMonStats2GetFlagsByBitOffset",
         "MonsterGetComponentOverlay",
-        "GetPlayerUnit_UI",
-        "GFXUTIL_GetArmorAppearanceFromTorso",
+        "GetPlayerUnitUI",
+        "GetArmorAppearanceFromTorso",
         "FindWornItemByType",
         "DoesBodyHaveAppearanceColors",
-        "GFXUTIL_GetBodyLocWeaponToken",
+        "sGetBodyLocWeaponToken",
         "CheckIfItemIsNotBrokenAndNotDisabled",
         "GetItemsTxtAlternateGfxIfExists",
         "GetBodyPartTransform",
-        "GFXUTIL_PadTokenString",
+        "sPadTokenString",
         "ConvertItemCodeToClassIdAndGetItemsTxtLine",
-        "GFXUTIL_SetMissileCelFile",
-        "GFXUTIL_NormalizeItemMode",
-        "GFXUTIL_SetItemGfxFile"
+        "sSetMissileCelFile",
+        "NormalizeItemMode",
+        "sSetItemGfxFile"
       ],
       "usedTypes": [
         "D2GfxDataStrc",
@@ -1209,7 +1209,7 @@
       ]
     },
     {
-      "name": "DC6_AssignParams",
+      "name": "DC6AssignParams",
       "address": "004dbb50",
       "lines": [
         {
@@ -1219,8 +1219,8 @@
       ],
       "namespace": "D2Client::Engine::GfxUtil",
       "calledFunctions": [
-        "DC6_AssignParams",
-        "GFXUTIL_BuildCofParams"
+        "DC6AssignParams",
+        "sBuildCofParams"
       ],
       "usedTypes": [
         "D2GfxDataStrc",
@@ -1266,7 +1266,7 @@
       ]
     },
     {
-      "name": "GFXUTIL_BuildMonsterCofParams",
+      "name": "sBuildMonsterCofParams",
       "address": "004dbb80",
       "lines": [
         {
@@ -1276,10 +1276,10 @@
       ],
       "namespace": "D2Client::Engine::GfxUtil",
       "calledFunctions": [
-        "GFXUTIL_BuildMonsterCofParams",
+        "sBuildMonsterCofParams",
         "MonStatsMonStats2GetFlagsByBitOffset",
         "GetMonsterComponentOverlay",
-        "GFXUTIL_PadTokenString",
+        "sPadTokenString",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1324,7 +1324,7 @@
       ]
     },
     {
-      "name": "GFXUTIL_InitAndBuildMonsterCofParams",
+      "name": "InitAndBuildMonsterCofParams",
       "address": "004dbcf0",
       "lines": [
         {
@@ -1334,8 +1334,8 @@
       ],
       "namespace": "D2Client::Engine::GfxUtil",
       "calledFunctions": [
-        "GFXUTIL_InitAndBuildMonsterCofParams",
-        "GFXUTIL_BuildMonsterCofParams"
+        "InitAndBuildMonsterCofParams",
+        "sBuildMonsterCofParams"
       ],
       "usedTypes": [
         "D2GfxDataStrc",
@@ -1388,7 +1388,7 @@
       ]
     },
     {
-      "name": "GFXUTIL_CalcMaxSpriteHeight",
+      "name": "CalcMaxSpriteHeight",
       "address": "004dbd30",
       "lines": [
         {
@@ -1398,12 +1398,12 @@
       ],
       "namespace": "D2Client::Engine::GfxUtil",
       "calledFunctions": [
-        "GFXUTIL_CalcMaxSpriteHeight",
+        "CalcMaxSpriteHeight",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "memset",
-        "GFXUTIL_BuildCofParams",
+        "sBuildCofParams",
         "GetOrLoadSprite",
         "GetDC6OffsetY",
         "DrawGetWorldOffsetY",
@@ -1445,7 +1445,7 @@
       ]
     },
     {
-      "name": "GFXUTIL_GetOverlayFrameDelay",
+      "name": "GetOverlayFrameDelay",
       "address": "004dbe20",
       "lines": [
         {
@@ -1455,10 +1455,10 @@
       ],
       "namespace": "D2Client::Engine::GfxUtil",
       "calledFunctions": [
-        "GFXUTIL_GetOverlayFrameDelay",
+        "GetOverlayFrameDelay",
         "memset",
         "GetDirection",
-        "GFXUTIL_BuildCofParams",
+        "sBuildCofParams",
         "GetOrLoadSprite"
       ],
       "usedTypes": [
@@ -1482,7 +1482,7 @@
       ]
     },
     {
-      "name": "GFXUTIL_GetOverlayDimensions",
+      "name": "GetOverlayDimensions",
       "address": "004dbea0",
       "lines": [
         {
@@ -1492,9 +1492,9 @@
       ],
       "namespace": "D2Client::Engine::GfxUtil",
       "calledFunctions": [
-        "GFXUTIL_GetOverlayDimensions",
+        "GetOverlayDimensions",
         "memset",
-        "GFXUTIL_BuildCofParams",
+        "sBuildCofParams",
         "GetOrLoadSprite",
         "GetDC6Width",
         "GetDC6Height"
@@ -1530,7 +1530,7 @@
       ]
     },
     {
-      "name": "GFXUTIL_IsUnitSpriteOnScreen",
+      "name": "IsUnitSpriteOnScreen",
       "address": "004dbf20",
       "lines": [
         {
@@ -1540,16 +1540,16 @@
       ],
       "namespace": "D2Client::Engine::GfxUtil",
       "calledFunctions": [
-        "GFXUTIL_IsUnitSpriteOnScreen",
+        "IsUnitSpriteOnScreen",
         "DrawGetWorldOffsetX",
         "DrawGetWorldOffsetY",
-        "GFX_IsUnitOnScreen",
+        "IsUnitOnScreen",
         "GetShiftedFrameMetrics",
         "memset",
         "GetDirection",
-        "GFXUTIL_BuildCofParams",
+        "sBuildCofParams",
         "GetOrLoadSprite",
-        "GFXUTIL_IsDC6BlockOnScreen"
+        "IsDC6BlockOnScreen"
       ],
       "usedTypes": [
         "D2GfxDataStrc",
@@ -1575,7 +1575,7 @@
       ]
     },
     {
-      "name": "GFXUTIL_Identity_Unref_005641e0",
+      "name": "Identity2",
       "address": "005641e0",
       "lines": [
         {
@@ -1585,7 +1585,7 @@
       ],
       "namespace": "D2Client::Engine::GfxUtil",
       "calledFunctions": [
-        "GFXUTIL_Identity_Unref_005641e0"
+        "Identity2"
       ],
       "dh": "ba45788a",
       "paramStorage": [
@@ -1596,7 +1596,7 @@
       ]
     },
     {
-      "name": "GFXUTIL_Identity_Unref_006c40c0",
+      "name": "Identity3",
       "address": "006c40c0",
       "lines": [
         {
@@ -1606,7 +1606,7 @@
       ],
       "namespace": "D2Client::Engine::GfxUtil",
       "calledFunctions": [
-        "GFXUTIL_Identity_Unref_006c40c0"
+        "Identity3"
       ],
       "dh": "c3605a72",
       "paramStorage": [

@@ -4,7 +4,7 @@
   "file": "Source/D2Client/McpConnect.cpp",
   "functions": [
     {
-      "name": "MCPCONNECT_SetMCPCallback1",
+      "name": "SetMCPCallback1",
       "address": "0044b1f0",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Client::McpConnect",
       "calledFunctions": [
-        "MCPCONNECT_SetMCPCallback1"
+        "SetMCPCallback1"
       ],
       "usedTypes": [
         "pfnMCPMessage"
@@ -28,7 +28,7 @@
       ]
     },
     {
-      "name": "MCPCONNECT_SetMCPCallback2",
+      "name": "SetMCPCallback2",
       "address": "0044b200",
       "lines": [
         {
@@ -38,7 +38,7 @@
       ],
       "namespace": "D2Client::McpConnect",
       "calledFunctions": [
-        "MCPCONNECT_SetMCPCallback2"
+        "SetMCPCallback2"
       ],
       "usedTypes": [
         "pfnMCPMessage"

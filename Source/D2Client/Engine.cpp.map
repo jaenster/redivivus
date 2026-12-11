@@ -4,7 +4,7 @@
   "file": "Source/D2Client/Engine.cpp",
   "functions": [
     {
-      "name": "LOADER_SetScreenResolutionTableIndex",
+      "name": "LoaderSetScreenResolutionTableIndex",
       "address": "0045ae50",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Client::Engine",
       "calledFunctions": [
-        "LOADER_SetScreenResolutionTableIndex"
+        "LoaderSetScreenResolutionTableIndex"
       ],
       "dh": "cfb4f49a",
       "paramStorage": [
@@ -25,7 +25,7 @@
       ]
     },
     {
-      "name": "LOADER_SetScreenResolutionMode",
+      "name": "LoaderSetScreenResolutionMode",
       "address": "0045ae70",
       "lines": [
         {
@@ -35,7 +35,7 @@
       ],
       "namespace": "D2Client::Engine",
       "calledFunctions": [
-        "LOADER_SetScreenResolutionMode"
+        "LoaderSetScreenResolutionMode"
       ],
       "dh": "fef435fd",
       "paramStorage": [
@@ -46,7 +46,7 @@
       ]
     },
     {
-      "name": "UI_IsMouseInRect",
+      "name": "sUIIsMouseInRect",
       "address": "0045fb80",
       "lines": [
         {
@@ -56,7 +56,7 @@
       ],
       "namespace": "D2Client::Engine",
       "calledFunctions": [
-        "UI_IsMouseInRect",
+        "sUIIsMouseInRect",
         "GetMouseX",
         "GetMouseY"
       ],
@@ -111,7 +111,7 @@
       ]
     },
     {
-      "name": "LOADER_CheckForInsertedDiscs",
+      "name": "LoaderCheckForInsertedDiscs",
       "address": "0045fc60",
       "lines": [
         {
@@ -121,7 +121,7 @@
       ],
       "namespace": "D2Client::Engine",
       "calledFunctions": [
-        "LOADER_CheckForInsertedDiscs",
+        "LoaderCheckForInsertedDiscs",
         "SetAndReturnLastFont",
         "GetLocaleString",
         "DrawTextCentered",
@@ -161,7 +161,7 @@
       ]
     },
     {
-      "name": "LOADER_DrawInsertDiscMessage",
+      "name": "LoaderDrawInsertDiscMessage",
       "address": "0045fd80",
       "lines": [
         {
@@ -171,7 +171,7 @@
       ],
       "namespace": "D2Client::Engine",
       "calledFunctions": [
-        "LOADER_DrawInsertDiscMessage",
+        "LoaderDrawInsertDiscMessage",
         "SetAndReturnLastFont",
         "GetLocaleString",
         "DrawTextCentered"
@@ -183,7 +183,7 @@
       "dh": "9b5d33f2"
     },
     {
-      "name": "DRAW_IsCharScreenOkPressed",
+      "name": "DrawIsCharScreenOkPressed",
       "address": "0045fdd0",
       "lines": [
         {
@@ -193,7 +193,7 @@
       ],
       "namespace": "D2Client::Engine",
       "calledFunctions": [
-        "DRAW_IsCharScreenOkPressed"
+        "DrawIsCharScreenOkPressed"
       ],
       "usedTypes": [
         "uint32_t"
@@ -201,7 +201,7 @@
       "dh": "72b29b3f"
     },
     {
-      "name": "LOADER_DrawInsertDiscScreen",
+      "name": "LoaderDrawInsertDiscScreen",
       "address": "0045fde0",
       "lines": [
         {
@@ -211,15 +211,15 @@
       ],
       "namespace": "D2Client::Engine",
       "calledFunctions": [
-        "LOADER_DrawInsertDiscScreen",
+        "LoaderDrawInsertDiscScreen",
         "EndCutSceneReturnSceneState",
         "BeginScene",
         "ClearScreen",
         "DrawSetOrReloadPalleteMain",
         "DrawPopupOk",
-        "LOADER_CheckForInsertedDiscs",
+        "LoaderCheckForInsertedDiscs",
         "DrawOkCancel",
-        "LOADER_DrawInsertDiscMessage",
+        "LoaderDrawInsertDiscMessage",
         "DrawCursor",
         "EndScene"
       ],
@@ -235,7 +235,7 @@
       ]
     },
     {
-      "name": "INPUT_CharScreenOkDown",
+      "name": "InputCharScreenOkDown",
       "address": "0045fe30",
       "lines": [
         {
@@ -245,12 +245,12 @@
       ],
       "namespace": "D2Client::Engine",
       "calledFunctions": [
-        "INPUT_CharScreenOkDown",
+        "InputCharScreenOkDown",
         "GetMouseX",
         "GetMouseY",
-        "SOUND_PlaySound",
+        "SoundPlaySound",
         "SMsgBreakHandlerChain",
-        "GAMEDATA_ClearQueuedClicks"
+        "ClearQueuedClicks"
       ],
       "usedTypes": [
         "D2UIMouseMsgStrc"
@@ -264,7 +264,7 @@
       ]
     },
     {
-      "name": "INPUT_CharScreenOkUp",
+      "name": "InputCharScreenOkUp",
       "address": "0045fed0",
       "lines": [
         {
@@ -274,11 +274,11 @@
       ],
       "namespace": "D2Client::Engine",
       "calledFunctions": [
-        "INPUT_CharScreenOkUp",
+        "InputCharScreenOkUp",
         "GetMouseX",
         "GetMouseY",
         "SMsgBreakHandlerChain",
-        "GAMEDATA_ClearQueuedClicks"
+        "ClearQueuedClicks"
       ],
       "usedTypes": [
         "D2UIMouseMsgStrc"
@@ -292,7 +292,7 @@
       ]
     },
     {
-      "name": "INPUT_CharScreenOkForce",
+      "name": "InputCharScreenOkForce",
       "address": "0045ff70",
       "lines": [
         {
@@ -302,8 +302,8 @@
       ],
       "namespace": "D2Client::Engine",
       "calledFunctions": [
-        "INPUT_CharScreenOkForce",
-        "GAMEDATA_ClearQueuedClicks",
+        "InputCharScreenOkForce",
+        "ClearQueuedClicks",
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
@@ -318,7 +318,7 @@
       ]
     },
     {
-      "name": "INPUT_CharScreenOkCancel",
+      "name": "InputCharScreenOkCancel",
       "address": "0045ffb0",
       "lines": [
         {
@@ -328,7 +328,7 @@
       ],
       "namespace": "D2Client::Engine",
       "calledFunctions": [
-        "INPUT_CharScreenOkCancel"
+        "InputCharScreenOkCancel"
       ],
       "usedTypes": [
         "D2UIMouseMsgStrc"
@@ -342,7 +342,7 @@
       ]
     },
     {
-      "name": "LOADER_DrawConnectionLostMessage",
+      "name": "LoaderDrawConnectionLostMessage",
       "address": "0045ffc0",
       "lines": [
         {
@@ -352,7 +352,7 @@
       ],
       "namespace": "D2Client::Engine",
       "calledFunctions": [
-        "LOADER_DrawConnectionLostMessage",
+        "LoaderDrawConnectionLostMessage",
         "SetAndReturnLastFont",
         "GetLocaleString",
         "DrawTextCentered"
@@ -365,7 +365,7 @@
       "dh": "525184c4"
     },
     {
-      "name": "LOADER_DrawOkCancelButtons",
+      "name": "LoaderDrawOkCancelButtons",
       "address": "00460060",
       "lines": [
         {
@@ -375,7 +375,7 @@
       ],
       "namespace": "D2Client::Engine",
       "calledFunctions": [
-        "LOADER_DrawOkCancelButtons",
+        "LoaderDrawOkCancelButtons",
         "memset",
         "DrawImage"
       ],
@@ -396,7 +396,7 @@
       ]
     },
     {
-      "name": "DRAW_UI_OkCancel",
+      "name": "DrawUIOkCancel",
       "address": "004600f0",
       "lines": [
         {
@@ -406,7 +406,7 @@
       ],
       "namespace": "D2Client::Engine",
       "calledFunctions": [
-        "DRAW_UI_OkCancel",
+        "DrawUIOkCancel",
         "SetAndReturnLastFont",
         "GetLocaleString",
         "DrawTextCentered"
@@ -418,7 +418,7 @@
       "dh": "226ece73"
     },
     {
-      "name": "Unreferenced_00460170",
+      "name": "IsOkOrCancelPressed",
       "address": "00460170",
       "lines": [
         {
@@ -428,12 +428,12 @@
       ],
       "namespace": "D2Client::Engine",
       "calledFunctions": [
-        "Unreferenced_00460170"
+        "IsOkOrCancelPressed"
       ],
       "dh": "0e85f9a1"
     },
     {
-      "name": "LOADER_DrawConnectionLostScreen",
+      "name": "LoaderDrawConnectionLostScreen",
       "address": "00460190",
       "lines": [
         {
@@ -443,15 +443,15 @@
       ],
       "namespace": "D2Client::Engine",
       "calledFunctions": [
-        "LOADER_DrawConnectionLostScreen",
+        "LoaderDrawConnectionLostScreen",
         "EndCutSceneReturnSceneState",
         "BeginScene",
         "ClearScreen",
         "DrawSetOrReloadPalleteMain",
         "DrawPopupOk",
-        "LOADER_DrawConnectionLostMessage",
-        "LOADER_DrawOkCancelButtons",
-        "DRAW_UI_OkCancel",
+        "LoaderDrawConnectionLostMessage",
+        "LoaderDrawOkCancelButtons",
+        "DrawUIOkCancel",
         "DrawCursor",
         "EndScene"
       ],
@@ -467,7 +467,7 @@
       ]
     },
     {
-      "name": "INPUT_CharScreenDualButtonDown",
+      "name": "InputCharScreenDualButtonDown",
       "address": "004601f0",
       "lines": [
         {
@@ -477,12 +477,12 @@
       ],
       "namespace": "D2Client::Engine",
       "calledFunctions": [
-        "INPUT_CharScreenDualButtonDown",
+        "InputCharScreenDualButtonDown",
         "GetMouseX",
         "GetMouseY",
-        "GAMEDATA_ClearQueuedClicks",
+        "ClearQueuedClicks",
         "SMsgBreakHandlerChain",
-        "SOUND_PlaySound"
+        "SoundPlaySound"
       ],
       "usedTypes": [
         "D2UIMouseMsgStrc"
@@ -496,7 +496,7 @@
       ]
     },
     {
-      "name": "INPUT_CharScreenDualButtonUp",
+      "name": "InputCharScreenDualButtonUp",
       "address": "004602e0",
       "lines": [
         {
@@ -506,11 +506,11 @@
       ],
       "namespace": "D2Client::Engine",
       "calledFunctions": [
-        "INPUT_CharScreenDualButtonUp",
+        "InputCharScreenDualButtonUp",
         "GetMouseX",
         "GetMouseY",
         "SMsgBreakHandlerChain",
-        "GAMEDATA_ClearQueuedClicks"
+        "ClearQueuedClicks"
       ],
       "usedTypes": [
         "D2UIMouseMsgStrc"
@@ -524,7 +524,7 @@
       ]
     },
     {
-      "name": "INPUT_CharScreenDualButtonForce",
+      "name": "InputCharScreenDualButtonForce",
       "address": "004603e0",
       "lines": [
         {
@@ -534,8 +534,8 @@
       ],
       "namespace": "D2Client::Engine",
       "calledFunctions": [
-        "INPUT_CharScreenDualButtonForce",
-        "GAMEDATA_ClearQueuedClicks",
+        "InputCharScreenDualButtonForce",
+        "ClearQueuedClicks",
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
@@ -550,7 +550,7 @@
       ]
     },
     {
-      "name": "INPUT_CharScreenDualButtonCancel",
+      "name": "InputCharScreenDualButtonCancel",
       "address": "00460420",
       "lines": [
         {
@@ -560,7 +560,7 @@
       ],
       "namespace": "D2Client::Engine",
       "calledFunctions": [
-        "INPUT_CharScreenDualButtonCancel"
+        "InputCharScreenDualButtonCancel"
       ],
       "usedTypes": [
         "D2UIMouseMsgStrc"
@@ -574,7 +574,7 @@
       ]
     },
     {
-      "name": "LOADER_FreePopupImages",
+      "name": "LoaderFreePopupImages",
       "address": "00460430",
       "lines": [
         {
@@ -584,14 +584,14 @@
       ],
       "namespace": "D2Client::Engine",
       "calledFunctions": [
-        "LOADER_FreePopupImages",
-        "DC6_FreeAndDelete",
+        "LoaderFreePopupImages",
+        "DC6FreeAndDelete",
         "PaletteLoadLoadingScreenPalette"
       ],
       "dh": "30c3b5a7"
     },
     {
-      "name": "LOADER_SetConnectionLostFlag",
+      "name": "LoaderSetConnectionLostFlag",
       "address": "00460480",
       "lines": [
         {
@@ -601,7 +601,7 @@
       ],
       "namespace": "D2Client::Engine",
       "calledFunctions": [
-        "LOADER_SetConnectionLostFlag"
+        "LoaderSetConnectionLostFlag"
       ],
       "dh": "b888da03",
       "paramStorage": [
@@ -612,7 +612,7 @@
       ]
     },
     {
-      "name": "fpGameLoopFunction",
+      "name": "GameLoopFunc",
       "address": "00460490",
       "lines": [
         {
@@ -623,19 +623,19 @@
       "namespace": "D2Client::Engine",
       "calledFunctions": [
         "MessageGameLoop",
-        "fpGameLoopFunction",
-        "NET_D2GS_CLIENT_Send_0x6D_PING",
+        "GameLoopFunc",
+        "SendPing",
         "EndCutSceneReturnSceneState",
         "BeginScene",
         "ClearScreen",
         "DrawSetOrReloadPalleteMain",
         "DrawPopupOk",
-        "LOADER_CheckForInsertedDiscs",
+        "LoaderCheckForInsertedDiscs",
         "DrawOkCancel",
-        "LOADER_DrawInsertDiscMessage",
+        "LoaderDrawInsertDiscMessage",
         "DrawCursor",
         "EndScene",
-        "DRAW_AfterDraw"
+        "DrawAfterDraw"
       ],
       "usedTypes": [
         "int32_t",
@@ -662,14 +662,14 @@
       "calledFunctions": [
         "RequiredUserAction",
         "SetPaletteIndex",
-        "IMAGE_LoadDC6Ex",
+        "ImageLoadDC6Ex",
         "LoadActPalette",
-        "GAMEDATA_SetDrawFunction",
+        "SetDrawFunc",
         "GetHwnd",
-        "MESSAGE_RegisterEventHandlerBatch",
+        "RegisterEventHandlerBatch",
         "MessageGameLoop",
-        "MESSAGE_UnregisterEventHandlerBatch",
-        "LOADER_FreePopupImages"
+        "UnregisterEventHandlerBatch",
+        "LoaderFreePopupImages"
       ],
       "usedTypes": [
         "int32_t",
@@ -678,7 +678,7 @@
       "dh": "66494b89"
     },
     {
-      "name": "LOADER_RunInsertDiscPopup",
+      "name": "LoaderRunInsertDiscPopup",
       "address": "004605a0",
       "lines": [
         {
@@ -688,16 +688,16 @@
       ],
       "namespace": "D2Client::Engine",
       "calledFunctions": [
-        "LOADER_RunInsertDiscPopup",
+        "LoaderRunInsertDiscPopup",
         "SetPaletteIndex",
-        "IMAGE_LoadDC6Ex",
+        "ImageLoadDC6Ex",
         "LoadActPalette",
-        "GAMEDATA_SetDrawFunction",
+        "SetDrawFunc",
         "GetHwnd",
-        "MESSAGE_RegisterEventHandlerBatch",
+        "RegisterEventHandlerBatch",
         "MessageGameLoop",
-        "MESSAGE_UnregisterEventHandlerBatch",
-        "LOADER_FreePopupImages"
+        "UnregisterEventHandlerBatch",
+        "LoaderFreePopupImages"
       ],
       "usedTypes": [
         "int32_t"
@@ -705,7 +705,7 @@
       "dh": "e4676e2d"
     },
     {
-      "name": "LOADER_PopupGameLoopCallback",
+      "name": "LoaderPopupGameLoopCallback",
       "address": "00460640",
       "lines": [
         {
@@ -715,10 +715,10 @@
       ],
       "namespace": "D2Client::Engine",
       "calledFunctions": [
-        "LOADER_PopupGameLoopCallback",
-        "NET_D2GS_CLIENT_Send_0x6D_PING",
-        "LOADER_DrawConnectionLostScreen",
-        "DRAW_AfterDraw"
+        "LoaderPopupGameLoopCallback",
+        "SendPing",
+        "LoaderDrawConnectionLostScreen",
+        "DrawAfterDraw"
       ],
       "usedTypes": [
         "uint32_t"
@@ -732,7 +732,7 @@
       ]
     },
     {
-      "name": "UI_ShowPopupDialog",
+      "name": "UIShowPopupDialog",
       "address": "00460680",
       "lines": [
         {
@@ -742,16 +742,16 @@
       ],
       "namespace": "D2Client::Engine",
       "calledFunctions": [
-        "UI_ShowPopupDialog",
+        "UIShowPopupDialog",
         "SetPaletteIndex",
-        "IMAGE_LoadDC6Ex",
+        "ImageLoadDC6Ex",
         "LoadActPalette",
-        "GAMEDATA_SetDrawFunction",
+        "SetDrawFunc",
         "GetHwnd",
-        "MESSAGE_RegisterEventHandlerBatch",
+        "RegisterEventHandlerBatch",
         "MessageGameLoop",
-        "MESSAGE_UnregisterEventHandlerBatch",
-        "LOADER_FreePopupImages"
+        "UnregisterEventHandlerBatch",
+        "LoaderFreePopupImages"
       ],
       "usedTypes": [
         "int32_t"
@@ -770,12 +770,12 @@
       "namespace": "D2Client::Engine",
       "calledFunctions": [
         "ENGINE_RunDrawModeGameLoop",
-        "GAMEDATA_SetDrawFunction",
+        "SetDrawFunc",
         "GetHwnd",
-        "MESSAGE_RegisterEventHandlerBatch",
+        "RegisterEventHandlerBatch",
         "MessageGameLoop",
-        "MESSAGE_UnregisterEventHandlerBatch",
-        "LOADER_FreePopupImages"
+        "UnregisterEventHandlerBatch",
+        "LoaderFreePopupImages"
       ],
       "usedTypes": [
         "int32_t"
@@ -800,12 +800,12 @@
       "namespace": "D2Client::Engine",
       "calledFunctions": [
         "ENGINE_RunDrawModeGameLoopAlt",
-        "GAMEDATA_SetDrawFunction",
+        "SetDrawFunc",
         "GetHwnd",
-        "MESSAGE_RegisterEventHandlerBatch",
+        "RegisterEventHandlerBatch",
         "MessageGameLoop",
-        "MESSAGE_UnregisterEventHandlerBatch",
-        "LOADER_FreePopupImages"
+        "UnregisterEventHandlerBatch",
+        "LoaderFreePopupImages"
       ],
       "usedTypes": [
         "int32_t",
@@ -824,7 +824,7 @@
       ]
     },
     {
-      "name": "CLIENT_SetUnitFlag",
+      "name": "SetUnitFlag",
       "address": "00460730",
       "lines": [
         {
@@ -834,7 +834,7 @@
       ],
       "namespace": "D2Client::Engine",
       "calledFunctions": [
-        "CLIENT_SetUnitFlag"
+        "SetUnitFlag"
       ],
       "usedTypes": [
         "D2AiGeneralStrc *",
@@ -858,7 +858,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00460760",
+      "name": "SetPlayerPendingInteract",
       "address": "00460760",
       "lines": [
         {
@@ -868,7 +868,7 @@
       ],
       "namespace": "D2Client::Engine",
       "calledFunctions": [
-        "Unreferenced_00460760"
+        "SetPlayerPendingInteract"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -886,7 +886,7 @@
       ]
     },
     {
-      "name": "Unreferenced_004607d0",
+      "name": "GetPlayerQueuedSkill",
       "address": "004607d0",
       "lines": [
         {
@@ -896,7 +896,7 @@
       ],
       "namespace": "D2Client::Engine",
       "calledFunctions": [
-        "Unreferenced_004607d0"
+        "GetPlayerQueuedSkill"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -910,7 +910,7 @@
       ]
     },
     {
-      "name": "Unreferenced_004607f0",
+      "name": "GetPlayerTargetUnitType",
       "address": "004607f0",
       "lines": [
         {
@@ -920,7 +920,7 @@
       ],
       "namespace": "D2Client::Engine",
       "calledFunctions": [
-        "Unreferenced_004607f0"
+        "GetPlayerTargetUnitType"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -934,7 +934,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00460810",
+      "name": "GetPlayerTargetUnitGUID",
       "address": "00460810",
       "lines": [
         {
@@ -944,7 +944,7 @@
       ],
       "namespace": "D2Client::Engine",
       "calledFunctions": [
-        "Unreferenced_00460810"
+        "GetPlayerTargetUnitGUID"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -958,7 +958,7 @@
       ]
     },
     {
-      "name": "CLIENT_PreloadMonsterCofsInAdjacentRooms",
+      "name": "PreloadMonsterCofsInAdjacentRooms",
       "address": "004608c0",
       "lines": [
         {
@@ -968,12 +968,12 @@
       ],
       "namespace": "D2Client::Engine",
       "calledFunctions": [
-        "CLIENT_PreloadMonsterCofsInAdjacentRooms",
-        "GetPlayerUnit_Net",
+        "PreloadMonsterCofsInAdjacentRooms",
+        "UnitGetControlUnit",
         "GetCurrentRoom",
         "DrlgRoomGetAdjacentRoomsList",
         "StatsGetState",
-        "GFX_LoadUnitModeCof"
+        "LoadUnitModeCof"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -984,7 +984,7 @@
       "dh": "f116fa9f"
     },
     {
-      "name": "CLIENT_UpdateUnitLightRadius",
+      "name": "UpdateUnitLightRadius",
       "address": "00460930",
       "lines": [
         {
@@ -994,10 +994,10 @@
       ],
       "namespace": "D2Client::Engine",
       "calledFunctions": [
-        "CLIENT_UpdateUnitLightRadius",
+        "UpdateUnitLightRadius",
         "MonStatsGetMonStats2",
         "GetMaxLightRadiusFromEquipment",
-        "LIGHTMAP_SetRadius"
+        "SetRadius"
       ],
       "usedTypes": [
         "D2LightMapStrc",
@@ -1020,7 +1020,7 @@
       ]
     },
     {
-      "name": "CLIENT_SetUnitLightColor",
+      "name": "SetUnitLightColor",
       "address": "004609a0",
       "lines": [
         {
@@ -1030,7 +1030,7 @@
       ],
       "namespace": "D2Client::Engine",
       "calledFunctions": [
-        "CLIENT_SetUnitLightColor",
+        "SetUnitLightColor",
         "SetRGB"
       ],
       "usedTypes": [
@@ -1051,7 +1051,7 @@
       ]
     },
     {
-      "name": "CURSOR_SetInitialized",
+      "name": "CursorSetInitialized",
       "address": "00468000",
       "lines": [
         {
@@ -1061,7 +1061,7 @@
       ],
       "namespace": "D2Client::Engine",
       "calledFunctions": [
-        "CURSOR_SetInitialized"
+        "CursorSetInitialized"
       ],
       "dh": "fb94156b",
       "paramStorage": [

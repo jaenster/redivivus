@@ -62,10 +62,10 @@ void __stdcall DrawTradePrompt() {
     }
 
     D2UnitStrc* pPlayer;
-    pPlayer = UNIT::Player::GetPlayerUnit_UI();
+    pPlayer = UNIT::Player::GetPlayerUnitUI();
     if (pPlayer) {
       D2RoomStrc* pCurrentRoom;
-      pPlayer = UNIT::Player::GetPlayerUnit_UI();
+      pPlayer = UNIT::Player::GetPlayerUnitUI();
       pCurrentRoom = D2Common::Units::UnitGetRoom(pPlayer);
       bIsDialogActive = UNIT::Player::IsPlayerDead();
       if (bIsDialogActive) {
@@ -75,7 +75,7 @@ void __stdcall DrawTradePrompt() {
           return;
         }
 
-        GAME::Msg::NET_D2GS_CLIENT_Send_SHORT_SHORT_SHORT(0x4f, 2, 0, 0);
+        GAME::Msg::D2GSSendShortShortShort(0x4f, 2, 0, 0);
         SetUIFlag(UI_MPTRADE, UI_RESET, 0);
         Inv::ClearItemDescPending();
         Inv::ResetInventoryState();
@@ -146,7 +146,7 @@ void __fastcall CloseTradeWindow(int32_t bToggleInventory) {
       return;
     }
 
-    GAME::Msg::NET_D2GS_CLIENT_Send_SHORT_SHORT_SHORT(0x4f, 2, 0, 0);
+    GAME::Msg::D2GSSendShortShortShort(0x4f, 2, 0, 0);
     Trade::g_nTradeWindowState = 0;
 }
 
@@ -169,21 +169,21 @@ namespace D2Client::UI::Trade {
 
 // 1.14d mac: 000f49b9
 int __stdcall ConfirmExchange() {
-    Sound::SOUND_PlaySound(SOUND_CURSOR_SELECT, nullptr, 0, 0, 0);
+    Sound::SoundPlaySound(SOUND_CURSOR_SELECT, nullptr, 0, 0, 0);
     Dialog::FreeDialogStrc(Dialog::gpTradeAgreeDialog);
     Dialog::gpTradeAgreeDialog = 0;
     g_nTradeWindowState = 3;
-    GAME::Msg::NET_D2GS_CLIENT_Send_SHORT_SHORT_SHORT(0x4f, 3, 0, 0);
+    GAME::Msg::D2GSSendShortShortShort(0x4f, 3, 0, 0);
     return 1;
 }
 
 // 1.14d mac: 000f4924
 int __stdcall GetPlayerGoldAmount() {
-    Sound::SOUND_PlaySound(SOUND_CURSOR_SELECT, nullptr, 0, 0, 0);
+    Sound::SoundPlaySound(SOUND_CURSOR_SELECT, nullptr, 0, 0, 0);
     Dialog::FreeDialogStrc(Dialog::gpTradeAgreeDialog);
     Dialog::gpTradeAgreeDialog = 0;
     g_nTradeWindowState = 7;
-    GAME::Msg::NET_D2GS_CLIENT_Send_SHORT_SHORT_SHORT(0x4f, 2, 0, 0);
+    GAME::Msg::D2GSSendShortShortShort(0x4f, 2, 0, 0);
     gdwTradeThrottleTimestamp = GetTickCount();
     return 1;
 }
@@ -208,12 +208,12 @@ int __stdcall DrawAgreeToTrade() {
 
 // 1.14d mac: 000f4a43
 int __stdcall GetPartnerGoldAmount() {
-    Sound::SOUND_PlaySound(SOUND_CURSOR_SELECT, nullptr, 0, 0, 0);
+    Sound::SoundPlaySound(SOUND_CURSOR_SELECT, nullptr, 0, 0, 0);
     Dialog::FreeDialogStrc(Dialog::gpTradeCancelDialog);
     Dialog::gpTradeCancelDialog = 0;
     g_nTradeWindowState = 7;
     gdwTradeThrottleTimestamp = GetTickCount();
-    GAME::Msg::NET_D2GS_CLIENT_Send_SHORT_SHORT_SHORT(0x4f, 2, 0, 0);
+    GAME::Msg::D2GSSendShortShortShort(0x4f, 2, 0, 0);
     return 1;
 }
 
@@ -234,7 +234,7 @@ void __stdcall HandleTradeCancel() {
 
 // 1.14d mac: 000f3f38
 void __stdcall CloseTrade() {
-    GAME::Msg::NET_D2GS_CLIENT_Send_SHORT_SHORT_SHORT(0x4f, 2, 0, 0);
+    GAME::Msg::D2GSSendShortShortShort(0x4f, 2, 0, 0);
     if (g_nTradeWindowState == 7) {
       return;
     }
@@ -291,27 +291,27 @@ void __fastcall SCmdTradeRequest(uint8_t * pBytes) {
         return;
 
       case 9:
-        UNIT::UnitSnd::UNITSND_PlayPlayerSound(UNIT::Player::GetPlayerUnit_UI(), 0x17);
+        UNIT::UnitSnd::PlayPlayerSound(UNIT::Player::GetPlayerUnitUI(), 0x17);
         return;
 
       case 10: {
-        D2UnitStrc* pUnit = UNIT::CUnit::UNITS_FindClientSideUnit(gnTradeGoldUpdateBuffer, UNIT_PLAYER);
+        D2UnitStrc* pUnit = UNIT::CUnit::UnitGetFromId(gnTradeGoldUpdateBuffer, UNIT_PLAYER);
         if (pUnit) {
-          UNIT::UnitSnd::UNITSND_PlayPlayerSound(pUnit, 0x17);
+          UNIT::UnitSnd::PlayPlayerSound(pUnit, 0x17);
         }
         return;
       }
 
       case 1:
         if (!g_nTradeWindowState) {
-          D2InventoryStrc* pInventory = UNIT::Player::GetPlayerUnit_UI()->pInventory;
+          D2InventoryStrc* pInventory = UNIT::Player::GetPlayerUnitUI()->pInventory;
           if (D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pInventory)) {
-            GAME::Msg::NET_D2GS_CLIENT_Send_SHORT_SHORT_SHORT(0x4f, 2, 0, 0);
+            GAME::Msg::D2GSSendShortShortShort(0x4f, 2, 0, 0);
             return;
           }
 
           if (Dialog::GetDialogCounter() || !DrawAgreeToTrade() || ui::GetUIFlag(UI_CHATBOX)) {
-            GAME::Msg::NET_D2GS_CLIENT_Send_SHORT_SHORT_SHORT(0x4f, 2, 0, 0);
+            GAME::Msg::D2GSSendShortShortShort(0x4f, 2, 0, 0);
             return;
           }
 
@@ -370,7 +370,7 @@ void __fastcall SCmdTradeRequest(uint8_t * pBytes) {
           return;
         }
 
-        GAME::Msg::NET_D2GS_CLIENT_Send_SHORT_SHORT_SHORT(0x4f, 8, (uint16_t)(gnTradePlayerGoldAmount >> 16), (uint16_t)gnTradePlayerGoldAmount);
+        GAME::Msg::D2GSSendShortShortShort(0x4f, 8, (uint16_t)(gnTradePlayerGoldAmount >> 16), (uint16_t)gnTradePlayerGoldAmount);
         gdwTradeThrottleTimestamp = -1;
         Inv::InitTradeMode(1);
         switch (g_nTradeWindowState) {
@@ -429,13 +429,13 @@ uint16_t * __stdcall GetTradeWindowPtr() {
 // 1.14d mac: 000f46fe
 void __fastcall AcceptTrade(int32_t nUnused) {
     g_nTradeWindowState = 7;
-    GAME::Msg::NET_D2GS_CLIENT_Send_SHORT_SHORT_SHORT(0x4f, 4, *(uint16_t*)((char*)&gnTradePlayerGoldAmount + 2), (int16_t)gnTradePlayerGoldAmount);
+    GAME::Msg::D2GSSendShortShortShort(0x4f, 4, *(uint16_t*)((char*)&gnTradePlayerGoldAmount + 2), (int16_t)gnTradePlayerGoldAmount);
     gdwTradeThrottleTimestamp = -1;
 }
 
 // 1.14d mac: 000f4763
 void __stdcall CancelTrade() {
-    GAME::Msg::NET_D2GS_CLIENT_Send_SHORT_SHORT_SHORT(0x4f, 7, 0, 0);
+    GAME::Msg::D2GSSendShortShortShort(0x4f, 7, 0, 0);
     g_nTradeWindowState = 3;
 }
 

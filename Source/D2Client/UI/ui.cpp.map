@@ -393,7 +393,7 @@
       "calledFunctions": [
         "ArchiveLoadOverlayImageUsedInGame",
         "SStrLen",
-        "IMAGE_LoadDC6Ex"
+        "ImageLoadDC6Ex"
       ],
       "usedTypes": [
         "DC6",
@@ -776,7 +776,7 @@
         "GetInteractedUnitGuid",
         "IsMonsterUnique",
         "IsMonsterMinion",
-        "MONSTER_BuildUniqueName"
+        "BuildUniqueName"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -808,7 +808,7 @@
       "calledFunctions": [
         "GetMonsterHpBarValue",
         "IsActive",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "CanInteractWith",
         "GetRosterPerHPPercent",
         "GetMaxLifeFromUnit",
@@ -933,7 +933,7 @@
         "GetLocaleString",
         "Personalize",
         "GetRosterPlayerHpPercent",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "CheckRostersArePartied"
       ],
       "usedTypes": [
@@ -1017,7 +1017,7 @@
         "GetRosterNameByGUID",
         "toUnicode",
         "GetRosterPlayerHpPercent",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "CheckRostersArePartied"
       ],
       "usedTypes": [
@@ -1059,10 +1059,10 @@
       "calledFunctions": [
         "DrawMercenaryHealthBar",
         "DrawGetTypeOfBorder",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "GetRosterPetGUID",
         "GetSeed",
-        "UNITS_FindClientSideUnit",
+        "UnitGetFromId",
         "IsPerspectiveActive",
         "GetScreenX",
         "DrawGetWorldOffsetX",
@@ -1145,13 +1145,13 @@
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
         "DrawDeathMessage",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "IsActive",
         "TablesGetLangAbbreviation",
         "sprintf",
-        "IMAGE_LoadDC6Ex",
+        "ImageLoadDC6Ex",
         "ImageDrawDC6ImageOnScreen",
-        "CLIENTMODE_IsHardcoreCharacter",
+        "IsHardcoreCharacter",
         "StatsGetCurrentStat",
         "GetLocaleString",
         "sprintf",
@@ -1183,8 +1183,8 @@
       "calledFunctions": [
         "DrawPlayerNameOverhead",
         "DrawGetTypeOfBorder",
-        "GetPlayerUnit_UI",
-        "VIEW_GetViewRect",
+        "GetPlayerUnitUI",
+        "GetViewRect",
         "GetCenterXY",
         "GetScreenCoords",
         "CONTAINER_InitializeBuffer",
@@ -1217,14 +1217,14 @@
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
         "DrawPlayerStateOverlays",
-        "GetPlayerUnit_Net",
+        "UnitGetControlUnit",
         "UnitGetRoom",
         "GetResolutionMode",
         "StatsGetState",
         "GetStatsByState",
         "StatesGetLine",
         "StatsGetCurrentStat",
-        "GFX_DrawOverlayOnUnit"
+        "DrawOverlayOnUnit"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -1248,8 +1248,8 @@
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
         "DrawPlayerNames",
-        "CLIENT_GetD2GSGameType",
-        "CUNIT_IterateServerUnitsWithCallback"
+        "GetD2GSGameType",
+        "IterateServerUnitsWithCallback"
       ],
       "dh": "2acbaf58"
     },
@@ -1388,14 +1388,14 @@
         "exit",
         "GetDialogCounter",
         "GetTickCount",
-        "GetPlayerUnit_UI",
-        "CUNIT_ClearDeadSetAttackable",
-        "NET_D2GS_CLIENT_Send_CMD",
-        "CLIENTMODE_IsHardcoreCharacter",
-        "NET_D2GS_CLIENT_Send_0x69",
-        "CLIENTMODE_SetCharacterDied",
-        "D2CLIENT_SetExitVar1",
-        "D2CLIENT_SetExitVar3ToTrue",
+        "GetPlayerUnitUI",
+        "ClearDeadSetAttackable",
+        "D2GSSendCmd",
+        "IsHardcoreCharacter",
+        "SendLeaveGame",
+        "SetCharacterDied",
+        "SetExitVar1",
+        "SetExitVar3ToTrue",
         "IsScrollingTextActive",
         "SetUIFlag",
         "GetInteractedUnitGuid",
@@ -1558,10 +1558,10 @@
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
         "DrawArenaKillCount",
-        "CLIENT_IsArenaLevel",
-        "GetPlayerUnit_Net",
+        "IsArenaLevel",
+        "UnitGetControlUnit",
         "GetRosterByGUID",
-        "ROSTER_GetArenaScore",
+        "GetArenaScore",
         "CONTAINER_InitializeBuffer",
         "win2Unicode",
         "D2WinFontDrawText"
@@ -1586,7 +1586,7 @@
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
         "DrawPartyRoster",
-        "D2GFX_DrawSolidRectExBySize",
+        "DrawSolidRectExBySize",
         "GetNextRosterPlayer",
         "GetLocaleString",
         "D2WinFontDrawText",
@@ -1595,8 +1595,8 @@
         "GetRosterPartyId",
         "strcpy",
         "toUnicode",
-        "CLIENT_IsArenaLevel",
-        "ROSTER_GetArenaScore"
+        "IsArenaLevel",
+        "GetArenaScore"
       ],
       "usedTypes": [
         "D2RosterStrc",
@@ -1652,12 +1652,12 @@
         "Shutdown",
         "ResetQuestFilterArrays",
         "ResetNPCSpeeches",
-        "SHOP_CleanupAssets",
+        "ShopFreeAssets",
         "FreeChatAndLogMessages",
         "UnsetHealthBarInit",
-        "DC6_FreeAndDelete",
+        "DC6FreeAndDelete",
         "UpdateGlobalAlwaysRun",
-        "ITEM_SetItemOnHand"
+        "ItemSetItemOnHand"
       ],
       "dh": "e66e234c"
     },
@@ -1704,7 +1704,7 @@
       "calledFunctions": [
         "DropCursorItemOnGround",
         "GetCursorItem",
-        "NET_D2GS_CLIENT_Send_INT_INT"
+        "D2GSSendIntInt"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -1773,7 +1773,7 @@
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
         "GoldDialogScrollCallback",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "StatsGetCurrentStat"
       ],
       "usedTypes": [
@@ -1794,11 +1794,11 @@
       "calledFunctions": [
         "GoldDialogConfirmCallback",
         "CloseCurrentDialog",
-        "TRADE_SendGoldToPartner",
-        "GetPlayerUnit_UI",
-        "NET_D2GS_CLIENT_Send_INT_INT",
-        "NET_D2GS_CLIENT_Send_SHORT_SHORT_SHORT",
-        "SOUND_PlaySound"
+        "TradeSendGoldToPartner",
+        "GetPlayerUnitUI",
+        "D2GSSendIntInt",
+        "D2GSSendShortShortShort",
+        "SoundPlaySound"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1834,7 +1834,7 @@
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
         "ShowGoldTransactionDialog",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "INVENTORYGetHandItem",
         "ToggleKeyConfigMode",
         "SetGoldStashMode",
@@ -1919,8 +1919,8 @@
       "calledFunctions": [
         "RegisterAutoMapEventHandlers",
         "GetHwnd",
-        "MESSAGE_UnregisterEventHandlerBatch",
-        "MESSAGE_RegisterEventHandlerBatch"
+        "UnregisterEventHandlerBatch",
+        "RegisterEventHandlerBatch"
       ],
       "usedTypes": [
         "int32_t"
@@ -1945,7 +1945,7 @@
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
         "GetBuySellBtnDC6",
-        "IMAGE_LoadDC6Ex"
+        "ImageLoadDC6Ex"
       ],
       "usedTypes": [
         "DC6"
@@ -2054,7 +2054,7 @@
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
         "CleanupAfterLoadingAct",
-        "DC6_FreeAndDelete",
+        "DC6FreeAndDelete",
         "LoadActPalette",
         "PaletteSetAct",
         "InitPaletteColors",
@@ -2066,8 +2066,8 @@
         "InitStaminaColorNormal",
         "InitBeltColors",
         "InitStaminaColorBlue",
-        "MISC_PrepareWeatherOverlay",
-        "GAMEDATA_ExtendTimeout"
+        "PrepareWeatherOverlay",
+        "ExtendTimeout"
       ],
       "dh": "0a714263"
     },
@@ -2160,7 +2160,7 @@
       "calledFunctions": [
         "DrawRegisterDrawHandlers",
         "GetHwnd",
-        "MESSAGE_RegisterEventHandlerBatch"
+        "RegisterEventHandlerBatch"
       ],
       "usedTypes": [
         "int32_t"
@@ -2371,7 +2371,7 @@
       "calledFunctions": [
         "DrawUnitUnderMouse",
         "DrawGetTypeOfBorder",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "GetCollisionDistance",
         "IsPerspectiveActive",
         "GetScreenX",
@@ -2400,7 +2400,7 @@
         "GetLevelNameByLevelId",
         "strcpy",
         "GetPortalOwnerName",
-        "OBJECT_GetOwnerName",
+        "GetOwnerName",
         "sprintf",
         "win2Unicode",
         "toUnicode",
@@ -2476,17 +2476,17 @@
       "calledFunctions": [
         "DrawOverlayEnteringAreaX",
         "GetCurrentRoom",
-        "DC6_FreeAndDelete",
+        "DC6FreeAndDelete",
         "DrlgRoomGetLevelIdFromRoom",
         "InitHealthBarColors",
         "GetTickCount",
-        "GAMEDATA_CheckTimerExpired",
+        "CheckTimerExpired",
         "LevelsGetLine",
         "GetActNoFromLevelNumber",
         "sprintf",
         "TablesGetLangAbbreviation",
         "GetQuestAvailabilityByIndex",
-        "IMAGE_LoadDC6Ex",
+        "ImageLoadDC6Ex",
         "ImageDrawDC6ImageOnScreen"
       ],
       "usedTypes": [
@@ -2511,13 +2511,13 @@
       "calledFunctions": [
         "SetUiFlagInit",
         "GetHwnd",
-        "MESSAGE_RegisterEventHandlerBatch",
+        "RegisterEventHandlerBatch",
         "ResetInventoryState",
         "InitIME",
         "ToggleKeyConfigMode",
-        "MESSAGE_UnregisterEventHandlerBatch",
+        "UnregisterEventHandlerBatch",
         "InitEmpty2",
-        "SELECT_UpdateUnitSelection",
+        "UpdateUnitSelection",
         "ControlConfigOnToggleUI",
         "DrawRegisterDrawHandlers",
         "SelectDefaultTabForNPC",
@@ -2554,14 +2554,14 @@
       "calledFunctions": [
         "UnregisterHandlersForPanel",
         "GetHwnd",
-        "MESSAGE_UnregisterEventHandlerBatch",
+        "UnregisterEventHandlerBatch",
         "CloseCurrentDialog",
         "UpdateCursorAnimationTimer",
         "SkilltreeFreeResources",
         "ShutdownIME",
         "ShutdownEmpty",
         "ToggleKeyConfigMode",
-        "MESSAGE_RegisterEventHandlerBatch",
+        "RegisterEventHandlerBatch",
         "CloseNPCInteract",
         "ClearSelectedUnit",
         "ControlConfigOnToggleUI",
@@ -2570,7 +2570,7 @@
         "ResetNpcDialogState",
         "SendOpenPacket",
         "FreeAllUiParty",
-        "TRADE_IsTradeThrottled",
+        "TradeIsTradeThrottled",
         "TypeOfUiOverlayOverWorld",
         "CloseTradeWindow",
         "FreeMessageLogDialog",
@@ -2608,9 +2608,9 @@
         "UnrecoverableInternalErrorHalt",
         "exit",
         "D2CheckExpansionGame",
-        "CLIENT_CheckExpansion",
+        "CheckExpansion",
         "sHandleKeyInputAndDismiss",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "IsActive",
         "SetUiFlagInit",
         "ClearInput",
@@ -2661,9 +2661,9 @@
         "UnrecoverableInternalErrorHalt",
         "exit",
         "D2CheckExpansionGame",
-        "CLIENT_CheckExpansion",
+        "CheckExpansion",
         "sHandleKeyInputAndDismiss",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "UnregisterHandlersForPanel",
         "GetMouseX",
         "GetMouseY",
@@ -2705,8 +2705,8 @@
         "PaletteLoadLoadingScreenPalette",
         "GetLanguageCode",
         "sprintf",
-        "IMAGE_LoadDC6Ex",
-        "LOADING_SetProgressRatio"
+        "ImageLoadDC6Ex",
+        "LoadingSetProgressRatio"
       ],
       "usedTypes": [
         "uint32_t"
@@ -2727,8 +2727,8 @@
         "UILoadGame",
         "EndCutSceneReturnSceneState",
         "ClearScreen",
-        "CLIENT_GetD2GSGameType",
-        "GAMEDATA_SendPeriodicPing",
+        "GetD2GSGameType",
+        "SendPeriodicPing",
         "DrawSetOrReloadPalleteMain",
         "BeginScene",
         "LoadingsScreen",
@@ -2737,13 +2737,13 @@
         "exit",
         "GetColorFromCurrentPallete",
         "DrawSolidRectEx",
-        "LOADING_GetProgressRatio",
-        "D2GFX_DrawSolidRectExBySize",
+        "LoadingGetProgressRatio",
+        "DrawSolidRectExBySize",
         "ImageGetFramesCount",
         "DrawImage",
         "EndScene",
-        "UI_ResetInputState",
-        "GAMEDATA_ClearQueuedClicks"
+        "UIResetInputState",
+        "ClearQueuedClicks"
       ],
       "usedTypes": [
         "D2GfxDataStrc",
@@ -2772,7 +2772,7 @@
         "ToggleMiniPanel",
         "SRegLoadValue",
         "D2CheckExpansionGame",
-        "CLIENT_CheckExpansion",
+        "CheckExpansion",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -2780,13 +2780,13 @@
         "SetUIFlag",
         "GetInteractedUnitGuid",
         "CloseNpcInteraction",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "IsActive",
         "GetHwnd",
-        "MESSAGE_RegisterEventHandlerBatch",
+        "RegisterEventHandlerBatch",
         "GetMouseX",
         "GetMouseY",
-        "MESSAGE_UnregisterEventHandlerBatch"
+        "UnregisterEventHandlerBatch"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -2819,24 +2819,24 @@
         "ResetTradeGlobals",
         "LoadBodySlotImages",
         "D2CheckExpansionGame",
-        "CLIENT_CheckExpansion",
+        "CheckExpansion",
         "IsScrollingTextActive",
         "SetUIFlag",
         "GetInteractedUnitGuid",
         "CloseNpcInteraction",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "IsActive",
         "GetHwnd",
-        "MESSAGE_UnregisterEventHandlerBatch",
-        "MESSAGE_RegisterEventHandlerBatch",
+        "UnregisterEventHandlerBatch",
+        "RegisterEventHandlerBatch",
         "GetMouseX",
         "GetMouseY",
         "ToggleMiniPanel",
-        "IMAGE_LoadDC6Ex",
-        "TEXT_InitializeTextSystem",
+        "ImageLoadDC6Ex",
+        "TextInitTextSystem",
         "InitSystem",
         "LoadShopTabImages",
-        "TEXT_InitializeMessageLog",
+        "TextInitMessageLog",
         "GameOverWtf",
         "InitKeyBindings",
         "Init",
@@ -2866,13 +2866,13 @@
       "calledFunctions": [
         "FreeDraw",
         "D2CheckExpansionGame",
-        "CLIENT_CheckExpansion",
+        "CheckExpansion",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "GetHwnd",
-        "MESSAGE_UnregisterEventHandlerBatch",
+        "UnregisterEventHandlerBatch",
         "GetMouseX",
         "GetMouseY",
         "FreePanelImages",
@@ -2887,15 +2887,15 @@
         "Shutdown",
         "Free",
         "Shutdown",
-        "SHOP_CleanupAssets",
+        "ShopFreeAssets",
         "CloseCurrentDialog",
         "FreeBodySlotImages",
         "FreeHoradricCubeAssets",
         "FreeQuestImagesThunk",
         "FreeShopTabImages",
         "ShutdownSystem",
-        "TEXT_CleanupMessageLog",
-        "DC6_FreeAndDelete",
+        "TextFreeMessageLog",
+        "DC6FreeAndDelete",
         "ExitKeyConfigMode",
         "Shutdown",
         "ControlConfigShutdown"
@@ -2961,7 +2961,7 @@
         "DrawChatInput",
         "CloseActivePanels",
         "D2CheckExpansionGame",
-        "CLIENT_CheckExpansion",
+        "CheckExpansion",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -2969,18 +2969,18 @@
         "SetUIFlag",
         "GetInteractedUnitGuid",
         "CloseNpcInteraction",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "IsActive",
         "GetHwnd",
-        "MESSAGE_RegisterEventHandlerBatch",
+        "RegisterEventHandlerBatch",
         "HideMiniPanel",
-        "MESSAGE_UnregisterEventHandlerBatch",
+        "UnregisterEventHandlerBatch",
         "GetMouseX",
         "GetMouseY",
         "DrawBackgroundHelpMenu",
         "DrawAltItems",
-        "CLIENT_GetD2GSGameType",
-        "CUNIT_IterateServerUnitsWithCallback",
+        "GetD2GSGameType",
+        "IterateServerUnitsWithCallback",
         "DrawInteraction",
         "DrawCash",
         "DrawHostileIndicator",
@@ -2991,7 +2991,7 @@
         "DrawUnitUModsUnderCursor",
         "DrawArenaKillCount",
         "DrawDeathMessage",
-        "thunk_DRAW_Overlay_SecondsLeftToGame"
+        "DrawOverlaySecondsLeftToGameThunk"
       ],
       "usedTypes": [
         "D2GameViewStrc",

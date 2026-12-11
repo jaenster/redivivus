@@ -4,7 +4,7 @@
   "file": "Source/D2Client/net_sid.cpp",
   "functions": [
     {
-      "name": "NET_SID_CLIENT_SHA1Init",
+      "name": "SHA1Init",
       "address": "00523ac0",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Client::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_SHA1Init"
+        "SHA1Init"
       ],
       "dh": "6f36231c",
       "paramStorage": [
@@ -25,7 +25,7 @@
       ]
     },
     {
-      "name": "SHA0_Update",
+      "name": "sSHA0Update",
       "address": "00524140",
       "lines": [
         {
@@ -35,7 +35,7 @@
       ],
       "namespace": "D2Client::_net_sid",
       "calledFunctions": [
-        "SHA0_Update",
+        "sSHA0Update",
         "TransformHash"
       ],
       "usedTypes": [

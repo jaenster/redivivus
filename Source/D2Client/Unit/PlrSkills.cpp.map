@@ -4,7 +4,7 @@
   "file": "Source/D2Client/Unit/PlrSkills.cpp",
   "functions": [
     {
-      "name": "STATES_IsUnitTransformable",
+      "name": "sStatesIsUnitTransformable",
       "address": "004d84c0",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Client::UNIT::PlrSkills",
       "calledFunctions": [
-        "STATES_IsUnitTransformable"
+        "sStatesIsUnitTransformable"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -29,7 +29,7 @@
       ]
     },
     {
-      "name": "PLRSKILLS_CheckSkillWhipAndLeap",
+      "name": "CheckSkillWhipAndLeap",
       "address": "004d8520",
       "lines": [
         {
@@ -39,13 +39,13 @@
       ],
       "namespace": "D2Client::UNIT::PlrSkills",
       "calledFunctions": [
-        "PLRSKILLS_CheckSkillWhipAndLeap",
+        "CheckSkillWhipAndLeap",
         "GetCurrentSkill",
-        "STATES_IsUnitTransformable",
+        "sStatesIsUnitTransformable",
         "GetSkillId",
         "GetFlags",
-        "SKILL_DrawChargeTrail",
-        "SKILL_DrawUnitAtRotatedAngle"
+        "DrawChargeTrail",
+        "DrawUnitAtRotatedAngle"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -66,12 +66,12 @@
       ]
     },
     {
-      "name": "PLRSKILLS_DrawChargeTrailIfPrimary",
+      "name": "DrawChargeTrailIfPrimary",
       "address": "004d85b0",
       "lines": [],
       "namespace": "D2Client::UNIT::PlrSkills",
       "calledFunctions": [
-        "PLRSKILLS_CheckSkillWhipAndLeap"
+        "CheckSkillWhipAndLeap"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -89,7 +89,7 @@
       ]
     },
     {
-      "name": "PLRSKILLS_DrawSkillTrail_Secondary",
+      "name": "DrawSkillTrailSecondary",
       "address": "004d85c0",
       "lines": [
         {
@@ -99,13 +99,13 @@
       ],
       "namespace": "D2Client::UNIT::PlrSkills",
       "calledFunctions": [
-        "PLRSKILLS_DrawSkillTrail_Secondary",
+        "DrawSkillTrailSecondary",
         "GetCurrentSkill",
-        "STATES_IsUnitTransformable",
+        "sStatesIsUnitTransformable",
         "GetSkillId",
         "GetFlags",
-        "SKILL_DrawChargeTrail",
-        "SKILL_DrawUnitAtRotatedAngle"
+        "DrawChargeTrail",
+        "DrawUnitAtRotatedAngle"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -126,12 +126,12 @@
       ]
     },
     {
-      "name": "PLRSKILLS_DrawChargeTrailIfSecondary",
+      "name": "DrawChargeTrailIfSecondary",
       "address": "004d8650",
       "lines": [],
       "namespace": "D2Client::UNIT::PlrSkills",
       "calledFunctions": [
-        "PLRSKILLS_DrawSkillTrail_Secondary"
+        "DrawSkillTrailSecondary"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -149,7 +149,7 @@
       ]
     },
     {
-      "name": "STATES_RemoveOverlayById",
+      "name": "sStatesRemoveOverlayById",
       "address": "004d8660",
       "lines": [
         {
@@ -159,9 +159,9 @@
       ],
       "namespace": "D2Client::UNIT::PlrSkills",
       "calledFunctions": [
-        "STATES_RemoveOverlayById",
+        "sStatesRemoveOverlayById",
         "Get1ofN",
-        "GFX_RemoveOverlayById"
+        "RemoveOverlayById"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -180,7 +180,7 @@
       ]
     },
     {
-      "name": "PLRSKILLS_StateSetFn01_ProgressiveCharge",
+      "name": "SetFuncProgressiveCharge",
       "address": "004d86a0",
       "lines": [
         {
@@ -190,10 +190,10 @@
       ],
       "namespace": "D2Client::UNIT::PlrSkills",
       "calledFunctions": [
-        "PLRSKILLS_StateSetFn01_ProgressiveCharge",
-        "GFX_RemoveOverlayById",
+        "SetFuncProgressiveCharge",
+        "RemoveOverlayById",
         "StatsGetCurrentStat",
-        "GFX_AddOverlayToUnit"
+        "AddOverlayToUnit"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -212,7 +212,7 @@
       ]
     },
     {
-      "name": "PLRSKILLS_StateRemFn01_ProgressiveCharge",
+      "name": "RemFuncProgressiveCharge",
       "address": "004d8760",
       "lines": [
         {
@@ -222,8 +222,8 @@
       ],
       "namespace": "D2Client::UNIT::PlrSkills",
       "calledFunctions": [
-        "PLRSKILLS_StateRemFn01_ProgressiveCharge",
-        "GFX_RemoveOverlayById"
+        "RemFuncProgressiveCharge",
+        "RemoveOverlayById"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -242,7 +242,7 @@
       ]
     },
     {
-      "name": "PLRSKILLS_StateSetFn02_CloakOfShadows",
+      "name": "SetFuncCloakOfShadows",
       "address": "004d87e0",
       "lines": [
         {
@@ -252,7 +252,7 @@
       ],
       "namespace": "D2Client::UNIT::PlrSkills",
       "calledFunctions": [
-        "PLRSKILLS_StateSetFn02_CloakOfShadows",
+        "SetFuncCloakOfShadows",
         "UnitGetRoom",
         "GetStatsByState",
         "GetBaseStatValue",
@@ -282,7 +282,7 @@
       ]
     },
     {
-      "name": "PLRSKILLS_StateSetFn03_Blaze",
+      "name": "SetFuncBlaze",
       "address": "004d88a0",
       "lines": [
         {
@@ -292,8 +292,8 @@
       ],
       "namespace": "D2Client::UNIT::PlrSkills",
       "calledFunctions": [
-        "PLRSKILLS_StateSetFn03_Blaze",
-        "GetPlayerUnit_UI",
+        "SetFuncBlaze",
+        "GetPlayerUnitUI",
         "GetStatsByState",
         "GetBaseStatValue",
         "GetSkillByIdAndOwner",
@@ -323,7 +323,7 @@
       ]
     },
     {
-      "name": "PLRSKILLS_StateSetFn04_SourceUnit",
+      "name": "SetFuncSourceUnit",
       "address": "004d8960",
       "lines": [
         {
@@ -333,7 +333,7 @@
       ],
       "namespace": "D2Client::UNIT::PlrSkills",
       "calledFunctions": [
-        "PLRSKILLS_StateSetFn04_SourceUnit",
+        "SetFuncSourceUnit",
         "GetStatsByState",
         "GetBaseStatValue",
         "StoreOwnerInfo"
@@ -357,7 +357,7 @@
       ]
     },
     {
-      "name": "PLRSKILLS_StateRemFn02_SourceUnit",
+      "name": "RemFuncSourceUnit",
       "address": "004d89a0",
       "lines": [
         {
@@ -367,7 +367,7 @@
       ],
       "namespace": "D2Client::UNIT::PlrSkills",
       "calledFunctions": [
-        "PLRSKILLS_StateRemFn02_SourceUnit",
+        "RemFuncSourceUnit",
         "StoreOwner"
       ],
       "usedTypes": [
@@ -387,7 +387,7 @@
       ]
     },
     {
-      "name": "PLRSKILLS_StateSetFn05_ChangeClass",
+      "name": "SetFuncChangeClass",
       "address": "004d89b0",
       "lines": [
         {
@@ -397,11 +397,11 @@
       ],
       "namespace": "D2Client::UNIT::PlrSkills",
       "calledFunctions": [
-        "PLRSKILLS_StateSetFn05_ChangeClass",
+        "SetFuncChangeClass",
         "GetStatsByState",
         "GetBaseStatValue",
-        "MONSTER_TransformToClassId",
-        "UNITMODE_SetAnimMode",
+        "TransformToClassId",
+        "SetAnimMode",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
         "SetDirectionToTarget"
@@ -427,7 +427,7 @@
       ]
     },
     {
-      "name": "STATES_CalcDamageSeverityTier",
+      "name": "sStatesCalcDamageSeverityTier",
       "address": "004d8a30",
       "lines": [
         {
@@ -437,7 +437,7 @@
       ],
       "namespace": "D2Client::UNIT::PlrSkills",
       "calledFunctions": [
-        "STATES_CalcDamageSeverityTier"
+        "sStatesCalcDamageSeverityTier"
       ],
       "usedTypes": [
         "int32_t"
@@ -455,7 +455,7 @@
       ]
     },
     {
-      "name": "PLRSKILLS_StateRemFn03_BoneArmor",
+      "name": "RemFuncBoneArmor",
       "address": "004d8a60",
       "lines": [
         {
@@ -465,8 +465,8 @@
       ],
       "namespace": "D2Client::UNIT::PlrSkills",
       "calledFunctions": [
-        "PLRSKILLS_StateRemFn03_BoneArmor",
-        "STATES_RemoveOverlayById"
+        "RemFuncBoneArmor",
+        "sStatesRemoveOverlayById"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -486,7 +486,7 @@
       ]
     },
     {
-      "name": "PLRSKILLS_StateSetFn06_BoneArmor",
+      "name": "SetFuncBoneArmor",
       "address": "004d8b90",
       "lines": [
         {
@@ -496,13 +496,13 @@
       ],
       "namespace": "D2Client::UNIT::PlrSkills",
       "calledFunctions": [
-        "PLRSKILLS_StateSetFn06_BoneArmor",
+        "SetFuncBoneArmor",
         "GetStatsByState",
         "GetBaseStatValue",
         "D2AddStatToStatsListEx",
-        "PLRSKILLS_StateRemFn03_BoneArmor",
-        "GFX_AddOverlayToUnit",
-        "STATES_RemoveOverlayById"
+        "RemFuncBoneArmor",
+        "AddOverlayToUnit",
+        "sStatesRemoveOverlayById"
       ],
       "usedTypes": [
         "D2StatListExStrc",
@@ -523,7 +523,7 @@
       ]
     },
     {
-      "name": "PLRSKILLS_CalcDamageSeverityTier_Unreferenced",
+      "name": "sCalcDamageSeverityTier",
       "address": "004d8d60",
       "lines": [
         {
@@ -533,7 +533,7 @@
       ],
       "namespace": "D2Client::UNIT::PlrSkills",
       "calledFunctions": [
-        "PLRSKILLS_CalcDamageSeverityTier_Unreferenced"
+        "sCalcDamageSeverityTier"
       ],
       "usedTypes": [
         "int32_t"
@@ -551,7 +551,7 @@
       ]
     },
     {
-      "name": "PLRSKILLS_StateRemFn05_CycloneArmor",
+      "name": "RemFuncCycloneArmor",
       "address": "004d8d90",
       "lines": [
         {
@@ -561,8 +561,8 @@
       ],
       "namespace": "D2Client::UNIT::PlrSkills",
       "calledFunctions": [
-        "PLRSKILLS_StateRemFn05_CycloneArmor",
-        "STATES_RemoveOverlayById"
+        "RemFuncCycloneArmor",
+        "sStatesRemoveOverlayById"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -582,7 +582,7 @@
       ]
     },
     {
-      "name": "PLRSKILLS_StateSetFn08_CycloneArmor",
+      "name": "SetFuncCycloneArmor",
       "address": "004d8e60",
       "lines": [
         {
@@ -592,13 +592,13 @@
       ],
       "namespace": "D2Client::UNIT::PlrSkills",
       "calledFunctions": [
-        "PLRSKILLS_StateSetFn08_CycloneArmor",
+        "SetFuncCycloneArmor",
         "GetStatsByState",
         "GetBaseStatValue",
         "D2AddStatToStatsListEx",
-        "PLRSKILLS_StateRemFn05_CycloneArmor",
-        "GFX_AddOverlayToUnit",
-        "STATES_RemoveOverlayById"
+        "RemFuncCycloneArmor",
+        "AddOverlayToUnit",
+        "sStatesRemoveOverlayById"
       ],
       "usedTypes": [
         "D2StatListExStrc",
@@ -619,7 +619,7 @@
       ]
     },
     {
-      "name": "PLRSKILLS_StateSetFn07_Hurricane",
+      "name": "SetFuncHurricane",
       "address": "004d9090",
       "lines": [
         {
@@ -629,10 +629,10 @@
       ],
       "namespace": "D2Client::UNIT::PlrSkills",
       "calledFunctions": [
-        "PLRSKILLS_StateSetFn07_Hurricane",
+        "SetFuncHurricane",
         "GetStatsByState",
         "GetBaseStatValue",
-        "SOUND_PlaySound"
+        "SoundPlaySound"
       ],
       "usedTypes": [
         "D2StatListExStrc",
@@ -653,7 +653,7 @@
       ]
     },
     {
-      "name": "PLRSKILLS_StateRemFn04_Hurricane",
+      "name": "RemFuncHurricane",
       "address": "004d90f0",
       "lines": [
         {
@@ -663,11 +663,11 @@
       ],
       "namespace": "D2Client::UNIT::PlrSkills",
       "calledFunctions": [
-        "PLRSKILLS_StateRemFn04_Hurricane",
+        "RemFuncHurricane",
         "GetStatsByState",
         "GetBaseStatValue",
-        "UNITSND_GetMissileSound",
-        "SOUND_StopUnitSoundByIndex"
+        "GetMissileSound",
+        "StopUnitSoundByIndex"
       ],
       "usedTypes": [
         "D2StatListExStrc",
@@ -689,7 +689,7 @@
       ]
     },
     {
-      "name": "PLRSKILLS_StateSetFn09_ShrineSkill",
+      "name": "SetFuncShrineSkill",
       "address": "004d9160",
       "lines": [
         {
@@ -699,7 +699,7 @@
       ],
       "namespace": "D2Client::UNIT::PlrSkills",
       "calledFunctions": [
-        "PLRSKILLS_StateSetFn09_ShrineSkill",
+        "SetFuncShrineSkill",
         "UpdateAllPassiveSkills"
       ],
       "usedTypes": [
@@ -719,7 +719,7 @@
       ]
     },
     {
-      "name": "PLRSKILLS_StateRemFn06_ShrineSkill",
+      "name": "RemFuncShrineSkill",
       "address": "004d9170",
       "lines": [
         {
@@ -729,7 +729,7 @@
       ],
       "namespace": "D2Client::UNIT::PlrSkills",
       "calledFunctions": [
-        "PLRSKILLS_StateRemFn06_ShrineSkill",
+        "RemFuncShrineSkill",
         "UpdateAllPassiveSkills"
       ],
       "usedTypes": [
@@ -749,7 +749,7 @@
       ]
     },
     {
-      "name": "PLRSKILLS_StateSetFn10_Redeemed",
+      "name": "SetFuncRedeemed",
       "address": "004d9180",
       "lines": [
         {
@@ -759,9 +759,9 @@
       ],
       "namespace": "D2Client::UNIT::PlrSkills",
       "calledFunctions": [
-        "PLRSKILLS_StateSetFn10_Redeemed",
+        "SetFuncRedeemed",
         "memset",
-        "MakeMissile"
+        "CreateMissile"
       ],
       "usedTypes": [
         "D2SkillArgStrc",
@@ -783,7 +783,7 @@
       ]
     },
     {
-      "name": "PLRSKILLS_StateRemFn07_Uninterruptable",
+      "name": "RemFuncUninterruptable",
       "address": "004d9260",
       "lines": [
         {
@@ -793,7 +793,7 @@
       ],
       "namespace": "D2Client::UNIT::PlrSkills",
       "calledFunctions": [
-        "PLRSKILLS_StateRemFn07_Uninterruptable",
+        "RemFuncUninterruptable",
         "GetCurrentSkill",
         "GetSkillId",
         "GetParam2",
@@ -825,7 +825,7 @@
       ]
     },
     {
-      "name": "PLRSKILLS_StateSetFn11_VineBeast",
+      "name": "SetFuncVineBeast",
       "address": "004d9310",
       "lines": [
         {
@@ -835,7 +835,7 @@
       ],
       "namespace": "D2Client::UNIT::PlrSkills",
       "calledFunctions": [
-        "PLRSKILLS_StateSetFn11_VineBeast"
+        "SetFuncVineBeast"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -854,7 +854,7 @@
       ]
     },
     {
-      "name": "PLRSKILLS_StateSetFn12_Invis",
+      "name": "SetFuncInvis",
       "address": "004d9320",
       "lines": [
         {
@@ -864,7 +864,7 @@
       ],
       "namespace": "D2Client::UNIT::PlrSkills",
       "calledFunctions": [
-        "PLRSKILLS_StateSetFn12_Invis"
+        "SetFuncInvis"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -883,7 +883,7 @@
       ]
     },
     {
-      "name": "PLRSKILLS_StateRemFn08_Invis",
+      "name": "RemFuncInvis",
       "address": "004d9340",
       "lines": [
         {
@@ -893,7 +893,7 @@
       ],
       "namespace": "D2Client::UNIT::PlrSkills",
       "calledFunctions": [
-        "PLRSKILLS_StateRemFn08_Invis"
+        "RemFuncInvis"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -912,7 +912,7 @@
       ]
     },
     {
-      "name": "PLRSKILLS_StateSetFn13_Attached",
+      "name": "SetFuncAttached",
       "address": "004d9360",
       "lines": [
         {
@@ -922,9 +922,9 @@
       ],
       "namespace": "D2Client::UNIT::PlrSkills",
       "calledFunctions": [
-        "PLRSKILLS_StateSetFn13_Attached",
+        "SetFuncAttached",
         "AllocParticle",
-        "PARTICLE_SetAttachedToOwner"
+        "SetAttachedToOwner"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -943,7 +943,7 @@
       ]
     },
     {
-      "name": "PLRSKILLS_StateRemFn09_Attached",
+      "name": "RemFuncAttached",
       "address": "004d9380",
       "lines": [
         {
@@ -953,8 +953,8 @@
       ],
       "namespace": "D2Client::UNIT::PlrSkills",
       "calledFunctions": [
-        "PLRSKILLS_StateRemFn09_Attached",
-        "PARTICLE_SetAttachedToOwner",
+        "RemFuncAttached",
+        "SetAttachedToOwner",
         "SetPosVectorShifted"
       ],
       "usedTypes": [
@@ -974,12 +974,12 @@
       ]
     },
     {
-      "name": "PLRSKILLS_StateRemFn10_Pregnant",
+      "name": "RemFuncPregnant",
       "address": "004d93a0",
       "lines": [],
       "namespace": "D2Client::UNIT::PlrSkills",
       "calledFunctions": [
-        "MONUNIQUE_PregnantCorpseBurst"
+        "PregnantCorpseBurst"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -992,7 +992,7 @@
       ]
     },
     {
-      "name": "PLRSKILLS_StateSetFn14_Shapeshift",
+      "name": "SetFuncShapeshift",
       "address": "004d93b0",
       "lines": [
         {
@@ -1002,7 +1002,7 @@
       ],
       "namespace": "D2Client::UNIT::PlrSkills",
       "calledFunctions": [
-        "PLRSKILLS_StateSetFn14_Shapeshift",
+        "SetFuncShapeshift",
         "GetXPos",
         "GetYPos",
         "HandleMessage",
@@ -1027,7 +1027,7 @@
       ]
     },
     {
-      "name": "PLRSKILLS_StateSetFn15_Revive",
+      "name": "SetFuncRevive",
       "address": "004d9450",
       "lines": [
         {
@@ -1037,8 +1037,8 @@
       ],
       "namespace": "D2Client::UNIT::PlrSkills",
       "calledFunctions": [
-        "PLRSKILLS_StateSetFn15_Revive",
-        "UNITMODE_SetAnimMode",
+        "SetFuncRevive",
+        "SetAnimMode",
         "UpdateCollisionWidth"
       ],
       "usedTypes": [
@@ -1058,7 +1058,7 @@
       ]
     },
     {
-      "name": "PLRSKILLS_StateSetFn16_StackOverlay",
+      "name": "SetFuncStackOverlay",
       "address": "004d9480",
       "lines": [
         {
@@ -1068,13 +1068,13 @@
       ],
       "namespace": "D2Client::UNIT::PlrSkills",
       "calledFunctions": [
-        "PLRSKILLS_StateSetFn16_StackOverlay",
+        "SetFuncStackOverlay",
         "GetStatsByState",
         "GetBaseStatValue",
         "D2GetSkillCalc",
-        "GFX_HasOverlayOfType",
-        "GFX_AddOverlayToUnit",
-        "GFX_RemoveOverlayById"
+        "HasOverlayOfType",
+        "AddOverlayToUnit",
+        "RemoveOverlayById"
       ],
       "usedTypes": [
         "D2StatListExStrc",
@@ -1098,7 +1098,7 @@
       ]
     },
     {
-      "name": "PLRSKILLS_StateRemFn11_StackOverlay",
+      "name": "RemFuncStackOverlay",
       "address": "004d9630",
       "lines": [
         {
@@ -1108,8 +1108,8 @@
       ],
       "namespace": "D2Client::UNIT::PlrSkills",
       "calledFunctions": [
-        "PLRSKILLS_StateRemFn11_StackOverlay",
-        "GFX_RemoveOverlayById"
+        "RemFuncStackOverlay",
+        "RemoveOverlayById"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1128,7 +1128,7 @@
       ]
     },
     {
-      "name": "PLRSKILLS_StateSetFn17_RestInPeace",
+      "name": "SetFuncRestInPeace",
       "address": "004d96b0",
       "lines": [
         {
@@ -1138,9 +1138,9 @@
       ],
       "namespace": "D2Client::UNIT::PlrSkills",
       "calledFunctions": [
-        "PLRSKILLS_StateSetFn17_RestInPeace",
+        "SetFuncRestInPeace",
         "memset",
-        "MakeMissile"
+        "CreateMissile"
       ],
       "usedTypes": [
         "D2SkillArgStrc",
@@ -1160,7 +1160,7 @@
       ]
     },
     {
-      "name": "PLRSKILLS_StateSetFn18_CorpseExp",
+      "name": "SetFuncCorpseExp",
       "address": "004d9740",
       "lines": [
         {
@@ -1170,10 +1170,10 @@
       ],
       "namespace": "D2Client::UNIT::PlrSkills",
       "calledFunctions": [
-        "PLRSKILLS_StateSetFn18_CorpseExp",
-        "MONSTER_SpawnBloodParticles",
+        "SetFuncCorpseExp",
+        "SpawnBloodParticles",
         "memset",
-        "MakeMissile"
+        "CreateMissile"
       ],
       "usedTypes": [
         "D2SkillArgStrc",
@@ -1193,7 +1193,7 @@
       ]
     },
     {
-      "name": "PLRSKILLS_StateSetFn19RemFn12_SkillDelay",
+      "name": "SetAndRemFuncSkillDelay",
       "address": "004d97e0",
       "lines": [
         {
@@ -1203,8 +1203,8 @@
       ],
       "namespace": "D2Client::UNIT::PlrSkills",
       "calledFunctions": [
-        "PLRSKILLS_StateSetFn19RemFn12_SkillDelay",
-        "GAME_SetSkillDelayEndFrame"
+        "SetAndRemFuncSkillDelay",
+        "SetSkillDelayEndFrame"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1223,7 +1223,7 @@
       ]
     },
     {
-      "name": "STATES_UpdateColorShiftAndLight",
+      "name": "StatesUpdateColorShiftAndLight",
       "address": "004d97f0",
       "lines": [
         {
@@ -1233,9 +1233,9 @@
       ],
       "namespace": "D2Client::UNIT::PlrSkills",
       "calledFunctions": [
-        "STATES_UpdateColorShiftAndLight",
+        "StatesUpdateColorShiftAndLight",
         "StatsGetState",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "IsWindowMode",
         "SetRGB"
       ],
@@ -1255,7 +1255,7 @@
       ]
     },
     {
-      "name": "STATES_AddStateOverlays",
+      "name": "StatesAddStateOverlays",
       "address": "004d9920",
       "lines": [
         {
@@ -1265,13 +1265,13 @@
       ],
       "namespace": "D2Client::UNIT::PlrSkills",
       "calledFunctions": [
-        "STATES_AddStateOverlays",
+        "StatesAddStateOverlays",
         "CheckStateFlagArray1",
         "Get1ofN",
         "RandomRandomNumberSelector",
         "SetState",
         "StatesHasAuraFlagState",
-        "GFX_AddOverlayToUnit"
+        "AddOverlayToUnit"
       ],
       "usedTypes": [
         "D2StatesTxt",
@@ -1294,7 +1294,7 @@
       ]
     },
     {
-      "name": "STATES_ResetUnitGfxAndMode",
+      "name": "sStatesResetUnitGfxAndMode",
       "address": "004d9ad0",
       "lines": [
         {
@@ -1304,10 +1304,10 @@
       ],
       "namespace": "D2Client::UNIT::PlrSkills",
       "calledFunctions": [
-        "STATES_ResetUnitGfxAndMode",
-        "GFX_FreeAllModesGfxInfo",
-        "UNITMODE_SetAnimMode",
-        "GFX_LoadUnitModeCof",
+        "sStatesResetUnitGfxAndMode",
+        "FreeAllModesGfxInfo",
+        "SetAnimMode",
+        "LoadUnitModeCof",
         "InitAnimMode",
         "SetCurrentSkill"
       ],
@@ -1323,7 +1323,7 @@
       ]
     },
     {
-      "name": "STATES_SetStateOnUnit",
+      "name": "StatesSetStateOnUnit",
       "address": "004d9b20",
       "lines": [
         {
@@ -1333,17 +1333,17 @@
       ],
       "namespace": "D2Client::UNIT::PlrSkills",
       "calledFunctions": [
-        "STATES_SetStateOnUnit",
+        "StatesSetStateOnUnit",
         "SetState",
         "StatsGetState",
-        "SOUND_PlaySound",
+        "SoundPlaySound",
         "GetStatsByState",
         "RemoveAllStats",
-        "STATES_UpdateColorShiftAndLight",
-        "STATES_AddStateOverlays",
+        "StatesUpdateColorShiftAndLight",
+        "StatesAddStateOverlays",
         "IsActive",
         "StatesHasHideFlagState",
-        "STATES_ResetUnitGfxAndMode"
+        "sStatesResetUnitGfxAndMode"
       ],
       "usedTypes": [
         "D2StatListExStrc",
@@ -1363,7 +1363,7 @@
       ]
     },
     {
-      "name": "PLRSKILLS_RemoveStateFromUnit",
+      "name": "RemoveStateFromUnit",
       "address": "004d9c30",
       "lines": [
         {
@@ -1373,20 +1373,20 @@
       ],
       "namespace": "D2Client::UNIT::PlrSkills",
       "calledFunctions": [
-        "PLRSKILLS_RemoveStateFromUnit",
+        "RemoveStateFromUnit",
         "StatsGetState",
         "GetStatsByState",
         "GetState",
         "RemoveAndRecalc",
         "FreeStatList",
-        "SOUND_PlaySound",
+        "SoundPlaySound",
         "SetState",
-        "STATES_UpdateColorShiftAndLight",
+        "StatesUpdateColorShiftAndLight",
         "Get1ofN",
         "RandomRandomNumberSelector",
-        "GFX_AddOverlayToUnit",
-        "STATES_RemoveOverlayById",
-        "STATES_ResetUnitGfxAndMode",
+        "AddOverlayToUnit",
+        "sStatesRemoveOverlayById",
+        "sStatesResetUnitGfxAndMode",
         "UpdateAnimSpeed"
       ],
       "usedTypes": [
@@ -1410,7 +1410,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_CLIENT_HandleAddSTatUnit",
+      "name": "D2GSHandleAddSTatUnit",
       "address": "004d9d70",
       "lines": [
         {
@@ -1420,14 +1420,14 @@
       ],
       "namespace": "D2Client::UNIT::PlrSkills",
       "calledFunctions": [
-        "NET_D2GS_CLIENT_HandleAddSTatUnit",
+        "D2GSHandleAddSTatUnit",
         "GetStatsByState",
         "AllocStatList",
         "SetState",
         "AttachStatListToUnit",
         "GetBaseStatValue",
         "D2AddStatToStatsListEx",
-        "CLIENT_UpdateMonsterAllegiance",
+        "UpdateMonsterAllegiance",
         "UpdateAnimSpeed"
       ],
       "usedTypes": [
@@ -1467,7 +1467,7 @@
       ]
     },
     {
-      "name": "STATES_DispatchSetFunc",
+      "name": "StatesDispatchSetFunc",
       "address": "004d9e60",
       "lines": [
         {
@@ -1477,7 +1477,7 @@
       ],
       "namespace": "D2Client::UNIT::PlrSkills",
       "calledFunctions": [
-        "STATES_DispatchSetFunc",
+        "StatesDispatchSetFunc",
         "GetStatsByState",
         "GetBaseStatValue",
         "AttachClientStateHandler"
@@ -1501,7 +1501,7 @@
       ]
     },
     {
-      "name": "STATES_DispatchRemFunc",
+      "name": "StatesDispatchRemFunc",
       "address": "004d9f40",
       "lines": [
         {
@@ -1511,9 +1511,9 @@
       ],
       "namespace": "D2Client::UNIT::PlrSkills",
       "calledFunctions": [
-        "STATES_DispatchRemFunc",
+        "StatesDispatchRemFunc",
         "GetStatsByState",
-        "CUNITEVENT_RemoveByTypeAndState"
+        "RemoveByTypeAndState"
       ],
       "usedTypes": [
         "D2StatListExStrc",
@@ -1533,7 +1533,7 @@
       ]
     },
     {
-      "name": "PLRSKILLS_CanUseSkillCheck",
+      "name": "CanUseSkillCheck",
       "address": "004d9fc0",
       "lines": [
         {
@@ -1543,11 +1543,11 @@
       ],
       "namespace": "D2Client::UNIT::PlrSkills",
       "calledFunctions": [
-        "PLRSKILLS_CanUseSkillCheck",
+        "CanUseSkillCheck",
         "CanUseSkill",
-        "GetPlayerUnit_Net",
+        "UnitGetControlUnit",
         "GetEntryIndex",
-        "GAME_GetSkillDelayEndFrame"
+        "GetSkillDelayEndFrame"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -1568,7 +1568,7 @@
       ]
     },
     {
-      "name": "PLRSKILLS_GetParticleFromUnit_Thunk",
+      "name": "GetParticleFromUnitThunk",
       "address": "004da070",
       "lines": [
         {
@@ -1578,7 +1578,7 @@
       ],
       "namespace": "D2Client::UNIT::PlrSkills",
       "calledFunctions": [
-        "PLRSKILLS_GetParticleFromUnit_Thunk",
+        "GetParticleFromUnitThunk",
         "GetParticleFromUnit"
       ],
       "usedTypes": [
@@ -1593,7 +1593,7 @@
       ]
     },
     {
-      "name": "PLRSKILLS_DrawUnitShadow_Thunk",
+      "name": "DrawUnitShadowThunk",
       "address": "004dca20",
       "lines": [
         {
@@ -1603,8 +1603,8 @@
       ],
       "namespace": "D2Client::UNIT::PlrSkills",
       "calledFunctions": [
-        "PLRSKILLS_DrawUnitShadow_Thunk",
-        "GFX_DrawUnitShadow"
+        "DrawUnitShadowThunk",
+        "DrawUnitShadow"
       ],
       "usedTypes": [
         "D2UnitStrc"

@@ -72,9 +72,9 @@
         "ArchiveLoadOverlayImageUsedInGame",
         "GetLanguageCode",
         "D2CheckExpansionGame",
-        "CLIENT_CheckExpansion",
+        "CheckExpansion",
         "sprintf",
-        "IMAGE_LoadDC6Ex",
+        "ImageLoadDC6Ex",
         "memset",
         "SRegLoadValue"
       ],
@@ -95,7 +95,7 @@
       "namespace": "D2Client::UI::Panel",
       "calledFunctions": [
         "FreePanelImages",
-        "DC6_FreeAndDelete",
+        "DC6FreeAndDelete",
         "memset"
       ],
       "dh": "70720303"
@@ -113,7 +113,7 @@
       "calledFunctions": [
         "DrawHostileIndicator",
         "memset",
-        "ROSTER_CheckAnyPlayerHostileToMe",
+        "CheckAnyPlayerHostileToMe",
         "GetUIFlag",
         "TradeGetTradeStatus",
         "DrawImage"
@@ -192,7 +192,7 @@
       "namespace": "D2Client::UI::Panel",
       "calledFunctions": [
         "DrawSkillIcons",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "GetLeftSkill",
         "GetSkillLevel",
         "GetSkillId",
@@ -222,7 +222,7 @@
       "namespace": "D2Client::UI::Panel",
       "calledFunctions": [
         "sGetSmoothedStatValue",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "StatsGetCurrentStat",
         "GetMaxLifeFromUnit",
         "GetMaxManaFromUnit",
@@ -255,7 +255,7 @@
       "namespace": "D2Client::UI::Panel",
       "calledFunctions": [
         "DrawHealthOrb",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "sGetSmoothedStatValue",
         "GetMaxLifeFromUnit",
         "memset",
@@ -288,7 +288,7 @@
       "namespace": "D2Client::UI::Panel",
       "calledFunctions": [
         "DrawManaOrb",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "sGetSmoothedStatValue",
         "GetMaxManaFromUnit",
         "memset",
@@ -463,12 +463,12 @@
       "namespace": "D2Client::UI::Panel",
       "calledFunctions": [
         "DrawStaminaBar",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "sGetSmoothedStatValue",
         "GetMaxStaminaFromUnit",
         "GetColorFromCurrentPallete",
         "CheckUnitHasStateFlagIndex",
-        "D2GFX_DrawSolidRectExBySize",
+        "DrawSolidRectExBySize",
         "GetMouseX",
         "GetMouseY",
         "StatsGetState",
@@ -549,7 +549,7 @@
         "sHighlightBeltSlot",
         "InitBeltColors",
         "GetInvRectFromBeltsTxt",
-        "D2GFX_DrawSolidRectExBySize"
+        "DrawSolidRectExBySize"
       ],
       "usedTypes": [
         "int32_t"
@@ -643,7 +643,7 @@
       "namespace": "D2Client::UI::Panel",
       "calledFunctions": [
         "DrawExperienceBar",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "INVENTORYGetHandItem",
         "ItemsGetLine",
         "GetInstructionPointer",
@@ -686,7 +686,7 @@
         "DrawBeltSlots",
         "memset",
         "GetUIFlag",
-        "ROSTER_CheckAnyPlayerHostileToMe",
+        "CheckAnyPlayerHostileToMe",
         "DrawImage"
       ],
       "usedTypes": [
@@ -717,7 +717,7 @@
         "memset",
         "GetUIFlag",
         "DrawImage",
-        "ROSTER_CheckAnyPlayerHostileToMe"
+        "CheckAnyPlayerHostileToMe"
       ],
       "usedTypes": [
         "D2GfxDataStrc",
@@ -756,7 +756,7 @@
       "namespace": "D2Client::UI::Panel",
       "calledFunctions": [
         "DrawEquipmentNeedArrows",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "GetItemByGridOffset",
         "GetTxtItemTypesShoots",
         "ITEMSIsA",
@@ -794,7 +794,7 @@
       "namespace": "D2Client::UI::Panel",
       "calledFunctions": [
         "DrawEquipmentNeedToRepairBody",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "GetItemByGridOffset",
         "CheckIfItemHasDurability",
         "IsStackable",
@@ -824,7 +824,7 @@
       "namespace": "D2Client::UI::Panel",
       "calledFunctions": [
         "DrawPanelLayout",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "GetMouseX",
         "GetMouseY",
         "sGetSmoothedStatValue",
@@ -900,7 +900,7 @@
         "memset",
         "GetResolutionMode",
         "ArchiveLoadOverlayImageUsedInGame",
-        "DC6_FreeAndDelete",
+        "DC6FreeAndDelete",
         "DrawImage"
       ],
       "usedTypes": [
@@ -1007,11 +1007,11 @@
         "GetItemType",
         "GetTxtItemTypesBeltable",
         "PlayerIsUnInterruptable",
-        "NET_D2GS_CLIENT_Send_INT",
-        "ITEM_RemoveClientSide",
-        "NET_D2GS_CLIENT_Send_INT_INT",
-        "SOUND_GetIdFromUnit",
-        "SOUND_PlaySound"
+        "D2GSSendInt",
+        "ItemRemoveClientSide",
+        "D2GSSendIntInt",
+        "SoundGetIdFromUnit",
+        "SoundPlaySound"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -1093,7 +1093,7 @@
         "UnrecoverableInternalErrorHalt",
         "exit",
         "OpenQuestScroll",
-        "UNITSND_PlayPlayerSound"
+        "PlayPlayerSound"
       ],
       "usedTypes": [
         "D2ItemsTxt",
@@ -1128,7 +1128,7 @@
       "namespace": "D2Client::UI::Panel",
       "calledFunctions": [
         "sClickBeltRight",
-        "CLIENT_CheckExpansion",
+        "CheckExpansion",
         "INVENTORYGetHandItem",
         "GetUIFlag",
         "GetInventoryRecordId",
@@ -1140,13 +1140,13 @@
         "exit",
         "CheckEquipmentClickable",
         "PlayerIsUnInterruptable",
-        "NET_D2GS_CLIENT_Send_INT_INT_INT",
-        "ITEM_RemoveClientSide",
+        "D2GSSendIntIntInt",
+        "ItemRemoveClientSide",
         "GetRosterPetGUID",
         "ITEMSIsA",
-        "UNITSND_PlaySoundForMercenary",
-        "ITEM_PlayItemUseSound",
-        "SOUND_PlaySound"
+        "PlaySoundForMercenary",
+        "ItemPlayItemUseSound",
+        "SoundPlaySound"
       ],
       "usedTypes": [
         "D2GridScreenCoordinates",
@@ -1190,9 +1190,9 @@
       "calledFunctions": [
         "sClickBeltRight",
         "CmdUseBeltSlot1",
-        "GAMEDATA_GetExitFlag3",
+        "GetExitFlag3",
         "IsPlayerDead",
-        "GetPlayerUnit_UI"
+        "GetPlayerUnitUI"
       ],
       "usedTypes": [
         "uint16_t",
@@ -1213,9 +1213,9 @@
       "calledFunctions": [
         "sClickBeltRight",
         "CmdUseBeltSlot2",
-        "GAMEDATA_GetExitFlag3",
+        "GetExitFlag3",
         "IsPlayerDead",
-        "GetPlayerUnit_UI"
+        "GetPlayerUnitUI"
       ],
       "usedTypes": [
         "uint16_t",
@@ -1236,9 +1236,9 @@
       "calledFunctions": [
         "sClickBeltRight",
         "CmdUseBeltSlot3",
-        "GAMEDATA_GetExitFlag3",
+        "GetExitFlag3",
         "IsPlayerDead",
-        "GetPlayerUnit_UI"
+        "GetPlayerUnitUI"
       ],
       "usedTypes": [
         "uint16_t",
@@ -1259,9 +1259,9 @@
       "calledFunctions": [
         "sClickBeltRight",
         "CmdUseBeltSlot4",
-        "GAMEDATA_GetExitFlag3",
+        "GetExitFlag3",
         "IsPlayerDead",
-        "GetPlayerUnit_UI"
+        "GetPlayerUnitUI"
       ],
       "usedTypes": [
         "uint16_t",
@@ -1405,7 +1405,7 @@
       "namespace": "D2Client::UI::Panel",
       "calledFunctions": [
         "DrawGoldAmount",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "StatsGetCurrentStat",
         "GetUnitStat",
         "ExperienceGetLineLevel",
@@ -1438,7 +1438,7 @@
       "calledFunctions": [
         "DrawBottomPanel",
         "SetAndReturnLastFont",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "GetItemByGridOffset",
         "GetItemDataType",
         "GetBeltType",
@@ -1457,7 +1457,7 @@
         "InitBeltColors",
         "GetInvRectFromBeltsTxt",
         "GetColorFromCurrentPallete",
-        "D2GFX_DrawSolidRectExBySize",
+        "DrawSolidRectExBySize",
         "DrawItemGfx",
         "GetKeyForCommand",
         "GetKeyDescForCommand",
@@ -1532,13 +1532,13 @@
       "namespace": "D2Client::UI::Panel",
       "calledFunctions": [
         "InputPanelLeftClickDown",
-        "GAMEDATA_GetExitFlag3",
+        "GetExitFlag3",
         "IsPlayerDead",
         "CalcBeltSlotIndex",
         "SRegSaveValue",
         "sIsMouseInMenuButton",
         "sIsMouseInRunButton",
-        "SOUND_PlaySound",
+        "SoundPlaySound",
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
@@ -1566,14 +1566,14 @@
       "namespace": "D2Client::UI::Panel",
       "calledFunctions": [
         "InputPanelLeftClickUp",
-        "GAMEDATA_GetExitFlag3",
+        "GetExitFlag3",
         "IsPlayerDead",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "GetUIFlag",
         "SetUIFlag",
         "GetItemType",
         "DropCursorItemOnGround",
-        "NET_D2GS_CLIENT_Send_INT",
+        "D2GSSendInt",
         "SetMouseHandFlag",
         "GetGlobalAlwaysRun",
         "SetGlobalAlwaysRun",
@@ -1608,10 +1608,10 @@
       "namespace": "D2Client::UI::Panel",
       "calledFunctions": [
         "UpdatePanelFromMode",
-        "GAMEDATA_GetExitFlag3",
+        "GetExitFlag3",
         "IsPlayerDead",
-        "GetPlayerUnit_UI",
-        "GAME_HasQueuedPrimaryClick",
+        "GetPlayerUnitUI",
+        "HasQueuedPrimaryClick2",
         "GetFlag",
         "sHandleBeltMouseDown",
         "CalcBeltSlotIndex",
@@ -1643,13 +1643,13 @@
       "namespace": "D2Client::UI::Panel",
       "calledFunctions": [
         "InputPanelRightClick",
-        "GAMEDATA_GetExitFlag3",
+        "GetExitFlag3",
         "IsPlayerDead",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "CalcBeltSlotIndex",
         "GetItemType",
         "DropCursorItemOnGround",
-        "NET_D2GS_CLIENT_Send_INT",
+        "D2GSSendInt",
         "sGetBeltBoxAtPoint",
         "sClickBeltRight",
         "SMsgBreakHandlerChain"

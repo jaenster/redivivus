@@ -406,7 +406,7 @@ addr	name	reason_class	detail
 000749e3	D2Client::GAME::Record::RECORD_SetFlagA	pic-ref	the global is a file-local static here; the original reaches it by a PIC load through call $+5
 000749f5	D2Client::GAME::Record::RECORD_GetFlagB	pic-ref	the global is a file-local static here; the original reaches it by a PIC load through call $+5
 00095dd8	D2Client::Sound::SOUND_IsStreamChannelSampleActive	regalloc	callee-saved register choice differs from the first push (edi vs ebx)
-0009660b	D2Client::Sound::SoundInst::SOUNDINST_StopSoundsById	semantic-guess	ours expands the stop inline (GetSoundEnv, SOUNDHDR globals, master/music volume) where the original calls SOUND_StopUnitSound
+0009660b	D2Client::Sound::SoundInst::SOUNDINST_StopSoundsById	semantic-guess	ours expands the stop inline (GetSoundEnv, SOUNDHDR globals, master/music volume) where the original calls sStopUnitSound
 0009ea1a	D2Client::CHAT_OnIMEInputText	wrong	the original tests the 4-byte argument (cmp [ebp+0xc],0); ours tests only its low byte, so a value with a zero low byte differs
 0009ebad	D2Client::CHAT_ShutdownInput	unverified-ref	1 reference(s) only one side can resolve; every other instruction identical
 000a59b6	D2Client::UI::Editbox::EDITBOX_ConstructWrapper	pic-ref	tail call: the original jumps to its named target, ours to the Constructor label
@@ -414,7 +414,7 @@ addr	name	reason_class	detail
 000ab26f	D2Client::LOADER_IsNamedVolumeMounted	stack-layout	stack protector guard load and local ordering differ in the Carbon volume walk (68 vs 69 insns)
 000ed666	D2Client::UI::SpellSel::SPELLSEL_ResetAndLayoutGrids	data-guess	memset length 0x3c5 in the original; sizeof the grid region (0x3c8) here so the size is not a raw literal
 000ef691	D2Client::UI::Text::TEXT_SetEventHandlersRegistered	wrong	the body tagged here is the Windows function SetTextEventHandlersRegistered (an unconditional handler batch change), not the Mac TEXT_SetEventHandlersRegistered(bRegister) that unregisters on 0 and registers on 1 with the state flag and GetTickCount; rewrite from the Mac body
-000fbd68	D2Client::FUN_000fbd68	wrong	ours calls GetPlayerUnit_UI, UnitGetRoom and NET_D2GS_CLIENT_Send_INT_INT that the original does not
+000fbd68	D2Client::FUN_000fbd68	wrong	ours calls GetPlayerUnitUI, UnitGetRoom and D2GSSendIntInt that the original does not
 001401ca	D2Common::DATATBLS::DataTbls::DATATBLS_SwapTableRecords	pic-ref	all other instructions identical; the original tests gbTxtAllocCountHeader with cmp mem,0 against an image-local datum, ours loads the externally defined global through its PIC pointer first
 0019a59a	MAC_ShowAboutDialog	regalloc	same call sequence; orig keeps the dialog item pointer in ebx and the new text buffer in a register where ours spills esi to [ebp-0x234] and reloads it
 0019ae9c	MAC_ParseCommandLineAndRun	pic-ref	Orig reads strings and tables through unresolved lea [R+K] offsets where ours uses named PIC strings CmdLine UseCmdLine Diablo II; local buffer is ebp-0xb14 in orig vs ebp-0x114 in ours.

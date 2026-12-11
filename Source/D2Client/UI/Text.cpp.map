@@ -357,7 +357,7 @@
         "UnrecoverableInternalErrorHalt",
         "exit",
         "SetAndReturnLastFont",
-        "D2GFX_DrawSolidRectExBySize",
+        "DrawSolidRectExBySize",
         "DrawDirectRectFrame",
         "D2WinFontDrawText",
         "DrawVerticalCroppedText",
@@ -391,7 +391,7 @@
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
         "DrawTextBoxAtPosition",
-        "D2GFX_DrawSolidRectExBySize",
+        "DrawSolidRectExBySize",
         "SetAndReturnLastFont",
         "D2WinFontDrawText"
       ],
@@ -524,9 +524,9 @@
       "calledFunctions": [
         "SetTextEventHandlersRegistered",
         "GetHwnd",
-        "MESSAGE_UnregisterEventHandlerBatch",
+        "UnregisterEventHandlerBatch",
         "GetTickCount",
-        "MESSAGE_RegisterEventHandlerBatch"
+        "RegisterEventHandlerBatch"
       ],
       "dh": "8e7f9e93",
       "paramStorage": [
@@ -661,7 +661,7 @@
         "DrawGetTypeOfBorder",
         "strlen",
         "GetStringPixelWidthN",
-        "D2GFX_DrawSolidRectExBySize",
+        "DrawSolidRectExBySize",
         "D2WinFontDrawText",
         "strcpy",
         "WordWrapString",
@@ -693,7 +693,7 @@
         "GetUIFlag",
         "strlen",
         "GetStringPixelWidthN",
-        "D2GFX_DrawSolidRectExBySize",
+        "DrawSolidRectExBySize",
         "D2WinFontDrawText",
         "GetTickCount",
         "FreeClientMemory"
@@ -872,7 +872,7 @@
         "GetIgnorelist",
         "InsertScreenMessage",
         "sFreeScreenMessage",
-        "SOUND_PlaySound",
+        "SoundPlaySound",
         "GetUIFlag",
         "DrawAllMessageLog"
       ],
@@ -927,7 +927,7 @@
         "sFreeScreenMessage",
         "GetUIFlag",
         "DrawAllMessageLog",
-        "SOUND_PlaySound"
+        "SoundPlaySound"
       ],
       "usedTypes": [
         "ScreenMessage_t",
@@ -1020,7 +1020,7 @@
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
         "SetTextBoxExclusionRect",
-        "SELECT_SetExclusionRect",
+        "SetExclusionRect",
         "ClearSelectedUnit"
       ],
       "usedTypes": [
@@ -1040,8 +1040,8 @@
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
         "StopScrollingTextSound",
-        "SOUND_StopSound",
-        "SOUND_StopChannelGracefully"
+        "StopSound",
+        "StopChannelGracefully"
       ],
       "dh": "ead65720"
     },
@@ -1075,7 +1075,7 @@
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
         "GetOverheadSpeakerUnit",
-        "UNITS_FindClientSideUnit"
+        "UnitGetFromId"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -1095,13 +1095,13 @@
       "calledFunctions": [
         "sFormatEventMessage",
         "GetRosterByGUID",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "GetRosterName",
         "win2Unicode",
         "strcpy",
         "GetLocaleString",
         "toUnicode",
-        "SOUND_PlaySound",
+        "SoundPlaySound",
         "sprintf",
         "GetRosterGUID",
         "GetFlag"
@@ -1145,7 +1145,7 @@
         "strcpy",
         "toUnicode",
         "PrintGameString",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "GetPlayerRosterName",
         "CONTAINER_InitializeBuffer",
         "sprintf",
@@ -1157,7 +1157,7 @@
         "GetCurrentRoom",
         "DrlgEnvInitEnvironment",
         "SetShake",
-        "SOUND_PlaySound",
+        "SoundPlaySound",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1267,8 +1267,8 @@
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
         "ProcessChatMessage",
-        "ROSTER_CheckPlayerNotHostile",
-        "UNITS_FindClientSideUnit",
+        "CheckPlayerNotHostile",
+        "UnitGetFromId",
         "GetPlayerName",
         "SStrCopy",
         "GetIgnorelist",
@@ -1315,7 +1315,7 @@
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
         "ClearUnitHoverText",
-        "UNITS_FindClientSideUnit",
+        "UnitGetFromId",
         "Free"
       ],
       "usedTypes": [
@@ -1386,14 +1386,14 @@
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
         "CloseScrollingText",
-        "SELECT_SetExclusionRect",
+        "SetExclusionRect",
         "sFreeTextLineList",
         "FreeClientMemory",
-        "SOUND_StopSound",
-        "SOUND_StopChannelGracefully",
+        "StopSound",
+        "StopChannelGracefully",
         "GetHwnd",
-        "MESSAGE_UnregisterEventHandlerBatch",
-        "NET_D2GS_CLIENT_Send_INT_INT"
+        "UnregisterEventHandlerBatch",
+        "D2GSSendIntInt"
       ],
       "usedTypes": [
         "D2TextBoxStrc",
@@ -1414,7 +1414,7 @@
       "calledFunctions": [
         "DrawScrollBackground",
         "DrawSolidRectEx",
-        "IMAGE_LoadDC6Ex",
+        "ImageLoadDC6Ex",
         "memset",
         "DrawImage",
         "GetBuySellBtnDC6"
@@ -1437,14 +1437,14 @@
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
         "DrawQuestScrollAnimation",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "memset",
         "DrawScrollBackground",
         "sprintf",
-        "IMAGE_LoadDC6Ex",
+        "ImageLoadDC6Ex",
         "SetAndReturnLastFont",
         "GetTickCount",
-        "SOUND_PlaySound",
+        "SoundPlaySound",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -1478,7 +1478,7 @@
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
         "FreeScrollDC6Images",
-        "DC6_FreeAndDelete"
+        "DC6FreeAndDelete"
       ],
       "dh": "c9e64fdb"
     },
@@ -1524,7 +1524,7 @@
         "SetUIFlag",
         "FreeScrollDC6Images",
         "SMsgBreakHandlerChain",
-        "UI_ResetInputState"
+        "UIResetInputState"
       ],
       "usedTypes": [
         "D2UIMouseMsgStrc"
@@ -1606,8 +1606,8 @@
       "calledFunctions": [
         "OpenQuestScroll",
         "SetUIFlag",
-        "UI_ResetInputState",
-        "NET_D2GS_CLIENT_Send_INT"
+        "UIResetInputState",
+        "D2GSSendInt"
       ],
       "usedTypes": [
         "D2ItemsTxt",
@@ -1880,7 +1880,7 @@
         "FreeClientMemory",
         "FreeDialogStrc",
         "FreeScrollDC6Images",
-        "SELECT_SetExclusionRect",
+        "SetExclusionRect",
         "FreeAllScreenMessages"
       ],
       "usedTypes": [
@@ -1901,15 +1901,15 @@
       "calledFunctions": [
         "sUpdateScrollingText",
         "GetMasterVolume",
-        "SOUND_GetSoundByIndex",
+        "GetSoundByIndex",
         "sDrawScrollingTextBox",
         "FreeTextBox",
-        "SELECT_SetExclusionRect",
+        "SetExclusionRect",
         "CloseScrollingText",
         "CloseScrollAndInteraction",
         "UpdateCursorAnimationTimer",
         "GetHwnd",
-        "MESSAGE_UnregisterEventHandlerBatch"
+        "UnregisterEventHandlerBatch"
       ],
       "usedTypes": [
         "D2TextBoxStrc",
@@ -1961,7 +1961,7 @@
         "CloseScrollAndInteraction",
         "UpdateCursorAnimationTimer",
         "GetHwnd",
-        "MESSAGE_UnregisterEventHandlerBatch",
+        "UnregisterEventHandlerBatch",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -2115,19 +2115,19 @@
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
         "DrawMessageLogAndOverhead",
-        "VIEW_GetViewRect",
+        "GetViewRect",
         "GetCenterXY",
-        "CUNIT_IterateServerUnitsWithCallback",
-        "CUNIT_IterateMissilesWithCallback",
-        "CUNIT_IterateItemsWithCallback",
+        "IterateServerUnitsWithCallback",
+        "IterateMissilesWithCallback",
+        "IterateItemsWithCallback",
         "sUpdateScrollingText",
-        "UNITS_FindClientSideUnit",
+        "UnitGetFromId",
         "IsPlayerDead",
-        "NET_D2GS_CLIENT_Send_INT_INT",
+        "D2GSSendIntInt",
         "ClearHireListAndStopNpcSound",
         "CloseNpcInteraction",
         "GetHwnd",
-        "MESSAGE_UnregisterEventHandlerBatch",
+        "UnregisterEventHandlerBatch",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -2165,15 +2165,15 @@
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
         "ShowNpcDialog",
-        "UI_ResetInputState",
-        "SOUND_StopSound",
-        "SOUND_StopChannelGracefully",
+        "UIResetInputState",
+        "StopSound",
+        "StopChannelGracefully",
         "sFreeTextLineList",
         "FreeClientMemory",
-        "UNITS_FindClientSideUnit",
-        "NET_D2GS_CLIENT_Send_INT_INT",
+        "UnitGetFromId",
+        "D2GSSendIntInt",
         "ClearHireListAndStopNpcSound",
-        "SELECT_SetExclusionRect",
+        "SetExclusionRect",
         "ClearSelectedUnit",
         "SetAndReturnLastFont",
         "GetLocaleString",
@@ -2181,14 +2181,14 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "SOUND_DebugPrintChannels",
-        "UI_GetDialogLineCount",
-        "UNITSND_StopAllSkillSounds",
-        "GetPlayerUnit_UI",
-        "SOUND_PlaySound",
+        "DebugPrintChannels",
+        "UIGetDialogLineCount",
+        "StopAllSkillSounds",
+        "GetPlayerUnitUI",
+        "SoundPlaySound",
         "GetTickCount",
         "GetHwnd",
-        "MESSAGE_RegisterEventHandlerBatch"
+        "RegisterEventHandlerBatch"
       ],
       "usedTypes": [
         "D2TextBoxStrc",
@@ -2227,10 +2227,10 @@
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
         "ShowScrollingText",
-        "UI_ResetInputState",
-        "SOUND_StopSound",
-        "SOUND_StopChannelGracefully",
-        "SELECT_SetExclusionRect",
+        "UIResetInputState",
+        "StopSound",
+        "StopChannelGracefully",
+        "SetExclusionRect",
         "ClearSelectedUnit",
         "SetAndReturnLastFont",
         "GetLocaleString",
@@ -2240,10 +2240,10 @@
         "exit",
         "GetTickCount",
         "GetHwnd",
-        "MESSAGE_RegisterEventHandlerBatch",
-        "UI_GetDialogLineCount",
-        "GetPlayerUnit_UI",
-        "SOUND_PlaySound"
+        "RegisterEventHandlerBatch",
+        "UIGetDialogLineCount",
+        "GetPlayerUnitUI",
+        "SoundPlaySound"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -2318,7 +2318,7 @@
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
         "HandleOverheadTextPacket",
-        "UNITS_FindClientSideUnit",
+        "UnitGetFromId",
         "Free",
         "sprintf",
         "Alloc",
@@ -2408,7 +2408,7 @@
       "calledFunctions": [
         "InputTextClickHandler",
         "GetSelectedUnit",
-        "UNITS_FindClientSideUnit",
+        "UnitGetFromId",
         "SMsgBreakHandlerChain",
         "InputTextDismiss"
       ],

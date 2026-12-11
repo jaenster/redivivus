@@ -4,7 +4,7 @@
   "file": "Source/D2Client/Game/Rendering.cpp",
   "functions": [
     {
-      "name": "SetupGamma",
+      "name": "InitGamma",
       "address": "004776c0",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Client::GAME::Rendering",
       "calledFunctions": [
-        "SetupGamma",
+        "InitGamma",
         "SetGamma"
       ],
       "dh": "03942bfb",
@@ -41,7 +41,7 @@
       "dh": "918586f2"
     },
     {
-      "name": "RENDERER_Set3DFX",
+      "name": "RendererSet3DFX",
       "address": "004776f0",
       "lines": [
         {
@@ -51,12 +51,12 @@
       ],
       "namespace": "D2Client::GAME::Rendering",
       "calledFunctions": [
-        "RENDERER_Set3DFX"
+        "RendererSet3DFX"
       ],
       "dh": "b1815a5d"
     },
     {
-      "name": "RENDERER_SetOpenGL",
+      "name": "RendererSetOpenGL",
       "address": "00477700",
       "lines": [
         {
@@ -66,12 +66,12 @@
       ],
       "namespace": "D2Client::GAME::Rendering",
       "calledFunctions": [
-        "RENDERER_SetOpenGL"
+        "RendererSetOpenGL"
       ],
       "dh": "47f5a624"
     },
     {
-      "name": "RENDERER_SetMode6",
+      "name": "RendererSetMode6",
       "address": "00477710",
       "lines": [
         {
@@ -81,12 +81,12 @@
       ],
       "namespace": "D2Client::GAME::Rendering",
       "calledFunctions": [
-        "RENDERER_SetMode6"
+        "RendererSetMode6"
       ],
       "dh": "5250cd32"
     },
     {
-      "name": "RENDERER_SetMode7",
+      "name": "RendererSetMode7",
       "address": "00477720",
       "lines": [
         {
@@ -96,7 +96,7 @@
       ],
       "namespace": "D2Client::GAME::Rendering",
       "calledFunctions": [
-        "RENDERER_SetMode7"
+        "RendererSetMode7"
       ],
       "dh": "0472e357"
     },
@@ -116,7 +116,7 @@
       "dh": "86febc80"
     },
     {
-      "name": "RENDERING_GetCurrentEngineIndex",
+      "name": "GetCurrentEngineIndex",
       "address": "00477740",
       "lines": [
         {
@@ -126,7 +126,7 @@
       ],
       "namespace": "D2Client::GAME::Rendering",
       "calledFunctions": [
-        "RENDERING_GetCurrentEngineIndex"
+        "GetCurrentEngineIndex"
       ],
       "dh": "377fd0c3"
     },
@@ -173,7 +173,7 @@
       "dh": "724c8a73"
     },
     {
-      "name": "DRAW_UI_FPSStats",
+      "name": "DrawUIFPSStats",
       "address": "00477980",
       "lines": [
         {
@@ -183,22 +183,22 @@
       ],
       "namespace": "D2Client::GAME::Rendering",
       "calledFunctions": [
-        "DRAW_UI_FPSStats",
+        "DrawUIFPSStats",
         "GetTickCount",
         "GetFPSSkip",
         "DrawString",
         "GetPing",
         "GetRendererMode",
         "sprintf",
-        "GFX_GetGfxMemory",
-        "GFX_GetCofCacheMemLimit",
-        "GFX_GetCofCacheMemUsage",
+        "GetGfxMemory",
+        "GetCofCacheMemLimit",
+        "GetCofCacheMemUsage",
         "GetCacheSize",
         "GetMemUsage",
         "GetAsyncFileCountReturnZero2",
         "CelDataCacheGetMemLimit",
         "CelDataCacheGetMemUsage",
-        "SOUNDHDR_Nop",
+        "Unknown1",
         "DrawRenderStats"
       ],
       "usedTypes": [
@@ -227,7 +227,7 @@
       "dh": "513b332b"
     },
     {
-      "name": "STATLIST_ResetIfNotUpdating",
+      "name": "StatListResetIfNotUpdating",
       "address": "00477c60",
       "lines": [
         {
@@ -237,7 +237,7 @@
       ],
       "namespace": "D2Client::GAME::Rendering",
       "calledFunctions": [
-        "STATLIST_ResetIfNotUpdating",
+        "StatListResetIfNotUpdating",
         "ResetStats"
       ],
       "dh": "d27bbd4b"

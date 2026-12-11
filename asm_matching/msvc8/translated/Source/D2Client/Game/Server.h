@@ -20,7 +20,7 @@ namespace D2Client { namespace GAME { namespace Server {
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
 // Main cooperative game loop thread for single-player/LAN/Open Battle.net. Checks EnteringGame/ExitingGame flags under lock, ticks all active games via QSERVER_TickAllGames at 25 FPS, dispatches incoming packets, and handles cleanup. When ExitingGame set, shuts down all games and deletes critical section. Sleeps 10ms between ticks if games active, 30ms if idle.
-DWORD __stdcall QSERVER_CooperativeThreadMain(void * lpThreadParam);
+DWORD __stdcall QServerCooperativeThreadMain(void * lpThreadParam);
 #endif // D2_MODULE_D2Client
 
 }}} // namespace D2Client::GAME::Server

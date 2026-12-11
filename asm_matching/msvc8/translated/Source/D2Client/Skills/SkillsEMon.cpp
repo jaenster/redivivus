@@ -32,9 +32,9 @@ typedef int (__fastcall *fpMissileSrvDoFuncData)(D2UnitStrc * pUnit, void * pCon
 
 namespace D2Client { namespace SKILLS { namespace SkillsEMon {
 
-// Enhanced-monster skill client do-func: creates a client missile that travels perpendicular to the direction of the primary missile. Resolves missile type via SKILLSASS_GetCltMissileByAuraLevel, computes direction delta from caster to target, creates the missile, then rotates the direction 90 degrees (swaps/negates X/Y) by setting TargetX/TargetY on the missile unit.
+// Enhanced-monster skill client do-func: creates a client missile that travels perpendicular to the direction of the primary missile. Resolves missile type via GetCltMissileByAuraLevel, computes direction delta from caster to target, creates the missile, then rotates the direction 90 degrees (swaps/negates X/Y) by setting TargetX/TargetY on the missile unit.
 // 1.14d mac: 0008a5e3
-BOOL __fastcall Skills_CltDoFunc_EMon_PerpendicularMissile(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall CltDoFuncEMonPerpendicularMissile(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillArgStrc sSkillArg;
     int nTargetY;
     int nTargetX;
@@ -43,7 +43,7 @@ BOOL __fastcall Skills_CltDoFunc_EMon_PerpendicularMissile(D2UnitStrc * pUnit, e
       return 0;
     }
 
-    eMissilesId eMissileCandidate = SkillsAss::SKILLSASS_GetCltMissileByAuraLevel(pUnit, eSkill);
+    eMissilesId eMissileCandidate = SkillsAss::GetCltMissileByAuraLevel(pUnit, eSkill);
     if (!((int)eMissileCandidate >= 0 && (int)eMissileCandidate < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize)) {
       return 0;
     }
@@ -67,7 +67,7 @@ BOOL __fastcall Skills_CltDoFunc_EMon_PerpendicularMissile(D2UnitStrc * pUnit, e
     sSkillArg.nUnitX = nTargetX - nUnitPosX;
     nUnitPosX = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
     sSkillArg.nUnitY = nTargetY - nUnitPosX;
-    D2UnitStrc* pMissile = UNIT::Missile::MakeMissile(&sSkillArg);
+    D2UnitStrc* pMissile = UNIT::Missile::CreateMissile(&sSkillArg);
     if (pMissile) {
       D2Common::Units::Missile::SetTargetX(pMissile, -sSkillArg.nUnitY);
       D2Common::Units::Missile::SetTargetY(pMissile, sSkillArg.nUnitX);
@@ -79,9 +79,9 @@ BOOL __fastcall Skills_CltDoFunc_EMon_PerpendicularMissile(D2UnitStrc * pUnit, e
 
 // Client skill CltDoFunc: spawns a falling/arcing missile with a Z-axis trajectory for an EMon (enemy/missile) skill. Validates eSkill and the skill's cltmissilea/cltmissileb missile ids, faces and aims at the confirmed target (or the cast coordinates), then builds a D2SkillArgStrc and creates the missile via MakeMissile. Computes initial Z (from cltcalc[0] + particle pos), per-frame Z step and anim speed from cltcalc[1]+missile Param2/AnimLen, randomly picks missile a/b via the unit seed, applies a randomized velocity offset from gnSkillEMonFallingMissileZ, and sets the missile's particle position/offset vectors. Returns TRUE on spawn, FALSE otherwise.
 // 1.14d mac: 0008a750
-BOOL __fastcall Skills_CltDoFunc_EMon_FallingMissileWithZ(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall CltDoFuncEMonFallingMissileWithZ(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     // Static local variables (originally global data)
-    static uint32_t gnSkillEMonFallingMissileZ[6] = { 0xfffffffe, 0xffffffff, 0x0, 0x1, 0x2, 0x0 }; D2_STATIC_GUARD(gnSkillEMonFallingMissileZ, "D2Client::SKILLS::SkillsEMon::Skills_CltDoFunc_EMon_FallingMissileWithZ::gnSkillEMonFallingMissileZ");
+    static uint32_t gnSkillEMonFallingMissileZ[6] = { 0xfffffffe, 0xffffffff, 0x0, 0x1, 0x2, 0x0 }; D2_STATIC_GUARD(gnSkillEMonFallingMissileZ, "D2Client::SKILLS::SkillsEMon::CltDoFuncEMonFallingMissileWithZ::gnSkillEMonFallingMissileZ");
 
     D2SkillArgStrc sSkillArg;
     D2SkillsTxt* pSkillsTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
@@ -117,7 +117,7 @@ BOOL __fastcall Skills_CltDoFunc_EMon_FallingMissileWithZ(D2UnitStrc * pUnit, eD
           sSkillArg.nSkillLevel = nSkillLvl;
           sSkillArg.nUnitX = nTargetX;
           sSkillArg.nUnitY = nTargetY;
-          int32_t nPosZ = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->cltcalc[0], eSkill, nSkillLvl) + (int32_t)Engine::Particle::PARTICLE_GetPosZShifted(pUnit);
+          int32_t nPosZ = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->cltcalc[0], eSkill, nSkillLvl) + (int32_t)Engine::Particle::GetPosZShifted(pUnit);
           int32_t nFrames = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->cltcalc[1], eSkill, nSkillLvl) + pMissileTxt->Param2;
           int32_t nAnimSpeed = pMissileTxt->AnimLen << 8;
           int32_t nZStep = -2 * nPosZ;
@@ -133,14 +133,14 @@ BOOL __fastcall Skills_CltDoFunc_EMon_FallingMissileWithZ(D2UnitStrc * pUnit, eD
           }
 
           sSkillArg.nVelocityOverride = pMissileTxt->Vel + gnSkillEMonFallingMissileZ[D2_SeedRoll(pSeed) % 5];
-          D2UnitStrc* pMissile = UNIT::Missile::MakeMissile(&sSkillArg);
+          D2UnitStrc* pMissile = UNIT::Missile::CreateMissile(&sSkillArg);
           if (pMissile) {
             D2Common::PATH::DynamicPath::OverwriteDistanceAndMaxDistance(pMissile->pPath.pDynamicPath, (uint8_t)nFrames);
             D2Common::Units::SetAnimationSpeed(pMissile, nAnimSpeed);
             D2Common::Units::Missile::SetTotalFrames(pMissile, nFrames);
             D2Common::Units::Missile::SetCurrentFrame(pMissile, nFrames);
             Engine::Particle::SetPosVectorShifted(pMissile, 0, 0, nPosZ);
-            Engine::Particle::PARTICLE_UpdatePosition(pMissile);
+            Engine::Particle::UpdatePosition(pMissile);
             Engine::Particle::SetOffsetVector(pMissile, 0, 0, nZStep, 1);
           }
 
@@ -154,13 +154,13 @@ BOOL __fastcall Skills_CltDoFunc_EMon_FallingMissileWithZ(D2UnitStrc * pUnit, eD
 
 // Client DoFunc for EMon skills that fire a missile at the owner's coordinates with a Z-axis arc. Resolves missile ID via aura level, creates the missile at owner coords, then sets its initial Z position (cltcalc[1] + particle Z offset) and a per-frame Z decrement so the projectile arcs down over its flight. Returns TRUE on success.
 // 1.14d mac: 0008ab5f
-BOOL __fastcall Skills_CltDoFunc_EMon_MissileAtOwnerWithZ(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall CltDoFuncEMonMissileAtOwnerWithZ(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillsTxt* pSkillsTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
     if (!pSkillsTxt) {
       return 0;
     }
 
-    int32_t nMissile = SkillsAss::SKILLSASS_GetCltMissileByAuraLevel(pUnit, eSkill);
+    int32_t nMissile = SkillsAss::GetCltMissileByAuraLevel(pUnit, eSkill);
     if (nMissile < 0 || nMissile >= D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
       return 0;
     }
@@ -175,33 +175,33 @@ BOOL __fastcall Skills_CltDoFunc_EMon_MissileAtOwnerWithZ(D2UnitStrc * pUnit, eD
       pUnit->eUnitFlags |= UNITFLAG_SKSRVDOFUNC;
     }
 
-    D2UnitStrc* pMissile = UNIT::Missile::MISSILE_CreateAtOwnerCoords(pUnit, (eMissilesId)nMissile, eSkill, nSkillLvl);
+    D2UnitStrc* pMissile = UNIT::Missile::CreateAtOwnerCoords(pUnit, (eMissilesId)nMissile, eSkill, nSkillLvl);
     if (!pMissile) {
       return 0;
     }
 
     int32_t nTotalFrames = D2Common::Units::Missile::GetTotalFrames(pMissile);
-    int32_t nPosZ = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->cltcalc[1], eSkill, nSkillLvl) + (int32_t)Engine::Particle::PARTICLE_GetPosZShifted(pUnit);
+    int32_t nPosZ = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->cltcalc[1], eSkill, nSkillLvl) + (int32_t)Engine::Particle::GetPosZShifted(pUnit);
     int32_t nZStep = nTotalFrames ? -(nPosZ / nTotalFrames) : -(nPosZ / 2);
     Engine::Particle::SetPosVectorShifted(pMissile, 0, 0, nPosZ);
     Engine::Particle::SetOffsetVector(pMissile, 0, 0, nZStep, 1);
-    Engine::Particle::PARTICLE_UpdatePosition(pMissile);
+    Engine::Particle::UpdatePosition(pMissile);
     return 1;
 }
 
 // 1.14d mac: 0008acdd
-BOOL __fastcall Skills_CltStFunc_CastBaalTauntMissile(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall CltStFuncCastBaalTauntMissile(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillsTxt* pSkillsTxtBase = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxtBase) {
       return 0;
     }
 
-    eMissilesId nMissileId = SkillsAss::SKILLSASS_GetCltMissileByAuraLevel(pUnit, eSkill);
+    eMissilesId nMissileId = SkillsAss::GetCltMissileByAuraLevel(pUnit, eSkill);
     if ((int)nMissileId >= 0 && (int)nMissileId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
       int16_t nSoundId;
       nSoundId = pSkillsTxtBase->prgsound;
       if (nSoundId > 0) {
-        Sound::SOUND_PlaySound((int)nSoundId, nullptr, 0, 0, 0);
+        Sound::SoundPlaySound((int)nSoundId, nullptr, 0, 0, 0);
       }
 
       Skills::CastAttackWithDistanceCheck(pUnit, MISSILE_BaalTauntControl, eSkill, nSkillLvl);
@@ -213,7 +213,7 @@ BOOL __fastcall Skills_CltStFunc_CastBaalTauntMissile(D2UnitStrc * pUnit, eD2Ski
 
 // Client StFunc that casts a missile displaced by the monster's upgrade-skill screen offset. Reads the caster's monster offset (X/Y) via GetUpgradeSkillsAndCount, converts map coords to screen, then positions the missile's particle vector and step-offset so it appears to originate from the offset origin. Uses cltcalc[0] for Z. Returns TRUE if missile was created.
 // 1.14d mac: 0008ada8
-BOOL __fastcall Skills_CltStFunc_CastMissileWithPositionOffset(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall CltStFuncCastMissileWithPositionOffset(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     int32_t nZCalc;
     int nMissileRange;
     uint32_t nBaseScreenOffX;
@@ -229,7 +229,7 @@ BOOL __fastcall Skills_CltStFunc_CastMissileWithPositionOffset(D2UnitStrc * pUni
     }
 
     D2UnitStrc* pCasterUnit = pUnit;
-    eMissilesId neMissilesId = SkillsAss::SKILLSASS_GetCltMissileByAuraLevel(pUnit, eSkill);
+    eMissilesId neMissilesId = SkillsAss::GetCltMissileByAuraLevel(pUnit, eSkill);
     if ((int)neMissilesId >= 0 && (int)neMissilesId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
       D2UnitStrc* pMissile;
       pMissileTxtBase = D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + neMissilesId;
@@ -263,7 +263,7 @@ BOOL __fastcall Skills_CltStFunc_CastMissileWithPositionOffset(D2UnitStrc * pUni
       D2Common::Drlg::Transform::CoordsMapToScreen((int32_t*)&nBaseScreenOffX, (int32_t*)&nBaseScreenOffY);
       Engine::Particle::SetPosVectorShifted(pMissile, nScreenOffX, nScreenOffY, nZCalc * nMissileRange);
       Engine::Particle::SetOffsetVector(pMissile, nBaseScreenOffX, nBaseScreenOffY, -nZCalc, 1);
-      Engine::Particle::PARTICLE_UpdatePosition(pMissile);
+      Engine::Particle::UpdatePosition(pMissile);
       return 1;
     }
 
@@ -271,7 +271,7 @@ BOOL __fastcall Skills_CltStFunc_CastMissileWithPositionOffset(D2UnitStrc * pUni
 }
 
 // 1.14d mac: 0008af7d
-BOOL __fastcall Skills_CltStFunc_SpawnCltMissileAtSelf(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall CltStFuncSpawnCltMissileAtSelf(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxt) {
       return 0;
@@ -286,7 +286,7 @@ BOOL __fastcall Skills_CltStFunc_SpawnCltMissileAtSelf(D2UnitStrc * pUnit, eD2Sk
 }
 
 // 1.14d mac: 0008b06d
-BOOL __fastcall Skills_CltDoFunc_EMon_CastAttackMissileB(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall CltDoFuncEMonCastAttackMissileB(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxt) {
       return 0;
@@ -303,7 +303,7 @@ BOOL __fastcall Skills_CltDoFunc_EMon_CastAttackMissileB(D2UnitStrc * pUnit, eD2
 }
 
 // 1.14d mac: 0008b160
-BOOL __fastcall Skills_CltDoFunc_EMon_OffsetParticleMissile(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall CltDoFuncEMonOffsetParticleMissile(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2UnitStrc* pTargetUnit;
     int32_t nSpriteOffsetX;
     int nSpriteOffsetY;
@@ -323,7 +323,7 @@ BOOL __fastcall Skills_CltDoFunc_EMon_OffsetParticleMissile(D2UnitStrc * pUnit, 
       pTargetUnit = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
       if (pTargetUnit) {
         Engine::Particle::AllocParticle(pMissile);
-        Engine::Gfx::GFX_GetUnitSpriteOffset(pTargetUnit, 0xe, &nSpriteOffsetX, &nSpriteOffsetY);
+        Engine::Gfx::GetUnitSpriteOffset(pTargetUnit, 0xe, &nSpriteOffsetX, &nSpriteOffsetY);
         Engine::Particle::SetPosVectorShifted(pMissile, nSpriteOffsetX, 0, -nSpriteOffsetY);
       }
 
@@ -333,11 +333,11 @@ BOOL __fastcall Skills_CltDoFunc_EMon_OffsetParticleMissile(D2UnitStrc * pUnit, 
     return 1;
 }
 
-// Client-side visual effect for revive skills: spawns nParam2 decorative missiles around the caster unit using a circular offset table (gnSkillGfxReviveTableOffset1/2, 8 entries). Each missile uses SKILLSMON_SetMissilePathLinear as its path function. No damage or server interaction; purely cosmetic revive ring effect.
-static int __stdcall SKILLSEMON_CltSetReviveGfx(eMissilesId eMissileId, eD2Skills eSkill, int32_t nSkillLevel, D2UnitStrc * pUnit, int32_t nMissileCount) {
+// Client-side visual effect for revive skills: spawns nParam2 decorative missiles around the caster unit using a circular offset table (gnSkillGfxReviveTableOffset1/2, 8 entries). Each missile uses SetMissilePathLinear as its path function. No damage or server interaction; purely cosmetic revive ring effect.
+static int __stdcall sCltSetReviveGfx(eMissilesId eMissileId, eD2Skills eSkill, int32_t nSkillLevel, D2UnitStrc * pUnit, int32_t nMissileCount) {
     // Static local variables (originally global data)
-    static int gnSkillGfxReviveTableOffset2[8] = { 0x0, 0x0, 0x1, -0x1, 0x1, -0x1, -0x1, 0x1 }; D2_STATIC_GUARD(gnSkillGfxReviveTableOffset2, "D2Client::SKILLS::SkillsEMon::SKILLSEMON_CltSetReviveGfx::gnSkillGfxReviveTableOffset2");
-    static int gnSkillGfxReviveTableOffset1[8] = { 0x1, -0x1, 0x0, 0x0, 0x1, -0x1, 0x1, -0x1 }; D2_STATIC_GUARD(gnSkillGfxReviveTableOffset1, "D2Client::SKILLS::SkillsEMon::SKILLSEMON_CltSetReviveGfx::gnSkillGfxReviveTableOffset1");
+    static int gnSkillGfxReviveTableOffset2[8] = { 0x0, 0x0, 0x1, -0x1, 0x1, -0x1, -0x1, 0x1 }; D2_STATIC_GUARD(gnSkillGfxReviveTableOffset2, "D2Client::SKILLS::SkillsEMon::sCltSetReviveGfx::gnSkillGfxReviveTableOffset2");
+    static int gnSkillGfxReviveTableOffset1[8] = { 0x1, -0x1, 0x0, 0x0, 0x1, -0x1, 0x1, -0x1 }; D2_STATIC_GUARD(gnSkillGfxReviveTableOffset1, "D2Client::SKILLS::SkillsEMon::sCltSetReviveGfx::gnSkillGfxReviveTableOffset1");
 
     D2SkillArgStrc sSkillArg;
     memset(&sSkillArg, 0, sizeof(sSkillArg));
@@ -346,7 +346,7 @@ static int __stdcall SKILLSEMON_CltSetReviveGfx(eMissilesId eMissileId, eD2Skill
     sSkillArg.nFlags = 3;
     sSkillArg.pOwner = pUnit;
     sSkillArg.nMissileTxtNo = eMissileId;
-    sSkillArg.fpFunction = SkillsMon::SKILLSMON_SetMissilePathLinear;
+    sSkillArg.fpFunction = SkillsMon::SetMissilePathLinear;
     BOOL bGotCoords = Skills::GetCooordinates(pUnit, &sSkillArg.nX, &sSkillArg.nY);
     if (!bGotCoords) {
       return 0;
@@ -361,7 +361,7 @@ static int __stdcall SKILLSEMON_CltSetReviveGfx(eMissilesId eMissileId, eD2Skill
       sSkillArg.nUnitX = gnSkillGfxReviveTableOffset2[nReviveCount & 7];
       sSkillArg.nUnitY = gnSkillGfxReviveTableOffset1[nReviveCount & 7];
       sSkillArg.nFunctionParam = nReviveCount;
-      UNIT::Missile::MakeMissile(&sSkillArg);
+      UNIT::Missile::CreateMissile(&sSkillArg);
       nReviveCount++;
     } while ((int)nReviveCount < nMissileCount);
 
@@ -370,7 +370,7 @@ static int __stdcall SKILLSEMON_CltSetReviveGfx(eMissilesId eMissileId, eD2Skill
 
 // Client-side helper: creates a missile at the unit's current map position (reads X/Y from static or dynamic path), inherits the unit's facing direction, and clears the path's 0x40 flag. If nParam is non-zero, marks the missile dead immediately (used for visual-only effects). Returns TRUE on success.
 // 1.14d mac: 0008b3c1
-static BOOL __stdcall SKILLSEMON_CltCreateMissileAtUnit(eMissilesId neMissilesId, eD2Skills eSkill, int32_t nSkillLevel, int32_t bSetDead, D2UnitStrc * pUnit) {
+static BOOL __stdcall sCltCreateMissileAtUnit(eMissilesId neMissilesId, eD2Skills eSkill, int32_t nSkillLevel, int32_t bSetDead, D2UnitStrc * pUnit) {
     int nY;
     int nX;
     eD2UnitType eUnitType = UnitGetType(pUnit);
@@ -408,7 +408,7 @@ static BOOL __stdcall SKILLSEMON_CltCreateMissileAtUnit(eMissilesId neMissilesId
 }
 
 // 1.14d mac: 0008b23e
-BOOL __fastcall Skills_CltStFunc_SetSrvDoFlagAndReviveGfx(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall CltStFuncSetSrvDoFlagAndReviveGfx(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxt) {
       return 0;
@@ -419,21 +419,21 @@ BOOL __fastcall Skills_CltStFunc_SetSrvDoFlagAndReviveGfx(D2UnitStrc * pUnit, eD
 
     eMissilesId nMissileId = (eMissilesId)pSkillsTxt->cltmissile[1];
     if ((int)nMissileId >= 0 && (int)nMissileId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
-      SKILLSEMON_CltCreateMissileAtUnit(nMissileId, eSkill, nSkillLvl, 0, pUnit);
+      sCltCreateMissileAtUnit(nMissileId, eSkill, nSkillLvl, 0, pUnit);
     }
 
     eMissilesId eMissileBId = (eMissilesId)pSkillsTxt->cltmissile[2];
     if ((int)eMissileBId >= 0 && (int)eMissileBId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
       int32_t nCalcA;
       nCalcA = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->cltcalc[0], eSkill, nSkillLvl);
-      SKILLSEMON_CltSetReviveGfx(eMissileBId, eSkill, nSkillLvl, pUnit, nCalcA);
+      sCltSetReviveGfx(eMissileBId, eSkill, nSkillLvl, pUnit, nCalcA);
     }
 
     return 1;
 }
 
 // 1.14d mac: 0008b48c
-BOOL __fastcall Skills_CltDoFunc_EMon_ScreenShake(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall CltDoFuncEMonScreenShake(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     int nDuration = !pSkillsTxt ? 0 : pSkillsTxt->Param[0];
     pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
@@ -448,7 +448,7 @@ BOOL __fastcall Skills_CltDoFunc_EMon_ScreenShake(D2UnitStrc * pUnit, eD2Skills 
 
 // Client-side enchant/event-monster skill DoFunc that spawns a delayed chain of missiles along the line from the caster to its target coordinates. Validates the skill and its cltmissileb missile record, gets the target coords (GetCooordinates) and line distance, then steps along the line at Param1 spacing casting cltmissileb missiles (CastAttack), each given an increasing total/current-frame delay (Param2 step) and set NODRAW so they activate sequentially. Finally fires the primary cltmissilea missile (CastAttackWithDistanceCheck), offsetting its activation frame by the accumulated chain delay so it lands after the line. Returns TRUE on success.
 // 1.14d mac: 0008b5ae
-BOOL __fastcall Skills_CltDoFunc_EMon_DelayedLineMissileChain(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall CltDoFuncEMonDelayedLineMissileChain(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillsTxt* pSkillsTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
     if (!pSkillsTxt) {
       return 0;
@@ -517,7 +517,7 @@ BOOL __fastcall Skills_CltDoFunc_EMon_DelayedLineMissileChain(D2UnitStrc * pUnit
 }
 
 // 1.14d mac: 0008b943
-BOOL __fastcall Skills_CltStFunc_SetTimedDurationAndInfernoState(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall CltStFuncSetTimedDurationAndInfernoState(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillsTxt* pSkillsTxtBase = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxtBase) {
       return 0;
@@ -543,9 +543,9 @@ BOOL __fastcall Skills_CltStFunc_SetTimedDurationAndInfernoState(D2UnitStrc * pU
     return 1;
 }
 
-// Client DoFunc for EMon Inferno-style skills with Z elevation. Checks the skill's Param1 against the current game entry index to decide whether to clear the STATE_inferno state or create an inferno missile via SKILLSSOR_CltCreateInfernoMissile. If created, sets particle Z from cltcalc[0] and enables reverse direction. Clears UNITFLAG_SKSRVDOFUNC on success.
+// Client DoFunc for EMon Inferno-style skills with Z elevation. Checks the skill's Param1 against the current game entry index to decide whether to clear the STATE_inferno state or create an inferno missile via CltCreateInfernoMissile. If created, sets particle Z from cltcalc[0] and enables reverse direction. Clears UNITFLAG_SKSRVDOFUNC on success.
 // 1.14d mac: 0008ba20
-BOOL __fastcall Skills_CltDoFunc_EMon_InfernoWithZ(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall CltDoFuncEMonInfernoWithZ(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
       return 0;
@@ -561,14 +561,14 @@ BOOL __fastcall Skills_CltDoFunc_EMon_InfernoWithZ(D2UnitStrc * pUnit, eD2Skills
       return 0;
     }
 
-    D2UnitStrc* pInfernoMissile = SkillsSor::SKILLSSOR_CltCreateInfernoMissile(pUnit, eSkill, nSkillLvl);
+    D2UnitStrc* pInfernoMissile = SkillsSor::CltCreateInfernoMissile(pUnit, eSkill, nSkillLvl);
     if (!pInfernoMissile) {
       return 0;
     }
 
     Engine::Particle::AllocParticle(pInfernoMissile);
     Engine::Particle::SetPosVectorShifted(pInfernoMissile, 0, 0, D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->cltcalc[0], eSkill, nSkillLvl));
-    Engine::Particle::PARTICLE_SetReverseDirection(pInfernoMissile, 1);
+    Engine::Particle::SetReverseDirection(pInfernoMissile, 1);
     if (pUnit) {
       pUnit->eUnitFlags &= ~UNITFLAG_SKSRVDOFUNC;
     }
@@ -578,7 +578,7 @@ BOOL __fastcall Skills_CltDoFunc_EMon_InfernoWithZ(D2UnitStrc * pUnit, eD2Skills
 
 // Client StFunc: reads the confirmed target unit's map X/Y position and stores them into the current skill's Param1/Param2. Used by EMon skills so subsequent DoFunc calls can fire missiles at the remembered target coordinates rather than the live target position.
 // 1.14d mac: 0008bb4d
-BOOL __fastcall Skills_CltStFunc_SetParamsFromTargetPositionEMon(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall CltStFuncSetParamsFromTargetPositionEMon(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     int nPosX;
     D2SkillStrc* pSkill = D2Common::Units::GetCurrentSkill(pUnit);
     if (!pSkill) {
@@ -614,9 +614,9 @@ BOOL __fastcall Skills_CltStFunc_SetParamsFromTargetPositionEMon(D2UnitStrc * pU
     return 1;
 }
 
-// Client DoFunc that fires the skill's cltmissilea (and optionally cltmissileb) at the map coordinates stored in skill Param1/Param2 (set by Skills_CltStFunc_SetParamsFromTargetPositionEMon). Plays prgsound on the primary missile. Returns TRUE if at least the primary missile was created.
+// Client DoFunc that fires the skill's cltmissilea (and optionally cltmissileb) at the map coordinates stored in skill Param1/Param2 (set by CltStFuncSetParamsFromTargetPositionEMon). Plays prgsound on the primary missile. Returns TRUE if at least the primary missile was created.
 // 1.14d mac: 0008bbf2
-BOOL __fastcall Skills_CltDoFunc_EMon_MissileAtParam(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall CltDoFuncEMonMissileAtParam(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
       return 0;
@@ -641,7 +641,7 @@ BOOL __fastcall Skills_CltDoFunc_EMon_MissileAtParam(D2UnitStrc * pUnit, eD2Skil
         return 0;
       }
       if (pSkillTxt->prgsound > 0) {
-        Sound::SOUND_PlaySound((int)pSkillTxt->prgsound, pMissile, 0, 0, 0);
+        Sound::SoundPlaySound((int)pSkillTxt->prgsound, pMissile, 0, 0, 0);
       }
     }
 
@@ -656,7 +656,7 @@ BOOL __fastcall Skills_CltDoFunc_EMon_MissileAtParam(D2UnitStrc * pUnit, eD2Skil
 using ::D2Common::Units::GetClassIdInline;
 
 // 1.14d mac: 0008bd4e
-BOOL __fastcall Skills_CltStFunc_CheckReviveCorpseSetParams(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall CltStFuncCheckReviveCorpseSetParams(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillStrc* pSkill = D2Common::Units::GetCurrentSkill(pUnit);
     if (!pSkill) {
       return 0;
@@ -682,7 +682,7 @@ BOOL __fastcall Skills_CltStFunc_CheckReviveCorpseSetParams(D2UnitStrc * pUnit, 
 }
 
 // 1.14d mac: 0008be1a
-BOOL __fastcall Skills_CltDoFunc_EMon_MissileAtParamSP1(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall CltDoFuncEMonMissileAtParamSP1(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
       return 0;
@@ -710,8 +710,8 @@ BOOL __fastcall Skills_CltDoFunc_EMon_MissileAtParamSP1(D2UnitStrc * pUnit, eD2S
 }
 
 // 1.14d mac: 0008bf07
-BOOL __fastcall Skills_CltDoFunc_EMon_HomingToOwner(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2UnitStrc* pOwnerUnit = UNIT::CUnit::MISSILE_GetOwnerUnit(pUnit);
+BOOL __fastcall CltDoFuncEMonHomingToOwner(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+    D2UnitStrc* pOwnerUnit = UNIT::CUnit::MissileGetOwnerUnit(pUnit);
     if (!pOwnerUnit) {
       return 0;
     }
@@ -727,7 +727,7 @@ namespace D2Client {
 using ::D2Common::Units::GetClassIdInline;
 
 // 1.14d mac: 0008c2b8
-int __fastcall SKILLSCLT_CheckSkillIsValid(D2UnitStrc * pUnit, ::SGAMEDATA * pGame) {
+int __fastcall SkillsCltCheckSkillIsValid(D2UnitStrc * pUnit, ::SGAMEDATA * pGame) {
     if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) != UNIT_MISSILE) {
       return 0;
     }
@@ -739,10 +739,10 @@ int __fastcall SKILLSCLT_CheckSkillIsValid(D2UnitStrc * pUnit, ::SGAMEDATA * pGa
 
 namespace D2Client { namespace SKILLS { namespace SkillsEMon {
 
-// Client-side do-function for the Evil Monster vine-attack skill. Ensures the monster has a SKILL_VineAttack skill entry (creating it if absent), then increments the hit-count param. In Neutral anim mode fires a collision-based hit (MISSILE_ClientHitExplode) when range or hit-count threshold is reached, then selects missile type cltmissiled; in Walk mode picks randomly between cltmissilec variants. Spawns the chosen missile via SKILLSEMON_CltCreateMissileAtUnit when the fire condition is met, resetting params.
+// Client-side do-function for the Evil Monster vine-attack skill. Ensures the monster has a SKILL_VineAttack skill entry (creating it if absent), then increments the hit-count param. In Neutral anim mode fires a collision-based hit (ClientHitExplode) when range or hit-count threshold is reached, then selects missile type cltmissiled; in Walk mode picks randomly between cltmissilec variants. Spawns the chosen missile via sCltCreateMissileAtUnit when the fire condition is met, resetting params.
 // @sourcefile .\SKILLS\SkillsEMon.cpp
 // 1.14d mac: 0008bf38
-BOOL __fastcall Skills_CltDoFunc_EMon_VineAttack(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall CltDoFuncEMonVineAttack(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) != UNIT_MONSTER) {
       return 0;
     }
@@ -787,9 +787,9 @@ BOOL __fastcall Skills_CltDoFunc_EMon_VineAttack(D2UnitStrc * pUnit, eD2Skills e
     switch (pUnit->eAnimMode.eMonsterMode) {
       case eD2MonsterAnimMode_ns::Neutral:
         if (bFire) {
-          D2UnitStrc* pHitUnit = D2Common::Collision::CallCollisionFunc(D2Common::Units::UnitGetRoom(pUnit), D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), (fpMissileSrvDoFuncData)SKILLSCLT_CheckSkillIsValid, nullptr, 1);
+          D2UnitStrc* pHitUnit = D2Common::Collision::CallCollisionFunc(D2Common::Units::UnitGetRoom(pUnit), D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), (fpMissileSrvDoFuncData)SkillsCltCheckSkillIsValid, nullptr, 1);
           if (pHitUnit) {
-            UNIT::Missile::MISSILE_ClientHitExplode(pHitUnit, nullptr, 0);
+            UNIT::Missile::ClientHitExplode(pHitUnit, nullptr, 0);
           }
         }
 
@@ -811,14 +811,14 @@ BOOL __fastcall Skills_CltDoFunc_EMon_VineAttack(D2UnitStrc * pUnit, eD2Skills e
       D2Common::Skills::SetParam1(pVineSkill, 0);
       D2Common::Skills::SetParam2(pVineSkill, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit));
       D2Common::Skills::SetParam3(pVineSkill, D2Common::Units::GetYPosFromDynamicPathUnit(pUnit));
-      SKILLSEMON_CltCreateMissileAtUnit((eMissilesId)nMissileId, eVineSkillId, nSkillLvl, 1, pUnit);
+      sCltCreateMissileAtUnit((eMissilesId)nMissileId, eVineSkillId, nSkillLvl, 1, pUnit);
     }
 
     return 1;
 }
 
 // 1.14d mac: 0008c2da
-BOOL __fastcall Skills_CltDoFunc_EMon_BloodAndMissileB(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall CltDoFuncEMonBloodAndMissileB(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillArgStrc sSkillArg;
     D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
@@ -833,20 +833,20 @@ BOOL __fastcall Skills_CltDoFunc_EMon_BloodAndMissileB(D2UnitStrc * pUnit, eD2Sk
       return 0;
     }
 
-    UNIT::Monster::MONSTER_SpawnBloodParticles(pOwnerUnit, 3, 0);
+    UNIT::Monster::SpawnBloodParticles(pOwnerUnit, 3, 0);
     memset(&sSkillArg, 0, sizeof(sSkillArg));
     sSkillArg.nMissileTxtNo = (eMissilesId)pSkillTxt->cltmissile[2];
     sSkillArg.eSkillNo = eSkill;
     sSkillArg.nSkillLevel = nSkillLvl;
     sSkillArg.pOwner = pOwnerUnit;
     sSkillArg.pMissile = pOwnerUnit;
-    UNIT::Missile::MakeMissile(&sSkillArg);
+    UNIT::Missile::CreateMissile(&sSkillArg);
     return 1;
 }
 
-// Client-side skill effect for extra-monster wall/row missile skills (e.g. Inferno Wall). Resolves the aura-level missile via SKILLSASS_GetCltMissileByAuraLevel, computes a perpendicular unit vector from caster to target, then spawns nRowMissileCount missiles evenly distributed along that perpendicular line. Sets inferno frame count on each missile. Checks for STATE_inferno on the caster after spawning and applies a sequence frame override (frame 8) if active.
+// Client-side skill effect for extra-monster wall/row missile skills (e.g. Inferno Wall). Resolves the aura-level missile via GetCltMissileByAuraLevel, computes a perpendicular unit vector from caster to target, then spawns nRowMissileCount missiles evenly distributed along that perpendicular line. Sets inferno frame count on each missile. Checks for STATE_inferno on the caster after spawning and applies a sequence frame override (frame 8) if active.
 // 1.14d mac: 0008c3aa
-BOOL __fastcall Skills_CltDoFunc_EMon_WallMissileRow(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall CltDoFuncEMonWallMissileRow(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     BOOL bGotCoords;
     int32_t nRowMissileCount;
     D2UnitStrc* pMissile;
@@ -861,7 +861,7 @@ BOOL __fastcall Skills_CltDoFunc_EMon_WallMissileRow(D2UnitStrc * pUnit, eD2Skil
     pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (pSkillTxt) {
       eMissilesId eMissileId;
-      eMissileId = SkillsAss::SKILLSASS_GetCltMissileByAuraLevel(pUnit, eSkill);
+      eMissileId = SkillsAss::GetCltMissileByAuraLevel(pUnit, eSkill);
       if ((int)eMissileId >= 0 && (int)eMissileId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
         bGotCoords = Skills::GetCooordinates(pUnit, &nRowStartX, &nRowStartY);
         if (bGotCoords) {
@@ -870,8 +870,8 @@ BOOL __fastcall Skills_CltDoFunc_EMon_WallMissileRow(D2UnitStrc * pUnit, eD2Skil
           nPerpVecX = nRowStartX - nAuraCalc;
           nAuraCalc = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
           nPerpVecY = nRowStartY - nAuraCalc;
-          Skills::SKILL_ScaleUpVelocityVector(&nPerpVecX, &nPerpVecY);
-          Skills::SKILL_ComputePerpendicularUnitVector(&nPerpVecX, &nPerpVecY);
+          Skills::ScaleUpVelocityVector(&nPerpVecX, &nPerpVecY);
+          Skills::CalcPerpendicularUnitVector(&nPerpVecX, &nPerpVecY);
           nRowStartX -= nPerpVecX * nRowMissileCount / 2;
           nRowStartY -= nPerpVecY * nRowMissileCount / 2;
           nAuraCalc = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[1], eSkill, nSkillLvl);
@@ -887,10 +887,10 @@ BOOL __fastcall Skills_CltDoFunc_EMon_WallMissileRow(D2UnitStrc * pUnit, eD2Skil
             do {
               sSkillArg.nUnitX = nRowStartX;
               sSkillArg.nUnitY = nRowStartY;
-              pMissile = UNIT::Missile::MakeMissile(&sSkillArg);
+              pMissile = UNIT::Missile::CreateMissile(&sSkillArg);
               if (pMissile) {
                 nAuraCalc = D2Common::Units::Missile::GetTotalFrames(pMissile);
-                SkillsSor::SKILLSSOR_SetInfernoFrames(pMissile, nAuraCalc);
+                SkillsSor::SetInfernoFrames(pMissile, nAuraCalc);
               }
 
               nRowStartX += nPerpVecX;
@@ -914,7 +914,7 @@ BOOL __fastcall Skills_CltDoFunc_EMon_WallMissileRow(D2UnitStrc * pUnit, eD2Skil
 }
 
 // 1.14d mac: 0008c60e
-BOOL __fastcall Skills_CltDoFunc_EMon_PerpendicularMissile2(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall CltDoFuncEMonPerpendicularMissile2(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     int nCoordX;
     int nCoordY;
     D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
@@ -922,7 +922,7 @@ BOOL __fastcall Skills_CltDoFunc_EMon_PerpendicularMissile2(D2UnitStrc * pUnit, 
       return 0;
     }
 
-    eMissilesId eMissileId = SkillsAss::SKILLSASS_GetCltMissileByAuraLevel(pUnit, eSkill);
+    eMissilesId eMissileId = SkillsAss::GetCltMissileByAuraLevel(pUnit, eSkill);
     if (!((int)eMissileId >= 0 && (int)eMissileId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize)) {
       return 0;
     }
@@ -932,7 +932,7 @@ BOOL __fastcall Skills_CltDoFunc_EMon_PerpendicularMissile2(D2UnitStrc * pUnit, 
       return 0;
     }
 
-    D2UnitStrc* pMissile = Skills::MakeMissileAtSkillTarget(pUnit, eMissileId, eSkill, nSkillLvl);
+    D2UnitStrc* pMissile = Skills::CreateMissileAtSkillTarget(pUnit, eMissileId, eSkill, nSkillLvl);
     if (pMissile) {
       int nDeltaX = nCoordX - D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
       int nDeltaY = nCoordY - D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);

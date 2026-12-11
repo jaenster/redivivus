@@ -4,7 +4,7 @@
   "file": "Source/D2Client/Unit/Monster.cpp",
   "functions": [
     {
-      "name": "MONSTER_GetNameModifierStringId",
+      "name": "GetNameModifierStringId",
       "address": "004ae080",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Client::UNIT::Monster",
       "calledFunctions": [
-        "MONSTER_GetNameModifierStringId"
+        "GetNameModifierStringId"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -34,7 +34,7 @@
       ]
     },
     {
-      "name": "MONSTER_SetMonStatsTxtAndType",
+      "name": "SetMonStatsTxtAndType",
       "address": "004ae0a0",
       "lines": [
         {
@@ -44,7 +44,7 @@
       ],
       "namespace": "D2Client::UNIT::Monster",
       "calledFunctions": [
-        "MONSTER_SetMonStatsTxtAndType"
+        "SetMonStatsTxtAndType"
       ],
       "usedTypes": [
         "D2UnitDataMonsterStrc",
@@ -63,7 +63,7 @@
       ]
     },
     {
-      "name": "MONSTER_FreeMonsterPath",
+      "name": "MonsterFreeMonsterPath",
       "address": "004ae0e0",
       "lines": [
         {
@@ -73,7 +73,7 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "MONSTER_FreeMonsterPath",
+        "MonsterFreeMonsterPath",
         "FreeClientMemory"
       ],
       "usedTypes": [
@@ -168,7 +168,7 @@
       ]
     },
     {
-      "name": "MONSTER_GetAiDataPtr",
+      "name": "GetAiDataPtr",
       "address": "004ae170",
       "lines": [
         {
@@ -178,7 +178,7 @@
       ],
       "namespace": "D2Client::UNIT::Monster",
       "calledFunctions": [
-        "MONSTER_GetAiDataPtr"
+        "GetAiDataPtr"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -192,7 +192,7 @@
       ]
     },
     {
-      "name": "Unreferenced_004ae190",
+      "name": "SetNecroPetGUID",
       "address": "004ae190",
       "lines": [
         {
@@ -202,7 +202,7 @@
       ],
       "namespace": "D2Client::UNIT::Monster",
       "calledFunctions": [
-        "Unreferenced_004ae190"
+        "SetNecroPetGUID"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -234,7 +234,7 @@
       ]
     },
     {
-      "name": "MONSTER_ResetToNeutralFacingTarget",
+      "name": "sResetToNeutralFacingTarget",
       "address": "004ae1d0",
       "lines": [
         {
@@ -244,10 +244,10 @@
       ],
       "namespace": "D2Client::UNIT::Monster",
       "calledFunctions": [
-        "MONSTER_ResetToNeutralFacingTarget",
+        "sResetToNeutralFacingTarget",
         "FaceTarget",
-        "thunk_PATH_SnapPositionToTile",
-        "UNITMODE_SetAnimMode"
+        "SnapPositionToTileThunk",
+        "SetAnimMode"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -262,7 +262,7 @@
       ]
     },
     {
-      "name": "MONSTER_InitLightMap",
+      "name": "InitLightMap",
       "address": "004ae210",
       "lines": [
         {
@@ -272,7 +272,7 @@
       ],
       "namespace": "D2Client::UNIT::Monster",
       "calledFunctions": [
-        "MONSTER_InitLightMap",
+        "InitLightMap",
         "MonStatsGetMonStats2",
         "GetMaxLightRadiusFromEquipment",
         "UnitGetRoom",
@@ -429,7 +429,7 @@
       ]
     },
     {
-      "name": "MONSTER_ExplodeOwnerMissile",
+      "name": "ExplodeOwnerMissile",
       "address": "004ae3c0",
       "lines": [
         {
@@ -439,12 +439,12 @@
       ],
       "namespace": "D2Client::UNIT::Monster",
       "calledFunctions": [
-        "MONSTER_ExplodeOwnerMissile",
-        "MISSILE_GetOwnerUnit",
+        "ExplodeOwnerMissile",
+        "MissileGetOwnerUnit",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "MISSILE_ClientHitExplode"
+        "ClientHitExplode"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -459,7 +459,7 @@
       ]
     },
     {
-      "name": "MONSTER_SpawnRandomAttachedMissile",
+      "name": "sSpawnRandomAttachedMissile",
       "address": "004ae400",
       "lines": [
         {
@@ -469,7 +469,7 @@
       ],
       "namespace": "D2Client::UNIT::Monster",
       "calledFunctions": [
-        "MONSTER_SpawnRandomAttachedMissile",
+        "sSpawnRandomAttachedMissile",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -478,7 +478,7 @@
         "CastAttack",
         "StoreOwner",
         "AllocParticle",
-        "PARTICLE_SetAttachedToOwner"
+        "SetAttachedToOwner"
       ],
       "usedTypes": [
         "D2SeedStrc",
@@ -496,7 +496,7 @@
       ]
     },
     {
-      "name": "MONSTER_InitSpecialMonster",
+      "name": "sInitSpecialMonster",
       "address": "004ae4f0",
       "lines": [
         {
@@ -506,8 +506,8 @@
       ],
       "namespace": "D2Client::UNIT::Monster",
       "calledFunctions": [
-        "MONSTER_InitSpecialMonster",
-        "GetPlayerUnit_UI",
+        "sInitSpecialMonster",
+        "GetPlayerUnitUI",
         "SetUnsetFlags0x40",
         "SetDirectionAndNewDirection",
         "SetUnitCollisionPattern",
@@ -518,7 +518,7 @@
         "GetXPosFromDynamicPathUnit",
         "CastAttack",
         "StoreOwner",
-        "MONSTER_SpawnRandomAttachedMissile"
+        "sSpawnRandomAttachedMissile"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -539,7 +539,7 @@
       ]
     },
     {
-      "name": "MONSTER_CheckCatapultFiringPosition",
+      "name": "CheckCatapultFiringPosition",
       "address": "004ae7b0",
       "lines": [
         {
@@ -549,7 +549,7 @@
       ],
       "namespace": "D2Client::UNIT::Monster",
       "calledFunctions": [
-        "MONSTER_CheckCatapultFiringPosition",
+        "CheckCatapultFiringPosition",
         "GetCollisionDistance",
         "GetDirection",
         "GetGfxOffsetTable2",
@@ -584,7 +584,7 @@
       ]
     },
     {
-      "name": "MONSTER_InitMonsterUnit",
+      "name": "InitMonsterUnit",
       "address": "004ae8d0",
       "lines": [
         {
@@ -594,14 +594,14 @@
       ],
       "namespace": "D2Client::UNIT::Monster",
       "calledFunctions": [
-        "MONSTER_InitMonsterUnit",
+        "InitMonsterUnit",
         "GetDificulity",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "AllocStatListEx",
         "SetUnitStat",
-        "CLIENT_CheckExpansion",
+        "CheckExpansion",
         "ApplyDifficultyScaling",
         "AllocDynamicPath",
         "SetVelocities",
@@ -612,18 +612,18 @@
         "SetUnitCollisionPattern",
         "ChangeCollisionType",
         "RandomRandomNumberSelector",
-        "MONSTER_SetMonStatsTxtAndType",
-        "MONSTER_InitSpecialMonster",
-        "MONSTER_InitLightMap",
+        "SetMonStatsTxtAndType",
+        "sInitSpecialMonster",
+        "InitLightMap",
         "CreateSkillsList",
-        "MONUNIQUE_ApplyModifierEffects",
+        "ApplyModifierEffects",
         "GetDifficultyLevels",
         "AddSkill",
         "GetSkillByEnum",
         "SetSkillMode",
         "OnInitMonsterNoOp3",
         "GetSomeMonsterStatFlag",
-        "CLIENT_ForEachUnitInAdjacentRooms",
+        "ForEachUnitInAdjacentRooms",
         "SetDirectionAndNewDirection"
       ],
       "usedTypes": [
@@ -682,7 +682,7 @@
       "calledFunctions": [
         "FreeMonster",
         "FreeGfxInfo",
-        "CleanupInventory",
+        "FreeInventory",
         "FreeInventory",
         "RemoveCollision",
         "RemoveUnitFromRoom",
@@ -705,7 +705,7 @@
       ]
     },
     {
-      "name": "MONSTER_TransformToClassId",
+      "name": "TransformToClassId",
       "address": "004aedd0",
       "lines": [
         {
@@ -715,9 +715,9 @@
       ],
       "namespace": "D2Client::UNIT::Monster",
       "calledFunctions": [
-        "MONSTER_TransformToClassId",
+        "TransformToClassId",
         "FreeGfxInfo",
-        "CleanupInventory",
+        "FreeInventory",
         "FreeInventory",
         "FreeLightMap",
         "SwapLightMap",
@@ -730,15 +730,15 @@
         "GetDificulity",
         "ChangeAnimMode",
         "RandomRandomNumberSelector",
-        "MONSTER_SetMonStatsTxtAndType",
-        "MONSTER_InitSpecialMonster",
-        "MONSTER_InitLightMap",
-        "MONUNIQUE_ApplyModifierEffects",
+        "SetMonStatsTxtAndType",
+        "sInitSpecialMonster",
+        "InitLightMap",
+        "ApplyModifierEffects",
         "CreateSkillsList",
         "AddSkill",
         "SetDirectionAndNewDirection",
-        "WALL2_InitUnitGfx",
-        "GFX_AddOverlayToUnit",
+        "InitUnitGfx",
+        "AddOverlayToUnit",
         "SetGfxSequenceData",
         "SetPalShiftIndex"
       ],
@@ -768,7 +768,7 @@
       ]
     },
     {
-      "name": "MONSTER_SpawnFetishMissileSpread",
+      "name": "SpawnFetishMissileSpread",
       "address": "004af1b0",
       "lines": [
         {
@@ -778,11 +778,11 @@
       ],
       "namespace": "D2Client::UNIT::Monster",
       "calledFunctions": [
-        "MONSTER_SpawnFetishMissileSpread",
+        "SpawnFetishMissileSpread",
         "InitDefault",
         "InitSeedParam666",
         "GetDificulity",
-        "MakeMissileAtXY"
+        "CreateMissileAtXY"
       ],
       "usedTypes": [
         "D2MonStatsTxt",
@@ -813,7 +813,7 @@
       ]
     },
     {
-      "name": "MONSTER_CastMissileAtTarget",
+      "name": "sCastMissileAtTarget",
       "address": "004af2e0",
       "lines": [
         {
@@ -823,7 +823,7 @@
       ],
       "namespace": "D2Client::UNIT::Monster",
       "calledFunctions": [
-        "MONSTER_CastMissileAtTarget",
+        "sCastMissileAtTarget",
         "GetMissileForAnimEvent",
         "memset",
         "GetConfirmedTargetUnit",
@@ -831,11 +831,11 @@
         "GetYSP1",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
-        "MISSILE_CreateFromUnitWithOffset",
-        "MONSTER_ExplodeOwnerMissile",
-        "MONSTER_SpawnRandomAttachedMissile",
-        "MakeMissile",
-        "MONSTER_SpawnFetishMissileSpread"
+        "CreateFromUnitWithOffset",
+        "ExplodeOwnerMissile",
+        "sSpawnRandomAttachedMissile",
+        "CreateMissile",
+        "SpawnFetishMissileSpread"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -852,7 +852,7 @@
       ]
     },
     {
-      "name": "MONSTER_GetAnimModeDataEntry",
+      "name": "sGetAnimModeDataEntry",
       "address": "004af400",
       "lines": [
         {
@@ -862,7 +862,7 @@
       ],
       "namespace": "D2Client::UNIT::Monster",
       "calledFunctions": [
-        "MONSTER_GetAnimModeDataEntry",
+        "sGetAnimModeDataEntry",
         "MonStatsGetMonStats2",
         "IsSandLeaper"
       ],
@@ -881,7 +881,7 @@
       ]
     },
     {
-      "name": "MONSTER_ProcessSkillAnimation",
+      "name": "sProcessSkillAnimation",
       "address": "004af4c0",
       "lines": [
         {
@@ -891,13 +891,13 @@
       ],
       "namespace": "D2Client::UNIT::Monster",
       "calledFunctions": [
-        "MONSTER_ProcessSkillAnimation",
+        "sProcessSkillAnimation",
         "GetCurrentSkill",
         "GetSkillId",
         "GetFlags",
-        "PATH_StepAndCreateTrailEffects",
+        "StepAndCreateTrailEffects",
         "SetFlags",
-        "SKILLS_CltSetSkillFromCurrent",
+        "CltSetSkillFromCurrent",
         "CheckFlags",
         "MonStatsGetMonStats2",
         "StatsGetState",
@@ -921,7 +921,7 @@
       ]
     },
     {
-      "name": "MONSTER_HandleSkillAnimEnd",
+      "name": "sHandleSkillAnimEnd",
       "address": "004af6a0",
       "lines": [
         {
@@ -931,17 +931,17 @@
       ],
       "namespace": "D2Client::UNIT::Monster",
       "calledFunctions": [
-        "MONSTER_HandleSkillAnimEnd",
+        "sHandleSkillAnimEnd",
         "MonStatsGetBaseId",
         "SnapPositionToTile",
         "SetUnsetFlags0x20",
         "RestoreVelocityAndPathType",
-        "UNITMODE_SetAnimMode",
+        "SetAnimMode",
         "GetConfirmedTargetUnit",
         "FaceTarget",
         "MonStatsGetLine",
-        "MONSTER_ExplodeOwnerMissile",
-        "MONSTER_SpawnRandomAttachedMissile",
+        "ExplodeOwnerMissile",
+        "sSpawnRandomAttachedMissile",
         "InitAnimMode",
         "CheckFlagWithMask"
       ],
@@ -962,7 +962,7 @@
       ]
     },
     {
-      "name": "MONSTER_SpawnBloodParticles",
+      "name": "SpawnBloodParticles",
       "address": "004af890",
       "lines": [
         {
@@ -972,7 +972,7 @@
       ],
       "namespace": "D2Client::UNIT::Monster",
       "calledFunctions": [
-        "MONSTER_SpawnBloodParticles",
+        "SpawnBloodParticles",
         "UnitGetStatValueUnchecked",
         "GetVelocity",
         "GetDirection",
@@ -980,7 +980,7 @@
         "GetXPos",
         "GetYPos",
         "CheckCollisionBlockPlayerMissile",
-        "MakeMissileAtXY"
+        "CreateMissileAtXY"
       ],
       "usedTypes": [
         "D2MonStats2Txt",
@@ -1011,7 +1011,7 @@
       ]
     },
     {
-      "name": "MONSTER_PreloadSequenceAnimations",
+      "name": "sPreloadSequenceAnimations",
       "address": "004afb60",
       "lines": [
         {
@@ -1021,11 +1021,11 @@
       ],
       "namespace": "D2Client::UNIT::Monster",
       "calledFunctions": [
-        "MONSTER_PreloadSequenceAnimations",
+        "sPreloadSequenceAnimations",
         "GetSequenceTxt",
         "GetCounter1",
         "AnimGetSequenceFrameInfo",
-        "GFX_LoadUnitModeCof"
+        "LoadUnitModeCof"
       ],
       "usedTypes": [
         "D2MonSeqTxt",
@@ -1043,7 +1043,7 @@
       ]
     },
     {
-      "name": "MONSTER_IsModeMoveFlagSet",
+      "name": "sIsModeMoveFlagSet",
       "address": "004afbc0",
       "lines": [
         {
@@ -1053,7 +1053,7 @@
       ],
       "namespace": "D2Client::UNIT::Monster",
       "calledFunctions": [
-        "MONSTER_IsModeMoveFlagSet",
+        "sIsModeMoveFlagSet",
         "MonStatsGetMonStats2"
       ],
       "usedTypes": [
@@ -1075,7 +1075,7 @@
       ]
     },
     {
-      "name": "MONSTER_SpawnDeathEffectMissiles",
+      "name": "sSpawnDeathEffectMissiles",
       "address": "004afc10",
       "lines": [
         {
@@ -1085,10 +1085,10 @@
       ],
       "namespace": "D2Client::UNIT::Monster",
       "calledFunctions": [
-        "MONSTER_SpawnDeathEffectMissiles",
+        "sSpawnDeathEffectMissiles",
         "StatsGetState",
         "memset",
-        "MakeMissile",
+        "CreateMissile",
         "MonStatsGetMonStats2"
       ],
       "usedTypes": [
@@ -1106,7 +1106,7 @@
       ]
     },
     {
-      "name": "MONSTER_HandleBurrowTransition",
+      "name": "sHandleBurrowTransition",
       "address": "004afce0",
       "lines": [
         {
@@ -1116,19 +1116,19 @@
       ],
       "namespace": "D2Client::UNIT::Monster",
       "calledFunctions": [
-        "MONSTER_HandleBurrowTransition",
+        "sHandleBurrowTransition",
         "GetYPos",
         "GetXPos",
         "UnitGetRoom",
         "RemoveCollision",
         "SetUnitCollisionPattern",
         "SetMoveTestCollisionMask",
-        "PARTICLE_GetScreenZ",
+        "GetScreenZ",
         "AllocParticle",
-        "PARTICLE_SetStoppedWithFade",
-        "PARTICLE_SetReverseDirection",
+        "SetStoppedWithFade",
+        "SetReverseDirection",
         "SetOffsetVector",
-        "PARTICLE_SetBoundsOffset",
+        "SetBoundsOffset",
         "AddCollision"
       ],
       "usedTypes": [
@@ -1167,88 +1167,88 @@
         "IsActive",
         "AddUnitCollisionThunk",
         "RestoreMonsterCollision",
-        "MONSTER_InitLightMap",
+        "InitLightMap",
         "SetPathType",
         "OverwriteDistanceAndMaxDistance",
         "SetStepNum",
         "SetCurrentSkill",
-        "MONUNIQUE_DispatchModIdle",
+        "MonUniqueDispatchModIdle",
         "MonStatsGetBaseId",
         "SetOrClearFlag0x2000",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "SetTargetByTypeAndGUID",
-        "MONSTER_GetNameModifierStringId",
-        "PATH_SetTargetUnitAndCalculate",
-        "UNITMODE_SetAnimMode",
-        "PATH_SetTargetAndCalculate",
+        "GetNameModifierStringId",
+        "SetTargetUnitAndCalc",
+        "SetAnimMode",
+        "SetTargetAndCalc",
         "SetTargetUnitForDynamicUnit",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
         "UpdateDirectionAndSpeed",
-        "MONSTER_IsModeMoveFlagSet",
-        "MONSTER_HandleBurrowTransition",
+        "sIsModeMoveFlagSet",
+        "sHandleBurrowTransition",
         "GetConfirmedTargetUnit",
         "UnitDoOverlay",
         "FaceTarget",
         "SetNewDirection",
-        "MONSTER_SetUniqueMonsterFlag0x100",
+        "MonsterSetUniqueMonsterFlag0x100",
         "StatsGetCurrentStat",
         "SetUnitStat",
-        "MONSTER_SpawnBloodParticles",
-        "CUNIT_SetUnitFlag3",
-        "MONUNIQUE_DispatchModDeath",
+        "SpawnBloodParticles",
+        "SetUnitFlag3",
+        "MonUniqueDispatchModDeath",
         "CheckFlags",
         "SetMonsterFlags",
-        "CUNIT_ClearDeadSetAttackable",
-        "PATH_MoveUnitToPoint",
+        "ClearDeadSetAttackable",
+        "MoveUnitToPoint",
         "StatsGetState",
         "GetSomeMonsterStatFlag",
-        "MONSTER_ResetToNeutralFacingTarget",
+        "sResetToNeutralFacingTarget",
         "GetSelectedUnit",
-        "GAME_GetPrimaryClickState",
-        "GAME_GetMouseButtonEventState",
+        "GetPrimaryClickState",
+        "GetMouseButtonEventState",
         "ClearSelectedUnit",
-        "UI_ResetInputState",
-        "SELECT_UpdateUnitSelection",
+        "UIResetInputState",
+        "UpdateUnitSelection",
         "StatesHasHideFlagState",
         "StatesHasShatterFlagState",
-        "MONSTER_SpawnDeathEffectMissiles",
+        "sSpawnDeathEffectMissiles",
         "SetCorpseCollision",
         "MonStatsGetLine",
         "CreateMissileOrMonster",
-        "MONSTER_TransformToClassId",
-        "PARTICLE_GetScreenZ",
-        "PARTICLE_SetStoppedWithFade",
-        "PARTICLE_SetReverseDirection",
+        "TransformToClassId",
+        "GetScreenZ",
+        "SetStoppedWithFade",
+        "SetReverseDirection",
         "SetOffsetVector",
-        "PARTICLE_SetBoundsOffset",
+        "SetBoundsOffset",
         "FreeLightMap",
-        "UNITMODE_SetAnimModeSilent",
-        "GFX_RemoveAllOverlays",
-        "MakeMissileAtSkillTarget",
+        "SetAnimModeSilent",
+        "RemoveAllOverlays",
+        "CreateMissileAtSkillTarget",
         "CastAttack",
-        "SOUND_PlaySound",
+        "SoundPlaySound",
         "GetDirection",
         "GetGfxOffsetTable2",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "GetSkillByEnum",
         "SetDeadFlag",
-        "UNITMODE_ShowElementalHitOverlay",
-        "UNITSND_DispatchModeChangeSound",
+        "ShowElementalHitOverlay",
+        "DispatchModeChangeSound",
         "SetDistance",
         "SetSP1",
         "CalcPath",
         "AddSkill",
         "GetSkillMode",
-        "MONSTER_PreloadSequenceAnimations",
-        "SKILL_ProcessCastFromPacket",
-        "SKILLS_CltStartSkillCast",
+        "sPreloadSequenceAnimations",
+        "ProcessCastFromPacket",
+        "CltStartSkillCast",
         "MarkUnitStatsChanged",
         "AddUnitStat",
         "UpdateAnimSpeed",
-        "MONUNIQUE_DispatchModWalk",
+        "MonUniqueDispatchModWalk",
         "ZeroPathPointsSize"
       ],
       "usedTypes": [
@@ -1285,7 +1285,7 @@
       ]
     },
     {
-      "name": "Unreferenced_004b1030",
+      "name": "FindOwnerPlayer",
       "address": "004b1030",
       "lines": [
         {
@@ -1295,8 +1295,8 @@
       ],
       "namespace": "D2Client::UNIT::Monster",
       "calledFunctions": [
-        "Unreferenced_004b1030",
-        "UNITS_FindClientSideUnit"
+        "FindOwnerPlayer",
+        "UnitGetFromId"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -1310,7 +1310,7 @@
       ]
     },
     {
-      "name": "NPCMENU_ParseSpeechData",
+      "name": "NpcmenuParseSpeechData",
       "address": "004b1050",
       "lines": [
         {
@@ -1320,7 +1320,7 @@
       ],
       "namespace": "D2Client::UNIT::Monster",
       "calledFunctions": [
-        "NPCMENU_ParseSpeechData"
+        "NpcmenuParseSpeechData"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -1342,7 +1342,7 @@
       ]
     },
     {
-      "name": "MERC_InitializeFromPacket",
+      "name": "MercInitFromPacket",
       "address": "004b1090",
       "lines": [
         {
@@ -1352,11 +1352,11 @@
       ],
       "namespace": "D2Client::UNIT::Monster",
       "calledFunctions": [
-        "MERC_InitializeFromPacket",
-        "CLIENT_CheckExpansion",
+        "MercInitFromPacket",
+        "CheckExpansion",
         "GetMercAct",
         "GetDificulity",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "RollMercStats",
         "GetHirelingText",
         "AddSkill",
@@ -1364,7 +1364,7 @@
         "SetSkillMode",
         "GetLocaleString",
         "SetSuperUniqueName",
-        "ITEM_RecalcAllEquippedItems_ECX"
+        "ItemRecalcAllEquippedItemsECX"
       ],
       "usedTypes": [
         "D2HirelingHireData",
@@ -1391,7 +1391,7 @@
       ]
     },
     {
-      "name": "MONSTER_CanBeConverted",
+      "name": "CanBeConverted",
       "address": "004b11f0",
       "lines": [
         {
@@ -1401,7 +1401,7 @@
       ],
       "namespace": "D2Client::UNIT::Monster",
       "calledFunctions": [
-        "MONSTER_CanBeConverted",
+        "CanBeConverted",
         "CanSwitchAI",
         "CheckMonTypeForMonster"
       ],
@@ -1417,7 +1417,7 @@
       ]
     },
     {
-      "name": "CMONSTERS_SetSpawnerMonsterClass",
+      "name": "CMonstersSetSpawnerMonsterClass",
       "address": "004b1240",
       "lines": [
         {
@@ -1427,8 +1427,8 @@
       ],
       "namespace": "D2Client::UNIT::Monster",
       "calledFunctions": [
-        "CMONSTERS_SetSpawnerMonsterClass",
-        "UNITS_FindClientSideUnit"
+        "CMonstersSetSpawnerMonsterClass",
+        "UnitGetFromId"
       ],
       "usedTypes": [
         "D2GSPacketSrv0x98",
@@ -1444,7 +1444,7 @@
       ]
     },
     {
-      "name": "CLIENT_UpdateMonsterAnimByMode",
+      "name": "UpdateMonsterAnimByMode",
       "address": "004b1280",
       "lines": [
         {
@@ -1455,7 +1455,7 @@
       "namespace": "D2Client::UNIT::Monster",
       "calledFunctions": [
         "MonsterMessage",
-        "CLIENT_UpdateMonsterAnimByMode",
+        "UpdateMonsterAnimByMode",
         "IsAtEndOfFrameCycle",
         "AdvanceAnimFrame"
       ],
@@ -1478,7 +1478,7 @@
       ]
     },
     {
-      "name": "CLIENT_UpdateUnitNameplate",
+      "name": "UpdateUnitNameplate",
       "address": "004b13a0",
       "lines": [
         {
@@ -1488,36 +1488,36 @@
       ],
       "namespace": "D2Client::UNIT::Monster",
       "calledFunctions": [
-        "CLIENT_UpdateUnitNameplate",
+        "UpdateUnitNameplate",
         "StatsGetState",
         "IsActive",
-        "MONSTER_GetAnimModeDataEntry",
-        "MONSTER_ProcessSkillAnimation",
-        "PATH_StepAndCreateTrailEffects",
-        "MONSTER_GetNameModifierStringId",
+        "sGetAnimModeDataEntry",
+        "sProcessSkillAnimation",
+        "StepAndCreateTrailEffects",
+        "GetNameModifierStringId",
         "GetTargetUnit",
         "GetTargetTypeAndGUID",
-        "UNITS_FindClientSideUnit",
+        "UnitGetFromId",
         "SetTarget",
         "PeriodicPathRecalc",
         "MonStatsGetLine",
         "MonStatsMonStats2GetFlagsByBitOffset",
         "CheckFlags",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "GetDistanceBetweenUnits",
         "UnitGetModuloFromSeed",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
         "SetDirectionToTarget",
-        "CLIENT_UpdateMonsterAnimByMode",
+        "UpdateMonsterAnimByMode",
         "IsAtEndOfFrameCycle",
-        "MONSTER_CastMissileAtTarget",
-        "MONUNIQUE_DispatchModGetHit",
+        "sCastMissileAtTarget",
+        "MonUniqueDispatchModGetHit",
         "InterpolateDirection",
-        "MONSTER_HandleSkillAnimEnd",
+        "sHandleSkillAnimEnd",
         "CreateMissileOrMonster",
         "StatesHasActiveFlagState",
-        "SKILL_ProcessActiveStateEffects",
+        "ProcessActiveStateEffects",
         "UpdateUnitSfxOnModeChange",
         "PlayUnitFootstepSound"
       ],
@@ -1540,7 +1540,7 @@
       ]
     },
     {
-      "name": "StaticInit_gnMonsterUniqueNameBuffer",
+      "name": "StaticInitGnMonsterUniqueNameBuffer",
       "address": "006cad00",
       "lines": [
         {
@@ -1550,7 +1550,7 @@
       ],
       "namespace": "D2Client::UNIT::Monster",
       "calledFunctions": [
-        "StaticInit_gnMonsterUniqueNameBuffer"
+        "StaticInitGnMonsterUniqueNameBuffer"
       ],
       "dh": "f61a8b60"
     }

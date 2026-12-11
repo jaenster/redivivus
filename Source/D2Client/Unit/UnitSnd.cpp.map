@@ -19,7 +19,7 @@
       "paramStorage": []
     },
     {
-      "name": "GetSndUnitClassId",
+      "name": "sGetSndUnitClassId",
       "address": "004ca2c0",
       "lines": [
         {
@@ -29,7 +29,7 @@
       ],
       "namespace": "D2Client::UNIT::UnitSnd",
       "calledFunctions": [
-        "GetSndUnitClassId",
+        "sGetSndUnitClassId",
         "GetAnimOrSeqMode",
         "GetStateTransformGfx"
       ],
@@ -47,7 +47,7 @@
       ]
     },
     {
-      "name": "GetSndUnitType",
+      "name": "sGetSndUnitType",
       "address": "004ca320",
       "lines": [
         {
@@ -57,7 +57,7 @@
       ],
       "namespace": "D2Client::UNIT::UnitSnd",
       "calledFunctions": [
-        "GetSndUnitType",
+        "sGetSndUnitType",
         "GetAnimOrSeqMode",
         "GetStateTransformGfx"
       ],
@@ -75,7 +75,7 @@
       ]
     },
     {
-      "name": "GetSndUnitMode",
+      "name": "sGetSndUnitMode",
       "address": "004ca380",
       "lines": [
         {
@@ -85,7 +85,7 @@
       ],
       "namespace": "D2Client::UNIT::UnitSnd",
       "calledFunctions": [
-        "GetSndUnitMode",
+        "sGetSndUnitMode",
         "GetAnimOrSeqMode",
         "GetStateTransformGfx"
       ],
@@ -103,7 +103,7 @@
       ]
     },
     {
-      "name": "UNITSND_GetBaseSoundId",
+      "name": "sGetBaseSoundId",
       "address": "004ca3e0",
       "lines": [
         {
@@ -113,7 +113,7 @@
       ],
       "namespace": "D2Client::UNIT::UnitSnd",
       "calledFunctions": [
-        "UNITSND_GetBaseSoundId",
+        "sGetBaseSoundId",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -131,7 +131,7 @@
       ]
     },
     {
-      "name": "TxtGetSoundIdLineFromUnit",
+      "name": "sTxtGetSoundIdLineFromUnit",
       "address": "004ca410",
       "lines": [
         {
@@ -141,9 +141,9 @@
       ],
       "namespace": "D2Client::UNIT::UnitSnd",
       "calledFunctions": [
-        "TxtGetSoundIdLineFromUnit",
+        "sTxtGetSoundIdLineFromUnit",
         "TxtGetMonSoundsLine",
-        "GetSndUnitClassId",
+        "sGetSndUnitClassId",
         "IsMonsterSuperUnique",
         "GetBossId",
         "SuperUniquesGetLine",
@@ -168,7 +168,7 @@
       ]
     },
     {
-      "name": "UNITSND_GetSkillCastSound",
+      "name": "GetSkillCastSound",
       "address": "004ca4c0",
       "lines": [
         {
@@ -178,7 +178,7 @@
       ],
       "namespace": "D2Client::UNIT::UnitSnd",
       "calledFunctions": [
-        "UNITSND_GetSkillCastSound",
+        "GetSkillCastSound",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -201,7 +201,7 @@
       ]
     },
     {
-      "name": "UNITSND_GetSkillStartSound",
+      "name": "GetSkillStartSound",
       "address": "004ca500",
       "lines": [
         {
@@ -211,7 +211,7 @@
       ],
       "namespace": "D2Client::UNIT::UnitSnd",
       "calledFunctions": [
-        "UNITSND_GetSkillStartSound",
+        "GetSkillStartSound",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -234,7 +234,7 @@
       ]
     },
     {
-      "name": "UNITSND_ResolveSoundFromFlags",
+      "name": "ResolveSoundFromFlags",
       "address": "004ca560",
       "lines": [
         {
@@ -244,12 +244,12 @@
       ],
       "namespace": "D2Client::UNIT::UnitSnd",
       "calledFunctions": [
-        "UNITSND_ResolveSoundFromFlags",
+        "ResolveSoundFromFlags",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "GetSndUnitType",
-        "GetSndUnitClassId",
+        "sGetSndUnitType",
+        "sGetSndUnitClassId",
         "MonStatsMonStats2GetFlagsByBitOffset"
       ],
       "usedTypes": [
@@ -283,7 +283,7 @@
       ]
     },
     {
-      "name": "UNITSND_GetHitSound",
+      "name": "GetHitSound",
       "address": "004ca810",
       "lines": [
         {
@@ -293,7 +293,7 @@
       ],
       "namespace": "D2Client::UNIT::UnitSnd",
       "calledFunctions": [
-        "UNITSND_GetHitSound",
+        "GetHitSound",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -316,7 +316,7 @@
       ]
     },
     {
-      "name": "UNITSND_GetSfxDataListHead",
+      "name": "GetSfxDataListHead",
       "address": "004ca870",
       "lines": [
         {
@@ -326,7 +326,7 @@
       ],
       "namespace": "D2Client::UNIT::UnitSnd",
       "calledFunctions": [
-        "UNITSND_GetSfxDataListHead",
+        "GetSfxDataListHead",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -410,7 +410,7 @@
       ]
     },
     {
-      "name": "UNITSND_GetMissileSound",
+      "name": "GetMissileSound",
       "address": "004ca900",
       "lines": [
         {
@@ -420,14 +420,14 @@
       ],
       "namespace": "D2Client::UNIT::UnitSnd",
       "calledFunctions": [
-        "UNITSND_GetMissileSound",
+        "GetMissileSound",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "SOUND_IsInitializedDup",
-        "SOUNDHDR_GetSoundField0x60",
-        "SOUNDHDR_GetSoundGroupSize",
-        "SOUND_GetSoundIdByChannelHandle"
+        "IsInitializedDup",
+        "GetSoundField0x60",
+        "GetSoundGroupSize",
+        "GetSoundIdByChannelHandle"
       ],
       "usedTypes": [
         "D2SoundListNodeStrc",
@@ -447,7 +447,7 @@
       ]
     },
     {
-      "name": "UNITSND_GetMissileLoopSound",
+      "name": "GetMissileLoopSound",
       "address": "004ca990",
       "lines": [
         {
@@ -457,7 +457,7 @@
       ],
       "namespace": "D2Client::UNIT::UnitSnd",
       "calledFunctions": [
-        "UNITSND_GetMissileLoopSound",
+        "GetMissileLoopSound",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -489,7 +489,7 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "SOUND_StopUnitSoundByIndex"
+        "StopUnitSoundByIndex"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -508,7 +508,7 @@
       ]
     },
     {
-      "name": "UNITSND_UpdatePositionalAudio",
+      "name": "UpdatePositionalAudio",
       "address": "004caa10",
       "lines": [
         {
@@ -518,10 +518,10 @@
       ],
       "namespace": "D2Client::UNIT::UnitSnd",
       "calledFunctions": [
-        "UNITSND_UpdatePositionalAudio",
-        "SOUND_GetSoundIdByChannelHandle",
-        "SOUNDHDR_GetSoundLoopFlag",
-        "SOUND_StopUnitSoundByIndex",
+        "UpdatePositionalAudio",
+        "GetSoundIdByChannelHandle",
+        "GetSoundLoopFlag",
+        "StopUnitSoundByIndex",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -540,7 +540,7 @@
       ]
     },
     {
-      "name": "UNITSND_GetUnitSfxFlag",
+      "name": "GetUnitSfxFlag",
       "address": "004caa70",
       "lines": [
         {
@@ -550,7 +550,7 @@
       ],
       "namespace": "D2Client::UNIT::UnitSnd",
       "calledFunctions": [
-        "UNITSND_GetUnitSfxFlag",
+        "GetUnitSfxFlag",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -567,7 +567,7 @@
       ]
     },
     {
-      "name": "UNITSND_Unused_Placeholder_3",
+      "name": "sPlaceholder3",
       "address": "004caaa0",
       "lines": [
         {
@@ -577,7 +577,7 @@
       ],
       "namespace": "D2Client::UNIT::UnitSnd",
       "calledFunctions": [
-        "UNITSND_Unused_Placeholder_3",
+        "sPlaceholder3",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -600,7 +600,7 @@
       ]
     },
     {
-      "name": "UNITSND_GetSfxMode",
+      "name": "GetSfxMode",
       "address": "004caad0",
       "lines": [
         {
@@ -610,7 +610,7 @@
       ],
       "namespace": "D2Client::UNIT::UnitSnd",
       "calledFunctions": [
-        "UNITSND_GetSfxMode",
+        "GetSfxMode",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -628,7 +628,7 @@
       ]
     },
     {
-      "name": "UNITSND_Unused_Placeholder_4",
+      "name": "sPlaceholder4",
       "address": "004cab00",
       "lines": [
         {
@@ -638,7 +638,7 @@
       ],
       "namespace": "D2Client::UNIT::UnitSnd",
       "calledFunctions": [
-        "UNITSND_Unused_Placeholder_4",
+        "sPlaceholder4",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -661,7 +661,7 @@
       ]
     },
     {
-      "name": "GetSfxTicks",
+      "name": "sGetSfxTicks",
       "address": "004cab30",
       "lines": [
         {
@@ -671,7 +671,7 @@
       ],
       "namespace": "D2Client::UNIT::UnitSnd",
       "calledFunctions": [
-        "GetSfxTicks",
+        "sGetSfxTicks",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -690,7 +690,7 @@
       ]
     },
     {
-      "name": "SetSfxTicks",
+      "name": "sSetSfxTicks",
       "address": "004cab60",
       "lines": [
         {
@@ -700,7 +700,7 @@
       ],
       "namespace": "D2Client::UNIT::UnitSnd",
       "calledFunctions": [
-        "SetSfxTicks",
+        "sSetSfxTicks",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -723,7 +723,7 @@
       ]
     },
     {
-      "name": "GetSfxAsyncTicks",
+      "name": "sGetSfxAsyncTicks",
       "address": "004cab90",
       "lines": [
         {
@@ -733,7 +733,7 @@
       ],
       "namespace": "D2Client::UNIT::UnitSnd",
       "calledFunctions": [
-        "GetSfxAsyncTicks",
+        "sGetSfxAsyncTicks",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -752,7 +752,7 @@
       ]
     },
     {
-      "name": "SetSfxAsyncTicks",
+      "name": "sSetSfxAsyncTicks",
       "address": "004cabc0",
       "lines": [
         {
@@ -762,7 +762,7 @@
       ],
       "namespace": "D2Client::UNIT::UnitSnd",
       "calledFunctions": [
-        "SetSfxAsyncTicks",
+        "sSetSfxAsyncTicks",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -785,7 +785,7 @@
       ]
     },
     {
-      "name": "UNITSND_GetSfxStepTicks",
+      "name": "GetSfxStepTicks",
       "address": "004cac00",
       "lines": [
         {
@@ -795,7 +795,7 @@
       ],
       "namespace": "D2Client::UNIT::UnitSnd",
       "calledFunctions": [
-        "UNITSND_GetSfxStepTicks",
+        "GetSfxStepTicks",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -813,7 +813,7 @@
       ]
     },
     {
-      "name": "SetSfxStepTicks",
+      "name": "sSetSfxStepTicks",
       "address": "004cac30",
       "lines": [
         {
@@ -823,7 +823,7 @@
       ],
       "namespace": "D2Client::UNIT::UnitSnd",
       "calledFunctions": [
-        "SetSfxStepTicks",
+        "sSetSfxStepTicks",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -846,7 +846,7 @@
       ]
     },
     {
-      "name": "UNITSND_HasActiveSound",
+      "name": "HasActiveSound",
       "address": "004cac70",
       "lines": [
         {
@@ -856,7 +856,7 @@
       ],
       "namespace": "D2Client::UNIT::UnitSnd",
       "calledFunctions": [
-        "UNITSND_HasActiveSound",
+        "HasActiveSound",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -873,7 +873,7 @@
       ]
     },
     {
-      "name": "SetHasActiveSound",
+      "name": "sSetHasActiveSound",
       "address": "004caca0",
       "lines": [
         {
@@ -883,7 +883,7 @@
       ],
       "namespace": "D2Client::UNIT::UnitSnd",
       "calledFunctions": [
-        "SetHasActiveSound",
+        "sSetHasActiveSound",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -905,7 +905,7 @@
       ]
     },
     {
-      "name": "UNITSND_GetTileDataAtPosition",
+      "name": "sGetTileDataAtPosition",
       "address": "004cace0",
       "lines": [
         {
@@ -915,7 +915,7 @@
       ],
       "namespace": "D2Client::UNIT::UnitSnd",
       "calledFunctions": [
-        "UNITSND_GetTileDataAtPosition",
+        "sGetTileDataAtPosition",
         "DrlgRoomGetRoomCoordinates",
         "DrlgRoomGetFloorTilesFromRoom"
       ],
@@ -943,7 +943,7 @@
       ]
     },
     {
-      "name": "UNITSND_GetGroundMaterialType",
+      "name": "sGetGroundMaterialType",
       "address": "004cad60",
       "lines": [
         {
@@ -953,7 +953,7 @@
       ],
       "namespace": "D2Client::UNIT::UnitSnd",
       "calledFunctions": [
-        "UNITSND_GetGroundMaterialType"
+        "sGetGroundMaterialType"
       ],
       "usedTypes": [
         "D2DrlgTileDataStrc",
@@ -969,7 +969,7 @@
       ]
     },
     {
-      "name": "UNITSND_GetGroundMaterial",
+      "name": "GetGroundMaterial",
       "address": "004cadb0",
       "lines": [
         {
@@ -979,15 +979,15 @@
       ],
       "namespace": "D2Client::UNIT::UnitSnd",
       "calledFunctions": [
-        "UNITSND_GetGroundMaterial",
+        "GetGroundMaterial",
         "GetSoundEnv",
         "GetSoundEnvironLine",
         "GetXPos",
         "GetYPos",
         "UnitGetRoom",
-        "UNITSND_GetTileDataAtPosition",
+        "sGetTileDataAtPosition",
         "DrlgRoomGetAdjacentRoomsList",
-        "UNITSND_GetGroundMaterialType"
+        "sGetGroundMaterialType"
       ],
       "usedTypes": [
         "D2DrlgTileDataStrc",
@@ -1008,7 +1008,7 @@
       ]
     },
     {
-      "name": "UNITSND_GetFootstepSound",
+      "name": "GetFootstepSound",
       "address": "004caeb0",
       "lines": [
         {
@@ -1018,14 +1018,14 @@
       ],
       "namespace": "D2Client::UNIT::UnitSnd",
       "calledFunctions": [
-        "UNITSND_GetFootstepSound",
-        "GetSndUnitType",
-        "GetSndUnitClassId",
+        "GetFootstepSound",
+        "sGetSndUnitType",
+        "sGetSndUnitClassId",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "TxtGetSoundIdLineFromUnit",
-        "UNITSND_GetGroundMaterial"
+        "sTxtGetSoundIdLineFromUnit",
+        "GetGroundMaterial"
       ],
       "usedTypes": [
         "D2MonSoundsTxt",
@@ -1057,18 +1057,18 @@
       "namespace": "D2Client::UNIT::UnitSnd",
       "calledFunctions": [
         "PlayUnitFootstepSound",
-        "GetSndUnitType",
-        "GetSndUnitMode",
-        "GetSndUnitClassId",
-        "TxtGetSoundIdLineFromUnit",
-        "gnRecordingIndex",
-        "SOUND_PlayFootstepSound",
-        "UNITSND_GetFootstepSound",
-        "SOUND_PlaySound",
-        "GetPlayerUnit_UI",
-        "SOUND_SetChannelPriority",
+        "sGetSndUnitType",
+        "sGetSndUnitMode",
+        "sGetSndUnitClassId",
+        "sTxtGetSoundIdLineFromUnit",
+        "GnRecordingIndex",
+        "PlayFootstepSound",
+        "GetFootstepSound",
+        "SoundPlaySound",
+        "GetPlayerUnitUI",
+        "SetChannelPriority",
         "RollRandomNumerUpToArgument",
-        "SetSfxStepTicks"
+        "sSetSfxStepTicks"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1086,7 +1086,7 @@
       ]
     },
     {
-      "name": "Unreferenced_004cb170",
+      "name": "GetNeutralSound",
       "address": "004cb170",
       "lines": [
         {
@@ -1096,8 +1096,8 @@
       ],
       "namespace": "D2Client::UNIT::UnitSnd",
       "calledFunctions": [
-        "Unreferenced_004cb170",
-        "TxtGetSoundIdLineFromUnit"
+        "GetNeutralSound",
+        "sTxtGetSoundIdLineFromUnit"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -1111,7 +1111,7 @@
       ]
     },
     {
-      "name": "Unreferenced_004cb180",
+      "name": "GetTauntSound",
       "address": "004cb180",
       "lines": [
         {
@@ -1121,8 +1121,8 @@
       ],
       "namespace": "D2Client::UNIT::UnitSnd",
       "calledFunctions": [
-        "Unreferenced_004cb180",
-        "TxtGetSoundIdLineFromUnit"
+        "GetTauntSound",
+        "sTxtGetSoundIdLineFromUnit"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -1136,7 +1136,7 @@
       ]
     },
     {
-      "name": "UNITSND_StopAllSkillSounds",
+      "name": "StopAllSkillSounds",
       "address": "004cb190",
       "lines": [
         {
@@ -1146,15 +1146,15 @@
       ],
       "namespace": "D2Client::UNIT::UnitSnd",
       "calledFunctions": [
-        "UNITSND_StopAllSkillSounds",
-        "GetSndUnitType",
-        "TxtGetSoundIdLineFromUnit",
+        "StopAllSkillSounds",
+        "sGetSndUnitType",
+        "sTxtGetSoundIdLineFromUnit",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "SOUND_GetSoundIdByChannelHandle",
-        "SOUNDHDR_GetSoundField0x60",
-        "SOUND_StopUnitSoundByIndex"
+        "GetSoundIdByChannelHandle",
+        "GetSoundField0x60",
+        "StopUnitSoundByIndex"
       ],
       "usedTypes": [
         "D2MonSoundsTxt",
@@ -1171,7 +1171,7 @@
       ]
     },
     {
-      "name": "UNITSND_UpdateNeutralSound",
+      "name": "UpdateNeutralSound",
       "address": "004cb220",
       "lines": [
         {
@@ -1181,13 +1181,13 @@
       ],
       "namespace": "D2Client::UNIT::UnitSnd",
       "calledFunctions": [
-        "UNITSND_UpdateNeutralSound",
-        "TxtGetSoundIdLineFromUnit",
-        "SOUND_GetSoundIdByChannelHandle",
-        "SOUNDHDR_GetSoundField0x60",
-        "SOUND_GetSoundChannel",
-        "SOUND_StopUnitSoundByIndex",
-        "SOUND_StopChannelGracefully",
+        "UpdateNeutralSound",
+        "sTxtGetSoundIdLineFromUnit",
+        "GetSoundIdByChannelHandle",
+        "GetSoundField0x60",
+        "GetSoundChannel",
+        "StopUnitSoundByIndex",
+        "StopChannelGracefully",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1211,7 +1211,7 @@
       ]
     },
     {
-      "name": "UNITSND_StopAllCombatSounds",
+      "name": "StopAllCombatSounds",
       "address": "004cb2c0",
       "lines": [
         {
@@ -1221,15 +1221,15 @@
       ],
       "namespace": "D2Client::UNIT::UnitSnd",
       "calledFunctions": [
-        "UNITSND_StopAllCombatSounds",
-        "GetSndUnitType",
-        "TxtGetSoundIdLineFromUnit",
+        "StopAllCombatSounds",
+        "sGetSndUnitType",
+        "sTxtGetSoundIdLineFromUnit",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "SOUND_GetSoundIdByChannelHandle",
-        "SOUNDHDR_GetSoundField0x60",
-        "SOUND_StopUnitSoundByIndex"
+        "GetSoundIdByChannelHandle",
+        "GetSoundField0x60",
+        "StopUnitSoundByIndex"
       ],
       "usedTypes": [
         "D2MonSoundsTxt",
@@ -1246,7 +1246,7 @@
       ]
     },
     {
-      "name": "UNITSND_GetModeChangeSound",
+      "name": "sGetModeChangeSound",
       "address": "004cb380",
       "lines": [
         {
@@ -1256,8 +1256,8 @@
       ],
       "namespace": "D2Client::UNIT::UnitSnd",
       "calledFunctions": [
-        "UNITSND_GetModeChangeSound",
-        "GetSndUnitClassId",
+        "sGetModeChangeSound",
+        "sGetSndUnitClassId",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1284,7 +1284,7 @@
       ]
     },
     {
-      "name": "UNITSND_GetSpecialSoundByMode",
+      "name": "sGetSpecialSoundByMode",
       "address": "004cb3e0",
       "lines": [
         {
@@ -1294,8 +1294,8 @@
       ],
       "namespace": "D2Client::UNIT::UnitSnd",
       "calledFunctions": [
-        "UNITSND_GetSpecialSoundByMode",
-        "GetSndUnitClassId",
+        "sGetSpecialSoundByMode",
+        "sGetSndUnitClassId",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1329,25 +1329,25 @@
       "namespace": "D2Client::UNIT::UnitSnd",
       "calledFunctions": [
         "UpdateUnitSfxOnModeChange",
-        "GetSndUnitMode",
-        "GetSndUnitType",
-        "GetSndUnitClassId",
-        "GetSfxAsyncTicks",
-        "GetPlayerUnit_UI",
+        "sGetSndUnitMode",
+        "sGetSndUnitType",
+        "sGetSndUnitClassId",
+        "sGetSfxAsyncTicks",
+        "GetPlayerUnitUI",
         "GetCollisionDistance",
-        "SOUND_PlaySound",
-        "gnRecordingIndex",
-        "SetSfxAsyncTicks",
-        "UNITSND_GetSpecialSoundByMode",
-        "UNITSND_UpdatePositionalAudio",
-        "UNITSND_GetMissileSound",
-        "UNITSND_GetModeChangeSound",
+        "SoundPlaySound",
+        "GnRecordingIndex",
+        "sSetSfxAsyncTicks",
+        "sGetSpecialSoundByMode",
+        "UpdatePositionalAudio",
+        "GetMissileSound",
+        "sGetModeChangeSound",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "MonStatsGetBaseId",
-        "TxtGetSoundIdLineFromUnit",
-        "GetSfxTicks",
+        "sTxtGetSoundIdLineFromUnit",
+        "sGetSfxTicks",
         "UnitGetRoom",
         "DrlgRoomIsRoomInTown",
         "IsUnitDistanceLowerThan700",
@@ -1372,7 +1372,7 @@
       ]
     },
     {
-      "name": "UNITSND_PlayAttackSound",
+      "name": "PlayAttackSound",
       "address": "004cb6a0",
       "lines": [
         {
@@ -1382,21 +1382,21 @@
       ],
       "namespace": "D2Client::UNIT::UnitSnd",
       "calledFunctions": [
-        "UNITSND_PlayAttackSound",
-        "GetSndUnitType",
+        "PlayAttackSound",
+        "sGetSndUnitType",
         "GetHitClassForPlayerOrMonster",
-        "UNITSND_GetSkillStartSound",
-        "SOUND_PlaySound",
-        "gnRecordingIndex",
+        "GetSkillStartSound",
+        "SoundPlaySound",
+        "GnRecordingIndex",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "TxtGetSoundIdLineFromUnit",
-        "SOUND_FindChannelForSound",
+        "sTxtGetSoundIdLineFromUnit",
+        "FindChannelForSound",
         "RollRandomNumerUpToArgument",
-        "UNITSND_UpdateNeutralSound",
-        "SetSfxTicks",
-        "SOUND_SetChannelPriority"
+        "UpdateNeutralSound",
+        "sSetSfxTicks",
+        "SetChannelPriority"
       ],
       "usedTypes": [
         "D2MonSoundsTxt",
@@ -1423,7 +1423,7 @@
       ]
     },
     {
-      "name": "UNITSND_PlayGetHitSound",
+      "name": "sPlayGetHitSound",
       "address": "004cb860",
       "lines": [
         {
@@ -1433,10 +1433,10 @@
       ],
       "namespace": "D2Client::UNIT::UnitSnd",
       "calledFunctions": [
-        "UNITSND_PlayGetHitSound",
-        "UNITSND_GetHitSound",
-        "SOUND_PlaySound",
-        "gnRecordingIndex"
+        "sPlayGetHitSound",
+        "GetHitSound",
+        "SoundPlaySound",
+        "GnRecordingIndex"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1452,7 +1452,7 @@
       ]
     },
     {
-      "name": "UNITSND_PlayMonsterSkillSound",
+      "name": "sPlayMonsterSkillSound",
       "address": "004cb890",
       "lines": [
         {
@@ -1462,11 +1462,11 @@
       ],
       "namespace": "D2Client::UNIT::UnitSnd",
       "calledFunctions": [
-        "UNITSND_PlayMonsterSkillSound",
-        "GetSndUnitType",
-        "TxtGetSoundIdLineFromUnit",
-        "gnRecordingIndex",
-        "SOUND_PlaySound",
+        "sPlayMonsterSkillSound",
+        "sGetSndUnitType",
+        "sTxtGetSoundIdLineFromUnit",
+        "GnRecordingIndex",
+        "SoundPlaySound",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1493,7 +1493,7 @@
       ]
     },
     {
-      "name": "UNITSND_PlayFleeSound",
+      "name": "sPlayFleeSound",
       "address": "004cb950",
       "lines": [
         {
@@ -1503,13 +1503,13 @@
       ],
       "namespace": "D2Client::UNIT::UnitSnd",
       "calledFunctions": [
-        "UNITSND_PlayFleeSound",
-        "GetSndUnitType",
-        "TxtGetSoundIdLineFromUnit",
-        "gnRecordingIndex",
+        "sPlayFleeSound",
+        "sGetSndUnitType",
+        "sTxtGetSoundIdLineFromUnit",
+        "GnRecordingIndex",
         "RollRandomNumerUpToArgument",
-        "SOUND_PlaySound",
-        "SetSfxTicks"
+        "SoundPlaySound",
+        "sSetSfxTicks"
       ],
       "usedTypes": [
         "D2MonSoundsTxt",
@@ -1526,7 +1526,7 @@
       ]
     },
     {
-      "name": "UNITSND_PlayPlayerSound",
+      "name": "PlayPlayerSound",
       "address": "004cb9c0",
       "lines": [
         {
@@ -1536,18 +1536,18 @@
       ],
       "namespace": "D2Client::UNIT::UnitSnd",
       "calledFunctions": [
-        "UNITSND_PlayPlayerSound",
+        "PlayPlayerSound",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "IsPlayerDead",
-        "SOUND_FindChannelForSound",
-        "WALL2_ScheduleSoundSequence",
-        "SOUND_PlaySound",
-        "SOUND_GetSoundIdByChannelHandle",
+        "FindChannelForSound",
+        "ScheduleSoundSequence",
+        "SoundPlaySound",
+        "GetSoundIdByChannelHandle",
         "SetUnitOverheadFromSoundTable",
-        "gnRecordingIndex"
+        "GnRecordingIndex"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1569,7 +1569,7 @@
       ]
     },
     {
-      "name": "UNITSND_PlaySoundForMercenary",
+      "name": "PlaySoundForMercenary",
       "address": "004cbde0",
       "lines": [
         {
@@ -1579,23 +1579,23 @@
       ],
       "namespace": "D2Client::UNIT::UnitSnd",
       "calledFunctions": [
-        "UNITSND_PlaySoundForMercenary",
-        "UNITS_FindClientSideUnit",
-        "SOUND_PlaySound",
-        "SOUND_SetChannelPriority",
+        "PlaySoundForMercenary",
+        "UnitGetFromId",
+        "SoundPlaySound",
+        "SetChannelPriority",
         "GetStatsByState",
         "GetBaseStatValue",
         "GetSkillByEnum",
         "SkillsGetLine",
-        "GetSndUnitClassId",
-        "GetSndUnitType",
-        "TxtGetSoundIdLineFromUnit",
-        "UNITSND_PlayFleeSound",
-        "GetPlayerUnit_UI",
-        "SOUND_SelectNpcGreetingSound",
-        "WALL2_UpdateScheduledSound",
+        "sGetSndUnitClassId",
+        "sGetSndUnitType",
+        "sTxtGetSoundIdLineFromUnit",
+        "sPlayFleeSound",
+        "GetPlayerUnitUI",
+        "SelectNpcGreetingSound",
+        "UpdateScheduledSound",
         "SetUnitOverheadFromSoundTable",
-        "UNITSND_PlayPlayerSound"
+        "PlayPlayerSound"
       ],
       "usedTypes": [
         "D2MonSoundsTxt",
@@ -1637,13 +1637,13 @@
       "namespace": "D2Client::UNIT::UnitSnd",
       "calledFunctions": [
         "MuteOrUnmuteUnitSounds",
-        "GetSndUnitType",
+        "sGetSndUnitType",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "TxtGetSoundIdLineFromUnit",
-        "SOUNDHDR_AdjustReferenceCount",
-        "GetSndUnitClassId"
+        "sTxtGetSoundIdLineFromUnit",
+        "AdjustReferenceCount",
+        "sGetSndUnitClassId"
       ],
       "usedTypes": [
         "D2MonSoundsTxt",
@@ -1678,7 +1678,7 @@
       ]
     },
     {
-      "name": "SOUND_UpdateAmbientMusic",
+      "name": "SoundUpdateAmbientMusic",
       "address": "004cc270",
       "lines": [
         {
@@ -1688,17 +1688,17 @@
       ],
       "namespace": "D2Client::UNIT::UnitSnd",
       "calledFunctions": [
-        "SOUND_UpdateAmbientMusic",
-        "GetPlayerUnit_UI",
+        "SoundUpdateAmbientMusic",
+        "GetPlayerUnitUI",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
         "IsQuestAvailableForInteraction",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "gnRecordingIndex",
-        "SOUND_IsMusicPlaying",
-        "UNITSND_PlayPlayerSound"
+        "GnRecordingIndex",
+        "IsMusicPlaying",
+        "PlayPlayerSound"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -1723,16 +1723,16 @@
       "namespace": "D2Client::UNIT::UnitSnd",
       "calledFunctions": [
         "PlayUnitInitSound",
-        "GetSndUnitType",
-        "gnRecordingIndex",
-        "TxtGetSoundIdLineFromUnit",
+        "sGetSndUnitType",
+        "GnRecordingIndex",
+        "sTxtGetSoundIdLineFromUnit",
         "IsActive",
-        "GetSfxAsyncTicks",
-        "SOUND_PlaySound",
-        "SetSfxAsyncTicks",
+        "sGetSfxAsyncTicks",
+        "SoundPlaySound",
+        "sSetSfxAsyncTicks",
         "RollRandomNumber",
-        "GetSndUnitMode",
-        "UNITSND_PlayMonsterSkillSound"
+        "sGetSndUnitMode",
+        "sPlayMonsterSkillSound"
       ],
       "usedTypes": [
         "D2MonSoundsTxt",
@@ -1751,7 +1751,7 @@
       ]
     },
     {
-      "name": "UNITSND_PlayModeChangeSound",
+      "name": "sPlayModeChangeSound",
       "address": "004cc410",
       "lines": [
         {
@@ -1761,20 +1761,20 @@
       ],
       "namespace": "D2Client::UNIT::UnitSnd",
       "calledFunctions": [
-        "UNITSND_PlayModeChangeSound",
-        "GetSndUnitType",
+        "sPlayModeChangeSound",
+        "sGetSndUnitType",
         "StatsGetState",
-        "UNITSND_ResolveSoundFromFlags",
-        "SOUND_PlaySound",
-        "GetPlayerUnit_UI",
-        "SOUND_SetChannelPriority",
-        "UNITSND_StopAllCombatSounds",
+        "ResolveSoundFromFlags",
+        "SoundPlaySound",
+        "GetPlayerUnitUI",
+        "SetChannelPriority",
+        "StopAllCombatSounds",
         "MuteOrUnmuteUnitSounds",
-        "TxtGetSoundIdLineFromUnit",
-        "SOUND_FindChannelForSound",
-        "GetSndUnitClassId",
-        "UNITSND_GetBaseSoundId",
-        "gnRecordingIndex"
+        "sTxtGetSoundIdLineFromUnit",
+        "FindChannelForSound",
+        "sGetSndUnitClassId",
+        "sGetBaseSoundId",
+        "GnRecordingIndex"
       ],
       "usedTypes": [
         "D2MonSoundsTxt",
@@ -1797,7 +1797,7 @@
       ]
     },
     {
-      "name": "UNITSND_DispatchModeChangeSound",
+      "name": "DispatchModeChangeSound",
       "address": "004cc5b0",
       "lines": [
         {
@@ -1807,17 +1807,17 @@
       ],
       "namespace": "D2Client::UNIT::UnitSnd",
       "calledFunctions": [
-        "UNITSND_DispatchModeChangeSound",
-        "GetSndUnitType",
-        "GetSndUnitClassId",
-        "GetSndUnitMode",
-        "UNITSND_PlayModeChangeSound",
-        "UNITSND_PlayAttackSound",
-        "UNITSND_PlayGetHitSound",
-        "SOUND_PlaySound",
-        "TxtGetSoundIdLineFromUnit",
-        "UNITSND_PlayMonsterSkillSound",
-        "UNITSND_StopAllCombatSounds"
+        "DispatchModeChangeSound",
+        "sGetSndUnitType",
+        "sGetSndUnitClassId",
+        "sGetSndUnitMode",
+        "sPlayModeChangeSound",
+        "PlayAttackSound",
+        "sPlayGetHitSound",
+        "SoundPlaySound",
+        "sTxtGetSoundIdLineFromUnit",
+        "sPlayMonsterSkillSound",
+        "StopAllCombatSounds"
       ],
       "usedTypes": [
         "D2MonSoundsTxt",

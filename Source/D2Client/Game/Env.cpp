@@ -79,7 +79,7 @@ float Abs2(float fValue) {
 }
 
 // 1.14d mac: 0006c2d8
-void __stdcall WEATHER_Init() {
+void __stdcall Init() {
     pEnvironmentParticles = Fog::Src::DataArrays::CreateDataArray("Environment Particles", 0x100, 0x28);
     Fog::Src::DataArrays::CloseDataArray(pEnvironmentParticles);
     gnWeatherParticleState = 0;
@@ -106,7 +106,7 @@ void __stdcall Free() {
 void __stdcall LoadCustomSettingsPerAreaAct5() {
     D2RoomStrc* pCurrentRoom = UNIT::CUnit::GetCurrentRoom();
     eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pCurrentRoom);
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_Net();
+    D2UnitStrc* pPlayer = UNIT::Player::UnitGetControlUnit();
     D2SeedStrc* pSeed = &pPlayer->sSeed;
     switch (eLevelId) {
       case LEVEL_Harrogath:
@@ -158,13 +158,13 @@ void __stdcall LoadCustomSettingsPerAreaAct5() {
 static inline void WEATHER_SetBlizzardState(int bBlizzard) {
     gnWeatherStateAct5 = bBlizzard;
     if (bBlizzard) {
-      WEATHER_TransitionState(2);
+      TransitionState(2);
     }
 }
 
 // Re-initialises the pEnvironmentParticles data array and halts (Env.cpp line 347, spParticleData->nTotalCount == 0) if entries remain in use.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-void __stdcall WEATHER_ResetEnvironmentParticles() {
+void __stdcall ResetEnvironmentParticles() {
     Fog::Src::DataArrays::InitDataArray(pEnvironmentParticles);
     if (!pEnvironmentParticles->nUsedCount) {
       return;
@@ -175,7 +175,7 @@ void __stdcall WEATHER_ResetEnvironmentParticles() {
 }
 
 // 1.14d mac: 0006e4c4
-static D2_INLINE void __stdcall WEATHER_SetEnabledState(int bForceReset, int bNewState) {
+static D2_INLINE void __stdcall sSetEnabledState(int bForceReset, int bNewState) {
     if (gnWeatherTransitionProgress && bNewState) {
       gnWeatherTransitionProgress = 0;
     }
@@ -193,9 +193,9 @@ static D2_INLINE void __stdcall WEATHER_SetEnabledState(int bForceReset, int bNe
     nWeatherParticleCountAct5 = bNewState;
 }
 
-void __stdcall WEATHER_InitializeRngParams() {
+void __stdcall InitRngParams() {
     uint64_t seed64;
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
+    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
     if (pPlayer) {
       D2SeedStrc sSeedUpdated;
       seed64 = (uint64_t)pPlayer->sSeed.nSeedLow * 0x6ac690c5 + (uint64_t)pPlayer->sSeed.nSeedHigh;
@@ -216,8 +216,8 @@ void __stdcall WEATHER_InitializeRngParams() {
 }
 
 // 1.14d mac: 0006c673
-static int __stdcall WEATHER_UpdateStateAct5(int bForceDisable) {
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
+static int __stdcall UpdateStateAct5(int bForceDisable) {
+    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
     if (!pPlayer) {
       return 0;
     }
@@ -229,12 +229,12 @@ static int __stdcall WEATHER_UpdateStateAct5(int bForceDisable) {
 
     const eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pCurrentRoom);
     if (D2Common::Drlg::GetActNoFromLevelNumber(eLevelId) != ACT_V) {
-      WEATHER_SetEnabledState(0, 0);
-      WEATHER_InitializeRngParams();
+      sSetEnabledState(0, 0);
+      InitRngParams();
       return 0;
     }
 
-    WEATHER_InitializeRngParams();
+    InitRngParams();
     int bBlizzardWeather = 0;
     int nSnowChanceThreshold = 0;
     switch (eLevelId) {
@@ -258,25 +258,25 @@ static int __stdcall WEATHER_UpdateStateAct5(int bForceDisable) {
     }
 
     if ((int)(D2_SeedRoll(&pPlayer->sSeed) % 100) < nSnowChanceThreshold && !bForceDisable) {
-      WEATHER_SetEnabledState(0, 0);
+      sSetEnabledState(0, 0);
       return 0;
     }
 
     WEATHER_SetBlizzardState(bBlizzardWeather);
-    WEATHER_SetEnabledState(bForceDisable, 1);
+    sSetEnabledState(bForceDisable, 1);
     return 0;
 }
 
 // 1.14d mac: 0006c774
-void __fastcall MISC_PrepareWeatherOverlay(eD2LevelId eLevel) {
+void __fastcall PrepareWeatherOverlay(eD2LevelId eLevel) {
     // Static local variables (originally global data)
-    static int gnWeatherSplashSpawnIntervalMs; D2_STATIC_GUARD_BSS(gnWeatherSplashSpawnIntervalMs, "D2Client::Draw::Weather::MISC_PrepareWeatherOverlay::gnWeatherSplashSpawnIntervalMs");
-    static uint32_t gnWeatherSplashMaxCount; D2_STATIC_GUARD_BSS(gnWeatherSplashMaxCount, "D2Client::Draw::Weather::MISC_PrepareWeatherOverlay::gnWeatherSplashMaxCount");
-    static int gbWeatherInitialized; D2_STATIC_GUARD_BSS(gbWeatherInitialized, "D2Client::Draw::Weather::MISC_PrepareWeatherOverlay::gbWeatherInitialized");
+    static int gnWeatherSplashSpawnIntervalMs; D2_STATIC_GUARD_BSS(gnWeatherSplashSpawnIntervalMs, "D2Client::Draw::Weather::PrepareWeatherOverlay::gnWeatherSplashSpawnIntervalMs");
+    static uint32_t gnWeatherSplashMaxCount; D2_STATIC_GUARD_BSS(gnWeatherSplashMaxCount, "D2Client::Draw::Weather::PrepareWeatherOverlay::gnWeatherSplashMaxCount");
+    static int gbWeatherInitialized; D2_STATIC_GUARD_BSS(gbWeatherInitialized, "D2Client::Draw::Weather::PrepareWeatherOverlay::gbWeatherInitialized");
 
-    WEATHER_UpdateStateAct5(1);
+    UpdateStateAct5(1);
     if (!gbWeatherInitialized) {
-      WEATHER_InitializeRngParams();
+      InitRngParams();
       gbWeatherInitialized = 1;
     }
 
@@ -319,25 +319,25 @@ void __fastcall MISC_PrepareWeatherOverlay(eD2LevelId eLevel) {
     char szPath[MAX_PATH];
     uint32_t nDC6Size;
     wsprintfA(szPath, "%s\\UncompOverlays\\Rain1", "DATA\\GLOBAL");
-    DC6_UncompOverlays_Rain[0] = Core::Archive::IMAGE_LoadWeatherDC6ToPointer(szPath, &nDC6Size, FALSE);
+    DC6_UncompOverlays_Rain[0] = Core::Archive::ImageLoadWeatherDC6ToPointer(szPath, &nDC6Size, FALSE);
     wsprintfA(szPath, "%s\\UncompOverlays\\Rain2", "DATA\\GLOBAL");
-    DC6_UncompOverlays_Rain[1] = Core::Archive::IMAGE_LoadWeatherDC6ToPointer(szPath, &nDC6Size, FALSE);
+    DC6_UncompOverlays_Rain[1] = Core::Archive::ImageLoadWeatherDC6ToPointer(szPath, &nDC6Size, FALSE);
     wsprintfA(szPath, "%s\\UncompOverlays\\Rain3", "DATA\\GLOBAL");
-    DC6_UncompOverlays_Rain[2] = Core::Archive::IMAGE_LoadWeatherDC6ToPointer(szPath, &nDC6Size, FALSE);
+    DC6_UncompOverlays_Rain[2] = Core::Archive::ImageLoadWeatherDC6ToPointer(szPath, &nDC6Size, FALSE);
     wsprintfA(szPath, "%s\\UncompOverlays\\Rain4", "DATA\\GLOBAL");
-    DC6_UncompOverlays_Rain[3] = Core::Archive::IMAGE_LoadWeatherDC6ToPointer(szPath, &nDC6Size, FALSE);
+    DC6_UncompOverlays_Rain[3] = Core::Archive::ImageLoadWeatherDC6ToPointer(szPath, &nDC6Size, FALSE);
     for (int i = 0; i < 4; ++i) {
       DC6_UncompOverlays_Rain_FrameCount[i] = D2CMP::SRC::CelCmp::ImageGetFramesCount(DC6_UncompOverlays_Rain[i]);
     }
 
     wsprintfA(szPath, "%s\\UncompOverlays\\bubble1", "DATA\\GLOBAL");
-    DC6_UncompOverlays_bubble[0] = Core::Archive::IMAGE_LoadWeatherDC6ToPointer(szPath, &nDC6Size, FALSE);
+    DC6_UncompOverlays_bubble[0] = Core::Archive::ImageLoadWeatherDC6ToPointer(szPath, &nDC6Size, FALSE);
     wsprintfA(szPath, "%s\\UncompOverlays\\bubble2", "DATA\\GLOBAL");
-    DC6_UncompOverlays_bubble[1] = Core::Archive::IMAGE_LoadWeatherDC6ToPointer(szPath, &nDC6Size, FALSE);
+    DC6_UncompOverlays_bubble[1] = Core::Archive::ImageLoadWeatherDC6ToPointer(szPath, &nDC6Size, FALSE);
     wsprintfA(szPath, "%s\\UncompOverlays\\bubble3", "DATA\\GLOBAL");
-    DC6_UncompOverlays_bubble[2] = Core::Archive::IMAGE_LoadWeatherDC6ToPointer(szPath, &nDC6Size, FALSE);
+    DC6_UncompOverlays_bubble[2] = Core::Archive::ImageLoadWeatherDC6ToPointer(szPath, &nDC6Size, FALSE);
     wsprintfA(szPath, "%s\\UncompOverlays\\bubble4", "DATA\\GLOBAL");
-    DC6_UncompOverlays_bubble[3] = Core::Archive::IMAGE_LoadWeatherDC6ToPointer(szPath, &nDC6Size, FALSE);
+    DC6_UncompOverlays_bubble[3] = Core::Archive::ImageLoadWeatherDC6ToPointer(szPath, &nDC6Size, FALSE);
     for (int i = 0; i < 4; ++i) {
       DC6_UncompOverlays_bubble_FrameCount[i] = D2CMP::SRC::CelCmp::ImageGetFramesCount(DC6_UncompOverlays_bubble[i]);
     }
@@ -346,11 +346,11 @@ void __fastcall MISC_PrepareWeatherOverlay(eD2LevelId eLevel) {
 }
 
 // 1.14d mac: 0006cd21
-void __stdcall WEATHER_FreeDC6Graphics() {
+void __stdcall FreeDC6Graphics() {
     DC6** ppBubbleDC6Cur = DC6_UncompOverlays_Rain;
     do {
       if (*ppBubbleDC6Cur) {
-        Core::Archive::DC6_FreeAndDelete(*ppBubbleDC6Cur);
+        Core::Archive::DC6FreeAndDelete(*ppBubbleDC6Cur);
         *ppBubbleDC6Cur = 0;
       }
 
@@ -360,7 +360,7 @@ void __stdcall WEATHER_FreeDC6Graphics() {
     ppBubbleDC6Cur = DC6_UncompOverlays_bubble;
     do {
       if (*ppBubbleDC6Cur) {
-        Core::Archive::DC6_FreeAndDelete(*ppBubbleDC6Cur);
+        Core::Archive::DC6FreeAndDelete(*ppBubbleDC6Cur);
         *ppBubbleDC6Cur = 0;
       }
 
@@ -368,17 +368,17 @@ void __stdcall WEATHER_FreeDC6Graphics() {
     } while ((intptr_t)ppBubbleDC6Cur < (intptr_t)&DC6_UncompOverlays_bubble[4]);
 }
 
-void __fastcall WEATHER_ClearParticleArrays(int bUpdateAct5) {
+void __fastcall ClearParticleArrays(int bUpdateAct5) {
     Fog::Src::DataArrays::InitDataArray(pEnvironmentSplashes);
     Fog::Src::DataArrays::InitDataArray(pEnvironmentBubbles);
     if (!bUpdateAct5) {
       return;
     }
 
-    WEATHER_UpdateStateAct5(bUpdateAct5);
+    UpdateStateAct5(bUpdateAct5);
 }
 
-void __fastcall WEATHER_InitBlizzardState(int nSpellId) {
+void __fastcall InitBlizzardState(int nSpellId) {
     if (gnWeatherTransitionProgress) {
       return;
     }
@@ -391,7 +391,7 @@ void __fastcall WEATHER_InitBlizzardState(int nSpellId) {
 
 // Registers: pSeed (ECX) is passed by WeatherEffects but not read.
 // 1.14d mac: 0006cdfb
-void __fastcall WEATHER_UpdateSplashes(D2SeedStrc * pSeed) {
+void __fastcall UpdateSplashes(D2SeedStrc * pSeed) {
     uint32_t bPerspective = D2gfx::D2GFX::IsPerspectiveActive();
     D2DataArrayStrc* pSplashArray = pEnvironmentSplashes;
     short int* pSplashData = (short int*)pSplashArray->pData;
@@ -425,7 +425,7 @@ void __fastcall WEATHER_UpdateSplashes(D2SeedStrc * pSeed) {
 
 // Registers: pSeed (ECX) is passed by WeatherEffects but not read.
 // 1.14d mac: 0006ceb6
-void __fastcall WEATHER_UpdateBubbles(D2SeedStrc * pSeed) {
+void __fastcall UpdateBubbles(D2SeedStrc * pSeed) {
     uint32_t bPerspective = D2gfx::D2GFX::IsPerspectiveActive();
     D2DataArrayStrc* pArray = pEnvironmentBubbles;
     short int* pBubbleData = (short int*)pArray->pData;
@@ -458,11 +458,11 @@ void __fastcall WEATHER_UpdateBubbles(D2SeedStrc * pSeed) {
 }
 
 // 1.14d mac: 0006cf71
-void __fastcall WEATHER_SpawnSplash(int nScreenX, int nScreenY, int nWorldX, int nWorldY) {
+void __fastcall SpawnSplash(int nScreenX, int nScreenY, int nWorldX, int nWorldY) {
     int32_t nRoll;
     int32_t nRange;
     int* pSplashSlot;
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
+    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
     if (!pPlayer) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2d2);
       exit(-1);
@@ -508,11 +508,11 @@ void __fastcall WEATHER_SpawnSplash(int nScreenX, int nScreenY, int nWorldX, int
 }
 
 // 1.14d mac: 0006d152
-void __fastcall WEATHER_SpawnBubble(int nScreenX, int nScreenY, int nWorldX, int nWorldY) {
+void __fastcall SpawnBubble(int nScreenX, int nScreenY, int nWorldX, int nWorldY) {
     int nRange;
     int nPosY;
     int32_t nRollResult;
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
+    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
     if (!pPlayer) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2fc);
       exit(-1);
@@ -547,9 +547,9 @@ void __fastcall WEATHER_SpawnBubble(int nScreenX, int nScreenY, int nWorldX, int
     pBubble->_pad1 = 2;
 }
 
-static void __stdcall WEATHER_GetLightingTint(int nIntensity, uint8_t * pOutTint, uint8_t * pOutAlpha) {
+static void __stdcall sGetLightingTint(int nIntensity, uint8_t * pOutTint, uint8_t * pOutAlpha) {
     // Static local variables (originally global data)
-    static uint8_t gaWeatherLightTintData[7] = { 0xc8, 0x40, 0xa0, 0x20, 0x50, 0x40, 0xa0 }; D2_STATIC_GUARD(gaWeatherLightTintData, "D2Client::Draw::Weather::WEATHER_GetLightingTint::gaWeatherLightTintData");
+    static uint8_t gaWeatherLightTintData[7] = { 0xc8, 0x40, 0xa0, 0x20, 0x50, 0x40, 0xa0 }; D2_STATIC_GUARD(gaWeatherLightTintData, "D2Client::Draw::Weather::sGetLightingTint::gaWeatherLightTintData");
 
     int bUseSoftwareRenderer;
     eD2RendererMode eRenderer = D2gfx::D2GFX::GetRendererMode();
@@ -594,7 +594,7 @@ static void __stdcall WEATHER_GetLightingTint(int nIntensity, uint8_t * pOutTint
 }
 
 // 1.14d mac: 0006e0ce
-static void WEATHER_SpawnParticle(D2SeedStrc * pSeed) {
+static void sSpawnParticle(D2SeedStrc * pSeed) {
     const int nSlot = Fog::Src::DataArrays::GetMissileField(pEnvironmentParticles);
     if (nSlot == -1) {
       return;
@@ -623,7 +623,7 @@ static void WEATHER_SpawnParticle(D2SeedStrc * pSeed) {
         exit(-1);
       }
 
-      WEATHER_GetLightingTint(pParticle->nLineIndex, &pParticle->nAlpha, &pParticle->nColor);
+      sGetLightingTint(pParticle->nLineIndex, &pParticle->nAlpha, &pParticle->nColor);
       return;
     }
 
@@ -649,9 +649,9 @@ static void WEATHER_SpawnParticle(D2SeedStrc * pSeed) {
     pParticle->nFadeCountdown = 3;
 }
 
-void __stdcall WEATHER_UpdateParticles(D2SeedStrc * pSeed) {
+void __stdcall UpdateParticles(D2SeedStrc * pSeed) {
     // Static local variables (originally global data)
-    static uint32_t gnWeatherParticleSinPhase; D2_STATIC_GUARD_BSS(gnWeatherParticleSinPhase, "D2Client::Draw::Weather::WEATHER_UpdateParticles::gnWeatherParticleSinPhase");
+    static uint32_t gnWeatherParticleSinPhase; D2_STATIC_GUARD_BSS(gnWeatherParticleSinPhase, "D2Client::Draw::Weather::UpdateParticles::gnWeatherParticleSinPhase");
 
     int nIndex;
     int nXDrift;
@@ -680,7 +680,7 @@ void __stdcall WEATHER_UpdateParticles(D2SeedStrc * pSeed) {
           if (!pParticleData->nFadeCountdown) {
             Fog::Src::DataArrays::ArrayFreeAtIndex(pEnvironmentParticles, nIndex << 0x10);
             if (pEnvironmentParticles->nUsedCount < gnWeatherParticleState) {
-              WEATHER_SpawnParticle(pSeed);
+              sSpawnParticle(pSeed);
             }
           } else {
             pParticleData->nSpeed = 0;
@@ -709,7 +709,7 @@ void __stdcall WEATHER_UpdateParticles(D2SeedStrc * pSeed) {
     gnWeatherParticleSinPhase++;
 }
 
-void __stdcall WEATHER_DrawParticles() {
+void __stdcall DrawParticles() {
     // Static local variables (originally global data)
     static D2WeatherLineOffsetStrc gaWeatherLineOffsets[9] = {
     {
@@ -766,7 +766,7 @@ void __stdcall WEATHER_DrawParticles() {
         /* .nEndX = */ -0x2,
         /* .nEndY = */ 0x2
     }
-}; D2_STATIC_GUARD(gaWeatherLineOffsets, "D2Client::Draw::Weather::WEATHER_DrawParticles::gaWeatherLineOffsets");
+}; D2_STATIC_GUARD(gaWeatherLineOffsets, "D2Client::Draw::Weather::DrawParticles::gaWeatherLineOffsets");
 
     if (D2gfx::D2GFX::GetLowQuality()) {
       return;
@@ -840,7 +840,7 @@ static void WEATHER_DrawBlizzardWhiteout() {
 
 // WEATHER_GetLevelWeatherFlags (Mac 0006d327): the weather callers of this file expand it; the Mac calls it.
 static inline void WEATHER_GetLevelWeatherFlags(BOOL * pbCanRain, BOOL * pbCanMud) {
-    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnit_Net();
+    D2UnitStrc* pUnit = UNIT::Player::UnitGetControlUnit();
     *pbCanRain = 0;
     *pbCanMud = 0;
     if (!pUnit) {
@@ -853,22 +853,22 @@ static inline void WEATHER_GetLevelWeatherFlags(BOOL * pbCanRain, BOOL * pbCanMu
     *pbCanMud = D2Common::DATATBLS::LvlTbls::LevelCanHaveMud(eLevel) != 0;
 }
 
-static void Unreferenced_00473720(BOOL * pbCanRain, BOOL * pbCanMud) {
+static void GetCurrentLevelRainMud(BOOL * pbCanRain, BOOL * pbCanMud) {
     WEATHER_GetLevelWeatherFlags(pbCanRain, pbCanMud);
 }
 
 // 1.14d mac: 0006d327
-uint32_t __stdcall WEATHER_GetCurrentLevelWeatherFlags() {
+uint32_t __stdcall GetCurrentLevelWeatherFlags() {
     BOOL bCanRain;
     BOOL bCanMud;
     WEATHER_GetLevelWeatherFlags(&bCanRain, &bCanMud);
     return bCanMud;
 }
 
-static void WEATHER_UpdateParticleCount(D2SeedStrc * pSeed) {
+static void sUpdateParticleCount(D2SeedStrc * pSeed) {
     uint64_t seed64;
     while (pEnvironmentParticles->nUsedCount < gnWeatherParticleState) {
-      WEATHER_SpawnParticle(pSeed);
+      sSpawnParticle(pSeed);
     }
 
     int nChangeRate = nWeatherParticleCountAct5 != 0 ? 0x1U : 0x2U;
@@ -915,11 +915,11 @@ static void WEATHER_UpdateParticleCount(D2SeedStrc * pSeed) {
 }
 
 // 1.14d mac: 0006d8f8
-void __stdcall DRAW_Overlay_Weather() {
+void __stdcall OverlayWeather() {
     BOOL bIsRainLevel;
     BOOL bIsMudLevel;
     WEATHER_GetLevelWeatherFlags(&bIsRainLevel, &bIsMudLevel);
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
+    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
     if (!pPlayer) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x573);
       exit(-1);
@@ -937,9 +937,9 @@ void __stdcall DRAW_Overlay_Weather() {
           gnWeatherTransitionState = 0;
           if (gnBlizzardSoundPlayed) {
             const int nDelay = D2Game::Seed::RollBetweenMinAndMax(pSeed, 0x19, 0x32);
-            int nSound = Sound::SOUND_PlaySound(SOUND_ITEM_BOOTSCHAIN, nullptr, nDelay, 0, 0);
+            int nSound = Sound::SoundPlaySound(SOUND_ITEM_BOOTSCHAIN, nullptr, nDelay, 0, 0);
             if (nSound) {
-              Sound::SOUND_PlayEnvironmentSound(nSound, D2Game::Seed::RollBetweenMinAndMax(pSeed, -200, 400), D2Game::Seed::RollBetweenMinAndMax(pSeed, -200, 400), 0);
+              Sound::PlayEnvironmentSound(nSound, D2Game::Seed::RollBetweenMinAndMax(pSeed, -200, 400), D2Game::Seed::RollBetweenMinAndMax(pSeed, -200, 400), 0);
             }
           } else {
             gnBlizzardSoundPlayed = 1;
@@ -956,11 +956,11 @@ void __stdcall DRAW_Overlay_Weather() {
       return;
     }
 
-    WEATHER_DrawParticles();
+    DrawParticles();
 }
 
 // 1.14d mac: 0006de11
-void __fastcall WEATHER_DrawBubbles(D2DataArrayStrc * pBubbleArray, DC6 * * pDC6Table) {
+void __fastcall DrawBubbles(D2DataArrayStrc * pBubbleArray, DC6 * * pDC6Table) {
     uint32_t bPerspective = D2gfx::D2GFX::IsPerspectiveActive();
     int nXOffset = 0;
     int nMinX = 0;
@@ -1015,19 +1015,19 @@ void __fastcall WEATHER_DrawBubbles(D2DataArrayStrc * pBubbleArray, DC6 * * pDC6
 }
 
 // 1.14d mac: 0006e022
-void __stdcall DRAW_WORLD_RainEffectOnFloor() {
+void __stdcall RainEffectOnFloor() {
     if (pEnvironmentSplashes->nUsedCount) {
-      WEATHER_DrawBubbles(pEnvironmentSplashes, DC6_UncompOverlays_Rain);
+      DrawBubbles(pEnvironmentSplashes, DC6_UncompOverlays_Rain);
     }
     if (!pEnvironmentBubbles->nUsedCount) {
       return;
     }
 
-    WEATHER_DrawBubbles(pEnvironmentBubbles, DC6_UncompOverlays_bubble);
+    DrawBubbles(pEnvironmentBubbles, DC6_UncompOverlays_bubble);
 }
 
 // 1.14d mac: 0006e077
-uint32_t __stdcall WEATHER_CanHaveRain() {
+uint32_t __stdcall CanHaveRain() {
     if (nWeatherParticleCountAct5) {
       return 0;
     }
@@ -1039,46 +1039,46 @@ uint32_t __stdcall WEATHER_CanHaveRain() {
 }
 
 // 1.14d mac: 0006e0a6
-float __stdcall WEATHER_FloatPassthrough() {
+float __stdcall FloatPassthrough() {
     return gnWeatherTransitionInitialized;
 }
 
-void __fastcall WEATHER_SetGlobalFlag(int nValue) {
+void __fastcall SetGlobalFlag(int nValue) {
     // Static local variables (originally global data)
-    static uint32_t gnWeatherGlobalFlag; D2_STATIC_GUARD_BSS(gnWeatherGlobalFlag, "D2Client::Draw::Weather::WEATHER_SetGlobalFlag::gnWeatherGlobalFlag");
+    static uint32_t gnWeatherGlobalFlag; D2_STATIC_GUARD_BSS(gnWeatherGlobalFlag, "D2Client::Draw::Weather::SetGlobalFlag::gnWeatherGlobalFlag");
 
     gnWeatherGlobalFlag = nValue;
 }
 
 // 1.14d mac: 0006e0bc
-void __fastcall ENV_Rcv0x54_NoOp(char * pBytes) {
+void __fastcall ReceiveNoOp(char * pBytes) {
 
 }
 
-void __fastcall ENV_Rcv0x54_NoOp_Unref_00473cb0(char * pBytes) {
+void __fastcall ReceiveNoOp2(char * pBytes) {
 
 }
 
-void __fastcall ENV_Rcv0x54_NoOp_Unref_00473cc0(char * pBytes) {
+void __fastcall ReceiveNoOp3(char * pBytes) {
 
 }
 
-void __stdcall ENV_InitClientSide_NoOp_Unref_00473cd0() {
+void __stdcall EnvInitClientSideNoOp() {
 
 }
 
 // 1.14d mac: 0006e0c4
-void __stdcall ENV_InitClientSide_NoOp() {
+void __stdcall EnvInitClientSideNoOp2() {
 
 }
 
 // 1.14d mac: 0006e0c9
-void __stdcall ENV_FreeClientSide_NoOp() {
+void __stdcall EnvFreeClientSideNoOp() {
 
 }
 
 // 1.14d mac: 0006c3e6
-void __fastcall WEATHER_TransitionState(uint32_t nState) {
+void __fastcall TransitionState(uint32_t nState) {
     if (3 >= nState) {
       {
         D2UnitStrc* pPlayer;
@@ -1087,7 +1087,7 @@ void __fastcall WEATHER_TransitionState(uint32_t nState) {
         }
 
         gnWeatherCurrentTransitionState = nState;
-        pPlayer = UNIT::Player::GetPlayerUnit_UI();
+        pPlayer = UNIT::Player::GetPlayerUnitUI();
         if (!pPlayer) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x137);
           exit(-1);
@@ -1098,7 +1098,7 @@ void __fastcall WEATHER_TransitionState(uint32_t nState) {
             gnWeatherParticleState = 0;
           break;
           case 1:
-            WEATHER_UpdateStateAct5(0);
+            UpdateStateAct5(0);
           gnWeatherOffsetXModulo = D2Game::Seed::RollBetweenMinAndMax(&pPlayer->sSeed, 0x20, 0xe0);
           return;
           case 2:
@@ -1117,14 +1117,14 @@ void __fastcall WEATHER_TransitionState(uint32_t nState) {
     exit(-1);
 }
 
-// Flips gnWeatherTransitionLock. Unlocking calls WEATHER_UpdateStateAct5(1). Locking zeroes the Act 5 and transition weather states, requires the player unit (halt, Env.cpp line 311), clears gnWeatherParticleState and resets the particle array (halt, line 347, if entries remain).
+// Flips gnWeatherTransitionLock. Unlocking calls UpdateStateAct5(1). Locking zeroes the Act 5 and transition weather states, requires the player unit (halt, Env.cpp line 311), clears gnWeatherParticleState and resets the particle array (halt, line 347, if entries remain).
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-void __stdcall WEATHER_ToggleTransitionLock() {
+void __stdcall ToggleTransitionLock() {
     gnWeatherTransitionLock = (int)!gnWeatherTransitionLock;
     if (gnWeatherTransitionLock) {
       gnWeatherStateAct5 = 0;
       gnWeatherCurrentTransitionState = 0;
-      D2UnitStrc* pDVar1 = UNIT::Player::GetPlayerUnit_UI();
+      D2UnitStrc* pDVar1 = UNIT::Player::GetPlayerUnitUI();
       if (!pDVar1) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x137);
         exit(-1);
@@ -1140,14 +1140,14 @@ void __stdcall WEATHER_ToggleTransitionLock() {
       }
     }
 
-    WEATHER_UpdateStateAct5(1);
+    UpdateStateAct5(1);
     return;
 }
 
-void __stdcall WEATHER_UpdateTransition(D2SeedStrc * pSeed) {
+void __stdcall UpdateTransition(D2SeedStrc * pSeed) {
     // Static local variables (originally global data)
-    static uint32_t gnWeatherTransitionDurationRolled; D2_STATIC_GUARD_BSS(gnWeatherTransitionDurationRolled, "D2Client::Draw::Weather::WEATHER_UpdateTransition::gnWeatherTransitionDurationRolled");
-    static uint32_t gnWeatherTransitionTicksRemaining; D2_STATIC_GUARD_BSS(gnWeatherTransitionTicksRemaining, "D2Client::Draw::Weather::WEATHER_UpdateTransition::gnWeatherTransitionTicksRemaining");
+    static uint32_t gnWeatherTransitionDurationRolled; D2_STATIC_GUARD_BSS(gnWeatherTransitionDurationRolled, "D2Client::Draw::Weather::UpdateTransition::gnWeatherTransitionDurationRolled");
+    static uint32_t gnWeatherTransitionTicksRemaining; D2_STATIC_GUARD_BSS(gnWeatherTransitionTicksRemaining, "D2Client::Draw::Weather::UpdateTransition::gnWeatherTransitionTicksRemaining");
 
     D2UnitStrc* pPlayer;
     if (!gnWeatherStateAct5 || gnWeatherCurrentTransitionState == 2) {
@@ -1161,7 +1161,7 @@ void __stdcall WEATHER_UpdateTransition(D2SeedStrc * pSeed) {
 
         gnWeatherTransitionDurationRolled = D2Game::Seed::RollBetweenMinAndMax(pSeed, gnWeatherRainParticleTimingMs[nCurrentState], gnWeatherRainTimingMin[nCurrentState]);
         gnWeatherTransitionTicksRemaining = gnWeatherTransitionDurationRolled;
-        WEATHER_TransitionState(nCurrentState);
+        TransitionState(nCurrentState);
       }
 
       gnWeatherTransitionTicksRemaining--;
@@ -1174,7 +1174,7 @@ void __stdcall WEATHER_UpdateTransition(D2SeedStrc * pSeed) {
       gnWeatherTransitionInitialized = (float)gnWeatherParticleState * 0.00390625;
     } else if (!gnWeatherTransitionLock) {
       gnWeatherCurrentTransitionState = 2;
-      pPlayer = UNIT::Player::GetPlayerUnit_UI();
+      pPlayer = UNIT::Player::GetPlayerUnitUI();
       if (!pPlayer) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x137);
         exit(-1);
@@ -1208,8 +1208,8 @@ void __stdcall WeatherEffects() {
     }
     WEATHER_bCanRain = bCanRain;
     WEATHER_bCanMud = bCanMud;
-    uint32_t nRecordingIndex = GAME::Game::gnRecordingIndex();
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
+    uint32_t nRecordingIndex = GAME::Game::GnRecordingIndex();
+    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
     if (!pPlayer) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x547);
       exit(-1);
@@ -1223,12 +1223,12 @@ void __stdcall WeatherEffects() {
     gnWeatherFrameIndex = nRecordingIndex;
     if (bCanRain) {
       if (pEnvironmentParticles->nUsedCount) {
-        WEATHER_UpdateParticles(pSeed);
+        UpdateParticles(pSeed);
       }
 
-      WEATHER_UpdateSplashes(pSeed);
-      WEATHER_UpdateTransition(pSeed);
-      WEATHER_UpdateParticleCount(pSeed);
+      UpdateSplashes(pSeed);
+      UpdateTransition(pSeed);
+      sUpdateParticleCount(pSeed);
     } else {
       gnWeatherTransitionInitialized = 0.0;
     }
@@ -1236,11 +1236,11 @@ void __stdcall WeatherEffects() {
       return;
     }
 
-    WEATHER_UpdateBubbles(pSeed);
+    UpdateBubbles(pSeed);
 }
 
 // 1.14d mac: 00060814
-int __fastcall WEATHER_ApproximateDistance(int nDeltaX, int nDeltaY) {
+int __fastcall ApproximateDistance(int nDeltaX, int nDeltaY) {
     int nAbsX = abs(nDeltaX);
     int nAbsY = abs(nDeltaY);
     if (nAbsX >= nAbsY) {
@@ -1251,6 +1251,6 @@ int __fastcall WEATHER_ApproximateDistance(int nDeltaX, int nDeltaY) {
 }
 
 static void * keep_00472530 = (0 ? (WEATHER_SetBlizzardState(*(int *)0), (void *)0) : (void *)0);
-static void * keep_00473720 = (0 ? (Unreferenced_00473720(*(BOOL * *)0, *(BOOL * *)0), (void *)0) : (void *)0);
+static void * keep_00473720 = (0 ? (GetCurrentLevelRainMud(*(BOOL * *)0, *(BOOL * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Client::Draw::Weather

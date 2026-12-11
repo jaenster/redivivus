@@ -158,7 +158,7 @@ static void sScrollNpcMenuList(D2DialogStrc * pDialog, int32_t nScrollDelta) {
       }
     } while (!pDialog->aStringData[iSelectedIndex].nCallbackParam);
 
-    Sound::SOUND_PlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
+    Sound::SoundPlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
     pDialog->nSelectedLine = iSelectedIndex;
 }
 
@@ -203,7 +203,7 @@ static int __stdcall sHandleMouseDownEvent(D2DialogStrc * pDialog, D2UIMouseMsgS
     pDialog->nSelectedLine = nErrorLine;
     pDialog->nHighlightFrame = nErrorLine;
     if (nErrorLine != nPrevHighlight && nErrorLine != -1) {
-      Sound::SOUND_PlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
+      Sound::SoundPlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
       return 1;
     }
 
@@ -736,8 +736,8 @@ void __stdcall InitSystem() {
 // 1.14d mac: 000a3201
 void __stdcall ShutdownSystem() {
     if (gnDialogStructAllocCount) {
-      _Message::MESSAGE_UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsUIDialogFlagInit, 0xe);
-      _Message::MESSAGE_UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), &g_UIFlagInitDialogMouseWheel, 1);
+      _Message::UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsUIDialogFlagInit, 0xe);
+      _Message::UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), &g_UIFlagInitDialogMouseWheel, 1);
       gnDialogCounter--;
     }
 
@@ -812,7 +812,7 @@ D2DialogStrc * __fastcall AllocDialogStrcWithBackground(int32_t nX, int32_t nY, 
     LONG nDialogY = nY;
     ui::RegisterAutoMapEventHandlers(0);
     Inv::SetInventoryActive(0);
-    GAME::Game::UI_ResetInputState();
+    GAME::Game::UIResetInputState();
     if (!nfpDialogFunc) {
       return nullptr;
     }
@@ -847,7 +847,7 @@ D2DialogStrc * __fastcall AllocDialogStrcWithBackground(int32_t nX, int32_t nY, 
     pDialog->nDrawFrameCount = 0;
     pDialog->bHasBackground = 1;
     sprintf(szBgPath, "%s\\ui\\menu\\%s", "DATA\\GLOBAL", gaszDialogBackgroundNames[nBackgroundId]);
-    DC6* pBgDC6 = Core::Archive::IMAGE_LoadDC6Ex(szBgPath, 0);
+    DC6* pBgDC6 = Core::Archive::ImageLoadDC6Ex(szBgPath, 0);
     pDialog->pBackgroundDC6 = pBgDC6;
     memset(&sBgGfxData, 0, sizeof(sBgGfxData));
     sBgGfxData.pDC6 = pDialog->pBackgroundDC6;
@@ -868,8 +868,8 @@ D2DialogStrc * __fastcall AllocDialogStrcWithBackground(int32_t nX, int32_t nY, 
     pDialog->pCoords2.y = nDialogY;
     gnDialogStructAllocCount = 1;
     RegisterHandler();
-    _Message::MESSAGE_RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsUIDialogFlagInit, 0xe);
-    _Message::MESSAGE_RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), &g_UIFlagInitDialogMouseWheel, 1);
+    _Message::RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsUIDialogFlagInit, 0xe);
+    _Message::RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), &g_UIFlagInitDialogMouseWheel, 1);
     gnDialogCounter++;
     if (gnDialogCounter_b != 1) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3c8);
@@ -883,7 +883,7 @@ D2DialogStrc * __fastcall AllocDialogStrcWithBackground(int32_t nX, int32_t nY, 
 D2DialogStrc * __fastcall AllocDialogStrc(int32_t nX, int32_t nY, fpDialogFunc fpDialogFunc1, fpDialogFunc fpDialogFunc2, int32_t nExtraParam1, int32_t nLayoutMode, int32_t nAutoLayout, int32_t nWidth, int32_t nHeight, int32_t nExtraParam2, int32_t nExtraParam3) {
     ui::RegisterAutoMapEventHandlers(0);
     Inv::SetInventoryActive(0);
-    GAME::Game::UI_ResetInputState();
+    GAME::Game::UIResetInputState();
     if (!fpDialogFunc1) {
       return nullptr;
     }
@@ -922,8 +922,8 @@ D2DialogStrc * __fastcall AllocDialogStrc(int32_t nX, int32_t nY, fpDialogFunc f
     pDialog->dwExtraParam3 = nExtraParam3;
     gnDialogStructAllocCount = 1;
     RegisterHandler();
-    _Message::MESSAGE_RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsUIDialogFlagInit, 0xe);
-    _Message::MESSAGE_RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), &g_UIFlagInitDialogMouseWheel, 1);
+    _Message::RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsUIDialogFlagInit, 0xe);
+    _Message::RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), &g_UIFlagInitDialogMouseWheel, 1);
     gnDialogCounter++;
     if (gnDialogCounter_b != 1) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x408);
@@ -943,10 +943,10 @@ void __fastcall FreeDialogStrc(D2DialogStrc * pDialog) {
       {
         D2DialogStrc* pCurrentDialog;
         ui::RegisterAutoMapEventHandlers(1);
-        _Message::MESSAGE_UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsUIDialogFlagInit, 0xe);
-        _Message::MESSAGE_UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), &g_UIFlagInitDialogMouseWheel, 1);
+        _Message::UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsUIDialogFlagInit, 0xe);
+        _Message::UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), &g_UIFlagInitDialogMouseWheel, 1);
         Inv::SetInventoryActive(1);
-        GAME::Select::SELECT_SetExclusionRect(nullptr);
+        GAME::Select::SetExclusionRect(nullptr);
         pCurrentDialog = gpDialogActual;
         pSubNode = pCurrentDialog->pDialogSub;
         gnDialogStructAllocCount = 0;
@@ -957,7 +957,7 @@ void __fastcall FreeDialogStrc(D2DialogStrc * pDialog) {
         }
 
         if (pCurrentDialog->bHasBackground && pCurrentDialog->pBackgroundDC6) {
-          Core::Archive::DC6_FreeAndDelete(pCurrentDialog->pBackgroundDC6);
+          Core::Archive::DC6FreeAndDelete(pCurrentDialog->pBackgroundDC6);
         }
 
         pPrevDialogNode = pCurrentDialog->pPrev;
@@ -1006,7 +1006,7 @@ void __fastcall DrawBackground(D2DialogStrc * pDialog) {
           D2gfx::D2GFX::DrawImage(&sGfxData, pDialog->pCoords2.x, pDialog->pCoords2.y + pDialog->nBackgroundHeight, -1, DRAW_SOLID, nullptr);
         }
       } else {
-        Engine::Gfx::D2GFX_DrawSolidRectExBySize(sBgRect.left, sBgRect.top, sBgRect.right - sBgRect.left + 1, sBgRect.bottom - sBgRect.top + 1, 0, DRAW_TRANSPARENT);
+        Engine::Gfx::DrawSolidRectExBySize(sBgRect.left, sBgRect.top, sBgRect.right - sBgRect.left + 1, sBgRect.bottom - sBgRect.top + 1, 0, DRAW_TRANSPARENT);
         ui::DrawDirectRectFrame(&sBgRect);
       }
 
@@ -1255,7 +1255,7 @@ void __fastcall AddStringData(D2DialogStrc * pDialog, uint16_t * szString, uint3
       nDialogX.left = pDialog->pCoords2.x;
       nDialogX.bottom = pDialog->nBackgroundHeight + nDialogX.top;
       nDialogX.right = pDialog->nBackgroundWidth + nDialogX.left;
-      GAME::Select::SELECT_SetExclusionRect(&nDialogX);
+      GAME::Select::SetExclusionRect(&nDialogX);
       if (!(pDialog->nSelectedLine == -1 && nCallbackParam)) {
         return;
       }

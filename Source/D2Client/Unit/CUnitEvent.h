@@ -44,9 +44,9 @@ namespace D2Client::UNIT::CUnitEvent {
 // @sourcefile .\UNIT\CUnitEvent.cpp
 void __fastcall FreeEventList(struct D2UnitStrc * pUnit);
 // @sourcefile .\UNIT\CUnitEvent.cpp
-struct D2CUnitEventStrc * __fastcall CUNITEVENT_Alloc(struct D2UnitStrc * pUnit, int nClientEvent, uint32_t dwEventData1, uint32_t dwEventData2, fnCUnitEventCallback pfnCallback, int nEventType, int nEventState);
+struct D2CUnitEventStrc * __fastcall Alloc(struct D2UnitStrc * pUnit, int nClientEvent, uint32_t dwEventData1, uint32_t dwEventData2, fnCUnitEventCallback pfnCallback, int nEventType, int nEventState);
 // @sourcefile .\UNIT\CUnitEvent.cpp
-void __fastcall CUNITEVENT_RemoveByTypeAndState(struct D2UnitStrc * pUnit, int32_t nEventType, int32_t nEventState);
+void __fastcall RemoveByTypeAndState(struct D2UnitStrc * pUnit, int32_t nEventType, int32_t nEventState);
 #endif // D2_MODULE_D2Client
 
 } // namespace D2Client::UNIT::CUnitEvent

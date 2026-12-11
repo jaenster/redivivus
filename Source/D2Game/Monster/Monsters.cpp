@@ -2289,7 +2289,7 @@ void __fastcall CorpseExplodeFixed(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint
     UNIT::SUnitDmg::DamageApplyAreaOfEffectDamage(pGame, pMissile, nPosX, nPosY, 6, &sDamage, 0, 0, nullptr, 0x583);
 }
 
-// Fires a Death Nova missile ring from a Shadow Warrior/Master minion when bShouldTrigger != 0. Selects the missile skill based on the owner's ShadowWarrior skill level (clamped to SKILL_Kick..SKILL_PoisonJavelin), then overrides to SKILL_Kick if the unit's life percentage exceeds 10%. Calls SKILLS_CreateMissileRing with missile id 0x5A at the calculated velocity.
+// Fires a Death Nova missile ring from a Shadow Warrior/Master minion when bShouldTrigger != 0. Selects the missile skill based on the owner's ShadowWarrior skill level (clamped to SKILL_Kick..SKILL_PoisonJavelin), then overrides to SKILL_Kick if the unit's life percentage exceeds 10%. Calls CreateMissileRing with missile id 0x5A at the calculated velocity.
 // 1.14d mac: 001e94c4
 void __fastcall ShadowDeathNova(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t dwUnused1, int32_t bShouldTrigger) {
     if (!bShouldTrigger) {
@@ -2310,7 +2310,7 @@ void __fastcall ShadowDeathNova(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_
       nSkillLevel = 1;
     }
 
-    SKILLS::SkillsServer::SKILLS_CreateMissileRing(pGame, pUnit, pUnit, MISSILE_Nova, SKILL_Attack, nSkillLevel, D2Common::DATATBLS::MissileTbls::CalcVelocity(0x5a, 0));
+    SKILLS::SkillsServer::CreateMissileRing(pGame, pUnit, pUnit, MISSILE_Nova, SKILL_Attack, nSkillLevel, D2Common::DATATBLS::MissileTbls::CalcVelocity(0x5a, 0));
 }
 
 // Server-side: emits the radial lightning-bolt nova fired by a lightning-enchanted unique monster when it is hit (row 17 column 2, run by timer event 7 that LightningEnchantedModeChange schedules on GetHit; also called directly by CastLightningUniqueBoltsIfNotGetHit). When bShouldTrigger is set and at least 10 game frames have passed since the last burst (stored in the monster's data field), sets the monster's lightning-enchant flag bit, records the current game frame, computes skill level = unit level/2 (min 1), then builds a D2SkillArgStrc at the unit's position and spawns MISSILE_Lightunique charged bolts using InitChargedBoltPath. Offsets are taken from the gnElementalDamageScale_LightningUnique / gnEnchantmentApplyScale_Lightning tables (4 directions x 2 bolts each). If <10 frames elapsed it instead clears the enchant flag bit and returns. No return value.
@@ -2451,7 +2451,7 @@ void __fastcall DeathMissileRing(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32
     }
 
     int32_t nMissileVelocity = D2Common::DATATBLS::MissileTbls::CalcVelocity(0x77, 0);
-    SKILLS::SkillsServer::SKILLS_CreateMissileRing(pGame, pUnit, pUnit, MISSILE_Coldunique, SKILL_Attack, eSkill, nMissileVelocity);
+    SKILLS::SkillsServer::CreateMissileRing(pGame, pUnit, pUnit, MISSILE_Coldunique, SKILL_Attack, eSkill, nMissileVelocity);
 }
 
 // 1.14d mac: 001e727f

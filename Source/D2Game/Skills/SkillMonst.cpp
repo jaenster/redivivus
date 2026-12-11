@@ -1891,7 +1891,7 @@ BOOL __fastcall SrvDoFuncFireMissileRingOnTarget(::SGAMEDATA * pGame, D2UnitStrc
     if (pTarget) {
       int32_t nVelocity;
       nVelocity = D2Common::DATATBLS::MissileTbls::CalcVelocity(eMissileId, nSkillLvl);
-      SkillsServer::SKILLS_CreateMissileRing(pGame, pUnit, pUnit, eMissileId, eSkill, nSkillLvl, nVelocity);
+      SkillsServer::CreateMissileRing(pGame, pUnit, pUnit, eMissileId, eSkill, nSkillLvl, nVelocity);
       return 1;
     }
 

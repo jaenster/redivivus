@@ -20,7 +20,7 @@ extern char string_IpaddressGameserverBattlenet[24];
 extern char RealmName[32];
 extern short gnTcpIpJoinId;
 extern eD2PlayerClassID nD2PlayerClassID;
-// Long connection timeout start tick (5 min check in Client_CheckConnectionTimeouts).
+// Long connection timeout start tick (5 min check in CheckConnectionTimeouts).
 extern int gConnectLongTimeoutStartTick;
 // Show the end-game congrats flow (set by TriggerEndGameCongratsExit).
 extern BOOL gShowEndGameCongrats;

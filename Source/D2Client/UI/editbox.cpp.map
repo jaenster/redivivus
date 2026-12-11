@@ -16,7 +16,7 @@
       "calledFunctions": [
         "Destructor",
         "FreeClientMemory",
-        "DC6_FreeAndDelete"
+        "DC6FreeAndDelete"
       ],
       "usedTypes": [
         "EditBoxImplementation",
@@ -71,7 +71,7 @@
       "namespace": "D2Client::UI::Editbox::EditBoxImplementation",
       "calledFunctions": [
         "Draw",
-        "D2GFX_DrawSolidRectExBySize",
+        "DrawSolidRectExBySize",
         "SetAndReturnLastFont",
         "win2Unicode",
         "DrawText0",
@@ -1204,7 +1204,7 @@
       "calledFunctions": [
         "Constructor",
         "sprintf",
-        "IMAGE_LoadDC6Ex",
+        "ImageLoadDC6Ex",
         "AllocClientMemory",
         "memset",
         "SetAndReturnLastFont",

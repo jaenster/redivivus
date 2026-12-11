@@ -4,7 +4,7 @@
   "file": "Source/D2Client/Engine/Gfx.cpp",
   "functions": [
     {
-      "name": "CLIENT_GetEffectiveInventory",
+      "name": "GetEffectiveInventory",
       "address": "0046db30",
       "lines": [
         {
@@ -14,9 +14,9 @@
       ],
       "namespace": "D2Client::Engine::Gfx",
       "calledFunctions": [
-        "CLIENT_GetEffectiveInventory",
+        "GetEffectiveInventory",
         "CheckUnitHasStateFlagIndex",
-        "MISSILE_GetOwnerUnit"
+        "MissileGetOwnerUnit"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -35,7 +35,7 @@
       ]
     },
     {
-      "name": "GFX_HashTextureName",
+      "name": "sHashTextureName",
       "address": "0046db90",
       "lines": [
         {
@@ -45,7 +45,7 @@
       ],
       "namespace": "D2Client::Engine::Gfx",
       "calledFunctions": [
-        "GFX_HashTextureName",
+        "sHashTextureName",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -64,7 +64,7 @@
       ]
     },
     {
-      "name": "GFX_ExtractFilenameFromPath",
+      "name": "sExtractFilenameFromPath",
       "address": "0046dbf0",
       "lines": [
         {
@@ -74,7 +74,7 @@
       ],
       "namespace": "D2Client::Engine::Gfx",
       "calledFunctions": [
-        "GFX_ExtractFilenameFromPath",
+        "sExtractFilenameFromPath",
         "strncpy"
       ],
       "dh": "3c2aae26",
@@ -90,7 +90,7 @@
       ]
     },
     {
-      "name": "GFX_FindTextureInCache",
+      "name": "FindTextureInCache",
       "address": "0046dc40",
       "lines": [
         {
@@ -100,11 +100,11 @@
       ],
       "namespace": "D2Client::Engine::Gfx",
       "calledFunctions": [
-        "GFX_FindTextureInCache",
+        "FindTextureInCache",
         "memset",
-        "GFX_ExtractFilenameFromPath",
+        "sExtractFilenameFromPath",
         "_strlwr",
-        "GFX_HashTextureName"
+        "sHashTextureName"
       ],
       "usedTypes": [
         "D2CofCacheStrc",
@@ -124,7 +124,7 @@
       ]
     },
     {
-      "name": "GFX_LoadCofFile",
+      "name": "sLoadCofFile",
       "address": "0046dcc0",
       "lines": [
         {
@@ -134,18 +134,18 @@
       ],
       "namespace": "D2Client::Engine::Gfx",
       "calledFunctions": [
-        "GFX_LoadCofFile",
+        "sLoadCofFile",
         "memset",
-        "GFX_ExtractFilenameFromPath",
+        "sExtractFilenameFromPath",
         "_strlwr",
-        "GFX_FindTextureInCache",
+        "FindTextureInCache",
         "AllocClientMemory",
         "GetMemoryPool",
         "D2FILE_AllocAndLoadD2File",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "GFX_HashTextureName"
+        "sHashTextureName"
       ],
       "usedTypes": [
         "D2CofCacheStrc",
@@ -168,7 +168,7 @@
       ]
     },
     {
-      "name": "GFX_LoadAndHashCofArchive",
+      "name": "sLoadAndHashCofArchive",
       "address": "0046ddf0",
       "lines": [
         {
@@ -178,7 +178,7 @@
       ],
       "namespace": "D2Client::Engine::Gfx",
       "calledFunctions": [
-        "GFX_LoadAndHashCofArchive",
+        "sLoadAndHashCofArchive",
         "GetMemoryPool",
         "D2FILE_AllocAndLoadD2File",
         "GetInstructionPointer",
@@ -206,7 +206,7 @@
       ]
     },
     {
-      "name": "GFX_SyncStateOverlayPriority",
+      "name": "sSyncStateOverlayPriority",
       "address": "0046def0",
       "lines": [
         {
@@ -216,7 +216,7 @@
       ],
       "namespace": "D2Client::Engine::Gfx",
       "calledFunctions": [
-        "GFX_SyncStateOverlayPriority"
+        "sSyncStateOverlayPriority"
       ],
       "usedTypes": [
         "D2GfxInfoStrc",
@@ -235,7 +235,7 @@
       ]
     },
     {
-      "name": "GFX_RemoveStateOverlayAndReprioritize",
+      "name": "sRemoveStateOverlayAndReprioritize",
       "address": "0046df40",
       "lines": [
         {
@@ -245,7 +245,7 @@
       ],
       "namespace": "D2Client::Engine::Gfx",
       "calledFunctions": [
-        "GFX_RemoveStateOverlayAndReprioritize",
+        "sRemoveStateOverlayAndReprioritize",
         "StatsGetState",
         "SetState",
         "StatesHasAuraFlagState"
@@ -275,7 +275,7 @@
       ]
     },
     {
-      "name": "GFX_RemoveOverlayFromUnit",
+      "name": "RemoveOverlayFromUnit",
       "address": "0046e040",
       "lines": [
         {
@@ -285,13 +285,13 @@
       ],
       "namespace": "D2Client::Engine::Gfx",
       "calledFunctions": [
-        "GFX_RemoveOverlayFromUnit",
+        "RemoveOverlayFromUnit",
         "GetGfxInfo",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "FreeLightMap",
-        "GFX_RemoveStateOverlayAndReprioritize",
+        "sRemoveStateOverlayAndReprioritize",
         "FreeClientMemory"
       ],
       "usedTypes": [
@@ -313,7 +313,7 @@
       ]
     },
     {
-      "name": "GFX_HasOverlayOfType",
+      "name": "HasOverlayOfType",
       "address": "0046e100",
       "lines": [
         {
@@ -323,7 +323,7 @@
       ],
       "namespace": "D2Client::Engine::Gfx",
       "calledFunctions": [
-        "GFX_HasOverlayOfType",
+        "HasOverlayOfType",
         "GetGfxInfo",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -348,7 +348,7 @@
       ]
     },
     {
-      "name": "GFX_SetOverlayFrame",
+      "name": "SetOverlayFrame",
       "address": "0046e150",
       "lines": [
         {
@@ -358,7 +358,7 @@
       ],
       "namespace": "D2Client::Engine::Gfx",
       "calledFunctions": [
-        "GFX_SetOverlayFrame",
+        "SetOverlayFrame",
         "GetGfxInfo",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -387,7 +387,7 @@
       ]
     },
     {
-      "name": "GFX_DrawOverlayOnUnit",
+      "name": "DrawOverlayOnUnit",
       "address": "0046e1b0",
       "lines": [
         {
@@ -397,11 +397,11 @@
       ],
       "namespace": "D2Client::Engine::Gfx",
       "calledFunctions": [
-        "GFX_DrawOverlayOnUnit",
+        "DrawOverlayOnUnit",
         "GetGfxInfo",
         "memset",
         "GetDirection",
-        "DC6_AssignParams",
+        "DC6AssignParams",
         "DrawImage"
       ],
       "usedTypes": [
@@ -435,7 +435,7 @@
       ]
     },
     {
-      "name": "DRAW_UNIT_States",
+      "name": "DrawUnitStates",
       "address": "0046e300",
       "lines": [
         {
@@ -445,7 +445,7 @@
       ],
       "namespace": "D2Client::Engine::Gfx",
       "calledFunctions": [
-        "DRAW_UNIT_States",
+        "DrawUnitStates",
         "GetGfxInfo",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -460,15 +460,15 @@
         "GetPrecisionX",
         "AdjustPerspectivePosition",
         "DrawGetTypeOfBorder",
-        "PARTICLE_GetX",
-        "PARTICLE_GetY",
-        "PARTICLE_GetScreenZ",
+        "GetX",
+        "GetY",
+        "GetScreenZ",
         "DRAW_UNIT_States_HaltTail",
         "memset",
         "GetDirection",
-        "DC6_AssignParams",
-        "GAMEDATA_GetBloodFlag",
-        "PALSHIFT_GetGreenBloodTable",
+        "DC6AssignParams",
+        "GetBloodFlag",
+        "GetGreenBloodTable",
         "DrawImage"
       ],
       "usedTypes": [
@@ -535,7 +535,7 @@
       ]
     },
     {
-      "name": "GFX_GetGfxInfoCofData",
+      "name": "GetGfxInfoCofData",
       "address": "0046e570",
       "lines": [
         {
@@ -545,7 +545,7 @@
       ],
       "namespace": "D2Client::Engine::Gfx",
       "calledFunctions": [
-        "GFX_GetGfxInfoCofData",
+        "GetGfxInfoCofData",
         "GetGfxInfo"
       ],
       "usedTypes": [
@@ -568,7 +568,7 @@
       ]
     },
     {
-      "name": "GFX_FindGfxInfoByModeAndWeapon",
+      "name": "FindGfxInfoByModeAndWeapon",
       "address": "0046e5a0",
       "lines": [
         {
@@ -578,12 +578,12 @@
       ],
       "namespace": "D2Client::Engine::Gfx",
       "calledFunctions": [
-        "GFX_FindGfxInfoByModeAndWeapon",
+        "FindGfxInfoByModeAndWeapon",
         "GetGfxInfo",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "CLIENT_GetEffectiveAnimMode"
+        "GetEffectiveAnimMode"
       ],
       "usedTypes": [
         "D2GfxInfoStrc",
@@ -608,7 +608,7 @@
       ]
     },
     {
-      "name": "GFX_FreeGfxInfoEntry",
+      "name": "sFreeGfxInfoEntry",
       "address": "0046e610",
       "lines": [
         {
@@ -618,7 +618,7 @@
       ],
       "namespace": "D2Client::Engine::Gfx",
       "calledFunctions": [
-        "GFX_FreeGfxInfoEntry",
+        "sFreeGfxInfoEntry",
         "GetGfxInfo",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -644,7 +644,7 @@
       ]
     },
     {
-      "name": "GFX_FindOrEvictGfxInfoEntry",
+      "name": "sFindOrEvictGfxInfoEntry",
       "address": "0046e690",
       "lines": [
         {
@@ -654,11 +654,11 @@
       ],
       "namespace": "D2Client::Engine::Gfx",
       "calledFunctions": [
-        "GFX_FindOrEvictGfxInfoEntry",
+        "sFindOrEvictGfxInfoEntry",
         "GetGfxInfo",
-        "CLIENT_GetEffectiveAnimMode",
-        "GFX_GetGfxInfoCofData",
-        "GFX_FreeGfxInfoEntry",
+        "GetEffectiveAnimMode",
+        "GetGfxInfoCofData",
+        "sFreeGfxInfoEntry",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -697,7 +697,7 @@
       ]
     },
     {
-      "name": "GFX_LoadCompositCof",
+      "name": "sLoadCompositCof",
       "address": "0046e740",
       "lines": [
         {
@@ -707,22 +707,22 @@
       ],
       "namespace": "D2Client::Engine::Gfx",
       "calledFunctions": [
-        "GFX_LoadCompositCof",
+        "sLoadCompositCof",
         "memset",
-        "GFXUTIL_IsValidUnitType",
+        "IsValidUnitType",
         "CheckUnitHasStateFlagIndex",
-        "MISSILE_GetOwnerUnit",
+        "MissileGetOwnerUnit",
         "GetCofPathWithTransform",
         "GetGfxInfo",
-        "GFX_FindOrEvictGfxInfoEntry",
+        "sFindOrEvictGfxInfoEntry",
         "AllocClientMemory",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "CLIENT_GetEffectiveUnitType",
-        "GFX_FindTextureInCache",
-        "GFX_LoadCofFile",
-        "GFX_GetGfxInfoCofData"
+        "GetEffectiveUnitType",
+        "FindTextureInCache",
+        "sLoadCofFile",
+        "GetGfxInfoCofData"
       ],
       "usedTypes": [
         "D2CofCacheStrc",
@@ -753,7 +753,7 @@
       ]
     },
     {
-      "name": "GFX_LoadMonsterModeCof",
+      "name": "sLoadMonsterModeCof",
       "address": "0046e8d0",
       "lines": [
         {
@@ -763,16 +763,16 @@
       ],
       "namespace": "D2Client::Engine::Gfx",
       "calledFunctions": [
-        "GFX_LoadMonsterModeCof",
+        "sLoadMonsterModeCof",
         "GetAnimOrSeqMode",
         "GetStateTransformGfx",
         "GetSomeMonsterStatFlag",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "GFXUTIL_GetGfxInfoComponent",
-        "GFX_LoadCompositCof",
-        "GFXUTIL_SetGfxInfoComponent"
+        "GetGfxInfoComponent",
+        "sLoadCompositCof",
+        "SetGfxInfoComponent"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -794,7 +794,7 @@
       ]
     },
     {
-      "name": "GFX_LoadObjectModeCof",
+      "name": "sLoadObjectModeCof",
       "address": "0046e980",
       "lines": [
         {
@@ -804,13 +804,13 @@
       ],
       "namespace": "D2Client::Engine::Gfx",
       "calledFunctions": [
-        "GFX_LoadObjectModeCof",
+        "sLoadObjectModeCof",
         "GetAnimOrSeqMode",
         "GetStateTransformGfx",
         "ObjectsGetLine",
-        "GFXUTIL_GetGfxInfoComponent",
-        "GFX_LoadCompositCof",
-        "GFXUTIL_SetGfxInfoComponent",
+        "GetGfxInfoComponent",
+        "sLoadCompositCof",
+        "SetGfxInfoComponent",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -836,7 +836,7 @@
       ]
     },
     {
-      "name": "GFX_LoadGenericModeCof",
+      "name": "sLoadGenericModeCof",
       "address": "0046ea50",
       "lines": [
         {
@@ -846,9 +846,9 @@
       ],
       "namespace": "D2Client::Engine::Gfx",
       "calledFunctions": [
-        "GFX_LoadGenericModeCof",
-        "GFX_LoadCompositCof",
-        "GFXUTIL_SetGfxInfoComponent"
+        "sLoadGenericModeCof",
+        "sLoadCompositCof",
+        "SetGfxInfoComponent"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -896,7 +896,7 @@
       ]
     },
     {
-      "name": "GFX_FreeAllGfxInfoEntries",
+      "name": "sFreeAllGfxInfoEntries",
       "address": "0046eac0",
       "lines": [
         {
@@ -906,8 +906,8 @@
       ],
       "namespace": "D2Client::Engine::Gfx",
       "calledFunctions": [
-        "GFX_FreeAllGfxInfoEntries",
-        "GFXUTIL_SetGfxInfoComponent",
+        "sFreeAllGfxInfoEntries",
+        "SetGfxInfoComponent",
         "GetGfxInfo",
         "FreeClientMemory",
         "GetInstructionPointer",
@@ -947,7 +947,7 @@
       ]
     },
     {
-      "name": "GFX_FreeOverlayList",
+      "name": "sFreeOverlayList",
       "address": "0046eb70",
       "lines": [
         {
@@ -957,7 +957,7 @@
       ],
       "namespace": "D2Client::Engine::Gfx",
       "calledFunctions": [
-        "GFX_FreeOverlayList",
+        "sFreeOverlayList",
         "FreeLightMap",
         "FreeClientMemory"
       ],
@@ -1014,7 +1014,7 @@
         "UnrecoverableInternalErrorHalt",
         "exit",
         "FreeClientMemory",
-        "GFX_FreeOverlayList"
+        "sFreeOverlayList"
       ],
       "usedTypes": [
         "D2GfxInfoStrc",
@@ -1031,7 +1031,7 @@
       ]
     },
     {
-      "name": "GFX_FreeUnitGfxInfoList",
+      "name": "FreeUnitGfxInfoList",
       "address": "0046ec80",
       "lines": [
         {
@@ -1041,7 +1041,7 @@
       ],
       "namespace": "D2Client::Engine::Gfx",
       "calledFunctions": [
-        "GFX_FreeUnitGfxInfoList",
+        "FreeUnitGfxInfoList",
         "GetGfxInfo",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -1063,7 +1063,7 @@
       ]
     },
     {
-      "name": "GFX_FreeNonBaseGfxInfoEntries",
+      "name": "FreeNonBaseGfxInfoEntries",
       "address": "0046ece0",
       "lines": [
         {
@@ -1073,7 +1073,7 @@
       ],
       "namespace": "D2Client::Engine::Gfx",
       "calledFunctions": [
-        "GFX_FreeNonBaseGfxInfoEntries",
+        "FreeNonBaseGfxInfoEntries",
         "GetGfxInfo",
         "FreeClientMemory",
         "GetInstructionPointer",
@@ -1095,7 +1095,7 @@
       ]
     },
     {
-      "name": "GFX_GetUnitHealthBarColor",
+      "name": "sGetUnitHealthBarColor",
       "address": "0046ed50",
       "lines": [
         {
@@ -1105,7 +1105,7 @@
       ],
       "namespace": "D2Client::Engine::Gfx",
       "calledFunctions": [
-        "GFX_GetUnitHealthBarColor",
+        "sGetUnitHealthBarColor",
         "GetColorFromCurrentPallete",
         "GetAnimOrSeqMode",
         "GetStateTransformGfx",
@@ -1142,15 +1142,15 @@
         "GetItemDataType",
         "StatsGetCurrentStat",
         "memset",
-        "DC6_AssignParams",
+        "DC6AssignParams",
         "GetOrLoadSprite",
         "GetDC6Height",
-        "GFXUTIL_IsDC6BlockOnScreen",
+        "IsDC6BlockOnScreen",
         "GetItemColor",
         "CheckItemFlag",
         "DrawImage",
         "GetDC6Width",
-        "DRAW_UNIT_States"
+        "DrawUnitStates"
       ],
       "usedTypes": [
         "D2GamePalShiftGreenBloodStrc",
@@ -1178,7 +1178,7 @@
       ]
     },
     {
-      "name": "D2GFX_DrawSolidRectExBySize",
+      "name": "DrawSolidRectExBySize",
       "address": "0046efd0",
       "lines": [
         {
@@ -1188,7 +1188,7 @@
       ],
       "namespace": "D2Client::Engine::Gfx",
       "calledFunctions": [
-        "D2GFX_DrawSolidRectExBySize",
+        "DrawSolidRectExBySize",
         "DrawSolidRectEx"
       ],
       "usedTypes": [
@@ -1224,7 +1224,7 @@
       ]
     },
     {
-      "name": "GFX_FreeAllModesGfxInfo",
+      "name": "FreeAllModesGfxInfo",
       "address": "0046f000",
       "lines": [
         {
@@ -1234,8 +1234,8 @@
       ],
       "namespace": "D2Client::Engine::Gfx",
       "calledFunctions": [
-        "GFX_FreeAllModesGfxInfo",
-        "GFX_FreeAllGfxInfoEntries"
+        "FreeAllModesGfxInfo",
+        "sFreeAllGfxInfoEntries"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -1249,7 +1249,7 @@
       ]
     },
     {
-      "name": "GFX_SetAllGfxInfoFlags",
+      "name": "SetAllGfxInfoFlags",
       "address": "0046f020",
       "lines": [
         {
@@ -1259,7 +1259,7 @@
       ],
       "namespace": "D2Client::Engine::Gfx",
       "calledFunctions": [
-        "GFX_SetAllGfxInfoFlags",
+        "SetAllGfxInfoFlags",
         "GetGfxInfo",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -1356,7 +1356,7 @@
       ]
     },
     {
-      "name": "GFX_RemoveOverlayById",
+      "name": "RemoveOverlayById",
       "address": "0046f0c0",
       "lines": [
         {
@@ -1366,12 +1366,12 @@
       ],
       "namespace": "D2Client::Engine::Gfx",
       "calledFunctions": [
-        "GFX_RemoveOverlayById",
+        "RemoveOverlayById",
         "GetGfxInfo",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "GFX_RemoveOverlayFromUnit"
+        "RemoveOverlayFromUnit"
       ],
       "usedTypes": [
         "D2GfxInfoStrc",
@@ -1397,7 +1397,7 @@
       ]
     },
     {
-      "name": "GFX_RemoveAllOverlays",
+      "name": "RemoveAllOverlays",
       "address": "0046f170",
       "lines": [
         {
@@ -1407,12 +1407,12 @@
       ],
       "namespace": "D2Client::Engine::Gfx",
       "calledFunctions": [
-        "GFX_RemoveAllOverlays",
+        "RemoveAllOverlays",
         "GetGfxInfo",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "GFX_RemoveOverlayFromUnit"
+        "RemoveOverlayFromUnit"
       ],
       "usedTypes": [
         "D2GfxInfoStrc",
@@ -1429,7 +1429,7 @@
       ]
     },
     {
-      "name": "GFX_SetCofDataFlags",
+      "name": "SetCofDataFlags",
       "address": "0046f1c0",
       "lines": [
         {
@@ -1439,7 +1439,7 @@
       ],
       "namespace": "D2Client::Engine::Gfx",
       "calledFunctions": [
-        "GFX_SetCofDataFlags",
+        "SetCofDataFlags",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1460,7 +1460,7 @@
       ]
     },
     {
-      "name": "GFX_GetCofDataFlags",
+      "name": "GetCofDataFlags",
       "address": "0046f1f0",
       "lines": [
         {
@@ -1470,7 +1470,7 @@
       ],
       "namespace": "D2Client::Engine::Gfx",
       "calledFunctions": [
-        "GFX_GetCofDataFlags",
+        "GetCofDataFlags",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1488,7 +1488,7 @@
       ]
     },
     {
-      "name": "GFX_SetPalShiftIndex",
+      "name": "SetPalShiftIndex",
       "address": "0046f220",
       "lines": [
         {
@@ -1498,7 +1498,7 @@
       ],
       "namespace": "D2Client::Engine::Gfx",
       "calledFunctions": [
-        "GFX_SetPalShiftIndex",
+        "SetPalShiftIndex",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1520,7 +1520,7 @@
       ]
     },
     {
-      "name": "GFX_GetPalShiftIndex",
+      "name": "GetPalShiftIndex",
       "address": "0046f250",
       "lines": [
         {
@@ -1530,7 +1530,7 @@
       ],
       "namespace": "D2Client::Engine::Gfx",
       "calledFunctions": [
-        "GFX_GetPalShiftIndex",
+        "GetPalShiftIndex",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1548,7 +1548,7 @@
       ]
     },
     {
-      "name": "GFX_ClearAllModeFlags",
+      "name": "ClearAllModeFlags",
       "address": "0046f280",
       "lines": [
         {
@@ -1558,9 +1558,9 @@
       ],
       "namespace": "D2Client::Engine::Gfx",
       "calledFunctions": [
-        "GFX_ClearAllModeFlags",
-        "CLIENT_GetEffectiveUnitType",
-        "GFXUTIL_SetGfxInfoComponent",
+        "ClearAllModeFlags",
+        "GetEffectiveUnitType",
+        "SetGfxInfoComponent",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1584,7 +1584,7 @@
       ]
     },
     {
-      "name": "GFX_LoadMonsterCofArchive",
+      "name": "LoadMonsterCofArchive",
       "address": "0046f310",
       "lines": [
         {
@@ -1594,8 +1594,8 @@
       ],
       "namespace": "D2Client::Engine::Gfx",
       "calledFunctions": [
-        "GFX_LoadMonsterCofArchive",
-        "GFX_LoadAndHashCofArchive"
+        "LoadMonsterCofArchive",
+        "sLoadAndHashCofArchive"
       ],
       "usedTypes": [
         "uint8_t"
@@ -1609,7 +1609,7 @@
       ]
     },
     {
-      "name": "GFX_FreeUnusedCofEntries",
+      "name": "sFreeUnusedCofEntries",
       "address": "0046f370",
       "lines": [
         {
@@ -1619,7 +1619,7 @@
       ],
       "namespace": "D2Client::Engine::Gfx",
       "calledFunctions": [
-        "GFX_FreeUnusedCofEntries",
+        "sFreeUnusedCofEntries",
         "FreeClientMemory"
       ],
       "usedTypes": [
@@ -1636,7 +1636,7 @@
       ]
     },
     {
-      "name": "GFX_FreePlayerCofCache",
+      "name": "FreePlayerCofCache",
       "address": "0046f3f0",
       "lines": [
         {
@@ -1646,8 +1646,8 @@
       ],
       "namespace": "D2Client::Engine::Gfx",
       "calledFunctions": [
-        "GFX_FreePlayerCofCache",
-        "GFX_FreeUnusedCofEntries",
+        "FreePlayerCofCache",
+        "sFreeUnusedCofEntries",
         "FreeClientMemory",
         "memset"
       ],
@@ -1663,7 +1663,7 @@
       ]
     },
     {
-      "name": "GFX_FreeMonsterCofCache",
+      "name": "FreeMonsterCofCache",
       "address": "0046f440",
       "lines": [
         {
@@ -1673,15 +1673,15 @@
       ],
       "namespace": "D2Client::Engine::Gfx",
       "calledFunctions": [
-        "GFX_FreeMonsterCofCache",
-        "GFX_FreeUnusedCofEntries",
+        "FreeMonsterCofCache",
+        "sFreeUnusedCofEntries",
         "FreeClientMemory",
         "memset"
       ],
       "dh": "eed82381"
     },
     {
-      "name": "GFX_BuildMonsterCofPath",
+      "name": "sBuildMonsterCofPath",
       "address": "0046f490",
       "lines": [
         {
@@ -1691,7 +1691,7 @@
       ],
       "namespace": "D2Client::Engine::Gfx",
       "calledFunctions": [
-        "GFX_BuildMonsterCofPath",
+        "sBuildMonsterCofPath",
         "TxtGetMonModeLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -1726,7 +1726,7 @@
       ]
     },
     {
-      "name": "GFX_PrecacheMonsterCofSprites",
+      "name": "sPrecacheMonsterCofSprites",
       "address": "0046f650",
       "lines": [
         {
@@ -1736,14 +1736,14 @@
       ],
       "namespace": "D2Client::Engine::Gfx",
       "calledFunctions": [
-        "GFX_PrecacheMonsterCofSprites",
+        "sPrecacheMonsterCofSprites",
         "memset",
-        "GFX_BuildMonsterCofPath",
-        "GFX_FindTextureInCache",
-        "GFX_LoadCofFile",
-        "GFXUTIL_Identity",
-        "GFXUTIL_GetCofLayerData",
-        "GFXUTIL_InitAndBuildMonsterCofParams",
+        "sBuildMonsterCofPath",
+        "FindTextureInCache",
+        "sLoadCofFile",
+        "Identity",
+        "GetCofLayerData",
+        "InitAndBuildMonsterCofParams",
         "GetOrLoadSprite",
         "PrecacheSpriteSync",
         "GetInstructionPointer",
@@ -1779,7 +1779,7 @@
       ]
     },
     {
-      "name": "GFX_PrecacheMonsterAllModes",
+      "name": "PrecacheMonsterAllModes",
       "address": "0046f870",
       "lines": [
         {
@@ -1789,9 +1789,9 @@
       ],
       "namespace": "D2Client::Engine::Gfx",
       "calledFunctions": [
-        "GFX_PrecacheMonsterAllModes",
+        "PrecacheMonsterAllModes",
         "memset",
-        "GFX_PrecacheMonsterCofSprites"
+        "sPrecacheMonsterCofSprites"
       ],
       "usedTypes": [
         "D2MonStats2Txt",
@@ -1838,7 +1838,7 @@
       ]
     },
     {
-      "name": "GFX_GetGfxMemory",
+      "name": "GetGfxMemory",
       "address": "0046f980",
       "lines": [
         {
@@ -1848,12 +1848,12 @@
       ],
       "namespace": "D2Client::Engine::Gfx",
       "calledFunctions": [
-        "GFX_GetGfxMemory"
+        "GetGfxMemory"
       ],
       "dh": "6f58831b"
     },
     {
-      "name": "GFX_GetCofCacheMemUsage",
+      "name": "GetCofCacheMemUsage",
       "address": "0046f990",
       "lines": [
         {
@@ -1863,12 +1863,12 @@
       ],
       "namespace": "D2Client::Engine::Gfx",
       "calledFunctions": [
-        "GFX_GetCofCacheMemUsage"
+        "GetCofCacheMemUsage"
       ],
       "dh": "37cf52ff"
     },
     {
-      "name": "GFX_GetCofCacheMemLimit",
+      "name": "GetCofCacheMemLimit",
       "address": "0046f9a0",
       "lines": [
         {
@@ -1878,12 +1878,12 @@
       ],
       "namespace": "D2Client::Engine::Gfx",
       "calledFunctions": [
-        "GFX_GetCofCacheMemLimit"
+        "GetCofCacheMemLimit"
       ],
       "dh": "7844ec18"
     },
     {
-      "name": "GFX_GetModeStatusEntry",
+      "name": "GetModeStatusEntry",
       "address": "0046f9d0",
       "lines": [
         {
@@ -1893,7 +1893,7 @@
       ],
       "namespace": "D2Client::Engine::Gfx",
       "calledFunctions": [
-        "GFX_GetModeStatusEntry"
+        "GetModeStatusEntry"
       ],
       "usedTypes": [
         "D2MonsterCofStatusEntryStrc",
@@ -1908,7 +1908,7 @@
       ]
     },
     {
-      "name": "GFX_LoadMonsterModeCofByState",
+      "name": "sLoadMonsterModeCofByState",
       "address": "0046f9e0",
       "lines": [
         {
@@ -1918,13 +1918,13 @@
       ],
       "namespace": "D2Client::Engine::Gfx",
       "calledFunctions": [
-        "GFX_LoadMonsterModeCofByState",
+        "sLoadMonsterModeCofByState",
         "GetAnimOrSeqMode",
         "GetStateTransformGfx",
         "GetSomeMonsterStatFlag",
-        "GFX_FreeUnitGfxInfoList",
-        "GFX_SetAllGfxInfoFlags",
-        "GFX_LoadMonsterModeCof"
+        "FreeUnitGfxInfoList",
+        "SetAllGfxInfoFlags",
+        "sLoadMonsterModeCof"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1944,7 +1944,7 @@
       ]
     },
     {
-      "name": "GFX_EnsureUnitCofLoaded",
+      "name": "EnsureUnitCofLoaded",
       "address": "0046fa80",
       "lines": [
         {
@@ -1954,14 +1954,14 @@
       ],
       "namespace": "D2Client::Engine::Gfx",
       "calledFunctions": [
-        "GFX_EnsureUnitCofLoaded",
+        "EnsureUnitCofLoaded",
         "GetAnimOrSeqMode",
         "GetStateTransformGfx",
-        "GFX_LoadMonsterModeCofByState",
-        "GFX_FindGfxInfoByModeAndWeapon",
-        "GFX_LoadCompositCof",
-        "GFXUTIL_SetGfxInfoComponent",
-        "GFX_LoadObjectModeCof"
+        "sLoadMonsterModeCofByState",
+        "FindGfxInfoByModeAndWeapon",
+        "sLoadCompositCof",
+        "SetGfxInfoComponent",
+        "sLoadObjectModeCof"
       ],
       "usedTypes": [
         "D2GfxInfoUnkStrc",
@@ -1988,7 +1988,7 @@
       ]
     },
     {
-      "name": "GFX_AsyncLoadUnitSprites",
+      "name": "AsyncLoadUnitSprites",
       "address": "0046fb60",
       "lines": [
         {
@@ -1998,22 +1998,22 @@
       ],
       "namespace": "D2Client::Engine::Gfx",
       "calledFunctions": [
-        "GFX_AsyncLoadUnitSprites",
+        "AsyncLoadUnitSprites",
         "CheckUnitHasStateFlagIndex",
-        "MISSILE_GetOwnerUnit",
+        "MissileGetOwnerUnit",
         "GetWeaponClassWithTransform",
-        "GFX_FindGfxInfoByModeAndWeapon",
-        "GFX_EnsureUnitCofLoaded",
+        "FindGfxInfoByModeAndWeapon",
+        "EnsureUnitCofLoaded",
         "sprintf",
         "GetGfxInfo",
-        "GFXUTIL_Identity",
+        "Identity",
         "GetDirection",
         "GetAnimOrSeqMode",
         "GetStateTransformGfx",
-        "GFXUTIL_CalcDirectionAndFrame",
-        "GFXUTIL_GetCofLayerData",
+        "CalcDirectionAndFrame",
+        "GetCofLayerData",
         "memset",
-        "DC6_AssignParams",
+        "DC6AssignParams",
         "GetOrLoadSprite",
         "PrecacheSpriteSync",
         "GetInstructionPointer",
@@ -2048,7 +2048,7 @@
       ]
     },
     {
-      "name": "GFX_AsyncLoadMonsterSprites",
+      "name": "sAsyncLoadMonsterSprites",
       "address": "0046fda0",
       "lines": [
         {
@@ -2058,10 +2058,10 @@
       ],
       "namespace": "D2Client::Engine::Gfx",
       "calledFunctions": [
-        "GFX_AsyncLoadMonsterSprites",
+        "sAsyncLoadMonsterSprites",
         "GetAnimOrSeqMode",
         "GetStateTransformGfx",
-        "GFX_AsyncLoadUnitSprites",
+        "AsyncLoadUnitSprites",
         "IsLoadPending"
       ],
       "usedTypes": [
@@ -2087,7 +2087,7 @@
       ]
     },
     {
-      "name": "GFX_PrecacheMonsterModeSprites",
+      "name": "sPrecacheMonsterModeSprites",
       "address": "0046feb0",
       "lines": [
         {
@@ -2097,9 +2097,9 @@
       ],
       "namespace": "D2Client::Engine::Gfx",
       "calledFunctions": [
-        "GFX_PrecacheMonsterModeSprites",
-        "CLIENT_GetEffectiveClassId",
-        "GFX_AsyncLoadMonsterSprites"
+        "sPrecacheMonsterModeSprites",
+        "GetEffectiveClassId",
+        "sAsyncLoadMonsterSprites"
       ],
       "usedTypes": [
         "D2MonStats2Txt",
@@ -2120,7 +2120,7 @@
       ]
     },
     {
-      "name": "GFX_AsyncLoadPlayerSprites",
+      "name": "sAsyncLoadPlayerSprites",
       "address": "0046ff50",
       "lines": [
         {
@@ -2130,10 +2130,10 @@
       ],
       "namespace": "D2Client::Engine::Gfx",
       "calledFunctions": [
-        "GFX_AsyncLoadPlayerSprites",
+        "sAsyncLoadPlayerSprites",
         "GetAnimOrSeqMode",
         "GetStateTransformGfx",
-        "GFX_AsyncLoadUnitSprites",
+        "AsyncLoadUnitSprites",
         "IsLoadPending"
       ],
       "usedTypes": [
@@ -2159,7 +2159,7 @@
       ]
     },
     {
-      "name": "Gfx_UpdateNearbyUnitGfx",
+      "name": "sUpdateNearbyUnitGfx",
       "address": "00470070",
       "lines": [
         {
@@ -2169,16 +2169,16 @@
       ],
       "namespace": "D2Client::Engine::Gfx",
       "calledFunctions": [
-        "Gfx_UpdateNearbyUnitGfx",
-        "GetPlayerUnit_UI",
+        "sUpdateNearbyUnitGfx",
+        "GetPlayerUnitUI",
         "UnitGetRoom",
         "DrlgRoomGetAdjacentRoomsList",
         "CountPendingLoads",
         "UILoadGame",
         "GetAnimOrSeqMode",
         "GetStateTransformGfx",
-        "GFX_PrecacheMonsterModeSprites",
-        "GFX_AsyncLoadPlayerSprites"
+        "sPrecacheMonsterModeSprites",
+        "sAsyncLoadPlayerSprites"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -2197,7 +2197,7 @@
       ]
     },
     {
-      "name": "GFX_InitCofSystem",
+      "name": "InitCofSystem",
       "address": "00470200",
       "lines": [
         {
@@ -2207,11 +2207,11 @@
       ],
       "namespace": "D2Client::Engine::Gfx",
       "calledFunctions": [
-        "GFX_InitCofSystem",
+        "InitCofSystem",
         "memset",
         "AllocServerMemory",
         "GetArchiveHandle",
-        "InitializeModeTokens"
+        "InitModeTokens"
       ],
       "dh": "bf6239d9",
       "paramStorage": [
@@ -2222,7 +2222,7 @@
       ]
     },
     {
-      "name": "GFX_ShutdownCofSystem",
+      "name": "ShutdownCofSystem",
       "address": "00470290",
       "lines": [
         {
@@ -2232,8 +2232,8 @@
       ],
       "namespace": "D2Client::Engine::Gfx",
       "calledFunctions": [
-        "GFX_ShutdownCofSystem",
-        "GFX_FreeUnusedCofEntries",
+        "ShutdownCofSystem",
+        "sFreeUnusedCofEntries",
         "FreeClientMemory",
         "memset",
         "FreeServerMemory"
@@ -2241,7 +2241,7 @@
       "dh": "aff186bc"
     },
     {
-      "name": "GFXProcessGameGfxLists",
+      "name": "GfxProcessGameGfxLists",
       "address": "00470350",
       "lines": [
         {
@@ -2251,10 +2251,10 @@
       ],
       "namespace": "D2Client::Engine::Gfx",
       "calledFunctions": [
-        "GFX_UpdateGfxThrottled",
-        "GFXProcessGameGfxLists",
+        "UpdateGfxThrottled",
+        "GfxProcessGameGfxLists",
         "GetTickCount",
-        "Gfx_UpdateNearbyUnitGfx"
+        "sUpdateNearbyUnitGfx"
       ],
       "usedTypes": [
         "int32_t"
@@ -2268,7 +2268,7 @@
       ]
     },
     {
-      "name": "GFX_AddOverlayToUnit",
+      "name": "AddOverlayToUnit",
       "address": "00470390",
       "lines": [
         {
@@ -2278,21 +2278,21 @@
       ],
       "namespace": "D2Client::Engine::Gfx",
       "calledFunctions": [
-        "GFX_AddOverlayToUnit",
+        "AddOverlayToUnit",
         "D2CheckExpansionGame",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "MonStatsMonStats2GetFlagsByBitOffset",
-        "GFX_HasOverlayOfType",
-        "GFX_RemoveOverlayById",
+        "HasOverlayOfType",
+        "RemoveOverlayById",
         "AllocClientMemory",
         "memset",
-        "GFXUTIL_GetOverlayFrameDelay",
+        "GetOverlayFrameDelay",
         "RandomRandomNumberSelector",
         "GetOverlayHeight",
         "AllocLightMap",
         "SetRadiusY",
         "GetGfxInfo",
-        "GFX_SyncStateOverlayPriority",
+        "sSyncStateOverlayPriority",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -2344,7 +2344,7 @@
       ]
     },
     {
-      "name": "GFX_LoadUnitModeCof",
+      "name": "LoadUnitModeCof",
       "address": "00470610",
       "lines": [
         {
@@ -2354,13 +2354,13 @@
       ],
       "namespace": "D2Client::Engine::Gfx",
       "calledFunctions": [
-        "GFX_LoadUnitModeCof",
+        "LoadUnitModeCof",
         "GetAnimOrSeqMode",
         "GetStateTransformGfx",
-        "GFX_LoadCompositCof",
-        "GFXUTIL_SetGfxInfoComponent",
-        "GFX_LoadMonsterModeCofByState",
-        "GFX_LoadObjectModeCof",
+        "sLoadCompositCof",
+        "SetGfxInfoComponent",
+        "sLoadMonsterModeCofByState",
+        "sLoadObjectModeCof",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -2385,7 +2385,7 @@
       ]
     },
     {
-      "name": "GFX_GetUnitSpriteOffset",
+      "name": "GetUnitSpriteOffset",
       "address": "004706e0",
       "lines": [
         {
@@ -2395,18 +2395,18 @@
       ],
       "namespace": "D2Client::Engine::Gfx",
       "calledFunctions": [
-        "GFX_GetUnitSpriteOffset",
+        "GetUnitSpriteOffset",
         "GetAnimOrSeqMode",
         "GetStateTransformGfx",
         "CheckUnitHasStateFlagIndex",
-        "MISSILE_GetOwnerUnit",
+        "MissileGetOwnerUnit",
         "GetWeaponClassWithTransform",
-        "GFX_FindGfxInfoByModeAndWeapon",
-        "GFX_EnsureUnitCofLoaded",
+        "FindGfxInfoByModeAndWeapon",
+        "EnsureUnitCofLoaded",
         "GetGfxInfo",
         "memset",
         "GetDirection",
-        "DC6_AssignParams",
+        "DC6AssignParams",
         "GetOrLoadSprite",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -2447,7 +2447,7 @@
       ]
     },
     {
-      "name": "GFX_IsUnitInsideBounds",
+      "name": "IsUnitInsideBounds",
       "address": "00470860",
       "lines": [
         {
@@ -2457,16 +2457,16 @@
       ],
       "namespace": "D2Client::Engine::Gfx",
       "calledFunctions": [
-        "GFX_IsUnitInsideBounds",
+        "IsUnitInsideBounds",
         "CheckUnitHasStateFlagIndex",
-        "MISSILE_GetOwnerUnit",
+        "MissileGetOwnerUnit",
         "GetWeaponClassWithTransform",
-        "GFX_FindGfxInfoByModeAndWeapon",
-        "GFX_EnsureUnitCofLoaded",
+        "FindGfxInfoByModeAndWeapon",
+        "EnsureUnitCofLoaded",
         "GetAnimOrSeqMode",
         "GetStateTransformGfx",
         "GetGfxInfo",
-        "GFXUTIL_Identity",
+        "Identity",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -2505,7 +2505,7 @@
       ]
     },
     {
-      "name": "GFX_IsUnitOnScreen",
+      "name": "IsUnitOnScreen",
       "address": "004709a0",
       "lines": [
         {
@@ -2515,16 +2515,16 @@
       ],
       "namespace": "D2Client::Engine::Gfx",
       "calledFunctions": [
-        "GFX_IsUnitOnScreen",
+        "IsUnitOnScreen",
         "CheckUnitHasStateFlagIndex",
-        "MISSILE_GetOwnerUnit",
+        "MissileGetOwnerUnit",
         "GetWeaponClassWithTransform",
-        "GFX_FindGfxInfoByModeAndWeapon",
-        "GFX_EnsureUnitCofLoaded",
+        "FindGfxInfoByModeAndWeapon",
+        "EnsureUnitCofLoaded",
         "GetAnimOrSeqMode",
         "GetStateTransformGfx",
         "GetGfxInfo",
-        "GFXUTIL_Identity",
+        "Identity",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -2563,7 +2563,7 @@
       ]
     },
     {
-      "name": "GFX_UpdateGfxThrottled",
+      "name": "UpdateGfxThrottled",
       "address": "00470b10",
       "lines": [
         {
@@ -2573,8 +2573,8 @@
       ],
       "namespace": "D2Client::Engine::Gfx",
       "calledFunctions": [
-        "GFX_UpdateGfxThrottled",
-        "Gfx_UpdateNearbyUnitGfx",
+        "UpdateGfxThrottled",
+        "sUpdateNearbyUnitGfx",
         "GetTickCount"
       ],
       "usedTypes": [
@@ -2589,7 +2589,7 @@
       ]
     },
     {
-      "name": "ANIM_ResetMonsterFrameCache",
+      "name": "AnimResetMonsterFrameCache",
       "address": "00470b70",
       "lines": [
         {
@@ -2599,13 +2599,13 @@
       ],
       "namespace": "D2Client::Engine::Gfx",
       "calledFunctions": [
-        "ANIM_ResetMonsterFrameCache",
+        "AnimResetMonsterFrameCache",
         "GetAnimOrSeqMode",
         "GetStateTransformGfx",
         "UnitGetRoom",
         "EndCutSceneReturnSceneState",
         "DrawGetLastPanelId",
-        "GFX_PrecacheMonsterModeSprites"
+        "sPrecacheMonsterModeSprites"
       ],
       "usedTypes": [
         "D2MonsterCofStatusEntryStrc",
@@ -2623,7 +2623,7 @@
       ]
     },
     {
-      "name": "GFX_UpdateOverlayAnimations",
+      "name": "UpdateOverlayAnimations",
       "address": "00470c30",
       "lines": [
         {
@@ -2633,17 +2633,17 @@
       ],
       "namespace": "D2Client::Engine::Gfx",
       "calledFunctions": [
-        "GFX_UpdateOverlayAnimations",
+        "UpdateOverlayAnimations",
         "GetGfxInfo",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "GetTickCount",
-        "CLIENT_GetEffectiveAnimMode",
-        "GFX_RemoveOverlayFromUnit",
+        "GetEffectiveAnimMode",
+        "RemoveOverlayFromUnit",
         "StatsGetState",
-        "GFX_RemoveStateOverlayAndReprioritize",
-        "GFX_AddOverlayToUnit"
+        "sRemoveStateOverlayAndReprioritize",
+        "AddOverlayToUnit"
       ],
       "usedTypes": [
         "D2GfxInfoStrc",
@@ -2663,7 +2663,7 @@
       ]
     },
     {
-      "name": "GFX_DrawUnitComponents",
+      "name": "sDrawUnitComponents",
       "address": "00470ec0",
       "lines": [
         {
@@ -2673,7 +2673,7 @@
       ],
       "namespace": "D2Client::Engine::Gfx",
       "calledFunctions": [
-        "GFX_DrawUnitComponents",
+        "sDrawUnitComponents",
         "GetAnimOrSeqMode",
         "GetStateTransformGfx",
         "DrawGetWorldOffsetX",
@@ -2681,24 +2681,24 @@
         "IsPerspectiveActive",
         "DrawGetTypeOfBorder",
         "GetPerspectiveCapable",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "SetPerspectiveCapable",
-        "GFX_IsUnitOnScreen",
-        "DRAW_UNIT_States",
+        "IsUnitOnScreen",
+        "DrawUnitStates",
         "GetShiftedFrameMetrics",
         "GetActPalettePointer",
         "CheckUnitHasStateFlagIndex",
-        "MISSILE_GetOwnerUnit",
+        "MissileGetOwnerUnit",
         "GetWeaponClassWithTransform",
-        "GFX_FindGfxInfoByModeAndWeapon",
-        "GFX_EnsureUnitCofLoaded",
+        "FindGfxInfoByModeAndWeapon",
+        "EnsureUnitCofLoaded",
         "GetGfxInfo",
-        "GFXUTIL_Identity",
-        "PALSHIFT_GetMonsterTransform",
+        "Identity",
+        "GetMonsterTransform",
         "IsSelected",
         "GetDirection",
-        "GFXUTIL_CalcDirectionAndFrame",
-        "GFXUTIL_GetCofLayerData",
+        "CalcDirectionAndFrame",
+        "GetCofLayerData",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -2707,20 +2707,20 @@
         "IsWindowMode",
         "GetClassId",
         "MonStatsGetMonStats2",
-        "GAMEDATA_GetBloodFlag",
-        "PALSHIFT_GetGreenBloodTable",
+        "GetBloodFlag",
+        "GetGreenBloodTable",
         "memset",
-        "DC6_AssignParams",
-        "GFXUTIL_GetEtherealTransparency",
-        "GFXUTIL_GetItemColorForBodyLoc",
-        "GFXUTIL_GetCofFrameCount",
+        "DC6AssignParams",
+        "GetEtherealTransparency",
+        "GetItemColorForBodyLoc",
+        "GetCofFrameCount",
         "GetPrecisionX",
         "GetPrecisionY",
         "DrawPerspectiveImage",
         "DrawImage",
-        "GFXUTIL_GetCofDrawOrder",
+        "GetCofDrawOrder",
         "StatsGetState",
-        "DRAW_WORLD_Unit"
+        "DrawWorldUnit"
       ],
       "usedTypes": [
         "D2GamePalShiftGreenBloodStrc",
@@ -2766,7 +2766,7 @@
       ]
     },
     {
-      "name": "GFX_DrawUnitShadow",
+      "name": "DrawUnitShadow",
       "address": "00471450",
       "lines": [
         {
@@ -2776,7 +2776,7 @@
       ],
       "namespace": "D2Client::Engine::Gfx",
       "calledFunctions": [
-        "GFX_DrawUnitShadow",
+        "DrawUnitShadow",
         "StatsGetState",
         "GetAnimOrSeqMode",
         "GetStateTransformGfx",
@@ -2787,16 +2787,16 @@
         "exit",
         "DrawGetWorldOffsetX",
         "GetScreenX",
-        "PARTICLE_GetPosXShifted",
+        "GetPosXShifted",
         "DrawGetWorldOffsetY",
         "GetScreenY",
-        "PARTICLE_GetPosYShifted",
+        "GetPosYShifted",
         "DrawGetTypeOfBorder",
-        "GFX_IsUnitOnScreen",
+        "IsUnitOnScreen",
         "GetDirection",
         "GetShiftedFrameMetrics",
         "memset",
-        "DC6_AssignParams",
+        "DC6AssignParams",
         "DrawShadow"
       ],
       "usedTypes": [
@@ -2829,48 +2829,48 @@
       "calledFunctions": [
         "DrawUnitShadows",
         "StatsGetState",
-        "GFXUTIL_IsValidUnitType",
-        "GFX_DrawUnitShadow",
+        "IsValidUnitType",
+        "DrawUnitShadow",
         "GetPerspectiveCapable",
         "IsPerspectiveActive",
-        "GetPlayerUnit_UI",
-        "CLIENT_GetEffectiveUnitType",
+        "GetPlayerUnitUI",
+        "GetEffectiveUnitType",
         "SetPerspectiveCapable",
-        "PARTICLE_GetScreenZ",
+        "GetScreenZ",
         "GetScreenX",
         "GetScreenY",
-        "PARTICLE_GetPosZRaw",
+        "GetPosZRaw",
         "GetPrecisionX",
         "GetPrecisionY",
         "IsInPerspectiveBounds",
         "AdjustPerspectivePosition",
         "DrawGetWorldOffsetX",
         "DrawGetWorldOffsetY",
-        "PARTICLE_GetX",
-        "PARTICLE_GetY",
+        "GetX",
+        "GetY",
         "ObjectsGetLine",
         "DrawGetTypeOfBorder",
-        "GFX_IsUnitOnScreen",
+        "IsUnitOnScreen",
         "GetAnimOrSeqMode",
         "GetStateTransformGfx",
         "GetShiftedFrameMetrics",
         "CheckUnitHasStateFlagIndex",
-        "MISSILE_GetOwnerUnit",
+        "MissileGetOwnerUnit",
         "GetWeaponClassWithTransform",
-        "GFX_FindGfxInfoByModeAndWeapon",
-        "GFX_EnsureUnitCofLoaded",
-        "GFX_GetGfxInfoCofData",
-        "GFXUTIL_Identity",
+        "FindGfxInfoByModeAndWeapon",
+        "EnsureUnitCofLoaded",
+        "GetGfxInfoCofData",
+        "Identity",
         "GetDirection",
-        "GFXUTIL_CalcDirectionAndFrame",
-        "GFXUTIL_GetCofLayerData",
+        "CalcDirectionAndFrame",
+        "GetCofLayerData",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "GFXUTIL_CalcMaxSpriteHeight",
-        "GFXUTIL_GetCofAnimSpeed",
+        "CalcMaxSpriteHeight",
+        "GetCofAnimSpeed",
         "memset",
-        "DC6_AssignParams",
+        "DC6AssignParams",
         "DrawShadow"
       ],
       "usedTypes": [
@@ -2892,7 +2892,7 @@
       ]
     },
     {
-      "name": "GFX_DrawUnitColoredShape",
+      "name": "DrawUnitColoredShape",
       "address": "00471a30",
       "lines": [
         {
@@ -2902,7 +2902,7 @@
       ],
       "namespace": "D2Client::Engine::Gfx",
       "calledFunctions": [
-        "GFX_DrawUnitColoredShape",
+        "DrawUnitColoredShape",
         "GetAnimOrSeqMode",
         "GetStateTransformGfx",
         "IsPerspectiveActive",
@@ -2915,12 +2915,12 @@
         "DrawGetWorldOffsetY",
         "GetScreenY",
         "DrawGetTypeOfBorder",
-        "GFX_IsUnitOnScreen",
-        "GFX_GetUnitHealthBarColor",
+        "IsUnitOnScreen",
+        "sGetUnitHealthBarColor",
         "GetDirection",
         "GetShiftedFrameMetrics",
         "memset",
-        "DC6_AssignParams",
+        "DC6AssignParams",
         "DrawImageColoredShape"
       ],
       "usedTypes": [
@@ -2941,7 +2941,7 @@
       ]
     },
     {
-      "name": "GFX_DrawUnitSelectionShape",
+      "name": "DrawUnitSelectionShape",
       "address": "00471bd0",
       "lines": [
         {
@@ -2951,42 +2951,42 @@
       ],
       "namespace": "D2Client::Engine::Gfx",
       "calledFunctions": [
-        "GFX_DrawUnitSelectionShape",
+        "DrawUnitSelectionShape",
         "IsPerspectiveActive",
-        "GFX_DrawUnitColoredShape",
+        "DrawUnitColoredShape",
         "GetScreenX",
         "DrawGetWorldOffsetX",
-        "PARTICLE_GetX",
+        "GetX",
         "GetScreenY",
         "DrawGetWorldOffsetY",
-        "PARTICLE_GetY",
-        "PARTICLE_GetScreenZ",
+        "GetY",
+        "GetScreenZ",
         "GetPrecisionY",
         "GetPrecisionX",
         "AdjustPerspectivePosition",
         "DrawGetTypeOfBorder",
-        "GFX_IsUnitOnScreen",
-        "GFX_GetUnitHealthBarColor",
+        "IsUnitOnScreen",
+        "sGetUnitHealthBarColor",
         "GetAnimOrSeqMode",
         "GetStateTransformGfx",
         "GetDirection",
         "GetShiftedFrameMetrics",
         "CheckUnitHasStateFlagIndex",
-        "MISSILE_GetOwnerUnit",
+        "MissileGetOwnerUnit",
         "GetWeaponClassWithTransform",
-        "GFX_FindGfxInfoByModeAndWeapon",
-        "GFX_EnsureUnitCofLoaded",
-        "GFX_GetGfxInfoCofData",
-        "GFXUTIL_Identity",
-        "GFXUTIL_CalcDirectionAndFrame",
-        "GFXUTIL_GetCofLayerData",
+        "FindGfxInfoByModeAndWeapon",
+        "EnsureUnitCofLoaded",
+        "GetGfxInfoCofData",
+        "Identity",
+        "CalcDirectionAndFrame",
+        "GetCofLayerData",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "GFXUTIL_CalcMaxSpriteHeight",
-        "GFXUTIL_GetUnitCofDirectionOnScreen",
+        "CalcMaxSpriteHeight",
+        "GetUnitCofDirectionOnScreen",
         "memset",
-        "DC6_AssignParams",
+        "DC6AssignParams",
         "DrawImageColoredShape"
       ],
       "usedTypes": [
@@ -3007,7 +3007,7 @@
       ]
     },
     {
-      "name": "DRAW_WORLD_Unit_1",
+      "name": "DrawWorldUnit1",
       "address": "00471ec0",
       "lines": [
         {
@@ -3017,40 +3017,40 @@
       ],
       "namespace": "D2Client::Engine::Gfx",
       "calledFunctions": [
-        "DRAW_WORLD_Unit_1",
+        "DrawWorldUnit1",
         "IsPerspectiveActive",
         "DecrementGfxTimer",
-        "GFX_DrawUnitSelectionShape",
+        "DrawUnitSelectionShape",
         "GetAnimOrSeqMode",
         "GetStateTransformGfx",
-        "PARTICLE_GetX",
-        "PARTICLE_GetY",
-        "PARTICLE_GetScreenZ",
+        "GetX",
+        "GetY",
+        "GetScreenZ",
         "ObjectsGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "GFXUTIL_IsValidUnitType",
-        "GFX_DrawUnitComponents",
+        "IsValidUnitType",
+        "sDrawUnitComponents",
         "GetDirection",
         "GetShiftedFrameMetrics",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "GetActPalettePointer",
         "GetItemDataType",
         "StatsGetCurrentStat",
         "memset",
-        "DC6_AssignParams",
+        "DC6AssignParams",
         "GetOrLoadSprite",
         "DrawGetWorldOffsetX",
         "DrawGetWorldOffsetY",
         "DrawGetTypeOfBorder",
         "GetSelectedUnit",
         "GetMissleById",
-        "GAMEDATA_GetBloodFlag",
-        "PALSHIFT_GetGreenBloodTable",
+        "GetBloodFlag",
+        "GetGreenBloodTable",
         "DrawImage",
         "GetItemColor",
-        "DRAW_UNIT_States"
+        "DrawUnitStates"
       ],
       "usedTypes": [
         "D2GamePalShiftGreenBloodStrc",
@@ -3095,7 +3095,7 @@
       ]
     },
     {
-      "name": "GFX_GetWeatherCurrentTransitionState",
+      "name": "GetWeatherCurrentTransitionState",
       "address": "004723f0",
       "lines": [
         {
@@ -3105,7 +3105,7 @@
       ],
       "namespace": "D2Client::Engine::Gfx",
       "calledFunctions": [
-        "GFX_GetWeatherCurrentTransitionState"
+        "GetWeatherCurrentTransitionState"
       ],
       "dh": "b938b8a2"
     },

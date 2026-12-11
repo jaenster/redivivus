@@ -836,7 +836,7 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 006d5bd0	5	5	.rdata	D2Client	gszCmdLineSwitchHelp			strlit	use	char[5]	MATCH		-1	0	5	typed string, 0 code and 1 data uses in the original; 1 of 1 uses agree
 006d5bd8	2	2	.rdata	D2Client	gszCmdLineSwitchH			strlit	use	char[2]	MATCH		-1	0	2	typed string, 0 code and 1 data uses in the original; 1 of 1 uses agree
 006d5bdc	2	2	.rdata	D2Client	gszCmdLineSwitchQuestionMark			strlit	use	char[2]	MATCH		-1	0	2	typed string, 0 code and 1 data uses in the original; 1 of 1 uses agree
-006d5be0	4	4	.rdata	D2Client	gCmdLineOptionTable	?gCmdLineOptionTable@?1??LoadDataForGameAndSetupServer@ClientModeInGame@D2Client@@YGHPAUD2IniConfigStrc@@@Z@4PAP6GHXZA	Source/D2Client/Core/WINMAIN	data	name	fnCmdLineOptionInit *[1]	MATCH		-1	0	4	
+006d5be0	4	4	.rdata	D2Client	gCmdLineOptionTable	?gCmdLineOptionTable@?1??LoadDataForGameAndInitServer@ClientModeInGame@D2Client@@YGHPAUD2IniConfigStrc@@@Z@4PAP6GHXZA	Source/D2Client/Core/WINMAIN	data	name	fnCmdLineOptionInit *[1]	MATCH		-1	0	4	
 006d5be4	4	4	.rdata	D2Client	gpszCmdLineHelpText	?gpszCmdLineHelpText@@3PADA	Source/D2Client/ClientModeInGame	data	name	char *	MATCH		-1	0	4	
 006d5be8	128	128	.rdata	D2Client	gaClientCmdLineArgs	_gaClientCmdLineArgs	Source/D2Client/Core/WINMAIN	data	name	ARGLIST[8]	MATCH		-1	0	128	
 006d5c68	6	6	.rdata	D2Client	s_rseis_006d5c68			strlit	use	string	MATCH		-1	0	6	untyped string, 2 code and 0 data uses in the original; 2 of 2 uses agree
@@ -971,9 +971,9 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 006d6abc	24	24	.rdata	D2Client	gFreeUnitsOrder	?gFreeUnitsOrder@?1??FreeAllUnits@CUnit@UNIT@D2Client@@YGXXZ@4PAIA	Source/D2Client/Unit/CUnit	data	name	eD2UnitType[6]	MATCH		-1	0	24	
 006d6ad4	11	11	.rdata	D2Client	s_msg_at__d__006d6ad4			strlit	use	string	MATCH		-1	0	11	untyped string, 3 code and 0 data uses in the original; 1 of 3 uses agree
 006d6ae0	18	18	.rdata	D2Client	s___GAME_Select_cpp_006d6ae0			strlit	use	string	MATCH		-1	0	18	untyped string, 1 code and 0 data uses in the original; 1 of 1 uses agree
-006d6af4	32	32	.rdata	D2Client	gnGameSelectGameState	?gnGameSelectGameState@?1??SELECT_FindTargetInFacingDirection@Select@GAME@D2Client@@YGPAUD2UnitStrc@@PAU5@PAUD2SkillsTxt@@@Z@4PAHA	Source/D2Client/Game/Select	data	name	int[8]	MATCH		-1	0	32	
-006d6b14	32	32	.rdata	D2Client	gnGameSelectPathState	?gnGameSelectPathState@?1??SELECT_FindTargetInFacingDirection@Select@GAME@D2Client@@YGPAUD2UnitStrc@@PAU5@PAUD2SkillsTxt@@@Z@4PAHA	Source/D2Client/Game/Select	data	name	int[8]	MATCH		-1	0	32	
-006d6b34	20	20	.rdata	D2Client	gaTargetSelectionAngleTable	?gaTargetSelectionAngleTable@?1??SELECT_FindTargetInFacingDirection@Select@GAME@D2Client@@YGPAUD2UnitStrc@@PAU5@PAUD2SkillsTxt@@@Z@4PAHA	Source/D2Client/Game/Select	data	name	int32_t[5]	MATCH		-1	0	20	
+006d6af4	32	32	.rdata	D2Client	gnGameSelectGameState	?gnGameSelectGameState@?1??FindTargetInFacingDirection@Select@GAME@D2Client@@YGPAUD2UnitStrc@@PAU5@PAUD2SkillsTxt@@@Z@4PAHA	Source/D2Client/Game/Select	data	name	int[8]	MATCH		-1	0	32	
+006d6b14	32	32	.rdata	D2Client	gnGameSelectPathState	?gnGameSelectPathState@?1??FindTargetInFacingDirection@Select@GAME@D2Client@@YGPAUD2UnitStrc@@PAU5@PAUD2SkillsTxt@@@Z@4PAHA	Source/D2Client/Game/Select	data	name	int[8]	MATCH		-1	0	32	
+006d6b34	20	20	.rdata	D2Client	gaTargetSelectionAngleTable	?gaTargetSelectionAngleTable@?1??FindTargetInFacingDirection@Select@GAME@D2Client@@YGPAUD2UnitStrc@@PAU5@PAUD2SkillsTxt@@@Z@4PAHA	Source/D2Client/Game/Select	data	name	int32_t[5]	MATCH		-1	0	20	
 006d6b50	8	8	.rdata	Global	?s_buysell_006d6b50@@3PADA	?s_buysell_006d6b50@@3PADA	Source/globals/globals	noitem	name-address-noitem		MATCH		-1	0	8	
 006d6b58	8	8	.rdata	?	s_protate_006d6b58			strlit	use	string	MATCH		-1	0	8	untyped string, 0 code and 1 data uses in the original; 1 of 1 uses agree
 006d6b60	7	7	.rdata	?	s_ppress_006d6b60			strlit	use	string	MATCH		-1	0	7	untyped string, 0 code and 1 data uses in the original; 1 of 1 uses agree
@@ -991,7 +991,7 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 006d6be8	1	8	.rdata	D2Client	gaMonsterDenEnvironmentData	__real@4054000000000000	Source/D2Client/Source/ClientEngine	literal	datamap	byte	MATCH		-1	0	1	address claimed by 2 symbols
 006d6bee	46	0	.rdata	?	s_T_d__diablo2_Diablo2_Source_D2Cli_006d6bee			strlit	none	string	UNUSED		-1	0	0	untyped string, 0 code and 0 data uses in the original
 006d6c1c	17	17	.rdata	D2Client	s___ENGINE_Gfx_cpp_006d6c1c			strlit	use	string	MATCH		-1	0	17	untyped string, 43 code and 0 data uses in the original; 43 of 43 uses agree
-006d6c30	20	20	.rdata	D2Client	gpszMonsterCofNameTable	?gpszMonsterCofNameTable@?1??GFX_LoadMonsterCofArchive@Gfx@Engine@D2Client@@YIXE@Z@4PAPADA	Source/D2Client/Engine/Gfx	data	name	char *[5]	MATCH		-1	0	20	
+006d6c30	20	20	.rdata	D2Client	gpszMonsterCofNameTable	?gpszMonsterCofNameTable@?1??LoadMonsterCofArchive@Gfx@Engine@D2Client@@YIXE@Z@4PAPADA	Source/D2Client/Engine/Gfx	data	name	char *[5]	MATCH		-1	0	20	
 006d6c44	13	13	.rdata	?	s_cmncof_a1_d2_006d6c44			strlit	use	string	MATCH		-1	0	13	untyped string, 0 code and 1 data uses in the original; 1 of 1 uses agree
 006d6c54	13	13	.rdata	?	s_cmncof_a2_d2_006d6c54			strlit	use	string	MATCH		-1	0	13	untyped string, 0 code and 1 data uses in the original; 1 of 1 uses agree
 006d6c64	13	13	.rdata	?	s_cmncof_a3_d2_006d6c64			strlit	use	string	MATCH		-1	0	13	untyped string, 0 code and 1 data uses in the original; 1 of 1 uses agree
@@ -1011,11 +1011,11 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 006d6df8	24	24	.rdata	D2Client	s__s_UncompOverlays_Rain3_006d6df8			strlit	use	string	MATCH		-1	0	24	untyped string, 1 code and 0 data uses in the original; 1 of 1 uses agree
 006d6e10	24	24	.rdata	D2Client	s__s_UncompOverlays_Rain2_006d6e10			strlit	use	string	MATCH		-1	0	24	untyped string, 1 code and 0 data uses in the original; 1 of 1 uses agree
 006d6e28	24	24	.rdata	D2Client	s__s_UncompOverlays_Rain1_006d6e28			strlit	use	string	MATCH		-1	0	24	untyped string, 1 code and 0 data uses in the original; 1 of 1 uses agree
-006d6e41	7	7	.rdata	D2Client	gaWeatherLightTintData	?gaWeatherLightTintData@?1??WEATHER_GetLightingTint@Weather@Draw@D2Client@@YGXHPAE0@Z@4PAEA	Source/D2Client/Game/Env	data	name	byte[7]	MATCH		-1	0	7	
+006d6e41	7	7	.rdata	D2Client	gaWeatherLightTintData	?gaWeatherLightTintData@?1??sGetLightingTint@Weather@Draw@D2Client@@YGXHPAE0@Z@4PAEA	Source/D2Client/Game/Env	data	name	byte[7]	MATCH		-1	0	7	
 006d6e60	8	8	.rdata	D2Client	nWeatherUpdateType_3	__real@3feb333333333333	Source/D2Client/Game/Env	literal	datamap	undefined8	VALUE	VALUE	0	4	4	4 bytes differ; referenced by our code
 006d6e68	8	8	.rdata	D2Client	nWeatherParticleType_2	__real@3fc3333333333333	Source/D2Client/Game/Env	literal	datamap	undefined8	VALUE	VALUE	0	4	4	4 bytes differ; referenced by our code
 006d6e70	8	4	.rdata	D2Client	nWeatherParticleType_3	__real@3e800000	Source/D2Client/Game/Env	literal	datamap	undefined8	SIZE_SMALL	SIZE_SMALL	-1	0	4	ours 4 < ghidra 8; referenced by our code
-006d6e78	144	144	.rdata	D2Client	gaWeatherLineOffsets	?gaWeatherLineOffsets@?1??WEATHER_DrawParticles@Weather@Draw@D2Client@@YGXXZ@4PAUD2WeatherLineOffsetStrc@@A	Source/D2Client/Game/Env	data	name	D2WeatherLineOffsetStrc[9]	MATCH		-1	0	144	
+006d6e78	144	144	.rdata	D2Client	gaWeatherLineOffsets	?gaWeatherLineOffsets@?1??DrawParticles@Weather@Draw@D2Client@@YGXXZ@4PAUD2WeatherLineOffsetStrc@@A	Source/D2Client/Game/Env	data	name	D2WeatherLineOffsetStrc[9]	MATCH		-1	0	144	
 006d6f08	1	1	.rdata	Global	gaWeatherTransitionConstant	?gaWeatherTransitionConstant@@3EA	Source/globals/globals	data	name	byte	MATCH		-1	0	1	address claimed by 2 symbols
 006d6f08	1	8	.rdata	D2Client	gaWeatherTransitionConstant	__real@3f70000000000000	Source/D2Client/Game/Env	literal	datamap	byte	MATCH		-1	0	1	address claimed by 2 symbols
 006d6f0e	23	0	.rdata	?	s_p___DRAW_dLightMap_cpp_006d6f0e			strlit	none	string	UNUSED		-1	0	0	untyped string, 0 code and 0 data uses in the original
@@ -1092,11 +1092,11 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 006d7474	19	19	.rdata	D2Client	s_Panel_minipanelbtn_006d7474			strlit	use	string	MATCH		-1	0	19	untyped string, 1 code and 0 data uses in the original; 1 of 1 uses agree
 006d7488	18	18	.rdata	D2Client	s_Panel_minipanel_s_006d7488			strlit	use	string	MATCH		-1	0	18	untyped string, 1 code and 0 data uses in the original; 1 of 1 uses agree
 006d749c	16	16	.rdata	D2Client	s_Panel_minipanel_006d749c			strlit	use	string	MATCH		-1	0	16	untyped string, 1 code and 0 data uses in the original; 1 of 1 uses agree
-006d74b0	185	185	.rdata	D2Client	gaWardenModuleLoadData	?gaWardenModuleLoadData@?1??WARDEN_ResolveAndLoadModule@Warden@D2Client@@YGHPAXPAE@Z@4PAEA	Source/D2Client/Warden/WardenClient	data	name	byte[185]	MATCH		-1	0	185	
+006d74b0	185	185	.rdata	D2Client	gaWardenModuleLoadData	?gaWardenModuleLoadData@?1??sResolveAndLoadModule@Warden@D2Client@@YGHPAXPAE@Z@4PAEA	Source/D2Client/Warden/WardenClient	data	name	byte[185]	MATCH		-1	0	185	
 006d8768	16	16	.rdata	D2Client	gabWardenEmbeddedModuleHash	_gabWardenEmbeddedModuleHash	Source/D2Client/Warden/WardenClient	data	name	byte[16]	MATCH		-1	0	16	
 006d8778	16	16	.rdata	D2Client	gabWardenModuleRc4Key	_gabWardenModuleRc4Key	Source/D2Client/Warden/WardenClient	data	name	byte[16]	MATCH		-1	0	16	
-006d8d14	4	4	.rdata	D2Client	gdwWardenModuleRsaExponent	?gdwWardenModuleRsaExponent@?1??WARDEN_DecryptAndLoadModule@Warden@D2Client@@YGHPAX0I@Z@4IA	Source/D2Client/Warden/WardenClient	data	name	DWORD	MATCH		-1	0	4	
-006d8d18	256	256	.rdata	D2Client	gabWardenModuleRsaModulus	?gabWardenModuleRsaModulus@?1??WARDEN_DecryptAndLoadModule@Warden@D2Client@@YGHPAX0I@Z@4PAEA	Source/D2Client/Warden/WardenClient	data	name	byte[256]	MATCH		-1	0	256	
+006d8d14	4	4	.rdata	D2Client	gdwWardenModuleRsaExponent	?gdwWardenModuleRsaExponent@?1??sDecryptAndLoadModule@Warden@D2Client@@YGHPAX0I@Z@4IA	Source/D2Client/Warden/WardenClient	data	name	DWORD	MATCH		-1	0	4	
+006d8d18	256	256	.rdata	D2Client	gabWardenModuleRsaModulus	?gabWardenModuleRsaModulus@?1??sDecryptAndLoadModule@Warden@D2Client@@YGHPAX0I@Z@4PAEA	Source/D2Client/Warden/WardenClient	data	name	byte[256]	MATCH		-1	0	256	
 006d8e18	26	26	.rdata	D2Client	s___WARDEN_WardenClient_cpp_006d8e18			strlit	use	string	MATCH		-1	0	26	untyped string, 29 code and 0 data uses in the original; 29 of 29 uses agree
 006d8e38	28	28	.rdata	D2Client	vftable	?vftable@NWardenClient@Warden@D2Client@@3PAPAXA	Source/globals/D2Client	data	datamap	pointer[7]	MATCH		-1	0	28	
 006d8e54	5	5	.rdata	D2Client	s__mod_006d8e54			strlit	use	string	MATCH		-1	0	5	untyped string, 2 code and 0 data uses in the original; 2 of 2 uses agree
@@ -1310,12 +1310,12 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 006da474	18	18	.rdata	D2Client	s___UI_spellsel_cpp_006da474			strlit	use	TerminatedCString	MATCH		-1	0	18	untyped string, 1 code and 0 data uses in the original; 1 of 1 uses agree
 006da488	40	40	.rdata	D2Client	gaChampionModifierTitles	?gaChampionModifierTitles@?1??DefineSuperMonster@MonUnique@UNIT@D2Client@@YIXPAUD2UnitStrc@@HH@Z@4PAIA	Source/D2Client/Unit/MonUnique	data	name	uint32_t[10]	MATCH		-1	0	40	
 006da4b0	21	21	.rdata	D2Client	s___UNIT_MonUnique_cpp_006da4b0			strlit	use	TerminatedCString	MATCH		-1	0	21	untyped string, 1 code and 0 data uses in the original; 1 of 1 uses agree
-006da4c8	16	16	.rdata	D2Client	gaMonUniqueBaseModIds	?gaMonUniqueBaseModIds@?1??MONUNIQUE_ApplyModifierEffects@MonUnique@UNIT@D2Client@@YIXPAUD2UnitStrc@@@Z@4PAHA	Source/D2Client/Unit/MonUnique	data	name	int[4]	MATCH		-1	0	16	
+006da4c8	16	16	.rdata	D2Client	gaMonUniqueBaseModIds	?gaMonUniqueBaseModIds@?1??ApplyModifierEffects@MonUnique@UNIT@D2Client@@YIXPAUD2UnitStrc@@@Z@4PAHA	Source/D2Client/Unit/MonUnique	data	name	int[4]	MATCH		-1	0	16	
 006da4d8	240	240	.rdata	D2Client	gaMonMsgAnimModeTable	?gaMonMsgAnimModeTable@Monster@UNIT@D2Client@@3PAUD2MonMsgAnimModeStrc@@A	Source/D2Client/Unit/Monster	data	name	D2MonMsgAnimModeStrc[30]	MATCH		-1	0	240	
 006da5c8	19	19	.rdata	D2Client	s___UNIT_Monster_cpp_006da5c8			strlit	use	TerminatedCString	MATCH		-1	0	19	untyped string, 12 code and 0 data uses in the original; 12 of 12 uses agree
-006da5dc	20	20	.rdata	D2Client	INT_ARRAY_006da5dc	?INT_ARRAY_006da5dc@?1??MONSTER_SpawnRandomAttachedMissile@Monster@UNIT@D2Client@@YAXPAUD2UnitStrc@@@Z@4PAHA	Source/D2Client/Unit/Monster	data	name	int[5]	MATCH		-1	0	20	
-006da5f0	32	32	.rdata	D2Client	INT_ARRAY_006da5f0	?INT_ARRAY_006da5f0@?1??MONSTER_SpawnBloodParticles@Monster@UNIT@D2Client@@YIXPAUD2UnitStrc@@HH@Z@4PAHA	Source/D2Client/Unit/Monster	data	name	int[8]	MATCH		-1	0	32	
-006da610	32	32	.rdata	D2Client	INT_ARRAY_006da610	?INT_ARRAY_006da610@?1??MONSTER_SpawnBloodParticles@Monster@UNIT@D2Client@@YIXPAUD2UnitStrc@@HH@Z@4PAHA	Source/D2Client/Unit/Monster	data	name	int[8]	MATCH		-1	0	32	
+006da5dc	20	20	.rdata	D2Client	INT_ARRAY_006da5dc	?INT_ARRAY_006da5dc@?1??sSpawnRandomAttachedMissile@Monster@UNIT@D2Client@@YAXPAUD2UnitStrc@@@Z@4PAHA	Source/D2Client/Unit/Monster	data	name	int[5]	MATCH		-1	0	20	
+006da5f0	32	32	.rdata	D2Client	INT_ARRAY_006da5f0	?INT_ARRAY_006da5f0@?1??SpawnBloodParticles@Monster@UNIT@D2Client@@YIXPAUD2UnitStrc@@HH@Z@4PAHA	Source/D2Client/Unit/Monster	data	name	int[8]	MATCH		-1	0	32	
+006da610	32	32	.rdata	D2Client	INT_ARRAY_006da610	?INT_ARRAY_006da610@?1??SpawnBloodParticles@Monster@UNIT@D2Client@@YIXPAUD2UnitStrc@@HH@Z@4PAHA	Source/D2Client/Unit/Monster	data	name	int[8]	MATCH		-1	0	32	
 006da630	17	17	.rdata	D2Client	s___UI_npcmenu_cpp_006da630			strlit	use	TerminatedCString	MATCH		-1	0	17	untyped string, 4 code and 0 data uses in the original; 4 of 4 uses agree
 006da644	19	19	.rdata	D2Client	s__s_ui_menu_goldbtn_006da644			strlit	use	TerminatedCString	MATCH		-1	0	19	untyped string, 1 code and 0 data uses in the original; 1 of 1 uses agree
 006da658	20	20	.rdata	D2Client	s__s_ui_panel_buysell_006da658			strlit	use	TerminatedCString	MATCH		-1	0	20	untyped string, 1 code and 0 data uses in the original; 1 of 1 uses agree
@@ -1352,47 +1352,47 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 006dab9c	36	36	.rdata	D2Client	s_StartsStartSkillID___Invalid_Targ_006dab9c			strlit	use	string	MATCH		-1	0	36	untyped string, 1 code and 0 data uses in the original; 1 of 1 uses agree
 006dabc0	256	256	.rdata	D2Client	ganMissileRingSinOffsets	?ganMissileRingSinOffsets@@3PAHA	Source/D2Client/Skills/Skills	data	name	int[64]	MATCH		-1	0	256	
 006dacc0	256	256	.rdata	D2Client	ganMissileRingCosOffsets	?ganMissileRingCosOffsets@@3PAHA	Source/D2Client/Skills/Skills	data	name	int[64]	MATCH		-1	0	256	
-006dadc0	32	32	.rdata	D2Client	gaSpiralGridOffsetTableY	?gaSpiralGridOffsetTableY@?1??SKILLS_CreateMissileSpiralGrid@Skills@SKILLS@D2Client@@YIXHPAUD2SkillArgStrc@@@Z@4PAHA	Source/D2Client/Skills/Skills	data	name	int[8]	MATCH		-1	0	32	
-006dade0	32	32	.rdata	D2Client	gaSpiralGridOffsetTableX	?gaSpiralGridOffsetTableX@?1??SKILLS_CreateMissileSpiralGrid@Skills@SKILLS@D2Client@@YIXHPAUD2SkillArgStrc@@@Z@4PAHA	Source/D2Client/Skills/Skills	data	name	int[8]	MATCH		-1	0	32	
-006dae00	28	28	.rdata	D2Client	gaSkillSpiralGridOffsets_0	?gaSkillSpiralGridOffsets_0@?1??SKILLS_CreateMissileSpiralGrid@Skills@SKILLS@D2Client@@YIXHPAUD2SkillArgStrc@@@Z@4PAHA	Source/D2Client/Skills/Skills	data	name	int[7]	MATCH		-1	0	28	
-006dae1c	16	16	.rdata	D2Client	gaSkillSpiralGridOffsets_1	?gaSkillSpiralGridOffsets_1@?1??SKILLS_CreateMissileSpiralGrid@Skills@SKILLS@D2Client@@YIXHPAUD2SkillArgStrc@@@Z@4PAHA	Source/D2Client/Skills/Skills	data	name	int[4]	MATCH		-1	0	16	
-006dae2c	28	28	.rdata	D2Client	gaSkillSpiralGridOffsets_2	?gaSkillSpiralGridOffsets_2@?1??SKILLS_CreateMissileSpiralGrid@Skills@SKILLS@D2Client@@YIXHPAUD2SkillArgStrc@@@Z@4PAHA	Source/D2Client/Skills/Skills	data	name	int[7]	MATCH		-1	0	28	
-006dae48	16	16	.rdata	D2Client	gaSkillSpiralGridOffsets_3	?gaSkillSpiralGridOffsets_3@?1??SKILLS_CreateMissileSpiralGrid@Skills@SKILLS@D2Client@@YIXHPAUD2SkillArgStrc@@@Z@4PAHA	Source/D2Client/Skills/Skills	data	name	int[4]	MATCH		-1	0	16	
+006dadc0	32	32	.rdata	D2Client	gaSpiralGridOffsetTableY	?gaSpiralGridOffsetTableY@?1??CreateMissileSpiralGrid@Skills@SKILLS@D2Client@@YIXHPAUD2SkillArgStrc@@@Z@4PAHA	Source/D2Client/Skills/Skills	data	name	int[8]	MATCH		-1	0	32	
+006dade0	32	32	.rdata	D2Client	gaSpiralGridOffsetTableX	?gaSpiralGridOffsetTableX@?1??CreateMissileSpiralGrid@Skills@SKILLS@D2Client@@YIXHPAUD2SkillArgStrc@@@Z@4PAHA	Source/D2Client/Skills/Skills	data	name	int[8]	MATCH		-1	0	32	
+006dae00	28	28	.rdata	D2Client	gaSkillSpiralGridOffsets_0	?gaSkillSpiralGridOffsets_0@?1??CreateMissileSpiralGrid@Skills@SKILLS@D2Client@@YIXHPAUD2SkillArgStrc@@@Z@4PAHA	Source/D2Client/Skills/Skills	data	name	int[7]	MATCH		-1	0	28	
+006dae1c	16	16	.rdata	D2Client	gaSkillSpiralGridOffsets_1	?gaSkillSpiralGridOffsets_1@?1??CreateMissileSpiralGrid@Skills@SKILLS@D2Client@@YIXHPAUD2SkillArgStrc@@@Z@4PAHA	Source/D2Client/Skills/Skills	data	name	int[4]	MATCH		-1	0	16	
+006dae2c	28	28	.rdata	D2Client	gaSkillSpiralGridOffsets_2	?gaSkillSpiralGridOffsets_2@?1??CreateMissileSpiralGrid@Skills@SKILLS@D2Client@@YIXHPAUD2SkillArgStrc@@@Z@4PAHA	Source/D2Client/Skills/Skills	data	name	int[7]	MATCH		-1	0	28	
+006dae48	16	16	.rdata	D2Client	gaSkillSpiralGridOffsets_3	?gaSkillSpiralGridOffsets_3@?1??CreateMissileSpiralGrid@Skills@SKILLS@D2Client@@YIXHPAUD2SkillArgStrc@@@Z@4PAHA	Source/D2Client/Skills/Skills	data	name	int[4]	MATCH		-1	0	16	
 006dae58	23	23	.rdata	D2Client	s___SKILLS_SkillsBar_cpp_006dae58			strlit	use	string	MATCH		-1	0	23	untyped string, 6 code and 0 data uses in the original; 6 of 6 uses agree
-006dae70	24	24	.rdata	D2Client	gaLeapArcParticleOffsetZ	?gaLeapArcParticleOffsetZ@?1??SKILL_CreateLeapArcParticle@SkillsBar@SKILLS@D2Client@@YIXPAUD2UnitStrc@@PAUD2SkillStrc@@@Z@4PAUD2LeapArcSegmentStrc@@A	Source/D2Client/Skills/SkillsBar	data	name	D2LeapArcSegmentStrc[2]	MATCH		-1	0	24	
-006dae88	32	32	.rdata	D2Client	gnPaladinSkillOffsetTable	?gnPaladinSkillOffsetTable@?1??Skills_CltDoFunc_Pal_Sacrifice@SkillsPal@SKILLS@D2Client@@YIHPAUD2UnitStrc@@IH@Z@4PAHA	Source/D2Client/Skills/SkillsPal	data	name	int[8]	MATCH		-1	0	32	
+006dae70	24	24	.rdata	D2Client	gaLeapArcParticleOffsetZ	?gaLeapArcParticleOffsetZ@?1??CreateLeapArcParticle@SkillsBar@SKILLS@D2Client@@YIXPAUD2UnitStrc@@PAUD2SkillStrc@@@Z@4PAUD2LeapArcSegmentStrc@@A	Source/D2Client/Skills/SkillsBar	data	name	D2LeapArcSegmentStrc[2]	MATCH		-1	0	24	
+006dae88	32	32	.rdata	D2Client	gnPaladinSkillOffsetTable	?gnPaladinSkillOffsetTable@?1??CltDoFuncPalSacrifice@SkillsPal@SKILLS@D2Client@@YIHPAUD2UnitStrc@@IH@Z@4PAHA	Source/D2Client/Skills/SkillsPal	data	name	int[8]	MATCH		-1	0	32	
 006daea8	32	32	.rdata	D2Client	gnPaladinSkillIndexTable	?gnPaladinSkillIndexTable@@3PAHA	Source/D2Client/Skills/SkillsPal	data	name	int[8]	MATCH		-1	0	32	
 006daec8	23	23	.rdata	D2Client	s___SKILLS_SkillsPal_cpp_006daec8			strlit	use	TerminatedCString	MATCH		-1	0	23	untyped string, 2 code and 0 data uses in the original; 2 of 2 uses agree
 006daee0	19	19	.rdata	D2Client	s___UNIT_UnitSnd_cpp_006daee0			strlit	use	TerminatedCString	MATCH		-1	0	19	untyped string, 3 code and 0 data uses in the original; 3 of 3 uses agree
 006daef4	19	19	.rdata	D2Client	s___UNIT_Missile_cpp_006daef4			strlit	use	TerminatedCString	MATCH		-1	0	19	untyped string, 11 code and 0 data uses in the original; 11 of 11 uses agree
-006daf08	64	64	.rdata	D2Client	gaRadialBurstMissileSpreadConst2	?gaRadialBurstMissileSpreadConst2@?1??MISSILE_CreateRadialBurst@Missile@UNIT@D2Client@@YIXPAUD2UnitStrc@@IHHH@Z@4PAHA	Source/D2Client/Unit/Missile	data	name	int[16]	MATCH		-1	0	64	
-006daf48	64	64	.rdata	D2Client	gaRadialBurstMissileSpreadY	?gaRadialBurstMissileSpreadY@?1??MISSILE_CreateRadialBurst@Missile@UNIT@D2Client@@YIXPAUD2UnitStrc@@IHHH@Z@4PAHA	Source/D2Client/Unit/Missile	data	name	int[16]	MATCH		-1	0	64	
-006daf88	32	32	.rdata	D2Client	gaSubMissileSpread_Clt064	?gaSubMissileSpread_Clt064@?1??MISSILE_CltHitFn64_Unused@Missile@UNIT@D2Client@@YIHPAUD2UnitStrc@@0@Z@4PAHA	Source/D2Client/Unit/Missile	data	name	int[8]	MATCH		-1	0	32	
-006dafa8	32	32	.rdata	D2Client	gaSubMissileOffsets_Clt064	?gaSubMissileOffsets_Clt064@?1??MISSILE_CltHitFn64_Unused@Missile@UNIT@D2Client@@YIHPAUD2UnitStrc@@0@Z@4PAHA	Source/D2Client/Unit/Missile	data	name	int[8]	MATCH		-1	0	32	
-006dafc8	32	32	.rdata	D2Client	gnMissileMovementSpeedByType	?gnMissileMovementSpeedByType@?1??MISSILE_CltHitFn14_IceShatter@Missile@UNIT@D2Client@@YIHPAUD2UnitStrc@@0@Z@4PAHA	Source/D2Client/Unit/Missile	data	name	int[8]	MATCH		-1	0	32	
-006dafe8	32	32	.rdata	D2Client	gnMissileCollisionOffsetByType	?gnMissileCollisionOffsetByType@?1??MISSILE_CltHitFn14_IceShatter@Missile@UNIT@D2Client@@YIHPAUD2UnitStrc@@0@Z@4PAHA	Source/D2Client/Unit/Missile	data	name	int[8]	MATCH		-1	0	32	
-006db008	64	64	.rdata	D2Client	gaSubMissileSpread_Clt014	?gaSubMissileSpread_Clt014@?1??MISSILE_CltHitFn14_IceShatter@Missile@UNIT@D2Client@@YIHPAUD2UnitStrc@@0@Z@4PAHA	Source/D2Client/Unit/Missile	data	name	int[16]	MATCH		-1	0	64	
-006db048	72	72	.rdata	D2Client	gaSubMissileSpreadX_Clt018	?gaSubMissileSpreadX_Clt018@?1??MISSILE_CltHitFn18_MeteorCenter@Missile@UNIT@D2Client@@YIHPAUD2UnitStrc@@0@Z@4PAHA	Source/D2Client/Unit/Missile	data	name	int[18]	MATCH		-1	0	72	
-006db090	72	72	.rdata	D2Client	gaSubMissileSpreadY_Clt018	?gaSubMissileSpreadY_Clt018@?1??MISSILE_CltHitFn18_MeteorCenter@Missile@UNIT@D2Client@@YIHPAUD2UnitStrc@@0@Z@4PAHA	Source/D2Client/Unit/Missile	data	name	int[18]	MATCH		-1	0	72	
-006db0d8	20	20	.rdata	D2Client	gaMissileHitFunc018SpreadY	?gaMissileHitFunc018SpreadY@?1??MISSILE_CltHitFn18_MeteorCenter@Missile@UNIT@D2Client@@YIHPAUD2UnitStrc@@0@Z@4PAHA	Source/D2Client/Unit/Missile	data	name	int[5]	MATCH		-1	0	20	
-006db0ec	20	20	.rdata	D2Client	gaMissileHitFunc018SpreadX	?gaMissileHitFunc018SpreadX@?1??MISSILE_CltHitFn18_MeteorCenter@Missile@UNIT@D2Client@@YIHPAUD2UnitStrc@@0@Z@4PAHA	Source/D2Client/Unit/Missile	data	name	int[5]	MATCH		-1	0	20	
-006db100	32	32	.rdata	D2Client	ga8DirectionalMissileSpreadY	?ga8DirectionalMissileSpreadY@?1??MISSILE_Create8DirectionalClient@Missile@UNIT@D2Client@@YIIPAUD2UnitStrc@@0IIHH@Z@4PAHA	Source/D2Client/Unit/Missile	data	name	int[8]	MATCH		-1	0	32	
-006db120	32	32	.rdata	D2Client	ga8DirectionalMissileSpreadX	?ga8DirectionalMissileSpreadX@?1??MISSILE_Create8DirectionalClient@Missile@UNIT@D2Client@@YIIPAUD2UnitStrc@@0IIHH@Z@4PAHA	Source/D2Client/Unit/Missile	data	name	int[8]	MATCH		-1	0	32	
-006db140	256	256	.rdata	D2Client	gaSubMissileSpreadY_Clt030	?gaSubMissileSpreadY_Clt030@?1??MISSILE_CltHitFn30_FrozenOrb@Missile@UNIT@D2Client@@YIHPAUD2UnitStrc@@0@Z@4PAHA	Source/D2Client/Unit/Missile	data	name	int[64]	MATCH		-1	0	256	
-006db240	256	256	.rdata	D2Client	gaSubMissileSpreadX_Clt030	?gaSubMissileSpreadX_Clt030@?1??MISSILE_CltHitFn30_FrozenOrb@Missile@UNIT@D2Client@@YIHPAUD2UnitStrc@@0@Z@4PAHA	Source/D2Client/Unit/Missile	data	name	int[64]	MATCH		-1	0	256	
-006db340	256	256	.rdata	D2Client	gaSubMissileSpreadY_Clt004	?gaSubMissileSpreadY_Clt004@?1??MISSILE_CltHitFn04_Unused@Missile@UNIT@D2Client@@YIHPAUD2UnitStrc@@0@Z@4PAHA	Source/D2Client/Unit/Missile	data	name	int[64]	MATCH		-1	0	256	
-006db440	256	256	.rdata	D2Client	gaSubMissileSpreadX_Clt004	?gaSubMissileSpreadX_Clt004@?1??MISSILE_CltHitFn04_Unused@Missile@UNIT@D2Client@@YIHPAUD2UnitStrc@@0@Z@4PAHA	Source/D2Client/Unit/Missile	data	name	int[64]	MATCH		-1	0	256	
-006db540	72	72	.rdata	D2Client	gaRockDebrisSpreadConstY	?gaRockDebrisSpreadConstY@?1??MISSILE_CreateFlyingRockDebris@Missile@UNIT@D2Client@@YGXPAUD2UnitStrc@@HHHI@Z@4PAHA	Source/D2Client/Unit/Missile	data	name	int[18]	MATCH		-1	0	72	
-006db588	72	72	.rdata	D2Client	gaRockDebrisSpreadTableX	?gaRockDebrisSpreadTableX@?1??MISSILE_CreateFlyingRockDebris@Missile@UNIT@D2Client@@YGXPAUD2UnitStrc@@HHHI@Z@4PAHA	Source/D2Client/Unit/Missile	data	name	int[18]	MATCH		-1	0	72	
-006db5d0	256	256	.rdata	D2Client	gnMissileSpreadTableX	?gnMissileSpreadTableX@?1??MISSILE_CltDoFn19_FrozenOrb@Missile@UNIT@D2Client@@YIXPAUD2UnitStrc@@@Z@4PAHA	Source/D2Client/Unit/Missile	data	name	int[64]	MATCH		-1	0	256	
-006db6d0	256	256	.rdata	D2Client	gnMissileSpreadTableY	?gnMissileSpreadTableY@?1??MISSILE_CltDoFn19_FrozenOrb@Missile@UNIT@D2Client@@YIXPAUD2UnitStrc@@@Z@4PAHA	Source/D2Client/Unit/Missile	data	name	int[64]	MATCH		-1	0	256	
-006db7d0	16	16	.rdata	D2Client	gaMissile028SpreadTableY	?gaMissile028SpreadTableY@?1??MISSILE_CltDoFn28_MephistoDoNotDraw@Missile@UNIT@D2Client@@YIXPAUD2UnitStrc@@@Z@4PAHA	Source/D2Client/Unit/Missile	data	name	int[4]	MATCH		-1	0	16	
-006db7e0	16	16	.rdata	D2Client	gaMissile028SpreadTableX	?gaMissile028SpreadTableX@?1??MISSILE_CltDoFn28_MephistoDoNotDraw@Missile@UNIT@D2Client@@YIXPAUD2UnitStrc@@@Z@4PAHA	Source/D2Client/Unit/Missile	data	name	int[4]	MATCH		-1	0	16	
-006db7f0	84	84	.rdata	D2Client	gaMissile031SpreadRangeData	?gaMissile031SpreadRangeData@?1??MISSILE_CltDoFn31_HoradricStaff@Missile@UNIT@D2Client@@YIXPAUD2UnitStrc@@@Z@4PAUD2Missile031SpreadStrc@@A	Source/D2Client/Unit/Missile	data	name	D2Missile031SpreadStrc[7]	MATCH		-1	0	84	
+006daf08	64	64	.rdata	D2Client	gaRadialBurstMissileSpreadConst2	?gaRadialBurstMissileSpreadConst2@?1??CreateRadialBurst@Missile@UNIT@D2Client@@YIXPAUD2UnitStrc@@IHHH@Z@4PAHA	Source/D2Client/Unit/Missile	data	name	int[16]	MATCH		-1	0	64	
+006daf48	64	64	.rdata	D2Client	gaRadialBurstMissileSpreadY	?gaRadialBurstMissileSpreadY@?1??CreateRadialBurst@Missile@UNIT@D2Client@@YIXPAUD2UnitStrc@@IHHH@Z@4PAHA	Source/D2Client/Unit/Missile	data	name	int[16]	MATCH		-1	0	64	
+006daf88	32	32	.rdata	D2Client	gaSubMissileSpread_Clt064	?gaSubMissileSpread_Clt064@?1??CltHitFuncSubMissileFan@Missile@UNIT@D2Client@@YIHPAUD2UnitStrc@@0@Z@4PAHA	Source/D2Client/Unit/Missile	data	name	int[8]	MATCH		-1	0	32	
+006dafa8	32	32	.rdata	D2Client	gaSubMissileOffsets_Clt064	?gaSubMissileOffsets_Clt064@?1??CltHitFuncSubMissileFan@Missile@UNIT@D2Client@@YIHPAUD2UnitStrc@@0@Z@4PAHA	Source/D2Client/Unit/Missile	data	name	int[8]	MATCH		-1	0	32	
+006dafc8	32	32	.rdata	D2Client	gnMissileMovementSpeedByType	?gnMissileMovementSpeedByType@?1??CltHitFuncIceShatter@Missile@UNIT@D2Client@@YIHPAUD2UnitStrc@@0@Z@4PAHA	Source/D2Client/Unit/Missile	data	name	int[8]	MATCH		-1	0	32	
+006dafe8	32	32	.rdata	D2Client	gnMissileCollisionOffsetByType	?gnMissileCollisionOffsetByType@?1??CltHitFuncIceShatter@Missile@UNIT@D2Client@@YIHPAUD2UnitStrc@@0@Z@4PAHA	Source/D2Client/Unit/Missile	data	name	int[8]	MATCH		-1	0	32	
+006db008	64	64	.rdata	D2Client	gaSubMissileSpread_Clt014	?gaSubMissileSpread_Clt014@?1??CltHitFuncIceShatter@Missile@UNIT@D2Client@@YIHPAUD2UnitStrc@@0@Z@4PAHA	Source/D2Client/Unit/Missile	data	name	int[16]	MATCH		-1	0	64	
+006db048	72	72	.rdata	D2Client	gaSubMissileSpreadX_Clt018	?gaSubMissileSpreadX_Clt018@?1??CltHitFuncMeteorCenter@Missile@UNIT@D2Client@@YIHPAUD2UnitStrc@@0@Z@4PAHA	Source/D2Client/Unit/Missile	data	name	int[18]	MATCH		-1	0	72	
+006db090	72	72	.rdata	D2Client	gaSubMissileSpreadY_Clt018	?gaSubMissileSpreadY_Clt018@?1??CltHitFuncMeteorCenter@Missile@UNIT@D2Client@@YIHPAUD2UnitStrc@@0@Z@4PAHA	Source/D2Client/Unit/Missile	data	name	int[18]	MATCH		-1	0	72	
+006db0d8	20	20	.rdata	D2Client	gaMissileHitFunc018SpreadY	?gaMissileHitFunc018SpreadY@?1??CltHitFuncMeteorCenter@Missile@UNIT@D2Client@@YIHPAUD2UnitStrc@@0@Z@4PAHA	Source/D2Client/Unit/Missile	data	name	int[5]	MATCH		-1	0	20	
+006db0ec	20	20	.rdata	D2Client	gaMissileHitFunc018SpreadX	?gaMissileHitFunc018SpreadX@?1??CltHitFuncMeteorCenter@Missile@UNIT@D2Client@@YIHPAUD2UnitStrc@@0@Z@4PAHA	Source/D2Client/Unit/Missile	data	name	int[5]	MATCH		-1	0	20	
+006db100	32	32	.rdata	D2Client	ga8DirectionalMissileSpreadY	?ga8DirectionalMissileSpreadY@?1??Create8DirectionalClient@Missile@UNIT@D2Client@@YIIPAUD2UnitStrc@@0IIHH@Z@4PAHA	Source/D2Client/Unit/Missile	data	name	int[8]	MATCH		-1	0	32	
+006db120	32	32	.rdata	D2Client	ga8DirectionalMissileSpreadX	?ga8DirectionalMissileSpreadX@?1??Create8DirectionalClient@Missile@UNIT@D2Client@@YIIPAUD2UnitStrc@@0IIHH@Z@4PAHA	Source/D2Client/Unit/Missile	data	name	int[8]	MATCH		-1	0	32	
+006db140	256	256	.rdata	D2Client	gaSubMissileSpreadY_Clt030	?gaSubMissileSpreadY_Clt030@?1??CltHitFuncFrozenOrb@Missile@UNIT@D2Client@@YIHPAUD2UnitStrc@@0@Z@4PAHA	Source/D2Client/Unit/Missile	data	name	int[64]	MATCH		-1	0	256	
+006db240	256	256	.rdata	D2Client	gaSubMissileSpreadX_Clt030	?gaSubMissileSpreadX_Clt030@?1??CltHitFuncFrozenOrb@Missile@UNIT@D2Client@@YIHPAUD2UnitStrc@@0@Z@4PAHA	Source/D2Client/Unit/Missile	data	name	int[64]	MATCH		-1	0	256	
+006db340	256	256	.rdata	D2Client	gaSubMissileSpreadY_Clt004	?gaSubMissileSpreadY_Clt004@?1??CltHitFuncSubMissileBurst@Missile@UNIT@D2Client@@YIHPAUD2UnitStrc@@0@Z@4PAHA	Source/D2Client/Unit/Missile	data	name	int[64]	MATCH		-1	0	256	
+006db440	256	256	.rdata	D2Client	gaSubMissileSpreadX_Clt004	?gaSubMissileSpreadX_Clt004@?1??CltHitFuncSubMissileBurst@Missile@UNIT@D2Client@@YIHPAUD2UnitStrc@@0@Z@4PAHA	Source/D2Client/Unit/Missile	data	name	int[64]	MATCH		-1	0	256	
+006db540	72	72	.rdata	D2Client	gaRockDebrisSpreadConstY	?gaRockDebrisSpreadConstY@?1??sCreateFlyingRockDebris@Missile@UNIT@D2Client@@YGXPAUD2UnitStrc@@HHHI@Z@4PAHA	Source/D2Client/Unit/Missile	data	name	int[18]	MATCH		-1	0	72	
+006db588	72	72	.rdata	D2Client	gaRockDebrisSpreadTableX	?gaRockDebrisSpreadTableX@?1??sCreateFlyingRockDebris@Missile@UNIT@D2Client@@YGXPAUD2UnitStrc@@HHHI@Z@4PAHA	Source/D2Client/Unit/Missile	data	name	int[18]	MATCH		-1	0	72	
+006db5d0	256	256	.rdata	D2Client	gnMissileSpreadTableX	?gnMissileSpreadTableX@?1??CltDoFuncFrozenOrb@Missile@UNIT@D2Client@@YIXPAUD2UnitStrc@@@Z@4PAHA	Source/D2Client/Unit/Missile	data	name	int[64]	MATCH		-1	0	256	
+006db6d0	256	256	.rdata	D2Client	gnMissileSpreadTableY	?gnMissileSpreadTableY@?1??CltDoFuncFrozenOrb@Missile@UNIT@D2Client@@YIXPAUD2UnitStrc@@@Z@4PAHA	Source/D2Client/Unit/Missile	data	name	int[64]	MATCH		-1	0	256	
+006db7d0	16	16	.rdata	D2Client	gaMissile028SpreadTableY	?gaMissile028SpreadTableY@?1??CltDoFuncMephistoDoNotDraw@Missile@UNIT@D2Client@@YIXPAUD2UnitStrc@@@Z@4PAHA	Source/D2Client/Unit/Missile	data	name	int[4]	MATCH		-1	0	16	
+006db7e0	16	16	.rdata	D2Client	gaMissile028SpreadTableX	?gaMissile028SpreadTableX@?1??CltDoFuncMephistoDoNotDraw@Missile@UNIT@D2Client@@YIXPAUD2UnitStrc@@@Z@4PAHA	Source/D2Client/Unit/Missile	data	name	int[4]	MATCH		-1	0	16	
+006db7f0	84	84	.rdata	D2Client	gaMissile031SpreadRangeData	?gaMissile031SpreadRangeData@?1??CltDoFuncHoradricStaff@Missile@UNIT@D2Client@@YIXPAUD2UnitStrc@@@Z@4PAUD2Missile031SpreadStrc@@A	Source/D2Client/Unit/Missile	data	name	D2Missile031SpreadStrc[7]	MATCH		-1	0	84	
 006db848	72	72	.rdata	D2Client	gaMissile032SpreadConstData	_gaMissile032SpreadConstData	Source/D2Client/Unit/Missile	data	name	D2Missile032SpreadStrc[6]	MATCH		-1	0	72	
-006db890	60	60	.rdata	D2Client	gaMissile033AngleLookupTableY	?gaMissile033AngleLookupTableY@?1??MISSILE_CltDoFn33_TaintedSunControl@Missile@UNIT@D2Client@@YIXPAUD2UnitStrc@@@Z@4PAHA	Source/D2Client/Unit/Missile	data	name	int[15]	MATCH		-1	0	60	
-006db8cc	60	60	.rdata	D2Client	gaMissile036ClientSpreadData	?gaMissile036ClientSpreadData@?1??MISSILE_CltDoFn36_DurielDeathControl@Missile@UNIT@D2Client@@YIXPAUD2UnitStrc@@@Z@4PAUD2Missile036SpreadStrc@@A	Source/D2Client/Unit/Missile	data	name	D2Missile036SpreadStrc[5]	MATCH		-1	0	60	
-006db908	60	60	.rdata	D2Client	gaBaalFxSpiritSpawnSchedule	?gaBaalFxSpiritSpawnSchedule@?1??MISSILE_CltDoFn64_BaalFxControl@Missile@UNIT@D2Client@@YIXPAUD2UnitStrc@@@Z@4PAUD2BaalFxSpiritSpawnStrc@@A	Source/D2Client/Unit/Missile	data	name	D2BaalFxSpiritSpawnStrc[5]	MATCH		-1	0	60	
+006db890	60	60	.rdata	D2Client	gaMissile033AngleLookupTableY	?gaMissile033AngleLookupTableY@?1??CltDoFuncTaintedSunControl@Missile@UNIT@D2Client@@YIXPAUD2UnitStrc@@@Z@4PAHA	Source/D2Client/Unit/Missile	data	name	int[15]	MATCH		-1	0	60	
+006db8cc	60	60	.rdata	D2Client	gaMissile036ClientSpreadData	?gaMissile036ClientSpreadData@?1??CltDoFuncDurielDeathControl@Missile@UNIT@D2Client@@YIXPAUD2UnitStrc@@@Z@4PAUD2Missile036SpreadStrc@@A	Source/D2Client/Unit/Missile	data	name	D2Missile036SpreadStrc[5]	MATCH		-1	0	60	
+006db908	60	60	.rdata	D2Client	gaBaalFxSpiritSpawnSchedule	?gaBaalFxSpiritSpawnSchedule@?1??CltDoFuncBaalFxControl@Missile@UNIT@D2Client@@YIXPAUD2UnitStrc@@@Z@4PAUD2BaalFxSpiritSpawnStrc@@A	Source/D2Client/Unit/Missile	data	name	D2BaalFxSpiritSpawnStrc[5]	MATCH		-1	0	60	
 006db944	21	21	.rdata	D2Client	s___UNIT_PlrSkills_cpp_006db944			strlit	use	string	MATCH		-1	0	21	untyped string, 7 code and 0 data uses in the original; 7 of 7 uses agree
 006db95c	22	22	.rdata	D2Client	s___ENGINE_Particle_cpp_006db95c			strlit	use	string	MATCH		-1	0	22	untyped string, 2 code and 0 data uses in the original; 2 of 2 uses agree
 006db974	21	21	.rdata	D2Client	s___ENGINE_GfxUtil_cpp_006db974			strlit	use	string	MATCH		-1	0	21	untyped string, 13 code and 0 data uses in the original; 13 of 13 uses agree
@@ -1402,17 +1402,17 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 006db9d0	8	8	.rdata	D2gfx	gaIntensityTableConstant	?gaIntensityTableConstant@D2GFX@D2gfx@@3_KA	Source/globals/D2gfx	data	name	undefined8	MATCH		-1	0	8	address claimed by 2 symbols
 006db9d0	8	8	.rdata	D2Client	gaIntensityTableConstant	__real@408f400000000000	Source/D2Client/Draw/dFloor	literal	datamap	undefined8	MATCH		-1	0	8	address claimed by 2 symbols
 006db9d8	40	40	.rdata	D2Client	gnIntensityTableModes	?gnIntensityTableModes@@3PAIA	Source/D2Client/Game/Draw	data	name	uint[10]	MATCH		-1	0	40	
-006dba08	72	72	.rdata	D2Client	gaSkillCompositeDirectionalMissileConst	?gaSkillCompositeDirectionalMissileConst@?1??Skills_CltDoFunc_Mon_CompositeDirMissile@SkillsMon@SKILLS@D2Client@@YIHPAUD2UnitStrc@@IH@Z@4PAY08EA	Source/D2Client/Skills/SkillsMon	data	name	uint8_t[8][9]	MATCH		-1	0	72	
-006dba50	8	8	.rdata	D2Client	gaSkillCompositeDirMissileData	?gaSkillCompositeDirMissileData@?1??Skills_CltDoFunc_Mon_CompositeDirMissile@SkillsMon@SKILLS@D2Client@@YIHPAUD2UnitStrc@@IH@Z@4PAEA	Source/D2Client/Skills/SkillsMon	data	name	byte[8]	MATCH		-1	0	8	
-006dba58	4	4	.rdata	D2Client	gaSkillJumpMissileData2	?gaSkillJumpMissileData2@?1??Skills_CltDoFunc_Mon_JumpMissileTowardTarget@SkillsMon@SKILLS@D2Client@@YIHPAUD2UnitStrc@@IH@Z@4PAEA	Source/D2Client/Skills/SkillsMon	data	name	byte[4]	MATCH		-1	0	4	
-006dba60	64	64	.rdata	D2Client	gaSkillJumpMissileData1	?gaSkillJumpMissileData1@?1??Skills_CltDoFunc_Mon_JumpMissileTowardTarget@SkillsMon@SKILLS@D2Client@@YIHPAUD2UnitStrc@@IH@Z@4PAEA	Source/D2Client/Skills/SkillsMon	data	name	byte[64]	MATCH		-1	0	64	
-006dbaa0	24	24	.rdata	D2Client	gnMercenaryDamageMultiplier	?gnMercenaryDamageMultiplier@?1??Skills_CltDoFunc_Mon_RandomDualMissile@SkillsMon@SKILLS@D2Client@@YIHPAUD2UnitStrc@@IH@Z@4PAEA	Source/D2Client/Skills/SkillsMon	data	name	byte[24]	MATCH		-1	0	24	
-006dbab8	64	64	.rdata	D2Client	gaSkillRingMissileSpreadConstZ	?gaSkillRingMissileSpreadConstZ@?1??Skills_CltDoFunc_Mon_RingMissileSpray@SkillsMon@SKILLS@D2Client@@YIHPAUD2UnitStrc@@IH@Z@4PAHA	Source/D2Client/Skills/SkillsMon	data	name	int[16]	MATCH		-1	0	64	
-006dbaf8	64	64	.rdata	D2Client	gaSkillRingMissileSpreadConstY	?gaSkillRingMissileSpreadConstY@?1??Skills_CltDoFunc_Mon_RingMissileSpray@SkillsMon@SKILLS@D2Client@@YIHPAUD2UnitStrc@@IH@Z@4PAHA	Source/D2Client/Skills/SkillsMon	data	name	int[16]	MATCH		-1	0	64	
-006dbb38	20	20	.rdata	D2Client	gnMercenaryMaxHireCount	?gnMercenaryMaxHireCount@?1??Skills_CltDoFunc_Mon_PeriodicMissile@SkillsMon@SKILLS@D2Client@@YIHPAUD2UnitStrc@@IH@Z@4PAEA	Source/D2Client/Skills/SkillsMon	data	name	byte[20]	MATCH		-1	0	20	
+006dba08	72	72	.rdata	D2Client	gaSkillCompositeDirectionalMissileConst	?gaSkillCompositeDirectionalMissileConst@?1??CltDoFuncMonCompositeDirMissile@SkillsMon@SKILLS@D2Client@@YIHPAUD2UnitStrc@@IH@Z@4PAY08EA	Source/D2Client/Skills/SkillsMon	data	name	uint8_t[8][9]	MATCH		-1	0	72	
+006dba50	8	8	.rdata	D2Client	gaSkillCompositeDirMissileData	?gaSkillCompositeDirMissileData@?1??CltDoFuncMonCompositeDirMissile@SkillsMon@SKILLS@D2Client@@YIHPAUD2UnitStrc@@IH@Z@4PAEA	Source/D2Client/Skills/SkillsMon	data	name	byte[8]	MATCH		-1	0	8	
+006dba58	4	4	.rdata	D2Client	gaSkillJumpMissileData2	?gaSkillJumpMissileData2@?1??CltDoFuncMonJumpMissileTowardTarget@SkillsMon@SKILLS@D2Client@@YIHPAUD2UnitStrc@@IH@Z@4PAEA	Source/D2Client/Skills/SkillsMon	data	name	byte[4]	MATCH		-1	0	4	
+006dba60	64	64	.rdata	D2Client	gaSkillJumpMissileData1	?gaSkillJumpMissileData1@?1??CltDoFuncMonJumpMissileTowardTarget@SkillsMon@SKILLS@D2Client@@YIHPAUD2UnitStrc@@IH@Z@4PAEA	Source/D2Client/Skills/SkillsMon	data	name	byte[64]	MATCH		-1	0	64	
+006dbaa0	24	24	.rdata	D2Client	gnMercenaryDamageMultiplier	?gnMercenaryDamageMultiplier@?1??CltDoFuncMonRandomDualMissile@SkillsMon@SKILLS@D2Client@@YIHPAUD2UnitStrc@@IH@Z@4PAEA	Source/D2Client/Skills/SkillsMon	data	name	byte[24]	MATCH		-1	0	24	
+006dbab8	64	64	.rdata	D2Client	gaSkillRingMissileSpreadConstZ	?gaSkillRingMissileSpreadConstZ@?1??CltDoFuncMonRingMissileSpray@SkillsMon@SKILLS@D2Client@@YIHPAUD2UnitStrc@@IH@Z@4PAHA	Source/D2Client/Skills/SkillsMon	data	name	int[16]	MATCH		-1	0	64	
+006dbaf8	64	64	.rdata	D2Client	gaSkillRingMissileSpreadConstY	?gaSkillRingMissileSpreadConstY@?1??CltDoFuncMonRingMissileSpray@SkillsMon@SKILLS@D2Client@@YIHPAUD2UnitStrc@@IH@Z@4PAHA	Source/D2Client/Skills/SkillsMon	data	name	int[16]	MATCH		-1	0	64	
+006dbb38	20	20	.rdata	D2Client	gnMercenaryMaxHireCount	?gnMercenaryMaxHireCount@?1??CltDoFuncMonPeriodicMissile@SkillsMon@SKILLS@D2Client@@YIHPAUD2UnitStrc@@IH@Z@4PAEA	Source/D2Client/Skills/SkillsMon	data	name	byte[20]	MATCH		-1	0	20	
 006dbb4c	23	23	.rdata	D2Client	s___SKILLS_SkillsMon_cpp_006dbb4c			strlit	use	string	MATCH		-1	0	23	untyped string, 1 code and 0 data uses in the original; 1 of 1 uses agree
-006dbb68	256	256	.rdata	D2Client	gnSkillDoFuncSpreadTableX	?gnSkillDoFuncSpreadTableX@?1??Skills_CltDoFunc_Mon_RadialMissileExplosion@SkillsMon@SKILLS@D2Client@@YIHPAUD2UnitStrc@@IH@Z@4PAHA	Source/D2Client/Skills/SkillsMon	data	name	int[64]	MATCH		-1	0	256	
-006dbc68	256	256	.rdata	D2Client	gnSkillDoFuncSpreadTableY	?gnSkillDoFuncSpreadTableY@?1??Skills_CltDoFunc_Mon_RadialMissileExplosion@SkillsMon@SKILLS@D2Client@@YIHPAUD2UnitStrc@@IH@Z@4PAHA	Source/D2Client/Skills/SkillsMon	data	name	int[64]	MATCH		-1	0	256	
+006dbb68	256	256	.rdata	D2Client	gnSkillDoFuncSpreadTableX	?gnSkillDoFuncSpreadTableX@?1??CltDoFuncMonRadialMissileExplosion@SkillsMon@SKILLS@D2Client@@YIHPAUD2UnitStrc@@IH@Z@4PAHA	Source/D2Client/Skills/SkillsMon	data	name	int[64]	MATCH		-1	0	256	
+006dbc68	256	256	.rdata	D2Client	gnSkillDoFuncSpreadTableY	?gnSkillDoFuncSpreadTableY@?1??CltDoFuncMonRadialMissileExplosion@SkillsMon@SKILLS@D2Client@@YIHPAUD2UnitStrc@@IH@Z@4PAHA	Source/D2Client/Skills/SkillsMon	data	name	int[64]	MATCH		-1	0	256	
 006dbd68	8	8	.rdata	D2CMP	gdConst255	__real@406fe00000000000	Source/D2CMP/Draw	literal	datamap	double	MATCH		-1	0	8	
 006dbd70	24	24	.rdata	D2Client	gaeSetBonusStates	_gaeSetBonusStates	Source/D2Client/UI/mods	data	name	eD2States[6]	MATCH		-1	0	24	
 006dbd88	8	8	.rdata	D2Client	gaMonsterBoss_Flags_Lo	?gaMonsterBoss_Flags_Lo@?1??sItemStatCostDescFuncDGrpFunc@SkillDesc@UI@D2Client@@YGHPAUD2UnitStrc@@PAUD2StatListExStrc@@HHHPAG@Z@4PAGA	Source/D2Client/UI/mods	data	name	ushort[4]	MATCH		-1	0	8	
@@ -1429,18 +1429,18 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 006dbee4	16	16	.rdata	D2Client	gaSkillElemDamageTypeIds	?gaSkillElemDamageTypeIds@?1??CalcElemDamageRange@SkillDesc@UI@D2Client@@YGHPAUD2UnitStrc@@PAH1PAIPAUD2SkillStrc@@@Z@4PAHA	Source/D2Client/UI/SkillDesc	data	name	int[4]	MATCH		-1	0	16	
 006dbef4	48	48	.rdata	D2Client	gaSkillElemDamageStatTriples	?gaSkillElemDamageStatTriples@?1??CalcElemDamageRange@SkillDesc@UI@D2Client@@YGHPAUD2UnitStrc@@PAH1PAIPAUD2SkillStrc@@@Z@4PAUD2ElemDmgStatTripleStrc@@A	Source/D2Client/UI/SkillDesc	data	name	D2ElemDmgStatTripleStrc[4]	MATCH		-1	0	48	
 006dbf24	19	19	.rdata	D2Client	s___UI_SkillDesc_cpp_006dbf24			strlit	use	string	MATCH		-1	0	19	untyped string, 14 code and 0 data uses in the original; 14 of 14 uses agree
-006dbf38	24	24	.rdata	D2Client	gnSkillEMonFallingMissileZ	?gnSkillEMonFallingMissileZ@?1??Skills_CltDoFunc_EMon_FallingMissileWithZ@SkillsEMon@SKILLS@D2Client@@YIHPAUD2UnitStrc@@IH@Z@4PAIA	Source/D2Client/Skills/SkillsEMon	data	name	uint[6]	MATCH		-1	0	24	
-006dbf50	32	32	.rdata	D2Client	gnSkillGfxReviveTableOffset2	?gnSkillGfxReviveTableOffset2@?1??SKILLSEMON_CltSetReviveGfx@SkillsEMon@SKILLS@D2Client@@YGHIIHPAUD2UnitStrc@@H@Z@4PAHA	Source/D2Client/Skills/SkillsEMon	data	name	int[8]	MATCH		-1	0	32	
-006dbf70	32	32	.rdata	D2Client	gnSkillGfxReviveTableOffset1	?gnSkillGfxReviveTableOffset1@?1??SKILLSEMON_CltSetReviveGfx@SkillsEMon@SKILLS@D2Client@@YGHIIHPAUD2UnitStrc@@H@Z@4PAHA	Source/D2Client/Skills/SkillsEMon	data	name	int[8]	MATCH		-1	0	32	
+006dbf38	24	24	.rdata	D2Client	gnSkillEMonFallingMissileZ	?gnSkillEMonFallingMissileZ@?1??CltDoFuncEMonFallingMissileWithZ@SkillsEMon@SKILLS@D2Client@@YIHPAUD2UnitStrc@@IH@Z@4PAIA	Source/D2Client/Skills/SkillsEMon	data	name	uint[6]	MATCH		-1	0	24	
+006dbf50	32	32	.rdata	D2Client	gnSkillGfxReviveTableOffset2	?gnSkillGfxReviveTableOffset2@?1??sCltSetReviveGfx@SkillsEMon@SKILLS@D2Client@@YGHIIHPAUD2UnitStrc@@H@Z@4PAHA	Source/D2Client/Skills/SkillsEMon	data	name	int[8]	MATCH		-1	0	32	
+006dbf70	32	32	.rdata	D2Client	gnSkillGfxReviveTableOffset1	?gnSkillGfxReviveTableOffset1@?1??sCltSetReviveGfx@SkillsEMon@SKILLS@D2Client@@YGHIIHPAUD2UnitStrc@@H@Z@4PAHA	Source/D2Client/Skills/SkillsEMon	data	name	int[8]	MATCH		-1	0	32	
 006dbf90	24	24	.rdata	D2Client	s___SKILLS_SkillsEMon_cpp_006dbf90			strlit	use	string	MATCH		-1	0	24	untyped string, 2 code and 0 data uses in the original; 2 of 2 uses agree
-006dbfa8	32	32	.rdata	D2Client	gnSkillBaseTableOffset	?gnSkillBaseTableOffset@?1??SKILLSCLT_CreateMultiMissileDirected@SKILLS@D2Client@@YGXPAUD2SkillsTxt@@IHPAUD2UnitStrc@@@Z@4PAHA	Source/D2Client/SKILLS	data	name	int[8]	MATCH		-1	0	32	
-006dbfc8	32	32	.rdata	D2Client	gnSkillBaseTableIndex	?gnSkillBaseTableIndex@?1??SKILLSCLT_CreateMultiMissileDirected@SKILLS@D2Client@@YGXPAUD2SkillsTxt@@IHPAUD2UnitStrc@@@Z@4PAHA	Source/D2Client/SKILLS	data	name	int[8]	MATCH		-1	0	32	
-006dbfe8	256	256	.rdata	D2Client	gnMissileSpreadTableX_Alt	?gnMissileSpreadTableX_Alt@?1??SKILLSCLT_CltCreateMissileAtTarget@SKILLS@D2Client@@YGXIIPAUD2UnitStrc@@IHHIHH@Z@4PAHA	Source/D2Client/SKILLS	data	name	int[64]	MATCH		-1	0	256	
-006dc0e8	256	256	.rdata	D2Client	gnMissileSpreadTableY_Alt	?gnMissileSpreadTableY_Alt@?1??SKILLSCLT_CltCreateMissileAtTarget@SKILLS@D2Client@@YGXIIPAUD2UnitStrc@@IHHIHH@Z@4PAHA	Source/D2Client/SKILLS	data	name	int[64]	MATCH		-1	0	256	
-006dc1e8	32	32	.rdata	D2Client	gnSkillSynergiesTableOffset	?gnSkillSynergiesTableOffset@?1??SKILLSCLT_SetMissilePathExtended@SKILLS@D2Client@@YIXPAUD2UnitStrc@@H@Z@4PAHA	Source/D2Client/SKILLS	data	name	int[8]	MATCH		-1	0	32	
-006dc208	32	32	.rdata	D2Client	gnSkillSynergiesTableIndex	?gnSkillSynergiesTableIndex@?1??SKILLSCLT_SetMissilePathExtended@SKILLS@D2Client@@YIXPAUD2UnitStrc@@H@Z@4PAHA	Source/D2Client/SKILLS	data	name	int[8]	MATCH		-1	0	32	
-006dc228	256	256	.rdata	D2Client	gnMissileSpreadTableX_Alt2	?gnMissileSpreadTableX_Alt2@?1??SKILLS_CltCreateMissileSpreadAtTarget_ExtendedPath@SKILLS@D2Client@@YGXIHPAUD2UnitStrc@@IHHIHH@Z@4PAHA	Source/D2Client/SKILLS	data	name	int[64]	MATCH		-1	0	256	
-006dc328	256	256	.rdata	D2Client	gnMissileSpreadTableY_Alt2	?gnMissileSpreadTableY_Alt2@?1??SKILLS_CltCreateMissileSpreadAtTarget_ExtendedPath@SKILLS@D2Client@@YGXIHPAUD2UnitStrc@@IHHIHH@Z@4PAHA	Source/D2Client/SKILLS	data	name	int[64]	MATCH		-1	0	256	
+006dbfa8	32	32	.rdata	D2Client	gnSkillBaseTableOffset	?gnSkillBaseTableOffset@?1??sCreateMultiMissileDirected@SKILLS@D2Client@@YGXPAUD2SkillsTxt@@IHPAUD2UnitStrc@@@Z@4PAHA	Source/D2Client/SKILLS	data	name	int[8]	MATCH		-1	0	32	
+006dbfc8	32	32	.rdata	D2Client	gnSkillBaseTableIndex	?gnSkillBaseTableIndex@?1??sCreateMultiMissileDirected@SKILLS@D2Client@@YGXPAUD2SkillsTxt@@IHPAUD2UnitStrc@@@Z@4PAHA	Source/D2Client/SKILLS	data	name	int[8]	MATCH		-1	0	32	
+006dbfe8	256	256	.rdata	D2Client	gnMissileSpreadTableX_Alt	?gnMissileSpreadTableX_Alt@?1??sCltCreateMissileAtTarget@SKILLS@D2Client@@YGXIIPAUD2UnitStrc@@IHHIHH@Z@4PAHA	Source/D2Client/SKILLS	data	name	int[64]	MATCH		-1	0	256	
+006dc0e8	256	256	.rdata	D2Client	gnMissileSpreadTableY_Alt	?gnMissileSpreadTableY_Alt@?1??sCltCreateMissileAtTarget@SKILLS@D2Client@@YGXIIPAUD2UnitStrc@@IHHIHH@Z@4PAHA	Source/D2Client/SKILLS	data	name	int[64]	MATCH		-1	0	256	
+006dc1e8	32	32	.rdata	D2Client	gnSkillSynergiesTableOffset	?gnSkillSynergiesTableOffset@?1??SetMissilePathExtended@SKILLS@D2Client@@YIXPAUD2UnitStrc@@H@Z@4PAHA	Source/D2Client/SKILLS	data	name	int[8]	MATCH		-1	0	32	
+006dc208	32	32	.rdata	D2Client	gnSkillSynergiesTableIndex	?gnSkillSynergiesTableIndex@?1??SetMissilePathExtended@SKILLS@D2Client@@YIXPAUD2UnitStrc@@H@Z@4PAHA	Source/D2Client/SKILLS	data	name	int[8]	MATCH		-1	0	32	
+006dc228	256	256	.rdata	D2Client	gnMissileSpreadTableX_Alt2	?gnMissileSpreadTableX_Alt2@?1??sCltCreateMissileSpreadAtTargetExtendedPath@SKILLS@D2Client@@YGXIHPAUD2UnitStrc@@IHHIHH@Z@4PAHA	Source/D2Client/SKILLS	data	name	int[64]	MATCH		-1	0	256	
+006dc328	256	256	.rdata	D2Client	gnMissileSpreadTableY_Alt2	?gnMissileSpreadTableY_Alt2@?1??sCltCreateMissileSpreadAtTargetExtendedPath@SKILLS@D2Client@@YGXIHPAUD2UnitStrc@@IHHIHH@Z@4PAHA	Source/D2Client/SKILLS	data	name	int[64]	MATCH		-1	0	256	
 006dc428	23	23	.rdata	D2Client	s___SKILLS_SkillsNec_cpp_006dc428			strlit	use	string	MATCH		-1	0	23	untyped string, 1 code and 0 data uses in the original; 1 of 1 uses agree
 006dc440	23	23	.rdata	D2Client	s___SKILLS_SkillsAma_cpp_006dc440			strlit	use	string	MATCH		-1	0	23	untyped string, 1 code and 0 data uses in the original; 1 of 1 uses agree
 006dc458	28	28	.rdata	D2gfx	s_Unsupported_video_mode____d_006dc458			strlit	use	string	MATCH		-1	0	28	untyped string, 2 code and 0 data uses in the original; 1 of 1 uses agree
@@ -2178,8 +2178,8 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 006e1208	108	108	.rdata	D2Game	gdwPlayerSaveVersion	?gdwPlayerSaveVersion@?1??LoadModernFormat@PlayerSave2@PLAYER@D2Game@@YIHPAUSGAMEDATA@@PAUD2ClientStrc@@PAUD2SaveFileHeaderStrc@@HPAPAUD2UnitStrc@@PAUD2RoomStrc@@II@Z@4PAIA	Source/D2Game/Player/PlayerSave2	data	name	uint[27]	MATCH		-1	0	108	
 006e1274	4	4	.rdata	D2Game	gnSkillAssSpinDamage_RingAngle	?SKILLSRVDOFUNCS_SIZE@?1??ReleaseChargeUpAttack@SkillAss@SKILLS@D2Game@@YIXPAUSGAMEDATA@@PAUD2UnitStrc@@PAUD2DamageStrc@@@Z@4HA	Source/D2Game/Skills/SkillAss	data	datamap	int	MATCH		-1	0	4	
 006e1278	16	16	.rdata	D2Game	geSkillETypeTable	?geSkillETypeTable@?1??AppendDamageToUnitEvent@SkillsServer@SKILLS@D2Game@@YIXPAUD2UnitStrc@@PAUD2DamageStrc@@IHHPAIPAH@Z@4PAHA	Source/D2Game/Skills/SkillsServer	data	name	int[4]	MATCH		-1	0	16	
-006e1288	256	256	.rdata	D2Game	ganMissileRingCosTable	?ganMissileRingCosTable@?1??SKILLS_CreateMissileRing@SkillsServer@SKILLS@D2Game@@YIXPAUSGAMEDATA@@PAUD2UnitStrc@@1IIHH@Z@4PAHA	Source/D2Game/Skills/SkillsServer	data	name	int[64]	MATCH		-1	0	256	
-006e1388	256	256	.rdata	D2Game	ganMissileRingYOffsets	?ganMissileRingYOffsets@?1??SKILLS_CreateMissileRing@SkillsServer@SKILLS@D2Game@@YIXPAUSGAMEDATA@@PAUD2UnitStrc@@1IIHH@Z@4PAHA	Source/D2Game/Skills/SkillsServer	data	name	int[64]	MATCH		-1	0	256	
+006e1288	256	256	.rdata	D2Game	ganMissileRingCosTable	?ganMissileRingCosTable@?1??CreateMissileRing@SkillsServer@SKILLS@D2Game@@YIXPAUSGAMEDATA@@PAUD2UnitStrc@@1IIHH@Z@4PAHA	Source/D2Game/Skills/SkillsServer	data	name	int[64]	MATCH		-1	0	256	
+006e1388	256	256	.rdata	D2Game	ganMissileRingYOffsets	?ganMissileRingYOffsets@?1??CreateMissileRing@SkillsServer@SKILLS@D2Game@@YIXPAUSGAMEDATA@@PAUD2UnitStrc@@1IIHH@Z@4PAHA	Source/D2Game/Skills/SkillsServer	data	name	int[64]	MATCH		-1	0	256	
 006e1488	32	32	.rdata	D2Game	gnSkillMissileOffset_SkillStar2	?gnSkillMissileOffset_SkillStar2@?1??CreateMissileStar@SkillsServer@SKILLS@D2Game@@YIXPAUSGAMEDATA@@HPAUD2SkillArgStrc@@@Z@4PAHA	Source/D2Game/Skills/SkillsServer	data	name	int[8]	MATCH		-1	0	32	
 006e14a8	32	32	.rdata	D2Game	gnSkillMissileOffset_SkillStar1	?gnSkillMissileOffset_SkillStar1@?1??CreateMissileStar@SkillsServer@SKILLS@D2Game@@YIXPAUSGAMEDATA@@HPAUD2SkillArgStrc@@@Z@4PAHA	Source/D2Game/Skills/SkillsServer	data	name	int[8]	MATCH		-1	0	32	
 006e14c8	28	28	.rdata	D2Game	gaSkillMissileStarOffsets_1	?gaSkillMissileStarOffsets_1@?1??CreateMissileStar@SkillsServer@SKILLS@D2Game@@YIXPAUSGAMEDATA@@HPAUD2SkillArgStrc@@@Z@4PAHA	Source/D2Game/Skills/SkillsServer	data	name	int[7]	MATCH		-1	0	28	
@@ -6436,12 +6436,12 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 0070ee0c	4	4	.data	D2Client	gpfnClientAppModeRun	?gpfnClientAppModeRun@?1??AppModeClientInit@ClientModeInGame@D2Client@@YIPAP6IHPAUD2IniConfigStrc@@@ZPAUHINSTANCE__@@@Z@4P6IH0@ZA	Source/D2Client/ClientModeInGame	data	name	fnAppModeRun *	MATCH		-1	0	4	
 0070ee4c	4	4	.data	D2Client	gdwAppMode	?gdwAppMode@ClientModeInGame@D2Client@@3IA	Source/D2Client/ClientModeInGame	data	name	eD2ClientAppMode	MATCH		-1	0	4	
 0070ee50	4	4	.data	D2Client	gpszDiabloIICaption	?gpszDiabloIICaption@@3PADA	Source/D2Client/ClientModeInGame	data	name	char *	MATCH		-1	0	4	
-0070ee54	28	28	.data	D2Client	pfModes	?pfModes@?1??fAPPMODE_client_ReturnAppMode@ClientModeInGame@D2Client@@YGHPAUHINSTANCE__@@PAUD2IniConfigStrc@@@Z@4PAP6GIXZA	Source/D2Client/Core/WINMAIN	data	name	fnClientAppModeProc *[7]	MATCH		-1	0	28	
-0070ee70	28	28	.data	D2Client	gaClientModeHandlerTable	?gaClientModeHandlerTable@?1??CmdLine_SetAppMode@ClientModeInGame@D2Client@@YGHPAUCMDPARAMS@@PAD@Z@4PAPADA	Source/D2Client/Core/WINMAIN	data	name	char *[7]	MATCH		-1	0	28	
+0070ee54	28	28	.data	D2Client	pfModes	?pfModes@?1??AppModeClientReturnAppMode@ClientModeInGame@D2Client@@YGHPAUHINSTANCE__@@PAUD2IniConfigStrc@@@Z@4PAP6GIXZA	Source/D2Client/Core/WINMAIN	data	name	fnClientAppModeProc *[7]	MATCH		-1	0	28	
+0070ee70	28	28	.data	D2Client	gaClientModeHandlerTable	?gaClientModeHandlerTable@?1??CmdLineSetAppMode@ClientModeInGame@D2Client@@YGHPAUCMDPARAMS@@PAD@Z@4PAPADA	Source/D2Client/Core/WINMAIN	data	name	char *[7]	MATCH		-1	0	28	
 0070ee8c	4	4	.data	D2Client	gbQuitGame	_gbQuitGame	Source/D2Client/Core/WINMAIN	data	name	BOOL	MATCH		-1	0	4	
-0070ef0c	12	12	.data	D2Client	gapfnClientDrawProcs	?gapfnClientDrawProcs@?1??GAMEDATA_SetDrawFunction@Game@GAME@D2Client@@YIXH@Z@4PAP6IXH@ZA	Source/D2Client/Game/Game	data	name	fnClientDrawProc *[3]	MATCH		-1	0	12	
-0070ef18	4	4	.data	D2Client	eD2ClientAppMode_0070ef18	?eD2ClientAppMode_0070ef18@?1??pfModes_Save@Game@GAME@D2Client@@YGIXZ@4IA	Source/D2Client/Game/Game	data	name	eD2ClientAppMode	MATCH		-1	0	4	
-0070ef1c	4	4	.data	D2Client	uGlobalTickCountB	?uGlobalTickCountB@?1??CLIENT_GameLoopFrame@Game@GAME@D2Client@@YGII@Z@4IA	Source/D2Client/Game/Game	data	name	undefined4	MATCH		-1	0	4	
+0070ef0c	12	12	.data	D2Client	gapfnClientDrawProcs	?gapfnClientDrawProcs@?1??SetDrawFunc@Game@GAME@D2Client@@YIXH@Z@4PAP6IXH@ZA	Source/D2Client/Game/Game	data	name	fnClientDrawProc *[3]	MATCH		-1	0	12	
+0070ef18	4	4	.data	D2Client	eD2ClientAppMode_0070ef18	?eD2ClientAppMode_0070ef18@?1??PfModesSave@Game@GAME@D2Client@@YGIXZ@4IA	Source/D2Client/Game/Game	data	name	eD2ClientAppMode	MATCH		-1	0	4	
+0070ef1c	4	4	.data	D2Client	uGlobalTickCountB	?uGlobalTickCountB@?1??GameLoopFrame@Game@GAME@D2Client@@YGII@Z@4IA	Source/D2Client/Game/Game	data	name	undefined4	MATCH		-1	0	4	
 0070ef20	24	24	.data	D2Client	string_IpAddressTcpIp	?string_IpAddressTcpIp@@3PADA	Source/D2Client/Game/Game	data	name	char[24]	MATCH		-1	0	24	
 0070f024	4	4	.data	D2Client	gnBetaScreenCount	?gnBetaScreenCount@?1??DrawBetaScreen@Game@GAME@D2Client@@YGII@Z@4HA	Source/D2Client/Game/Game	data	name	int	MATCH		-1	0	4	
 0070f028	24	24	.data	D2Client	string_IpaddressGameserverBattlenet	?string_IpaddressGameserverBattlenet@@3PADA	Source/D2Client/Game/Game	data	name	char[24]	MATCH		-1	0	24	
@@ -6451,17 +6451,17 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 0070f2bc	4	4	.data	D2Client	gnMouseButtonEventState	_gnMouseButtonEventState	Source/D2Client/Game/Game	data	name	int	MATCH		-1	0	4	
 0070f2c0	4	4	.data	D2Client	gnActTransitionFadeFrames	_gnActTransitionFadeFrames	Source/D2Client/Game/Game	data	name	int	MATCH		-1	0	4	
 0070f2c4	12	12	.data	D2Client	g_UIFlagInitGameDataPanel1	_g_UIFlagInitGameDataPanel1	Source/D2Client/Game/Game	data	name	D2UIFlagInitStrc	MATCH		-1	0	12	
-0070f2d0	120	120	.data	D2Client	gsGameDataFlagInit	?gsGameDataFlagInit@?1??pfModes_EnterGame@Game@GAME@D2Client@@YGIXZ@4PAUD2UIFlagInitStrc@@A	Source/D2Client/Game/Game	data	name	D2UIFlagInitStrc[10]	MATCH		-1	0	120	
+0070f2d0	120	120	.data	D2Client	gsGameDataFlagInit	?gsGameDataFlagInit@?1??PfModesEnterGame@Game@GAME@D2Client@@YGIXZ@4PAUD2UIFlagInitStrc@@A	Source/D2Client/Game/Game	data	name	D2UIFlagInitStrc[10]	MATCH		-1	0	120	
 0070f348	24	24	.data	D2Client	g_UIFlagInitGameDataPanel2	_g_UIFlagInitGameDataPanel2	Source/D2Client/Game/Game	data	name	D2UIFlagInitStrc[2]	MATCH		-1	0	24	
 0070f360	24	24	.data	D2Client	g_UIFlagInitGameDataPanel3	_g_UIFlagInitGameDataPanel3	Source/D2Client/Game/Game	data	name	D2UIFlagInitStrc[2]	MATCH		-1	0	24	
 0070f384	60	60	.data	D2Client	gwLoadingMessageStringIds	?gwLoadingMessageStringIds@?1??DrawLoadingMessage@Game@GAME@D2Client@@YGXXZ@4PAGA	Source/D2Client/Game/Game	data	name	ushort[30]	MATCH		-1	0	60	
-0070f3c0	84	84	.data	D2Client	gsGameDataUIFlagInit	?gsGameDataUIFlagInit@?1??pfModes_EnterGame@Game@GAME@D2Client@@YGIXZ@4PAUD2UIFlagInitStrc@@A	Source/D2Client/Game/Game	data	name	D2UIFlagInitStrc[7]	MATCH		-1	0	84	
+0070f3c0	84	84	.data	D2Client	gsGameDataUIFlagInit	?gsGameDataUIFlagInit@?1??PfModesEnterGame@Game@GAME@D2Client@@YGIXZ@4PAUD2UIFlagInitStrc@@A	Source/D2Client/Game/Game	data	name	D2UIFlagInitStrc[7]	MATCH		-1	0	84	
 0070f414	4	4	.data	D2Client	gClientInitOk	?gClientInitOk@?1??LoadDataForGame@Game@GAME@D2Client@@YIHPAUD2IniConfigStrc@@@Z@4IA	Source/D2Client/Game/Game	data	name	undefined4	MATCH		-1	0	4	
-0070f418	108	108	.data	D2Client	g_UIFlagInitGameDataPanel4	?g_UIFlagInitGameDataPanel4@?1??pfModes_EnterGame@Game@GAME@D2Client@@YGIXZ@4PAUD2UIFlagInitStrc@@A	Source/D2Client/Game/Game	data	name	D2UIFlagInitStrc[9]	MATCH		-1	0	108	
+0070f418	108	108	.data	D2Client	g_UIFlagInitGameDataPanel4	?g_UIFlagInitGameDataPanel4@?1??PfModesEnterGame@Game@GAME@D2Client@@YGIXZ@4PAUD2UIFlagInitStrc@@A	Source/D2Client/Game/Game	data	name	D2UIFlagInitStrc[9]	MATCH		-1	0	108	
 0070f488	208	208	.data	D2Client	ClientInitFunctions	?ClientInitFunctions@?1??LoadDataForGame@Game@GAME@D2Client@@YIHPAUD2IniConfigStrc@@@Z@4PAP6IX0@ZA	Source/D2Client/Game/Game	data	name	fpServerInitFunctions *[52]	MATCH		-1	0	208	
 0070f558	4	4	.data	D2Client	gnLastCameraWorldY	?gnLastCameraWorldY@?1??InGameDraw@Game@GAME@D2Client@@YIXH@Z@4IA	Source/D2Client/Game/Game	data	name	undefined4	MATCH		-1	0	4	
 0070f55c	4	4	.data	D2Client	gnLastCameraWorldX	?gnLastCameraWorldX@?1??InGameDraw@Game@GAME@D2Client@@YIXH@Z@4IA	Source/D2Client/Game/Game	data	name	undefined4	MATCH		-1	0	4	
-0070f560	4	4	.data	D2Client	_StaticFour	?_StaticFour@?1??QSERVER_CooperativeThreadMain@Server@GAME@D2Client@@YGKPAX@Z@4HA	Source/D2Client/Game/Server	data	name	int	MATCH		-1	0	4	
+0070f560	4	4	.data	D2Client	_StaticFour	?_StaticFour@?1??QServerCooperativeThreadMain@Server@GAME@D2Client@@YGKPAX@Z@4HA	Source/D2Client/Game/Server	data	name	int	MATCH		-1	0	4	
 0070f56c	16	16	.data	D2Client	s_.?AUSGAMEDATA@@_0070f56c	?s___AUSGAMEDATA___0070f56c@Game@GAME@D2Client@@3PADA	Source/D2Client/ClientModeInGame	data	name-address	char[16]	MATCH		-1	0	16	
 0070f584	48	48	.data	D2Client	s_.?AV?$TSExplicitList@USGAMEDATA@_0070f584	?s___AV__TSExplicitList_USGAMEDATA__0070f584@D2Client@@3PADA	Source/D2Client/ClientModeInGame	data	name-address	char[48]	MATCH		-1	0	48	
 0070f5f4	56	56	.data	D2Client	s_.?AV?$TSHashObjectChunk@USGAMEDA_0070f5f4	?s___AV__TSHashObjectChunk_USGAMEDA_0070f5f4@Record@GAME@D2Client@@3PADA	Source/D2Client/ClientModeInGame	data	name-address	char[56]	MATCH		-1	0	56	
@@ -6495,21 +6495,21 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 0071142c	4	4	.data	D2Client	gaScreenResolutionModeArray	?gaScreenResolutionModeArray@Engine@D2Client@@3IA	Source/globals/D2Client	data	name	undefined4	MATCH		-1	0	4	
 0071146c	4	4	.data	D2Client	ScreenSizeX	?ScreenSizeX@ui@UI@D2Client@@3HA	Source/globals/D2Client	data	name	int	MATCH		-1	0	4	
 00711470	4	4	.data	D2Client	ScreenSizeY	?ScreenSizeY@Inv@UI@D2Client@@3HA	Source/globals/D2Client	data	name	int	MATCH		-1	0	4	
-00711474	4	4	.data	D2Client	gbScreenResolutionChangeInitInProgress	?gbScreenResolutionChangeInitInProgress@?1??CLIENT_SetScreenResolution@ClientModeInGame@D2Client@@YIXK@Z@4HA	Source/D2Client/ClientModeInGame	data	name	int	MATCH		-1	0	4	
+00711474	4	4	.data	D2Client	gbScreenResolutionChangeInitInProgress	?gbScreenResolutionChangeInitInProgress@?1??SetScreenResolution@ClientModeInGame@D2Client@@YIXK@Z@4HA	Source/D2Client/ClientModeInGame	data	name	int	MATCH		-1	0	4	
 00711480	16	16	.data	D2Client	s_.?AUTALLOCREC@@_00711480	_s___AUTALLOCREC___00711480	Source/D2Client/D2Hell/Src/Archive	data	name-address	char[16]	MATCH		-1	0	16	
 007114d0	2100	2100	.data	D2Client	NET_D2GS_CLIENT_INCOMING	_NET_D2GS_CLIENT_INCOMING	Source/D2Client/Game/SCmd	data	name	D2NET_CLIENT_D2GS_ServerToClient[175]	MATCH		-1	0	2100	
 00711d04	60	60	.data	D2Client	gaLanguageNames_00711d04	?gaLanguageNames_00711d04@SCmd@GAME@D2Client@@3PAPADA	Source/globals/D2Client	data	name	char *[15]	MATCH		-1	0	60	
 00711d40	48	48	.data	D2Client	gsUIEngineFlagInit	?gsUIEngineFlagInit@@3PAUD2UIFlagInitStrc@@A	Source/D2Client/Engine	data	name	D2UIFlagInitStrc[4]	MATCH		-1	0	48	
 00711d70	48	48	.data	D2Client	gsUIEngineFlagInit2	?gsUIEngineFlagInit2@@3PAUD2UIFlagInitStrc@@A	Source/D2Client/Engine	data	name	D2UIFlagInitStrc[4]	MATCH		-1	0	48	
-00711ddc	36	36	.data	D2Client	gwPlayerAnimationState	?gwPlayerAnimationState@?1??CLIENT_PlayIndexedUnitSound@Player@UNIT@D2Client@@YGXPAUD2UnitStrc@@H@Z@4PAHA	Source/D2Client/Unit/Player	data	name	int[9]	MATCH		-1	0	36	
-00711e00	240	240	.data	D2Client	gaPlayerModeAttribs	?gaPlayerModeAttribs@?1??PLAYER_ProcessPlayerModeSimulation@Player@UNIT@D2Client@@YIXPAUD2UnitStrc@@@Z@4PAUD2PlayerModeAttribsStrc@@A	Source/D2Client/Unit/Player	data	name	D2PlayerModeAttribsStrc[20]	MATCH		-1	0	240	
-00711ef0	4	4	.data	D2Client	gaClientSoundUnitIndexArray	?gaClientSoundUnitIndexArray@?1??CLIENT_PlayIndexedUnitSound@Player@UNIT@D2Client@@YGXPAUD2UnitStrc@@H@Z@4HA	Source/D2Client/Unit/Player	data	name	int	MATCH		-1	0	4	
+00711ddc	36	36	.data	D2Client	gwPlayerAnimationState	?gwPlayerAnimationState@?1??sPlayIndexedUnitSound@Player@UNIT@D2Client@@YGXPAUD2UnitStrc@@H@Z@4PAHA	Source/D2Client/Unit/Player	data	name	int[9]	MATCH		-1	0	36	
+00711e00	240	240	.data	D2Client	gaPlayerModeAttribs	?gaPlayerModeAttribs@?1??UnitProcessPlayerModeSimulation@Player@UNIT@D2Client@@YIXPAUD2UnitStrc@@@Z@4PAUD2PlayerModeAttribsStrc@@A	Source/D2Client/Unit/Player	data	name	D2PlayerModeAttribsStrc[20]	MATCH		-1	0	240	
+00711ef0	4	4	.data	D2Client	gaClientSoundUnitIndexArray	?gaClientSoundUnitIndexArray@?1??sPlayIndexedUnitSound@Player@UNIT@D2Client@@YGXPAUD2UnitStrc@@H@Z@4HA	Source/D2Client/Unit/Player	data	name	int	MATCH		-1	0	4	
 00711f30	4	4	.data	D2Client	nNextGUID	?nNextGUID@?1??CreateMissileOrMonster@CUnit@UNIT@D2Client@@YIPAUD2UnitStrc@@HHHIH@Z@4IA	Source/D2Client/Unit/CUnit	data	name	undefined4	MATCH		-1	0	4	
-00711f34	28	28	.data	D2Client	g_aSkillSelectProcHandlers	?g_aSkillSelectProcHandlers@?1??SKILL_ExecuteSelectProc@CUnit@UNIT@D2Client@@YGIPAUD2UnitStrc@@I0@Z@4PAP6IH00@ZA	Source/D2Client/Unit/CUnit	data	name	SkillSelectProcFn *[7]	MATCH		-1	0	28	
-00711f50	4	4	.data	D2Client	g_nSkillSelectProcCount	?g_nSkillSelectProcCount@?1??SKILL_ExecuteSelectProc@CUnit@UNIT@D2Client@@YGIPAUD2UnitStrc@@I0@Z@4HA	Source/D2Client/Unit/CUnit	data	name	int	MATCH		-1	0	4	
+00711f34	28	28	.data	D2Client	g_aSkillSelectProcHandlers	?g_aSkillSelectProcHandlers@?1??sSkillExecuteSelectProc@CUnit@UNIT@D2Client@@YGIPAUD2UnitStrc@@I0@Z@4PAP6IH00@ZA	Source/D2Client/Unit/CUnit	data	name	SkillSelectProcFn *[7]	MATCH		-1	0	28	
+00711f50	4	4	.data	D2Client	g_nSkillSelectProcCount	?g_nSkillSelectProcCount@?1??sSkillExecuteSelectProc@CUnit@UNIT@D2Client@@YGIPAUD2UnitStrc@@I0@Z@4HA	Source/D2Client/Unit/CUnit	data	name	int	MATCH		-1	0	4	
 00711f90	4	4	.data	D2Client	gnSelectConstant13_X	_gnSelectConstant13_X	Source/D2Client/Game/Select	data	name	undefined4	MATCH		-1	0	4	
 00711f94	4	4	.data	D2Client	gnSelectConstant13_Y	_gnSelectConstant13_Y	Source/D2Client/Game/Select	data	name	undefined4	MATCH		-1	0	4	
-00711f98	24	24	.data	D2Client	gnSelectTimeout	?gnSelectTimeout@?1??SELECT_UpdateSelectedUnit@Select@GAME@D2Client@@YGXXZ@4PAHA	Source/D2Client/Game/Select	data	name	int[6]	MATCH		-1	0	24	
+00711f98	24	24	.data	D2Client	gnSelectTimeout	?gnSelectTimeout@?1??UpdateSelectedUnit@Select@GAME@D2Client@@YGXXZ@4PAHA	Source/D2Client/Game/Select	data	name	int[6]	MATCH		-1	0	24	
 00711fec	36	36	.data	D2Client	gUIFlagGeneralInit	_gUIFlagGeneralInit	Source/D2Client/Engine/Cursor	data	name	D2UIFlagInitStrc[3]	MATCH		-1	0	36	
 00712010	196	196	.data	D2Client	CursorData	_CursorData	Source/D2Client/Engine/Cursor	data	name	D2CursorDataStrc[7]	MATCH		-1	0	196	
 007120d4	4	4	.data	D2Client	gnCursorDataCount	_gnCursorDataCount	Source/D2Client/Engine/Cursor	data	name	int	MATCH		-1	0	4	
@@ -6523,21 +6523,21 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 007129cc	4	4	.data	D2Client	gnDenOfEvilLightTimerTick	_gnDenOfEvilLightTimerTick	Source/D2Client/Source/ClientEngine	data	name	int	MATCH		-1	0	4	
 007129d0	4	4	.data	D2Client	gnDiabloSpawnLightTimer	_gnDiabloSpawnLightTimer	Source/D2Client/Source/ClientEngine	data	name	int	MATCH		-1	0	4	
 007129d4	4	4	.data	D2Client	gnQuestMonsterUnitId	_gnQuestMonsterUnitId	Source/D2Client/Source/ClientEngine	data	name	undefined4	MATCH		-1	0	4	
-007129d8	80	80	.data	D2Client	CLIENT_QuestEventHandlers	?CLIENT_QuestEventHandlers@?1??HandleIncoming0x89@ClientEngine@Source@D2Client@@YIXH@Z@4PAP6GXXZA	Source/D2Client/Source/ClientEngine	data	name	D2ClientQuestEventFn *[20]	MATCH		-1	0	80	
-00712aa0	32	32	.data	D2Client	gaNearbyPlayerCofUpdateQueue	?gaNearbyPlayerCofUpdateQueue@?1??Gfx_UpdateNearbyUnitGfx@Gfx@Engine@D2Client@@YAXH@Z@4PAIA	Source/D2Client/Engine/Gfx	data	name	uint[8]	MATCH		-1	0	32	
-00712ac0	4	4	.data	D2Client	gnNearbyPlayerCofCount	?gnNearbyPlayerCofCount@?1??Gfx_UpdateNearbyUnitGfx@Gfx@Engine@D2Client@@YAXH@Z@4IA	Source/D2Client/Engine/Gfx	data	name	undefined4	MATCH		-1	0	4	
+007129d8	80	80	.data	D2Client	CLIENT_QuestEventHandlers	?CLIENT_QuestEventHandlers@?1??DispatchQuestEvent@ClientEngine@Source@D2Client@@YIXH@Z@4PAP6GXXZA	Source/D2Client/Source/ClientEngine	data	name	D2ClientQuestEventFn *[20]	MATCH		-1	0	80	
+00712aa0	32	32	.data	D2Client	gaNearbyPlayerCofUpdateQueue	?gaNearbyPlayerCofUpdateQueue@?1??sUpdateNearbyUnitGfx@Gfx@Engine@D2Client@@YAXH@Z@4PAIA	Source/D2Client/Engine/Gfx	data	name	uint[8]	MATCH		-1	0	32	
+00712ac0	4	4	.data	D2Client	gnNearbyPlayerCofCount	?gnNearbyPlayerCofCount@?1??sUpdateNearbyUnitGfx@Gfx@Engine@D2Client@@YAXH@Z@4IA	Source/D2Client/Engine/Gfx	data	name	undefined4	MATCH		-1	0	4	
 00712ac4	60	60	.data	D2Client	gaMonsterModePrecacheEntries	_gaMonsterModePrecacheEntries	Source/D2Client/Engine/Gfx	data	name	uint[15]	MATCH		-1	0	60	
 00712b00	4	4	.data	D2Client	gnMonsterModePrecacheCount	_gnMonsterModePrecacheCount	Source/D2Client/Engine/Gfx	data	name	undefined4	MATCH		-1	0	4	
-00712b04	8	8	.data	D2Client	gnMonsterCofPathBuildTotalItems	?gnMonsterCofPathBuildTotalItems@?1??GFX_BuildMonsterCofPath@Gfx@Engine@D2Client@@YGXIPADPAHH@Z@4PAUD2CofPathOverrideStrc@@A	Source/D2Client/Engine/Gfx	data	name	D2CofPathOverrideStrc[1]	MATCH		-1	0	8	
-00712b0c	4	4	.data	D2Client	gnMonsterCofPathCount	?gnMonsterCofPathCount@?1??GFX_BuildMonsterCofPath@Gfx@Engine@D2Client@@YGXIPADPAHH@Z@4IA	Source/D2Client/Engine/Gfx	data	name	undefined4	MATCH		-1	0	4	
+00712b04	8	8	.data	D2Client	gnMonsterCofPathBuildTotalItems	?gnMonsterCofPathBuildTotalItems@?1??sBuildMonsterCofPath@Gfx@Engine@D2Client@@YGXIPADPAHH@Z@4PAUD2CofPathOverrideStrc@@A	Source/D2Client/Engine/Gfx	data	name	D2CofPathOverrideStrc[1]	MATCH		-1	0	8	
+00712b0c	4	4	.data	D2Client	gnMonsterCofPathCount	?gnMonsterCofPathCount@?1??sBuildMonsterCofPath@Gfx@Engine@D2Client@@YGXIPADPAHH@Z@4IA	Source/D2Client/Engine/Gfx	data	name	undefined4	MATCH		-1	0	4	
 00712b4c	4	4	.data	D2Client	gnBlizzardSoundPlayed	_gnBlizzardSoundPlayed	Source/D2Client/Game/Env	data	name	undefined4	MATCH		-1	0	4	
 00712b8c	4	4	.data	D2Client	gbLightmapColorEnabled	?gbLightmapColorEnabled@LightMap@Draw@D2Client@@3IA	Source/globals/D2Client	data	name	undefined4	MATCH		-1	0	4	
 00712c4c	4	4	.data	D2Client	gpArcaneStarsSeed	_gpArcaneStarsSeed	Source/D2Client/Game/View	data	name	D2SeedStrc *	MATCH		-1	0	4	1 pointers unverified
-00712c50	4	4	.data	D2Client	gpAncientsCloudSeed	?gpAncientsCloudSeed@?1??DRAW_Background_Ancients@View@GAME@D2Client@@YAXPAUD2UnitStrc@@@Z@4PAUD2SeedStrc@@A	Source/D2Client/Game/View	data	name	D2SeedStrc *	MATCH		-1	0	4	
+00712c50	4	4	.data	D2Client	gpAncientsCloudSeed	?gpAncientsCloudSeed@?1??sDrawBackgroundAncients@View@GAME@D2Client@@YAXPAUD2UnitStrc@@@Z@4PAUD2SeedStrc@@A	Source/D2Client/Game/View	data	name	D2SeedStrc *	MATCH		-1	0	4	
 00712ccc	4	4	.data	D2Client	CurrentRendingEngine	?CurrentRendingEngine@Rendering@GAME@D2Client@@3HA	Source/globals/D2Client	data	name	int	MATCH		-1	0	4	
 00712efc	4	4	.data	D2Client	CLIENT_ArenaFlags	_CLIENT_ArenaFlags	Source/D2Client/D2ClientRoot	data	name	eD2ArenaFlags	MATCH		-1	0	4	
 00712f00	4	4	.data	D2Client	eD2PlayerClassIDDWORD_00712f00	_eD2PlayerClassIDDWORD_00712f00	Source/D2Client/D2ClientRoot	data	name	eD2PlayerClassIDDWORD	MATCH		-1	0	4	
-00712f04	4	4	.data	D2Client	gaChattablePlayers	?gaChattablePlayers@?1??ROSTER_GetArenaKillCountGlobal@D2Client@@YGIXZ@4IA	Source/D2Client/D2ClientRoot	data	name	undefined4	MATCH		-1	0	4	
+00712f04	4	4	.data	D2Client	gaChattablePlayers	?gaChattablePlayers@?1??RosterGetArenaKillCountGlobal@D2Client@@YGIXZ@4IA	Source/D2Client/D2ClientRoot	data	name	undefined4	MATCH		-1	0	4	
 00712f44	4	4	.data	D2Client	gnChatHistoryReadIndex	_gnChatHistoryReadIndex	Source/D2Client/UI/Chat	data	name	int	MATCH		-1	0	4	
 00712f48	4	4	.data	D2Client	gnChatHistoryWriteIndex	_gnChatHistoryWriteIndex	Source/D2Client/UI/Chat	data	name	undefined4	MATCH		-1	0	4	
 00712f4c	48	52	.data	D2Client	gUIFlagChatInit	_gUIFlagChatInit	Source/D2Client/UI/Chat	data	name	D2UIFlagInitStrc[4]	MATCH		-1	0	48	
@@ -6562,7 +6562,7 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 0071d748	8160	8160	.data	D2Client	gaEscMenuClassicSaveExitTable	_gaEscMenuClassicSaveExitTable	Source/D2Client/UI/EscMenu	data	name	D2EscMenuItemStrc[6]	MATCH		-1	0	8160	
 0071f728	9520	9520	.data	D2Client	gaEscMenuExpansionSaveExitTable	_gaEscMenuExpansionSaveExitTable	Source/D2Client/UI/EscMenu	data	name	D2EscMenuItemStrc[7]	MATCH		-1	0	9520	
 00721c94	4	4	.data	D2Client	gpWardenModuleParam	?gpWardenModuleParam@@3IA	Source/D2Client/Warden/WardenClient	data	name	undefined4	MATCH		-1	0	4	
-00721c98	4	4	.data	D2Client	gWardenClient	?gWardenClient@?1??WARDEN_ActivatePendingModule@Warden@D2Client@@YIXXZ@4UWardenClient@@A	Source/D2Client/Warden/WardenClient	data	name	WardenClient	MATCH		-1	0	4	
+00721c98	4	4	.data	D2Client	gWardenClient	?gWardenClient@?1??ActivatePendingModule@Warden@D2Client@@YIXXZ@4UWardenClient@@A	Source/D2Client/Warden/WardenClient	data	name	WardenClient	MATCH		-1	0	4	
 00721d94	4	4	.data	D2Client	gnCutsceneCount	?gnCutsceneCount@?1??ExitGamePlayCutScene@D2Client@@YIXH@Z@4HA	Source/D2Client/Sound/SoundHdr	data	name	int	MATCH		-1	0	4	
 00721d98	96	96	.data	D2Client	gdwSoundHeaderCacheIndex	?gdwSoundHeaderCacheIndex@@3PAUD2CutsceneDescStrc@@A	Source/D2Client/Sound/SoundHdr	data	name	D2CutsceneDescStrc[8]	MATCH		-1	0	96	
 00721e34	4	4	.data	D2Client	gnInventoryActiveUnitId	_gnInventoryActiveUnitId	Source/D2Client/UI/Inv	data	name	undefined4	MATCH		-1	0	4	
@@ -6695,12 +6695,12 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 00724bf0	238	238	.data	D2Client	pSpellsClassSkilltree	_pSpellsClassSkilltree	Source/D2Client/UI/SpellSel	data	name	D2ClassIconWithNameStrc[7]	MATCH		-1	0	238	
 00724ce0	4	4	.data	D2Client	gnSkillTreeHighlightIndex	_gnSkillTreeHighlightIndex	Source/D2Client/UI/SpellSel	data	name	int	MATCH		-1	0	4	
 00724ce4	84	84	.data	D2Client	gaSpellSelTabHighlightX	?gaSpellSelTabHighlightX@?1??SkilltreeDrawBackground@SpellSel@UI@D2Client@@YGXXZ@4PAHA	Source/D2Client/UI/SpellSel	data	name	int[21]	MATCH		-1	0	84	
-00724d78	176	176	.data	D2Client	gapMonUniqueModInitFuncs	?gapMonUniqueModInitFuncs@?1??MONUNIQUE_ApplyModifierEffects@MonUnique@UNIT@D2Client@@YIXPAUD2UnitStrc@@@Z@4PAP6IX0HH@ZA	Source/D2Client/Unit/MonUnique	data	name	pfnMonUniqueModInit *[44]	MATCH		-1	0	176	
-00724e28	864	864	.data	D2Client	gapMonUniqueModDispatchTable	?gapMonUniqueModDispatchTable@?1??MONUNIQUE_DispatchModifierByIndex@Monster@UNIT@D2Client@@YGXPAUD2UnitStrc@@0H@Z@4PAP6IX0HH@ZA	Source/D2Client/Unit/MonUnique	data	name	fnMonUniqueModCallback *[216]	MATCH		-1	0	864	
-00725188	88	88	.data	D2Client	gwMonsterSoundTableSize	?gwMonsterSoundTableSize@?1??MONSTER_BuildUniqueName@Monster@UNIT@D2Client@@YIXPAUD2UnitStrc@@PAGHG@Z@4PAGA	Source/D2Client/Unit/MonUnique	data	name	ushort[44]	MATCH		-1	0	88	
+00724d78	176	176	.data	D2Client	gapMonUniqueModInitFuncs	?gapMonUniqueModInitFuncs@?1??ApplyModifierEffects@MonUnique@UNIT@D2Client@@YIXPAUD2UnitStrc@@@Z@4PAP6IX0HH@ZA	Source/D2Client/Unit/MonUnique	data	name	pfnMonUniqueModInit *[44]	MATCH		-1	0	176	
+00724e28	864	864	.data	D2Client	gapMonUniqueModDispatchTable	?gapMonUniqueModDispatchTable@?1??MonUniqueDispatchModifierByIndex@Monster@UNIT@D2Client@@YGXPAUD2UnitStrc@@0H@Z@4PAP6IX0HH@ZA	Source/D2Client/Unit/MonUnique	data	name	fnMonUniqueModCallback *[216]	MATCH		-1	0	864	
+00725188	88	88	.data	D2Client	gwMonsterSoundTableSize	?gwMonsterSoundTableSize@?1??BuildUniqueName@Monster@UNIT@D2Client@@YIXPAUD2UnitStrc@@PAGHG@Z@4PAGA	Source/D2Client/Unit/MonUnique	data	name	ushort[44]	MATCH		-1	0	88	
 007251e0	60	64	.data	D2Client	gaLanguageNames_007251e0	?gaLanguageNames_007251e0@@3PAPADA	Source/D2Client/Unit/Monster	data	name	char *[15]	MATCH		-1	0	60	
-00725220	192	192	.data	D2Client	gMonsterAnimModeDataGap	?gMonsterAnimModeDataGap@?1??MONSTER_GetAnimModeDataEntry@Monster@UNIT@D2Client@@YAPAUD2ClientMonAnimModeEntryStrc@@PAUD2UnitStrc@@@Z@4PAU5@A	Source/D2Client/Unit/Monster	data	name	D2ClientMonAnimModeEntryStrc[16]	MATCH		-1	0	192	
-007252e0	192	192	.data	D2Client	gaMonsterAnimModeData	?gaMonsterAnimModeData@?1??MONSTER_GetAnimModeDataEntry@Monster@UNIT@D2Client@@YAPAUD2ClientMonAnimModeEntryStrc@@PAUD2UnitStrc@@@Z@4PAU5@A	Source/D2Client/Unit/Monster	data	name	D2ClientMonAnimModeEntryStrc[16]	MATCH		-1	0	192	
+00725220	192	192	.data	D2Client	gMonsterAnimModeDataGap	?gMonsterAnimModeDataGap@?1??sGetAnimModeDataEntry@Monster@UNIT@D2Client@@YAPAUD2ClientMonAnimModeEntryStrc@@PAUD2UnitStrc@@@Z@4PAU5@A	Source/D2Client/Unit/Monster	data	name	D2ClientMonAnimModeEntryStrc[16]	MATCH		-1	0	192	
+007252e0	192	192	.data	D2Client	gaMonsterAnimModeData	?gaMonsterAnimModeData@?1??sGetAnimModeDataEntry@Monster@UNIT@D2Client@@YAPAUD2ClientMonAnimModeEntryStrc@@PAUD2UnitStrc@@@Z@4PAU5@A	Source/D2Client/Unit/Monster	data	name	D2ClientMonAnimModeEntryStrc[16]	MATCH		-1	0	192	
 007253dc	4	4	.data	D2Client	gNPCMenuSelectionPtrTable	?gNPCMenuSelectionPtrTable@@3IA	Source/D2Client/UI/npcmenu	data	name	undefined4	MATCH		-1	0	4	
 007253e0	180	180	.data	D2Client	gaNpcMenuQuestCallbackTable	?gaNpcMenuQuestCallbackTable@?1??sHandleMenuSelection@npcmenu@UI@D2Client@@YGXPAUD2UnitStrc@@H@Z@4PAUD2NpcQuestCallbackEntry@@A	Source/D2Client/UI/npcmenu	data	name	D2NpcQuestCallbackEntry[9]	MATCH		-1	0	180	
 00725494	2	4	.data	D2Client	nMercNameId	?nMercNameId@npcmenu@UI@D2Client@@3FA	Source/D2Client/UI/npcmenu	data	name	short	MATCH		-1	0	2	
@@ -6755,12 +6755,12 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 007278fc	4	4	.data	D2Client	nCashDisplayItemCount	?nCashDisplayItemCount@UseItem@UI@D2Client@@3HA	Source/globals/D2Client	data	name	int	MATCH		-1	0	4	
 00727900	80	80	.data	D2Client	gaNpcCashTabs	?gaNpcCashTabs@@3PAUD2NpcCashTabStrc@@A	Source/D2Client/UI/UseItem	data	name	D2NpcCashTabStrc[2]	MATCH		-1	0	80	
 00727950	96	96	.data	D2Client	gUIFlagMapInit	?gUIFlagMapInit@UseItem@UI@D2Client@@3PAUD2UIFlagInitStrc@@A	Source/globals/D2Client	data	name	D2UIFlagInitStrc[8]	MATCH		-1	0	96	
-00727a28	20	20	.data	D2Client	gnCursorInvTypeAutoOpenC	?gnCursorInvTypeAutoOpenC@?1??Unreferenced_004c2150@UNIT@D2Client@@YIHH@Z@4PAIA	Source/D2Client/Unit/Item	data	name	uint[5]	MATCH		-1	0	20	
-00727a3c	4	4	.data	D2Client	gnCursorInvTypeAutoOpenA	?gnCursorInvTypeAutoOpenA@?1??Unreferenced_004c2150@UNIT@D2Client@@YIHH@Z@4IA	Source/D2Client/Unit/Item	data	name	undefined4	MATCH		-1	0	4	
-00727a40	8	8	.data	D2Client	gaaCursorAutoOpenInventoryTypes	?gaaCursorAutoOpenInventoryTypes@?1??ITEM_HandleItemCursorAssign@UNIT@D2Client@@YIXPAUD2GSPacketSrv0x3F@@@Z@4PAIA	Source/D2Client/Unit/Item	data	name	uint[2]	MATCH		-1	0	8	
-00727a48	4	4	.data	D2Client	gnCursorAutoOpenInventoryTypeCount	?gnCursorAutoOpenInventoryTypeCount@?1??ITEM_HandleItemCursorAssign@UNIT@D2Client@@YIXPAUD2GSPacketSrv0x3F@@@Z@4IA	Source/D2Client/Unit/Item	data	name	undefined4	MATCH		-1	0	4	
-00727a8c	4	4	.data	D2Client	SKILLCLTSTFUNCS_SIZE	?SKILLCLTSTFUNCS_SIZE@?1??SKILLS_CastSkillClient@Skills@SKILLS@D2Client@@YGHPAUD2UnitStrc@@IHI@Z@4HA	Source/D2Client/Skills/Skills	data	name	int	MATCH		-1	0	4	
-00727a90	280	280	.data	D2Client	SKILLCLTSTFUNCS	?SKILLCLTSTFUNCS@?1??SKILLS_CastSkillClient@Skills@SKILLS@D2Client@@YGHPAUD2UnitStrc@@IHI@Z@4PAP6IH0IH@ZA	Source/D2Client/Skills/Skills	data	name	D2SkillCltStFunc *[70]	MATCH		-1	0	280	
+00727a28	20	20	.data	D2Client	gnCursorInvTypeAutoOpenC	?gnCursorInvTypeAutoOpenC@?1??Unknown1@UNIT@D2Client@@YIHH@Z@4PAIA	Source/D2Client/Unit/Item	data	name	uint[5]	MATCH		-1	0	20	
+00727a3c	4	4	.data	D2Client	gnCursorInvTypeAutoOpenA	?gnCursorInvTypeAutoOpenA@?1??Unknown1@UNIT@D2Client@@YIHH@Z@4IA	Source/D2Client/Unit/Item	data	name	undefined4	MATCH		-1	0	4	
+00727a40	8	8	.data	D2Client	gaaCursorAutoOpenInventoryTypes	?gaaCursorAutoOpenInventoryTypes@?1??ItemHandleItemCursorAssign@UNIT@D2Client@@YIXPAUD2GSPacketSrv0x3F@@@Z@4PAIA	Source/D2Client/Unit/Item	data	name	uint[2]	MATCH		-1	0	8	
+00727a48	4	4	.data	D2Client	gnCursorAutoOpenInventoryTypeCount	?gnCursorAutoOpenInventoryTypeCount@?1??ItemHandleItemCursorAssign@UNIT@D2Client@@YIXPAUD2GSPacketSrv0x3F@@@Z@4IA	Source/D2Client/Unit/Item	data	name	undefined4	MATCH		-1	0	4	
+00727a8c	4	4	.data	D2Client	SKILLCLTSTFUNCS_SIZE	?SKILLCLTSTFUNCS_SIZE@?1??sCastSkillClient@Skills@SKILLS@D2Client@@YGHPAUD2UnitStrc@@IHI@Z@4HA	Source/D2Client/Skills/Skills	data	name	int	MATCH		-1	0	4	
+00727a90	280	280	.data	D2Client	SKILLCLTSTFUNCS	?SKILLCLTSTFUNCS@?1??sCastSkillClient@Skills@SKILLS@D2Client@@YGHPAUD2UnitStrc@@IHI@Z@4PAP6IH0IH@ZA	Source/D2Client/Skills/Skills	data	name	D2SkillCltStFunc *[70]	MATCH		-1	0	280	
 00727ba8	520	520	.data	D2Client	SKILLCLTDOFUNCS	_SKILLCLTDOFUNCS	Source/D2Client/Skills/Skills	data	name	D2SkillCltDoFunc *[130]	MATCH		-1	0	520	
 00727db0	4	4	.data	D2Client	SKILLCLTDOFUNCS_SIZE	_SKILLCLTDOFUNCS_SIZE	Source/D2Client/Skills/Skills	data	name	int	MATCH		-1	0	4	
 00727db4	8	8	.data	D2Client	STATESCLTEVENTFUNC	?STATESCLTEVENTFUNC@?1??AttachClientStateHandler@Skills@SKILLS@D2Client@@YIPAUD2CUnitEventStrc@@PAUD2UnitStrc@@HHHIHH@Z@4PAP6IHH00III@ZA	Source/D2Client/Skills/Skills	data	name	fnCUnitEventCallback *[2]	MATCH		-1	0	8	
@@ -6784,7 +6784,7 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 007282a8	48	48	.data	D2Client	eD2Sounds_ARRAY_007282a8	?eD2Sounds_ARRAY_007282a8@@3PAIA	Source/D2Client/Unit/UnitSnd	data	name	eD2Sounds[12]	MATCH		-1	0	48	
 007282d8	48	48	.data	D2Client	eD2Sounds_ARRAY_007282d8	?eD2Sounds_ARRAY_007282d8@@3PAIA	Source/D2Client/Unit/UnitSnd	data	name	eD2Sounds[12]	MATCH		-1	0	48	
 00728308	48	48	.data	D2Client	eD2Sounds_ARRAY_00728308	?eD2Sounds_ARRAY_00728308@@3PAIA	Source/D2Client/Unit/UnitSnd	data	name	eD2Sounds[12]	MATCH		-1	0	48	
-00728338	48	48	.data	D2Client	gaUnitSoundTableSpecialMode	?gaUnitSoundTableSpecialMode@?1??UNITSND_GetSpecialSoundByMode@UnitSnd@UNIT@D2Client@@YAIPAUD2UnitStrc@@H@Z@4PAIA	Source/D2Client/Unit/UnitSnd	data	name	eD2Sounds[12]	MATCH		-1	0	48	
+00728338	48	48	.data	D2Client	gaUnitSoundTableSpecialMode	?gaUnitSoundTableSpecialMode@?1??sGetSpecialSoundByMode@UnitSnd@UNIT@D2Client@@YAIPAUD2UnitStrc@@H@Z@4PAIA	Source/D2Client/Unit/UnitSnd	data	name	eD2Sounds[12]	MATCH		-1	0	48	
 00728368	48	48	.data	D2Client	eD2Sounds_ARRAY_00728368	?eD2Sounds_ARRAY_00728368@@3PAIA	Source/D2Client/Unit/UnitSnd	data	name	eD2Sounds[12]	MATCH		-1	0	48	
 00728398	48	48	.data	D2Client	eD2Sounds_ARRAY_00728398	?eD2Sounds_ARRAY_00728398@@3PAIA	Source/D2Client/Unit/UnitSnd	data	name	eD2Sounds[12]	MATCH		-1	0	48	
 007283c8	48	48	.data	D2Client	eD2Sounds_ARRAY_007283c8	?eD2Sounds_ARRAY_007283c8@@3PAIA	Source/D2Client/Unit/UnitSnd	data	name	eD2Sounds[12]	MATCH		-1	0	48	
@@ -6891,24 +6891,24 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 00729fdc	44	44	.data	D2Client	gaUnitSoundIdsDruid	?gaUnitSoundIdsDruid@@3PAHA	Source/D2Client/Unit/UnitSnd	data	name	int[11]	MATCH		-1	0	44	
 0072a008	28	28	.data	D2Client	gaUnitSoundTableByClassId	_gaUnitSoundTableByClassId	Source/D2Client/Unit/UnitSnd	data	name	int *32[7]	MATCH		-1	0	28	
 0072a024	672	672	.data	D2Client	gaAmbientMusicLevelSetTable	?gaAmbientMusicLevelSetTable@@3PAHA	Source/D2Client/Unit/UnitSnd	data	name	int[168]	MATCH		-1	0	672	
-0072a2c4	60	60	.data	D2Client	gapAmbientMusicLevelSetTablePtrs	?gapAmbientMusicLevelSetTablePtrs@?1??SOUND_UpdateAmbientMusic@UnitSnd@UNIT@D2Client@@YGXXZ@4PAPAXA	Source/D2Client/Unit/UnitSnd	data	name	void *[15]	MATCH		-1	0	60	
+0072a2c4	60	60	.data	D2Client	gapAmbientMusicLevelSetTablePtrs	?gapAmbientMusicLevelSetTablePtrs@?1??SoundUpdateAmbientMusic@UnitSnd@UNIT@D2Client@@YGXXZ@4PAPAXA	Source/D2Client/Unit/UnitSnd	data	name	void *[15]	MATCH		-1	0	60	
 0072a300	60	60	.data	D2Client	gaLanguageNames_0072a300	?gaLanguageNames_0072a300@UnitSnd@UNIT@D2Client@@3PAPADA	Source/globals/D2Client	data	name	char *[15]	MATCH		-1	0	60	
-0072a33c	2	2	.data	D2Client	gaMissile036_AoeSpawnData	?gaMissile036_AoeSpawnData@?1??MISSILE_CltHitFn36_HellMeteorDown@Missile@UNIT@D2Client@@YIHPAUD2UnitStrc@@0@Z@4PADA	Source/D2Client/Unit/Missile	data	name	char[2]	MATCH		-1	0	2	
+0072a33c	2	2	.data	D2Client	gaMissile036_AoeSpawnData	?gaMissile036_AoeSpawnData@?1??CltHitFuncHellMeteorDown@Missile@UNIT@D2Client@@YIHPAUD2UnitStrc@@0@Z@4PADA	Source/D2Client/Unit/Missile	data	name	char[2]	MATCH		-1	0	2	
 0072a348	4	8	.data	D2Client	gnLightmapQualityLastCheck	_gnLightmapQualityLastCheck	Source/D2Client/Unit/Missile	data	name	undefined4	MATCH		-1	0	4	
-0072a34c	4	4	.data	D2Client	MISSILESCLTDOFUNCS_SIZE	?MISSILESCLTDOFUNCS_SIZE@?1??MISSILE_ClientFrameUpdate@Missile@UNIT@D2Client@@YIXPAUD2UnitStrc@@@Z@4HA	Source/D2Client/Unit/Missile	data	name	int	MATCH		-1	0	4	
+0072a34c	4	4	.data	D2Client	MISSILESCLTDOFUNCS_SIZE	?MISSILESCLTDOFUNCS_SIZE@?1??ClientFrameUpdate@Missile@UNIT@D2Client@@YIXPAUD2UnitStrc@@@Z@4HA	Source/D2Client/Unit/Missile	data	name	int	MATCH		-1	0	4	
 0072a350	72	72	.data	D2Client	MISSILECLTCOLLIDEFUNCS	_MISSILECLTCOLLIDEFUNCS	Source/D2Client/Unit/Missile	data	name	D2MissileSrvDoFuncData[9]	MATCH		-1	0	72	
-0072a398	364	364	.data	D2Client	MISSILESCLTDOFUNCS	?MISSILESCLTDOFUNCS@?1??MISSILE_ClientFrameUpdate@Missile@UNIT@D2Client@@YIXPAUD2UnitStrc@@@Z@4PAP6IX0@ZA	Source/D2Client/Unit/Missile	data	name	D2MissileCltDoFunc *[91]	MATCH		-1	0	364	
-0072a504	4	4	.data	D2Client	MISSILESCLTHITFUNCS_SIZE	?MISSILESCLTHITFUNCS_SIZE@?1??MISSILE_ClientHitExplode@Missile@UNIT@D2Client@@YIPAUD2UnitStrc@@PAU5@0H@Z@4HA	Source/D2Client/Unit/Missile	data	name	int	MATCH		-1	0	4	
-0072a508	324	324	.data	D2Client	MISSILESCLTHITFUNCS	?MISSILESCLTHITFUNCS@?1??MISSILE_ClientHitExplode@Missile@UNIT@D2Client@@YIPAUD2UnitStrc@@PAU5@0H@Z@4PAP6IH00@ZA	Source/D2Client/Unit/Missile	data	name	D2MissileCltHitFunc *[81]	MATCH		-1	0	324	
-0072a690	128	128	.data	D2Client	STATESSETFUNC	?STATESSETFUNC@?1??STATES_DispatchSetFunc@PlrSkills@UNIT@D2Client@@YIXPAUD2UnitStrc@@I@Z@4PAP6IX0I@ZA	Source/D2Client/Unit/PlrSkills	data	name	D2StatesSetFunc *[32]	MATCH		-1	0	128	
-0072a710	120	120	.data	D2Client	STATESREMFUNC	?STATESREMFUNC@?1??STATES_DispatchRemFunc@PlrSkills@UNIT@D2Client@@YIXPAUD2UnitStrc@@I@Z@4PAP6IX0I@ZA	Source/D2Client/Unit/PlrSkills	data	name	D2StatesRemFunc *[30]	MATCH		-1	0	120	
-0072a968	4	4	.data	D2Client	gbWall2UsePrecomputedOccluder	?gbWall2UsePrecomputedOccluder@?1??WALL2_IsTileOccludingPlayer@Wall2@GAME@D2Client@@YGHPAUD2DrlgTileDataStrc@@PAUD2RoomStrc@@@Z@4HA	Source/D2Client/Game/Wall2	data	name	int	MATCH		-1	0	4	
+0072a398	364	364	.data	D2Client	MISSILESCLTDOFUNCS	?MISSILESCLTDOFUNCS@?1??ClientFrameUpdate@Missile@UNIT@D2Client@@YIXPAUD2UnitStrc@@@Z@4PAP6IX0@ZA	Source/D2Client/Unit/Missile	data	name	D2MissileCltDoFunc *[91]	MATCH		-1	0	364	
+0072a504	4	4	.data	D2Client	MISSILESCLTHITFUNCS_SIZE	?MISSILESCLTHITFUNCS_SIZE@?1??ClientHitExplode@Missile@UNIT@D2Client@@YIPAUD2UnitStrc@@PAU5@0H@Z@4HA	Source/D2Client/Unit/Missile	data	name	int	MATCH		-1	0	4	
+0072a508	324	324	.data	D2Client	MISSILESCLTHITFUNCS	?MISSILESCLTHITFUNCS@?1??ClientHitExplode@Missile@UNIT@D2Client@@YIPAUD2UnitStrc@@PAU5@0H@Z@4PAP6IH00@ZA	Source/D2Client/Unit/Missile	data	name	D2MissileCltHitFunc *[81]	MATCH		-1	0	324	
+0072a690	128	128	.data	D2Client	STATESSETFUNC	?STATESSETFUNC@?1??StatesDispatchSetFunc@PlrSkills@UNIT@D2Client@@YIXPAUD2UnitStrc@@I@Z@4PAP6IX0I@ZA	Source/D2Client/Unit/PlrSkills	data	name	D2StatesSetFunc *[32]	MATCH		-1	0	128	
+0072a710	120	120	.data	D2Client	STATESREMFUNC	?STATESREMFUNC@?1??StatesDispatchRemFunc@PlrSkills@UNIT@D2Client@@YIXPAUD2UnitStrc@@I@Z@4PAP6IX0I@ZA	Source/D2Client/Unit/PlrSkills	data	name	D2StatesRemFunc *[30]	MATCH		-1	0	120	
+0072a968	4	4	.data	D2Client	gbWall2UsePrecomputedOccluder	?gbWall2UsePrecomputedOccluder@?1??sIsTileOccludingPlayer@Wall2@GAME@D2Client@@YGHPAUD2DrlgTileDataStrc@@PAUD2RoomStrc@@@Z@4HA	Source/D2Client/Game/Wall2	data	name	int	MATCH		-1	0	4	
 0072a9e8	480	480	.data	D2Client	aIntensityTable_Mode0	?aIntensityTable_Mode0@@3PAHA	Source/D2Client/Game/Draw	data	name	int32_t[120]	MATCH		-1	0	480	
 0072abc8	480	480	.data	D2Client	aIntensityTable_Mode1	?aIntensityTable_Mode1@@3PAHA	Source/D2Client/Game/Draw	data	name	int32_t[120]	MATCH		-1	0	480	
-0072ade4	4	4	.data	D2Client	gnCurrentEaxEnvironmentId	?gnCurrentEaxEnvironmentId@?1??SOUND_SetEaxEnvironment@Sound@GAME@D2Client@@YIXH@Z@4IA	Source/D2Client/Game/Sound	data	name	undefined4	MATCH		-1	0	4	
+0072ade4	4	4	.data	D2Client	gnCurrentEaxEnvironmentId	?gnCurrentEaxEnvironmentId@?1??SetEaxEnvironment@Sound@GAME@D2Client@@YIXH@Z@4IA	Source/D2Client/Game/Sound	data	name	undefined4	MATCH		-1	0	4	
 0072ae24	4	4	.data	D2Client	gnDialogDataInitialized	?gnDialogDataInitialized@@3IA	Source/D2Client/Game/Sound	data	name	undefined4	MATCH		-1	0	4	
-0072ae28	696	696	.data	D2Client	gaNpcGreetingSounds	?gaNpcGreetingSounds@?1??SOUND_GetNpcGreetingSounds@Sound@GAME@D2Client@@YGPAUD2NpcGreetingSoundsStrc@@PAUD2UnitStrc@@@Z@4PAU5@A	Source/D2Client/Game/Sound	data	name	D2NpcGreetingSoundsStrc[29]	MATCH		-1	0	696	
-0072b0e0	6920	6920	.data	D2Client	gnUIDialogLineCountA	?gnUIDialogLineCountA@?1??UI_GetDialogLineCount@D2Client@@YIHF@Z@4PAIA	Source/D2Client/D2ClientRoot	data	name	uint32_t[1730]	MATCH		-1	0	6920	
+0072ae28	696	696	.data	D2Client	gaNpcGreetingSounds	?gaNpcGreetingSounds@?1??sGetNpcGreetingSounds@Sound@GAME@D2Client@@YGPAUD2NpcGreetingSoundsStrc@@PAUD2UnitStrc@@@Z@4PAU5@A	Source/D2Client/Game/Sound	data	name	D2NpcGreetingSoundsStrc[29]	MATCH		-1	0	696	
+0072b0e0	6920	6920	.data	D2Client	gnUIDialogLineCountA	?gnUIDialogLineCountA@?1??UIGetDialogLineCount@D2Client@@YIHF@Z@4PAIA	Source/D2Client/D2ClientRoot	data	name	uint32_t[1730]	MATCH		-1	0	6920	
 0072cdcc	4	4	.data	D2Client	gnSkillStatListDescCount	?gnSkillStatListDescCount@?1??sBuildStatListDesc@SkillDesc@UI@D2Client@@YGXPAUD2UnitStrc@@PAUD2StatListExStrc@@PAH@Z@4HA	Source/D2Client/UI/mods	data	name	int	MATCH		-1	0	4	
 0072cdd0	2288	2288	.data	D2Client	gnSkillDescLayoutA	?gnSkillDescLayoutA@?1??sBuildStatListDesc@SkillDesc@UI@D2Client@@YGXPAUD2UnitStrc@@PAUD2StatListExStrc@@PAH@Z@4PAIA	Source/D2Client/UI/mods	data	name	eD2UnitStat[572]	MATCH		-1	0	2288	
 0072d6c0	96	96	.data	D2Client	gaSkillChargeDescTable	_gaSkillChargeDescTable	Source/D2Client/UI/mods	data	name	D2SkillChargeDescStrc[6]	MATCH		-1	0	96	
@@ -6921,8 +6921,8 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 0072d8d8	60	60	.data	D2Client	gaLanguageNames_0072d8d8	?gaLanguageNames_0072d8d8@SkillDesc@UI@D2Client@@3PAPADA	Source/globals/D2Client	data	name	char *[15]	MATCH		-1	0	60	
 0072d914	60	60	.data	D2Client	gaLanguageNames_0072d914	?gaLanguageNames_0072d914@SkillDesc@UI@D2Client@@3PAPADA	Source/globals/D2Client	data	name	char *[15]	MATCH		-1	0	60	
 0072d950	60	60	.data	D2Client	gaLanguageNames_0072d950	?gaLanguageNames_0072d950@SkillDesc@UI@D2Client@@3PAPADA	Source/globals/D2Client	data	name	char *[15]	MATCH		-1	0	60	
-0072d98c	4	4	.data	D2Client	gnSkillDescLayoutPos_0072d98c	?gnSkillDescLayoutPos_0072d98c@?1??SKILLSCLT_SetMissilePathExtended@SKILLS@D2Client@@YIXPAUD2UnitStrc@@H@Z@4HA	Source/D2Client/SKILLS	data	name	int32_t	MATCH		-1	0	4	
-0072d990	4	4	.data	D2Client	gnSkillDescLayoutPos_0072d990	?gnSkillDescLayoutPos_0072d990@?1??SKILLSCLT_SetMissilePathExtended@SKILLS@D2Client@@YIXPAUD2UnitStrc@@H@Z@4HA	Source/D2Client/SKILLS	data	name	int32_t	MATCH		-1	0	4	
+0072d98c	4	4	.data	D2Client	gnSkillDescLayoutPos_0072d98c	?gnSkillDescLayoutPos_0072d98c@?1??SetMissilePathExtended@SKILLS@D2Client@@YIXPAUD2UnitStrc@@H@Z@4HA	Source/D2Client/SKILLS	data	name	int32_t	MATCH		-1	0	4	
+0072d990	4	4	.data	D2Client	gnSkillDescLayoutPos_0072d990	?gnSkillDescLayoutPos_0072d990@?1??SetMissilePathExtended@SKILLS@D2Client@@YIXPAUD2UnitStrc@@H@Z@4HA	Source/D2Client/SKILLS	data	name	int32_t	MATCH		-1	0	4	
 0072d994	60	60	.data	Global	gaLanguageNames_0072d994	?gaLanguageNames_0072d994@@3PAPADA	Source/globals/globals	data	name	char *[15]	MATCH		-1	0	60	
 0072d9d0	60	60	.data	Global	gaLanguageNames_0072d9d0	?gaLanguageNames_0072d9d0@@3PAPADA	Source/globals/globals	data	name	char *[15]	MATCH		-1	0	60	
 0072da0c	60	60	.data	Global	gaLanguageNames_0072da0c	?gaLanguageNames_0072da0c@@3PAPADA	Source/globals/globals	data	name	char *[15]	MATCH		-1	0	60	
@@ -8062,14 +8062,14 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 0079930c	4	4	.bss	D2MCPClient	gnMCPGameListWriteOffset	?gnMCPGameListWriteOffset@?1??ReceiveLadderData@McpConnect@D2MCPClient@@YIHPADI@Z@4HA	Source/D2MCPClient/Src/McpConnect	data	name	int	MATCH		-1	0	4	
 00799310	4	4	.bss	D2MCPClient	gnMCPGameListBufferSize	?gnMCPGameListBufferSize@?1??ReceiveLadderData@McpConnect@D2MCPClient@@YIHPADI@Z@4HA	Source/D2MCPClient/Src/McpConnect	data	name	uint	MATCH		-1	0	4	
 00799318	28680	28680	.bss	D2MCPClient	gMCPGameListBuffer	?gMCPGameListBuffer@@3PAEA	Source/D2MCPClient/Src/McpConnect	data	name	byte[28680]	MATCH		-1	0	28680	
-007a0320	260	260	.bss	D2Client	gszModuleFileName	?gszModuleFileName@?1??fAPPMODE_client_ReturnAppMode@ClientModeInGame@D2Client@@YGHPAUHINSTANCE__@@PAUD2IniConfigStrc@@@Z@4PADA	Source/D2Client/Core/WINMAIN	data	name	char[260]	MATCH		-1	0	260	
+007a0320	260	260	.bss	D2Client	gszModuleFileName	?gszModuleFileName@?1??AppModeClientReturnAppMode@ClientModeInGame@D2Client@@YGHPAUHINSTANCE__@@PAUD2IniConfigStrc@@@Z@4PADA	Source/D2Client/Core/WINMAIN	data	name	char[260]	MATCH		-1	0	260	
 007a0424	20	20	.bss	D2Client	gClientAppModeQueue	_gClientAppModeQueue	Source/D2Client/Core/WINMAIN	data	name	eD2ClientAppMode[5]	MATCH		-1	0	20	
 007a0438	4	4	.bss	D2Client	D2IniData_client	?D2IniData_client@ClientModeInGame@D2Client@@3PAUD2IniConfigStrc@@A	Source/D2Client/ClientModeInGame	data	name	D2IniConfigStrc *	MATCH		-1	0	4	
-007a043c	4	4	.bss	D2Client	HMODULE_007a043c	?HMODULE_007a043c@?1??fAPPMODE_client_ReturnAppMode@ClientModeInGame@D2Client@@YGHPAUHINSTANCE__@@PAUD2IniConfigStrc@@@Z@4PAU4@A	Source/D2Client/Core/WINMAIN	data	name	HMODULE	MATCH		-1	0	4	
-007a0440	4	4	.bss	D2Client	LastReturnTypeClientMode	?LastReturnTypeClientMode@?1??fAPPMODE_client_ReturnAppMode@ClientModeInGame@D2Client@@YGHPAUHINSTANCE__@@PAUD2IniConfigStrc@@@Z@4HA	Source/D2Client/Core/WINMAIN	data	name	int	MATCH		-1	0	4	
+007a043c	4	4	.bss	D2Client	HMODULE_007a043c	?HMODULE_007a043c@?1??AppModeClientReturnAppMode@ClientModeInGame@D2Client@@YGHPAUHINSTANCE__@@PAUD2IniConfigStrc@@@Z@4PAU4@A	Source/D2Client/Core/WINMAIN	data	name	HMODULE	MATCH		-1	0	4	
+007a0440	4	4	.bss	D2Client	LastReturnTypeClientMode	?LastReturnTypeClientMode@?1??AppModeClientReturnAppMode@ClientModeInGame@D2Client@@YGHPAUHINSTANCE__@@PAUD2IniConfigStrc@@@Z@4HA	Source/D2Client/Core/WINMAIN	data	name	int	MATCH		-1	0	4	
 007a0448	4	4	.bss	D2Client	gnClientAppModeQueueState	_gnClientAppModeQueueState	Source/D2Client/Core/WINMAIN	data	name	undefined4	MATCH		-1	0	4	
 007a044c	4	4	.bss	D2Client	gClientAppModeQueueCounter	_gClientAppModeQueueCounter	Source/D2Client/Core/WINMAIN	data	name	int	MATCH		-1	0	4	
-007a0450	4	4	.bss	D2Client	gpszDiabloIICaptionCopy	?gpszDiabloIICaptionCopy@?1??StaticInit_gpszDiabloIICaptionCopy@ClientModeInGame@D2Client@@YAXXZ@4PBDB	Source/D2Client/ClientModeInGame	data	name	LPCSTR	MATCH		-1	0	4	
+007a0450	4	4	.bss	D2Client	gpszDiabloIICaptionCopy	?gpszDiabloIICaptionCopy@?1??StaticInitGpszDiabloIICaptionCopy@ClientModeInGame@D2Client@@YAXXZ@4PBDB	Source/D2Client/ClientModeInGame	data	name	LPCSTR	MATCH		-1	0	4	
 007a0454	4	4	.bss	D2Client	gpszCmdLineCaptionStr	_gpszCmdLineCaptionStr	Source/D2Client/Core/WINMAIN	data	name	LPCSTR	MATCH		-1	0	4	
 007a0458	4	4	.bss	D2Client	gbQServerRunning	_gbQServerRunning	Source/D2Client/ClientModeInGame	data	name	undefined4	MATCH		-1	0	4	
 007a045c	4	4	.bss	D2Client	gdwLastPacketActivityTick	_gdwLastPacketActivityTick	Source/D2Client/ClientModeInGame	data	name	uint	MATCH		-1	0	4	
@@ -8081,13 +8081,13 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 007a0520	2	2	.bss	D2Client	gnTcpIpJoinId	?gnTcpIpJoinId@@3FA	Source/D2Client/Game/Game	data	name	short	MATCH		-1	0	2	
 007a0522	1	1	.bss	D2Client	nD2PlayerClassID	?nD2PlayerClassID@@3EA	Source/D2Client/Game/Game	data	name	eD2PlayerClassID	MATCH		-1	0	1	
 007a0524	4	4	.bss	D2Client	gConnectLongTimeoutStartTick	?gConnectLongTimeoutStartTick@@3HA	Source/D2Client/Game/Game	data	name	int	MATCH		-1	0	4	
-007a0528	148	148	.bss	D2Client	lpVersionInformation_007a0528	?lpVersionInformation_007a0528@?1??pfModes_EnterGame@Game@GAME@D2Client@@YGIXZ@4U_OSVERSIONINFOA@@A	Source/D2Client/Game/Game	data	name	_OSVERSIONINFOA	MATCH		-1	0	148	
+007a0528	148	148	.bss	D2Client	lpVersionInformation_007a0528	?lpVersionInformation_007a0528@?1??PfModesEnterGame@Game@GAME@D2Client@@YGIXZ@4U_OSVERSIONINFOA@@A	Source/D2Client/Game/Game	data	name	_OSVERSIONINFOA	MATCH		-1	0	148	
 007a05bc	4	4	.bss	D2Client	HostGameThread	_HostGameThread	Source/D2Client/Game/Game	data	name	HANDLE	MATCH		-1	0	4	
 007a05c0	4	4	.bss	D2Client	gnTcpIpComInt	_gnTcpIpComInt	Source/D2Client/Game/Game	data	name	undefined4	MATCH		-1	0	4	
 007a05c4	16	16	.bss	D2Client	szSaveCharacterName	?szSaveCharacterName@Save@D2Game@@3PADA	Source/D2Client/Game/Game	data	name	char[16]	MATCH		-1	0	16	
 007a05d4	4	4	.bss	D2Client	gnConnectionRefusedReason	_gnConnectionRefusedReason	Source/D2Client/Game/Game	data	name	undefined4	MATCH		-1	0	4	
 007a05dc	20	20	.bss	D2Client	CLIENT_GameName	_CLIENT_GameName	Source/D2Client/Game/Game	data	name	char[20]	MATCH		-1	0	20	
-007a05f0	4	4	.bss	D2Client	gdwHostGameThreadId	?gdwHostGameThreadId@?1??pfModes_EnterGame@Game@GAME@D2Client@@YGIXZ@4IA	Source/D2Client/Game/Game	data	name	DWORD	MATCH		-1	0	4	
+007a05f0	4	4	.bss	D2Client	gdwHostGameThreadId	?gdwHostGameThreadId@?1??PfModesEnterGame@Game@GAME@D2Client@@YGIXZ@4IA	Source/D2Client/Game/Game	data	name	DWORD	MATCH		-1	0	4	
 007a05f4	4	4	.bss	D2Client	gpBNetClientCallbacks	_gpBNetClientCallbacks	Source/D2Client/Game/Game	data	name	D2BNetClientCallbacksStrc *	MATCH		-1	0	4	
 007a05f8	4	4	.bss	D2Client	gConnectShortTimeoutStartTick	_gConnectShortTimeoutStartTick	Source/D2Client/Game/Game	data	name	int	MATCH		-1	0	4	
 007a05fc	4	4	.bss	D2Client	gbBloodFlag	_gbBloodFlag	Source/D2Client/Game/Game	data	name	undefined4	MATCH		-1	0	4	
@@ -8104,12 +8104,12 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 007a0624	4	4	.bss	D2Client	gLevelLoadInProgress	?gLevelLoadInProgress@@3HA	Source/D2Client/Game/Game	data	name	BOOL	MATCH		-1	0	4	
 007a0628	8	8	.bss	D2Client	gExitCutsceneState	_gExitCutsceneState	Source/D2Client/Game/Game	data	name	D2ExitCutsceneState	MATCH		-1	0	8	
 007a062c	4	8	.bss	D2Client	gExitCutscenePlayed	_gExitCutscenePlayed	Source/D2Client/Game/Game	interior	name	D2ExitCutsceneState	SPLIT	SPLIT	-1	0	0	interior label of gExitCutsceneState +4, emitted as an object of its own; nothing of ours references it
-007a0630	4	4	.bss	D2Client	gInterfaceConfig1	?gInterfaceConfig1@?1??NET_QServer_StartServer@ClientModeInGame@D2Client@@YGIXZ@4HA	Source/D2Client/ClientModeInGame	data	name	int	MATCH		-1	0	4	
+007a0630	4	4	.bss	D2Client	gInterfaceConfig1	?gInterfaceConfig1@?1??QServerStartServer@ClientModeInGame@D2Client@@YGIXZ@4HA	Source/D2Client/ClientModeInGame	data	name	int	MATCH		-1	0	4	
 007a0634	4	4	.bss	D2Client	sgpDrlgAct	?sgpDrlgAct@Game@GAME@D2Client@@3PAUD2DrlgActStrc@@A	Source/globals/D2Client	data	name	D2DrlgActStrc *	MATCH		-1	0	4	
 007a0638	4	4	.bss	D2Client	D2GameGame0x546	?D2GameGame0x546@Game@GAME@D2Client@@3PAUD2Game_Line0x546@@A	Source/globals/D2Client	data	name	D2Game_Line0x546 *	MATCH		-1	0	4	
 007a063c	4	4	.bss	D2Client	gnWeatherOverlayActId	?gnWeatherOverlayActId@Game@GAME@D2Client@@3IA	Source/globals/D2Client	data	name	undefined4	MATCH		-1	0	4	
 007a0640	4	4	.bss	D2Client	D2GameView	?D2GameView@Game@GAME@D2Client@@3PAUD2GameViewStrc@@A	Source/globals/D2Client	data	name	D2GameViewStrc *	MATCH		-1	0	4	
-007a0644	4	4	.bss	D2Client	gbExitingGamePadding	?gbExitingGamePadding@?1??pfModes_EnterGame@Game@GAME@D2Client@@YGIXZ@4HA	Source/D2Client/Game/Game	data	name	BOOL	MATCH		-1	0	4	
+007a0644	4	4	.bss	D2Client	gbExitingGamePadding	?gbExitingGamePadding@?1??PfModesEnterGame@Game@GAME@D2Client@@YGIXZ@4HA	Source/D2Client/Game/Game	data	name	BOOL	MATCH		-1	0	4	
 007a0648	4	4	.bss	D2Client	ExitingGame	?ExitingGame@@3IA	Source/D2Client/Game/Game	data	name	undefined4	MATCH		-1	0	4	
 007a064c	4	4	.bss	D2Client	EnteringGame	?EnteringGame@@3IA	Source/D2Client/Game/Game	data	name	undefined4	MATCH		-1	0	4	
 007a0650	4	4	.bss	D2Client	gQueuedPrimaryClick	_gQueuedPrimaryClick	Source/D2Client/Game/Game	data	name	undefined4	MATCH		-1	0	4	
@@ -8126,10 +8126,10 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 007a0680	4	4	.bss	D2Client	gbMinimapClickValid	_gbMinimapClickValid	Source/D2Client/Game/Game	data	name	undefined4	MATCH		-1	0	4	
 007a0684	8	8	.bss	D2Client	gLoadTimerDurationMs	_gLoadTimerDurationMs	Source/D2Client/Game/Game	data	name	D2ClientTimerStrc	MATCH		-1	0	8	
 007a0690	104	104	.bss	D2Client	gQServerGameState	_gQServerGameState	Source/D2Client/ClientModeInGame	data	name	TSExportTableSync<SGAMEDATA,HSGAMEDATA__*,HSGAMEDATALOCK__*,CCritSect,0>	MATCH		-1	0	104	
-007a06f8	4	4	.bss	D2Client	gnMouseWheelScrollAccumulator	?gnMouseWheelScrollAccumulator@?1??INPUT_HandleMouseWheel@Game@GAME@D2Client@@YGXPAUD2UIMouseMsgStrc@@@Z@4HA	Source/D2Client/Game/Game	data	name	int	MATCH		-1	0	4	
-007a06fc	4	4	.bss	D2Client	gpCongratzOkButtonDC6	?gpCongratzOkButtonDC6@?1??DRAW_Congratz@Game@GAME@D2Client@@YGII@Z@4PAUDC6@@A	Source/D2Client/Game/Game	data	name	DC6 *	MATCH		-1	0	4	
-007a0700	4	4	.bss	D2Client	gpCongratsBgDC6	?gpCongratsBgDC6@?1??DRAW_Congratz@Game@GAME@D2Client@@YGII@Z@4PAUDC6@@A	Source/D2Client/Game/Game	data	name	DC6 *	MATCH		-1	0	4	
-007a0704	4	4	.bss	D2Client	gnFrameSkipCounter	?gnFrameSkipCounter@?1??CLIENT_GameLoopFrame@Game@GAME@D2Client@@YGII@Z@4HA	Source/D2Client/Game/Game	data	name	int	MATCH		-1	0	4	
+007a06f8	4	4	.bss	D2Client	gnMouseWheelScrollAccumulator	?gnMouseWheelScrollAccumulator@?1??InputHandleMouseWheel@Game@GAME@D2Client@@YGXPAUD2UIMouseMsgStrc@@@Z@4HA	Source/D2Client/Game/Game	data	name	int	MATCH		-1	0	4	
+007a06fc	4	4	.bss	D2Client	gpCongratzOkButtonDC6	?gpCongratzOkButtonDC6@?1??DrawCongratz@Game@GAME@D2Client@@YGII@Z@4PAUDC6@@A	Source/D2Client/Game/Game	data	name	DC6 *	MATCH		-1	0	4	
+007a0700	4	4	.bss	D2Client	gpCongratsBgDC6	?gpCongratsBgDC6@?1??DrawCongratz@Game@GAME@D2Client@@YGII@Z@4PAUDC6@@A	Source/D2Client/Game/Game	data	name	DC6 *	MATCH		-1	0	4	
+007a0704	4	4	.bss	D2Client	gnFrameSkipCounter	?gnFrameSkipCounter@?1??GameLoopFrame@Game@GAME@D2Client@@YGII@Z@4HA	Source/D2Client/Game/Game	data	name	int	MATCH		-1	0	4	
 007a070c	4	4	.bss	D2Client	ghLngLibrary	?ghLngLibrary@Lng@D2Client@@3PAUHINSTANCE__@@A	Source/globals/D2Client	data	name	HMODULE	MATCH		-1	0	4	
 007a0710	260	260	.bss	D2Client	lpLibFileName_007a0710	?lpLibFileName_007a0710@Lng@D2Client@@3PADA	Source/globals/D2Client	data	name	char[260]	MATCH		-1	0	260	
 007a0818	8012	8012	.bss	D2Client	gsGameRecordContext	?gsGameRecordContext@@3UD2GameRecordStrc@@A	Source/D2Client/Game/Record	data	name	D2GameRecordStrc	MATCH		-1	0	8012	
@@ -8243,7 +8243,7 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 007a5224	4	4	.bss	D2Client	pRawSaveBuffer	?pRawSaveBuffer@Save@D2Game@@3PAEA	Source/D2Client/Game/SCmd	data	name	byte *	MATCH		-1	0	4	
 007a5228	4	4	.bss	D2Client	nRawSaveBufferSize	?nRawSaveBufferSize@Save@D2Game@@3IA	Source/D2Client/Game/SCmd	data	name	undefined4	MATCH		-1	0	4	
 007a5230	4	4	.bss	D2Client	nD2PacketsClientBufferSize	_nD2PacketsClientBufferSize	Source/D2Client/Game/SCmd	data	name	size_t	MATCH		-1	0	4	
-007a5234	1	1	.bss	D2Client	gbyLastProcessedPacketId	?gbyLastProcessedPacketId@?1??NET_D2GS_CLIENT_PacketHandle_to0xAF@SCmd@GAME@D2Client@@YIXPADI@Z@4EA	Source/D2Client/Game/SCmd	data	name	uint8_t	MATCH		-1	0	1	
+007a5234	1	1	.bss	D2Client	gbyLastProcessedPacketId	?gbyLastProcessedPacketId@?1??D2GSPacketHandleTo0xAF@SCmd@GAME@D2Client@@YIXPADI@Z@4EA	Source/D2Client/Game/SCmd	data	name	uint8_t	MATCH		-1	0	1	
 007a5238	4	4	.bss	D2Client	gbConnectionLost	_gbConnectionLost	Source/D2Client/Engine	data	name	undefined4	MATCH		-1	0	4	
 007a523c	4	4	.bss	D2Client	IMG_popupok_DiscPrompt	?IMG_popupok_DiscPrompt@@3PAUD2ArchiveStrc@@A	Source/D2Client/Engine	data	name	D2ArchiveStrc *	MATCH		-1	0	4	
 007a5240	4	4	.bss	D2Client	IMG_okcancelbtn	?IMG_okcancelbtn@@3PAUD2ArchiveStrc@@A	Source/D2Client/Engine	data	name	D2ArchiveStrc *	MATCH		-1	0	4	
@@ -8256,7 +8256,7 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 007a525c	4	4	.bss	D2Client	gbCharScreenCancelPressed	?gbCharScreenCancelPressed@Engine@D2Client@@3IA	Source/globals/D2Client	data	name	undefined4	MATCH		-1	0	4	
 007a5260	4	4	.bss	D2Client	BOOL_007a5260	_BOOL_007a5260	Source/D2Client/Unit/Player	data	name	BOOL	MATCH		-1	0	4	
 007a5264	4	4	.bss	D2Client	bRecursionClick	_bRecursionClick	Source/D2Client/Unit/Player	data	name	BOOL	MATCH		-1	0	4	
-007a5268	4	4	.bss	D2Client	gnLastMovementTargetEntryIndex	?gnLastMovementTargetEntryIndex@?1??PLAYER_CalculateMovementTarget@Player@UNIT@D2Client@@YGHPAUD2UnitStrc@@PAUD2UnderMouseStrc@@@Z@4HA	Source/D2Client/Unit/Player	data	name	int	MATCH		-1	0	4	
+007a5268	4	4	.bss	D2Client	gnLastMovementTargetEntryIndex	?gnLastMovementTargetEntryIndex@?1??sCalcMovementTarget@Player@UNIT@D2Client@@YGHPAUD2UnitStrc@@PAUD2UnderMouseStrc@@@Z@4HA	Source/D2Client/Unit/Player	data	name	int	MATCH		-1	0	4	
 007a526c	4	4	.bss	D2Client	gnUnitClickState	?gnUnitClickState@?1??IsUnitNotMoving@Player@UNIT@D2Client@@YIHPAUD2UnderMouseStrc@@@Z@4IA	Source/D2Client/Unit/Player	data	name	undefined4	MATCH		-1	0	4	
 007a5270	3072	3072	.bss	D2Client	ClientSideUnitHashTables	?ClientSideUnitHashTables@CUnit@UNIT@D2Client@@3PAY0IA@PAUD2UnitStrc@@A	Source/globals/D2Client	data	name	D2UnitStrc *[6][128]	MATCH		-1	0	3072	
 007a5470	2560	3072	.bss	D2Client	ClientSideUnitHashTables_1__0_	?ClientSideUnitHashTables_1__0_@CUnit@UNIT@D2Client@@3PAY0IA@PAUD2UnitStrc@@A	Source/globals/D2Client	interior	name	D2UnitStrc *[6][128]	SPLIT	SPLIT	-1	0	0	interior label of ClientSideUnitHashTables +512, emitted as an object of its own; nothing of ours references it
@@ -8282,26 +8282,26 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 007a6a94	4	4	.bss	D2Client	bHasSelectedUnit	?bHasSelectedUnit@_Selection@D2Client@@3HA	Source/D2Client/Game/Select	data	name	BOOL	MATCH		-1	0	4	
 007a6a98	4	4	.bss	D2Client	bCanSelectUnit	?bCanSelectUnit@_Selection@D2Client@@3HA	Source/D2Client/Game/Select	data	name	BOOL	MATCH		-1	0	4	
 007a6a9c	4	4	.bss	D2Client	gbSelectExclusionActive	_gbSelectExclusionActive	Source/D2Client/Game/Select	data	name	undefined4	MATCH		-1	0	4	
-007a6aa0	4	4	.bss	D2Client	gnSelectedUnitId	?gnSelectedUnitId@?1??SELECT_UpdateSelectedUnit@Select@GAME@D2Client@@YGXXZ@4HA	Source/D2Client/Game/Select	data	name	int	MATCH		-1	0	4	
-007a6aa4	4	4	.bss	D2Client	gpSelectLastPlayerRoom	?gpSelectLastPlayerRoom@?1??SELECT_UpdateSelectedUnit@Select@GAME@D2Client@@YGXXZ@4PAXA	Source/D2Client/Game/Select	data	name	void *	MATCH		-1	0	4	
-007a6aa8	4	4	.bss	D2Client	gnCursorClipHeight	?gnCursorClipHeight@?1??UI_DrawCursorWithItem@Cursor@D2Client@@YGXXZ@4IA	Source/D2Client/Engine/Cursor	data	name	undefined4	MATCH		-1	0	4	
+007a6aa0	4	4	.bss	D2Client	gnSelectedUnitId	?gnSelectedUnitId@?1??UpdateSelectedUnit@Select@GAME@D2Client@@YGXXZ@4HA	Source/D2Client/Game/Select	data	name	int	MATCH		-1	0	4	
+007a6aa4	4	4	.bss	D2Client	gpSelectLastPlayerRoom	?gpSelectLastPlayerRoom@?1??UpdateSelectedUnit@Select@GAME@D2Client@@YGXXZ@4PAXA	Source/D2Client/Game/Select	data	name	void *	MATCH		-1	0	4	
+007a6aa8	4	4	.bss	D2Client	gnCursorClipHeight	?gnCursorClipHeight@?1??UIDrawCursorWithItem@Cursor@D2Client@@YGXXZ@4IA	Source/D2Client/Engine/Cursor	data	name	undefined4	MATCH		-1	0	4	
 007a6aac	4	4	.bss	D2Client	MouseY	?MouseY@Cursor@D2Client@@3HA	Source/D2Client/Engine/Cursor	data	name	int	MATCH		-1	0	4	
 007a6ab0	4	4	.bss	D2Client	MouseX	?MouseX@Cursor@D2Client@@3HA	Source/D2Client/Engine/Cursor	data	name	int	MATCH		-1	0	4	
 007a6ab4	4	4	.bss	D2Client	gnCursorType	_gnCursorType	Source/D2Client/Engine/Cursor	data	name	undefined4	MATCH		-1	0	4	
-007a6ab8	4	4	.bss	D2Client	gnCursorItemAnimDrawOffset	?gnCursorItemAnimDrawOffset@?1??UI_DrawCursorWithItem@Cursor@D2Client@@YGXXZ@4IA	Source/D2Client/Engine/Cursor	data	name	undefined4	MATCH		-1	0	4	
+007a6ab8	4	4	.bss	D2Client	gnCursorItemAnimDrawOffset	?gnCursorItemAnimDrawOffset@?1??UIDrawCursorWithItem@Cursor@D2Client@@YGXXZ@4IA	Source/D2Client/Engine/Cursor	data	name	undefined4	MATCH		-1	0	4	
 007a6abc	4	4	.bss	D2Client	pCursorItem	_pCursorItem	Source/D2Client/Engine/Cursor	data	name	D2UnitStrc *	MATCH		-1	0	4	
 007a6ac0	28	28	.bss	D2Client	pCursorsDC6	?pCursorsDC6@Cursor@D2Client@@3PAPAUDC6@@A	Source/D2Client/Engine/Cursor	data	name	DC6 *[7]	MATCH		-1	0	28	
 007a6adc	4	4	.bss	D2Client	nCursorDataIndex	?nCursorDataIndex@Cursor@D2Client@@3HA	Source/D2Client/Engine/Cursor	data	name	int	MATCH		-1	0	4	
 007a6ae0	4	4	.bss	D2Client	gCursorAnimationFrame	?gCursorAnimationFrame@@3HA	Source/D2Client/Engine/Cursor	data	name	int32_t	MATCH		-1	0	4	
-007a6ae4	2	2	.bss	D2Client	gwCursorAnimUnknownField	?gwCursorAnimUnknownField@?1??UI_InitializeCursor@Cursor@D2Client@@YIHH@Z@4GA	Source/D2Client/Engine/Cursor	data	name	ushort	MATCH		-1	0	2	
+007a6ae4	2	2	.bss	D2Client	gwCursorAnimUnknownField	?gwCursorAnimUnknownField@?1??UIInitCursor@Cursor@D2Client@@YIHH@Z@4GA	Source/D2Client/Engine/Cursor	data	name	ushort	MATCH		-1	0	2	
 007a6ae8	4	4	.bss	D2Client	gnCursorAnimStartTick	_gnCursorAnimStartTick	Source/D2Client/Engine/Cursor	data	name	undefined4	MATCH		-1	0	4	
-007a6aec	4	4	.bss	D2Client	gdwCursorAnimLastTick	?gdwCursorAnimLastTick@?1??UI_UpdateCursorAnimation@Cursor@D2Client@@YGXXZ@4IA	Source/D2Client/Engine/Cursor	data	name	undefined4	MATCH		-1	0	4	
+007a6aec	4	4	.bss	D2Client	gdwCursorAnimLastTick	?gdwCursorAnimLastTick@?1??UIUpdateCursorAnimation@Cursor@D2Client@@YGXXZ@4IA	Source/D2Client/Engine/Cursor	data	name	undefined4	MATCH		-1	0	4	
 007a6af0	4	4	.bss	D2Client	ItemTypeOnHand	?ItemTypeOnHand@Cursor@D2Client@@3HA	Source/D2Client/Engine/Cursor	data	name	int	MATCH		-1	0	4	
-007a6af4	4	4	.bss	D2Client	gnTotalPacketBytesProcessed	?gnTotalPacketBytesProcessed@?1??NET_D2GS_CLIENT_PacketHandle_to0xAF@SCmd@GAME@D2Client@@YIXPADI@Z@4IA	Source/D2Client/Game/SCmd	data	name	undefined4	MATCH		-1	0	4	
+007a6af4	4	4	.bss	D2Client	gnTotalPacketBytesProcessed	?gnTotalPacketBytesProcessed@?1??D2GSPacketHandleTo0xAF@SCmd@GAME@D2Client@@YIXPADI@Z@4IA	Source/D2Client/Game/SCmd	data	name	undefined4	MATCH		-1	0	4	
 007a6af8	4	4	.bss	D2Client	gnD2GSBytesSentTotal	_gnD2GSBytesSentTotal	Source/D2Client/Game/Msg	data	name	uint	MATCH		-1	0	4	
-007a6afc	4	4	.bss	D2Client	gnNetPacketZeroSizeCount	?gnNetPacketZeroSizeCount@?1??NET_D2GS_CLIENT_PacketHandle_to0xAF@SCmd@GAME@D2Client@@YIXPADI@Z@4HA	Source/D2Client/Game/SCmd	data	name	int	MATCH		-1	0	4	
+007a6afc	4	4	.bss	D2Client	gnNetPacketZeroSizeCount	?gnNetPacketZeroSizeCount@?1??D2GSPacketHandleTo0xAF@SCmd@GAME@D2Client@@YIXPADI@Z@4HA	Source/D2Client/Game/SCmd	data	name	int	MATCH		-1	0	4	
 007a6b00	4	4	.bss	D2Client	gnD2GSPacketsSentTotal	_gnD2GSPacketsSentTotal	Source/D2Client/Game/Msg	data	name	uint32_t	MATCH		-1	0	4	
-007a6b04	4	4	.bss	D2Client	gnOversizedPacketCount	?gnOversizedPacketCount@?1??NET_D2GS_CLIENT_PacketHandle_to0xAF@SCmd@GAME@D2Client@@YIXPADI@Z@4IA	Source/D2Client/Game/SCmd	data	name	uint	MATCH		-1	0	4	
+007a6b04	4	4	.bss	D2Client	gnOversizedPacketCount	?gnOversizedPacketCount@?1??D2GSPacketHandleTo0xAF@SCmd@GAME@D2Client@@YIXPADI@Z@4IA	Source/D2Client/Game/SCmd	data	name	uint	MATCH		-1	0	4	
 007a6b08	4	4	.bss	D2Client	gnCursorInitialized	?gnCursorInitialized@Cursor@D2Client@@3HA	Source/globals/D2Client	data	name	int	MATCH		-1	0	4	
 007a6b0c	4	4	.bss	D2Client	INT_007a6b0c	?INT_007a6b0c@?1??StaticInitUnknown1@CmdTbl@UI@D2Client@@YAXXZ@4HA	Source/D2Client/UI/CmdTbl	data	name	int	MATCH		-1	0	4	
 007a6b10	4	4	.bss	D2Client	gpfnMouseLeftButtonHandler	_gpfnMouseLeftButtonHandler	Source/D2Client/UI/CmdTbl	data	name	pfnVoidNoArgCallback *	MATCH		-1	0	4	
@@ -8320,27 +8320,27 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 007a7424	4	4	.bss	D2Client	gbNormalUIHandlersRegistered	?gbNormalUIHandlersRegistered@?1??ToggleKeyConfigMode@CmdTbl@UI@D2Client@@YIXHH@Z@4IA	Source/D2Client/UI/CmdTbl	data	name	uint	MATCH		-1	0	4	
 007a7428	4	4	.bss	D2Client	gbKeyConfigModeActive	_gbKeyConfigModeActive	Source/D2Client/UI/CmdTbl	data	name	uint	MATCH		-1	0	4	
 007a742c	44	44	.bss	D2Client	gRoomLightPulse	?gRoomLightPulse@D2Client@@3UD2ClientLightPulseStrc@@A	Source/globals/D2Client	data	name	D2ClientLightPulseStrc	MATCH		-1	0	44	
-007a7458	4	4	.bss	D2Client	gdwDenOfEvilEventFlags	?gdwDenOfEvilEventFlags@?1??HandleIncoming0x89@ClientEngine@Source@D2Client@@YIXH@Z@4IA	Source/D2Client/Source/ClientEngine	data	name	undefined4	MATCH		-1	0	4	
+007a7458	4	4	.bss	D2Client	gdwDenOfEvilEventFlags	?gdwDenOfEvilEventFlags@?1??DispatchQuestEvent@ClientEngine@Source@D2Client@@YIXH@Z@4IA	Source/D2Client/Source/ClientEngine	data	name	undefined4	MATCH		-1	0	4	
 007a745c	4	4	.bss	D2Client	DenOfEvilLight	?DenOfEvilLight@@3HA	Source/D2Client/Source/ClientEngine	data	name	BOOL	MATCH		-1	0	4	
 007a7460	4	4	.bss	D2Client	gnDiabloSpawnLightActive	_gnDiabloSpawnLightActive	Source/D2Client/Source/ClientEngine	data	name	undefined4	MATCH		-1	0	4	
 007a7464	4	4	.bss	D2Client	gnGameEndTime	_gnGameEndTime	Source/D2Client/Source/ClientEngine	data	name	int32_t	MATCH		-1	0	4	
 007a7468	4	4	.bss	D2Client	gbWorldstoneShouldShake	_gbWorldstoneShouldShake	Source/D2Client/Source/ClientEngine	data	name	undefined4	MATCH		-1	0	4	
-007a746c	4	4	.bss	D2Client	gbWorldstoneShakeFired	?gbWorldstoneShakeFired@?1??CLIENT_CheckWorldstoneShake@ClientEngine@Source@D2Client@@YIXPAUD2RoomStrc@@@Z@4IA	Source/D2Client/Source/ClientEngine	data	name	undefined4	MATCH		-1	0	4	
+007a746c	4	4	.bss	D2Client	gbWorldstoneShakeFired	?gbWorldstoneShakeFired@?1??CheckWorldstoneShake@ClientEngine@Source@D2Client@@YIXPAUD2RoomStrc@@@Z@4IA	Source/D2Client/Source/ClientEngine	data	name	undefined4	MATCH		-1	0	4	
 007a7470	32	32	.bss	D2Client	gaActiveUnitSlots	_gaActiveUnitSlots	Source/D2Client/Source/ClientEngine	data	name	D2UnitStrc *[8]	MATCH		-1	0	32	
 007a7490	1120	1120	.bss	D2Client	gaSpriteLoadStatusTable	_gaSpriteLoadStatusTable	Source/D2Client/Engine/Gfx	data	name	D2ClientSpriteLoadStatusStrc[7]	MATCH		-1	0	1120	
 007a78f0	2060	2060	.bss	D2Client	gMonsterCofCache	_gMonsterCofCache	Source/D2Client/Engine/Gfx	data	name	D2CofCacheStrc	MATCH		-1	0	2060	
 007a80fc	4	4	.bss	D2Client	g_pMonsterSpriteCofStatusTable	?g_pMonsterSpriteCofStatusTable@Gfx@Engine@D2Client@@3PAUD2MonsterCofStatusEntryStrc@@A	Source/D2Client/Engine/Gfx	data	name	D2MonsterCofStatusEntryStrc *	MATCH		-1	0	4	
 007a8100	2060	2060	.bss	D2Client	gPlayerCofCache	_gPlayerCofCache	Source/D2Client/Engine/Gfx	data	name	D2CofCacheStrc	MATCH		-1	0	2060	
-007a890c	1	1	.bss	D2Client	gbHealthBarColorGreen	?gbHealthBarColorGreen@?1??GFX_GetUnitHealthBarColor@Gfx@Engine@D2Client@@YAEPAUD2UnitStrc@@@Z@4EA	Source/D2Client/Engine/Gfx	data	name	byte	MATCH		-1	0	1	
-007a890d	1	1	.bss	D2Client	gbHealthBarColorYellow	?gbHealthBarColorYellow@?1??GFX_GetUnitHealthBarColor@Gfx@Engine@D2Client@@YAEPAUD2UnitStrc@@@Z@4EA	Source/D2Client/Engine/Gfx	data	name	byte	MATCH		-1	0	1	
-007a890e	1	1	.bss	D2Client	gbHealthBarColorRed	?gbHealthBarColorRed@?1??GFX_GetUnitHealthBarColor@Gfx@Engine@D2Client@@YAEPAUD2UnitStrc@@@Z@4EA	Source/D2Client/Engine/Gfx	data	name	byte	MATCH		-1	0	1	
-007a890f	1	1	.bss	D2Client	gbHealthBarColorBlue	?gbHealthBarColorBlue@?1??GFX_GetUnitHealthBarColor@Gfx@Engine@D2Client@@YAEPAUD2UnitStrc@@@Z@4EA	Source/D2Client/Engine/Gfx	data	name	byte	MATCH		-1	0	1	
+007a890c	1	1	.bss	D2Client	gbHealthBarColorGreen	?gbHealthBarColorGreen@?1??sGetUnitHealthBarColor@Gfx@Engine@D2Client@@YAEPAUD2UnitStrc@@@Z@4EA	Source/D2Client/Engine/Gfx	data	name	byte	MATCH		-1	0	1	
+007a890d	1	1	.bss	D2Client	gbHealthBarColorYellow	?gbHealthBarColorYellow@?1??sGetUnitHealthBarColor@Gfx@Engine@D2Client@@YAEPAUD2UnitStrc@@@Z@4EA	Source/D2Client/Engine/Gfx	data	name	byte	MATCH		-1	0	1	
+007a890e	1	1	.bss	D2Client	gbHealthBarColorRed	?gbHealthBarColorRed@?1??sGetUnitHealthBarColor@Gfx@Engine@D2Client@@YAEPAUD2UnitStrc@@@Z@4EA	Source/D2Client/Engine/Gfx	data	name	byte	MATCH		-1	0	1	
+007a890f	1	1	.bss	D2Client	gbHealthBarColorBlue	?gbHealthBarColorBlue@?1??sGetUnitHealthBarColor@Gfx@Engine@D2Client@@YAEPAUD2UnitStrc@@@Z@4EA	Source/D2Client/Engine/Gfx	data	name	byte	MATCH		-1	0	1	
 007a8910	4	4	.bss	D2Client	gnGfxThrottleUpdateFrame	_gnGfxThrottleUpdateFrame	Source/D2Client/Engine/Gfx	data	name	int	MATCH		-1	0	4	
-007a8914	4	4	.bss	D2Client	gnGfxCofCacheFlags	?gnGfxMemory@?1??GFX_GetGfxMemory@Gfx@Engine@D2Client@@YGHXZ@4HA	Source/D2Client/Engine/Gfx	data	datamap	int	MATCH		-1	0	4	
+007a8914	4	4	.bss	D2Client	gnGfxCofCacheFlags	?gnGfxMemory@?1??GetGfxMemory@Gfx@Engine@D2Client@@YGHXZ@4HA	Source/D2Client/Engine/Gfx	data	datamap	int	MATCH		-1	0	4	
 007a8918	4	4	.bss	D2Client	gbCofCacheLRUEnabled	_gnCofCacheMemUsage	Source/D2Client/Engine/Gfx	data	datamap	undefined4	MATCH		-1	0	4	
 007a891c	4	4	.bss	D2Client	gnGfxSystemFlags	_gnCofCacheMemLimit	Source/D2Client/Engine/Gfx	data	datamap	int	MATCH		-1	0	4	
 007a8920	4	4	.bss	D2Client	gnGfxThrottleUpdateFrameCountDynamic	_gnGfxThrottleUpdateFrameCountDynamic	Source/D2Client/Engine/Gfx	data	name	int	MATCH		-1	0	4	
-007a8924	4	4	.bss	D2Client	BOOL_007a8924	?BOOL_007a8924@?1??GFX_GetUnitHealthBarColor@Gfx@Engine@D2Client@@YAEPAUD2UnitStrc@@@Z@4HA	Source/D2Client/Engine/Gfx	data	name	BOOL	MATCH		-1	0	4	
+007a8924	4	4	.bss	D2Client	BOOL_007a8924	?BOOL_007a8924@?1??sGetUnitHealthBarColor@Gfx@Engine@D2Client@@YAEPAUD2UnitStrc@@@Z@4HA	Source/D2Client/Engine/Gfx	data	name	BOOL	MATCH		-1	0	4	
 007a8928	4	4	.bss	D2Client	gnGfxDirectionCountCache	?gnGfxDirectionCountCache@Gfx@Engine@D2Client@@3HA	Source/globals/D2Client	data	name	int	MATCH		-1	0	4	
 007a892c	16	16	.bss	D2Client	DC6_UncompOverlays_bubble_FrameCount	_DC6_UncompOverlays_bubble_FrameCount	Source/D2Client/Game/Env	data	name	int[4]	MATCH		-1	0	16	
 007a893c	16	16	.bss	D2Client	DC6_UncompOverlays_bubble	_DC6_UncompOverlays_bubble	Source/D2Client/Game/Env	data	name	DC6 *[4]	MATCH		-1	0	16	
@@ -8349,8 +8349,8 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 007a8968	4	4	.bss	D2Client	gnWeatherTransitionCountdown	_gnWeatherTransitionCountdown	Source/D2Client/Game/Env	data	name	int	MATCH		-1	0	4	
 007a896c	4	4	.bss	D2Client	gnWeatherTransitionState	_gnWeatherTransitionState	Source/D2Client/Game/Env	data	name	int	MATCH		-1	0	4	
 007a8970	8	8	.bss	D2Client	gnWeatherRainParticleTimingMs	_gnWeatherRainParticleTimingMs	Source/D2Client/Game/Env	data	name	int[2]	MATCH		-1	0	8	
-007a8978	4	4	.bss	D2Client	gnWeatherSplashSpawnIntervalMs	?gnWeatherSplashSpawnIntervalMs@?1??MISC_PrepareWeatherOverlay@Weather@Draw@D2Client@@YIXI@Z@4HA	Source/D2Client/Game/Env	data	name	int	MATCH		-1	0	4	
-007a897c	4	4	.bss	D2Client	gnWeatherSplashMaxCount	?gnWeatherSplashMaxCount@?1??MISC_PrepareWeatherOverlay@Weather@Draw@D2Client@@YIXI@Z@4IA	Source/D2Client/Game/Env	data	name	undefined4	MATCH		-1	0	4	
+007a8978	4	4	.bss	D2Client	gnWeatherSplashSpawnIntervalMs	?gnWeatherSplashSpawnIntervalMs@?1??PrepareWeatherOverlay@Weather@Draw@D2Client@@YIXI@Z@4HA	Source/D2Client/Game/Env	data	name	int	MATCH		-1	0	4	
+007a897c	4	4	.bss	D2Client	gnWeatherSplashMaxCount	?gnWeatherSplashMaxCount@?1??PrepareWeatherOverlay@Weather@Draw@D2Client@@YIXI@Z@4IA	Source/D2Client/Game/Env	data	name	undefined4	MATCH		-1	0	4	
 007a8980	12	12	.bss	D2Client	gWeatherPaletteDayColors	_gWeatherPaletteDayColors	Source/D2Client/Game/Env	data	name	char[12]	MATCH		-1	0	12	
 007a898c	12	12	.bss	D2Client	gWeatherPaletteLightingNightColors	_gWeatherPaletteLightingNightColors	Source/D2Client/Game/Env	data	name	char[12]	MATCH		-1	0	12	
 007a8998	4	4	.bss	D2Client	gnWeatherRngRangeMax	?gnWeatherRngRangeMax@Weather@Draw@D2Client@@3HA	Source/D2Client/Game/Env	data	name	int	MATCH		-1	0	4	
@@ -8374,16 +8374,16 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 007a8a04	4	4	.bss	D2Client	pEnvironmentParticles	?pEnvironmentParticles@Weather@Draw@D2Client@@3PAUD2DataArrayStrc@@A	Source/D2Client/Game/Env	data	name	D2DataArrayStrc *32	MATCH		-1	0	4	
 007a8a08	4	4	.bss	D2Client	gnWeatherTransitionProgress	_gnWeatherTransitionProgress	Source/D2Client/Game/Env	data	name	int	MATCH		-1	0	4	
 007a8a0c	4	4	.bss	D2Client	gnWeatherFrameIndex	_gnWeatherFrameIndex	Source/D2Client/Game/Env	data	name	int	MATCH		-1	0	4	
-007a8a10	4	4	.bss	D2Client	gnWeatherGlobalFlag	?gnWeatherGlobalFlag@?1??WEATHER_SetGlobalFlag@Weather@Draw@D2Client@@YIXH@Z@4IA	Source/D2Client/Game/Env	data	name	undefined4	MATCH		-1	0	4	
+007a8a10	4	4	.bss	D2Client	gnWeatherGlobalFlag	?gnWeatherGlobalFlag@?1??SetGlobalFlag@Weather@Draw@D2Client@@YIXH@Z@4IA	Source/D2Client/Game/Env	data	name	undefined4	MATCH		-1	0	4	
 007a8a14	4	4	.bss	D2Client	nWeatherParticleCountAct5	_nWeatherParticleCountAct5	Source/D2Client/Game/Env	data	name	int	MATCH		-1	0	4	
 007a8a18	4	4	.bss	D2Client	gnWeatherAct5ParticleCount	_gnWeatherAct5ParticleCount	Source/D2Client/Game/Env	data	name	int	MATCH		-1	0	4	
 007a8a1c	4	4	.bss	D2Client	gnWeatherStateAct5	_gnWeatherStateAct5	Source/D2Client/Game/Env	data	name	int	MATCH		-1	0	4	
 007a8a20	4	4	.bss	D2Client	gnWeatherTransitionLock	_gnWeatherTransitionLock	Source/D2Client/Game/Env	data	name	int	MATCH		-1	0	4	
 007a8a24	4	4	.bss	D2Client	gnWeatherCurrentTransitionState	?gnWeatherCurrentTransitionState@@3HA	Source/D2Client/Game/Env	data	name	int	MATCH		-1	0	4	
-007a8a30	4	4	.bss	D2Client	gbWeatherInitialized	?gbWeatherInitialized@?1??MISC_PrepareWeatherOverlay@Weather@Draw@D2Client@@YIXI@Z@4HA	Source/D2Client/Game/Env	data	name	int	MATCH		-1	0	4	
-007a8a34	4	4	.bss	D2Client	gnWeatherParticleSinPhase	?gnWeatherParticleSinPhase@?1??WEATHER_UpdateParticles@Weather@Draw@D2Client@@YGXPAUD2SeedStrc@@@Z@4IA	Source/D2Client/Game/Env	data	name	undefined4	MATCH		-1	0	4	
-007a8a38	4	4	.bss	D2Client	gnWeatherTransitionDurationRolled	?gnWeatherTransitionDurationRolled@?1??WEATHER_UpdateTransition@Weather@Draw@D2Client@@YGXPAUD2SeedStrc@@@Z@4IA	Source/D2Client/Game/Env	data	name	undefined4	MATCH		-1	0	4	
-007a8a3c	4	4	.bss	D2Client	gnWeatherTransitionTicksRemaining	?gnWeatherTransitionTicksRemaining@?1??WEATHER_UpdateTransition@Weather@Draw@D2Client@@YGXPAUD2SeedStrc@@@Z@4IA	Source/D2Client/Game/Env	data	name	undefined4	MATCH		-1	0	4	
+007a8a30	4	4	.bss	D2Client	gbWeatherInitialized	?gbWeatherInitialized@?1??PrepareWeatherOverlay@Weather@Draw@D2Client@@YIXI@Z@4HA	Source/D2Client/Game/Env	data	name	int	MATCH		-1	0	4	
+007a8a34	4	4	.bss	D2Client	gnWeatherParticleSinPhase	?gnWeatherParticleSinPhase@?1??UpdateParticles@Weather@Draw@D2Client@@YGXPAUD2SeedStrc@@@Z@4IA	Source/D2Client/Game/Env	data	name	undefined4	MATCH		-1	0	4	
+007a8a38	4	4	.bss	D2Client	gnWeatherTransitionDurationRolled	?gnWeatherTransitionDurationRolled@?1??UpdateTransition@Weather@Draw@D2Client@@YGXPAUD2SeedStrc@@@Z@4IA	Source/D2Client/Game/Env	data	name	undefined4	MATCH		-1	0	4	
+007a8a3c	4	4	.bss	D2Client	gnWeatherTransitionTicksRemaining	?gnWeatherTransitionTicksRemaining@?1??UpdateTransition@Weather@Draw@D2Client@@YGXPAUD2SeedStrc@@@Z@4IA	Source/D2Client/Game/Env	data	name	undefined4	MATCH		-1	0	4	
 007a8a40	4	4	.bss	D2Client	WEATHER_bCanMud	?WEATHER_bCanMud@?1??WeatherEffects@Weather@Draw@D2Client@@YGXXZ@4HA	Source/D2Client/Game/Env	data	name	BOOL	MATCH		-1	0	4	
 007a8a44	4	4	.bss	D2Client	WEATHER_bCanRain	?WEATHER_bCanRain@?1??WeatherEffects@Weather@Draw@D2Client@@YGXXZ@4HA	Source/D2Client/Game/Env	data	name	BOOL	MATCH		-1	0	4	
 007a8a48	4	4	.bss	D2Client	gnLightmapInterpDirY	_gnLightmapInterpDirY	Source/D2Client/Draw/dLightMap	data	name	undefined4	MATCH		-1	0	4	
@@ -8405,16 +8405,16 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 007b566c	4	4	.bss	D2Client	nLightMapSize	?nLightMapSize@?1??AllocLightMap@LightMap@Draw@D2Client@@YIPAUD2LightMapStrc@@PAUD2UnitStrc@@HHEEEE@Z@4HA	Source/D2Client/Draw/dLightMap	data	name	int	MATCH		-1	0	4	
 007b5670	4	4	.bss	D2Client	nFreedLightMapsCounter	?nFreedLightMapsCounter@?1??FreeLightMap@LightMap@Draw@D2Client@@YIXPAUD2LightMapStrc@@@Z@4HA	Source/D2Client/Draw/dLightMap	data	name	int	MATCH		-1	0	4	
 007b5674	4	4	.bss	D2Client	gnActiveLightMapCount	?gnActiveLightMapCount@?1??dLightMapUpdate@LightMap@Draw@D2Client@@YGXXZ@4HA	Source/D2Client/Draw/dLightMap	data	name	int	MATCH		-1	0	4	
-007b5678	4	4	.bss	D2Client	gdwLightmapQualityLastCheck	?gdwLightmapQualityLastCheck@?1??LIGHTMAP_GetQualityLevel@LightMap@Draw@D2Client@@YGHXZ@4IA	Source/D2Client/Draw/dLightMap	data	name	uint	MATCH		-1	0	4	
-007b567c	4	4	.bss	D2Client	gnLightmapQualityLevel	?gnLightmapQualityLevel@?1??LIGHTMAP_GetQualityLevel@LightMap@Draw@D2Client@@YGHXZ@4HA	Source/D2Client/Draw/dLightMap	data	name	int	MATCH		-1	0	4	
+007b5678	4	4	.bss	D2Client	gdwLightmapQualityLastCheck	?gdwLightmapQualityLastCheck@?1??GetQualityLevel@LightMap@Draw@D2Client@@YGHXZ@4IA	Source/D2Client/Draw/dLightMap	data	name	uint	MATCH		-1	0	4	
+007b567c	4	4	.bss	D2Client	gnLightmapQualityLevel	?gnLightmapQualityLevel@?1??GetQualityLevel@LightMap@Draw@D2Client@@YGHXZ@4HA	Source/D2Client/Draw/dLightMap	data	name	int	MATCH		-1	0	4	
 007b5680	8	8	.bss	D2Client	gAncientsCloudSeed	?gAncientsCloudSeed@View@GAME@D2Client@@3UD2SeedStrc@@A	Source/D2Client/Game/View	data	name	D2SeedStrc	MATCH		-1	0	8	
 007b5688	256	256	.bss	D2Client	gaArcaneStarColors	_gaArcaneStarColors	Source/D2Client/Game/View	data	name	byte[256]	MATCH		-1	0	256	
-007b5790	40	40	.bss	D2Client	gaAncientsCloudYPos	?gaAncientsCloudYPos@?1??DRAW_Background_Ancients@View@GAME@D2Client@@YAXPAUD2UnitStrc@@@Z@4PAHA	Source/D2Client/Game/View	data	name	int[10]	MATCH		-1	0	40	
-007b57b8	40	40	.bss	D2Client	gaAncientsCloudVelocities	?gaAncientsCloudVelocities@?1??DRAW_Background_Ancients@View@GAME@D2Client@@YAXPAUD2UnitStrc@@@Z@4PAHA	Source/D2Client/Game/View	data	name	int[10]	MATCH		-1	0	40	
-007b57e0	4	4	.bss	D2Client	gdwArcaneStarsLastUpdateTick	?gdwArcaneStarsLastUpdateTick@?1??DRAW_Overlay_ArcaneStars@View@GAME@D2Client@@YGXXZ@4IA	Source/D2Client/Game/View	data	name	uint	MATCH		-1	0	4	
+007b5790	40	40	.bss	D2Client	gaAncientsCloudYPos	?gaAncientsCloudYPos@?1??sDrawBackgroundAncients@View@GAME@D2Client@@YAXPAUD2UnitStrc@@@Z@4PAHA	Source/D2Client/Game/View	data	name	int[10]	MATCH		-1	0	40	
+007b57b8	40	40	.bss	D2Client	gaAncientsCloudVelocities	?gaAncientsCloudVelocities@?1??sDrawBackgroundAncients@View@GAME@D2Client@@YAXPAUD2UnitStrc@@@Z@4PAHA	Source/D2Client/Game/View	data	name	int[10]	MATCH		-1	0	40	
+007b57e0	4	4	.bss	D2Client	gdwArcaneStarsLastUpdateTick	?gdwArcaneStarsLastUpdateTick@?1??DrawOverlayArcaneStars@View@GAME@D2Client@@YGXXZ@4IA	Source/D2Client/Game/View	data	name	uint	MATCH		-1	0	4	
 007b57e4	4	4	.bss	D2Client	nScaleFactor	?gnScaleFactor@@3HA	Source/D2Client/Game/View	data	datamap	int	MATCH		-1	0	4	
 007b57e8	1024	1024	.bss	D2Client	gaArcaneStarYPos	_gaArcaneStarYPos	Source/D2Client/Game/View	data	name	int32_t[256]	MATCH		-1	0	1024	
-007b5be8	40	40	.bss	D2Client	gaAncientsCloudXPos	?gaAncientsCloudXPos@?1??DRAW_Background_Ancients@View@GAME@D2Client@@YAXPAUD2UnitStrc@@@Z@4PAHA	Source/D2Client/Game/View	data	name	int[10]	MATCH		-1	0	40	
+007b5be8	40	40	.bss	D2Client	gaAncientsCloudXPos	?gaAncientsCloudXPos@?1??sDrawBackgroundAncients@View@GAME@D2Client@@YAXPAUD2UnitStrc@@@Z@4PAHA	Source/D2Client/Game/View	data	name	int[10]	MATCH		-1	0	40	
 007b5c10	12544	12544	.bss	D2Client	gPaletteTransitionTable	_gPaletteTransitionTable	Source/D2Client/Game/View	data	name	byte[12544]	MATCH		-1	0	12544	
 007b8d10	4	4	.bss	D2Client	SHAKE_StartTickcount	?SHAKE_StartTickcount@View@GAME@D2Client@@3IA	Source/D2Client/Game/View	data	name	undefined4	MATCH		-1	0	4	
 007b8d14	4	4	.bss	D2Client	SHAKE_Arg3	?SHAKE_Arg3@View@GAME@D2Client@@3IA	Source/D2Client/Game/View	data	name	undefined4	MATCH		-1	0	4	
@@ -8435,32 +8435,32 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 007b9550	4	4	.bss	D2Client	gpViewPalByteTable32x40	?gpViewPalByteTable32x40@View@GAME@D2Client@@3PAEA	Source/D2Client/Game/View	data	name	byte *	MATCH		-1	0	4	
 007b9554	4	4	.bss	D2Client	gpAncientsBgDC6	_gpAncientsBgDC6	Source/D2Client/Game/View	data	name	DC6 *	MATCH		-1	0	4	
 007b9558	4	4	.bss	D2Client	gnDrawBackgroundRenderOffset	_gpCloudBackgroundDC6	Source/D2Client/Game/View	data	datamap	DC6 *	MATCH		-1	0	4	
-007b955c	4	4	.bss	D2Client	gbArcaneStarsInitialized	?gbArcaneStarsInitialized@?1??DRAW_Overlay_ArcaneStars@View@GAME@D2Client@@YGXXZ@4IA	Source/D2Client/Game/View	data	name	undefined4	MATCH		-1	0	4	
-007b9560	1	1	.bss	D2Client	gbAncientsCloudInitialized	?gbAncientsCloudInitialized@?1??DRAW_Background_Ancients@View@GAME@D2Client@@YAXPAUD2UnitStrc@@@Z@4EA	Source/D2Client/Game/View	data	name	undefined1	MATCH		-1	0	1	
+007b955c	4	4	.bss	D2Client	gbArcaneStarsInitialized	?gbArcaneStarsInitialized@?1??DrawOverlayArcaneStars@View@GAME@D2Client@@YGXXZ@4IA	Source/D2Client/Game/View	data	name	undefined4	MATCH		-1	0	4	
+007b9560	1	1	.bss	D2Client	gbAncientsCloudInitialized	?gbAncientsCloudInitialized@?1??sDrawBackgroundAncients@View@GAME@D2Client@@YAXPAUD2UnitStrc@@@Z@4EA	Source/D2Client/Game/View	data	name	undefined1	MATCH		-1	0	1	
 007b9564	4	4	.bss	D2Client	gnFrameDrawCounter	_gnFrameDrawCounter	Source/D2Client/Game/View	data	name	undefined4	MATCH		-1	0	4	
-007b9568	4	4	.bss	D2Client	gnAncientsScrollDelta	?gnAncientsScrollDelta@?1??DRAW_Background_Ancients@View@GAME@D2Client@@YAXPAUD2UnitStrc@@@Z@4HA	Source/D2Client/Game/View	data	name	int	MATCH		-1	0	4	
-007b956c	1	1	.bss	D2Client	gbAncientsScrollBaseXSet	?gbAncientsScrollBaseXSet@?1??DRAW_Background_Ancients@View@GAME@D2Client@@YAXPAUD2UnitStrc@@@Z@4EA	Source/D2Client/Game/View	data	name	undefined1	MATCH		-1	0	1	
-007b9570	4	4	.bss	D2Client	gnAncientsScrollBaseX	?gnAncientsScrollBaseX@?1??DRAW_Background_Ancients@View@GAME@D2Client@@YAXPAUD2UnitStrc@@@Z@4HA	Source/D2Client/Game/View	data	name	int	MATCH		-1	0	4	
-007b9574	4	4	.bss	D2Client	gbAncientsScrollInitialized	?gbAncientsScrollInitialized@?1??DRAW_Background_Ancients@View@GAME@D2Client@@YAXPAUD2UnitStrc@@@Z@4IA	Source/D2Client/Game/View	data	name	uint	MATCH		-1	0	4	
+007b9568	4	4	.bss	D2Client	gnAncientsScrollDelta	?gnAncientsScrollDelta@?1??sDrawBackgroundAncients@View@GAME@D2Client@@YAXPAUD2UnitStrc@@@Z@4HA	Source/D2Client/Game/View	data	name	int	MATCH		-1	0	4	
+007b956c	1	1	.bss	D2Client	gbAncientsScrollBaseXSet	?gbAncientsScrollBaseXSet@?1??sDrawBackgroundAncients@View@GAME@D2Client@@YAXPAUD2UnitStrc@@@Z@4EA	Source/D2Client/Game/View	data	name	undefined1	MATCH		-1	0	1	
+007b9570	4	4	.bss	D2Client	gnAncientsScrollBaseX	?gnAncientsScrollBaseX@?1??sDrawBackgroundAncients@View@GAME@D2Client@@YAXPAUD2UnitStrc@@@Z@4HA	Source/D2Client/Game/View	data	name	int	MATCH		-1	0	4	
+007b9574	4	4	.bss	D2Client	gbAncientsScrollInitialized	?gbAncientsScrollInitialized@?1??sDrawBackgroundAncients@View@GAME@D2Client@@YAXPAUD2UnitStrc@@@Z@4IA	Source/D2Client/Game/View	data	name	uint	MATCH		-1	0	4	
 007b9578	4	4	.bss	D2Client	gpMonsterPalShiftList	_gpMonsterPalShiftList	Source/D2Client/Game/PalShift	data	name	D2MonsterPalShiftSlotStrc *	MATCH		-1	0	4	
 007b957c	4	4	.bss	D2Client	gpPalShiftEntryListHead	_gpPalShiftEntryListHead	Source/D2Client/Game/PalShift	data	name	D2PalShiftEntryStrc *	MATCH		-1	0	4	
 007b9580	7680	7680	.bss	D2Client	PalShift_RandTransform	_PalShift_RandTransform	Source/D2Client/Game/PalShift	data	name	byte[7680]	MATCH		-1	0	7680	
 007bb380	4	4	.bss	D2Client	gbPalShiftRandTransformLoaded	_gbPalShiftRandTransformLoaded	Source/D2Client/Game/PalShift	data	name	int	MATCH		-1	0	4	
 007bb384	4	4	.bss	D2Client	PalShift_GreenBlood	?PalShift_GreenBlood@@3PAUD2GamePalShiftGreenBloodStrc@@A	Source/D2Client/Game/PalShift	data	name	D2GamePalShiftGreenBloodStrc *	MATCH		-1	0	4	
-007bb388	4	4	.bss	D2Client	gnEngineMode	?gnEngineMode@?1??RENDERING_GetEngineMode@Msg@GAME@D2Client@@YGHXZ@4IA	Source/D2Client/Game/Msg	data	name	undefined4	MATCH		-1	0	4	
+007bb388	4	4	.bss	D2Client	gnEngineMode	?gnEngineMode@?1??RenderingGetEngineMode@Msg@GAME@D2Client@@YGHXZ@4IA	Source/D2Client/Game/Msg	data	name	undefined4	MATCH		-1	0	4	
 007bb38c	4	4	.bss	D2Client	gnCurrentEngineIndex	?gnCurrentEngineIndex@Rendering@GAME@D2Client@@3IA	Source/globals/D2Client	data	name	undefined4	MATCH		-1	0	4	
 007bb390	4	4	.bss	D2Client	fps	?fps@Rendering@GAME@D2Client@@3IA	Source/globals/D2Client	data	name	undefined4	MATCH		-1	0	4	
-007bb394	4	4	.bss	D2Client	gdwFPSLastSecondTick	?gdwFPSLastSecondTick@?1??DRAW_UI_FPSStats@Rendering@GAME@D2Client@@YGXXZ@4IA	Source/D2Client/Game/Rendering	data	name	uint	MATCH		-1	0	4	
-007bb398	4	4	.bss	D2Client	gnFPSFrameCounter	?gnFPSFrameCounter@?1??DRAW_UI_FPSStats@Rendering@GAME@D2Client@@YGXXZ@4IA	Source/D2Client/Game/Rendering	data	name	undefined4	MATCH		-1	0	4	
-007bb39c	4	4	.bss	D2Client	gnFPSFrameCounterAccum	?gnFPSFrameCounterAccum@?1??DRAW_UI_FPSStats@Rendering@GAME@D2Client@@YGXXZ@4HA	Source/D2Client/Game/Rendering	data	name	int	MATCH		-1	0	4	
-007bb3a0	4	4	.bss	D2Client	gdwFPSStatsStartTick	?gdwFPSStatsStartTick@?1??DRAW_UI_FPSStats@Rendering@GAME@D2Client@@YGXXZ@4IA	Source/D2Client/Game/Rendering	data	name	undefined4	MATCH		-1	0	4	
+007bb394	4	4	.bss	D2Client	gdwFPSLastSecondTick	?gdwFPSLastSecondTick@?1??DrawUIFPSStats@Rendering@GAME@D2Client@@YGXXZ@4IA	Source/D2Client/Game/Rendering	data	name	uint	MATCH		-1	0	4	
+007bb398	4	4	.bss	D2Client	gnFPSFrameCounter	?gnFPSFrameCounter@?1??DrawUIFPSStats@Rendering@GAME@D2Client@@YGXXZ@4IA	Source/D2Client/Game/Rendering	data	name	undefined4	MATCH		-1	0	4	
+007bb39c	4	4	.bss	D2Client	gnFPSFrameCounterAccum	?gnFPSFrameCounterAccum@?1??DrawUIFPSStats@Rendering@GAME@D2Client@@YGXXZ@4HA	Source/D2Client/Game/Rendering	data	name	int	MATCH		-1	0	4	
+007bb3a0	4	4	.bss	D2Client	gdwFPSStatsStartTick	?gdwFPSStatsStartTick@?1??DrawUIFPSStats@Rendering@GAME@D2Client@@YGXXZ@4IA	Source/D2Client/Game/Rendering	data	name	undefined4	MATCH		-1	0	4	
 007bb3a4	4	4	.bss	D2Client	gbFPSStatsEnabled	_gbFPSStatsEnabled	Source/D2Client/Game/Rendering	data	name	undefined4	MATCH		-1	0	4	
 007bb3a8	4	4	.bss	D2gfx	gnCurrentEngineFlags	?gnCurrentEngineFlags@?1??RenderingToggleCurrentEngineFlags@D2GFX@D2gfx@@YGXXZ@4IA	Source/D2gfx/Src/D2GFX	data	name	undefined4	MATCH		-1	0	4	
 007bb3ac	4	4	.bss	D2Client	gbHideExtendedFPSStats	_gbHideExtendedFPSStats	Source/D2Client/Game/Rendering	data	name	undefined4	MATCH		-1	0	4	
-007bb3b0	4	4	.bss	D2Client	gdwLastPingSentTick	?gdwLastPingSentTick@?1??NET_D2GS_CLIENT_Send_0x6D_PING@Msg@GAME@D2Client@@YGXXZ@4IA	Source/D2Client/Game/Msg	data	name	uint	MATCH		-1	0	4	
+007bb3b0	4	4	.bss	D2Client	gdwLastPingSentTick	?gdwLastPingSentTick@?1??SendPing@Msg@GAME@D2Client@@YGXXZ@4IA	Source/D2Client/Game/Msg	data	name	uint	MATCH		-1	0	4	
 007bb3b4	4	4	.bss	D2Client	gnLoadingProgressRatio	_gnLoadingProgressRatio	Source/D2Client/Game/Msg	data	name	undefined4	MATCH		-1	0	4	
-007bb3b8	512	512	.bss	D2Client	gaLastSentPacketBuffer	?gaLastSentPacketBuffer@?1??NET_D2GS_CLIENT_Send@Msg@GAME@D2Client@@YGXPAEH@Z@4PADA	Source/D2Client/Game/Msg	data	name	char[512]	MATCH		-1	0	512	
-007bb5b8	4	4	.bss	D2Client	gdwLastPacketSendTick	?gdwLastPacketSendTick@?1??NET_D2GS_CLIENT_Send@Msg@GAME@D2Client@@YGXPAEH@Z@4IA	Source/D2Client/Game/Msg	data	name	uint	MATCH		-1	0	4	
+007bb3b8	512	512	.bss	D2Client	gaLastSentPacketBuffer	?gaLastSentPacketBuffer@?1??sD2GSSend@Msg@GAME@D2Client@@YGXPAEH@Z@4PADA	Source/D2Client/Game/Msg	data	name	char[512]	MATCH		-1	0	512	
+007bb5b8	4	4	.bss	D2Client	gdwLastPacketSendTick	?gdwLastPacketSendTick@?1??sD2GSSend@Msg@GAME@D2Client@@YGXPAEH@Z@4IA	Source/D2Client/Game/Msg	data	name	uint	MATCH		-1	0	4	
 007bb5bc	4	4	.bss	D2Client	pRosterPet	?pRosterPet@RosterPets@GAME@D2Client@@3PAUD2RosterPetStrc@@A	Source/D2Client/Game/RosterPets	data	name	D2RosterPetStrc *	MATCH		-1	0	4	
 007bb5c0	4	4	.bss	D2Client	gpRosterPlayers	?gpRosterPlayers@Roster@GAME@D2Client@@3PAUD2RosterStrc@@A	Source/D2Client/Game/Roster	data	name	D2RosterStrc *	MATCH		-1	0	4	
 007bb5c4	4	4	.bss	D2Client	gpRosterOther	_gpRosterOther	Source/D2Client/Game/Roster	data	name	D2RosterStrc *	MATCH		-1	0	4	
@@ -8890,11 +8890,11 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 007c0e84	32	32	.bss	D2Client	gwszTradePartnerName	_gwszTradePartnerName	Source/D2Client/UI/Trade	data	name	ushort[16]	MATCH		-1	0	32	
 007c0ea4	37	40	.bss	D2Client	aQuestAvailabilityPacket	_aQuestAvailabilityPacket	Source/D2Client/D2ClientRoot	data	name	byte[37]	MATCH		-1	0	37	
 007c0ecc	4	4	.bss	D2Client	bReceivedQuestAvailabilityPacket	?bReceivedQuestAvailabilityPacket@D2Client@@3HA	Source/globals/D2Client	data	name	BOOL	MATCH		-1	0	4	
-007c0ed0	17800	17800	.bss	D2Client	gaSoundChannelPool	?gaSoundChannelPool@?1??SOUND_GetChannelArray@Sound@D2Client@@YGPAUD2SoundChannelStrc@@XZ@4PAU4@A	Source/D2Client/Sound/SoundInst	data	name	D2SoundChannelStrc[200]	MATCH		-1	0	17800	
+007c0ed0	17800	17800	.bss	D2Client	gaSoundChannelPool	?gaSoundChannelPool@?1??GetChannelArray@Sound@D2Client@@YGPAUD2SoundChannelStrc@@XZ@4PAU4@A	Source/D2Client/Sound/SoundInst	data	name	D2SoundChannelStrc[200]	MATCH		-1	0	17800	
 007c5458	4	4	.bss	D2Client	gpActiveSoundChannelsHead	?gpActiveSoundChannelsHead@@3PAUD2SoundChannelNodeStrc@@A	Source/D2Client/Sound/SoundInst	data	name	D2SoundChannelNodeStrc *	MATCH		-1	0	4	
 007c545c	4	4	.bss	D2Client	gnSoundChannelCount	_gnSoundChannelCount	Source/D2Client/Sound/SoundInst	data	name	undefined4	MATCH		-1	0	4	
 007c5460	4	4	.bss	D2Client	gpSoundChannelsArray	_gpSoundChannelsArray	Source/D2Client/Sound/SoundInst	data	name	undefined4	MATCH		-1	0	4	
-007c5464	4	4	.bss	D2Client	gnSoundVolumeUpdateFrame	?gnSoundVolumeUpdateFrame@?1??SOUND_UpdateAllChannels@Sound@D2Client@@YIXI@Z@4IA	Source/D2Client/Sound/SoundInst	data	name	undefined4	MATCH		-1	0	4	
+007c5464	4	4	.bss	D2Client	gnSoundVolumeUpdateFrame	?gnSoundVolumeUpdateFrame@?1??UpdateAllChannels@Sound@D2Client@@YIXI@Z@4IA	Source/D2Client/Sound/SoundInst	data	name	undefined4	MATCH		-1	0	4	
 007c5468	4	4	.bss	D2Client	gbSoundChaosEnabled	?gbSoundChaosEnabled@@3IA	Source/D2Client/Sound/SoundInst	data	name	undefined4	MATCH		-1	0	4	
 007c546c	4	4	.bss	D2Client	gpMessageLogDC6	?gpMessageLogDC6@Object@UNIT@D2Client@@3PAUDC6@@A	Source/globals/D2Client	data	name	DC6 *	MATCH		-1	0	4	
 007c5470	4	4	.bss	D2Client	nHoradricCubeUIState	?nHoradricCubeUIState@UseItem@UI@D2Client@@3IA	Source/globals/D2Client	data	name	uint32_t	MATCH		-1	0	4	
@@ -8910,14 +8910,14 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 007c54a8	9216	9216	.bss	D2Client	gaGroundItemLabels	_gaGroundItemLabels	Source/D2Client/UI/ShowItems	data	name	D2GroundItemLabelStrc[32]	MATCH		-1	0	9216	
 007c78a8	2	4	.bss	D2Client	gnWeaponHandClassId_Right	_gnWeaponHandClassId_Right	Source/D2Client/Unit/Item	data	name	short	MATCH		-1	0	2	
 007c78ac	2	4	.bss	D2Client	gnWeaponHandClassId_Left	_gnWeaponHandClassId_Left	Source/D2Client/Unit/Item	data	name	short	MATCH		-1	0	2	
-007c78b0	4	4	.bss	D2Client	gdwBloodParticleThrottleNextTick	?gdwBloodParticleThrottleNextTick@?1??Skills_CltDoFunc_State_OpenWounds@SkillsPal@SKILLS@D2Client@@YIHPAUD2UnitStrc@@IH@Z@4IA	Source/D2Client/Skills/SkillsPal	data	name	undefined4	MATCH		-1	0	4	
+007c78b0	4	4	.bss	D2Client	gdwBloodParticleThrottleNextTick	?gdwBloodParticleThrottleNextTick@?1??CltDoFuncStateOpenWounds@SkillsPal@SKILLS@D2Client@@YIHPAUD2UnitStrc@@IH@Z@4IA	Source/D2Client/Skills/SkillsPal	data	name	undefined4	MATCH		-1	0	4	
 007c78b8	4096	4096	.bss	D2Client	gaLevelAmbientMusicPlayedFlags	?gaLevelAmbientMusicPlayedFlags@UnitSnd@UNIT@D2Client@@3PAHA	Source/globals/D2Client	data	name	int[1024]	MATCH		-1	0	4096	
 007c88b8	4	4	.bss	D2Client	gnSoundLastInitTick	?gnSoundLastInitTick@UnitSnd@UNIT@D2Client@@3HA	Source/globals/D2Client	data	name	int	MATCH		-1	0	4	
 007c88bc	4	4	.bss	D2Client	gdwSoundChannelIndex	?gdwSoundChannelIndex@UnitSnd@UNIT@D2Client@@3IA	Source/globals/D2Client	data	name	uint32_t	MATCH		-1	0	4	
 007c88c0	4	4	.bss	D2Client	gnSoundInitCooldown	?gnSoundInitCooldown@UnitSnd@UNIT@D2Client@@3IA	Source/globals/D2Client	data	name	undefined4	MATCH		-1	0	4	
 007c88c4	4	4	.bss	D2Client	gnSoundLastPlayerAnimModeTime	?gnSoundLastPlayerAnimModeTime@UnitSnd@UNIT@D2Client@@3IA	Source/globals/D2Client	data	name	uint	MATCH		-1	0	4	
 007c88c8	4	4	.bss	D2Client	geSoundLastPlayerAnimMode	?geSoundLastPlayerAnimMode@UnitSnd@UNIT@D2Client@@3HA	Source/globals/D2Client	data	name	int	MATCH		-1	0	4	
-007c88cc	4	4	.bss	D2Client	geLastProcessedAmbientMusicLevelId	?geLastProcessedAmbientMusicLevelId@?1??SOUND_UpdateAmbientMusic@UnitSnd@UNIT@D2Client@@YGXXZ@4IA	Source/D2Client/Unit/UnitSnd	data	name	undefined4	MATCH		-1	0	4	
+007c88cc	4	4	.bss	D2Client	geLastProcessedAmbientMusicLevelId	?geLastProcessedAmbientMusicLevelId@?1??SoundUpdateAmbientMusic@UnitSnd@UNIT@D2Client@@YGXXZ@4IA	Source/D2Client/Unit/UnitSnd	data	name	undefined4	MATCH		-1	0	4	
 007c88d0	80	80	.bss	D2Client	gPlrModeTokens	_gPlrModeTokens	Source/D2Client/Engine/GfxUtil	data	name	int[20]	MATCH		-1	0	80	
 007c8920	64	64	.bss	D2Client	gTxtCompositTokens	_gTxtCompositTokens	Source/D2Client/Engine/GfxUtil	data	name	int[16]	MATCH		-1	0	64	
 007c8960	32	32	.bss	D2Client	gObjModeTokens	_gObjModeTokens	Source/D2Client/Engine/GfxUtil	data	name	int[8]	MATCH		-1	0	32	
@@ -8941,15 +8941,15 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 007c8a08	4	4	.bss	D2Client	UNIT_CenterXCoordsDiv5	_UNIT_CenterXCoordsDiv5	Source/D2Client/Game/Wall2	data	name	int	MATCH		-1	0	4	
 007c8a0c	4	4	.bss	D2Client	gnPlayerTileGridIndex	_gnPlayerTileGridIndex	Source/D2Client/Game/Wall2	data	name	int	MATCH		-1	0	4	
 007c8a10	4	4	.bss	D2Client	UNIT_CenterYCoordsDiv5	_UNIT_CenterYCoordsDiv5	Source/D2Client/Game/Wall2	data	name	int	MATCH		-1	0	4	
-007c8a14	4	4	.bss	D2Client	RECT_left	?RECT_left@?1??WALL2_BuildSceneDrawList@Wall2@GAME@D2Client@@YIXPAUD2GameViewStrc@@I@Z@4HA	Source/D2Client/Game/Wall2	data	name	int	MATCH		-1	0	4	
-007c8a18	4	4	.bss	D2Client	RECT_top	?RECT_top@?1??WALL2_BuildSceneDrawList@Wall2@GAME@D2Client@@YIXPAUD2GameViewStrc@@I@Z@4HA	Source/D2Client/Game/Wall2	data	name	int	MATCH		-1	0	4	
-007c8a1c	4	4	.bss	D2Client	RECT_right	?RECT_right@?1??WALL2_BuildSceneDrawList@Wall2@GAME@D2Client@@YIXPAUD2GameViewStrc@@I@Z@4HA	Source/D2Client/Game/Wall2	data	name	int	MATCH		-1	0	4	
-007c8a20	4	4	.bss	D2Client	RECT_Bottom	?RECT_Bottom@?1??WALL2_BuildSceneDrawList@Wall2@GAME@D2Client@@YIXPAUD2GameViewStrc@@I@Z@4HA	Source/D2Client/Game/Wall2	data	name	int	MATCH		-1	0	4	
-007c8a28	68	68	.bss	D2Client	D2DrawFloorStrc_007c8a28	?D2DrawFloorStrc_007c8a28@?1??dFloorDraw@Draw@GAME@D2Client@@YIXPAUD2GameViewStrc@@@Z@4UD2DrawFloorStrc@@A	Source/D2Client/Game/Draw	data	name	D2DrawFloorStrc	MATCH		-1	0	68	
-007c8a6c	1	1	.bss	D2Client	gLightBlue	?gLightBlue@?1??dInitWallDraw@Draw@GAME@D2Client@@YGXXZ@4EA	Source/D2Client/Game/Draw	data	name	byte	MATCH		-1	0	1	
-007c8a6d	1	1	.bss	D2Client	gLightGreen	?gLightGreen@?1??dInitWallDraw@Draw@GAME@D2Client@@YGXXZ@4EA	Source/D2Client/Game/Draw	data	name	byte	MATCH		-1	0	1	
-007c8a6e	1	1	.bss	D2Client	gLightIntensity	?gLightIntensity@?1??dInitWallDraw@Draw@GAME@D2Client@@YGXXZ@4EA	Source/D2Client/Game/Draw	data	name	byte	MATCH		-1	0	1	
-007c8a6f	1	1	.bss	D2Client	gLightRed	?gLightRed@?1??dInitWallDraw@Draw@GAME@D2Client@@YGXXZ@4EA	Source/D2Client/Game/Draw	data	name	byte	MATCH		-1	0	1	
+007c8a14	4	4	.bss	D2Client	RECT_left	?RECT_left@?1??BuildSceneDrawList@Wall2@GAME@D2Client@@YIXPAUD2GameViewStrc@@I@Z@4HA	Source/D2Client/Game/Wall2	data	name	int	MATCH		-1	0	4	
+007c8a18	4	4	.bss	D2Client	RECT_top	?RECT_top@?1??BuildSceneDrawList@Wall2@GAME@D2Client@@YIXPAUD2GameViewStrc@@I@Z@4HA	Source/D2Client/Game/Wall2	data	name	int	MATCH		-1	0	4	
+007c8a1c	4	4	.bss	D2Client	RECT_right	?RECT_right@?1??BuildSceneDrawList@Wall2@GAME@D2Client@@YIXPAUD2GameViewStrc@@I@Z@4HA	Source/D2Client/Game/Wall2	data	name	int	MATCH		-1	0	4	
+007c8a20	4	4	.bss	D2Client	RECT_Bottom	?RECT_Bottom@?1??BuildSceneDrawList@Wall2@GAME@D2Client@@YIXPAUD2GameViewStrc@@I@Z@4HA	Source/D2Client/Game/Wall2	data	name	int	MATCH		-1	0	4	
+007c8a28	68	68	.bss	D2Client	D2DrawFloorStrc_007c8a28	?D2DrawFloorStrc_007c8a28@?1??DFloorDraw@Draw@GAME@D2Client@@YIXPAUD2GameViewStrc@@@Z@4UD2DrawFloorStrc@@A	Source/D2Client/Game/Draw	data	name	D2DrawFloorStrc	MATCH		-1	0	68	
+007c8a6c	1	1	.bss	D2Client	gLightBlue	?gLightBlue@?1??DInitWallDraw@Draw@GAME@D2Client@@YGXXZ@4EA	Source/D2Client/Game/Draw	data	name	byte	MATCH		-1	0	1	
+007c8a6d	1	1	.bss	D2Client	gLightGreen	?gLightGreen@?1??DInitWallDraw@Draw@GAME@D2Client@@YGXXZ@4EA	Source/D2Client/Game/Draw	data	name	byte	MATCH		-1	0	1	
+007c8a6e	1	1	.bss	D2Client	gLightIntensity	?gLightIntensity@?1??DInitWallDraw@Draw@GAME@D2Client@@YGXXZ@4EA	Source/D2Client/Game/Draw	data	name	byte	MATCH		-1	0	1	
+007c8a6f	1	1	.bss	D2Client	gLightRed	?gLightRed@?1??DInitWallDraw@Draw@GAME@D2Client@@YGXXZ@4EA	Source/D2Client/Game/Draw	data	name	byte	MATCH		-1	0	1	
 007c8a70	4	8	.bss	D2Client	BackgroundSoundsActive	_BackgroundSoundsActive	Source/D2Client/Game/Sound	data	name	undefined4	MATCH		-1	0	4	
 007c8a74	4	4	.bss	D2Client	lpAddend_007c8a74	_lpAddend_007c8a74	Source/D2Client/Sound/Sound	data	name	LONG *	MATCH		-1	0	4	
 007c8a78	512	512	.bss	D2Client	gaSoundChannels	_gaSoundChannels	Source/D2Client/Game/Sound	data	name	D2ClientSoundChannelStrc[16]	MATCH		-1	0	512	

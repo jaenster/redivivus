@@ -4210,7 +4210,7 @@ eD2ServerIncomingStatus __fastcall ReceiveStartRunning(::SGAMEDATA * pGame, D2Un
     return SERVERSTATUS_OK;
 }
 
-// C->S 0x54 Stop Running (1B). Packet: [op:1]. If the player is in mode 3 (Run), sets mode 2 (Walk). Sent by the client's CMD_StopRun.
+// C->S 0x54 Stop Running (1B). Packet: [op:1]. If the player is in mode 3 (Run), sets mode 2 (Walk). Sent by the client's CmdStopRun.
 // 1.14d mac: 00203c26
 eD2ServerIncomingStatus __fastcall ReceiveStopRunning(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2GSPacketClt0x54_StopRunning * pPacket, uint32_t nSize) {
     if (nSize != 1) {

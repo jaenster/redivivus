@@ -4,7 +4,7 @@
   "file": "Source/D2Client/Skills/SkillsSor.cpp",
   "functions": [
     {
-      "name": "Skills_CltDoFunc_Sor_LinearMissileCount",
+      "name": "CltDoFuncSorLinearMissileCount",
       "address": "004e2f40",
       "lines": [
         {
@@ -14,14 +14,14 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsSor",
       "calledFunctions": [
-        "Skills_CltDoFunc_Sor_LinearMissileCount",
-        "SKILLSASS_GetCltMissileByAuraLevel",
+        "CltDoFuncSorLinearMissileCount",
+        "GetCltMissileByAuraLevel",
         "D2GetSkillCalc",
         "memset",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
         "GetCooordinates",
-        "MakeMissile"
+        "CreateMissile"
       ],
       "usedTypes": [
         "D2SkillArgStrc",
@@ -48,7 +48,7 @@
       ]
     },
     {
-      "name": "Skills_CltStFunc_ApplyInfernoState",
+      "name": "CltStFuncApplyInfernoState",
       "address": "004e3060",
       "lines": [
         {
@@ -58,10 +58,10 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsSor",
       "calledFunctions": [
-        "Skills_CltStFunc_ApplyInfernoState",
+        "CltStFuncApplyInfernoState",
         "StatsGetState",
-        "GFX_AddOverlayToUnit",
-        "SOUND_PlaySound",
+        "AddOverlayToUnit",
+        "SoundPlaySound",
         "GetStatsByState",
         "SetSequenceFrame",
         "SetStatListTimeout",
@@ -95,7 +95,7 @@
       ]
     },
     {
-      "name": "SKILLSSOR_SetInfernoFrames",
+      "name": "SetInfernoFrames",
       "address": "004e3170",
       "lines": [
         {
@@ -105,7 +105,7 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsSor",
       "calledFunctions": [
-        "SKILLSSOR_SetInfernoFrames",
+        "SetInfernoFrames",
         "SetAnimationSpeed"
       ],
       "usedTypes": [
@@ -125,7 +125,7 @@
       ]
     },
     {
-      "name": "SKILLSSOR_CltCreateInfernoMissile",
+      "name": "CltCreateInfernoMissile",
       "address": "004e31c0",
       "lines": [
         {
@@ -135,13 +135,13 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsSor",
       "calledFunctions": [
-        "SKILLSSOR_CltCreateInfernoMissile",
+        "CltCreateInfernoMissile",
         "GetCooordinates",
         "UnitGetModuloFromSeed",
         "D2GetSkillCalc",
         "memset",
-        "MakeMissile",
-        "SKILLSSOR_SetInfernoFrames",
+        "CreateMissile",
+        "SetInfernoFrames",
         "StatsGetState",
         "SetSequenceFrame"
       ],
@@ -171,7 +171,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_Sor_Inferno",
+      "name": "CltDoFuncSorInferno",
       "address": "004e3330",
       "lines": [
         {
@@ -181,8 +181,8 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsSor",
       "calledFunctions": [
-        "Skills_CltDoFunc_Sor_Inferno",
-        "SKILLSSOR_CltCreateInfernoMissile"
+        "CltDoFuncSorInferno",
+        "CltCreateInfernoMissile"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -206,7 +206,7 @@
       ]
     },
     {
-      "name": "Skills_CltStFunc_CheckTargetInAuraRange",
+      "name": "CltStFuncCheckTargetInAuraRange",
       "address": "004e3350",
       "lines": [
         {
@@ -216,7 +216,7 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsSor",
       "calledFunctions": [
-        "Skills_CltStFunc_CheckTargetInAuraRange",
+        "CltStFuncCheckTargetInAuraRange",
         "GetConfirmedTargetUnit",
         "D2GetSkillCalc",
         "GetYPos",
@@ -252,7 +252,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_Nova",
+      "name": "CltDoFuncNova",
       "address": "004e34e0",
       "lines": [
         {
@@ -262,11 +262,11 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsSor",
       "calledFunctions": [
-        "Skills_CltDoFunc_Nova",
-        "SKILLSASS_GetCltMissileByAuraLevel",
+        "CltDoFuncNova",
+        "GetCltMissileByAuraLevel",
         "CalcVelocity",
         "D2GetSkillCalc",
-        "SKILL_SpawnMissilesAtTarget"
+        "SpawnMissilesAtTarget"
       ],
       "usedTypes": [
         "D2SkillsTxt",
@@ -292,7 +292,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_Sor_FireWall",
+      "name": "CltDoFuncSorFireWall",
       "address": "004e3590",
       "lines": [
         {
@@ -302,16 +302,16 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsSor",
       "calledFunctions": [
-        "Skills_CltDoFunc_Sor_FireWall",
+        "CltDoFuncSorFireWall",
         "GetCooordinates",
-        "SKILL_CheckMissileCollisionAtTarget",
+        "CheckMissileCollisionAtTarget",
         "UnitGetRoom",
         "DungeonFindRoomGame",
         "DrlgRoomIsRoomInTown",
         "memset",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
-        "MakeMissile"
+        "CreateMissile"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -340,7 +340,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_Sor_MissileWithChargeCount",
+      "name": "CltDoFuncSorMissileWithChargeCount",
       "address": "004e3720",
       "lines": [
         {
@@ -350,10 +350,10 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsSor",
       "calledFunctions": [
-        "Skills_CltDoFunc_Sor_MissileWithChargeCount",
-        "SKILLSASS_GetCltMissileByAuraLevel",
+        "CltDoFuncSorMissileWithChargeCount",
+        "GetCltMissileByAuraLevel",
         "D2GetSkillCalc",
-        "MakeMissileAtSkillTarget",
+        "CreateMissileAtSkillTarget",
         "SetTargetX"
       ],
       "usedTypes": [
@@ -380,7 +380,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_Sor_OffsetMissileCount",
+      "name": "CltDoFuncSorOffsetMissileCount",
       "address": "004e37c0",
       "lines": [
         {
@@ -390,15 +390,15 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsSor",
       "calledFunctions": [
-        "Skills_CltDoFunc_Sor_OffsetMissileCount",
-        "SKILLSASS_GetCltMissileByAuraLevel",
+        "CltDoFuncSorOffsetMissileCount",
+        "GetCltMissileByAuraLevel",
         "D2GetSkillCalc",
         "GetConfirmedTargetUnit",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
         "memset",
         "GetCooordinates",
-        "MakeMissile",
+        "CreateMissile",
         "SetTargetX"
       ],
       "usedTypes": [
@@ -426,7 +426,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_Sor_CollisionCheckedMissile",
+      "name": "CltDoFuncSorCollisionCheckedMissile",
       "address": "004e3910",
       "lines": [
         {
@@ -436,9 +436,9 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsSor",
       "calledFunctions": [
-        "Skills_CltDoFunc_Sor_CollisionCheckedMissile",
-        "SKILLSASS_GetCltMissileByAuraLevel",
-        "SKILL_CheckMissileCollisionAtTarget",
+        "CltDoFuncSorCollisionCheckedMissile",
+        "GetCltMissileByAuraLevel",
+        "CheckMissileCollisionAtTarget",
         "CastAttackWithDistanceCheck"
       ],
       "usedTypes": [
@@ -465,7 +465,7 @@
       ]
     },
     {
-      "name": "Skills_CltStFunc_CheckCasterHasRoomNotInTown",
+      "name": "CltStFuncCheckCasterHasRoomNotInTown",
       "address": "004e39a0",
       "lines": [
         {
@@ -475,7 +475,7 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsSor",
       "calledFunctions": [
-        "Skills_CltStFunc_CheckCasterHasRoomNotInTown",
+        "CltStFuncCheckCasterHasRoomNotInTown",
         "UnitGetRoom",
         "GetCooordinates",
         "DungeonFindRoomGame",
@@ -504,7 +504,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_Sor_SimpleMakeMissile",
+      "name": "CltDoFuncSorSimpleMakeMissile",
       "address": "004e3a30",
       "lines": [
         {
@@ -514,9 +514,9 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsSor",
       "calledFunctions": [
-        "Skills_CltDoFunc_Sor_SimpleMakeMissile",
-        "SKILLSASS_GetCltMissileByAuraLevel",
-        "MakeMissileAtSkillTarget"
+        "CltDoFuncSorSimpleMakeMissile",
+        "GetCltMissileByAuraLevel",
+        "CreateMissileAtSkillTarget"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -541,7 +541,7 @@
       ]
     },
     {
-      "name": "SKILLSSOR_CltCreateBlazeMissile",
+      "name": "CltCreateBlazeMissile",
       "address": "004e3ab0",
       "lines": [
         {
@@ -551,7 +551,7 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsSor",
       "calledFunctions": [
-        "SKILLSSOR_CltCreateBlazeMissile",
+        "CltCreateBlazeMissile",
         "Get8FlagsFromDynamicPath",
         "GetStatsByState",
         "GetBaseStatValue",
@@ -562,7 +562,7 @@
         "GetYPosFromDynamicPathUnit",
         "memset",
         "UnitGetModuloFromSeed",
-        "MakeMissile"
+        "CreateMissile"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -583,7 +583,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_Sor_ThunderStormBolt",
+      "name": "CltDoFuncSorThunderStormBolt",
       "address": "004e3c50",
       "lines": [
         {
@@ -593,16 +593,16 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsSor",
       "calledFunctions": [
-        "WEATHER_InitBlizzardState",
-        "Skills_CltDoFunc_Sor_ThunderStormBolt",
+        "InitBlizzardState",
+        "CltDoFuncSorThunderStormBolt",
         "GetConfirmedTargetUnit",
         "memset",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
-        "MakeMissile",
+        "CreateMissile",
         "SetPosVectorShifted",
         "SetOffsetVector",
-        "GFX_AddOverlayToUnit"
+        "AddOverlayToUnit"
       ],
       "usedTypes": [
         "D2SkillArgStrc",
@@ -629,7 +629,7 @@
       ]
     },
     {
-      "name": "SKILLSSOR_StateCltEventFn01_ChillingArmor",
+      "name": "CltEventFuncChillingArmor",
       "address": "004e3d70",
       "lines": [
         {
@@ -639,16 +639,16 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsSor",
       "calledFunctions": [
-        "SKILLSSOR_StateCltEventFn01_ChillingArmor",
-        "MISSILE_GetOwnerUnit",
+        "CltEventFuncChillingArmor",
+        "MissileGetOwnerUnit",
         "CanInteractWith",
         "GetMissleById",
         "SkillsGetLine",
         "memset",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
-        "MakeMissile",
-        "GFX_AddOverlayToUnit"
+        "CreateMissile",
+        "AddOverlayToUnit"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -689,7 +689,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_Sor_RandomRadiusMissile",
+      "name": "CltDoFuncSorRandomRadiusMissile",
       "address": "004e3eb0",
       "lines": [
         {
@@ -699,8 +699,8 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsSor",
       "calledFunctions": [
-        "Skills_CltDoFunc_Sor_RandomRadiusMissile",
-        "SKILLSASS_GetCltMissileByAuraLevel",
+        "CltDoFuncSorRandomRadiusMissile",
+        "GetCltMissileByAuraLevel",
         "GetSkillByEnum",
         "D2GetSkillCalc",
         "GetParam1",
@@ -708,7 +708,7 @@
         "UnitGetModuloFromSeed",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
-        "MISSILE_CreateFromUnitWithOffset"
+        "CreateFromUnitWithOffset"
       ],
       "usedTypes": [
         "D2SkillStrc",

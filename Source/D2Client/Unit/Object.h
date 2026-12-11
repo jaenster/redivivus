@@ -75,84 +75,84 @@ namespace D2Client::UNIT::Object {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
-void __stdcall DIALOG_FreeNpcInteractionDialog();
-BOOL __fastcall OBJECT_CheckAutoLight(struct D2UnitStrc * pUnit, int32_t bSkipCofLoad);
+void __stdcall DialogFreeNpcInteractionDialog();
+BOOL __fastcall CheckAutoLight(struct D2UnitStrc * pUnit, int32_t bSkipCofLoad);
 // Initialises a newly-created object unit: allocates and zeroes a D2UnitDataObjectStrc, links the Objects.txt record, sets UNITFLAG_TARGETABLE/CANBEATTACKED/PREDRAW/DRAWSHADOW from txt flags for the initial anim mode, initialises the static collision path, adds the unit to the room, and sets up auto-lighting (or explicit RGB light from txt). Special-cases class 0x3B (town portal) and 0x3C (portal to Tristram/Stony Field) to store the destination level id.
 void __fastcall AllocObjectData(struct D2UnitStrc * pUnit, struct D2RoomStrc * pRoom, int32_t nXPos, int32_t nYPos, int32_t nClassId, uint8_t nInitMode);
 // Adds a hardcoded visual overlay to specific object class IDs if the txt Overlay flag is set. Class 0x95 (Horadric Cube) in Neutral mode and 0x98 get OVERLAY_horadric_light; classes 0x162-0x164, 0x18D, 0x195-0x197, and 0x1C7 in Death mode get OVERLAY_multigleam. No-ops for all other classes or modes.
-void __fastcall OBJECT_AddVisualOverlay(struct D2UnitStrc * pUnit);
+void __fastcall AddVisualOverlay(struct D2UnitStrc * pUnit);
 void __fastcall FreeObjectData(struct D2UnitStrc * pUnit);
 // Gloaming shrine (nCode=16) server callback: reverses the activating player's character name string as an Easter egg effect
-void __fastcall OBJECT_ShrineGloaming_ReversePlayerName(struct D2UnitStrc * pUnit, struct D2UnitStrc * pPlayer, struct D2ShrinesTxt * pShrinesTxt);
+void __fastcall ShrineGloamingReversePlayerName(struct D2UnitStrc * pUnit, struct D2UnitStrc * pPlayer, struct D2ShrinesTxt * pShrinesTxt);
 // Spawns a 5×5 grid of Fireball missiles (MISSILE_Fireball) centred on pUnit's position, toggling X/Y offsets from ±5 to ±20 in steps of 5. Missile level is clamped to 1–8 based on pPlayer's level/5. Called server-side for trap objects (e.g. fire towers).
-void __fastcall OBJECT_SpawnFireballGrid(struct D2UnitStrc * pUnit, struct D2UnitStrc * pPlayer, struct D2ShrinesTxt * pShrinesTxt);
+void __fastcall SpawnFireballGrid(struct D2UnitStrc * pUnit, struct D2UnitStrc * pPlayer, struct D2ShrinesTxt * pShrinesTxt);
 // Spawns a 6-missile ring of MISSILE_Explosivepotion around pUnit's position in a fixed ±6-tile grid pattern. pPlayer is the owner; skill level (nToHit) is clamped to [1,8] from pPlayer's level/5. Called when an explosive potion object triggers.
-void __fastcall OBJECT_SpawnExplosivePotionGrid(struct D2UnitStrc * pUnit, struct D2UnitStrc * pPlayer, struct D2ShrinesTxt * pShrinesTxt);
-// Identical structure to OBJECT_SpawnExplosivePotionGrid but fires MISSILE_Chokinggaspoition. Spawns 6 choking-gas missiles in a ±6-tile ring around pUnit; pPlayer owns them with level-scaled nToHit [1,8]. Called when a choking-gas potion object triggers.
-void __fastcall OBJECT_SpawnChokingGasGrid(struct D2UnitStrc * pUnit, struct D2UnitStrc * pPlayer, struct D2ShrinesTxt * pShrinesTxt);
-void __fastcall OBJECT_UpdateShrineOverlay(struct D2UnitStrc * pUnit, struct D2ShrinesTxt * pShrinesTxt);
+void __fastcall SpawnExplosivePotionGrid(struct D2UnitStrc * pUnit, struct D2UnitStrc * pPlayer, struct D2ShrinesTxt * pShrinesTxt);
+// Identical structure to SpawnExplosivePotionGrid but fires MISSILE_Chokinggaspoition. Spawns 6 choking-gas missiles in a ±6-tile ring around pUnit; pPlayer owns them with level-scaled nToHit [1,8]. Called when a choking-gas potion object triggers.
+void __fastcall SpawnChokingGasGrid(struct D2UnitStrc * pUnit, struct D2UnitStrc * pPlayer, struct D2ShrinesTxt * pShrinesTxt);
+void __fastcall UpdateShrineOverlay(struct D2UnitStrc * pUnit, struct D2ShrinesTxt * pShrinesTxt);
 void __fastcall SetShrineTextInfo(struct D2UnitStrc * pUnit);
 void __fastcall ObjectMessage(int32_t eMessageType, struct D2UnitStrc * pUnit, struct D2ServerMessageHandleStrc * pMessage);
-// ClientFn 0x2 handler, slot 2 of gpObjectClientFunctionDispatchTable (called by OBJECT_ExecuteClientFunction). Enters mode OP once every 64 calls (counter in dwTickCount, random start 0..63 on first call, flag at +0xc8); on mode ON re-seeds the counter and returns to NU.
+// ClientFn 0x2 handler, slot 2 of gpObjectClientFunctionDispatchTable (called by ExecuteClientFunc). Enters mode OP once every 64 calls (counter in dwTickCount, random start 0..63 on first call, flag at +0xc8); on mode ON re-seeds the counter and returns to NU.
 // Provenance: 1.14d asm 004bd730.
-bool __fastcall OBJECT_ClientFn_PeriodicOperate(struct D2UnitStrc * pUnit);
-// ClientFn 0x3 handler, slot 3 of gpObjectClientFunctionDispatchTable (called by OBJECT_ExecuteClientFunction). OBJECT_ClientFn_PeriodicOperate followed by UpdateUnitSfxOnModeChange.
+bool __fastcall ClientFuncPeriodicOperate(struct D2UnitStrc * pUnit);
+// ClientFn 0x3 handler, slot 3 of gpObjectClientFunctionDispatchTable (called by ExecuteClientFunc). ClientFuncPeriodicOperate followed by UpdateUnitSfxOnModeChange.
 // Provenance: 1.14d asm 004bd7c0.
-bool __fastcall OBJECT_ClientFn_PeriodicOperateWithSound(struct D2UnitStrc * pUnit);
-// ClientFn 0x4 handler, slot 4 of gpObjectClientFunctionDispatchTable (called by OBJECT_ExecuteClientFunction). Every 7..12 s (RollRange) plays mode S1 from Start[5]; back to NU once the frame reaches FrameCnt[3]-0x100; then UpdateUnitSfxOnModeChange. Returns FALSE.
+bool __fastcall ClientFuncPeriodicOperateWithSound(struct D2UnitStrc * pUnit);
+// ClientFn 0x4 handler, slot 4 of gpObjectClientFunctionDispatchTable (called by ExecuteClientFunc). Every 7..12 s (RollRange) plays mode S1 from Start[5]; back to NU once the frame reaches FrameCnt[3]-0x100; then UpdateUnitSfxOnModeChange. Returns FALSE.
 // Provenance: 1.14d asm 004bd860.
-bool __fastcall OBJECT_ClientFn_TimedSpecial1_7to12s(struct D2UnitStrc * pUnit);
-// ClientFn 0x5 handler, slot 5 of gpObjectClientFunctionDispatchTable (called by OBJECT_ExecuteClientFunction). Every 23..33 s plays S1 or S2 (seed parity); back to NU at the end of that mode's frames; then UpdateUnitSfxOnModeChange. Returns FALSE.
+bool __fastcall ClientFuncTimedSpecial1Every7To12s(struct D2UnitStrc * pUnit);
+// ClientFn 0x5 handler, slot 5 of gpObjectClientFunctionDispatchTable (called by ExecuteClientFunc). Every 23..33 s plays S1 or S2 (seed parity); back to NU at the end of that mode's frames; then UpdateUnitSfxOnModeChange. Returns FALSE.
 // Provenance: 1.14d asm 004bd900.
-bool __fastcall OBJECT_ClientFn_TimedSpecial1Or2_23to33s(struct D2UnitStrc * pUnit);
-// ClientFn 0x6 handler, slot 6 of gpObjectClientFunctionDispatchTable (called by OBJECT_ExecuteClientFunction). Every 20..30 s plays mode S1; back to NU when the frame equals the end of the current mode (>= S1); then UpdateUnitSfxOnModeChange. Returns FALSE.
+bool __fastcall ClientFuncTimedSpecial1Or2Every23To33s(struct D2UnitStrc * pUnit);
+// ClientFn 0x6 handler, slot 6 of gpObjectClientFunctionDispatchTable (called by ExecuteClientFunc). Every 20..30 s plays mode S1; back to NU when the frame equals the end of the current mode (>= S1); then UpdateUnitSfxOnModeChange. Returns FALSE.
 // Provenance: 1.14d asm 004bd9c0.
-bool __fastcall OBJECT_ClientFn_TimedSpecial1_20to30s(struct D2UnitStrc * pUnit);
-// ClientFn 0x7 handler, slot 7 of gpObjectClientFunctionDispatchTable (called by OBJECT_ExecuteClientFunction). From NU: enters OP for 10 s; from OP/ON: back to NU after 4.5..7.5 s (RollRange).
+bool __fastcall ClientFuncTimedSpecial1Every20To30s(struct D2UnitStrc * pUnit);
+// ClientFn 0x7 handler, slot 7 of gpObjectClientFunctionDispatchTable (called by ExecuteClientFunc). From NU: enters OP for 10 s; from OP/ON: back to NU after 4.5..7.5 s (RollRange).
 // Provenance: 1.14d asm 004bda60.
-bool __fastcall OBJECT_ClientFn_OperateCycle_10s(struct D2UnitStrc * pUnit);
-// ClientFn 0xb handler, slot 11 of gpObjectClientFunctionDispatchTable (called by OBJECT_ExecuteClientFunction). Does nothing; returns TRUE.
+bool __fastcall ClientFuncOperateCycle10s(struct D2UnitStrc * pUnit);
+// ClientFn 0xb handler, slot 11 of gpObjectClientFunctionDispatchTable (called by ExecuteClientFunc). Does nothing; returns TRUE.
 // Provenance: 1.14d asm 004bdaf0.
-bool __fastcall OBJECT_ClientFn_Nop_0B(struct D2UnitStrc * pUnit);
-// ClientFn 0xa handler, slot 10 of gpObjectClientFunctionDispatchTable (called by OBJECT_ExecuteClientFunction). From NU: enters OP for 3 s; from OP/ON: back to NU after 2.5..7.5 s (RollRange).
+bool __fastcall ClientFuncNop0B(struct D2UnitStrc * pUnit);
+// ClientFn 0xa handler, slot 10 of gpObjectClientFunctionDispatchTable (called by ExecuteClientFunc). From NU: enters OP for 3 s; from OP/ON: back to NU after 2.5..7.5 s (RollRange).
 // Provenance: 1.14d asm 004bdb00.
-bool __fastcall OBJECT_ClientFn_OperateCycle_3s(struct D2UnitStrc * pUnit);
-// ClientFn 0x1 handler, slot 1 of gpObjectClientFunctionDispatchTable (called by OBJECT_ExecuteClientFunction). Does nothing; returns TRUE.
+bool __fastcall ClientFuncOperateCycle3s(struct D2UnitStrc * pUnit);
+// ClientFn 0x1 handler, slot 1 of gpObjectClientFunctionDispatchTable (called by ExecuteClientFunc). Does nothing; returns TRUE.
 // Provenance: 1.14d asm 004bdb90.
-bool __fastcall OBJECT_ClientFn_Nop_01(struct D2UnitStrc * pUnit);
-// ClientFn 0x9 handler, slot 9 of gpObjectClientFunctionDispatchTable (called by OBJECT_ExecuteClientFunction). Once a second, removes the object from the client hash table when the player is more than 25 (GetCollisionDistance) away; returns FALSE when removed.
+bool __fastcall ClientFuncNop01(struct D2UnitStrc * pUnit);
+// ClientFn 0x9 handler, slot 9 of gpObjectClientFunctionDispatchTable (called by ExecuteClientFunc). Once a second, removes the object from the client hash table when the player is more than 25 (GetCollisionDistance) away; returns FALSE when removed.
 // Provenance: 1.14d asm 004bdba0.
-bool __fastcall OBJECT_ClientFn_RemoveWhenPlayerFar(struct D2UnitStrc * pUnit);
-// ClientFn 0xc handler, slot 12 of gpObjectClientFunctionDispatchTable (called by OBJECT_ExecuteClientFunction). If the unit is not in mode NU, calls PlayActBossCinematic.
+bool __fastcall ClientFuncRemoveWhenPlayerFar(struct D2UnitStrc * pUnit);
+// ClientFn 0xc handler, slot 12 of gpObjectClientFunctionDispatchTable (called by ExecuteClientFunc). If the unit is not in mode NU, calls PlayActBossCinematic.
 // Provenance: 1.14d asm 004bdbf0.
-bool __fastcall OBJECT_ClientFn_PlayActBossCinematic(struct D2UnitStrc * pUnit);
-// ClientFn 0xd handler, slot 13 of gpObjectClientFunctionDispatchTable (called by OBJECT_ExecuteClientFunction). Rite of Passage (quest record 0x27): once the quest is started and flag 4 is clear, with the player within 25, stops the player's path and sends UNITMODE_ExecuteSkillAction(0x13, player, 2, guid), then sets mode ON.
+bool __fastcall ClientFuncPlayActBossCinematic(struct D2UnitStrc * pUnit);
+// ClientFn 0xd handler, slot 13 of gpObjectClientFunctionDispatchTable (called by ExecuteClientFunc). Rite of Passage (quest record 0x27): once the quest is started and flag 4 is clear, with the player within 25, stops the player's path and sends ExecuteSkillAction(0x13, player, 2, guid), then sets mode ON.
 // Provenance: 1.14d asm 004bdc10.
-bool __fastcall OBJECT_ClientFn_RiteOfPassageAncients(struct D2UnitStrc * pUnit);
-// ClientFn 0x8 handler, slot 8 of gpObjectClientFunctionDispatchTable (called by OBJECT_ExecuteClientFunction). If the unit is not in mode NU, calls PlayLevelUpCinematic.
+bool __fastcall ClientFuncRiteOfPassageAncients(struct D2UnitStrc * pUnit);
+// ClientFn 0x8 handler, slot 8 of gpObjectClientFunctionDispatchTable (called by ExecuteClientFunc). If the unit is not in mode NU, calls PlayLevelUpCinematic.
 // Provenance: 1.14d asm 004bdca0.
-bool __fastcall OBJECT_ClientFn_PlayLevelUpCinematic(struct D2UnitStrc * pUnit);
-// ClientFn 0xe handler, slot 14 of gpObjectClientFunctionDispatchTable (called by OBJECT_ExecuteClientFunction). Every 500 ms calls OBJECT_CheckAutoLight.
+bool __fastcall ClientFuncPlayLevelUpCinematic(struct D2UnitStrc * pUnit);
+// ClientFn 0xe handler, slot 14 of gpObjectClientFunctionDispatchTable (called by ExecuteClientFunc). Every 500 ms calls CheckAutoLight.
 // Provenance: 1.14d asm 004bdcc0.
-bool __fastcall OBJECT_ClientFn_AutoLightPulse(struct D2UnitStrc * pUnit);
-// ClientFn 0xf handler, slot 15 of gpObjectClientFunctionDispatchTable (called by OBJECT_ExecuteClientFunction). Every 500 ms adds overlay 0x48 to the object while it is in mode NU, removes it otherwise.
+bool __fastcall ClientFuncAutoLightPulse(struct D2UnitStrc * pUnit);
+// ClientFn 0xf handler, slot 15 of gpObjectClientFunctionDispatchTable (called by ExecuteClientFunc). Every 500 ms adds overlay 0x48 to the object while it is in mode NU, removes it otherwise.
 // Provenance: 1.14d asm 004bdcf0.
-bool __fastcall OBJECT_ClientFn_NeutralModeOverlay(struct D2UnitStrc * pUnit);
-bool __fastcall OBJECT_ClientFn_ZooKeeper(struct D2UnitStrc * pUnit);
-// ClientFn 0x10 handler, slot 16 of gpObjectClientFunctionDispatchTable (called by OBJECT_ExecuteClientFunction). In mode OP at frame Start[1]<<8, switches to mode ON at frame 0 (GFX_LoadUnitModeCof, InitAnimMode).
+bool __fastcall ClientFuncNeutralModeOverlay(struct D2UnitStrc * pUnit);
+bool __fastcall ClientFuncZooKeeper(struct D2UnitStrc * pUnit);
+// ClientFn 0x10 handler, slot 16 of gpObjectClientFunctionDispatchTable (called by ExecuteClientFunc). In mode OP at frame Start[1]<<8, switches to mode ON at frame 0 (LoadUnitModeCof, InitAnimMode).
 // Provenance: 1.14d asm 004bde00.
-bool __fastcall OBJECT_ClientFn_OperateToOpened(struct D2UnitStrc * pUnit);
-bool __fastcall OBJECT_ClientFn_Zoo(struct D2UnitStrc * pUnit);
+bool __fastcall ClientFuncOperateToOpened(struct D2UnitStrc * pUnit);
+bool __fastcall ClientFuncZoo(struct D2UnitStrc * pUnit);
 // Runs the object's client-side per-frame behaviour: looks up D2ObjectsTxt.ClientFn (+0x1b4) for the unit's class, halts if >= 0x13 (line 0x546), and for a non-zero value tail-calls gpObjectClientFunctionDispatchTable[ClientFn](pUnit), returning its result; ClientFn 0 returns TRUE.
 // Provenance: 1.14d asm 004bdf19-004bdf26 (MOV EAX,[EDX*4+0x7277f0]; MOV ECX,ESI; POP ESI; JMP EAX).
-bool __fastcall OBJECT_ExecuteClientFunction(struct D2UnitStrc * pUnit);
-void __fastcall WAYPOINT_HandleActivation(uint8_t * pMessage);
+bool __fastcall ExecuteClientFunc(struct D2UnitStrc * pUnit);
+void __fastcall WaypointHandleActivation(uint8_t * pMessage);
 // Returns the object unit's szOwnerName (D2UnitDataObjectStrc+0x28): the town-portal owner shown on hover when the roster has no name.
-char * __fastcall OBJECT_GetOwnerName(struct D2UnitStrc * pUnit);
+char * __fastcall GetOwnerName(struct D2UnitStrc * pUnit);
 void __fastcall SetObjectDataOwnerName(struct D2UnitStrc * pUnit, char * szOwnerName);
-void __fastcall OBJECT_UpdateAndExecuteClient(struct D2UnitStrc * pUnit);
-void __stdcall TEXT_InitializeMessageLog();
-void __stdcall TEXT_CleanupMessageLog();
+void __fastcall UpdateAndExecuteClient(struct D2UnitStrc * pUnit);
+void __stdcall TextInitMessageLog();
+void __stdcall TextFreeMessageLog();
 #endif // D2_MODULE_D2Client
 // 9 internal functions (defined in .cpp)
 

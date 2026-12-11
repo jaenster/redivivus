@@ -245,7 +245,7 @@ static int SKILLDESC_ApplyAiCurseDivisor(int nValue) {
 }
 
 static void __stdcall sApplyPassiveFireMasteryDamage(D2SkillsTxt * pSkillsTxt, int32_t * nMinElemDamage, int32_t * nMaxElemDamage) {
-    D2UnitStrc* pUnitEx = UNIT::Player::GetPlayerUnit_UI();
+    D2UnitStrc* pUnitEx = UNIT::Player::GetPlayerUnitUI();
     if (!(pSkillsTxt && pSkillsTxt->EType == ELEMENTAL_FIRE)) {
       return;
     }
@@ -264,7 +264,7 @@ static void __stdcall sApplyPassiveFireMasteryDamage(D2SkillsTxt * pSkillsTxt, i
 }
 
 static void __stdcall sApplyPassiveLightningMasteryDamage(D2SkillsTxt * pSkillsTxt, int32_t * nMinElemDamage, int32_t * nMaxElemDamage) {
-    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnit_UI();
+    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
     if (!(pSkillsTxt && pSkillsTxt->EType == ELEMENTAL_LIGHTNING)) {
       return;
     }
@@ -328,7 +328,7 @@ int32_t __stdcall GetAuraBonusDamage() {
     D2SkillsTxt* pDVar3;
     int nStateIdx;
     short int nAuraStat;
-    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnit_UI();
+    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
     if (!pUnit) {
       return 0;
     }
@@ -2575,7 +2575,7 @@ void __fastcall DrawSkillDmgFist(D2UnitStrc * pUnit, D2SkillStrc * pSkill, D2Ski
       return;
     }
 
-    if (GAME::Game::CLIENT_CheckExpansion()) {
+    if (GAME::Game::CheckExpansion()) {
       int nMinDmg = 0;
       int nMaxDmg = 0;
       int nColor = 0;
@@ -2799,7 +2799,7 @@ static void __stdcall sDescLineDAppendDuration(uint16_t * wszText, int32_t nMonS
     uint8_t bVar1 = GAME::Game::GetDificulity();
     uint32_t nDifficultyIdx = (uint32_t)bVar1;
     memset(&sMonStats, 0, sizeof(sMonStats));
-    BOOL BVar2 = D2Common::DATATBLS::MonsterTbls::CalcLevelScaledStats(nMonStatsId, GAME::Game::GAMEDATA_GetLadderOrGameType(), nDifficultyIdx, pMonStatsTxt->aLevel[nDifficultyIdx], 1, &sMonStats);
+    BOOL BVar2 = D2Common::DATATBLS::MonsterTbls::CalcLevelScaledStats(nMonStatsId, GAME::Game::GetLadderOrGameType(), nDifficultyIdx, pMonStatsTxt->aLevel[nDifficultyIdx], 1, &sMonStats);
     if (!BVar2) {
       return;
     }
@@ -3212,7 +3212,7 @@ static BOOL __stdcall sDescLineSkillElemCalc(D2UnitStrc * pUnit, uint16_t * pOut
 
     D2MonStatsInitStrc sMonStats;
     memset(&sMonStats, 0, sizeof(sMonStats));
-    D2Common::DATATBLS::MonsterTbls::CalcLevelScaledStats((int)pSkillsTxt->summon, GAME::Game::GAMEDATA_GetLadderOrGameType(), GAME::Game::GetDificulity(), pMonStatsTxt->aLevel[GAME::Game::GetDificulity()], 8, &sMonStats);
+    D2Common::DATATBLS::MonsterTbls::CalcLevelScaledStats((int)pSkillsTxt->summon, GAME::Game::GetLadderOrGameType(), GAME::Game::GetDificulity(), pMonStatsTxt->aLevel[GAME::Game::GetDificulity()], 8, &sMonStats);
     int nMin = sMonStats.nA1MinD;
     int nMax = sMonStats.nA1MaxD;
     int nPercent = 0;
@@ -3251,7 +3251,7 @@ BOOL __stdcall DescLineFormatMonster(uint16_t * wszText, D2SkillsTxt * pSkillsTx
     int nDifficulty = GAME::Game::GetDificulity();
     memset(&sMonStats, 0, sizeof(sMonStats));
     int nMonsterId = D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize <= 0x124 ? -1 : 0x124;
-    D2Common::DATATBLS::MonsterTbls::CalcLevelScaledStats(nMonsterId, GAME::Game::GAMEDATA_GetLadderOrGameType(), nDifficulty, pMonStatsTxt->aLevel[nDifficulty], 8, &sMonStats);
+    D2Common::DATATBLS::MonsterTbls::CalcLevelScaledStats(nMonsterId, GAME::Game::GetLadderOrGameType(), nDifficulty, pMonStatsTxt->aLevel[nDifficulty], 8, &sMonStats);
     int nMin = sMonStats.nA1MinD + nSkillLevel;
     int nMax = sMonStats.nA1MaxD + nMaxDmgBonus;
     sDamgeTypeToText(wszText, nMin, 0, nMax, pSkillsTxt->EType);
@@ -3290,7 +3290,7 @@ static BOOL __stdcall DescLineSkillSynergies(D2UnitStrc * pUnit, uint16_t * wszT
 
     D2MonStatsInitStrc sMonStats;
     memset(&sMonStats, 0, sizeof(sMonStats));
-    D2Common::DATATBLS::MonsterTbls::CalcLevelScaledStats(pSkillsTxt->summon, GAME::Game::GAMEDATA_GetLadderOrGameType(), GAME::Game::GetDificulity(), pMonStatsTxt->aLevel[GAME::Game::GetDificulity()], 8, &sMonStats);
+    D2Common::DATATBLS::MonsterTbls::CalcLevelScaledStats(pSkillsTxt->summon, GAME::Game::GetLadderOrGameType(), GAME::Game::GetDificulity(), pMonStatsTxt->aLevel[GAME::Game::GetDificulity()], 8, &sMonStats);
     int nMinDamage = sMonStats.nA1MinD;
     int nMaxDamage = sMonStats.nA1MaxD;
     int nPercent = 0;
@@ -3406,7 +3406,7 @@ void __fastcall DrawSkillInfo(D2UnitStrc * pPlayerUnit, D2SkillStrc * pActiveSki
     ui::DrawTextCentered(gaSkillDescLayoutPositions[nIndex].nLeft + Inv::gnPanelOffsetX, Inv::ScreenSizeY + Inv::gnPanelOffsetY + gaSkillDescLayoutPositions[nIndex].nY - 480, gaSkillDescLayoutPositions[nIndex].nRight + Inv::gnPanelOffsetX, wszSkillName, 0);
     int bShowDamage = 0;
     int bShowAttack = 0;
-    switch (UNIT::PlrSkills::PLRSKILLS_CanUseSkillCheck(pPlayerUnit, pActiveSkill)) {
+    switch (UNIT::PlrSkills::CanUseSkillCheck(pPlayerUnit, pActiveSkill)) {
       case 0:
       case 1:
       case 6:
@@ -3624,7 +3624,7 @@ static int __stdcall sDescLineEPerLevelBonus(D2UnitStrc * pUnit, uint16_t * wszT
 
 // Returns TRUE on both paths (004ede44 LEA EAX,[EBX+1] with EBX=0; 004ede87 MOV EAX,1); its one caller ProcessDescLine discards it.
 static BOOL __stdcall sDescLineDamageMinMax(uint16_t * wszText, int32_t nSkillId, D2SkillsTxt * pSkillsTxt, D2UnitStrc * pUnit, int32_t nSkillLevel) {
-    if (GAME::Game::CLIENT_CheckExpansion()) {
+    if (GAME::Game::CheckExpansion()) {
       sDescLineBSignedFormat(wszText, pSkillsTxt, pUnit, nSkillId, nSkillLevel);
       sDescLineAAppendDamageType(pUnit, nSkillId, nSkillLevel, wszText, pSkillsTxt, 0);
       sDescLineElemDamage(pUnit, wszText, nSkillId, 0, nSkillLevel, 0);

@@ -286,9 +286,9 @@ namespace D2Client::GAME::Draw {
 // Floor draw pass entry point. Delegates to DrawFloorByViewAndFloor with the module-global
 // D2DrawFloorStrc scratch state.
 // 1.14d mac: 0005f4ae
-void __fastcall dFloorDraw(D2GameViewStrc * pGameView) {
+void __fastcall DFloorDraw(D2GameViewStrc * pGameView) {
     // Static local variables (originally global data)
-    static D2DrawFloorStrc D2DrawFloorStrc_007c8a28 = {}; D2_STATIC_GUARD(D2DrawFloorStrc_007c8a28, "D2Client::GAME::Draw::dFloorDraw::D2DrawFloorStrc_007c8a28");
+    static D2DrawFloorStrc D2DrawFloorStrc_007c8a28 = {}; D2_STATIC_GUARD(D2DrawFloorStrc_007c8a28, "D2Client::GAME::Draw::DFloorDraw::D2DrawFloorStrc_007c8a28");
 
     DrawFloorByViewAndFloor(&D2DrawFloorStrc_007c8a28, pGameView);
 }
@@ -302,12 +302,12 @@ void __fastcall dFloorDraw(D2GameViewStrc * pGameView) {
 // @wasnamed DRAW_UpdateLightFromEnvironment
 // Per-frame refresh of the global wall/tile light colour and intensity from the current act, overridden by the player's room when the room carries its own colour.
 // 1.14d mac: 00062a1c
-void __stdcall dInitWallDraw() {
+void __stdcall DInitWallDraw() {
     // Static local variables (originally global data)
-    static uint8_t gLightBlue; D2_STATIC_GUARD_BSS(gLightBlue, "D2Client::GAME::Draw::dInitWallDraw::gLightBlue");
-    static uint8_t gLightGreen; D2_STATIC_GUARD_BSS(gLightGreen, "D2Client::GAME::Draw::dInitWallDraw::gLightGreen");
-    static uint8_t gLightIntensity; D2_STATIC_GUARD_BSS(gLightIntensity, "D2Client::GAME::Draw::dInitWallDraw::gLightIntensity");
-    static uint8_t gLightRed; D2_STATIC_GUARD_BSS(gLightRed, "D2Client::GAME::Draw::dInitWallDraw::gLightRed");
+    static uint8_t gLightBlue; D2_STATIC_GUARD_BSS(gLightBlue, "D2Client::GAME::Draw::DInitWallDraw::gLightBlue");
+    static uint8_t gLightGreen; D2_STATIC_GUARD_BSS(gLightGreen, "D2Client::GAME::Draw::DInitWallDraw::gLightGreen");
+    static uint8_t gLightIntensity; D2_STATIC_GUARD_BSS(gLightIntensity, "D2Client::GAME::Draw::DInitWallDraw::gLightIntensity");
+    static uint8_t gLightRed; D2_STATIC_GUARD_BSS(gLightRed, "D2Client::GAME::Draw::DInitWallDraw::gLightRed");
 
     char nRoomRed;
     char nRoomGreen;
@@ -316,7 +316,7 @@ void __stdcall dInitWallDraw() {
     D2Common::Environment::DrlgEnvGetLightColorFromAct(Game::sgpDrlgAct, &gLightRed, &gLightGreen, &gLightBlue);
     int32_t nIntensity = D2Common::Environment::DrlgEnvGetIntensityFromAct(Game::sgpDrlgAct);
     gLightIntensity = (uint8_t)nIntensity;
-    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnit_UI();
+    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
     if (!pUnit) {
       return;
     }
@@ -337,7 +337,7 @@ void __stdcall dInitWallDraw() {
     gLightBlue = nRoomBlue;
 }
 
-static int32_t * __stdcall DRAW_GetIntensityTableForMode(int * pnTableMode, int32_t bPerspective, int * pnIntensityMode) {
+static int32_t * __stdcall sGetIntensityTableForMode(int * pnTableMode, int32_t bPerspective, int * pnIntensityMode) {
     *pnTableMode = gnIntensityTableModes[*pnIntensityMode];
     if (bPerspective) {
       return aIntensityTable_Mode1 + *pnIntensityMode * 0xc;
@@ -346,10 +346,10 @@ static int32_t * __stdcall DRAW_GetIntensityTableForMode(int * pnTableMode, int3
     return aIntensityTable_Mode0 + *pnIntensityMode * 0xc;
 }
 
-static void * keep_004dedb0 = (0 ? (DRAW_GetIntensityTableForMode(*(int * *)0, *(int32_t *)0, *(int * *)0), (void *)0) : (void *)0);
+static void * keep_004dedb0 = (0 ? (sGetIntensityTableForMode(*(int * *)0, *(int32_t *)0, *(int * *)0), (void *)0) : (void *)0);
 
-// codegen-chosen: a forced-inline twin of DRAW_GetIntensityTableForMode, which the original expands
-// into WALL2_DrawUnderFloorTiles alone
+// codegen-chosen: a forced-inline twin of sGetIntensityTableForMode, which the original expands
+// into sWall2DrawUnderFloorTiles alone
 static __forceinline int32_t * DRAW_GetIntensityTableForModeInline(int * pnTableMode, int32_t bPerspective, int * pnIntensityMode) {
     *pnTableMode = gnIntensityTableModes[*pnIntensityMode];
     if (bPerspective) {
@@ -359,8 +359,8 @@ static __forceinline int32_t * DRAW_GetIntensityTableForModeInline(int * pnTable
     return aIntensityTable_Mode0 + *pnIntensityMode * 0xc;
 }
 
-// Client-side render pass: iterates the under-floor wall-tile node list in a Wall2 cell, expires fade transitions whose timer has elapsed, then draws each visible tile (flag mask 0x1c000 set, 0x408 clear) via DrawWallTile or DrawTransWallTile depending on alpha. Samples DRAW_CoordIsInCoord for per-light RGBA values and fills a local D2GfxLightStrc array. Accounts for perspective vs. isometric screen-coordinate calculation.
-static void __stdcall WALL2_DrawUnderFloorTiles(D2GameViewStrc * pViewData, D2Wall2CellStrc * pWall2Cell) {
+// Client-side render pass: iterates the under-floor wall-tile node list in a Wall2 cell, expires fade transitions whose timer has elapsed, then draws each visible tile (flag mask 0x1c000 set, 0x408 clear) via DrawWallTile or DrawTransWallTile depending on alpha. Samples DrawCoordIsInCoord for per-light RGBA values and fills a local D2GfxLightStrc array. Accounts for perspective vs. isometric screen-coordinate calculation.
+static void __stdcall sWall2DrawUnderFloorTiles(D2GameViewStrc * pViewData, D2Wall2CellStrc * pWall2Cell) {
     if (!pWall2Cell->pUnderFloorList) {
       return;
     }
@@ -390,7 +390,7 @@ static void __stdcall WALL2_DrawUnderFloorTiles(D2GameViewStrc * pViewData, D2Wa
         uint8_t nRed;
         uint8_t nGreen;
         uint8_t nBlue;
-        View::DRAW_CoordIsInCoord(pEntry->nX + 8 * pOffsets[i * 2], pEntry->nY + 8 * pOffsets[i * 2 + 1], &nIntensity, &nRed, &nGreen, &nBlue);
+        View::DrawCoordIsInCoord(pEntry->nX + 8 * pOffsets[i * 2], pEntry->nY + 8 * pOffsets[i * 2 + 1], &nIntensity, &nRed, &nGreen, &nBlue);
         nIntensity = nIntensity > 0 ? nIntensity : 0;
         tLights.aColor[i] = (nBlue << 24) | (nGreen << 16) | (nRed << 8) | nIntensity;
       }
@@ -418,7 +418,7 @@ static void __stdcall WALL2_DrawUnderFloorTiles(D2GameViewStrc * pViewData, D2Wa
 }
 
 // 1.14d mac: 00062b96
-D2_INLINE void __stdcall WALL2_DrawWallTilesWithAlpha(D2Wall2CellStrc * pWall2Cell, uint32_t eRenderPass, D2GameViewStrc * pCameraView) {
+D2_INLINE void __stdcall Wall2DrawWallTilesWithAlpha(D2Wall2CellStrc * pWall2Cell, uint32_t eRenderPass, D2GameViewStrc * pCameraView) {
     const int nBorderType = UI::Path::DrawGetTypeOfBorder();
     const int bPerspective = D2gfx::D2GFX::IsPerspectiveActive();
     const int nEngine = Rendering::GetCurrentEngine();
@@ -479,7 +479,7 @@ D2_INLINE void __stdcall WALL2_DrawWallTilesWithAlpha(D2Wall2CellStrc * pWall2Ce
         uint8_t nRed;
         uint8_t nGreen;
         uint8_t nBlue;
-        View::DRAW_CoordIsInCoord(pEntry->nX + 8 * pOffsets[i * 2], pEntry->nY + 8 * pOffsets[i * 2 + 1], &nIntensity, &nRed, &nGreen, &nBlue);
+        View::DrawCoordIsInCoord(pEntry->nX + 8 * pOffsets[i * 2], pEntry->nY + 8 * pOffsets[i * 2 + 1], &nIntensity, &nRed, &nGreen, &nBlue);
         nIntensity = nIntensity > 0 ? nIntensity : 0;
         tLights.aColor[i] = (nBlue << 24) | (nGreen << 16) | (nRed << 8) | nIntensity;
       }
@@ -506,8 +506,8 @@ D2_INLINE void __stdcall WALL2_DrawWallTilesWithAlpha(D2Wall2CellStrc * pWall2Ce
     }
 }
 
-// Per-frame world renderer for one game view: walks the Wall2 cell grid (nWall2GridDim^2 cells). For each cell it draws the wall-tile list, advancing each tile's fade animation (nCurrentAlpha interpolated between nAlphaStart/nAlphaEnd until nFadeEndTime, with the 3D-engine path), gathering per-tile light samples (DRAW_CoordIsInCoord into a D2GfxLightStrc[8]), computing screen coords (perspective vs ortho via the view center), and blitting via DrawWallTile or DrawTransWallTile depending on alpha. It then walks the cell's unit list and renders each unit through DRAW_WORLD_Unit with its sampled light color. Pure client draw; mutates only per-tile draw/state flags and alpha.
-void __fastcall dWallPass(D2GameViewStrc * pGameView) {
+// Per-frame world renderer for one game view: walks the Wall2 cell grid (nWall2GridDim^2 cells). For each cell it draws the wall-tile list, advancing each tile's fade animation (nCurrentAlpha interpolated between nAlphaStart/nAlphaEnd until nFadeEndTime, with the 3D-engine path), gathering per-tile light samples (DrawCoordIsInCoord into a D2GfxLightStrc[8]), computing screen coords (perspective vs ortho via the view center), and blitting via DrawWallTile or DrawTransWallTile depending on alpha. It then walks the cell's unit list and renders each unit through DrawWorldUnit with its sampled light color. Pure client draw; mutates only per-tile draw/state flags and alpha.
+void __fastcall DWallPass(D2GameViewStrc * pGameView) {
     uint8_t byIntensity;
     uint8_t byRed;
     uint8_t byGreen;
@@ -524,25 +524,25 @@ void __fastcall dWallPass(D2GameViewStrc * pGameView) {
     do {
       nGridCount--;
       if (pWall2Entry->pWallList) {
-        WALL2_DrawWallTilesWithAlpha(pWall2Entry, 0, pGameView);
+        Wall2DrawWallTilesWithAlpha(pWall2Entry, 0, pGameView);
       }
 
       for (pUnitNode = pWall2Entry->pUnitBelowList; pUnitNode; pUnitNode = pUnitNode->pNext) {
-        View::DRAW_CoordIsInCoord(pUnitNode->nX, pUnitNode->nY, &byIntensity, &byRed, &byGreen, &byBlue);
-        Wall2::DRAW_WORLD_Unit((D2UnitStrc*)pUnitNode->pData, (uint32_t)((uint32_t)((uint32_t)((uint16_t)(uint8_t)byBlue << 8 | (uint16_t)(uint8_t)byGreen) << 8 | (uint32_t)(uint8_t)byRed) << 8 | (uint32_t)(uint8_t)byIntensity), 0);
+        View::DrawCoordIsInCoord(pUnitNode->nX, pUnitNode->nY, &byIntensity, &byRed, &byGreen, &byBlue);
+        Wall2::DrawWorldUnit((D2UnitStrc*)pUnitNode->pData, (uint32_t)((uint32_t)((uint32_t)((uint16_t)(uint8_t)byBlue << 8 | (uint16_t)(uint8_t)byGreen) << 8 | (uint32_t)(uint8_t)byRed) << 8 | (uint32_t)(uint8_t)byIntensity), 0);
       }
 
       pWall2Entry++;
     } while (nGridCount);
 }
 
-void __fastcall DRAW_WORLD_UnderFloor(D2GameViewStrc * pGameView) {
+void __fastcall UnderFloor(D2GameViewStrc * pGameView) {
     int nGridCount = pGameView->sWall2.nWall2GridDim;
     D2Wall2CellStrc* pWall2Entry = pGameView->sWall2.pWall2;
     nGridCount *= nGridCount;
     while (nGridCount) {
       nGridCount--;
-      WALL2_DrawUnderFloorTiles(pGameView, pWall2Entry);
+      sWall2DrawUnderFloorTiles(pGameView, pWall2Entry);
       pWall2Entry++;
     }
 }
@@ -564,12 +564,12 @@ static inline void DRAW_DrawShadowNode(D2GameViewStrc * pGameView, D2Wall2DrawEn
 }
 
 // Differs from its sibling dWallPass in: node list taken from cell+0x10 (dWallPass uses the third slot); the (*node & 3) == 0 test selecting
-// between light-sample -> DRAW_WORLD_Unit and the shadow-tile branch; and the trailing alpha wall-tile
+// between light-sample -> DrawWorldUnit and the shadow-tile branch; and the trailing alpha wall-tile
 // call made with render pass constant 1 (dWallPass passes 0), guarded on the same cell slot. Cell
 // stride 0x24; grid loop is nWall2GridDim^2. In ViewDraw2 it is the call guarded by view flag bit 8.
 // @wasnamed DRAW_WORLD_Shadows
-// Iterates every Wall2 grid cell and renders all shadow-list nodes for that cell. For each node: if flags==0, samples lighting via DRAW_CoordIsInCoord and calls DRAW_WORLD_Unit; if flag bit 1 set, calls DrawUnitShadows; if flag bit 0 set and not perspective, calls DrawShadowTile with view-relative coords; if perspective, calls DrawShadowTile with raw node coords. After shadows, draws any alpha wall tiles for the cell.
-void __fastcall dShadowPass(D2GameViewStrc * pGameView) {
+// Iterates every Wall2 grid cell and renders all shadow-list nodes for that cell. For each node: if flags==0, samples lighting via DrawCoordIsInCoord and calls DrawWorldUnit; if flag bit 1 set, calls DrawUnitShadows; if flag bit 0 set and not perspective, calls DrawShadowTile with view-relative coords; if perspective, calls DrawShadowTile with raw node coords. After shadows, draws any alpha wall tiles for the cell.
+void __fastcall DShadowPass(D2GameViewStrc * pGameView) {
     uint32_t nScreenPanels;
     D2Wall2CellStrc* pWall2Entry;
     uint8_t byIntensity;
@@ -585,15 +585,15 @@ void __fastcall dShadowPass(D2GameViewStrc * pGameView) {
       nGridCount--;
       for (pShadowNode = pWall2Entry->pShadowPassList; pShadowNode; pShadowNode = pShadowNode->pNext) {
         if (!(pShadowNode->dwType & 3)) {
-          View::DRAW_CoordIsInCoord(pShadowNode->nX, pShadowNode->nY, &byIntensity, &byRed, &byGreen, &byBlue);
-          Wall2::DRAW_WORLD_Unit((D2UnitStrc*)pShadowNode->pData, (uint32_t)((uint32_t)((uint32_t)((uint32_t)(uint16_t)((uint16_t)(uint8_t)byBlue << 8 | (uint16_t)(uint8_t)byGreen) << 8 | (uint32_t)(uint8_t)byRed) & 0xffffffu) << 8 | (uint32_t)(uint8_t)byIntensity), 0);
+          View::DrawCoordIsInCoord(pShadowNode->nX, pShadowNode->nY, &byIntensity, &byRed, &byGreen, &byBlue);
+          Wall2::DrawWorldUnit((D2UnitStrc*)pShadowNode->pData, (uint32_t)((uint32_t)((uint32_t)((uint32_t)(uint16_t)((uint16_t)(uint8_t)byBlue << 8 | (uint16_t)(uint8_t)byGreen) << 8 | (uint32_t)(uint8_t)byRed) & 0xffffffu) << 8 | (uint32_t)(uint8_t)byIntensity), 0);
         } else {
           DRAW_DrawShadowNode(pGameView, pShadowNode, nScreenPanels);
         }
       }
 
       if (pWall2Entry->pWallList) {
-        WALL2_DrawWallTilesWithAlpha(pWall2Entry, 1, pGameView);
+        Wall2DrawWallTilesWithAlpha(pWall2Entry, 1, pGameView);
       }
 
       pWall2Entry++;

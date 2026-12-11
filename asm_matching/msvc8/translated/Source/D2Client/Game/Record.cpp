@@ -219,7 +219,7 @@ void __stdcall FreeGameRecord() {
 }
 
 // 1.14d mac: 0007470b
-void __fastcall GAME_ReplayRecordedWindowMessage(D2GameRecordEntryStrc * pIndex) {
+void __fastcall ReplayRecordedWindowMessage(D2GameRecordEntryStrc * pIndex) {
     // Frame slots -12..-4 are ONE object: &nOutResult1 is passed out and the callee reaches the rest by byte offset.
     // Separate locals let the compiler reorder them, so the run is one struct.
     struct __frame0_t {
@@ -242,7 +242,7 @@ void __fastcall GAME_ReplayRecordedWindowMessage(D2GameRecordEntryStrc * pIndex)
 }
 
 // 1.14d mac: 0007478d
-void __stdcall SetupRecording() {
+void __stdcall InitRecording() {
     if (NotRecording) {
       NotRecording = 0;
       return;
@@ -259,7 +259,7 @@ BOOL __stdcall IsNotRecording() {
 }
 
 // 1.14d mac: 00074993
-void __stdcall CallCloseRecordingFunction(LPCSTR szFile, int nLine, LPCSTR szExpression) {
+void __stdcall CallCloseRecordingFunc(LPCSTR szFile, int nLine, LPCSTR szExpression) {
     SaveGameRecordToFile();
     if (!CleanUpFn) {
       return;
@@ -269,16 +269,16 @@ void __stdcall CallCloseRecordingFunction(LPCSTR szFile, int nLine, LPCSTR szExp
 }
 
 // 1.14d mac: 000749b7
-void __stdcall SetCleanupFunction() {
+void __stdcall SetCleanupFunc() {
     SettedUp = 1;
-    CleanUpFn = D2Hell::RegisterExitFunction(CallCloseRecordingFunction);
+    CleanUpFn = D2Hell::RegisterExitFunction(CallCloseRecordingFunc);
 }
 
-BOOL __stdcall RECORD_GetSettedUp() {
+BOOL __stdcall GetSettedUp() {
     return SettedUp;
 }
 
-void __stdcall RECORD_SetPlaybackActive() {
+void __stdcall SetPlaybackActive() {
     gbIsPlaybackActive = 1;
 }
 
@@ -301,7 +301,7 @@ void __stdcall StopRecordingSetFlags() {
     NotRecording = 1;
 }
 
-// Playback driver called each game step. While IsPlaybackActive and the record list is valid, it reads the current entry index (GetEntryIndex), replays all pending D2GameRecordEntryStrc entries whose nGameIndex <= current index via GAME_ReplayRecordedWindowMessage, advances the read cursor, and chains to the next block in the linked list when a block is exhausted. Stops playback when all recorded entries have been consumed.
+// Playback driver called each game step. While IsPlaybackActive and the record list is valid, it reads the current entry index (GetEntryIndex), replays all pending D2GameRecordEntryStrc entries whose nGameIndex <= current index via ReplayRecordedWindowMessage, advances the read cursor, and chains to the next block in the linked list when a block is exhausted. Stops playback when all recorded entries have been consumed.
 void __stdcall RecordCurrentStep() {
     D2GameRecordStrc* pBlock;
     if (!(gbIsPlaybackActive && gpCurrentGameRecord)) {
@@ -329,7 +329,7 @@ void __stdcall RecordCurrentStep() {
     }
 
     while (true) {
-      GAME_ReplayRecordedWindowMessage(pEntry);
+      ReplayRecordedWindowMessage(pEntry);
       pBlock = gpCurrentGameRecord;
       gpCurrentGameRecord->nPlaybackIndex++;
       if (!pBlock->pNext && pBlock->nEntrySize == pBlock->nPlaybackIndex) {

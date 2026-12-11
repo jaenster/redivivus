@@ -205,7 +205,7 @@ static int UNIT_CenterYCoordsDiv5 = 0; D2_STATIC_GUARD(UNIT_CenterYCoordsDiv5, "
 namespace D2Client { namespace GAME { namespace Wall2 {
 
 // 1.14d mac: 00126df8
-void __fastcall WALL2_InitUnitGfx(D2UnitStrc * pUnit) {
+void __fastcall InitUnitGfx(D2UnitStrc * pUnit) {
     int32_t nLine;
     D2GfxInfoStrc* pGfxInfo = Engine::Gfx::AllocGfxInfo();
     pUnit->pGfxInfo = pGfxInfo;
@@ -217,10 +217,10 @@ void __fastcall WALL2_InitUnitGfx(D2UnitStrc * pUnit) {
         case UNIT_PLAYER:
 
         case UNIT_OBJECT:
-          Engine::Gfx::GFX_LoadUnitModeCof(pUnit, 0);
+          Engine::Gfx::LoadUnitModeCof(pUnit, 0);
         return;
         case UNIT_MONSTER:
-          Engine::Gfx::GFX_LoadUnitModeCof(pUnit, 1);
+          Engine::Gfx::LoadUnitModeCof(pUnit, 1);
         return;
         case UNIT_MISSILE:
 
@@ -236,7 +236,7 @@ void __fastcall WALL2_InitUnitGfx(D2UnitStrc * pUnit) {
 }
 
 // Debug visualisation: draws a screen-space diamond (4 lines, colour 0xFF blue) centred on pUnit's last-click screen coordinates, then renders a small solid rectangle at the unit's current world target position. Converts map coordinates to screen via CoordsMapToScreen and adjusts by world offsets. Halts with an internal error if pUnit is null.
-void __fastcall WALL2_DrawDebugUnitDiamond(D2UnitStrc * pUnit) {
+void __fastcall DrawDebugUnitDiamond(D2UnitStrc * pUnit) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x61);
       exit(-1);
@@ -254,8 +254,8 @@ void __fastcall WALL2_DrawDebugUnitDiamond(D2UnitStrc * pUnit) {
     D2gfx::D2GFX::DrawSolidRectEx(nBoxX, nBoxY, nBoxX + 4, nBoxY + 4, 0xff, DRAW_SOLID);
 }
 
-// Client-side LOS check for world rendering. pOtherUnit arrives in ESI: its only caller, DRAW_WORLD_Unit at 004dc7b0, takes the unit in ECX and moves it to ESI at 004dc7c0, so Ghidra modelled it as a local and the reconstruction read it uninitialised.
-static uint32_t __stdcall DRAW_WORLD_IsUnitInLineOfSight(D2UnitStrc * pOtherUnit) {
+// Client-side LOS check for world rendering. pOtherUnit arrives in ESI: its only caller, DrawWorldUnit at 004dc7b0, takes the unit in ECX and moves it to ESI at 004dc7c0, so Ghidra modelled it as a local and the reconstruction read it uninitialised.
+static uint32_t __stdcall DrawWorldIsUnitInLineOfSight(D2UnitStrc * pOtherUnit) {
     D2UnitStrc* pUnit;
     eD2LevelId eLevel;
     int32_t nLOSDraw;
@@ -263,7 +263,7 @@ static uint32_t __stdcall DRAW_WORLD_IsUnitInLineOfSight(D2UnitStrc * pOtherUnit
     if (pOtherUnit) {
       switch (UnitGetType(pOtherUnit)) {
         case UNIT_PLAYER:
-          pUnit = UNIT::Player::GetPlayerUnit_Net();
+          pUnit = UNIT::Player::UnitGetControlUnit();
         if (pUnit == pOtherUnit || pOtherUnit->eAnimMode.ePlayerMode == Death || pOtherUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Dead) {
           pOtherUnit->eUnitFlagsEx |= UNITFLAGEX_ISINLOS;
           return 1;
@@ -283,7 +283,7 @@ static uint32_t __stdcall DRAW_WORLD_IsUnitInLineOfSight(D2UnitStrc * pOtherUnit
         case UNIT_MISSILE:
 
         case UNIT_ITEM:
-          pUnit = UNIT::Player::GetPlayerUnit_Net();
+          pUnit = UNIT::Player::UnitGetControlUnit();
         break;
       }
 
@@ -320,9 +320,9 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_18(D2UnitStrc * p
     return p->eUnitFlagsEx >> 18 & 1;
 }
 
-// Client-side world-render entry for a single unit. Performs visibility culling first: skips drawing if the no-draw flag is set, a dead player whose body has no playerbody state, or a player/merc with attached/invis state; honors perspective bounds and a line-of-sight check. Computes screen X/Y (perspective-scaled with world offsets, or target X/Y otherwise) then dispatches by unit type to the gfx draw routine DRAW_WORLD_Unit_1: players run the whip/leap skill-trail pre/post hooks; monsters pass an IsMonsterGhostly palette-shift flag and run charge-trail hooks; missiles apply the MissilesTxt x/y/z offsets. On a successful draw sets UNITFLAG_AUTOMAP on the unit. Restores the default perspective factor on exit when perspective was active.
+// Client-side world-render entry for a single unit. Performs visibility culling first: skips drawing if the no-draw flag is set, a dead player whose body has no playerbody state, or a player/merc with attached/invis state; honors perspective bounds and a line-of-sight check. Computes screen X/Y (perspective-scaled with world offsets, or target X/Y otherwise) then dispatches by unit type to the gfx draw routine DrawWorldUnit1: players run the whip/leap skill-trail pre/post hooks; monsters pass an IsMonsterGhostly palette-shift flag and run charge-trail hooks; missiles apply the MissilesTxt x/y/z offsets. On a successful draw sets UNITFLAG_AUTOMAP on the unit. Restores the default perspective factor on exit when perspective was active.
 // 1.14d mac: 00126ea2
-void __fastcall DRAW_WORLD_Unit(D2UnitStrc * pUnit, uint32_t nGamma, uint32_t bForce) {
+void __fastcall DrawWorldUnit(D2UnitStrc * pUnit, uint32_t nGamma, uint32_t bForce) {
     int nY;
     int nScaledY;
     int nX;
@@ -350,7 +350,7 @@ void __fastcall DRAW_WORLD_Unit(D2UnitStrc * pUnit, uint32_t nGamma, uint32_t bF
       return;
     }
 
-    if (!DRAW_WORLD_IsUnitInLineOfSight(pUnit)) {
+    if (!DrawWorldIsUnitInLineOfSight(pUnit)) {
       return;
     }
 
@@ -377,34 +377,34 @@ void __fastcall DRAW_WORLD_Unit(D2UnitStrc * pUnit, uint32_t nGamma, uint32_t bF
     BOOL bGhostly = 0;
     switch (eUnitType) {
       case UNIT_PLAYER:
-        UNIT::PlrSkills::PLRSKILLS_CheckSkillWhipAndLeap(pUnit, nGamma);
-        if (Engine::Gfx::DRAW_WORLD_Unit_1(pUnit, nGamma, nX, nScaledY, 0, 1) && pUnit) {
+        UNIT::PlrSkills::CheckSkillWhipAndLeap(pUnit, nGamma);
+        if (Engine::Gfx::DrawWorldUnit1(pUnit, nGamma, nX, nScaledY, 0, 1) && pUnit) {
           pUnit->eUnitFlags |= UNITFLAG_AUTOMAP;
         }
-        UNIT::PlrSkills::PLRSKILLS_DrawSkillTrail_Secondary(pUnit, nGamma);
+        UNIT::PlrSkills::DrawSkillTrailSecondary(pUnit, nGamma);
         break;
       case UNIT_MONSTER:
         if (UNIT::Monster::IsMonsterGhostly(pUnit)) {
           bGhostly = 1;
         }
-        UNIT::PlrSkills::PLRSKILLS_DrawChargeTrailIfPrimary(pUnit, nGamma);
-        if (Engine::Gfx::DRAW_WORLD_Unit_1(pUnit, nGamma, nX, nScaledY, bGhostly, 1) && pUnit) {
+        UNIT::PlrSkills::DrawChargeTrailIfPrimary(pUnit, nGamma);
+        if (Engine::Gfx::DrawWorldUnit1(pUnit, nGamma, nX, nScaledY, bGhostly, 1) && pUnit) {
           pUnit->eUnitFlags |= UNITFLAG_AUTOMAP;
         }
-        UNIT::PlrSkills::PLRSKILLS_DrawChargeTrailIfSecondary(pUnit, nGamma);
+        UNIT::PlrSkills::DrawChargeTrailIfSecondary(pUnit, nGamma);
         break;
       case UNIT_MISSILE: {
         D2MissilesTxt* pMissilesTxt = D2Common::DATATBLS::MissileTbls::GetMissleById(D2Common::Units::GetClassIdInline(pUnit));
         if (!pMissilesTxt) {
           break;
         }
-        if (Engine::Gfx::DRAW_WORLD_Unit_1(pUnit, nGamma, nX + pMissilesTxt->xoffset, nY + pMissilesTxt->yoffset + pMissilesTxt->zoffset, 0, 1) && pUnit) {
+        if (Engine::Gfx::DrawWorldUnit1(pUnit, nGamma, nX + pMissilesTxt->xoffset, nY + pMissilesTxt->yoffset + pMissilesTxt->zoffset, 0, 1) && pUnit) {
           pUnit->eUnitFlags |= UNITFLAG_AUTOMAP;
         }
         break;
       }
       default:
-        if (Engine::Gfx::DRAW_WORLD_Unit_1(pUnit, nGamma, nX, nY, bGhostly, 1) && pUnit) {
+        if (Engine::Gfx::DrawWorldUnit1(pUnit, nGamma, nX, nY, bGhostly, 1) && pUnit) {
           pUnit->eUnitFlags |= UNITFLAG_AUTOMAP;
         }
         break;
@@ -416,7 +416,7 @@ void __fastcall DRAW_WORLD_Unit(D2UnitStrc * pUnit, uint32_t nGamma, uint32_t bF
 }
 
 // 1.14d mac: 00097339
-void __stdcall WALL2_ResetAmbientSound() {
+void __stdcall ResetAmbientSound() {
     if (ClientModeInGame::D2IniData_client->bNOSOUND) {
       return;
     }
@@ -428,18 +428,18 @@ void __stdcall WALL2_ResetAmbientSound() {
     gdwAmbientMusicChangeTime = 0;
     gbSoundSequenceActive = 0;
     geLastAmbientMusicLevelId = 0;
-    int* pSoundHdrGlobal2 = D2Client::Sound::SoundHdr::SOUNDHDR_GetGlobal2();
+    int* pSoundHdrGlobal2 = D2Client::Sound::SoundHdr::GetGlobal2();
     if (!pSoundHdrGlobal2) {
       return;
     }
 
-    memset(pSoundHdrGlobal2, 0, (1 - D2Client::Sound::SoundHdr::SOUNDHDR_GetGlobal0() + D2Client::Sound::SoundHdr::SOUNDHDR_GetGlobal1()) * sizeof(*pSoundHdrGlobal2));
+    memset(pSoundHdrGlobal2, 0, (1 - D2Client::Sound::SoundHdr::GetGlobal0() + D2Client::Sound::SoundHdr::GetGlobal1()) * sizeof(*pSoundHdrGlobal2));
 }
 
-// Per-frame ambient/level music driver (called with the current GetTickCount). Resolves the current level's SoundEnviron line (via SoundHdr GetSoundEnv) to a Song id, gated by the global song-id range; tracks level changes (gdwAmbientMusicLevelChangeTick / geAmbientMusicLevelId). Honors master+music volume (stops music when either is 0), and after a debounce delay switches/starts the ambient track (SOUND_PlaySound/StopMusic/FadeOutMusic). Also services the scripted sound-sequence state machine (gbSoundSequenceActive: pending sequence sound, delayed player sound keyed off the client recording index, and end-of-sequence fade-out) and stores the resumed music position back into the SoundHdr global-2 table. Client-side audio; no game-state mutation.
+// Per-frame ambient/level music driver (called with the current GetTickCount). Resolves the current level's SoundEnviron line (via SoundHdr GetSoundEnv) to a Song id, gated by the global song-id range; tracks level changes (gdwAmbientMusicLevelChangeTick / geAmbientMusicLevelId). Honors master+music volume (stops music when either is 0), and after a debounce delay switches/starts the ambient track (SoundPlaySound/StopMusic/FadeOutMusic). Also services the scripted sound-sequence state machine (gbSoundSequenceActive: pending sequence sound, delayed player sound keyed off the client recording index, and end-of-sequence fade-out) and stores the resumed music position back into the SoundHdr global-2 table. Client-side audio; no game-state mutation.
 // 1.14d mac: 0009660b
-void __fastcall WALL2_UpdateAmbientMusic(uint32_t nTickCount) {
-    eD2LevelId eCurrentLevel = D2Client::Sound::SoundHdr::SOUND_GetCurrentLevelId();
+void __fastcall UpdateAmbientMusic(uint32_t nTickCount) {
+    eD2LevelId eCurrentLevel = D2Client::Sound::SoundHdr::GetCurrentLevelId();
     if (eCurrentLevel == LEVEL_None) {
       return;
     }
@@ -452,7 +452,7 @@ void __fastcall WALL2_UpdateAmbientMusic(uint32_t nTickCount) {
     D2SoundEnvironTxt* pSoundEnvLine = D2Client::Sound::SoundHdr::GetSoundEnvironLine(D2Client::Sound::SoundHdr::GetSoundEnv());
     if (pSoundEnvLine) {
       eSongId = pSoundEnvLine->Song;
-      if (eSongId && (eSongId < D2Client::Sound::SoundHdr::SOUNDHDR_GetGlobal0() || eSongId > D2Client::Sound::SoundHdr::SOUNDHDR_GetGlobal1())) {
+      if (eSongId && (eSongId < D2Client::Sound::SoundHdr::GetGlobal0() || eSongId > D2Client::Sound::SoundHdr::GetGlobal1())) {
         eSongId = 0;
       }
     }
@@ -473,54 +473,54 @@ void __fastcall WALL2_UpdateAmbientMusic(uint32_t nTickCount) {
       gdwAmbientMusicChangeTime = nTickCount;
     }
     if (!bHasVolume) {
-      D2Client::Sound::SOUND_StopMusic();
+      D2Client::Sound::StopMusic();
     }
     if (!geCutsceneAmbientMusicSoundId) {
-      D2Client::Sound::SOUND_StopMusic();
+      D2Client::Sound::StopMusic();
     }
     if (gbSoundSequenceActive) {
-      if (gbPendingSoundSequencePlay && Game::gnRecordingIndex() >= gnSoundSequenceResumeIndex) {
-        D2Client::Sound::SOUND_PlaySound(geSoundSequenceSoundId, nullptr, 0, 0, 0);
+      if (gbPendingSoundSequencePlay && Game::GnRecordingIndex() >= gnSoundSequenceResumeIndex) {
+        D2Client::Sound::SoundPlaySound(geSoundSequenceSoundId, nullptr, 0, 0, 0);
         gbPendingSoundSequencePlay = 0;
       }
-      if (gbPendingDelayedSoundPlay && Game::gnRecordingIndex() >= gnDelayedSoundPlayIndex) {
-        D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
+      if (gbPendingDelayedSoundPlay && Game::GnRecordingIndex() >= gnDelayedSoundPlayIndex) {
+        D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
         if (!UNIT::CUnit::IsActive(pPlayer)) {
-          D2Client::Sound::SOUND_PlaySound(geDelayedSoundId, pPlayer, 0, 0, 0);
+          D2Client::Sound::SoundPlaySound(geDelayedSoundId, pPlayer, 0, 0, 0);
         }
         gbPendingDelayedSoundPlay = 0;
       }
-      if (Game::gnRecordingIndex() < gnSoundSequenceEndIndex) {
+      if (Game::GnRecordingIndex() < gnSoundSequenceEndIndex) {
         return;
       }
 
       gbSoundSequenceActive = 0;
       if (bHasVolume) {
-        D2Client::Sound::SOUND_FadeOutMusic(geSoundSequenceSoundId);
+        D2Client::Sound::FadeOutMusic(geSoundSequenceSoundId);
       }
     }
-    if (geCutsceneAmbientMusicSoundId && bHasVolume && !D2Client::Sound::SOUND_StopSound(geCutsceneAmbientMusicSoundId)) {
-      int nBlockOffset = D2Client::Sound::SoundHdr::SOUNDHDR_GetGlobal2()[geCutsceneAmbientMusicSoundId - D2Client::Sound::SoundHdr::SOUNDHDR_GetGlobal0()];
-      int32_t nVolume = !D2Client::Sound::SOUND_GetAmbientMusicState() && !nBlockOffset ? 2 : 0;
-      D2Client::Sound::SOUND_StopMusic();
-      D2Client::Sound::SOUND_PlaySound(geCutsceneAmbientMusicSoundId, nullptr, 0, nVolume, nBlockOffset);
+    if (geCutsceneAmbientMusicSoundId && bHasVolume && !D2Client::Sound::StopSound(geCutsceneAmbientMusicSoundId)) {
+      int nBlockOffset = D2Client::Sound::SoundHdr::GetGlobal2()[geCutsceneAmbientMusicSoundId - D2Client::Sound::SoundHdr::GetGlobal0()];
+      int32_t nVolume = !D2Client::Sound::GetAmbientMusicState() && !nBlockOffset ? 2 : 0;
+      D2Client::Sound::StopMusic();
+      D2Client::Sound::SoundPlaySound(geCutsceneAmbientMusicSoundId, nullptr, 0, nVolume, nBlockOffset);
       gdwAmbientMusicRestartTick = nTickCount;
     }
     if (geAmbientMusicLevelId != geLastAmbientMusicLevelId && nTickCount - gdwAmbientMusicLevelChangeTick >= 0x3e) {
-      UNIT::UnitSnd::SOUND_UpdateAmbientMusic();
+      UNIT::UnitSnd::SoundUpdateAmbientMusic();
       geLastAmbientMusicLevelId = geAmbientMusicLevelId;
     }
     if (!geCutsceneAmbientMusicSoundId || nTickCount <= gdwAmbientMusicChangeTime + 0x7d) {
       return;
     }
 
-    D2SoundsTxt* pSoundTxt = D2Client::Sound::SoundHdr::TXT_sounds_GetLineBySoundId(geCutsceneAmbientMusicSoundId);
-    int nChannelHandle = D2Client::Sound::SOUND_StopSound(geCutsceneAmbientMusicSoundId);
-    if (!nChannelHandle || !D2Client::Sound::SOUND_GetSoundId(nChannelHandle)) {
+    D2SoundsTxt* pSoundTxt = D2Client::Sound::SoundHdr::SoundsGetLineBySoundId(geCutsceneAmbientMusicSoundId);
+    int nChannelHandle = D2Client::Sound::StopSound(geCutsceneAmbientMusicSoundId);
+    if (!nChannelHandle || !D2Client::Sound::GetSoundId(nChannelHandle)) {
       return;
     }
 
-    int nPosition = D2Client::Sound::SOUND_GetCurrentMusic(nChannelHandle);
+    int nPosition = D2Client::Sound::GetCurrentMusic(nChannelHandle);
     int nBlockOffset = 0;
     if (nPosition >= 0 && nPosition < pSoundTxt->Block[0]) {
       nBlockOffset = pSoundTxt->Block[0];
@@ -532,21 +532,21 @@ void __fastcall WALL2_UpdateAmbientMusic(uint32_t nTickCount) {
       nBlockOffset = pSoundTxt->Block[2];
     }
 
-    D2Client::Sound::SoundHdr::SOUNDHDR_GetGlobal2()[geCutsceneAmbientMusicSoundId - D2Client::Sound::SoundHdr::SOUNDHDR_GetGlobal0()] = nBlockOffset;
+    D2Client::Sound::SoundHdr::GetGlobal2()[geCutsceneAmbientMusicSoundId - D2Client::Sound::SoundHdr::GetGlobal0()] = nBlockOffset;
     gdwAmbientMusicChangeTime = nTickCount;
 }
 
 // Schedules a cutscene/ambient sound sequence for deferred playback. Stops any active ambient music and saves the current block offset, then records the sequence sound ID, resume index (recordingIdx + nParam1), end index (recordingIdx + nSequenceDuration), a delayed secondary sound ID, and its play index (recordingIdx + nParam2). Sets gbSoundSequenceActive and gbPendingSoundSequencePlay/gbPendingDelayedSoundPlay flags for the game loop to act on.
 // 1.14d mac: 000976a7
-void __fastcall WALL2_ScheduleSoundSequence(uint32_t dwSoundId, int32_t nResumeOffset, int32_t nSequenceDuration, int32_t nBlockIdx, uint32_t dwDelayedSoundId, int32_t nDelayedSoundOffset, uint32_t bPlayDelayed) {
+void __fastcall ScheduleSoundSequence(uint32_t dwSoundId, int32_t nResumeOffset, int32_t nSequenceDuration, int32_t nBlockIdx, uint32_t dwDelayedSoundId, int32_t nDelayedSoundOffset, uint32_t bPlayDelayed) {
     int pStopHandle;
     uint32_t nActiveSoundId;
     if (geCutsceneAmbientMusicSoundId) {
       D2SoundsTxt* pSoundTxt;
-      pSoundTxt = D2Client::Sound::SoundHdr::TXT_sounds_GetLineBySoundId(geCutsceneAmbientMusicSoundId);
-      pStopHandle = D2Client::Sound::SOUND_StopSound(geCutsceneAmbientMusicSoundId);
+      pSoundTxt = D2Client::Sound::SoundHdr::SoundsGetLineBySoundId(geCutsceneAmbientMusicSoundId);
+      pStopHandle = D2Client::Sound::StopSound(geCutsceneAmbientMusicSoundId);
       if (pStopHandle) {
-        nActiveSoundId = D2Client::Sound::SOUND_GetSoundId(pStopHandle);
+        nActiveSoundId = D2Client::Sound::GetSoundId(pStopHandle);
         if (nActiveSoundId) {
           if ((uint32_t)nBlockIdx > 0) {
             pStopHandle = pSoundTxt->Block[nBlockIdx - 1];
@@ -554,34 +554,34 @@ void __fastcall WALL2_ScheduleSoundSequence(uint32_t dwSoundId, int32_t nResumeO
             pStopHandle = 0;
           }
 
-          D2Client::Sound::SoundHdr::SOUNDHDR_GetGlobal2()[geCutsceneAmbientMusicSoundId - D2Client::Sound::SoundHdr::SOUNDHDR_GetGlobal0()] = pStopHandle;
-          gdwAmbientMusicChangeTime = D2Client::Sound::SoundHdr::SOUNDHDR_GetGlobal3();
+          D2Client::Sound::SoundHdr::GetGlobal2()[geCutsceneAmbientMusicSoundId - D2Client::Sound::SoundHdr::GetGlobal0()] = pStopHandle;
+          gdwAmbientMusicChangeTime = D2Client::Sound::SoundHdr::GetGlobal3();
         }
       }
     }
 
-    D2Client::Sound::SOUND_StopMusic();
+    D2Client::Sound::StopMusic();
     gbSoundSequenceActive = 1;
     geSoundSequenceSoundId = dwSoundId;
-    int32_t nRecordingIdx = Game::gnRecordingIndex();
+    int32_t nRecordingIdx = Game::GnRecordingIndex();
     gnSoundSequenceResumeIndex = nRecordingIdx + nResumeOffset;
     gbPendingSoundSequencePlay = 1;
     geDelayedSoundId = dwDelayedSoundId;
-    nRecordingIdx = Game::gnRecordingIndex();
+    nRecordingIdx = Game::GnRecordingIndex();
     gnDelayedSoundPlayIndex = nRecordingIdx + nDelayedSoundOffset;
     gbPendingDelayedSoundPlay = bPlayDelayed;
-    nRecordingIdx = Game::gnRecordingIndex();
+    nRecordingIdx = Game::GnRecordingIndex();
     gnSoundSequenceEndIndex = nRecordingIdx + nSequenceDuration;
 }
 
 // 1.14d mac: 00097777
-void __fastcall WALL2_UpdateScheduledSound(int32_t nDelayedSoundOffset, int32_t bPlayDelayed) {
+void __fastcall UpdateScheduledSound(int32_t nDelayedSoundOffset, int32_t bPlayDelayed) {
     if (!gbSoundSequenceActive) {
       return;
     }
     if (bPlayDelayed) {
       int32_t nRecordingIdx;
-      nRecordingIdx = Game::gnRecordingIndex();
+      nRecordingIdx = Game::GnRecordingIndex();
       gnDelayedSoundPlayIndex = nRecordingIdx + nDelayedSoundOffset;
     }
 
@@ -590,7 +590,7 @@ void __fastcall WALL2_UpdateScheduledSound(int32_t nDelayedSoundOffset, int32_t 
 }
 
 // @sourcefile .\GAME\Wall2.cpp
-static void WALL2_AllocDrawList(D2GameViewStrc * pGameView) {
+static void sAllocDrawList(D2GameViewStrc * pGameView) {
     int nGridWidth = (pGameView->pView.right - pGameView->pView.left) / 0xa0 + 0xb;
     int nGridHeight = (pGameView->pView.bottom - pGameView->pView.top) / 0x50 + 0xc;
     int nGridDim = nGridHeight + nGridWidth - 1;
@@ -632,7 +632,7 @@ void __fastcall FreeWall2(D2GameViewStrc * pGameView) {
 }
 
 // Checks whether iso cell (nX,nY) falls inside the game view's current wall draw grid. nX arrives in EAX: the first instruction is SUB EAX,[EDX+0xea68].
-static D2_INLINE BOOL WALL2_IsInDrawGrid(D2Wall2DrawListStrc * pDrawList, int nX, int nY) {
+static D2_INLINE BOOL sIsInDrawGrid(D2Wall2DrawListStrc * pDrawList, int nX, int nY) {
     nX = nX - pDrawList->nWall2GridOriginX;
     int nRelY = nY - pDrawList->nWall2GridOriginY;
     if (nX < 0) {
@@ -652,13 +652,13 @@ static D2_INLINE BOOL WALL2_IsInDrawGrid(D2Wall2DrawListStrc * pDrawList, int nX
     return 1;
 }
 
-// Extern entry for hand-written callers: WALL2_IsInDrawGrid itself keeps its unit's linkage.
+// Extern entry for hand-written callers: sIsInDrawGrid itself keeps its unit's linkage.
 BOOL WALL2_IsInDrawGrid_Extern(int nX, int nY, D2Wall2DrawListStrc * pDrawList) {
-    return ::D2Client::GAME::Wall2::WALL2_IsInDrawGrid(pDrawList, nX, nY);
+    return ::D2Client::GAME::Wall2::sIsInDrawGrid(pDrawList, nX, nY);
 }
 
 // Inserts a unit draw entry into the "draw below wall" linked list of a draw-list buffer. Allocates the next entry slot (capped at 3000), stores unit type 0, records the unit pointer, and resolves the unit's world X/Y position (in sub-tile units *8) from its dynamic path or static coordinates. Appends the entry to the tail of pWall2Cell->pUnitBelowList (+0x18). Does not touch the pass mask.
-static void WALL2_InsertUnitDrawBelow(D2Wall2DrawListStrc * pDrawList, D2UnitStrc * pUnit, D2Wall2CellStrc * pWall2Cell) {
+static void sInsertUnitDrawBelow(D2Wall2DrawListStrc * pDrawList, D2UnitStrc * pUnit, D2Wall2CellStrc * pWall2Cell) {
     int nUnitPos;
     uint32_t nEntryIdx = pDrawList->nWall2EntryCount;
     pDrawList->nWall2EntryCount = nEntryIdx + 1;
@@ -704,9 +704,9 @@ static void WALL2_InsertUnitDrawBelow(D2Wall2DrawListStrc * pDrawList, D2UnitStr
 }
 
 // Returns true if a wall/roof tile occludes the player's screen position, used to decide whether to draw a tile transparently. Fast path: if precomputed occluder data is available (gbWall2UsePrecomputedOccluder), checks the tile grid bounds against gnPlayerTileGridIndex and the player's X/Y coords. Slow path: recomputes the tile's world-space bounding box from room origin + tile offset*5 and tests against UNIT_CenterXCoordsDiv5/UNIT_CenterYCoordsDiv5, then classifies by nTileType (1/4/5/7/8/10/12 = X-wall types; 2/3/6/7/9/11/12 = Y-wall types).
-static int32_t __stdcall WALL2_IsTileOccludingPlayer(D2DrlgTileDataStrc * pTileData, D2RoomStrc * pRoom) {
+static int32_t __stdcall sIsTileOccludingPlayer(D2DrlgTileDataStrc * pTileData, D2RoomStrc * pRoom) {
     // Static local variables (originally global data)
-    static int gbWall2UsePrecomputedOccluder = 0x1; D2_STATIC_GUARD(gbWall2UsePrecomputedOccluder, "D2Client::GAME::Wall2::WALL2_IsTileOccludingPlayer::gbWall2UsePrecomputedOccluder");
+    static int gbWall2UsePrecomputedOccluder = 0x1; D2_STATIC_GUARD(gbWall2UsePrecomputedOccluder, "D2Client::GAME::Wall2::sIsTileOccludingPlayer::gbWall2UsePrecomputedOccluder");
 
     if (gbWall2UsePrecomputedOccluder) {
       D2RoomCoordListStrc* pRoomCoordList = pTileData->pRoomCoordList;
@@ -759,7 +759,7 @@ static int32_t __stdcall WALL2_IsTileOccludingPlayer(D2DrlgTileDataStrc * pTileD
 }
 
 // Appends a wall tile to the client wall-occlusion draw list (__stdcall with pTileData in EAX; pDrawList/pWall2Cell/pRoom on stack). Sets pWall2Cell->dwFlags bit 2 unless the tile type is 0/0xd or tile flag bit 2 is set, takes the next entry of pDrawList->aWall2Entries (capped at 3000), records the tile and its screen coords from room coordinates. If the tile occludes the player it starts a fade transition (fade to 0x80 when it starts occluding: nAlphaStart=0xFF, nAlphaEnd=0x80, nTransitionFlags |= 3; fade back when it stops: nAlphaStart=0x80, nAlphaEnd=0xFF, bit0 cleared, bit1 set; nFadeEndTime = now+500 ms, shortened by how far nCurrentAlpha already is from nAlphaStart). Inserts the entry into pWall2Cell->pWallList (+0x14) sorted by tile flags bits 14..16. No return; pure render-list bookkeeping.
-static void __stdcall WALL2_AddWallTile(D2Wall2DrawListStrc * pDrawList, D2Wall2CellStrc * pWall2Cell, D2RoomStrc * pRoom, D2DrlgTileDataStrc * pTileData) {
+static void __stdcall sAddWallTile(D2Wall2DrawListStrc * pDrawList, D2Wall2CellStrc * pWall2Cell, D2RoomStrc * pRoom, D2DrlgTileDataStrc * pTileData) {
     if (pTileData->nTileType && pTileData->nTileType != 0xd && !(pTileData->nFlags & 4)) {
       pWall2Cell->dwFlags |= 4;
     }
@@ -776,7 +776,7 @@ static void __stdcall WALL2_AddWallTile(D2Wall2DrawListStrc * pDrawList, D2Wall2
     pEntry->pData = pTileData;
     pEntry->pNext = 0;
     if (!(pTileData->nFlags & 4)) {
-      int32_t bOccluding = WALL2_IsTileOccludingPlayer(pTileData, pRoom);
+      int32_t bOccluding = sIsTileOccludingPlayer(pTileData, pRoom);
       uint32_t nTransitionFlags = pTileData->nTransitionFlags;
       if (bOccluding) {
         if (!(nTransitionFlags & 1)) {
@@ -840,7 +840,7 @@ static void __stdcall WALL2_AddWallTile(D2Wall2DrawListStrc * pDrawList, D2Wall2
 }
 
 // Adds a lower-wall tile (DT1 tile types 0x10..0x13) to the wall2 draw list: marks the cell (dwFlags bit 2) when the tile type is not 0/0xd and tile flag bit 2 is clear, takes a slot (max 3000), sets pass-mask bit 0, and inserts it into the cell's pUnderFloorList sorted by tile flags bits 14..16.
-static void __stdcall WALL2_AddLowerWallTile(D2Wall2DrawListStrc * pDrawList, D2Wall2CellStrc * pWall2Cell, D2RoomStrc * pRoom, D2DrlgTileDataStrc * pTileData) {
+static void __stdcall sAddLowerWallTile(D2Wall2DrawListStrc * pDrawList, D2Wall2CellStrc * pWall2Cell, D2RoomStrc * pRoom, D2DrlgTileDataStrc * pTileData) {
     /* Handles tile types 0x10..0x13, the lower walls. */ if (pTileData->nTileType && pTileData->nTileType != 0xd && !(pTileData->nFlags & 4)) {
       pWall2Cell->dwFlags |= 4;
     }
@@ -893,7 +893,7 @@ static void __stdcall WALL2_AddLowerWallTile(D2Wall2DrawListStrc * pDrawList, D2
 }
 
 // Adds a roof tile (DT1 tile type 0xf) to the wall2 draw list: takes a slot (max 3000), entry type 1, world X/Y from the room origin plus tile offsets *5*8, sets pass-mask bit 1, and inserts it into the cell's pRoofPassList sorted by tile flags bits 14..16.
-static void __stdcall WALL2_AddRoofTile(D2Wall2DrawListStrc * pDrawList, D2Wall2CellStrc * pWall2Cell, D2RoomStrc * pRoom, D2DrlgTileDataStrc * pTileData) {
+static void __stdcall sAddRoofTile(D2Wall2DrawListStrc * pDrawList, D2Wall2CellStrc * pWall2Cell, D2RoomStrc * pRoom, D2DrlgTileDataStrc * pTileData) {
     uint32_t nEntryIdx = pDrawList->nWall2EntryCount;
     pDrawList->nWall2EntryCount = nEntryIdx + 1;
     if (nEntryIdx >= 3000) {
@@ -943,7 +943,7 @@ static void __stdcall WALL2_AddRoofTile(D2Wall2DrawListStrc * pDrawList, D2Wall2
 
 // Appends a tile to the cell's pShadowPassList and sets pass-mask bit 3. Called for every tile from DrlgRoomGetRoofTilesFromRoom and for wall tiles whose flags bits 14..16 are clear.
 // 1.14d mac: 0007ec22
-static void __stdcall WALL2_AddShadowPassTile(D2Wall2CellStrc * pWall2Cell, D2RoomStrc * pRoom, D2DrlgTileDataStrc * pTileData, D2Wall2DrawListStrc * pDrawList) {
+static void __stdcall sAddShadowPassTile(D2Wall2CellStrc * pWall2Cell, D2RoomStrc * pRoom, D2DrlgTileDataStrc * pTileData, D2Wall2DrawListStrc * pDrawList) {
     D2Wall2DrawEntryStrc* pCurNode;
     uint32_t nEntryIdx = pDrawList->nWall2EntryCount;
     pDrawList->nWall2EntryCount = nEntryIdx + 1;
@@ -975,9 +975,9 @@ static void __stdcall WALL2_AddShadowPassTile(D2Wall2CellStrc * pWall2Cell, D2Ro
     pCurNode->pNext = pDVar1;
 }
 
-// Inserts a unit draw entry (type 0) into the cell's shadow-pass list. Mirrors WALL2_InsertUnitDrawBelow but appends to pWall2Cell->pShadowPassList (+0x10) and sets pass-mask bit 3 (pDrawList->dwWall2PassMask). Resolves unit world position from its dynamic path (or its static path for object, item and tile units - types 2, 4, 5) and appends to the list tail.
+// Inserts a unit draw entry (type 0) into the cell's shadow-pass list. Mirrors sInsertUnitDrawBelow but appends to pWall2Cell->pShadowPassList (+0x10) and sets pass-mask bit 3 (pDrawList->dwWall2PassMask). Resolves unit world position from its dynamic path (or its static path for object, item and tile units - types 2, 4, 5) and appends to the list tail.
 // 1.14d mac: 0007ecc3
-static void __stdcall WALL2_InsertUnitDraw(D2Wall2DrawListStrc * pDrawList, D2Wall2CellStrc * pWall2Cell, D2UnitStrc * pUnit) {
+static void __stdcall sInsertUnitDraw(D2Wall2DrawListStrc * pDrawList, D2Wall2CellStrc * pWall2Cell, D2UnitStrc * pUnit) {
     int nUnitPos;
     D2Wall2DrawEntryStrc* pDVar2;
     uint32_t nEntryIdx = pDrawList->nWall2EntryCount;
@@ -1022,8 +1022,8 @@ static void __stdcall WALL2_InsertUnitDraw(D2Wall2DrawListStrc * pDrawList, D2Wa
     pDVar2->pNext = pDVar1;
 }
 
-// Inserts a unit shadow draw entry (type 2) into the draw list. Structurally identical to WALL2_InsertUnitDraw but marks the entry with kind=2 (shadow). Sets pass-mask bit 3 (pDrawList->dwWall2PassMask), resolves unit world X/Y from its path, and appends to pWall2Cell->pShadowPassList (+0x10).
-static void __stdcall WALL2_InsertUnitShadowDraw(D2Wall2DrawListStrc * pDrawList, D2Wall2CellStrc * pWall2Cell, D2UnitStrc * pUnit) {
+// Inserts a unit shadow draw entry (type 2) into the draw list. Structurally identical to sInsertUnitDraw but marks the entry with kind=2 (shadow). Sets pass-mask bit 3 (pDrawList->dwWall2PassMask), resolves unit world X/Y from its path, and appends to pWall2Cell->pShadowPassList (+0x10).
+static void __stdcall sInsertUnitShadowDraw(D2Wall2DrawListStrc * pDrawList, D2Wall2CellStrc * pWall2Cell, D2UnitStrc * pUnit) {
     D2Wall2DrawEntryStrc* pDVar2;
     int nUnitPos;
     uint32_t nEntryIdx = pDrawList->nWall2EntryCount;
@@ -1086,9 +1086,9 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_7(D2UnitStrc * p)
     return p->eUnitFlagsEx >> 7 & 1;
 }
 
-// Client-side draw-list builder for a single dungeon room within the wall2 (low-perspective wall/roof culling) view. Given pRoom and pnParam (game-view ptr + screen cull rectangle), early-rejects rooms outside the minimap rect, then walks the room's wall tiles and roof tiles: for each on-screen tile it computes iso grid coords (OrthToIsoCoordsDiv160), clears the grid cell's dwFlags, and dispatches to WALL2_AddShadowPassTile/AddRoofTile/AddLowerWallTile/AddWallTile by tile type/flags. Then (when pnParam[6]==0) inserts each unit in the room into its grid cell (draw/draw-below/shadow) based on alive state and unit flags. Halts via Fog error if a unit's grid index is out of range. Always returns 1.
+// Client-side draw-list builder for a single dungeon room within the wall2 (low-perspective wall/roof culling) view. Given pRoom and pnParam (game-view ptr + screen cull rectangle), early-rejects rooms outside the minimap rect, then walks the room's wall tiles and roof tiles: for each on-screen tile it computes iso grid coords (OrthToIsoCoordsDiv160), clears the grid cell's dwFlags, and dispatches to sAddShadowPassTile/AddRoofTile/AddLowerWallTile/AddWallTile by tile type/flags. Then (when pnParam[6]==0) inserts each unit in the room into its grid cell (draw/draw-below/shadow) based on alive state and unit flags. Halts via Fog error if a unit's grid index is out of range. Always returns 1.
 // 1.14d mac: 0007e086
-BOOL __stdcall WALL2_CollectRoomTilesAndUnits(D2RoomStrc * pRoom, D2Wall2DrawContextStrc * pDrawContext) {
+BOOL __stdcall CollectRoomTilesAndUnits(D2RoomStrc * pRoom, D2Wall2DrawContextStrc * pDrawContext) {
     D2Wall2DrawListStrc* pWall2 = &pDrawContext->pGameView->sWall2;
     RECT rcRoom;
     D2Common::DUNGEON::Dungeon::DrlgRoomGetMinimapRect(pRoom, (int32_t*)&rcRoom);
@@ -1129,7 +1129,7 @@ BOOL __stdcall WALL2_CollectRoomTilesAndUnits(D2RoomStrc * pRoom, D2Wall2DrawCon
       if (nScreenY - nHeight < pDrawContext->rcCull.top) {
         continue;
       }
-      if (!WALL2_IsInDrawGrid(pWall2, nIsoX, nIsoY)) {
+      if (!sIsInDrawGrid(pWall2, nIsoX, nIsoY)) {
         continue;
       }
       nIsoX -= pWall2->nWall2GridOriginX;
@@ -1137,20 +1137,20 @@ BOOL __stdcall WALL2_CollectRoomTilesAndUnits(D2RoomStrc * pRoom, D2Wall2DrawCon
       D2Wall2CellStrc* pCell = &pWall2->pWall2[nIsoX + pWall2->nWall2GridDim * nIsoY];
       pCell->dwFlags = 0;
       if (!(pTile->nFlags & 0x1c000)) {
-        WALL2_AddShadowPassTile(pCell, pRoom, pTile, pWall2);
+        sAddShadowPassTile(pCell, pRoom, pTile, pWall2);
       } else {
         switch (pTile->nTileType) {
           case 15:
-            WALL2_AddRoofTile(pWall2, pCell, pRoom, pTile);
+            sAddRoofTile(pWall2, pCell, pRoom, pTile);
             break;
           case 16:
           case 17:
           case 18:
           case 19:
-            WALL2_AddLowerWallTile(pWall2, pCell, pRoom, pTile);
+            sAddLowerWallTile(pWall2, pCell, pRoom, pTile);
             break;
           default:
-            WALL2_AddWallTile(pWall2, pCell, pRoom, pTile);
+            sAddWallTile(pWall2, pCell, pRoom, pTile);
             break;
         }
       }
@@ -1176,12 +1176,12 @@ BOOL __stdcall WALL2_CollectRoomTilesAndUnits(D2RoomStrc * pRoom, D2Wall2DrawCon
       if (pTile->nScreenY - nHeight < pDrawContext->rcCull.top) {
         continue;
       }
-      if (!WALL2_IsInDrawGrid(pWall2, nIsoX, nIsoY)) {
+      if (!sIsInDrawGrid(pWall2, nIsoX, nIsoY)) {
         continue;
       }
       nIsoX -= pWall2->nWall2GridOriginX;
       nIsoY -= pWall2->nWall2GridOriginY;
-      WALL2_AddShadowPassTile(&pWall2->pWall2[nIsoX + pWall2->nWall2GridDim * nIsoY], pRoom, pTile, pWall2);
+      sAddShadowPassTile(&pWall2->pWall2[nIsoX + pWall2->nWall2GridDim * nIsoY], pRoom, pTile, pWall2);
     }
 
     if (pDrawContext->nTickCount) {
@@ -1192,7 +1192,7 @@ BOOL __stdcall WALL2_CollectRoomTilesAndUnits(D2RoomStrc * pRoom, D2Wall2DrawCon
       int nIsoX = D2Common::Units::GetScreenX(pUnit);
       int nIsoY = D2Common::Units::GetScreenY(pUnit);
       D2Common::Drlg::Transform::OrthToIsoCoordsDiv160(nIsoX, nIsoY, &nIsoX, &nIsoY);
-      if (!WALL2_IsInDrawGrid(pWall2, nIsoX, nIsoY)) {
+      if (!sIsInDrawGrid(pWall2, nIsoX, nIsoY)) {
         continue;
       }
       nIsoX -= pWall2->nWall2GridOriginX;
@@ -1207,26 +1207,26 @@ BOOL __stdcall WALL2_CollectRoomTilesAndUnits(D2RoomStrc * pRoom, D2Wall2DrawCon
       }
       D2Wall2CellStrc* pCell = &pWall2->pWall2[nIsoX + pWall2->nWall2GridDim * nIsoY];
       if (UNIT::CUnit::IsAlive(pUnit)) {
-        WALL2_InsertUnitDraw(pWall2, pCell, pUnit);
+        sInsertUnitDraw(pWall2, pCell, pUnit);
       } else if (FlagBit_D2UnitStrc_eUnitFlags_20(pUnit)) {
-        WALL2_InsertUnitDraw(pWall2, pCell, pUnit);
+        sInsertUnitDraw(pWall2, pCell, pUnit);
       } else {
-        WALL2_InsertUnitDrawBelow(pWall2, pUnit, pCell);
+        sInsertUnitDrawBelow(pWall2, pUnit, pCell);
         if (FlagBit_D2UnitStrc_eUnitFlagsEx_7(pUnit)) {
-          WALL2_InsertUnitShadowDraw(pWall2, pCell, pUnit);
+          sInsertUnitShadowDraw(pWall2, pCell, pUnit);
         }
       }
     }
     return 1;
 }
 
-// Client render-prep: rebuilds the per-frame "wall2" tile/unit draw list for the given game view. Allocates the draw list, computes the visible screen rect (expanding by 0x30 in perspective mode) and caches it in the RECT_* globals, then resets the wall2 entry/alloc counters and zero-fills the grid cell array. Maps the view center to iso grid coords (OrthToIsoCoordsDiv160), seeds each grid cell's iso row/col, caches the local player's tile coords (UNIT_CenterX/YCoordsDiv5, gnPlayerTileGridIndex), then walks the current room tree via CallRoomCallback(WALL2_CollectRoomTilesAndUnits) to gather drawable tiles/units. Halts via Fog error if the wall2 buffer or the player unit is missing. Side effects: mutates view draw-list fields and several render globals.
+// Client render-prep: rebuilds the per-frame "wall2" tile/unit draw list for the given game view. Allocates the draw list, computes the visible screen rect (expanding by 0x30 in perspective mode) and caches it in the RECT_* globals, then resets the wall2 entry/alloc counters and zero-fills the grid cell array. Maps the view center to iso grid coords (OrthToIsoCoordsDiv160), seeds each grid cell's iso row/col, caches the local player's tile coords (UNIT_CenterX/YCoordsDiv5, gnPlayerTileGridIndex), then walks the current room tree via CallRoomCallback(CollectRoomTilesAndUnits) to gather drawable tiles/units. Halts via Fog error if the wall2 buffer or the player unit is missing. Side effects: mutates view draw-list fields and several render globals.
 // 1.14d mac: 0007dd1c
-void __fastcall WALL2_BuildSceneDrawList(D2GameViewStrc * pGameView, uint32_t nTickCount) {
+void __fastcall BuildSceneDrawList(D2GameViewStrc * pGameView, uint32_t nTickCount) {
     // Static local variables (originally global data)
-    static RECT rcLastCull; D2_STATIC_GUARD_BSS(rcLastCull, "D2Client::GAME::Wall2::WALL2_BuildSceneDrawList::rcLastCull");
+    static RECT rcLastCull; D2_STATIC_GUARD_BSS(rcLastCull, "D2Client::GAME::Wall2::BuildSceneDrawList::rcLastCull");
 
-    WALL2_AllocDrawList(pGameView);
+    sAllocDrawList(pGameView);
     D2Wall2DrawContextStrc sContext;
     sContext.pGameView = pGameView;
     sContext.nTickCount = nTickCount;
@@ -1258,7 +1258,7 @@ void __fastcall WALL2_BuildSceneDrawList(D2GameViewStrc * pGameView, uint32_t nT
       }
     }
 
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
+    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
     if (!pPlayer) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x351);
       exit(-1);
@@ -1268,28 +1268,28 @@ void __fastcall WALL2_BuildSceneDrawList(D2GameViewStrc * pGameView, uint32_t nT
     UNIT_CenterXCoordsDiv5 = (uint32_t)D2Common::Units::GetXPosFromDynamicPathUnitInline(pPlayer) / 5;
     UNIT_CenterYCoordsDiv5 = (uint32_t)D2Common::Units::GetYPosFromDynamicPathUnitInline(pPlayer) / 5;
     gnPlayerTileGridIndex = D2Common::DUNGEON::Dungeon::GetGridIndex(D2Common::Units::UnitGetRoom(pPlayer), D2Common::Units::GetXPosFromDynamicPathUnitInline(pPlayer), D2Common::Units::GetYPosFromDynamicPathUnitInline(pPlayer));
-    D2Common::DUNGEON::Dungeon::CallRoomCallback(sContext.pRoom, (ROOMCALLBACKFN)WALL2_CollectRoomTilesAndUnits, &sContext);
+    D2Common::DUNGEON::Dungeon::CallRoomCallback(sContext.pRoom, (ROOMCALLBACKFN)CollectRoomTilesAndUnits, &sContext);
 }
 
-intptr_t __fastcall Unreferenced_004dddd0(intptr_t param_1) {
+intptr_t __fastcall Unknown1(intptr_t param_1) {
     *(uint32_t*)(param_1 + 0x14) = 0;
     *(uint32_t*)(param_1 + 0x18) = 0;
     return param_1;
 }
 
-void __stdcall WALL2_OnAllocGameView_NoOp_Unref_004ddde0() {
+void __stdcall OnAllocGameViewNoOp() {
 
 }
 
-void __fastcall WALL2_OnAllocGameView_NoOp(uint8_t * * pPalPointerTable, uint8_t * pPalByteTable32x16) {
+void __fastcall OnAllocGameViewNoOp2(uint8_t * * pPalPointerTable, uint8_t * pPalByteTable32x16) {
 
 }
 
-void __stdcall WALL2_OnAllocGameView_NoOp_Unref_004df920() {
+void __stdcall OnAllocGameViewNoOp3() {
 
 }
 
-void __stdcall WALL2_OnAllocGameView_NoOp_Unref_004df930() {
+void __stdcall OnAllocGameViewNoOp4() {
 
 }
 

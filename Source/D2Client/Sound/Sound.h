@@ -99,7 +99,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SoundChannelStrc {
     /* 0x08 */ int nChannelHandle; // sound system channel handle
     /* 0x0C */ struct D2SoundPositionStrc sPosition; // 3D position
     /* 0x18 */ float fPanResult; // calculated pan/hypotenuse
-    /* 0x1C */ int nPriority; // channel priority (set by SOUND_SetChannelPriority)
+    /* 0x1C */ int nPriority; // channel priority (set by SetChannelPriority)
     /* 0x20 */ float fUnitDistance; // unit distance (pChannel[8])
     /* 0x24 */ int nParam; // extra param (pChannel[9])
     /* 0x28 */ struct D2SoundListNodeStrc * pUnitList; // ptr to global3 timing struct (checked non-null + [4]!=0)
@@ -244,65 +244,65 @@ namespace D2Client::Sound {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
-BOOL __stdcall SOUND_IsDirectSoundAvailable_For3DSoundItem();
+BOOL __stdcall IsDirectSoundAvailableFor3DSoundItem();
 void __fastcall SOUND_ToggleSoundMixerBinary_For3DSoundItem(struct D2EscMenuItemStrc * pItem, struct D2UIMouseMsgStrc * pMsg);
-int32_t __fastcall SOUND_ToggleSoundMixerBinary();
-BOOL __stdcall SOUND_IsEaxAvailable_ForEaxItem();
+int32_t __fastcall ToggleSoundMixerBinary();
+BOOL __stdcall IsEaxAvailableForEaxItem();
 void __fastcall SOUND_CycleSoundMixerMode_ForEaxItem(struct D2EscMenuItemStrc * pItem, struct D2UIMouseMsgStrc * pMsg);
-int32_t __fastcall SOUND_CycleSoundMixerMode();
-BOOL __fastcall SOUND_FileExists(char * szFileName);
-float __stdcall SOUND_CalculateAngle1(float fParam1, float fParam2);
-float __stdcall SOUND_CalculateAngle2(float fParam1, float fParam2);
-float __stdcall SOUND_CalculatePanning(float fParam1, float fParam2, float fParam3);
-struct D2SoundChannelStrc * __stdcall SOUND_GetChannelArray();
-struct D2SoundChannelStrc * __fastcall Unreferenced_004b9440(int nChannelHandle);
-int __fastcall Unreferenced_004b9560(int nChannelHandle);
-uint32_t __fastcall SOUND_GetSoundId(int32_t nChannelHandle);
-int __fastcall SOUND_GetSoundByIndex(int32_t nChannelHandle);
-int __fastcall SOUND_StopSound(int32_t nSoundId);
-int32_t __fastcall SOUND_IsChannelPlaying(int32_t nSoundGroup);
-struct D2SoundChannelStrc * __stdcall SOUND_SetChannelProperties(int32_t nSoundGroup, intptr_t pListKey, struct D2SoundChannelStrc * nExcludeChannel);
-struct D2SoundChannelStrc * __thiscall SOUND_CalculateDistance(int32_t pThis, struct D2SoundChannelStrc * nExcludeChannel);
-// codegen-chosen: SOUND_CalculateUnitDistance is file-static in SoundInst.cpp; this unused declaration keeps the header's declaration count
+int32_t __fastcall CycleSoundMixerMode();
+BOOL __fastcall FileExists(char * szFileName);
+float __stdcall CalcAngle1(float fParam1, float fParam2);
+float __stdcall CalcAngle2(float fParam1, float fParam2);
+float __stdcall CalcPanning(float fParam1, float fParam2, float fParam3);
+struct D2SoundChannelStrc * __stdcall GetChannelArray();
+struct D2SoundChannelStrc * __fastcall FindChannelByHandle(int nChannelHandle);
+int __fastcall IsChannelHandleActive(int nChannelHandle);
+uint32_t __fastcall GetSoundId(int32_t nChannelHandle);
+int __fastcall GetSoundByIndex(int32_t nChannelHandle);
+int __fastcall StopSound(int32_t nSoundId);
+int32_t __fastcall IsChannelPlaying(int32_t nSoundGroup);
+struct D2SoundChannelStrc * __stdcall SetChannelProperties(int32_t nSoundGroup, intptr_t pListKey, struct D2SoundChannelStrc * nExcludeChannel);
+struct D2SoundChannelStrc * __thiscall CalcDistance(int32_t pThis, struct D2SoundChannelStrc * nExcludeChannel);
+// codegen-chosen: sCalcUnitDistance is file-static in SoundInst.cpp; this unused declaration keeps the header's declaration count
 void __stdcall SOUND_CalculateUnitDistance_PhaseSlot();
-void __fastcall SOUND_PlayEnvironmentSound(int32_t nSoundId, int32_t nPosX, int32_t nPosY, int32_t nPosZ);
-int __fastcall SOUND_PlaySound(eD2Sounds nSoundId, struct D2UnitStrc * pUnit, int32_t nDelay, int32_t nVolume, int32_t nParam);
-int __fastcall SOUND_SetMasterVolume(int32_t nSoundId);
-void __fastcall SOUND_SetChannelPriority(int32_t nSoundId, int32_t nPriority);
-void __fastcall SOUND_PlayItemSound(struct D2SoundChannelStrc * nChannelData, int pItemData, int32_t nStartTick, int32_t nDuration);
-int __fastcall SOUND_GetSoundChannel(int32_t nSoundId);
-int __stdcall SOUND_IsMusicPlaying();
-BOOL __stdcall SOUND_GetAmbientMusicState();
-int __fastcall SOUND_GetSoundIdByChannelHandle(int32_t nChannelHandle);
-void __fastcall Unreferenced_004b9cd0(int nChannelHandle, uint8_t nPriority);
-void __stdcall SOUND_PauseAll();
-void __stdcall SOUND_ResumeAll();
-uint32_t __fastcall SOUND_GetCurrentMusic(int32_t nSoundId);
-BOOL __fastcall SOUND_IsChannelAvailable(struct D2SoundChannelStrc * pChanA, struct D2SoundChannelStrc * pChanB, int32_t bComparePan, int32_t bCompareTime);
-uint32_t __fastcall SOUND_FindChannelForSound(struct D2UnitStrc * pUnit);
-void Unreferenced_004b9eb0();
-void __fastcall SOUND_StopChannelGracefully(int32_t nSoundId, int32_t nFadeTarget, int32_t nFadeDelay, uint32_t nFadeDuration);
-void __fastcall SOUND_UpdateAllChannels(uint32_t nFrameTime);
-void __fastcall SOUND_StopUnitSoundByIndex(int32_t nChannelHandle, struct D2UnitStrc * pUnit, int32_t bForceStop);
-void __fastcall SOUND_StopById(int32_t nChannelHandle);
-void __fastcall SOUND_FadeOutMusic(int32_t nSoundId);
-void __stdcall SOUND_StopMusic();
-void __fastcall SOUND_SetLeftVolume(int32_t nKeepGroup1, int32_t nKeepGroup2);
-void __fastcall SOUND_SetRightVolume(int32_t nKeepGroup1, int32_t nKeepGroup2);
-void __stdcall SOUND_DebugPrintChannels();
-void __stdcall SOUND_ShutdownSystem();
+void __fastcall PlayEnvironmentSound(int32_t nSoundId, int32_t nPosX, int32_t nPosY, int32_t nPosZ);
+int __fastcall SoundPlaySound(eD2Sounds nSoundId, struct D2UnitStrc * pUnit, int32_t nDelay, int32_t nVolume, int32_t nParam);
+int __fastcall SetMasterVolume(int32_t nSoundId);
+void __fastcall SetChannelPriority(int32_t nSoundId, int32_t nPriority);
+void __fastcall PlayItemSound(struct D2SoundChannelStrc * nChannelData, int pItemData, int32_t nStartTick, int32_t nDuration);
+int __fastcall GetSoundChannel(int32_t nSoundId);
+int __stdcall IsMusicPlaying();
+BOOL __stdcall GetAmbientMusicState();
+int __fastcall GetSoundIdByChannelHandle(int32_t nChannelHandle);
+void __fastcall SetChannelPriorityByHandle(int nChannelHandle, uint8_t nPriority);
+void __stdcall PauseAll();
+void __stdcall ResumeAll();
+uint32_t __fastcall GetCurrentMusic(int32_t nSoundId);
+BOOL __fastcall IsChannelAvailable(struct D2SoundChannelStrc * pChanA, struct D2SoundChannelStrc * pChanB, int32_t bComparePan, int32_t bCompareTime);
+uint32_t __fastcall FindChannelForSound(struct D2UnitStrc * pUnit);
+void PlayRandomSound();
+void __fastcall StopChannelGracefully(int32_t nSoundId, int32_t nFadeTarget, int32_t nFadeDelay, uint32_t nFadeDuration);
+void __fastcall UpdateAllChannels(uint32_t nFrameTime);
+void __fastcall StopUnitSoundByIndex(int32_t nChannelHandle, struct D2UnitStrc * pUnit, int32_t bForceStop);
+void __fastcall StopById(int32_t nChannelHandle);
+void __fastcall FadeOutMusic(int32_t nSoundId);
+void __stdcall StopMusic();
+void __fastcall SetLeftVolume(int32_t nKeepGroup1, int32_t nKeepGroup2);
+void __fastcall SetRightVolume(int32_t nKeepGroup1, int32_t nKeepGroup2);
+void __stdcall DebugPrintChannels();
+void __stdcall ShutdownSystem();
 void __stdcall SoundChaosDebug();
-BOOL __stdcall SOUND_IsDirectSoundAvailable();
-BOOL __stdcall SOUND_IsEaxAvailable();
-int32_t __fastcall SOUND_PlayFootstepSound(uint32_t nFrame, uint32_t nFootstepFrame, int nModulus);
-int Unreferenced_004e41e0();
-float __stdcall Unreferenced_004e4200();
-void __stdcall Unreferenced_004e4220();
-void __stdcall SOUND_TogglePauseAll();
-// @wasnamed SOUND_UpdateAllChannels - one name on two different functions.
+BOOL __stdcall IsDirectSoundAvailable();
+BOOL __stdcall IsEaxAvailable();
+int32_t __fastcall PlayFootstepSound(uint32_t nFrame, uint32_t nFootstepFrame, int nModulus);
+int Unknown1();
+float __stdcall GetRainIntensity();
+void __stdcall ClearSoundReferenceCounts();
+void __stdcall TogglePauseAll();
+// @wasnamed UpdateAllChannels - one name on two different functions.
 // @evidence Calls GetSoundEnvironLine, Day_/Night_Ambience and _Event,
-// WEATHER_CanHaveRain, SOUND_SetEaxEnvironment, Material_1/2. It touches no channel list at all.
-void __fastcall SOUND_UpdateEnvironmentAmbience(int32_t nTick);
+// CanHaveRain, SetEaxEnvironment, Material_1/2. It touches no channel list at all.
+void __fastcall UpdateEnvironmentAmbience(int32_t nTick);
 #endif // D2_MODULE_D2Client
 // 7 internal functions (defined in .cpp)
 

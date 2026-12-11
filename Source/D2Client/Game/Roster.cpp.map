@@ -18,7 +18,7 @@
       ]
     },
     {
-      "name": "GetRosterPlayerByGUID",
+      "name": "sGetRosterPlayerByGUID",
       "address": "004792e0",
       "lines": [
         {
@@ -28,7 +28,7 @@
       ],
       "namespace": "D2Client::GAME::Roster",
       "calledFunctions": [
-        "GetRosterPlayerByGUID"
+        "sGetRosterPlayerByGUID"
       ],
       "usedTypes": [
         "D2RosterLinkListStrc",
@@ -55,8 +55,8 @@
       "namespace": "D2Client::GAME::Roster",
       "calledFunctions": [
         "GetPlayerRoster",
-        "GetPlayerUnit_UI",
-        "GetRosterPlayerByGUID",
+        "GetPlayerUnitUI",
+        "sGetRosterPlayerByGUID",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -69,7 +69,7 @@
       "dh": "ed48ae42"
     },
     {
-      "name": "GetRosterByGuidOrName",
+      "name": "sGetRosterByGuidOrName",
       "address": "00479360",
       "lines": [
         {
@@ -79,7 +79,7 @@
       ],
       "namespace": "D2Client::GAME::Roster",
       "calledFunctions": [
-        "GetRosterByGuidOrName"
+        "sGetRosterByGuidOrName"
       ],
       "usedTypes": [
         "D2RosterStrc",
@@ -99,7 +99,7 @@
       ]
     },
     {
-      "name": "ROSTER_InitializeFields",
+      "name": "InitFields",
       "address": "004793c0",
       "lines": [
         {
@@ -109,7 +109,7 @@
       ],
       "namespace": "D2Client::GAME::Roster",
       "calledFunctions": [
-        "ROSTER_InitializeFields",
+        "InitFields",
         "sprintf"
       ],
       "usedTypes": [
@@ -162,7 +162,7 @@
       ]
     },
     {
-      "name": "FreeRosterLinkList",
+      "name": "sFreeRosterLinkList",
       "address": "00479470",
       "lines": [
         {
@@ -172,7 +172,7 @@
       ],
       "namespace": "D2Client::GAME::Roster",
       "calledFunctions": [
-        "FreeRosterLinkList",
+        "sFreeRosterLinkList",
         "FreeClientMemory"
       ],
       "usedTypes": [
@@ -261,7 +261,7 @@
       ]
     },
     {
-      "name": "ROSTER_SortByName",
+      "name": "SortByName",
       "address": "004795f0",
       "lines": [
         {
@@ -271,7 +271,7 @@
       ],
       "namespace": "D2Client::GAME::Roster",
       "calledFunctions": [
-        "ROSTER_SortByName"
+        "SortByName"
       ],
       "usedTypes": [
         "D2RosterStrc",
@@ -286,7 +286,7 @@
       ]
     },
     {
-      "name": "Unreferenced_004796b0",
+      "name": "SortPlayersByName",
       "address": "004796b0",
       "lines": [
         {
@@ -296,8 +296,8 @@
       ],
       "namespace": "D2Client::GAME::Roster",
       "calledFunctions": [
-        "Unreferenced_004796b0",
-        "ROSTER_SortByName"
+        "SortPlayersByName",
+        "SortByName"
       ],
       "usedTypes": [
         "D2RosterStrc"
@@ -305,7 +305,7 @@
       "dh": "5526ced7"
     },
     {
-      "name": "ROSTER_SortByLevel",
+      "name": "sSortByLevel",
       "address": "004796d0",
       "lines": [
         {
@@ -315,7 +315,7 @@
       ],
       "namespace": "D2Client::GAME::Roster",
       "calledFunctions": [
-        "ROSTER_SortByLevel"
+        "sSortByLevel"
       ],
       "usedTypes": [
         "D2RosterStrc",
@@ -330,7 +330,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00479740",
+      "name": "SortPlayersByLevel",
       "address": "00479740",
       "lines": [
         {
@@ -340,8 +340,8 @@
       ],
       "namespace": "D2Client::GAME::Roster",
       "calledFunctions": [
-        "Unreferenced_00479740",
-        "ROSTER_SortByLevel"
+        "SortPlayersByLevel",
+        "sSortByLevel"
       ],
       "usedTypes": [
         "D2RosterStrc"
@@ -349,7 +349,7 @@
       "dh": "aa542301"
     },
     {
-      "name": "Unreferenced_00479750",
+      "name": "FindPartyList",
       "address": "00479750",
       "lines": [
         {
@@ -359,7 +359,7 @@
       ],
       "namespace": "D2Client::GAME::Roster",
       "calledFunctions": [
-        "Unreferenced_00479750"
+        "FindPartyList"
       ],
       "usedTypes": [
         "D2RosterPartyListStrc",
@@ -374,7 +374,7 @@
       ]
     },
     {
-      "name": "AllocRosterPartyList",
+      "name": "sAllocRosterPartyList",
       "address": "00479770",
       "lines": [
         {
@@ -384,7 +384,7 @@
       ],
       "namespace": "D2Client::GAME::Roster",
       "calledFunctions": [
-        "AllocRosterPartyList",
+        "sAllocRosterPartyList",
         "AllocClientMemory"
       ],
       "usedTypes": [
@@ -419,7 +419,7 @@
       "dh": "734712cf"
     },
     {
-      "name": "ROSTER_CollectPartiesIntoPartyList",
+      "name": "sCollectPartiesIntoPartyList",
       "address": "00479800",
       "lines": [
         {
@@ -429,7 +429,7 @@
       ],
       "namespace": "D2Client::GAME::Roster",
       "calledFunctions": [
-        "ROSTER_CollectPartiesIntoPartyList"
+        "sCollectPartiesIntoPartyList"
       ],
       "usedTypes": [
         "D2RosterPartyListStrc",
@@ -445,7 +445,7 @@
       ]
     },
     {
-      "name": "ROSTER_SortPartyListsByPartyId",
+      "name": "SortPartyListsByPartyId",
       "address": "00479860",
       "lines": [
         {
@@ -455,7 +455,7 @@
       ],
       "namespace": "D2Client::GAME::Roster",
       "calledFunctions": [
-        "ROSTER_SortPartyListsByPartyId"
+        "SortPartyListsByPartyId"
       ],
       "usedTypes": [
         "D2RosterPartyListStrc"
@@ -463,7 +463,7 @@
       "dh": "30a42cd2"
     },
     {
-      "name": "ROSTER_MoveRosterPlayerToFrontOfParty",
+      "name": "MoveRosterPlayerToFrontOfParty",
       "address": "004798c0",
       "lines": [
         {
@@ -473,7 +473,7 @@
       ],
       "namespace": "D2Client::GAME::Roster",
       "calledFunctions": [
-        "ROSTER_MoveRosterPlayerToFrontOfParty"
+        "MoveRosterPlayerToFrontOfParty"
       ],
       "usedTypes": [
         "D2RosterPartyListStrc",
@@ -494,7 +494,7 @@
       ]
     },
     {
-      "name": "ROSTER_GroupPlayersIntoParties",
+      "name": "GroupPlayersIntoParties",
       "address": "00479940",
       "lines": [
         {
@@ -504,9 +504,9 @@
       ],
       "namespace": "D2Client::GAME::Roster",
       "calledFunctions": [
-        "ROSTER_GroupPlayersIntoParties",
+        "GroupPlayersIntoParties",
         "AllocClientMemory",
-        "ROSTER_CollectPartiesIntoPartyList"
+        "sCollectPartiesIntoPartyList"
       ],
       "usedTypes": [
         "D2RosterPartyListStrc",
@@ -515,7 +515,7 @@
       "dh": "22eb1072"
     },
     {
-      "name": "ROSTER_SortAllParties",
+      "name": "SortAllParties",
       "address": "004799c0",
       "lines": [
         {
@@ -525,11 +525,11 @@
       ],
       "namespace": "D2Client::GAME::Roster",
       "calledFunctions": [
-        "ROSTER_SortAllParties",
-        "CLIENT_IsArenaLevel",
-        "ROSTER_SortByName",
-        "ROSTER_SortByLevel",
-        "ROSTER_SortPartyListsByPartyId"
+        "SortAllParties",
+        "IsArenaLevel",
+        "SortByName",
+        "sSortByLevel",
+        "SortPartyListsByPartyId"
       ],
       "usedTypes": [
         "D2RosterPartyListStrc",
@@ -539,7 +539,7 @@
       "dh": "174498dd"
     },
     {
-      "name": "ROSTER_FlattenPartyListsIntoSingleRosterChain",
+      "name": "FlattenPartyListsIntoSingleRosterChain",
       "address": "00479a00",
       "lines": [
         {
@@ -549,7 +549,7 @@
       ],
       "namespace": "D2Client::GAME::Roster",
       "calledFunctions": [
-        "ROSTER_FlattenPartyListsIntoSingleRosterChain"
+        "FlattenPartyListsIntoSingleRosterChain"
       ],
       "usedTypes": [
         "D2RosterPartyListStrc",
@@ -558,7 +558,7 @@
       "dh": "770d7483"
     },
     {
-      "name": "ROSTER_MoveRosterPlayerToFront",
+      "name": "sMoveRosterPlayerToFront",
       "address": "00479a60",
       "lines": [
         {
@@ -568,7 +568,7 @@
       ],
       "namespace": "D2Client::GAME::Roster",
       "calledFunctions": [
-        "ROSTER_MoveRosterPlayerToFront"
+        "sMoveRosterPlayerToFront"
       ],
       "usedTypes": [
         "D2RosterStrc",
@@ -583,7 +583,7 @@
       ]
     },
     {
-      "name": "ROSTER_RebuildPlayerParty",
+      "name": "RebuildPlayerParty",
       "address": "00479ab0",
       "lines": [
         {
@@ -593,15 +593,15 @@
       ],
       "namespace": "D2Client::GAME::Roster",
       "calledFunctions": [
-        "ROSTER_RebuildPlayerParty",
-        "GetPlayerUnit_UI",
-        "GetRosterPlayerByGUID",
-        "ROSTER_GroupPlayersIntoParties",
-        "ROSTER_SortAllParties",
-        "ROSTER_MoveRosterPlayerToFrontOfParty",
-        "ROSTER_FlattenPartyListsIntoSingleRosterChain",
+        "RebuildPlayerParty",
+        "GetPlayerUnitUI",
+        "sGetRosterPlayerByGUID",
+        "GroupPlayersIntoParties",
+        "SortAllParties",
+        "MoveRosterPlayerToFrontOfParty",
+        "FlattenPartyListsIntoSingleRosterChain",
         "FreeRosterPartyList",
-        "ROSTER_MoveRosterPlayerToFront"
+        "sMoveRosterPlayerToFront"
       ],
       "usedTypes": [
         "D2RosterStrc",
@@ -611,7 +611,7 @@
       "dh": "52be0918"
     },
     {
-      "name": "ROSTER_SetArenaScore",
+      "name": "SetArenaScore",
       "address": "00479b10",
       "lines": [
         {
@@ -621,9 +621,9 @@
       ],
       "namespace": "D2Client::GAME::Roster",
       "calledFunctions": [
-        "ROSTER_SetArenaScore",
-        "GetRosterPlayerByGUID",
-        "ROSTER_RebuildPlayerParty",
+        "SetArenaScore",
+        "sGetRosterPlayerByGUID",
+        "RebuildPlayerParty",
         "ResetPartyUi"
       ],
       "usedTypes": [
@@ -644,7 +644,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00479b50",
+      "name": "GetRosterGuildFlags",
       "address": "00479b50",
       "lines": [
         {
@@ -654,7 +654,7 @@
       ],
       "namespace": "D2Client::GAME::Roster",
       "calledFunctions": [
-        "Unreferenced_00479b50"
+        "GetRosterGuildFlags"
       ],
       "usedTypes": [
         "D2RosterStrc",
@@ -669,7 +669,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00479b60",
+      "name": "GetRosterGuildTag",
       "address": "00479b60",
       "lines": [
         {
@@ -679,7 +679,7 @@
       ],
       "namespace": "D2Client::GAME::Roster",
       "calledFunctions": [
-        "Unreferenced_00479b60"
+        "GetRosterGuildTag"
       ],
       "dh": "dba5f60e",
       "paramStorage": [
@@ -690,7 +690,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00479b70",
+      "name": "GetRosterGuildName",
       "address": "00479b70",
       "lines": [
         {
@@ -700,7 +700,7 @@
       ],
       "namespace": "D2Client::GAME::Roster",
       "calledFunctions": [
-        "Unreferenced_00479b70"
+        "GetRosterGuildName"
       ],
       "dh": "9e4f2d10",
       "paramStorage": [
@@ -711,7 +711,7 @@
       ]
     },
     {
-      "name": "ROSTER_GetArenaScore",
+      "name": "GetArenaScore",
       "address": "00479b80",
       "lines": [
         {
@@ -721,7 +721,7 @@
       ],
       "namespace": "D2Client::GAME::Roster",
       "calledFunctions": [
-        "ROSTER_GetArenaScore"
+        "GetArenaScore"
       ],
       "usedTypes": [
         "D2RosterStrc",
@@ -797,7 +797,7 @@
       "namespace": "D2Client::GAME::Roster",
       "calledFunctions": [
         "GetRosterByGUID",
-        "GetRosterPlayerByGUID"
+        "sGetRosterPlayerByGUID"
       ],
       "usedTypes": [
         "D2RosterStrc",
@@ -848,7 +848,7 @@
       "namespace": "D2Client::GAME::Roster",
       "calledFunctions": [
         "GetUnitPartyId",
-        "GetRosterPlayerByGUID"
+        "sGetRosterPlayerByGUID"
       ],
       "usedTypes": [
         "D2RosterStrc",
@@ -864,7 +864,7 @@
       ]
     },
     {
-      "name": "ROSTER_GetLootFlag",
+      "name": "GetLootFlag",
       "address": "00479c20",
       "lines": [
         {
@@ -874,8 +874,8 @@
       ],
       "namespace": "D2Client::GAME::Roster",
       "calledFunctions": [
-        "ROSTER_GetLootFlag",
-        "GetPlayerUnit_UI",
+        "GetLootFlag",
+        "GetPlayerUnitUI",
         "GetFlag"
       ],
       "usedTypes": [
@@ -892,7 +892,7 @@
       ]
     },
     {
-      "name": "ROSTER_GetListenFlag",
+      "name": "GetListenFlag",
       "address": "00479c60",
       "lines": [
         {
@@ -902,8 +902,8 @@
       ],
       "namespace": "D2Client::GAME::Roster",
       "calledFunctions": [
-        "ROSTER_GetListenFlag",
-        "GetPlayerUnit_UI",
+        "GetListenFlag",
+        "GetPlayerUnitUI",
         "GetFlag"
       ],
       "usedTypes": [
@@ -920,7 +920,7 @@
       ]
     },
     {
-      "name": "ROSTER_GetMuteFlag",
+      "name": "GetMuteFlag",
       "address": "00479ca0",
       "lines": [
         {
@@ -930,8 +930,8 @@
       ],
       "namespace": "D2Client::GAME::Roster",
       "calledFunctions": [
-        "ROSTER_GetMuteFlag",
-        "GetPlayerUnit_UI",
+        "GetMuteFlag",
+        "GetPlayerUnitUI",
         "GetFlag"
       ],
       "usedTypes": [
@@ -948,7 +948,7 @@
       ]
     },
     {
-      "name": "ROSTER_GetHostileFlag",
+      "name": "GetHostileFlag",
       "address": "00479ce0",
       "lines": [
         {
@@ -958,8 +958,8 @@
       ],
       "namespace": "D2Client::GAME::Roster",
       "calledFunctions": [
-        "ROSTER_GetHostileFlag",
-        "GetPlayerUnit_UI",
+        "GetHostileFlag",
+        "GetPlayerUnitUI",
         "GetFlag"
       ],
       "usedTypes": [
@@ -1000,7 +1000,7 @@
       ]
     },
     {
-      "name": "ROSTER_TogglePlayerFlag",
+      "name": "sTogglePlayerFlag",
       "address": "00479d30",
       "lines": [
         {
@@ -1010,8 +1010,8 @@
       ],
       "namespace": "D2Client::GAME::Roster",
       "calledFunctions": [
-        "ROSTER_TogglePlayerFlag",
-        "GetPlayerUnit_UI",
+        "sTogglePlayerFlag",
+        "GetPlayerUnitUI",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -1039,7 +1039,7 @@
       ]
     },
     {
-      "name": "ROSTER_ToggleLootAndSend",
+      "name": "ToggleLootAndSend",
       "address": "00479da0",
       "lines": [
         {
@@ -1049,11 +1049,11 @@
       ],
       "namespace": "D2Client::GAME::Roster",
       "calledFunctions": [
-        "ROSTER_ToggleLootAndSend",
-        "ROSTER_TogglePlayerFlag",
-        "GetPlayerUnit_UI",
+        "ToggleLootAndSend",
+        "sTogglePlayerFlag",
+        "GetPlayerUnitUI",
         "GetFlag",
-        "NET_D2GS_CLIENT_Send_0x5D"
+        "SendPlayerRelation"
       ],
       "usedTypes": [
         "D2RosterStrc",
@@ -1069,7 +1069,7 @@
       ]
     },
     {
-      "name": "ROSTER_ToggleListenAndSend",
+      "name": "ToggleListenAndSend",
       "address": "00479de0",
       "lines": [
         {
@@ -1079,11 +1079,11 @@
       ],
       "namespace": "D2Client::GAME::Roster",
       "calledFunctions": [
-        "ROSTER_ToggleListenAndSend",
-        "ROSTER_TogglePlayerFlag",
-        "GetPlayerUnit_UI",
+        "ToggleListenAndSend",
+        "sTogglePlayerFlag",
+        "GetPlayerUnitUI",
         "GetFlag",
-        "NET_D2GS_CLIENT_Send_0x5D"
+        "SendPlayerRelation"
       ],
       "usedTypes": [
         "D2RosterStrc",
@@ -1099,7 +1099,7 @@
       ]
     },
     {
-      "name": "ROSTER_ToggleMuteAndSend",
+      "name": "ToggleMuteAndSend",
       "address": "00479e20",
       "lines": [
         {
@@ -1109,11 +1109,11 @@
       ],
       "namespace": "D2Client::GAME::Roster",
       "calledFunctions": [
-        "ROSTER_ToggleMuteAndSend",
-        "ROSTER_TogglePlayerFlag",
-        "GetPlayerUnit_UI",
+        "ToggleMuteAndSend",
+        "sTogglePlayerFlag",
+        "GetPlayerUnitUI",
         "GetFlag",
-        "NET_D2GS_CLIENT_Send_0x5D",
+        "SendPlayerRelation",
         "GetIgnorelist"
       ],
       "usedTypes": [
@@ -1131,7 +1131,7 @@
       ]
     },
     {
-      "name": "ClickParty_i",
+      "name": "ClickPartyI",
       "address": "00479eb0",
       "lines": [
         {
@@ -1141,9 +1141,9 @@
       ],
       "namespace": "D2Client::GAME::Roster",
       "calledFunctions": [
-        "ClickParty_i",
-        "NET_D2GS_CLIENT_Send_0x5E",
-        "ROSTER_RebuildPlayerParty",
+        "ClickPartyI",
+        "SendPartyAction",
+        "RebuildPlayerParty",
         "ResetPartyUi",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -1162,7 +1162,7 @@
       ]
     },
     {
-      "name": "ROSTER_LeaveParty",
+      "name": "LeaveParty2",
       "address": "00479f60",
       "lines": [
         {
@@ -1172,13 +1172,13 @@
       ],
       "namespace": "D2Client::GAME::Roster",
       "calledFunctions": [
-        "ROSTER_LeaveParty",
-        "GetPlayerUnit_UI",
-        "GetRosterPlayerByGUID",
+        "LeaveParty2",
+        "GetPlayerUnitUI",
+        "sGetRosterPlayerByGUID",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "ROSTER_RebuildPlayerParty",
+        "RebuildPlayerParty",
         "ResetPartyUi"
       ],
       "usedTypes": [
@@ -1200,8 +1200,8 @@
       "namespace": "D2Client::GAME::Roster",
       "calledFunctions": [
         "LeaveParty",
-        "ROSTER_LeaveParty",
-        "NET_D2GS_CLIENT_Send_0x5E"
+        "LeaveParty2",
+        "SendPartyAction"
       ],
       "usedTypes": [
         "D2RosterStrc"
@@ -1209,7 +1209,7 @@
       "dh": "3d67f005"
     },
     {
-      "name": "ROSTER_ToggleHostileAndSend",
+      "name": "ToggleHostileAndSend",
       "address": "00479fe0",
       "lines": [
         {
@@ -1219,13 +1219,13 @@
       ],
       "namespace": "D2Client::GAME::Roster",
       "calledFunctions": [
-        "ROSTER_ToggleHostileAndSend",
-        "GetPlayerUnit_UI",
+        "ToggleHostileAndSend",
+        "GetPlayerUnitUI",
         "GetFlag",
-        "ROSTER_TogglePlayerFlag",
-        "NET_D2GS_CLIENT_Send_0x5D",
+        "sTogglePlayerFlag",
+        "SendPlayerRelation",
         "GetPlayerRoster",
-        "ROSTER_LeaveParty"
+        "LeaveParty2"
       ],
       "usedTypes": [
         "D2RosterStrc",
@@ -1252,7 +1252,7 @@
       "namespace": "D2Client::GAME::Roster",
       "calledFunctions": [
         "CheckRostersArePartied",
-        "GetRosterPlayerByGUID",
+        "sGetRosterPlayerByGUID",
         "GetFlag"
       ],
       "usedTypes": [
@@ -1309,8 +1309,8 @@
       "namespace": "D2Client::GAME::Roster",
       "calledFunctions": [
         "SetRosterHpAndArea",
-        "GetRosterPlayerByGUID",
-        "ROSTER_RebuildPlayerParty",
+        "sGetRosterPlayerByGUID",
+        "RebuildPlayerParty",
         "ResetPartyUi"
       ],
       "usedTypes": [
@@ -1346,7 +1346,7 @@
       "namespace": "D2Client::GAME::Roster",
       "calledFunctions": [
         "SetRosterPosition",
-        "GetRosterPlayerByGUID"
+        "sGetRosterPlayerByGUID"
       ],
       "usedTypes": [
         "D2RosterStrc",
@@ -1369,7 +1369,7 @@
       ]
     },
     {
-      "name": "ROSTER_CheckPlayerInSameParty",
+      "name": "CheckPlayerInSameParty",
       "address": "0047a120",
       "lines": [
         {
@@ -1379,8 +1379,8 @@
       ],
       "namespace": "D2Client::GAME::Roster",
       "calledFunctions": [
-        "ROSTER_CheckPlayerInSameParty",
-        "GetPlayerUnit_UI",
+        "CheckPlayerInSameParty",
+        "GetPlayerUnitUI",
         "GetPlayerUnitPartyId"
       ],
       "usedTypes": [
@@ -1408,7 +1408,7 @@
       "namespace": "D2Client::GAME::Roster",
       "calledFunctions": [
         "GetRosterHP",
-        "GetRosterPlayerByGUID"
+        "sGetRosterPlayerByGUID"
       ],
       "usedTypes": [
         "D2RosterStrc",
@@ -1423,7 +1423,7 @@
       ]
     },
     {
-      "name": "ROSTER_CheckPlayerNotHostile",
+      "name": "CheckPlayerNotHostile",
       "address": "0047a170",
       "lines": [
         {
@@ -1433,9 +1433,9 @@
       ],
       "namespace": "D2Client::GAME::Roster",
       "calledFunctions": [
-        "ROSTER_CheckPlayerNotHostile",
-        "GetRosterPlayerByGUID",
-        "GetPlayerUnit_UI",
+        "CheckPlayerNotHostile",
+        "sGetRosterPlayerByGUID",
+        "GetPlayerUnitUI",
         "GetFlag"
       ],
       "usedTypes": [
@@ -1520,7 +1520,7 @@
       ],
       "namespace": "D2Client::GAME::Roster",
       "calledFunctions": [
-        "GetRosterPlayerByGUID",
+        "sGetRosterPlayerByGUID",
         "GetRosterNameByGUID"
       ],
       "usedTypes": [
@@ -1547,7 +1547,7 @@
       "namespace": "D2Client::GAME::Roster",
       "calledFunctions": [
         "GetPlayerRosterName",
-        "GetRosterPlayerByGUID",
+        "sGetRosterPlayerByGUID",
         "GetPlayerData",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -1579,7 +1579,7 @@
       "namespace": "D2Client::GAME::Roster",
       "calledFunctions": [
         "SetRosterPortalGuidAndDestArea",
-        "GetRosterPlayerByGUID"
+        "sGetRosterPlayerByGUID"
       ],
       "usedTypes": [
         "D2RosterStrc",
@@ -1665,7 +1665,7 @@
       "namespace": "D2Client::GAME::Roster",
       "calledFunctions": [
         "GetPlayerList",
-        "GetRosterPlayerByGUID"
+        "sGetRosterPlayerByGUID"
       ],
       "usedTypes": [
         "D2PlayerListStrc",
@@ -1692,8 +1692,8 @@
       "namespace": "D2Client::GAME::Roster",
       "calledFunctions": [
         "SetRosterPartyId",
-        "GetRosterPlayerByGUID",
-        "ROSTER_RebuildPlayerParty",
+        "sGetRosterPlayerByGUID",
+        "RebuildPlayerParty",
         "ResetPartyUi"
       ],
       "usedTypes": [
@@ -1725,7 +1725,7 @@
       "namespace": "D2Client::GAME::Roster",
       "calledFunctions": [
         "SetRosterInParty",
-        "GetRosterPlayerByGUID",
+        "sGetRosterPlayerByGUID",
         "ResetPartyUi"
       ],
       "usedTypes": [
@@ -1745,7 +1745,7 @@
       ]
     },
     {
-      "name": "ROSTER_SetPlayerHostileFlag",
+      "name": "SetPlayerHostileFlag",
       "address": "0047a370",
       "lines": [
         {
@@ -1755,13 +1755,13 @@
       ],
       "namespace": "D2Client::GAME::Roster",
       "calledFunctions": [
-        "ROSTER_SetPlayerHostileFlag",
-        "GetRosterPlayerByGUID",
+        "SetPlayerHostileFlag",
+        "sGetRosterPlayerByGUID",
         "AllocPlayerListSub",
         "SetFlag",
         "ResetPartyUi",
-        "GetPlayerUnit_UI",
-        "ROSTER_UpdateMercHostileColors"
+        "GetPlayerUnitUI",
+        "UpdateMercHostileColors"
       ],
       "usedTypes": [
         "D2RosterStrc",
@@ -1797,7 +1797,7 @@
       "namespace": "D2Client::GAME::Roster",
       "calledFunctions": [
         "AllocRosterOther",
-        "GetRosterPlayerByGUID",
+        "sGetRosterPlayerByGUID",
         "AllocClientMemory",
         "memset",
         "GetInstructionPointer",
@@ -1833,7 +1833,7 @@
       "namespace": "D2Client::GAME::Roster",
       "calledFunctions": [
         "FreeAllRosterPlayer",
-        "GetRosterPlayerByGUID",
+        "sGetRosterPlayerByGUID",
         "FreeClientMemory"
       ],
       "usedTypes": [
@@ -1854,7 +1854,7 @@
       ]
     },
     {
-      "name": "ROSTER_CheckPlayerCanLoot",
+      "name": "CheckPlayerCanLoot",
       "address": "0047a4f0",
       "lines": [
         {
@@ -1864,8 +1864,8 @@
       ],
       "namespace": "D2Client::GAME::Roster",
       "calledFunctions": [
-        "ROSTER_CheckPlayerCanLoot",
-        "GetRosterPlayerByGUID",
+        "CheckPlayerCanLoot",
+        "sGetRosterPlayerByGUID",
         "GetFlag"
       ],
       "usedTypes": [
@@ -1886,7 +1886,7 @@
       ]
     },
     {
-      "name": "ROSTER_CheckPlayersInSameParty",
+      "name": "CheckPlayersInSameParty",
       "address": "0047a520",
       "lines": [
         {
@@ -1896,8 +1896,8 @@
       ],
       "namespace": "D2Client::GAME::Roster",
       "calledFunctions": [
-        "ROSTER_CheckPlayersInSameParty",
-        "GetRosterPlayerByGUID"
+        "CheckPlayersInSameParty",
+        "sGetRosterPlayerByGUID"
       ],
       "usedTypes": [
         "D2RosterStrc",
@@ -1916,7 +1916,7 @@
       ]
     },
     {
-      "name": "ROSTER_CheckAnyPlayerHostileToMe",
+      "name": "CheckAnyPlayerHostileToMe",
       "address": "0047a560",
       "lines": [
         {
@@ -1926,8 +1926,8 @@
       ],
       "namespace": "D2Client::GAME::Roster",
       "calledFunctions": [
-        "ROSTER_CheckAnyPlayerHostileToMe",
-        "GetPlayerUnit_UI",
+        "CheckAnyPlayerHostileToMe",
+        "GetPlayerUnitUI",
         "GetFlag"
       ],
       "usedTypes": [
@@ -1937,7 +1937,7 @@
       "dh": "8516c05a"
     },
     {
-      "name": "ROSTER_HasIncomingHostile",
+      "name": "HasIncomingHostile",
       "address": "0047a5b0",
       "lines": [
         {
@@ -1947,8 +1947,8 @@
       ],
       "namespace": "D2Client::GAME::Roster",
       "calledFunctions": [
-        "ROSTER_HasIncomingHostile",
-        "GetPlayerUnit_UI",
+        "HasIncomingHostile",
+        "GetPlayerUnitUI",
         "GetFlag"
       ],
       "usedTypes": [
@@ -1965,7 +1965,7 @@
       ]
     },
     {
-      "name": "ROSTER_HasOutgoingHostile",
+      "name": "HasOutgoingHostile",
       "address": "0047a5e0",
       "lines": [
         {
@@ -1975,8 +1975,8 @@
       ],
       "namespace": "D2Client::GAME::Roster",
       "calledFunctions": [
-        "ROSTER_HasOutgoingHostile",
-        "GetPlayerUnit_UI",
+        "HasOutgoingHostile",
+        "GetPlayerUnitUI",
         "GetFlag"
       ],
       "usedTypes": [
@@ -1993,7 +1993,7 @@
       ]
     },
     {
-      "name": "ROSTER_HasIncomingLoot",
+      "name": "HasIncomingLoot",
       "address": "0047a610",
       "lines": [
         {
@@ -2003,8 +2003,8 @@
       ],
       "namespace": "D2Client::GAME::Roster",
       "calledFunctions": [
-        "ROSTER_HasIncomingLoot",
-        "GetPlayerUnit_UI",
+        "HasIncomingLoot",
+        "GetPlayerUnitUI",
         "GetFlag"
       ],
       "usedTypes": [
@@ -2021,7 +2021,7 @@
       ]
     },
     {
-      "name": "ROSTER_HasOutgoingLoot",
+      "name": "HasOutgoingLoot",
       "address": "0047a640",
       "lines": [
         {
@@ -2031,8 +2031,8 @@
       ],
       "namespace": "D2Client::GAME::Roster",
       "calledFunctions": [
-        "ROSTER_HasOutgoingLoot",
-        "GetPlayerUnit_UI",
+        "HasOutgoingLoot",
+        "GetPlayerUnitUI",
         "GetFlag"
       ],
       "usedTypes": [
@@ -2084,7 +2084,7 @@
       "namespace": "D2Client::GAME::Roster",
       "calledFunctions": [
         "SetRosterPlayerHpPercent",
-        "GetRosterPlayerByGUID"
+        "sGetRosterPlayerByGUID"
       ],
       "usedTypes": [
         "D2RosterStrc",
@@ -2115,8 +2115,8 @@
       "namespace": "D2Client::GAME::Roster",
       "calledFunctions": [
         "GetRosterPlayerHpPercent",
-        "GetRosterPlayerByGUID",
-        "GetPlayerUnit_UI"
+        "sGetRosterPlayerByGUID",
+        "GetPlayerUnitUI"
       ],
       "usedTypes": [
         "D2RosterStrc",
@@ -2132,7 +2132,7 @@
       ]
     },
     {
-      "name": "ROSTER_AllocOrUpdatePlayer",
+      "name": "AllocOrUpdatePlayer",
       "address": "0047a6f0",
       "lines": [
         {
@@ -2142,16 +2142,16 @@
       ],
       "namespace": "D2Client::GAME::Roster",
       "calledFunctions": [
-        "ROSTER_AllocOrUpdatePlayer",
+        "AllocOrUpdatePlayer",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "GetRosterByGuidOrName",
+        "sGetRosterByGuidOrName",
         "AllocClientMemory",
         "memset",
         "AllocPlayerList",
-        "ROSTER_InitializeFields",
-        "ROSTER_RebuildPlayerParty",
+        "InitFields",
+        "RebuildPlayerParty",
         "ResetPartyUi"
       ],
       "usedTypes": [
@@ -2204,7 +2204,7 @@
       ]
     },
     {
-      "name": "ROSTER_UpdatePlayerPartyInfo",
+      "name": "UpdatePlayerPartyInfo",
       "address": "0047a850",
       "lines": [
         {
@@ -2214,10 +2214,10 @@
       ],
       "namespace": "D2Client::GAME::Roster",
       "calledFunctions": [
-        "ROSTER_UpdatePlayerPartyInfo",
-        "GetRosterPlayerByGUID",
-        "ROSTER_UpdateHostileColors",
-        "ROSTER_RebuildPlayerParty",
+        "UpdatePlayerPartyInfo",
+        "sGetRosterPlayerByGUID",
+        "UpdateHostileColors",
+        "RebuildPlayerParty",
         "ResetPartyUi"
       ],
       "usedTypes": [
@@ -2265,7 +2265,7 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "ROSTER_RebuildPlayerParty",
+        "RebuildPlayerParty",
         "ResetPartyUi",
         "FreePlayerList",
         "FreeClientMemory"

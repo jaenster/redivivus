@@ -189,7 +189,7 @@ void __thiscall Destructor(::EditBoxImplementation * pThis) {
       pThis->wszScratch = 0;
     }
 
-    Core::Archive::DC6_FreeAndDelete((DC6*)pThis->pDC6);
+    Core::Archive::DC6FreeAndDelete((DC6*)pThis->pDC6);
 }
 
 void __thiscall SetNumericOnly(::EditBoxImplementation * pThis, BOOL bNumericOnly) {
@@ -199,7 +199,7 @@ void __thiscall SetNumericOnly(::EditBoxImplementation * pThis, BOOL bNumericOnl
 void __thiscall Draw(::EditBoxImplementation * pThis) {
     pThis->nBlinkTick++;
     if (pThis->bDrawFrame) {
-      Engine::Gfx::D2GFX_DrawSolidRectExBySize(pThis->nTextX - 10, pThis->nTextY - 0x10, pThis->nWidth, 0x12, 0, DRAW_LESSTRANSPARENT);
+      Engine::Gfx::DrawSolidRectExBySize(pThis->nTextX - 10, pThis->nTextY - 0x10, pThis->nWidth, 0x12, 0, DRAW_LESSTRANSPARENT);
     }
     D2Win::Src::D2WinFont::SetAndReturnLastFont(pThis->nFont);
 
@@ -671,7 +671,7 @@ EditBoxImplementationClass::EditBoxImplementationClass(int nPosX, int nPosY, int
     char szDigits[11];
     pVtable = (UIWidgetVtable*)(void*)D2Client::UI::Editbox::EditBoxImplementation::vftable;
     sprintf(szPath, "%s\\ui\\menu\\textslid", "DATA\\GLOBAL");
-    pDC6 = &D2Client::Core::Archive::IMAGE_LoadDC6Ex(szPath, 0)->nVersion;
+    pDC6 = &D2Client::Core::Archive::ImageLoadDC6Ex(szPath, 0)->nVersion;
     this->nPosX = nPosX;
     this->nPosY = nPosY;
     bHasFocus = 0;

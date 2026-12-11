@@ -4,7 +4,7 @@
   "file": "Source/D2Client/Game/Msg.cpp",
   "functions": [
     {
-      "name": "NET_SendPacket0x3f_0x1a",
+      "name": "SendPacket0x3f0x1a",
       "address": "00468f90",
       "lines": [
         {
@@ -14,13 +14,13 @@
       ],
       "namespace": "D2Client::GAME::Msg",
       "calledFunctions": [
-        "NET_SendPacket0x3f_0x1a",
-        "NET_D2GS_CLIENT_Send_SHORT"
+        "SendPacket0x3f0x1a",
+        "D2GSSendShort"
       ],
       "dh": "5395d90a"
     },
     {
-      "name": "RENDERING_GetEngineMode",
+      "name": "RenderingGetEngineMode",
       "address": "00477c90",
       "lines": [
         {
@@ -30,12 +30,12 @@
       ],
       "namespace": "D2Client::GAME::Msg",
       "calledFunctions": [
-        "RENDERING_GetEngineMode"
+        "RenderingGetEngineMode"
       ],
       "dh": "797676fb"
     },
     {
-      "name": "NET_D2GS_CLIENT_Send_0x67",
+      "name": "SendCreateGame",
       "address": "00477ca0",
       "lines": [
         {
@@ -45,10 +45,10 @@
       ],
       "namespace": "D2Client::GAME::Msg",
       "calledFunctions": [
-        "NET_D2GS_CLIENT_Send_0x67",
+        "SendCreateGame",
         "SStrCopy",
-        "CLIENT_IsArenaMode",
-        "CLIENT_GetDefaultCharClass",
+        "IsArenaMode",
+        "GetDefaultCharClass",
         "GetLanguageCode",
         "SendPacketAfterChecks"
       ],
@@ -66,7 +66,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_CLIENT_Send_0x6B",
+      "name": "SendEnterGameEnvironment",
       "address": "00477da0",
       "lines": [
         {
@@ -76,7 +76,7 @@
       ],
       "namespace": "D2Client::GAME::Msg",
       "calledFunctions": [
-        "NET_D2GS_CLIENT_Send_0x6B",
+        "SendEnterGameEnvironment",
         "SendPacketAfterChecks"
       ],
       "usedTypes": [
@@ -85,7 +85,7 @@
       "dh": "08475c73"
     },
     {
-      "name": "NET_D2GS_CLIENT_Send_0x6D_PING",
+      "name": "SendPing",
       "address": "00477dd0",
       "lines": [
         {
@@ -95,9 +95,9 @@
       ],
       "namespace": "D2Client::GAME::Msg",
       "calledFunctions": [
-        "NET_D2GS_CLIENT_Send_0x6D_PING",
+        "SendPing",
         "GetTickCount",
-        "GAME_GetAveragePing",
+        "GetAveragePing",
         "SendPacketAfterChecks"
       ],
       "usedTypes": [
@@ -109,7 +109,7 @@
       "dh": "51c6ad0e"
     },
     {
-      "name": "NET_D2GS_CLIENT_Send_0x69",
+      "name": "SendLeaveGame",
       "address": "00477ee0",
       "lines": [
         {
@@ -119,9 +119,9 @@
       ],
       "namespace": "D2Client::GAME::Msg",
       "calledFunctions": [
-        "NET_D2GS_CLIENT_Send_0x69",
+        "SendLeaveGame",
         "SendPacketAfterChecks",
-        "CLIENT_GetBNetClientCallbacks"
+        "GetBNetClientCallbacks"
       ],
       "usedTypes": [
         "D2BNetClientCallbacksStrc",
@@ -130,7 +130,7 @@
       "dh": "b7ad9365"
     },
     {
-      "name": "NET_D2GS_CLIENT_Send_0x68",
+      "name": "SendGameLogon",
       "address": "00477f70",
       "lines": [
         {
@@ -140,12 +140,12 @@
       ],
       "namespace": "D2Client::GAME::Msg",
       "calledFunctions": [
-        "NET_D2GS_CLIENT_Send_0x68",
-        "GAME_GetBNetClientCallbacks",
+        "SendGameLogon",
+        "GetBNetClientCallbacks",
         "D2CheckExpansionGame",
         "GetLanguageCode",
-        "CLIENT_IsArenaMode",
-        "CLIENT_GetDefaultCharClass",
+        "IsArenaMode",
+        "GetDefaultCharClass",
         "SStrCopy",
         "SendPacketAfterChecks"
       ],
@@ -170,7 +170,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_CLIENT_Send_0x6A",
+      "name": "SendUnknown1",
       "address": "00478010",
       "lines": [
         {
@@ -180,7 +180,7 @@
       ],
       "namespace": "D2Client::GAME::Msg",
       "calledFunctions": [
-        "NET_D2GS_CLIENT_Send_0x6A",
+        "SendUnknown1",
         "SendPacketAfterChecks"
       ],
       "usedTypes": [
@@ -189,7 +189,7 @@
       "dh": "1cf7ef21"
     },
     {
-      "name": "MSG_ReadSaveFileToBuffer",
+      "name": "sReadSaveFileToBuffer",
       "address": "00478040",
       "lines": [
         {
@@ -199,7 +199,7 @@
       ],
       "namespace": "D2Client::GAME::Msg",
       "calledFunctions": [
-        "MSG_ReadSaveFileToBuffer",
+        "sReadSaveFileToBuffer",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -226,7 +226,7 @@
       ]
     },
     {
-      "name": "LOADING_SetProgressRatio",
+      "name": "LoadingSetProgressRatio",
       "address": "00478130",
       "lines": [
         {
@@ -236,7 +236,7 @@
       ],
       "namespace": "D2Client::GAME::Msg",
       "calledFunctions": [
-        "LOADING_SetProgressRatio"
+        "LoadingSetProgressRatio"
       ],
       "usedTypes": [
         "int32_t"
@@ -254,7 +254,7 @@
       ]
     },
     {
-      "name": "LOADING_GetProgressRatio",
+      "name": "LoadingGetProgressRatio",
       "address": "00478150",
       "lines": [
         {
@@ -264,12 +264,12 @@
       ],
       "namespace": "D2Client::GAME::Msg",
       "calledFunctions": [
-        "LOADING_GetProgressRatio"
+        "LoadingGetProgressRatio"
       ],
       "dh": "caafd6e9"
     },
     {
-      "name": "LOADING_AnimateProgressBar",
+      "name": "LoadingAnimateProgressBar",
       "address": "00478160",
       "lines": [
         {
@@ -279,7 +279,7 @@
       ],
       "namespace": "D2Client::GAME::Msg",
       "calledFunctions": [
-        "LOADING_AnimateProgressBar",
+        "LoadingAnimateProgressBar",
         "UILoadGame"
       ],
       "usedTypes": [
@@ -298,7 +298,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_CLIENT_Send_0x6C",
+      "name": "SendSaveFile",
       "address": "004781d0",
       "lines": [
         {
@@ -308,12 +308,12 @@
       ],
       "namespace": "D2Client::GAME::Msg",
       "calledFunctions": [
-        "NET_D2GS_CLIENT_Send_0x6C",
-        "MSG_ReadSaveFileToBuffer",
+        "SendSaveFile",
+        "sReadSaveFileToBuffer",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "LOADING_AnimateProgressBar",
+        "LoadingAnimateProgressBar",
         "SendPacketAfterChecks",
         "FreeClientMemory"
       ],
@@ -331,7 +331,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_CLIENT_Send",
+      "name": "sD2GSSend",
       "address": "00478350",
       "lines": [
         {
@@ -341,7 +341,7 @@
       ],
       "namespace": "D2Client::GAME::Msg",
       "calledFunctions": [
-        "NET_D2GS_CLIENT_Send",
+        "sD2GSSend",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -367,7 +367,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_CLIENT_Send_CMD",
+      "name": "D2GSSendCmd",
       "address": "00478590",
       "lines": [
         {
@@ -377,8 +377,8 @@
       ],
       "namespace": "D2Client::GAME::Msg",
       "calledFunctions": [
-        "NET_D2GS_CLIENT_Send_CMD",
-        "NET_D2GS_CLIENT_Send"
+        "D2GSSendCmd",
+        "sD2GSSend"
       ],
       "usedTypes": [
         "uint8_t"
@@ -392,7 +392,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_CLIENT_Send_SHORT",
+      "name": "D2GSSendShort",
       "address": "004785b0",
       "lines": [
         {
@@ -402,8 +402,8 @@
       ],
       "namespace": "D2Client::GAME::Msg",
       "calledFunctions": [
-        "NET_D2GS_CLIENT_Send_SHORT",
-        "NET_D2GS_CLIENT_Send"
+        "D2GSSendShort",
+        "sD2GSSend"
       ],
       "usedTypes": [
         "D2GSPacketClt_CMD_SHORT",
@@ -423,7 +423,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_CLIENT_Send_SHORT_SHORT",
+      "name": "D2GSSendShortShort",
       "address": "004785d0",
       "lines": [
         {
@@ -433,8 +433,8 @@
       ],
       "namespace": "D2Client::GAME::Msg",
       "calledFunctions": [
-        "NET_D2GS_CLIENT_Send_SHORT_SHORT",
-        "NET_D2GS_CLIENT_Send"
+        "D2GSSendShortShort",
+        "sD2GSSend"
       ],
       "usedTypes": [
         "D2GSPacketClt_CMD_SHORT_SHORT",
@@ -458,7 +458,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_CLIENT_Send_SHORT_SHORT_SHORT",
+      "name": "D2GSSendShortShortShort",
       "address": "00478600",
       "lines": [
         {
@@ -468,8 +468,8 @@
       ],
       "namespace": "D2Client::GAME::Msg",
       "calledFunctions": [
-        "NET_D2GS_CLIENT_Send_SHORT_SHORT_SHORT",
-        "NET_D2GS_CLIENT_Send"
+        "D2GSSendShortShortShort",
+        "sD2GSSend"
       ],
       "usedTypes": [
         "D2GSPacketClt_CMD_SHORT_SHORT_SHORT",
@@ -497,7 +497,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_CLIENT_Send_SHORT_SHORT_SHORT_SHORT",
+      "name": "D2GSSendShortShortShortShort",
       "address": "00478640",
       "lines": [
         {
@@ -507,8 +507,8 @@
       ],
       "namespace": "D2Client::GAME::Msg",
       "calledFunctions": [
-        "NET_D2GS_CLIENT_Send_SHORT_SHORT_SHORT_SHORT",
-        "NET_D2GS_CLIENT_Send"
+        "D2GSSendShortShortShortShort",
+        "sD2GSSend"
       ],
       "usedTypes": [
         "D2GSPacketClt_CMD_SHORT_SHORT_SHORT_SHORT",
@@ -540,7 +540,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_CLIENT_Send_INT",
+      "name": "D2GSSendInt",
       "address": "00478680",
       "lines": [
         {
@@ -550,8 +550,8 @@
       ],
       "namespace": "D2Client::GAME::Msg",
       "calledFunctions": [
-        "NET_D2GS_CLIENT_Send_INT",
-        "NET_D2GS_CLIENT_Send"
+        "D2GSSendInt",
+        "sD2GSSend"
       ],
       "usedTypes": [
         "D2GSPacketClt_CMD_INT",
@@ -571,7 +571,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_CLIENT_Send_INT_INT",
+      "name": "D2GSSendIntInt",
       "address": "004786a0",
       "lines": [
         {
@@ -581,8 +581,8 @@
       ],
       "namespace": "D2Client::GAME::Msg",
       "calledFunctions": [
-        "NET_D2GS_CLIENT_Send_INT_INT",
-        "NET_D2GS_CLIENT_Send"
+        "D2GSSendIntInt",
+        "sD2GSSend"
       ],
       "usedTypes": [
         "D2GSPacketClt_CMD_INT_INT",
@@ -606,7 +606,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_CLIENT_Send_INT_INT_INT",
+      "name": "D2GSSendIntIntInt",
       "address": "004786d0",
       "lines": [
         {
@@ -616,8 +616,8 @@
       ],
       "namespace": "D2Client::GAME::Msg",
       "calledFunctions": [
-        "NET_D2GS_CLIENT_Send_INT_INT_INT",
-        "NET_D2GS_CLIENT_Send"
+        "D2GSSendIntIntInt",
+        "sD2GSSend"
       ],
       "usedTypes": [
         "D2GSPacketClt_CMD_INT_INT_INT",
@@ -645,7 +645,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_CLIENT_Send_INT_INT_INT_INT",
+      "name": "D2GSSendIntIntIntInt",
       "address": "00478700",
       "lines": [
         {
@@ -655,8 +655,8 @@
       ],
       "namespace": "D2Client::GAME::Msg",
       "calledFunctions": [
-        "NET_D2GS_CLIENT_Send_INT_INT_INT_INT",
-        "NET_D2GS_CLIENT_Send"
+        "D2GSSendIntIntIntInt",
+        "sD2GSSend"
       ],
       "usedTypes": [
         "D2GSPacketClt_CMD_INT_INT_INT_INT",
@@ -688,7 +688,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_CLIENT_Send_0x5D",
+      "name": "SendPlayerRelation",
       "address": "00478740",
       "lines": [
         {
@@ -698,8 +698,8 @@
       ],
       "namespace": "D2Client::GAME::Msg",
       "calledFunctions": [
-        "NET_D2GS_CLIENT_Send_0x5D",
-        "NET_D2GS_CLIENT_Send"
+        "SendPlayerRelation",
+        "sD2GSSend"
       ],
       "usedTypes": [
         "D2GSPacketClt0x5D",
@@ -723,7 +723,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_CLIENT_Send_0x5E",
+      "name": "SendPartyAction",
       "address": "00478780",
       "lines": [
         {
@@ -733,8 +733,8 @@
       ],
       "namespace": "D2Client::GAME::Msg",
       "calledFunctions": [
-        "NET_D2GS_CLIENT_Send_0x5E",
-        "NET_D2GS_CLIENT_Send"
+        "SendPartyAction",
+        "sD2GSSend"
       ],
       "usedTypes": [
         "D2GSPacketClt0x5E",
@@ -753,7 +753,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_CLIENT_Send_Chat",
+      "name": "D2GSSendChat",
       "address": "004787b0",
       "lines": [
         {
@@ -763,9 +763,9 @@
       ],
       "namespace": "D2Client::GAME::Msg",
       "calledFunctions": [
-        "NET_D2GS_CLIENT_Send_Chat",
+        "D2GSSendChat",
         "SStrCopy",
-        "NET_D2GS_CLIENT_Send"
+        "sD2GSSend"
       ],
       "usedTypes": [
         "D2ChatPacketBuildStrc",
@@ -781,7 +781,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_CLIENT_Send_0x66",
+      "name": "SendWardenResponse",
       "address": "00478830",
       "lines": [
         {
@@ -791,13 +791,13 @@
       ],
       "namespace": "D2Client::GAME::Msg",
       "calledFunctions": [
-        "NET_D2GS_CLIENT_Send_0x66",
+        "SendWardenResponse",
         "NET_D2GS_CLIENT_Send_0x66_HaltTail",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "memcpy",
-        "NET_D2GS_CLIENT_Send"
+        "sD2GSSend"
       ],
       "usedTypes": [
         "D2GSPacketClt0x",

@@ -4,7 +4,7 @@
   "file": "Source/D2Client/Core/Archive.cpp",
   "functions": [
     {
-      "name": "IMAGE_LoadDC6Ex",
+      "name": "ImageLoadDC6Ex",
       "address": "004788b0",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Client::Core::Archive",
       "calledFunctions": [
-        "IMAGE_LoadDC6Ex",
+        "ImageLoadDC6Ex",
         "ImageReturnImageExtension",
         "GetMemoryPool",
         "D2FILE_AllocAndLoadD2File",
@@ -39,7 +39,7 @@
       ]
     },
     {
-      "name": "IMAGE_LoadWeatherDC6ToPointer",
+      "name": "ImageLoadWeatherDC6ToPointer",
       "address": "00478950",
       "lines": [
         {
@@ -49,7 +49,7 @@
       ],
       "namespace": "D2Client::Core::Archive",
       "calledFunctions": [
-        "IMAGE_LoadWeatherDC6ToPointer",
+        "ImageLoadWeatherDC6ToPointer",
         "ImageReturnImageExtension",
         "GetMemoryPool",
         "D2FILE_AllocAndLoadD2File",
@@ -78,7 +78,7 @@
       ]
     },
     {
-      "name": "DC6_FreeAndDelete",
+      "name": "DC6FreeAndDelete",
       "address": "00478a00",
       "lines": [
         {
@@ -88,7 +88,7 @@
       ],
       "namespace": "D2Client::Core::Archive",
       "calledFunctions": [
-        "DC6_FreeAndDelete",
+        "DC6FreeAndDelete",
         "DeleteCellFile",
         "FreeClientMemory"
       ],

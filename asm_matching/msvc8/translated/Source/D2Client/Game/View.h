@@ -23,36 +23,36 @@ namespace D2Client { namespace GAME { namespace View {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
-void __fastcall DRAW_CoordIsInCoord(int32_t nWorldX, int32_t nWorldY, uint8_t * pOutIntensity, uint8_t * pOutRed, uint8_t * pOutGreen, uint8_t * pOutBlue);
+void __fastcall DrawCoordIsInCoord(int32_t nWorldX, int32_t nWorldY, uint8_t * pOutIntensity, uint8_t * pOutRed, uint8_t * pOutGreen, uint8_t * pOutBlue);
 void __stdcall DrawLight();
-void __stdcall VIEW_Init();
-uint8_t * __stdcall VIEW_AllocByteTable(uint32_t nDim, int32_t nSteps);
-void __fastcall Unreferenced_00475c30(LPVOID pMemory);
+void __stdcall Init();
+uint8_t * __stdcall AllocByteTable(uint32_t nDim, int32_t nSteps);
+void __fastcall FreeByteTable(LPVOID pMemory);
 // Allocates a (nDim × nDim × (nSteps+1)) pointer table via D2MEM_VirtualAlloc and fills it with pointers into gPaletteTransitionTable for each interpolated palette entry. Used to build lighting/palette blend lookup tables for the game view renderer. Returns the base pointer of the allocated table.
-uint8_t * * __stdcall VIEW_AllocPalettePointerTable(uint32_t nDim, uint32_t nSteps);
-void __fastcall Unreferenced_00475d20(LPVOID pMemory);
-uint8_t * * __stdcall VIEW_AllocPalettePointerTable2(uint32_t nDim, int32_t nSteps);
-void __fastcall Unreferenced_00475de0(LPVOID pMemory);
-void __stdcall VIEW_InitLookupTables();
-void __stdcall VIEW_FreeDC6Images();
-// Frees all five global palette lookup tables (gpViewPalPointerTable32x8, gpViewPalByteTable32x16, gpViewPalByteTable16x32, gpViewPalPointerTable32x32, gpViewPalByteTable32x40) via D2MEM_VirtualFree, NULLs them, resets gnSoundShakeVolume to 0, and calls VIEW_FreeDC6Images. Halts with an internal error if any table is NULL while an earlier one is not.
-void __stdcall VIEW_FreeLookupTables();
+uint8_t * * __stdcall AllocPalettePointerTable(uint32_t nDim, uint32_t nSteps);
+void __fastcall FreePalettePointerTable(LPVOID pMemory);
+uint8_t * * __stdcall AllocPalettePointerTable2(uint32_t nDim, int32_t nSteps);
+void __fastcall FreePalettePointerTable2(LPVOID pMemory);
+void __stdcall InitLookupTables();
+void __stdcall FreeDC6Images();
+// Frees all five global palette lookup tables (gpViewPalPointerTable32x8, gpViewPalByteTable32x16, gpViewPalByteTable16x32, gpViewPalPointerTable32x32, gpViewPalByteTable32x40) via D2MEM_VirtualFree, NULLs them, resets gnSoundShakeVolume to 0, and calls FreeDC6Images. Halts with an internal error if any table is NULL while an earlier one is not.
+void __stdcall FreeLookupTables();
 // @sourcefile .\GAME\View.cpp
 void __fastcall FreeGameView(struct D2GameViewStrc * pGameView);
 void __fastcall SetFlag0x1(struct D2GameViewStrc * pGameView);
 void __fastcall SetViewRectangleSize(struct D2GameViewStrc * pGameView, int32_t xLeft, int32_t yTop, int32_t xRight, int32_t yBottom);
-void __fastcall VIEW_GetViewRect(struct D2GameViewStrc * pGameView, int * pLeft, int * pTop, int * pRight, int * pBottom);
+void __fastcall GetViewRect(struct D2GameViewStrc * pGameView, int * pLeft, int * pTop, int * pRight, int * pBottom);
 void __fastcall SetCenterXY(struct D2GameViewStrc * pGameView, uint32_t x, uint32_t y);
 void __fastcall GetCenterXY(struct D2GameViewStrc * pGameView, int * nCenterX, int * nCenterY);
-void __fastcall VIEW_ConvertViewCoordsToIsometric(struct D2GameViewStrc * pGameView, int32_t nOffsetX, int32_t nOffsetY, int * pOutX, int * pOutY);
-void __fastcall GAMEVIEW_PrepareScene(struct D2GameViewStrc * pGameView, uint32_t nFlags);
-void __stdcall VIEW_GenerateRandomViewParams(int32_t nStarIndex, int32_t bRespawn);
-// Renders the animated star-field overlay used in the Arcane Sanctuary. On first call, seeds a PRNG from SHAKE_StartTickcount, generates 8 brightness-graduated palette entries into gaArcaneStarColorTable, then calls VIEW_GenerateRandomViewParams for each of the 256 stars. Each frame, draws all 256 stars as single-pixel lines using DrawLine. Every 40 ms (tick delta > 0x28), advances each star's X position by its velocity; stars that fall off-screen are re-randomised via VIEW_GenerateRandomViewParams.
-void __stdcall DRAW_Overlay_ArcaneStars();
-void __stdcall VIEW_ToggleFrameDrawCounter();
+void __fastcall ConvertViewCoordsToIsometric(struct D2GameViewStrc * pGameView, int32_t nOffsetX, int32_t nOffsetY, int * pOutX, int * pOutY);
+void __fastcall PrepareScene(struct D2GameViewStrc * pGameView, uint32_t nFlags);
+void __stdcall GenerateRandomViewParams(int32_t nStarIndex, int32_t bRespawn);
+// Renders the animated star-field overlay used in the Arcane Sanctuary. On first call, seeds a PRNG from SHAKE_StartTickcount, generates 8 brightness-graduated palette entries into gaArcaneStarColorTable, then calls GenerateRandomViewParams for each of the 256 stars. Each frame, draws all 256 stars as single-pixel lines using DrawLine. Every 40 ms (tick delta > 0x28), advances each star's X position by its velocity; stars that fall off-screen are re-randomised via GenerateRandomViewParams.
+void __stdcall DrawOverlayArcaneStars();
+void __stdcall ToggleFrameDrawCounter();
 void __fastcall SetShake(int32_t nAmplitude, int32_t nArg3, int32_t nArg1, int32_t nArg2);
-BOOL __fastcall SHAKE_GetShake(int * pShakeX, int * pShakeY);
-void __stdcall SHAKE_Reset();
+BOOL __fastcall ShakeGetShake(int * pShakeX, int * pShakeY);
+void __stdcall ShakeReset();
 // Allocates and initializes a D2GameViewStrc (0xEABC bytes) for the game renderer. Validates that the three required palette tables are non-NULL (halts otherwise), calls SetRect to zero the viewport, copies palette table pointers into the struct, stubs and resets wall data, sets the active flag (nFlags|=1), and resets gnLastLightmapUpdateFrame. Returns the new view struct.
 // @sourcefile .\GAME\View.cpp
 struct D2GameViewStrc * __stdcall AllocGameView();
@@ -65,7 +65,7 @@ struct D2GameViewStrc * __stdcall AllocGameView();
 // Already-documented — existing description is detailed and accurate (6-layer world rendering pipeline: background FX, underfloor, floor tiles, shadows, units, roofs/weather; handles perspective scale, lightmap updates, level-specific FX for Arcane Sanctuary and Arreat Summit).
 void __fastcall ViewDraw2(struct D2GameViewStrc * pGameView);
 // Applies screen-shake offset to the camera center point. Computes shake magnitude from elapsed ticks using a three-phase envelope (fade-in over Arg3, sustain over Arg1, fade-out over Arg2). Rolls random X/Y offsets from the player unit seed and adds them to *pCenterX/*pCenterY. Updates the global shake-sound volume proportionally; zeros shake state when the envelope expires.
-void __fastcall SHAKE_AdjustCenterByShake(uint32_t * pCenterX, uint32_t * pCenterY);
+void __fastcall ShakeAdjustCenterByShake(uint32_t * pCenterX, uint32_t * pCenterY);
 #endif // D2_MODULE_D2Client
 // 2 internal functions (defined in .cpp)
 

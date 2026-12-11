@@ -894,7 +894,7 @@
         "IsSoundEffectsInitialized",
         "GetOptionsMusic",
         "SetMusicEnabled",
-        "SOUND_FadeOutMusic",
+        "FadeOutMusic",
         "SetOptionsMusic"
       ],
       "usedTypes": [

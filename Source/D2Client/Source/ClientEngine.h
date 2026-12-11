@@ -32,55 +32,55 @@ namespace D2Client::Source::ClientEngine {
 void __fastcall DenOfEvilLight(struct D2RoomStrc * pRoom);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
-void __stdcall CLIENT_QuestEvent_CairnStonesPortal();
+void __stdcall QuestEventCairnStonesPortal();
 void __stdcall DenOfEvilSpecific(struct D2RoomStrc * pRoom);
-void __stdcall CLIENT_QuestEvent_DenOfEvilLightReset();
+void __stdcall QuestEventDenOfEvilLightReset();
 // Iterate act rooms and apply DenOfEvil-specific lighting to matching rooms.
-void __stdcall ClientLight_ApplyDenOfEvilLighting();
-void __stdcall CLIENT_QuestEvent_PlaceHoradricStaff();
-void __stdcall CLIENT_QuestEvent_RestoreTaintedSun();
-void __stdcall CLIENT_QuestEvent_DiabloSpawnInChaosSanctuary();
-void __stdcall CLIENT_QuestEvent_HoradricForge();
-void __stdcall CLIENT_QuestEvent_StartGameEndCountdown();
-void __fastcall CLIENT_SpawnOverseerControlMissile(struct D2UnitStrc * pUnit);
-void __stdcall CLIENT_QuestEvent_FreeAnyaFromIce();
-void __stdcall CLIENT_QuestEvent_NihlathakTransformation();
-void __stdcall CLIENT_QuestEvent_WorldstoneShake();
-void __fastcall CLIENT_SpawnAncientDeathMissile(struct D2UnitStrc * pUnit);
-void __fastcall HandleIncoming0x89(int32_t nEventId);
-void __fastcall CLIENT_BossDeath_BloodRaven(struct D2UnitStrc * pUnit);
-void __fastcall CLIENT_SpawnTowerMistEffect(struct D2UnitStrc * pUnit);
-void __fastcall CLIENT_SpawnOrbMistEffect(struct D2UnitStrc * pUnit);
-void __fastcall CLIENT_BossDeath_Mephisto(struct D2UnitStrc * pUnit);
-void __fastcall CLIENT_BossDeath_Andariel(struct D2UnitStrc * pUnit);
-void __fastcall CLIENT_BossDeath_Radament(struct D2UnitStrc * pBossUnit);
-void __fastcall CLIENT_BossDeath_SandMaggotQueen(struct D2UnitStrc * pBossUnit);
-void __fastcall CLIENT_BossDeath_Duriel(struct D2UnitStrc * pBossUnit);
-void __fastcall CLIENT_BossDeath_Izual(struct D2UnitStrc * pUnit);
-void __fastcall CLIENT_StoreUnitGuidForQuestTracking(struct D2UnitStrc * pUnit);
-void __stdcall CLIENT_BossDeath_Baal();
-int __stdcall CLIENT_GetDenOfEvilLightIntensity(uint8_t * pRed, uint8_t * pGreen, uint8_t * pBlue);
-int __fastcall ROOM_GetLevelLightColor(struct D2RoomStrc * pRoom, char * pRed, char * pGreen, char * pBlue);
+void __stdcall ApplyDenOfEvilLighting();
+void __stdcall QuestEventPlaceHoradricStaff();
+void __stdcall QuestEventRestoreTaintedSun();
+void __stdcall QuestEventDiabloSpawnInChaosSanctuary();
+void __stdcall QuestEventHoradricForge();
+void __stdcall QuestEventStartGameEndCountdown();
+void __fastcall SpawnOverseerControlMissile(struct D2UnitStrc * pUnit);
+void __stdcall QuestEventFreeAnyaFromIce();
+void __stdcall QuestEventNihlathakTransformation();
+void __stdcall QuestEventWorldstoneShake();
+void __fastcall SpawnAncientDeathMissile(struct D2UnitStrc * pUnit);
+void __fastcall DispatchQuestEvent(int32_t nEventId);
+void __fastcall BossDeathBloodRaven(struct D2UnitStrc * pUnit);
+void __fastcall SpawnTowerMistEffect(struct D2UnitStrc * pUnit);
+void __fastcall SpawnOrbMistEffect(struct D2UnitStrc * pUnit);
+void __fastcall BossDeathMephisto(struct D2UnitStrc * pUnit);
+void __fastcall BossDeathAndariel(struct D2UnitStrc * pUnit);
+void __fastcall BossDeathRadament(struct D2UnitStrc * pBossUnit);
+void __fastcall BossDeathSandMaggotQueen(struct D2UnitStrc * pBossUnit);
+void __fastcall BossDeathDuriel(struct D2UnitStrc * pBossUnit);
+void __fastcall BossDeathIzual(struct D2UnitStrc * pUnit);
+void __fastcall StoreUnitGuidForQuestTracking(struct D2UnitStrc * pUnit);
+void __stdcall BossDeathBaal();
+int __stdcall GetDenOfEvilLightIntensity(uint8_t * pRed, uint8_t * pGreen, uint8_t * pBlue);
+int __fastcall RoomGetLevelLightColor(struct D2RoomStrc * pRoom, char * pRed, char * pGreen, char * pBlue);
 // Ticks special light timers; triggers DenOfEvil lighting and clears related state when timers expire.
-void __stdcall ClientLight_UpdateLightTimers();
-void __fastcall CLIENT_CheckWorldstoneShake(struct D2RoomStrc * pRoom);
-void __stdcall CLIENT_InitializeQuestStateGlobals();
-void __fastcall CLIENT_SetQuestGameEndTimer(int32_t nSeconds);
-void __fastcall CLIENT_SpawnWorldstoneShakeParticle(struct D2UnitStrc * pUnit);
+void __stdcall UpdateLightTimers();
+void __fastcall CheckWorldstoneShake(struct D2RoomStrc * pRoom);
+void __stdcall InitQuestStateGlobals();
+void __fastcall SetQuestGameEndTimer(int32_t nSeconds);
+void __fastcall SpawnWorldstoneShakeParticle(struct D2UnitStrc * pUnit);
 // EBX is not an argument: the body never reads it.
-void DRAW_Overlay_SecondsLeftToGame();
-// @wasnamed DRAW_Overlay_SecondsLeftToGame - one name on two different functions.
+void DrawOverlaySecondsLeftToGame();
+// @wasnamed DrawOverlaySecondsLeftToGame - one name on two different functions.
 // @evidence Body is one instruction: JMP 0x0046c060. The apparent 'duplicate body' was Ghidra following the jump.
-// EBX is not an argument: the target DRAW_Overlay_SecondsLeftToGame never reads it.
-void thunk_DRAW_Overlay_SecondsLeftToGame();
-void __fastcall CLIENT_SpawnMonstersAroundUnit(struct D2UnitStrc * pUnit, int32_t nMonsterClassId, int32_t nSpawnCount);
-void __fastcall DRLGROOM_SpawnRandomMonsters(struct D2RoomStrc * pRoom);
-int32_t __fastcall CLIENT_ForEachUnitInAdjacentRooms(struct D2UnitStrc * pUnit, struct D2UnitStrc * * ppBestUnit, int32_t * pnBestValue, fnRoomUnitScanCallback pfnCallback);
-int __fastcall CLIENT_FindClosestDeadUnitCallback(struct D2UnitStrc * pSourceUnit, struct D2UnitStrc * pCandidate, struct D2UnitStrc * * ppBestUnit, int * pnBestDistance);
-eD2UnitType __fastcall CLIENT_FindNearbyCorpseCallback(struct D2UnitStrc * pSourceUnit, struct D2UnitStrc * pCandidate, struct D2UnitStrc * * ppBestUnit, int * pnBestDistance);
-void __fastcall CLIENT_RegisterActiveUnitInSlot(struct D2UnitStrc * nUnitId);
-void __fastcall CLIENT_UnregisterActiveUnitFromSlot(struct D2UnitStrc * nUnitId);
-void __stdcall CLIENT_ClearActiveUnitSlotArray();
+// EBX is not an argument: the target DrawOverlaySecondsLeftToGame never reads it.
+void DrawOverlaySecondsLeftToGameThunk();
+void __fastcall SpawnMonstersAroundUnit(struct D2UnitStrc * pUnit, int32_t nMonsterClassId, int32_t nSpawnCount);
+void __fastcall DrlgRoomSpawnRandomMonsters(struct D2RoomStrc * pRoom);
+int32_t __fastcall ForEachUnitInAdjacentRooms(struct D2UnitStrc * pUnit, struct D2UnitStrc * * ppBestUnit, int32_t * pnBestValue, fnRoomUnitScanCallback pfnCallback);
+int __fastcall FindClosestDeadUnitCallback(struct D2UnitStrc * pSourceUnit, struct D2UnitStrc * pCandidate, struct D2UnitStrc * * ppBestUnit, int * pnBestDistance);
+eD2UnitType __fastcall FindNearbyCorpseCallback(struct D2UnitStrc * pSourceUnit, struct D2UnitStrc * pCandidate, struct D2UnitStrc * * ppBestUnit, int * pnBestDistance);
+void __fastcall RegisterActiveUnitInSlot(struct D2UnitStrc * nUnitId);
+void __fastcall UnregisterActiveUnitFromSlot(struct D2UnitStrc * nUnitId);
+void __stdcall ClearActiveUnitSlotArray();
 // CLIENT-SIDE AI BEHAVIOR DISPATCHER:
 // Similar to server-side 4-stage pipeline but simpler
 // Finds closest tracked unit or player, sends network messages:
@@ -88,17 +88,17 @@ void __stdcall CLIENT_ClearActiveUnitSlotArray();
 // - Chase (distance-based behavior)
 // - Attack (if in range)
 // - Special cases: Corpse seekers, idle wanderers, basic chase
-// Called from CUNIT_UpdateClientFramesAndAI
-void __fastcall CLIENT_DispatchMonsterAiBehavior(struct D2UnitStrc * pUnit);
-struct D2OverlayTxt * __fastcall Unreferenced_0046d9c0(int nIndex);
-eD2UnitType __fastcall CLIENT_GetEffectiveUnitType(struct D2UnitStrc * pUnit);
-int __fastcall CLIENT_GetEffectiveAnimMode(struct D2UnitStrc * pUnit);
-DWORD __fastcall CLIENT_GetEffectiveClassId(struct D2UnitStrc * pUnit);
-void RENDERING_TogglePerspective_Thunk();
-void RENDERING_ToggleBlendedShadows_Thunk();
-void RENDERING_ToggleLowQuality_Thunk();
-void __fastcall WARDEN_FreeModuleLibraries_Thunk_Unref_0047f940(struct D2WardenModuleStrc * pWardenModule);
-void __fastcall WARDEN_FreeModuleLibraries_Thunk_Unref_0047fbe0(struct D2WardenModuleStrc * pWardenModule);
+// Called from CUnitUpdateClientFramesAndAI
+void __fastcall DispatchMonsterAiBehavior(struct D2UnitStrc * pUnit);
+struct D2OverlayTxt * __fastcall OverlayGetLine(int nIndex);
+eD2UnitType __fastcall GetEffectiveUnitType(struct D2UnitStrc * pUnit);
+int __fastcall GetEffectiveAnimMode(struct D2UnitStrc * pUnit);
+DWORD __fastcall GetEffectiveClassId(struct D2UnitStrc * pUnit);
+void RenderingTogglePerspectiveThunk();
+void RenderingToggleBlendedShadowsThunk();
+void RenderingToggleLowQualityThunk();
+void __fastcall WardenFreeModuleLibrariesThunk(struct D2WardenModuleStrc * pWardenModule);
+void __fastcall WardenFreeModuleLibrariesThunk2(struct D2WardenModuleStrc * pWardenModule);
 #endif // D2_MODULE_D2Client
 // 19 internal functions (defined in .cpp)
 

@@ -15,9 +15,9 @@
       "namespace": "D2Client::UI::UseItem",
       "calledFunctions": [
         "sItemToggleHandState",
-        "ITEM_SetItemOnHand",
-        "SOUND_GetIdFromUnit",
-        "SOUND_PlaySound"
+        "ItemSetItemOnHand",
+        "SoundGetIdFromUnit",
+        "SoundPlaySound"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -44,13 +44,13 @@
       "namespace": "D2Client::UI::UseItem",
       "calledFunctions": [
         "TextHandleMouseMove",
-        "SOUND_PlaySound",
+        "SoundPlaySound",
         "AllocDialogStrc",
         "SetHighlightStyle",
         "GetLocaleString",
         "AddStringData",
-        "GetPlayerUnit_UI",
-        "NET_D2GS_CLIENT_Send_INT_INT_INT_INT",
+        "GetPlayerUnitUI",
+        "D2GSSendIntIntIntInt",
         "SubmitItem"
       ],
       "usedTypes": [
@@ -74,7 +74,7 @@
       "namespace": "D2Client::UI::UseItem",
       "calledFunctions": [
         "TextHandleItemUse",
-        "SOUND_PlaySound"
+        "SoundPlaySound"
       ],
       "usedTypes": [
         "int32_t",
@@ -110,7 +110,7 @@
         "InputInventoryMouseMove",
         "TextHandleItemUse",
         "HandleInventoryLeftDown",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "INVENTORYGetHandItem",
         "ItemsGetLine",
         "CheckItemFlag",
@@ -119,7 +119,7 @@
         "CheckIfItemCanHaveSockets",
         "CheckIfItemCanBeNamed",
         "sItemToggleHandState",
-        "SOUND_PlaySound"
+        "SoundPlaySound"
       ],
       "usedTypes": [
         "D2ItemsTxt",
@@ -183,7 +183,7 @@
         "GetLocaleString",
         "DrawText0",
         "GetCurrentFontHeight",
-        "D2GFX_DrawSolidRectExBySize",
+        "DrawSolidRectExBySize",
         "D2WinFontDrawText",
         "WordWrapString",
         "FreeClientMemory",
@@ -227,14 +227,14 @@
       "namespace": "D2Client::UI::UseItem",
       "calledFunctions": [
         "CloseHoradricCubeWindow",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "INVENTORYGetHandItem",
         "sItemToggleHandState",
         "GetHwnd",
-        "MESSAGE_UnregisterEventHandlerBatch",
+        "UnregisterEventHandlerBatch",
         "FreeDialogStrc",
         "SetUIFlag",
-        "SELECT_SetExclusionRect"
+        "SetExclusionRect"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -255,7 +255,7 @@
       "calledFunctions": [
         "FreeHoradricCubeAssets",
         "CloseHoradricCubeWindow",
-        "DC6_FreeAndDelete"
+        "DC6FreeAndDelete"
       ],
       "dh": "07ca4214"
     },
@@ -272,12 +272,12 @@
       "calledFunctions": [
         "PacketSendUnitInteraction0x44",
         "SMsgBreakHandlerChain",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "INVENTORYGetHandItem",
-        "ITEM_SetItemOnHand",
+        "ItemSetItemOnHand",
         "CloseStashUI",
         "CloseHoradricCubeWindow",
-        "NET_D2GS_CLIENT_Send_INT_INT_INT_INT"
+        "D2GSSendIntIntIntInt"
       ],
       "usedTypes": [
         "D2UIMouseMsgStrc",
@@ -308,11 +308,11 @@
         "exit",
         "IsPlayerDead",
         "TextDrawCashDisplay",
-        "UNITS_FindClientSideUnit",
+        "UnitGetFromId",
         "memset",
-        "DC6_AssignParams",
+        "DC6AssignParams",
         "GetOrLoadSprite",
-        "GFXUTIL_GetOverlayDimensions",
+        "GetOverlayDimensions",
         "ChangeAnimMode",
         "DrawItemGfx",
         "CloseHoradricCubeWindow"
@@ -337,11 +337,11 @@
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
         "NPCShopIsRepairTabActive",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "INVENTORYGetHandItem",
-        "ITEM_SetItemOnHand",
-        "SOUND_PlaySound",
-        "NET_D2GS_CLIENT_Send_INT_INT_INT_INT",
+        "ItemSetItemOnHand",
+        "SoundPlaySound",
+        "D2GSSendIntIntIntInt",
         "CloseHoradricCubeWindow",
         "CloseStashUI"
       ],
@@ -365,13 +365,13 @@
         "CloseActivePanels",
         "GetTickCount",
         "GetHwnd",
-        "MESSAGE_RegisterEventHandlerBatch",
+        "RegisterEventHandlerBatch",
         "SetMercInventoryMode",
         "SetUIFlag",
-        "UI_ResetInputState",
-        "SELECT_SetExclusionRect",
-        "GetPlayerUnit_UI",
-        "NET_D2GS_CLIENT_Send_INT_INT_INT_INT",
+        "UIResetInputState",
+        "SetExclusionRect",
+        "GetPlayerUnitUI",
+        "D2GSSendIntIntIntInt",
         "CloseHoradricCubeWindow",
         "CloseStashUI"
       ],
@@ -403,7 +403,7 @@
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
         "sNPCShopGetActiveTabIndex",
-        "SOUND_PlaySound",
+        "SoundPlaySound",
         "TextHandleMouseMove",
         "NPCShopIsRepairTabActive"
       ],
@@ -467,9 +467,9 @@
         "HandleHoradricCubePacket",
         "ShowHoradricCubeTransmuteDialog",
         "FreeDialogStrc",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "SetCursorItem",
-        "SOUND_PlaySound",
+        "SoundPlaySound",
         "CloseHoradricCubeWindow",
         "CloseCubeUI",
         "GetInstructionPointer",

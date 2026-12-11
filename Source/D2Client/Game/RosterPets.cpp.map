@@ -23,7 +23,7 @@
       "dh": "8739108e"
     },
     {
-      "name": "Unreferenced_00478a90",
+      "name": "FindRosterPet",
       "address": "00478a90",
       "lines": [
         {
@@ -33,7 +33,7 @@
       ],
       "namespace": "D2Client::GAME::RosterPets",
       "calledFunctions": [
-        "Unreferenced_00478a90"
+        "FindRosterPet"
       ],
       "usedTypes": [
         "D2RosterPetStrc"
@@ -47,7 +47,7 @@
       ]
     },
     {
-      "name": "ROSTERPETS_RemoveRosterPetsBySkillID",
+      "name": "RemoveRosterPetsBySkillID",
       "address": "00478ab0",
       "lines": [
         {
@@ -57,7 +57,7 @@
       ],
       "namespace": "D2Client::GAME::RosterPets",
       "calledFunctions": [
-        "ROSTERPETS_RemoveRosterPetsBySkillID",
+        "RemoveRosterPetsBySkillID",
         "FreeClientMemory"
       ],
       "usedTypes": [
@@ -85,7 +85,7 @@
       "namespace": "D2Client::GAME::RosterPets",
       "calledFunctions": [
         "AddRosterPet",
-        "ROSTERPETS_RemoveRosterPetsBySkillID",
+        "RemoveRosterPetsBySkillID",
         "AllocClientMemory",
         "memset"
       ],
@@ -125,15 +125,15 @@
       "namespace": "D2Client::GAME::RosterPets",
       "calledFunctions": [
         "AddRosterPetMerc",
-        "ROSTERPETS_RemoveRosterPetsBySkillID",
+        "RemoveRosterPetsBySkillID",
         "AddRosterPet",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "UNITS_FindClientSideUnit",
-        "MERC_InitializeFromPacket",
-        "CUNIT_ClearDeadSetAttackable",
-        "MONSTER_InitLightMap",
+        "UnitGetFromId",
+        "MercInitFromPacket",
+        "ClearDeadSetAttackable",
+        "InitLightMap",
         "ChangeAnimMode"
       ],
       "usedTypes": [
@@ -179,7 +179,7 @@
       "namespace": "D2Client::GAME::RosterPets",
       "calledFunctions": [
         "RemoveRosterPet",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "FreeClientMemory"
       ],
       "usedTypes": [
@@ -210,7 +210,7 @@
       ]
     },
     {
-      "name": "ROSTER_GetPetOwnershipRelation",
+      "name": "GetPetOwnershipRelation",
       "address": "00478d90",
       "lines": [
         {
@@ -220,8 +220,8 @@
       ],
       "namespace": "D2Client::GAME::RosterPets",
       "calledFunctions": [
-        "ROSTER_GetPetOwnershipRelation",
-        "GetPlayerUnit_UI",
+        "GetPetOwnershipRelation",
+        "GetPlayerUnitUI",
         "GetRosterByGUID",
         "GetRosterPartyId"
       ],
@@ -267,7 +267,7 @@
       ]
     },
     {
-      "name": "ROSTER_AreUnitsHostile",
+      "name": "AreUnitsHostile",
       "address": "00478e70",
       "lines": [
         {
@@ -277,7 +277,7 @@
       ],
       "namespace": "D2Client::GAME::RosterPets",
       "calledFunctions": [
-        "ROSTER_AreUnitsHostile",
+        "AreUnitsHostile",
         "IsAllyOf",
         "CheckRostersArePartied"
       ],
@@ -388,7 +388,7 @@
       ]
     },
     {
-      "name": "ROSTER_UpdateHostileColors",
+      "name": "UpdateHostileColors",
       "address": "00478fa0",
       "lines": [
         {
@@ -398,10 +398,10 @@
       ],
       "namespace": "D2Client::GAME::RosterPets",
       "calledFunctions": [
-        "ROSTER_UpdateHostileColors",
-        "GetPlayerUnit_UI",
-        "UNITS_FindClientSideUnit",
-        "ROSTER_AreUnitsHostile",
+        "UpdateHostileColors",
+        "GetPlayerUnitUI",
+        "UnitGetFromId",
+        "AreUnitsHostile",
         "SetGfxSequenceData",
         "SetPalShiftIndex"
       ],
@@ -424,7 +424,7 @@
       "namespace": "D2Client::GAME::RosterPets",
       "calledFunctions": [
         "UpdateLifeAndArea",
-        "UNITS_FindClientSideUnit",
+        "UnitGetFromId",
         "GetMaxLifeFromUnit",
         "SetUnitStat"
       ],
@@ -476,7 +476,7 @@
       ]
     },
     {
-      "name": "ROSTERPETS_GetPetData",
+      "name": "GetPetData",
       "address": "004790b0",
       "lines": [
         {
@@ -486,7 +486,7 @@
       ],
       "namespace": "D2Client::GAME::RosterPets",
       "calledFunctions": [
-        "ROSTERPETS_GetPetData"
+        "GetPetData"
       ],
       "usedTypes": [
         "D2RosterPetStrc",
@@ -509,7 +509,7 @@
       ]
     },
     {
-      "name": "Unreferenced_004790f0",
+      "name": "GetRosterPetLevel",
       "address": "004790f0",
       "lines": [
         {
@@ -519,7 +519,7 @@
       ],
       "namespace": "D2Client::GAME::RosterPets",
       "calledFunctions": [
-        "Unreferenced_004790f0"
+        "GetRosterPetLevel"
       ],
       "usedTypes": [
         "eD2LevelId",
@@ -608,7 +608,7 @@
       ]
     },
     {
-      "name": "ROSTER_IsUnitHostileToPlayer",
+      "name": "IsUnitHostileToPlayer",
       "address": "004791b0",
       "lines": [
         {
@@ -618,8 +618,8 @@
       ],
       "namespace": "D2Client::GAME::RosterPets",
       "calledFunctions": [
-        "ROSTER_IsUnitHostileToPlayer",
-        "GetPlayerUnit_UI",
+        "IsUnitHostileToPlayer",
+        "GetPlayerUnitUI",
         "GetFlag",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -640,7 +640,7 @@
       ]
     },
     {
-      "name": "ROSTER_UpdateMercHostileColors",
+      "name": "UpdateMercHostileColors",
       "address": "00479230",
       "lines": [
         {
@@ -650,10 +650,10 @@
       ],
       "namespace": "D2Client::GAME::RosterPets",
       "calledFunctions": [
-        "ROSTER_UpdateMercHostileColors",
-        "UNITS_FindClientSideUnit",
+        "UpdateMercHostileColors",
+        "UnitGetFromId",
         "GetPalShiftIndex",
-        "ROSTER_IsUnitHostileToPlayer",
+        "IsUnitHostileToPlayer",
         "GetGfxSequenceData",
         "SetPalShiftIndex",
         "SetGfxSequenceData"

@@ -184,9 +184,9 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_2(D2UnitStrc * p) {
 // Client-side: handles the local player attempting to interact with a unit identified by type+GUID. Finds the client-side target unit; dispatches by unit type: PLAYER/MONSTER face the target and send interact request 0x13 (monster throttled to 200ms); ITEM sends pickup 0x16 (with inventory-open flag). For OBJECT, clears the server path target and, if the object is interactable, faces it and either starts a melee/kick skill cast or sends interact 0x13. Special handling for object class 0x194 (uses Kick/Attack depending on equipped-weapon code and death anim) and 0x178 (sends type-2 interact when dead, attack-skill when walking). No return; communicates via NET_D2GS_CLIENT_Send_* packets.
 // @sourcefile .\UNIT\UnitMode.cpp
 // 1.14d mac: 00127c78
-void __fastcall INTERACT_AnyObject(uint16_t eUnitType, DWORD nUnitGUID) {
-    D2UnitStrc* pPlayerUnit = Player::GetPlayerUnit_UI();
-    D2UnitStrc* pTargetUnit = CUnit::UNITS_FindClientSideUnit(nUnitGUID, (eD2UnitType)eUnitType);
+void __fastcall InteractAnyObject(uint16_t eUnitType, DWORD nUnitGUID) {
+    D2UnitStrc* pPlayerUnit = Player::GetPlayerUnitUI();
+    D2UnitStrc* pTargetUnit = CUnit::UnitGetFromId(nUnitGUID, (eD2UnitType)eUnitType);
     if (!pTargetUnit) {
       return;
     }
@@ -204,7 +204,7 @@ void __fastcall INTERACT_AnyObject(uint16_t eUnitType, DWORD nUnitGUID) {
             if (pTargetUnit->eAnimMode.ePlayerMode == Death) {
               D2UnitStrc* pWeapon = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pPlayerUnit->pInventory);
               if (!pWeapon || D2Common::ITEMS::Items::GetItemsTxtCode(pWeapon) != 0x20326671) {
-                UnitSnd::UNITSND_PlayPlayerSound(pPlayerUnit, 0x13);
+                UnitSnd::PlayPlayerSound(pPlayerUnit, 0x13);
                 return;
               }
 
@@ -212,14 +212,14 @@ void __fastcall INTERACT_AnyObject(uint16_t eUnitType, DWORD nUnitGUID) {
             }
           } else if (UnitGetClass(pTargetUnit) == 0x178) {
             if (pTargetUnit->eAnimMode.ePlayerMode == Death) {
-              GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x13, eUnitType, nUnitGUID);
+              GAME::Msg::D2GSSendIntInt(0x13, eUnitType, nUnitGUID);
               return;
             }
 
             if (pTargetUnit->eAnimMode.ePlayerMode == Walk) {
               D2UnitStrc* pWeapon = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pPlayerUnit->pInventory);
               if (!pWeapon || D2Common::ITEMS::Items::GetItemsTxtCode(pWeapon) != 0x20686668) {
-                UnitSnd::UNITSND_PlayPlayerSound(pPlayerUnit, 0x13);
+                UnitSnd::PlayPlayerSound(pPlayerUnit, 0x13);
                 return;
               }
 
@@ -230,7 +230,7 @@ void __fastcall INTERACT_AnyObject(uint16_t eUnitType, DWORD nUnitGUID) {
           aSkillCastMsg[1] = -1;
           aSkillCastMsg[2] = 2;
           aSkillCastMsg[3] = nUnitGUID;
-          SKILLS::Skills::SKILLS_CltStartSkillCast(pPlayerUnit, aSkillCastMsg);
+          SKILLS::Skills::CltStartSkillCast(pPlayerUnit, aSkillCastMsg);
         }
         break;
       }
@@ -250,11 +250,11 @@ void __fastcall INTERACT_AnyObject(uint16_t eUnitType, DWORD nUnitGUID) {
         break;
 
       case UNIT_ITEM:
-        GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT_INT(0x16, 4, nUnitGUID, (uint8_t)UI::ui::GetUIFlag(UI_INVENTORY));
+        GAME::Msg::D2GSSendIntIntInt(0x16, 4, nUnitGUID, (uint8_t)UI::ui::GetUIFlag(UI_INVENTORY));
         return;
     }
 
-    GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x13, eUnitType, nUnitGUID);
+    GAME::Msg::D2GSSendIntInt(0x13, eUnitType, nUnitGUID);
 }
 
 // Registers: eModeAction in ECX; pUnit in EDX is passed by the caller but not read.
@@ -267,7 +267,7 @@ void __fastcall ClickWithSkillOnUnitOrCoord(eD2UnitModeAction eModeAction, D2Uni
     switch (eModeAction) {
       case UNITMODEACTION_INTERACT:
       case UNITMODEACTION_INTERACT_ALT:
-        GAME::Msg::NET_D2GS_CLIENT_Send_SHORT_SHORT((uint8_t)eModeAction, (int16_t)nTargetOrX, (int16_t)nUnitGUIDOrY);
+        GAME::Msg::D2GSSendShortShort((uint8_t)eModeAction, (int16_t)nTargetOrX, (int16_t)nUnitGUIDOrY);
         return;
       case UNITMODEACTION_ATTACK:
       case UNITMODEACTION_ATTACK_ALT:
@@ -279,7 +279,7 @@ void __fastcall ClickWithSkillOnUnitOrCoord(eD2UnitModeAction eModeAction, D2Uni
       case UNITMODEACTION_RIGHTSKILL_UNIT2:
       case UNITMODEACTION_RIGHTSKILL_UNIT3:
       case UNITMODEACTION_RIGHTSKILL_UNIT4:
-        GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT((uint8_t)eModeAction, nTargetOrX, nUnitGUIDOrY);
+        GAME::Msg::D2GSSendIntInt((uint8_t)eModeAction, nTargetOrX, nUnitGUIDOrY);
         return;
       case UNITMODEACTION_LEFTSKILL_COORD:
       case UNITMODEACTION_LEFTSKILL_COORD2:
@@ -289,11 +289,11 @@ void __fastcall ClickWithSkillOnUnitOrCoord(eD2UnitModeAction eModeAction, D2Uni
         break;
     }
 
-    GAME::Msg::NET_D2GS_CLIENT_Send_SHORT_SHORT((uint8_t)eModeAction, (int16_t)nTargetOrX, (int16_t)nUnitGUIDOrY);
+    GAME::Msg::D2GSSendShortShort((uint8_t)eModeAction, (int16_t)nTargetOrX, (int16_t)nUnitGUIDOrY);
 }
 
 // @sourcefile .\UNIT\UnitMode.cpp
-static uint32_t UNITMODE_CanInterruptSkill(D2UnitStrc * pUnit) {
+static uint32_t sCanInterruptSkill(D2UnitStrc * pUnit) {
     D2SkillStrc* pSkill = D2Common::Units::GetCurrentSkill(pUnit);
     if (pSkill) {
       eD2Skills eSkillId;
@@ -307,9 +307,9 @@ static uint32_t UNITMODE_CanInterruptSkill(D2UnitStrc * pUnit) {
     return 1;
 }
 
-// Extern entry for hand-written callers: UNITMODE_CanInterruptSkill itself keeps its unit's linkage.
+// Extern entry for hand-written callers: sCanInterruptSkill itself keeps its unit's linkage.
 uint32_t UNITMODE_CanInterruptSkill_Extern(D2UnitStrc * pUnit) {
-    return ::D2Client::UNIT::UnitMode::UNITMODE_CanInterruptSkill(pUnit);
+    return ::D2Client::UNIT::UnitMode::sCanInterruptSkill(pUnit);
 }
 
 // 1.14d mac: 001279ca
@@ -332,9 +332,9 @@ BOOL __fastcall HandleMessage(int32_t nMessageType, D2UnitStrc * pUnit, D2Server
     return 1;
 }
 
-// Returns true if pUnit (the target) is within action range for pUnit2 performing nActionType. For action types 6/0xd (left/right skill use), checks SKILL_CheckAuraRange if the equipped skill is an aura (srvdofunc==0x13). For objects, uses IsObjectInInteractRange + collision test. For all others, checks melee range accounting for pUnit's current movement mode.
+// Returns true if pUnit (the target) is within action range for pUnit2 performing nActionType. For action types 6/0xd (left/right skill use), checks SkillCheckAuraRange if the equipped skill is an aura (srvdofunc==0x13). For objects, uses IsObjectInInteractRange + collision test. For all others, checks melee range accounting for pUnit's current movement mode.
 // 1.14d mac: 0012876a
-static BOOL UNITMODE_IsTargetInActionRange(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, int32_t nActionType) {
+static BOOL sIsTargetInActionRange(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, int32_t nActionType) {
     D2SkillStrc* pSkill;
     uint32_t bInAuraRange;
     BOOL bResult;
@@ -353,7 +353,7 @@ static BOOL UNITMODE_IsTargetInActionRange(D2UnitStrc * pUnit, D2UnitStrc * pUni
       D2SkillsTxt* pSkillsTxt;
       pSkillsTxt = D2Common::Skills::GetSkillsTxt(pSkill);
       if (pSkillsTxt && pSkillsTxt->srvdofunc == 0x13) {
-        bInAuraRange = Player::SKILL_CheckAuraRange(pSkill, pUnit, &nRangeMin, &nRangeMax);
+        bInAuraRange = Player::SkillCheckAuraRange(pSkill, pUnit, &nRangeMin, &nRangeMax);
         return (uint32_t)(bInAuraRange != 0);
       }
     }
@@ -375,9 +375,9 @@ static BOOL UNITMODE_IsTargetInActionRange(D2UnitStrc * pUnit, D2UnitStrc * pUni
     return (uint32_t)!bResult;
 }
 
-// Client-side: when a player/monster unit enters a hit/death anim mode (player modes 0/4/0x13, monster modes 0/3/0xd), spawns the appropriate elemental-hit overlay graphic on the unit based on the high nibble of dwLastHitClass (provided the low nibble is also set). Maps element class 0x20->fire_hit, 0x30->ice_explode, 0x40->lightning, 0x10->doubledamage1, 0x70->bash, 0x80->hit_thorns, 0x90->sanctuaryknockback via GFX_AddOverlayToUnit. Visual only; no-op for other unit types or non-hit modes.
+// Client-side: when a player/monster unit enters a hit/death anim mode (player modes 0/4/0x13, monster modes 0/3/0xd), spawns the appropriate elemental-hit overlay graphic on the unit based on the high nibble of dwLastHitClass (provided the low nibble is also set). Maps element class 0x20->fire_hit, 0x30->ice_explode, 0x40->lightning, 0x10->doubledamage1, 0x70->bash, 0x80->hit_thorns, 0x90->sanctuaryknockback via AddOverlayToUnit. Visual only; no-op for other unit types or non-hit modes.
 // 1.14d mac: 00128606
-void __fastcall UNITMODE_ShowElementalHitOverlay(D2UnitStrc * pUnit, int32_t nAnimMode) {
+void __fastcall ShowElementalHitOverlay(D2UnitStrc * pUnit, int32_t nAnimMode) {
     uint32_t nElementMask;
     bool bIsHitMode;
     if (!pUnit) {
@@ -415,46 +415,46 @@ void __fastcall UNITMODE_ShowElementalHitOverlay(D2UnitStrc * pUnit, int32_t nAn
       return;
     }
     if (nElementMask == 0x20) {
-      Engine::Gfx::GFX_AddOverlayToUnit(pUnit, OVERLAY_fire_hit, 2, 0, 0, 0, 0, 0);
+      Engine::Gfx::AddOverlayToUnit(pUnit, OVERLAY_fire_hit, 2, 0, 0, 0, 0, 0);
       return;
     }
     if (nElementMask == 0x30) {
-      Engine::Gfx::GFX_AddOverlayToUnit(pUnit, OVERLAY_ice_explode, 2, 0, 0, 0, 0, 0);
+      Engine::Gfx::AddOverlayToUnit(pUnit, OVERLAY_ice_explode, 2, 0, 0, 0, 0, 0);
       return;
     }
     if (nElementMask == 0x40) {
-      Engine::Gfx::GFX_AddOverlayToUnit(pUnit, OVERLAY_lightning, 2, 0, 0, 0, 0, 0);
+      Engine::Gfx::AddOverlayToUnit(pUnit, OVERLAY_lightning, 2, 0, 0, 0, 0, 0);
       return;
     }
     if (nElementMask == 0x10) {
-      Engine::Gfx::GFX_AddOverlayToUnit(pUnit, OVERLAY_doubledamage1, 2, 0, 0, 0, 0, 0);
+      Engine::Gfx::AddOverlayToUnit(pUnit, OVERLAY_doubledamage1, 2, 0, 0, 0, 0, 0);
       return;
     }
     if (nElementMask == 0x70) {
-      Engine::Gfx::GFX_AddOverlayToUnit(pUnit, OVERLAY_bash, 2, 0, 0, 0, 0, 0);
+      Engine::Gfx::AddOverlayToUnit(pUnit, OVERLAY_bash, 2, 0, 0, 0, 0, 0);
       return;
     }
     if (nElementMask == 0x80) {
-      Engine::Gfx::GFX_AddOverlayToUnit(pUnit, OVERLAY_hit_thorns, 2, 0, 0, 0, 0, 0);
+      Engine::Gfx::AddOverlayToUnit(pUnit, OVERLAY_hit_thorns, 2, 0, 0, 0, 0, 0);
       return;
     }
     if (nElementMask != 0x90) {
       return;
     }
 
-    Engine::Gfx::GFX_AddOverlayToUnit(pUnit, OVERLAY_sanctuaryknockback, 2, 0, 0, 0, 0, 0);
+    Engine::Gfx::AddOverlayToUnit(pUnit, OVERLAY_sanctuaryknockback, 2, 0, 0, 0, 0, 0);
 }
 
 // 1.14d mac: 0012870c
-static BOOL __stdcall UNITMODE_SetModeAndLoadCof(int32_t nAnimMode, D2UnitStrc * pUnit) {
-    _Utils::UTILS_OnUnitModeChange_NoOp(pUnit);
+static BOOL __stdcall sSetModeAndLoadCof(int32_t nAnimMode, D2UnitStrc * pUnit) {
+    _Utils::OnUnitModeChangeNoOp(pUnit);
     if (pUnit) {
       pUnit->eUnitFlags &= ~UNITFLAG_SKSRVDOFUNC;
     }
 
     int32_t iVar1 = D2Common::Units::ChangeAnimMode(pUnit, nAnimMode);
     if (iVar1) {
-      Engine::Gfx::GFX_LoadUnitModeCof(pUnit, 0);
+      Engine::Gfx::LoadUnitModeCof(pUnit, 0);
       return 1;
     }
 
@@ -462,8 +462,8 @@ static BOOL __stdcall UNITMODE_SetModeAndLoadCof(int32_t nAnimMode, D2UnitStrc *
 }
 
 // 1.14d mac: 001286ca
-void __fastcall UNITMODE_SetAnimMode(D2UnitStrc * pUnit, eD2PlayerAnimMode nAnimMode) {
-    _Utils::UTILS_OnUnitModeChange_NoOp(pUnit);
+void __fastcall SetAnimMode(D2UnitStrc * pUnit, eD2PlayerAnimMode nAnimMode) {
+    _Utils::OnUnitModeChangeNoOp(pUnit);
     if (pUnit) {
       pUnit->eUnitFlags &= ~UNITFLAG_SKSRVDOFUNC;
     }
@@ -473,14 +473,14 @@ void __fastcall UNITMODE_SetAnimMode(D2UnitStrc * pUnit, eD2PlayerAnimMode nAnim
       return;
     }
 
-    Engine::Gfx::GFX_LoadUnitModeCof(pUnit, 0);
-    UNITMODE_ShowElementalHitOverlay(pUnit, nAnimMode);
-    UnitSnd::UNITSND_DispatchModeChangeSound(pUnit, nAnimMode, 0);
+    Engine::Gfx::LoadUnitModeCof(pUnit, 0);
+    ShowElementalHitOverlay(pUnit, nAnimMode);
+    UnitSnd::DispatchModeChangeSound(pUnit, nAnimMode, 0);
 }
 
 // 1.14d mac: 0012875b
-void __fastcall UNITMODE_SetAnimModeSilent(D2UnitStrc * pUnit, int32_t nAnimMode) {
-    _Utils::UTILS_OnUnitModeChange_NoOp(pUnit);
+void __fastcall SetAnimModeSilent(D2UnitStrc * pUnit, int32_t nAnimMode) {
+    _Utils::OnUnitModeChangeNoOp(pUnit);
     if (pUnit) {
       pUnit->eUnitFlags &= ~UNITFLAG_SKSRVDOFUNC;
     }
@@ -490,11 +490,11 @@ void __fastcall UNITMODE_SetAnimModeSilent(D2UnitStrc * pUnit, int32_t nAnimMode
       return;
     }
 
-    Engine::Gfx::GFX_LoadUnitModeCof(pUnit, 0);
+    Engine::Gfx::LoadUnitModeCof(pUnit, 0);
 }
 
-// Sends a walk/move message to a unit toward (nTargetX, nTargetY). Computes whether the unit has actually moved (delta > 1 in either axis). For monsters, skips if the class has no-move flag. For the local player unit sends msg ID 1; for remote players optionally calls PATH_MoveUnitToPoint (if bUsePathMove) or msg 0x17; monsters get msg with nTargetUnitId=1. If no movement occurred, clears path flag 0x20 instead.
-void __fastcall UNITMODE_SendWalkToPosition(D2UnitStrc * pUnit, int32_t nTargetX, int32_t nTargetY, int32_t bUsePathMove) {
+// Sends a walk/move message to a unit toward (nTargetX, nTargetY). Computes whether the unit has actually moved (delta > 1 in either axis). For monsters, skips if the class has no-move flag. For the local player unit sends msg ID 1; for remote players optionally calls MoveUnitToPoint (if bUsePathMove) or msg 0x17; monsters get msg with nTargetUnitId=1. If no movement occurred, clears path flag 0x20 instead.
+void __fastcall SendWalkToPosition(D2UnitStrc * pUnit, int32_t nTargetX, int32_t nTargetY, int32_t bUsePathMove) {
     int nPosDelta;
     D2UnitStrc* pPlayerUnit_lcl;
     int32_t nWalkMsgId;
@@ -553,10 +553,10 @@ void __fastcall UNITMODE_SendWalkToPosition(D2UnitStrc * pUnit, int32_t nTargetX
       switch (eUnitType) {
         case UNIT_PLAYER:
           {
-            pPlayerUnit_lcl = Player::GetPlayerUnit_Net();
+            pPlayerUnit_lcl = Player::UnitGetControlUnit();
             if (pUnit != pPlayerUnit_lcl) {
               if (bUsePathMove) {
-                Path::PATH_MoveUnitToPoint(pUnit, (uint16_t)nPosX, nTargetY, 2, 0, 0);
+                Path::MoveUnitToPoint(pUnit, (uint16_t)nPosX, nTargetY, 2, 0, 0);
                 return;
               }
 
@@ -585,8 +585,8 @@ void __fastcall UNITMODE_SendWalkToPosition(D2UnitStrc * pUnit, int32_t nTargetX
 // Dispatches a queued player/unit action (nActionType 1..0x13) into the server-side UnitMode message pipeline. Resolves left/right skill id+owner GUID for skill actions, builds a D2ServerMessageHandleStrc on the stack and routes it through HandleMessage; on success increments the pierce stat (for skill cases) and calls ClickWithSkillOnUnitOrCoord. Validates targetable item for the 0x13 (item-interact) action. Clears the player's pending-interact/queued-skill/target fields on exit. No return; side-effects on pUnit's player data and stats.
 // @sourcefile .\UNIT\UnitMode.cpp
 // 1.14d mac: 00128016
-void __fastcall UNITMODE_ExecuteSkillAction(eD2UnitModeAction nActionType, D2UnitStrc * pUnit, int32_t nTargetOrX, int32_t nTargetGUIDOrY, uint32_t dwUnused) {
-    if (!UNITMODE_CanInterruptSkill(pUnit)) {
+void __fastcall ExecuteSkillAction(eD2UnitModeAction nActionType, D2UnitStrc * pUnit, int32_t nTargetOrX, int32_t nTargetGUIDOrY, uint32_t dwUnused) {
+    if (!sCanInterruptSkill(pUnit)) {
       return;
     }
 
@@ -615,7 +615,7 @@ void __fastcall UNITMODE_ExecuteSkillAction(eD2UnitModeAction nActionType, D2Uni
 
       case UNITMODEACTION_ITEM_INTERACT:
         if (nTargetOrX == UNIT_ITEM) {
-          D2UnitStrc* pItemUnit = CUnit::UNITS_FindClientSideUnit(nTargetGUIDOrY, UNIT_ITEM);
+          D2UnitStrc* pItemUnit = CUnit::UnitGetFromId(nTargetGUIDOrY, UNIT_ITEM);
           if (pItemUnit && UnitGetType(pItemUnit) == UNIT_ITEM && !D2Common::Units::CheckFlags(pItemUnit, UNITFLAG_TARGETABLE)) {
             return;
           }
@@ -703,18 +703,18 @@ void __fastcall UNITMODE_ExecuteSkillAction(eD2UnitModeAction nActionType, D2Uni
     }
 }
 
-// Client-side move-action callback invoked by the unit-mode system. Checks mouse-button flags: right-click (bit 3) issues message 0x18 and sends packet 4; otherwise issues message 0 and sends packet 2. Both paths call UNITMODE_CanInterruptSkill first; when it allows the dispatch, the message is handled and the pending interaction cleared. The pending interaction (eQueuedSkillId, eTargetUnitType, nTargetUnitGUID) is then queued in every case.
+// Client-side move-action callback invoked by the unit-mode system. Checks mouse-button flags: right-click (bit 3) issues message 0x18 and sends packet 4; otherwise issues message 0 and sends packet 2. Both paths call sCanInterruptSkill first; when it allows the dispatch, the message is handled and the pending interaction cleared. The pending interaction (eQueuedSkillId, eTargetUnitType, nTargetUnitGUID) is then queued in every case.
 // The original tests the unit through the shared GetType inline (null gives UNIT_COUNT): its constant zero is what holds EDI, which leaves eTargetType on the stack. Parameter order is the callers' own (nActionType, eTargetType, nTargetGUID), as in the Mac's UNITMODE_ExecuteAttackAndQueueSkill.
 // The whole 28-byte local area (SUB ESP,0x1c) is ONE message object, the first seven fields of D2ServerMessageHandleStrc. Both click paths zero all seven dwords and then write TWO of them before the call: MOV [EBP-0x1c],EAX = the target unit TYPE (arg at EBP+0xc) and MOV [EBP-0x18],EBX = the target GUID. Typed uint32_t[7] (the seven dwords) rather than D2ServerMessageHandleStrc because that struct is declared 32 bytes and does not fit this frame - its 8th field (nOwnerGUID) belongs to a different caller's frame.
-static void __stdcall UNITMODE_HandleMoveAction(D2UnitStrc * pUnit, uint32_t nActionType, eD2UnitType eTargetType, int32_t nTargetGUID) {
+static void __stdcall sHandleMoveAction(D2UnitStrc * pUnit, uint32_t nActionType, eD2UnitType eTargetType, int32_t nTargetGUID) {
     uint32_t sMsg[7];
     if (GAME::Game::GetMouseClickFlags() & 8) {
-      if (UNITMODE_CanInterruptSkill(pUnit)) {
+      if (sCanInterruptSkill(pUnit)) {
         memset(sMsg, 0, sizeof(sMsg));
         sMsg[0] = eTargetType;
         sMsg[1] = nTargetGUID;
         if (HandleMessage(0x18, pUnit, (D2ServerMessageHandleStrc*)sMsg, 0)) {
-          GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(4, eTargetType, nTargetGUID);
+          GAME::Msg::D2GSSendIntInt(4, eTargetType, nTargetGUID);
         }
 
         if (D2Common::Units::GetTypeInline(pUnit) == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer) {
@@ -724,12 +724,12 @@ static void __stdcall UNITMODE_HandleMoveAction(D2UnitStrc * pUnit, uint32_t nAc
           pUnit->pUnitData.pUnitDataPlayer->nTargetUnitGUID = 0;
         }
       }
-    } else if (UNITMODE_CanInterruptSkill(pUnit)) {
+    } else if (sCanInterruptSkill(pUnit)) {
       memset(sMsg, 0, sizeof(sMsg));
       sMsg[0] = eTargetType;
       sMsg[1] = nTargetGUID;
       if (HandleMessage(0, pUnit, (D2ServerMessageHandleStrc*)sMsg, 0)) {
-        GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(2, eTargetType, nTargetGUID);
+        GAME::Msg::D2GSSendIntInt(2, eTargetType, nTargetGUID);
       }
 
       if (D2Common::Units::GetTypeInline(pUnit) == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer) {
@@ -756,34 +756,34 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_1(D2UnitStrc * p) {
     return p->eUnitFlags >> 1 & 1;
 }
 
-// codegen-chosen: the player before the target, for UNITMODE_ExecuteDeferredAction's registers
-static BOOL __stdcall UNITMODE_HandleItemOrObjectInteraction(int32_t nActionType, eD2UnitType eTargetType, int32_t nTargetGUID, D2UnitStrc * pPlayerUnit, D2UnitStrc * pTargetUnit) {
+// codegen-chosen: the player before the target, for ExecuteDeferredAction's registers
+static BOOL __stdcall sHandleItemOrObjectInteraction(int32_t nActionType, eD2UnitType eTargetType, int32_t nTargetGUID, D2UnitStrc * pPlayerUnit, D2UnitStrc * pTargetUnit) {
     if (CUnit::IsActive(pTargetUnit)) {
-      if (GAME::Roster::ROSTER_CheckPlayerCanLoot(!pPlayerUnit ? -1 : UnitGetId(pPlayerUnit), nTargetGUID)) {
-        UNITMODE_ExecuteSkillAction(nActionType, pPlayerUnit, eTargetType, nTargetGUID, 0);
+      if (GAME::Roster::CheckPlayerCanLoot(!pPlayerUnit ? -1 : UnitGetId(pPlayerUnit), nTargetGUID)) {
+        ExecuteSkillAction(nActionType, pPlayerUnit, eTargetType, nTargetGUID, 0);
         return 0;
       }
 
-      GAME::Select::SELECT_UpdateUnitSelection(nullptr);
+      GAME::Select::UpdateUnitSelection(nullptr);
       return 0;
     }
 
     if (FlagBit_D2UnitStrc_eUnitFlags_1(pTargetUnit)) {
-      if (UNITMODE_IsTargetInActionRange(pTargetUnit, pPlayerUnit, nActionType)) {
-        UNITMODE_HandleMoveAction(pPlayerUnit, nActionType, eTargetType, nTargetGUID);
+      if (sIsTargetInActionRange(pTargetUnit, pPlayerUnit, nActionType)) {
+        sHandleMoveAction(pPlayerUnit, nActionType, eTargetType, nTargetGUID);
         return 0;
       }
 
       return 1;
     }
 
-    GAME::Select::SELECT_UpdateUnitSelection(nullptr);
+    GAME::Select::UpdateUnitSelection(nullptr);
     return 0;
 }
 
-// Validates a skill-use interaction between a player and a target unit. Checks target liveness and unit flags; for active targets selects the left- or right-skill based on nActionType and verifies the skill's aura flag (flags4 bit 0). If the target is in action range, dispatches UNITMODE_HandleMoveAction; otherwise clears the selection and returns false.
+// Validates a skill-use interaction between a player and a target unit. Checks target liveness and unit flags; for active targets selects the left- or right-skill based on nActionType and verifies the skill's aura flag (flags4 bit 0). If the target is in action range, dispatches sHandleMoveAction; otherwise clears the selection and returns false.
 // @sourcefile .\UNIT\UnitMode.cpp
-static BOOL __stdcall UNITMODE_HandleSkillTargetInteraction(eD2UnitModeAction nActionType, eD2UnitType eTargetType, D2UnitStrc * pPlayerUnit, D2UnitStrc * pTargetUnit, int32_t nTargetGUID) {
+static BOOL __stdcall sHandleSkillTargetInteraction(eD2UnitModeAction nActionType, eD2UnitType eTargetType, D2UnitStrc * pPlayerUnit, D2UnitStrc * pTargetUnit, int32_t nTargetGUID) {
     eD2Skills eSkillId;
     int nIsActive;
     nIsActive = CUnit::IsActive(pTargetUnit);
@@ -827,18 +827,18 @@ static BOOL __stdcall UNITMODE_HandleSkillTargetInteraction(eD2UnitModeAction nA
 
       D2SkillsTxt* pSkillsTxt;
       if (!pSkill || (eSkillId = D2Common::Skills::GetSkillId(pSkill, ".\\UNIT\\UnitMode.cpp", 0x44f) , (int)eSkillId < 0) || !(pSkillsTxt = (int)eSkillId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId : nullptr) || !(pSkillsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0])) {
-        GAME::Select::SELECT_UpdateUnitSelection(nullptr);
+        GAME::Select::UpdateUnitSelection(nullptr);
         return 0;
       }
     } else {
       if (!FlagBit_D2UnitStrc_eUnitFlags_1(pTargetUnit)) {
-        GAME::Select::SELECT_UpdateUnitSelection(nullptr);
+        GAME::Select::UpdateUnitSelection(nullptr);
         return 0;
       }
     }
 
-    if (UNITMODE_IsTargetInActionRange(pTargetUnit, pPlayerUnit, nActionType)) {
-      UNITMODE_HandleMoveAction(pPlayerUnit, nActionType, eTargetType, nTargetGUID);
+    if (sIsTargetInActionRange(pTargetUnit, pPlayerUnit, nActionType)) {
+      sHandleMoveAction(pPlayerUnit, nActionType, eTargetType, nTargetGUID);
       return 0;
     }
 
@@ -846,15 +846,15 @@ static BOOL __stdcall UNITMODE_HandleSkillTargetInteraction(eD2UnitModeAction nA
 }
 
 // codegen-chosen: target first, then player, type, id and action: the parameter order steers
-// UNITMODE_ExecuteDeferredAction's registers
-static BOOL __stdcall UNITMODE_TryInteractWithObject(D2UnitStrc * pTargetUnit, D2UnitStrc * pUnit, eD2UnitType eTargetType, int32_t nTargetGUID, int32_t nActionType) {
+// ExecuteDeferredAction's registers
+static BOOL __stdcall sTryInteractWithObject(D2UnitStrc * pTargetUnit, D2UnitStrc * pUnit, eD2UnitType eTargetType, int32_t nTargetGUID, int32_t nActionType) {
     if (!FlagBit_D2UnitStrc_eUnitFlags_1(pTargetUnit)) {
-      GAME::Select::SELECT_UpdateUnitSelection(nullptr);
+      GAME::Select::UpdateUnitSelection(nullptr);
       return 0;
     }
 
-    if (UNITMODE_IsTargetInActionRange(pTargetUnit, pUnit, nActionType)) {
-      UNITMODE_HandleMoveAction(pUnit, nActionType, eTargetType, nTargetGUID);
+    if (sIsTargetInActionRange(pTargetUnit, pUnit, nActionType)) {
+      sHandleMoveAction(pUnit, nActionType, eTargetType, nTargetGUID);
       return 0;
     }
 
@@ -870,9 +870,9 @@ static BOOL __stdcall UNITMODE_TryInteractWithObject(D2UnitStrc * pTargetUnit, D
 static void UNITMODE_ExecuteAttackAndQueueSkill(D2UnitStrc * pUnit, int32_t eQueuedSkill, int32_t eTargetType, int32_t nTargetGUID) {
     uint32_t dwClickFlags = GAME::Game::GetMouseClickFlags();
     if (dwClickFlags & 8) {
-      UNITMODE_ExecuteSkillAction(UNITMODEACTION_ATTACK_ALT, pUnit, eTargetType, nTargetGUID, 0);
+      ExecuteSkillAction(UNITMODEACTION_ATTACK_ALT, pUnit, eTargetType, nTargetGUID, 0);
     } else {
-      UNITMODE_ExecuteSkillAction(UNITMODEACTION_ATTACK, pUnit, eTargetType, nTargetGUID, 0);
+      ExecuteSkillAction(UNITMODEACTION_ATTACK, pUnit, eTargetType, nTargetGUID, 0);
     }
     if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer) {
       D2UnitDataPlayerStrc* pPlayerData = pUnit->pUnitData.pUnitDataPlayer;
@@ -885,7 +885,7 @@ static void UNITMODE_ExecuteAttackAndQueueSkill(D2UnitStrc * pUnit, int32_t eQue
 #endif
 
 // 1.14d mac: 00128364
-void __fastcall UNITMODE_ExecuteDeferredAction(D2UnitStrc * pUnit) {
+void __fastcall ExecuteDeferredAction(D2UnitStrc * pUnit) {
 #if !defined(_WIN32) && D2_OS_MAC
     // The Mac build takes the same pending interaction apart in one body: a target in range of the
     // action is attacked and the interaction queued again (UNITMODE_ExecuteAttackAndQueueSkill), where
@@ -908,7 +908,7 @@ void __fastcall UNITMODE_ExecuteDeferredAction(D2UnitStrc * pUnit) {
     int32_t nUnitGUID = pPlayerData->nTargetUnitGUID;
     eD2UnitModeAction nActionType = pPlayerData->eQueuedSkillId;
     eD2UnitType eTargetType = pPlayerData->eTargetUnitType;
-    D2UnitStrc* pTargetUnit = CUnit::UNITS_FindClientSideUnit(nUnitGUID, eTargetType);
+    D2UnitStrc* pTargetUnit = CUnit::UnitGetFromId(nUnitGUID, eTargetType);
     if (UnitGetType(pUnit) == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer) {
       D2UnitDataPlayerStrc* pClearData = pUnit->pUnitData.pUnitDataPlayer;
       pClearData->eQueuedSkillId = 0;
@@ -917,8 +917,8 @@ void __fastcall UNITMODE_ExecuteDeferredAction(D2UnitStrc * pUnit) {
       pClearData->eTargetUnitType = UNIT_PLAYER;
     }
     if (nActionType == UNITMODEACTION_ITEM_INTERACT && eTargetType == UNIT_WARP) {
-      uint32_t nTickCount = GAME::Game::GAMEDATA_GetGlobalTickCount();
-      GAME::Game::GAME_SetSyncTickCount(nTickCount + 500);
+      uint32_t nTickCount = GAME::Game::GetGlobalTickCount();
+      GAME::Game::SetSyncTickCount(nTickCount + 500);
     }
     if (!pTargetUnit) {
       return;
@@ -931,7 +931,7 @@ void __fastcall UNITMODE_ExecuteDeferredAction(D2UnitStrc * pUnit) {
       if (!(pTargetUnit->eUnitFlags & UNITFLAG_TARGETABLE)) {
         goto clear_selection;
       }
-      if (!UNITMODE_IsTargetInActionRange(pTargetUnit, pUnit, nActionType)) {
+      if (!sIsTargetInActionRange(pTargetUnit, pUnit, nActionType)) {
         goto execute_action;
       }
       UNITMODE_ExecuteAttackAndQueueSkill(pUnit, nActionType, UNIT_OBJECT, nUnitGUID);
@@ -940,14 +940,14 @@ void __fastcall UNITMODE_ExecuteDeferredAction(D2UnitStrc * pUnit) {
       if (eTargetType != UNIT_MONSTER) {
         if (eTargetType == UNIT_PLAYER) {
           if (CUnit::IsActive(pTargetUnit)) {
-            if (!GAME::Roster::ROSTER_CheckPlayerCanLoot(UnitGetId(pUnit), nUnitGUID)) {
+            if (!GAME::Roster::CheckPlayerCanLoot(UnitGetId(pUnit), nUnitGUID)) {
               goto clear_selection;
             }
             eTargetType = UNIT_PLAYER;
             goto execute_action;
           }
           if (pTargetUnit->eUnitFlags & UNITFLAG_TARGETABLE) {
-            if (!UNITMODE_IsTargetInActionRange(pTargetUnit, pUnit, nActionType)) {
+            if (!sIsTargetInActionRange(pTargetUnit, pUnit, nActionType)) {
               goto execute_action;
             }
             UNITMODE_ExecuteAttackAndQueueSkill(pUnit, nActionType, UNIT_PLAYER, nUnitGUID);
@@ -978,7 +978,7 @@ void __fastcall UNITMODE_ExecuteDeferredAction(D2UnitStrc * pUnit) {
           goto clear_selection;
         }
       }
-      if (!UNITMODE_IsTargetInActionRange(pTargetUnit, pUnit, nActionType)) {
+      if (!sIsTargetInActionRange(pTargetUnit, pUnit, nActionType)) {
         goto execute_action;
       }
       UNITMODE_ExecuteAttackAndQueueSkill(pUnit, nActionType, UNIT_MONSTER, nUnitGUID);
@@ -986,11 +986,11 @@ void __fastcall UNITMODE_ExecuteDeferredAction(D2UnitStrc * pUnit) {
     }
 
     clear_selection:
-    GAME::Select::SELECT_UpdateUnitSelection(nullptr);
+    GAME::Select::UpdateUnitSelection(nullptr);
     return;
 
     execute_action:
-    UNITMODE_ExecuteSkillAction(nActionType, pUnit, eTargetType, nUnitGUID, 0);
+    ExecuteSkillAction(nActionType, pUnit, eTargetType, nUnitGUID, 0);
 #else
     if (!(D2Common::Units::GetTypeInline(pUnit) == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer && pUnit->pUnitData.pUnitDataPlayer->bHasPendingInteract)) {
       return;
@@ -999,10 +999,10 @@ void __fastcall UNITMODE_ExecuteDeferredAction(D2UnitStrc * pUnit) {
     eD2UnitModeAction nActionType = D2Common::Units::GetTypeInline(pUnit) == UNIT_PLAYER ? pUnit->pUnitData.pUnitDataPlayer->eQueuedSkillId : 0;
     eD2UnitType eTargetType = D2Common::Units::GetTypeInline(pUnit) == UNIT_PLAYER ? pUnit->pUnitData.pUnitDataPlayer->eTargetUnitType : 0;
     int32_t nUnitGUID = D2Common::Units::GetTypeInline(pUnit) == UNIT_PLAYER ? pUnit->pUnitData.pUnitDataPlayer->nTargetUnitGUID : 0;
-    D2UnitStrc* pTargetUnit = CUnit::UNITS_FindClientSideUnit(nUnitGUID, eTargetType);
-    GAME::SCmd::SCMD_ClearPlayerTradeFields(pUnit);
+    D2UnitStrc* pTargetUnit = CUnit::UnitGetFromId(nUnitGUID, eTargetType);
+    GAME::SCmd::ClearPlayerTradeFields(pUnit);
     if (nActionType == UNITMODEACTION_ITEM_INTERACT && eTargetType == UNIT_WARP) {
-      GAME::Game::GAME_SetSyncTickCount(GAME::Game::GAMEDATA_GetGlobalTickCount() + 500);
+      GAME::Game::SetSyncTickCount(GAME::Game::GetGlobalTickCount() + 500);
     }
 
     if (!pTargetUnit || !nActionType) {
@@ -1011,32 +1011,32 @@ void __fastcall UNITMODE_ExecuteDeferredAction(D2UnitStrc * pUnit) {
 
     switch (eTargetType) {
       case UNIT_PLAYER:
-        if (!UNITMODE_HandleItemOrObjectInteraction(nActionType, UNIT_PLAYER, nUnitGUID, pUnit, pTargetUnit)) {
+        if (!sHandleItemOrObjectInteraction(nActionType, UNIT_PLAYER, nUnitGUID, pUnit, pTargetUnit)) {
           return;
         }
         break;
       case UNIT_MONSTER:
-        if (!UNITMODE_HandleSkillTargetInteraction(nActionType, UNIT_MONSTER, pUnit, pTargetUnit, nUnitGUID)) {
+        if (!sHandleSkillTargetInteraction(nActionType, UNIT_MONSTER, pUnit, pTargetUnit, nUnitGUID)) {
           return;
         }
         break;
       case UNIT_OBJECT:
-        if (!UNITMODE_TryInteractWithObject(pTargetUnit, pUnit, UNIT_OBJECT, nUnitGUID, nActionType)) {
+        if (!sTryInteractWithObject(pTargetUnit, pUnit, UNIT_OBJECT, nUnitGUID, nActionType)) {
           return;
         }
         break;
       default:
         if (!D2Common::Units::CheckFlags(pTargetUnit, UNITFLAG_TARGETABLE)) {
-          GAME::Select::SELECT_UpdateUnitSelection(nullptr);
+          GAME::Select::UpdateUnitSelection(nullptr);
           return;
         }
         break;
     }
 
-    UNITMODE_ExecuteSkillAction(nActionType, pUnit, eTargetType, nUnitGUID, 0);
+    ExecuteSkillAction(nActionType, pUnit, eTargetType, nUnitGUID, 0);
 #endif
 }
 
-static void * keep_00480e30 = (0 ? (UNITMODE_SetModeAndLoadCof(*(int32_t *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
+static void * keep_00480e30 = (0 ? (sSetModeAndLoadCof(*(int32_t *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Client::UNIT::UnitMode

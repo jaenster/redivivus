@@ -113,7 +113,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2ObjectsTxt {
     /* 0x16C */ uint8_t field_0x16c;
     /* 0x16D */ bool MonsterOK;
     /* 0x16E */ char OperateRange;
-    /* 0x16F */ uint8_t ShrineFunction; // read zero-extended (movzx) by OBJECT_DispatchShrineServerActivate 004bd5c0
+    /* 0x16F */ uint8_t ShrineFunction; // read zero-extended (movzx) by sDispatchShrineServerActivate 004bd5c0
     /* 0x170 */ char Act;
     /* 0x171 */ bool Lockable;
     /* 0x172 */ bool Gore;

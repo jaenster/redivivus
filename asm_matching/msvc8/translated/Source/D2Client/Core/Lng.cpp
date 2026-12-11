@@ -11,7 +11,7 @@
 
 namespace D2Client { namespace Lng {
 
-BOOL __stdcall LNG_FormatErrorMessageWithFallback(DWORD dwErrorCode, char * szBuffer, DWORD dwBufferSize) {
+BOOL __stdcall FormatErrorMessageWithFallback(DWORD dwErrorCode, char * szBuffer, DWORD dwBufferSize) {
     if (!ghLngLibrary) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x81);
       exit(-1);
@@ -26,7 +26,7 @@ BOOL __stdcall LNG_FormatErrorMessageWithFallback(DWORD dwErrorCode, char * szBu
     return 1;
 }
 
-BOOL __stdcall CLIENT_LoadLNG() {
+BOOL __stdcall LoadLNG() {
     if (lpLibFileName_007a0710[0] != '\0') {
       /* DWORD dwFlags for LoadLibraryExA */ /* HANDLE hFile for LoadLibraryExA */ /* LPCSTR lpLibFileName for LoadLibraryExA */ ghLngLibrary = LoadLibraryExA(lpLibFileName_007a0710, (HANDLE)0x0, 2);
       Storm::Source::SReg::SRegSaveString("Diablo II", "LNG File", 0, lpLibFileName_007a0710);
@@ -48,7 +48,7 @@ BOOL __stdcall CLIENT_LoadLNG() {
 
     /* LPCSTR lpTableName for LoadAcceleratorsA */ /* HINSTANCE hInstance for LoadAcceleratorsA */ GAME::Game::ghAccelTable = LoadAcceleratorsA(ghLngLibrary, MAKEINTRESOURCEA(0x64));
     Storm::Source::SErr::SErrRegisterMessageSource(0xfff, ghLngLibrary, 0);
-    D2Hell::FAULT_RegisterErrorHandler(LNG_FormatErrorMessageWithFallback);
+    D2Hell::FAULT_RegisterErrorHandler(FormatErrorMessageWithFallback);
     return 1;
 }
 

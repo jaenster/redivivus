@@ -63,7 +63,7 @@ struct D2CofCacheStrc {
     /* 0x00 */ int32_t nFrameCount;
     /* 0x04 */ void * pCacheMemory;
     /* 0x08 */ int32_t nCacheEntryCount;
-    /* 0x0C */ struct D2CofTextureCacheEntryStrc * apBuckets[512]; // hash buckets walked 0x200 deep by GFX_FreeUnusedCofEntries
+    /* 0x0C */ struct D2CofTextureCacheEntryStrc * apBuckets[512]; // hash buckets walked 0x200 deep by sFreeUnusedCofEntries
 };
 
 #endif // D2_DEFINED_D2CofCacheStrc
@@ -98,9 +98,9 @@ struct D2GfxHelperStrc {
 #ifndef D2_DEFINED_D2GfxInfoUnkStrc
 #define D2_DEFINED_D2GfxInfoUnkStrc
 struct D2GfxInfoUnkStrc {
-    /* 0x00 */ int nAnimMode; // animation mode key; GFX_FindGfxInfoByModeAndWeapon compares it with the requested mode
+    /* 0x00 */ int nAnimMode; // animation mode key; FindGfxInfoByModeAndWeapon compares it with the requested mode
     /* 0x04 */ int nWeaponParam; // Weapon/COF param used as cache key alongside pAnimMode
-    /* 0x08 */ struct D2CofTextureCacheEntryStrc * pCofDataArray; // COF data array pointer, accessed at [5] (offset 0x14) by GFX_GetGfxInfoCofData
+    /* 0x08 */ struct D2CofTextureCacheEntryStrc * pCofDataArray; // COF data array pointer, accessed at [5] (offset 0x14) by GetGfxInfoCofData
     /* 0x0C */ int nCofDataCount; // COF data count or flags
     /* 0x10 */ struct D2GfxInfoUnkStrc * pNext; // Next entry in linked list
 };
@@ -7134,14 +7134,14 @@ struct D2GfxSmack {
 #ifndef D2_DEFINED_D2GfxUnknown_0xa8
 #define D2_DEFINED_D2GfxUnknown_0xa8
 D2_PACKED_BEGIN struct __attribute__((packed)) D2GfxUnknown_0xa8 {
-    /* 0x00 */ int32_t nOverlayType; // From nOverlayType param of GFX_AddOverlayToUnit; later tested == 8 and == 2 / == 6.
+    /* 0x00 */ int32_t nOverlayType; // From nOverlayType param of AddOverlayToUnit; later tested == 8 and == 2 / == 6.
     /* 0x04 */ eOverlayId neOverlayId; // From eOverlay param; indexes sgptDataTable->pTxtOverlay.
     /* 0x08 */ uint32_t nValue0; // 0x8. = nValue0 param in the general case; forced to 1 when nOverlayType == 2.
     /* 0x0C */ int32_t nValue1; // 0xc. = nValue1 param (general case only).
     /* 0x10 */ int32_t nValue2; // 0x10. = nValue2 param (general case only).
     /* 0x14 */ int32_t nAnimRate; // 0x14. = pOverlayTxt->AnimRate << 4, then += RANDOM(nRandomMod << 4) when nRandomMod != 0.
     /* 0x18 */ uint32_t nRandomOffset; // 0x18. = RandomRandomNumberSelector(...) - set when nOverlayType == 6, and again from nColorScale << 8 when nColorScale != 0.
-    /* 0x1C */ uint32_t nFrameDelay; // 0x1c. = GFXUTIL_GetOverlayFrameDelay(pUnit, pOverlay).
+    /* 0x1C */ uint32_t nFrameDelay; // 0x1c. = GetOverlayFrameDelay(pUnit, pOverlay).
     /* 0x20 */ int32_t nOffsetX; // 0x20. = pOverlayTxt->Xoffset.
     /* 0x24 */ int32_t nOffsetY; // 0x24. = pOverlayTxt->Yoffset, then += Height1..Height4 (or 0x4b) per GetOverlayHeight.
     /* 0x28 */ int32_t nLoopWaitTime; // 0x28. = pOverlayTxt->LoopWaitTime.
@@ -7154,7 +7154,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GfxUnknown_0xa8 {
     /* 0x32 */ uint8_t field_0x32;
     /* 0x33 */ uint8_t field_0x33;
     /* 0x34 */ uint32_t nPreDraw; // 0x34. = (uint)(byte)pOverlayTxt->PreDraw.
-    /* 0x38 */ uint32_t nStatePriorityValue; // 0x38. = nValue0, written only when nOverlayType == 8, just before GFX_SyncStateOverlayPriority.
+    /* 0x38 */ uint32_t nStatePriorityValue; // 0x38. = nValue0, written only when nOverlayType == 8, just before sSyncStateOverlayPriority.
     /* 0x3C */ uint8_t field_0x3c;
     /* 0x3D */ uint8_t field_0x3d;
     /* 0x3E */ uint8_t field_0x3e;
@@ -7289,95 +7289,95 @@ namespace D2Client::Engine::Gfx {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
-struct D2InventoryStrc * __fastcall CLIENT_GetEffectiveInventory(struct D2UnitStrc * pUnit, int * pUnit2);
-void * __stdcall GFX_FindTextureInCache(struct D2CofCacheStrc * pTextureCache, char * szPath);
+struct D2InventoryStrc * __fastcall GetEffectiveInventory(struct D2UnitStrc * pUnit, int * pUnit2);
+void * __stdcall FindTextureInCache(struct D2CofCacheStrc * pTextureCache, char * szPath);
 // @sourcefile .\ENGINE\Gfx.cpp
-// codegen-chosen: GFX_RemoveOverlayFromUnit is file-static in Gfx.cpp; this unused declaration keeps the header's declaration count
+// codegen-chosen: RemoveOverlayFromUnit is file-static in Gfx.cpp; this unused declaration keeps the header's declaration count
 void __stdcall GFX_RemoveOverlayFromUnit_PhaseSlot();
-BOOL __fastcall GFX_HasOverlayOfType(struct D2UnitStrc * pUnit, int32_t nOverlayType);
-void __fastcall GFX_SetOverlayFrame(struct D2UnitStrc * pUnit, int32_t nOverlayId, int32_t nFrame);
-void __fastcall GFX_DrawOverlayOnUnit(struct D2UnitStrc * pUnit, int32_t nOverlayId, int32_t nScreenX, int32_t nScreenY);
-void __stdcall DRAW_UNIT_States(struct D2UnitStrc * pUnit, int32_t nBlendMode, int32_t bSecondPass, int32_t nScreenX, int32_t nScreenY, int32_t bRaiseY);
+BOOL __fastcall HasOverlayOfType(struct D2UnitStrc * pUnit, int32_t nOverlayType);
+void __fastcall SetOverlayFrame(struct D2UnitStrc * pUnit, int32_t nOverlayId, int32_t nFrame);
+void __fastcall DrawOverlayOnUnit(struct D2UnitStrc * pUnit, int32_t nOverlayId, int32_t nScreenX, int32_t nScreenY);
+void __stdcall DrawUnitStates(struct D2UnitStrc * pUnit, int32_t nBlendMode, int32_t bSecondPass, int32_t nScreenX, int32_t nScreenY, int32_t bRaiseY);
 void __stdcall DRAW_UNIT_States_HaltTail(int nLine);
-uint8_t * __fastcall GFX_GetGfxInfoCofData(struct D2UnitStrc * pUnit, int32_t pAnimMode);
-struct D2GfxInfoUnkStrc * __fastcall GFX_FindGfxInfoByModeAndWeapon(struct D2UnitStrc * pUnit, int32_t nWeaponParam, int nAnimMode);
+uint8_t * __fastcall GetGfxInfoCofData(struct D2UnitStrc * pUnit, int32_t pAnimMode);
+struct D2GfxInfoUnkStrc * __fastcall FindGfxInfoByModeAndWeapon(struct D2UnitStrc * pUnit, int32_t nWeaponParam, int nAnimMode);
 // @sourcefile .\ENGINE\Gfx.cpp
 struct D2GfxInfoStrc * __stdcall AllocGfxInfo();
 // @sourcefile .\ENGINE\Gfx.cpp
 void __fastcall FreeGfxInfo(struct D2UnitStrc * pUnit);
 // @sourcefile .\ENGINE\Gfx.cpp
-void __fastcall GFX_FreeUnitGfxInfoList(struct D2UnitStrc * pUnit);
+void __fastcall FreeUnitGfxInfoList(struct D2UnitStrc * pUnit);
 // @sourcefile .\ENGINE\Gfx.cpp
-void __fastcall GFX_FreeNonBaseGfxInfoEntries(struct D2UnitStrc * pUnit);
+void __fastcall FreeNonBaseGfxInfoEntries(struct D2UnitStrc * pUnit);
 // @sourcefile .\ENGINE\Gfx.cpp
 uint32_t __fastcall DrawItemGfx(struct D2UnitStrc * pUnit, int32_t nX, int32_t nY);
-void __fastcall D2GFX_DrawSolidRectExBySize(int32_t nStartX, int32_t nStartY, int32_t nSizeX, int32_t nSizeY, uint8_t nColor, DRAWMODE nDrawMode);
-void __fastcall GFX_FreeAllModesGfxInfo(struct D2UnitStrc * pUnit);
-void __fastcall GFX_SetAllGfxInfoFlags(struct D2UnitStrc * pUnit, uint8_t byFlag);
+void __fastcall DrawSolidRectExBySize(int32_t nStartX, int32_t nStartY, int32_t nSizeX, int32_t nSizeY, uint8_t nColor, DRAWMODE nDrawMode);
+void __fastcall FreeAllModesGfxInfo(struct D2UnitStrc * pUnit);
+void __fastcall SetAllGfxInfoFlags(struct D2UnitStrc * pUnit, uint8_t byFlag);
 struct D2ParticleStrc * __fastcall GetParticleFromUnit(struct D2UnitStrc * pUnit);
 void __fastcall SetParticle(struct D2UnitStrc * pUnit, struct D2ParticleStrc * pParticle);
-// nPreDraw is never read here; every caller still loads EDX (12 pass 0, GFX_AddOverlayToUnit passes pOverlayTxt->PreDraw).
-void __fastcall GFX_RemoveOverlayById(struct D2UnitStrc * pUnit, int32_t nPreDraw, int32_t nOverlayId);
-void __fastcall GFX_RemoveAllOverlays(struct D2UnitStrc * pUnit);
-void __fastcall GFX_SetCofDataFlags(struct D2GfxInfoStrc * pGfxInfo, DWORD dwCofDataFlags);
-int32_t __fastcall GFX_GetCofDataFlags(struct D2GfxInfoStrc * pGfxInfo);
-void __fastcall GFX_SetPalShiftIndex(struct D2GfxInfoStrc * pGfxInfo, int32_t nPalShiftIndex);
-int32_t __fastcall GFX_GetPalShiftIndex(struct D2GfxInfoStrc * pGfxInfo);
-void __fastcall GFX_ClearAllModeFlags(struct D2UnitStrc * pUnit, int32_t nMaxMode);
+// nPreDraw is never read here; every caller still loads EDX (12 pass 0, AddOverlayToUnit passes pOverlayTxt->PreDraw).
+void __fastcall RemoveOverlayById(struct D2UnitStrc * pUnit, int32_t nPreDraw, int32_t nOverlayId);
+void __fastcall RemoveAllOverlays(struct D2UnitStrc * pUnit);
+void __fastcall SetCofDataFlags(struct D2GfxInfoStrc * pGfxInfo, DWORD dwCofDataFlags);
+int32_t __fastcall GetCofDataFlags(struct D2GfxInfoStrc * pGfxInfo);
+void __fastcall SetPalShiftIndex(struct D2GfxInfoStrc * pGfxInfo, int32_t nPalShiftIndex);
+int32_t __fastcall GetPalShiftIndex(struct D2GfxInfoStrc * pGfxInfo);
+void __fastcall ClearAllModeFlags(struct D2UnitStrc * pUnit, int32_t nMaxMode);
 // Builds the COF archive path for a monster COF name index and loads it. The index is a single byte: the prologue does MOVZX EAX, CL before indexing the name table at 0x6d6c30, so the upper 24 bits of ECX are dead.
-void __fastcall GFX_LoadMonsterCofArchive(uint8_t nCofNameIndex);
+void __fastcall LoadMonsterCofArchive(uint8_t nCofNameIndex);
 // @sourcefile .\ENGINE\Gfx.cpp
-void __fastcall GFX_FreePlayerCofCache(int32_t nParam);
+void __fastcall FreePlayerCofCache(int32_t nParam);
 // @sourcefile .\ENGINE\Gfx.cpp
-void GFX_FreeMonsterCofCache();
-void __fastcall GFX_PrecacheMonsterAllModes(int32_t nMonsterClassId, int32_t nFlags);
-int __stdcall GFX_GetGfxMemory();
-int __stdcall GFX_GetCofCacheMemUsage();
-int __stdcall GFX_GetCofCacheMemLimit();
-struct D2MonsterCofStatusEntryStrc * __fastcall GFX_GetModeStatusEntry(int32_t nClassId);
+void FreeMonsterCofCache();
+void __fastcall PrecacheMonsterAllModes(int32_t nMonsterClassId, int32_t nFlags);
+int __stdcall GetGfxMemory();
+int __stdcall GetCofCacheMemUsage();
+int __stdcall GetCofCacheMemLimit();
+struct D2MonsterCofStatusEntryStrc * __fastcall GetModeStatusEntry(int32_t nClassId);
 // @sourcefile .\ENGINE\Gfx.cpp
-struct D2GfxInfoUnkStrc * __fastcall GFX_EnsureUnitCofLoaded(struct D2UnitStrc * pUnit, int32_t nWeaponClass, int nAnimMode);
+struct D2GfxInfoUnkStrc * __fastcall EnsureUnitCofLoaded(struct D2UnitStrc * pUnit, int32_t nWeaponClass, int nAnimMode);
 // @sourcefile .\ENGINE\Gfx.cpp
-void __fastcall GFX_InitCofSystem(int nCofCacheMemLimit);
+void __fastcall InitCofSystem(int nCofCacheMemLimit);
 // @sourcefile .\ENGINE\Gfx.cpp
-void GFX_ShutdownCofSystem();
+void ShutdownCofSystem();
 // Throttle body: guard global tested against zero, GetTickCount compared to a
 // second global plus the literal 600, delegate once to the nearby-unit-gfx worker passing the int
 // argument through, then restamp the timestamp global with GetTickCount. The 600 ms period and the
 // two-global gate/timestamp pair are the identifying constants. Discriminated from the sibling
-// GFX_UpdateGfxThrottled (00470b10) by arity and call count: that one takes no argument and calls the
+// UpdateGfxThrottled (00470b10) by arity and call count: that one takes no argument and calls the
 // worker twice (0 then 1) while setting the gate itself; this one takes an int and calls the worker
 // once.
 // @wasnamed Gfx_UpdateNearbyUnitGfx_Throttled
-// Throttle wrapper (~600ms) for Gfx_UpdateNearbyUnitGfx.
-void __fastcall GFXProcessGameGfxLists(int32_t bShowLoadingUi);
+// Throttle wrapper (~600ms) for sUpdateNearbyUnitGfx.
+void __fastcall GfxProcessGameGfxLists(int32_t bShowLoadingUi);
 // @sourcefile .\ENGINE\Gfx.cpp
-void __fastcall GFX_AddOverlayToUnit(struct D2UnitStrc * pUnit, eOverlayId eOverlay, int32_t nOverlayType, int32_t nColorScale, uint32_t nValue0, int32_t nValue1, int32_t nValue2, int32_t nRandomMod);
+void __fastcall AddOverlayToUnit(struct D2UnitStrc * pUnit, eOverlayId eOverlay, int32_t nOverlayType, int32_t nColorScale, uint32_t nValue0, int32_t nValue1, int32_t nValue2, int32_t nRandomMod);
 // @sourcefile .\ENGINE\Gfx.cpp
-void __fastcall GFX_LoadUnitModeCof(struct D2UnitStrc * pUnit, int32_t nUnused);
+void __fastcall LoadUnitModeCof(struct D2UnitStrc * pUnit, int32_t nUnused);
 // @sourcefile .\ENGINE\Gfx.cpp
-void __fastcall GFX_GetUnitSpriteOffset(struct D2UnitStrc * pUnit, int byComponent, int32_t * pOffsetX, int32_t * pOffsetY);
+void __fastcall GetUnitSpriteOffset(struct D2UnitStrc * pUnit, int byComponent, int32_t * pOffsetX, int32_t * pOffsetY);
 // @sourcefile .\ENGINE\Gfx.cpp
-BOOL __fastcall GFX_IsUnitInsideBounds(struct D2UnitStrc * pUnit, int32_t nOriginX, int32_t nOriginY, int32_t nTestX, int32_t nTestY);
+BOOL __fastcall IsUnitInsideBounds(struct D2UnitStrc * pUnit, int32_t nOriginX, int32_t nOriginY, int32_t nTestX, int32_t nTestY);
 // @sourcefile .\ENGINE\Gfx.cpp
-BOOL __fastcall GFX_IsUnitOnScreen(struct D2UnitStrc * pUnit, int32_t nOriginX, int32_t nOriginY, uint32_t nUnused, int32_t bCenterAdjust);
+BOOL __fastcall IsUnitOnScreen(struct D2UnitStrc * pUnit, int32_t nOriginX, int32_t nOriginY, uint32_t nUnused, int32_t bCenterAdjust);
 // Registers: nAct (ECX) is passed by the caller but not read.
-void __fastcall GFX_UpdateGfxThrottled(int32_t nAct);
+void __fastcall UpdateGfxThrottled(int32_t nAct);
 // @sourcefile .\ENGINE\Gfx.cpp
-void __fastcall ANIM_ResetMonsterFrameCache(struct D2UnitStrc * pUnit);
-void __fastcall GFX_UpdateOverlayAnimations(struct D2UnitStrc * pUnit);
+void __fastcall AnimResetMonsterFrameCache(struct D2UnitStrc * pUnit);
+void __fastcall UpdateOverlayAnimations(struct D2UnitStrc * pUnit);
 // @sourcefile .\ENGINE\Gfx.cpp
-BOOL __fastcall GFX_DrawUnitShadow(struct D2UnitStrc * pUnit);
+BOOL __fastcall DrawUnitShadow(struct D2UnitStrc * pUnit);
 // Draw shadow sprite layers for a unit. Skips hidden/dead units. Handles perspective view toggling for player unit. Returns 1 if shadow was drawn, 0 if skipped or off-screen.
 // @sourcefile .\ENGINE\Gfx.cpp
 int32_t __fastcall DrawUnitShadows(struct D2UnitStrc * pUnit);
 // @sourcefile .\ENGINE\Gfx.cpp
-BOOL __fastcall GFX_DrawUnitColoredShape(struct D2UnitStrc * pUnit);
+BOOL __fastcall DrawUnitColoredShape(struct D2UnitStrc * pUnit);
 // @sourcefile .\ENGINE\Gfx.cpp
-BOOL __fastcall GFX_DrawUnitSelectionShape(struct D2UnitStrc * pUnit);
+BOOL __fastcall DrawUnitSelectionShape(struct D2UnitStrc * pUnit);
 // @sourcefile .\ENGINE\Gfx.cpp
-BOOL __fastcall DRAW_WORLD_Unit_1(struct D2UnitStrc * pUnit, uint32_t nGamma, int32_t nX, int32_t nY, int32_t pPalShift, int32_t bDrawStates);
-int __stdcall GFX_GetWeatherCurrentTransitionState();
+BOOL __fastcall DrawWorldUnit1(struct D2UnitStrc * pUnit, uint32_t nGamma, int32_t nX, int32_t nY, int32_t pPalShift, int32_t bDrawStates);
+int __stdcall GetWeatherCurrentTransitionState();
 #endif // D2_MODULE_D2Client
 // 25 internal functions (defined in .cpp)
 

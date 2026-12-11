@@ -918,7 +918,7 @@ struct D2RenderStatisticsStrc {
 #ifndef D2_DEFINED_D2ShrineDispatchEntryStrc
 #define D2_DEFINED_D2ShrineDispatchEntryStrc
 struct D2ShrineDispatchEntryStrc {
-    /* 0x00 */ void (__fastcall *fpClientOverlayUpdate)(D2UnitStrc *, D2ShrinesTxt *); // Called by OBJECT_DispatchShrineClientFunc on client tick — updates GFX overlay state
+    /* 0x00 */ void (__fastcall *fpClientOverlayUpdate)(D2UnitStrc *, D2ShrinesTxt *); // Called by sDispatchShrineClientFunc on client tick — updates GFX overlay state
     /* 0x04 */ void (__fastcall *fpServerActivate)(D2UnitStrc *, D2UnitStrc *, D2ShrinesTxt *); // Called by OBJECT_HandleWellOpen when player activates shrine/well — server-side spawn or effect
     /* 0x08 */ int nOverlayIdActive; // GFX overlay ID shown when shrine is active/charged (-1 = none)
     /* 0x0C */ int nOverlayIdInactive; // GFX overlay ID shown when shrine is depleted/inactive (-1 = none)

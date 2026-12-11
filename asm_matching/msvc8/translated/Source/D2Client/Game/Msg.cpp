@@ -35,20 +35,20 @@ static uint32_t gnLoadingProgressRatio = 0; D2_STATIC_GUARD(gnLoadingProgressRat
 namespace D2Client { namespace GAME { namespace Msg {
 
 // 1.14d mac: 000a0b8b
-void __stdcall NET_SendPacket0x3f_0x1a() {
-    NET_D2GS_CLIENT_Send_SHORT('?', 0x1a);
+void __stdcall SendPacket0x3f0x1a() {
+    D2GSSendShort('?', 0x1a);
 }
 
-int __stdcall RENDERING_GetEngineMode() {
+int __stdcall RenderingGetEngineMode() {
     // Static local variables (originally global data)
-    static uint32_t gnEngineMode; D2_STATIC_GUARD_BSS(gnEngineMode, "D2Client::GAME::Msg::RENDERING_GetEngineMode::gnEngineMode");
+    static uint32_t gnEngineMode; D2_STATIC_GUARD_BSS(gnEngineMode, "D2Client::GAME::Msg::RenderingGetEngineMode::gnEngineMode");
 
     return gnEngineMode;
 }
 
 // Client-side sender for opcode 0x67 (game join/create handshake). Fills D2GSPacketClt0x67 with game name, game type (SP/open-bnet/LAN/open), char class (or arena default), language code, arena flags (initialising to ClientUpdate|Expansion if zero), difficulty, and saved character name, then dispatches via SendPacketAfterChecks.
 // 1.14d mac: 00072e2f
-void __fastcall NET_D2GS_CLIENT_Send_0x67(char * szGameName, uint32_t nArenaFlags) {
+void __fastcall SendCreateGame(char * szGameName, uint32_t nArenaFlags) {
     D2GSPacketClt0x67 packet;
     packet.nId = 0x67;
     Storm::Source::SSTR::SStrCopy(packet.szGameName, szGameName, 0x7fffffff);
@@ -74,10 +74,10 @@ void __fastcall NET_D2GS_CLIENT_Send_0x67(char * szGameName, uint32_t nArenaFlag
         }
     }
 
-    uint32_t bIsArena = CLIENT_IsArenaMode();
+    uint32_t bIsArena = IsArenaMode();
     if (bIsArena) {
       eD2PlayerClassIDDWORD eCharClass;
-      eCharClass = CLIENT_GetDefaultCharClass();
+      eCharClass = GetDefaultCharClass();
       packet.nCharClass = (uint8_t)eCharClass;
     } else {
       packet.nCharClass = nD2PlayerClassID;
@@ -103,7 +103,7 @@ void __fastcall NET_D2GS_CLIENT_Send_0x67(char * szGameName, uint32_t nArenaFlag
 }
 
 // 1.14d mac: 00072f67
-void __stdcall NET_D2GS_CLIENT_Send_0x6B() {
+void __stdcall SendEnterGameEnvironment() {
     char nOpcode = 0x6b;
     D2Net::SRC::Client::SendPacketAfterChecks(sizeof(nOpcode), 0, &nOpcode);
     gnD2GSBytesSentTotal++;
@@ -112,9 +112,9 @@ void __stdcall NET_D2GS_CLIENT_Send_0x6B() {
 
 // Client-side keep-alive ping sender. Throttled to once per 5 seconds (gdwLastPingSentTick). Computes an anti-cheat/Warden checksum by reading 2 bytes each from two offsets in a named module via ReadProcessMemory; sends packet 0x6D containing the current tick, the computed checksum (obfuscated), and half the game data delay. Updates gnPacketSendCount_0x69 and _gbNetworkPacketSyncFlag after send.
 // 1.14d mac: 00072fa9
-void __stdcall NET_D2GS_CLIENT_Send_0x6D_PING() {
+void __stdcall SendPing() {
     // Static local variables (originally global data)
-    static unsigned int gdwLastPingSentTick; D2_STATIC_GUARD_BSS(gdwLastPingSentTick, "D2Client::GAME::Msg::NET_D2GS_CLIENT_Send_0x6D_PING::gdwLastPingSentTick");
+    static unsigned int gdwLastPingSentTick; D2_STATIC_GUARD_BSS(gdwLastPingSentTick, "D2Client::GAME::Msg::SendPing::gdwLastPingSentTick");
 
     uint32_t nWardenChecksum;
     D2GSPacketClt0x6D packet;
@@ -152,7 +152,7 @@ void __stdcall NET_D2GS_CLIENT_Send_0x6D_PING() {
     gdwLastPingSentTick = dwTick;
     packet.nId = 0x6d;
     packet.nTickCount = GetTickCount();
-    packet.nDelay = Game::GAME_GetAveragePing() >> 1;
+    packet.nDelay = Game::GetAveragePing() >> 1;
 #if !defined(_WIN32)
     packet.nWardenOrZero = nWardenChecksum ? 0xd498e7cc : 0;
 #else
@@ -166,7 +166,7 @@ void __stdcall NET_D2GS_CLIENT_Send_0x6D_PING() {
 // Takes no parameter. Sends one byte, the constant 0x69 (00477eec MOV byte ptr [EBP-1],0x69).
 // The prologue's PUSH ECX only reserves the 4-byte frame slot; ECX is not an argument.
 // 1.14d mac: 00073037
-void __stdcall NET_D2GS_CLIENT_Send_0x69() {
+void __stdcall SendLeaveGame() {
     D2BNetClientCallbacksStrc* pCallbacks;
     char nOpcode = 0x69;
     D2Net::SRC::Client::SendPacketAfterChecks(sizeof(nOpcode), 0, &nOpcode);
@@ -187,7 +187,7 @@ void __stdcall NET_D2GS_CLIENT_Send_0x69() {
     }
 
     send_keepalive:
-    pCallbacks = ClientModeInGame::CLIENT_GetBNetClientCallbacks();
+    pCallbacks = ClientModeInGame::GetBNetClientCallbacks();
     if (!pCallbacks) {
       return;
     }
@@ -196,22 +196,22 @@ void __stdcall NET_D2GS_CLIENT_Send_0x69() {
 }
 
 // 1.14d mac: 000730cb
-void __fastcall NET_D2GS_CLIENT_Send_0x68(int16_t nGameToken, int32_t nGameHash) {
+void __fastcall SendGameLogon(int16_t nGameToken, int32_t nGameHash) {
     D2GSPacketClt0x68 packet;
     packet.nId = 0x68;
     packet.nGameHash = nGameHash;
     packet.nGameToken = nGameToken;
-    D2BNetClientCallbacksStrc* pVersionInfo = Game::GAME_GetBNetClientCallbacks();
+    D2BNetClientCallbacksStrc* pVersionInfo = Game::GetBNetClientCallbacks();
     packet.nVerByte = pVersionInfo->pfnGetGameVersion();
     BOOL bIsExpansion = Fog::D2CheckExpansionGame();
     packet.nVersionConstant = bIsExpansion ? 0xed5dcc50 : 0x2185edd6;
     packet.nConstant = -0x6e5ae64a;
     uint32_t nLangOrArena = D2Lang::StrTable::strtable::GetLanguageCode();
     packet.nLanguageCode = (uint8_t)nLangOrArena;
-    nLangOrArena = CLIENT_IsArenaMode();
+    nLangOrArena = IsArenaMode();
     if (nLangOrArena) {
       eD2PlayerClassIDDWORD eCharClass;
-      eCharClass = CLIENT_GetDefaultCharClass();
+      eCharClass = GetDefaultCharClass();
       packet.nCharClass = (uint8_t)eCharClass;
     } else {
       packet.nCharClass = nD2PlayerClassID;
@@ -223,7 +223,7 @@ void __fastcall NET_D2GS_CLIENT_Send_0x68(int16_t nGameToken, int32_t nGameHash)
     gnD2GSPacketsSentTotal++;
 }
 
-void __stdcall NET_D2GS_CLIENT_Send_0x6A() {
+void __stdcall SendUnknown1() {
     char nOpcode = 0x6a;
     D2Net::SRC::Client::SendPacketAfterChecks(sizeof(nOpcode), 0, &nOpcode);
     gnD2GSBytesSentTotal++;
@@ -232,7 +232,7 @@ void __stdcall NET_D2GS_CLIENT_Send_0x6A() {
 
 // Reads a character save file (.d2s) from disk into a memory buffer. Constructs the full file path from the save directory and character name, opens the file in binary read mode, seeks to end to get file size, allocates a client memory buffer of that size, rewinds to start, reads the entire file contents into the buffer, and returns the buffer pointer with size written to the output parameter.
 // @sourcefile .\GAME\Msg.cpp
-static uint8_t * MSG_ReadSaveFileToBuffer(uint32_t * pnFileSize) {
+static uint8_t * sReadSaveFileToBuffer(uint32_t * pnFileSize) {
     uint32_t nFileSize;
     uint8_t* pBuffer;
     char szFilePath[1024];
@@ -265,7 +265,7 @@ static uint8_t * MSG_ReadSaveFileToBuffer(uint32_t * pnFileSize) {
 }
 
 // 1.14d mac: 000731a1
-void __fastcall LOADING_SetProgressRatio(int32_t nProgress, int32_t nTotal) {
+void __fastcall LoadingSetProgressRatio(int32_t nProgress, int32_t nTotal) {
     if (!nTotal) {
       gnLoadingProgressRatio = nTotal;
       return;
@@ -275,11 +275,11 @@ void __fastcall LOADING_SetProgressRatio(int32_t nProgress, int32_t nTotal) {
 }
 
 // 1.14d mac: 000731c8
-int __stdcall LOADING_GetProgressRatio() {
+int __stdcall LoadingGetProgressRatio() {
     return gnLoadingProgressRatio;
 }
 
-void __fastcall LOADING_AnimateProgressBar(int32_t nCurrentChunk, int32_t nTotalChunks) {
+void __fastcall LoadingAnimateProgressBar(int32_t nCurrentChunk, int32_t nTotalChunks) {
     int nStep;
     nTotalChunks = nTotalChunks * 8;
     nCurrentChunk = nCurrentChunk * 8;
@@ -295,19 +295,19 @@ void __fastcall LOADING_AnimateProgressBar(int32_t nCurrentChunk, int32_t nTotal
     }
 }
 
-// Sends the player's save file to the game server as a stream of 0x6C (ASCII 'l') packets. Reads the entire save buffer via MSG_ReadSaveFileToBuffer, then sends it in 255-byte chunks followed by a final tail packet. Optionally animates a loading progress bar (bAnimate != 0). Updates gnPacketSendCount_0x69 and the network sync flag after each chunk.
+// Sends the player's save file to the game server as a stream of 0x6C (ASCII 'l') packets. Reads the entire save buffer via sReadSaveFileToBuffer, then sends it in 255-byte chunks followed by a final tail packet. Optionally animates a loading progress bar (bAnimate != 0). Updates gnPacketSendCount_0x69 and the network sync flag after each chunk.
 // @sourcefile .\GAME\Msg.cpp
 // 1.14d mac: 0007323f
-void __fastcall NET_D2GS_CLIENT_Send_0x6C(int32_t bAnimate) {
+void __fastcall SendSaveFile(int32_t bAnimate) {
     D2GSPacketClt0x6C sPacket;
     uint32_t nFileSize = 0;
-    uint8_t* pReadPtr = MSG_ReadSaveFileToBuffer(&nFileSize);
+    uint8_t* pReadPtr = sReadSaveFileToBuffer(&nFileSize);
     if (!pReadPtr) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x232);
       exit(-1);
     }
     if (bAnimate) {
-      LOADING_AnimateProgressBar(0, 0);
+      LoadingAnimateProgressBar(0, 0);
     }
 
     // codegen-chosen: counted for loops; the tail length is the size less the whole chunks
@@ -325,7 +325,7 @@ void __fastcall NET_D2GS_CLIENT_Send_0x6C(int32_t bAnimate) {
       gnD2GSBytesSentTotal += 0x106;
       gnD2GSPacketsSentTotal++;
       if (bAnimate) {
-        LOADING_AnimateProgressBar(nChunkIndex, nTotalChunks);
+        LoadingAnimateProgressBar(nChunkIndex, nTotalChunks);
       }
     }
 
@@ -351,10 +351,10 @@ void __fastcall NET_D2GS_CLIENT_Send_0x6C(int32_t bAnimate) {
 
 // Client-side outbound D2GS packet sender. Asserts size < 0x200, copies up to 512 bytes to a stack buffer and forwards via SendPacketAfterChecks. Performs a duplicate-suppression throttle keyed on the packet opcode (*pBytes): movement-ish opcodes 5-0x11 are dropped if identical to the last sent packet within 0x32ms; other opcodes within 0xC8ms; opcode 0x3a always sends. On send, caches the packet in gpLastSentPacketBuffer + gdwLastPacketSendTick and bumps gnPacketSendCount_0x69 / network sync flag. Inputs: pBytes (raw packet), nSize (length).
 // 1.14d mac: 000735bc
-static void __stdcall NET_D2GS_CLIENT_Send(uint8_t * pBytes, int32_t nSize) {
+static void __stdcall sD2GSSend(uint8_t * pBytes, int32_t nSize) {
     // Static local variables (originally global data)
-    static char gaLastSentPacketBuffer[512] = {0}; D2_STATIC_GUARD(gaLastSentPacketBuffer, "D2Client::GAME::Msg::NET_D2GS_CLIENT_Send::gaLastSentPacketBuffer");
-    static unsigned int gdwLastPacketSendTick; D2_STATIC_GUARD_BSS(gdwLastPacketSendTick, "D2Client::GAME::Msg::NET_D2GS_CLIENT_Send::gdwLastPacketSendTick");
+    static char gaLastSentPacketBuffer[512] = {0}; D2_STATIC_GUARD(gaLastSentPacketBuffer, "D2Client::GAME::Msg::sD2GSSend::gaLastSentPacketBuffer");
+    static unsigned int gdwLastPacketSendTick; D2_STATIC_GUARD_BSS(gdwLastPacketSendTick, "D2Client::GAME::Msg::sD2GSSend::gdwLastPacketSendTick");
 
     if (nSize >= 0x200) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x272);
@@ -400,94 +400,94 @@ static void __stdcall NET_D2GS_CLIENT_Send(uint8_t * pBytes, int32_t nSize) {
     }
 }
 
-// Extern entry for hand-written callers: NET_D2GS_CLIENT_Send itself keeps its unit's linkage.
+// Extern entry for hand-written callers: sD2GSSend itself keeps its unit's linkage.
 void __stdcall NET_D2GS_CLIENT_Send_Extern(uint8_t * pBytes, int32_t nSize) {
-    ::D2Client::GAME::Msg::NET_D2GS_CLIENT_Send(pBytes, nSize);
+    ::D2Client::GAME::Msg::sD2GSSend(pBytes, nSize);
 }
 
 // 1.14d mac: 0007359e
-void __fastcall NET_D2GS_CLIENT_Send_CMD(uint8_t nOpcode) {
+void __fastcall D2GSSendCmd(uint8_t nOpcode) {
     uint8_t nPacketId = nOpcode;
-    NET_D2GS_CLIENT_Send(&nPacketId, 1);
+    sD2GSSend(&nPacketId, 1);
 }
 
 // 1.14d mac: 000736ea
-void __fastcall NET_D2GS_CLIENT_Send_SHORT(uint8_t nPacketId, uint16_t nArg1) {
+void __fastcall D2GSSendShort(uint8_t nPacketId, uint16_t nArg1) {
     D2GSPacketClt_CMD_SHORT packet;
     packet.nId = nPacketId;
     packet.nArg1 = nArg1;
-    NET_D2GS_CLIENT_Send(&packet.nId, 3);
+    sD2GSSend(&packet.nId, 3);
 }
 
 // 1.14d mac: 00073710
-void __fastcall NET_D2GS_CLIENT_Send_SHORT_SHORT(uint8_t nPacketId, int16_t nTargetX, int16_t nTargetY) {
+void __fastcall D2GSSendShortShort(uint8_t nPacketId, int16_t nTargetX, int16_t nTargetY) {
     D2GSPacketClt_CMD_SHORT_SHORT packet;
     packet.nId = nPacketId;
     packet.nArg1 = nTargetX;
     packet.nArg2 = nTargetY;
-    NET_D2GS_CLIENT_Send(&packet.nId, 5);
+    sD2GSSend(&packet.nId, 5);
 }
 
 // 1.14d mac: 0007373e
-void __fastcall NET_D2GS_CLIENT_Send_SHORT_SHORT_SHORT(uint8_t nPacketId, int16_t nButtonId, int16_t nGoldHi, int16_t nGoldLow) {
+void __fastcall D2GSSendShortShortShort(uint8_t nPacketId, int16_t nButtonId, int16_t nGoldHi, int16_t nGoldLow) {
     D2GSPacketClt_CMD_SHORT_SHORT_SHORT packet;
     packet.nArg1 = nButtonId;
     packet.nId = nPacketId;
     packet.nArg2 = nGoldHi;
     packet.nArg3 = nGoldLow;
-    NET_D2GS_CLIENT_Send(&packet.nId, 7);
+    sD2GSSend(&packet.nId, 7);
 }
 
-void __fastcall NET_D2GS_CLIENT_Send_SHORT_SHORT_SHORT_SHORT(uint8_t nPacketId, int16_t nArg1, int16_t nArg2, int16_t nArg3, int16_t nArg4) {
+void __fastcall D2GSSendShortShortShortShort(uint8_t nPacketId, int16_t nArg1, int16_t nArg2, int16_t nArg3, int16_t nArg4) {
     D2GSPacketClt_CMD_SHORT_SHORT_SHORT_SHORT packet;
     packet.nArg2 = nArg2;
     packet.nId = nPacketId;
     packet.nArg1 = nArg1;
     packet.nArg3 = nArg3;
     packet.nArg4 = nArg4;
-    NET_D2GS_CLIENT_Send(&packet.nId, 9);
+    sD2GSSend(&packet.nId, 9);
 }
 
 // 1.14d mac: 00073774
-void __fastcall NET_D2GS_CLIENT_Send_INT(uint8_t nId, int32_t nArg1) {
+void __fastcall D2GSSendInt(uint8_t nId, int32_t nArg1) {
     D2GSPacketClt_CMD_INT sPacket;
     sPacket.nId = nId;
     sPacket.nArg1 = nArg1;
-    NET_D2GS_CLIENT_Send(&sPacket.nId, 5);
+    sD2GSSend(&sPacket.nId, 5);
 }
 
 // 1.14d mac: 00073798
-void __fastcall NET_D2GS_CLIENT_Send_INT_INT(uint8_t nPacketId, int32_t nArg1, int32_t nArg2) {
+void __fastcall D2GSSendIntInt(uint8_t nPacketId, int32_t nArg1, int32_t nArg2) {
     D2GSPacketClt_CMD_INT_INT sPacket;
     sPacket.nId = nPacketId;
     sPacket.nArg1 = nArg1;
     sPacket.nArg2 = nArg2;
-    NET_D2GS_CLIENT_Send(&sPacket.nId, 9);
+    sD2GSSend(&sPacket.nId, 9);
 }
 
 // 1.14d mac: 000737c2
-void __fastcall NET_D2GS_CLIENT_Send_INT_INT_INT(uint8_t nPacketId, int32_t nArg1, int32_t nArg2, int32_t nArg3) {
+void __fastcall D2GSSendIntIntInt(uint8_t nPacketId, int32_t nArg1, int32_t nArg2, int32_t nArg3) {
     D2GSPacketClt_CMD_INT_INT_INT sPacket;
     sPacket.nArg1 = nArg1;
     sPacket.nId = nPacketId;
     sPacket.nArg2 = nArg2;
     sPacket.nArg3 = nArg3;
-    NET_D2GS_CLIENT_Send(&sPacket.nId, 0xd);
+    sD2GSSend(&sPacket.nId, 0xd);
 }
 
 // 1.14d mac: 000737f2
-void __fastcall NET_D2GS_CLIENT_Send_INT_INT_INT_INT(uint8_t nPacketId, int32_t nUnitType, int32_t nUnitGUID, int32_t nTargetX, int32_t nTargetY) {
+void __fastcall D2GSSendIntIntIntInt(uint8_t nPacketId, int32_t nUnitType, int32_t nUnitGUID, int32_t nTargetX, int32_t nTargetY) {
     D2GSPacketClt_CMD_INT_INT_INT_INT packet;
     packet.nArg2 = nUnitGUID;
     packet.nId = nPacketId;
     packet.nArg1 = nUnitType;
     packet.nArg3 = nTargetX;
     packet.nArg4 = nTargetY;
-    NET_D2GS_CLIENT_Send(&packet.nId, 0x11);
+    sD2GSSend(&packet.nId, 0x11);
 }
 
 // 1.14d mac: 00073828
-void __fastcall NET_D2GS_CLIENT_Send_0x5D(int nActionType, uint32_t nPlayerGUID, int32_t bToggle) {
+void __fastcall SendPlayerRelation(int nActionType, uint32_t nPlayerGUID, int32_t bToggle) {
     D2GSPacketClt0x5D sPacket;
     memset(&sPacket, 0, sizeof(sPacket));
     sPacket.nId = 0x5d;
@@ -496,21 +496,21 @@ void __fastcall NET_D2GS_CLIENT_Send_0x5D(int nActionType, uint32_t nPlayerGUID,
     if (bToggle != 0) {
       sPacket.bToggle = true;
     }
-    NET_D2GS_CLIENT_Send(&sPacket.nId, 7);
+    sD2GSSend(&sPacket.nId, 7);
 }
 
 // 1.14d mac: 0007386d
-void __fastcall NET_D2GS_CLIENT_Send_0x5E(int nActionType, int32_t nPlayerGUID) {
+void __fastcall SendPartyAction(int nActionType, int32_t nPlayerGUID) {
     D2GSPacketClt0x5E sPacket;
     memset(&sPacket, 0, sizeof(sPacket));
     sPacket.nId = 0x5e;
     sPacket.nActionType = (uint8_t)nActionType;
     sPacket.nPlayerGUID = nPlayerGUID;
-    NET_D2GS_CLIENT_Send(&sPacket.nId, 6);
+    sD2GSSend(&sPacket.nId, 6);
 }
 
 // 1.14d mac: 000738a9
-void __fastcall NET_D2GS_CLIENT_Send_Chat(D2ChatPacketBuildStrc * pChatPacket) {
+void __fastcall D2GSSendChat(D2ChatPacketBuildStrc * pChatPacket) {
     D2ChatPacketSendStrc sPacket;
     sPacket.nCmd = pChatPacket->nCmd;
     sPacket.nMsgType = pChatPacket->nMsgType;
@@ -525,10 +525,10 @@ void __fastcall NET_D2GS_CLIENT_Send_Chat(D2ChatPacketBuildStrc * pChatPacket) {
     }
 
     *pTerminator = '\0';
-    NET_D2GS_CLIENT_Send(&sPacket.nCmd, (int32_t)(pTerminator - reinterpret_cast<char*>(&sPacket) + 1));
+    sD2GSSend(&sPacket.nCmd, (int32_t)(pTerminator - reinterpret_cast<char*>(&sPacket) + 1));
 }
 
-void __fastcall NET_D2GS_CLIENT_Send_0x66(void * pData, uint32_t nLen) {
+void __fastcall SendWardenResponse(void * pData, uint32_t nLen) {
     uint8_t aPacketBuffer[0x200];
     if (nLen <= 0x1fd) {
       if (nLen + 3 > 0x200) {
@@ -540,7 +540,7 @@ void __fastcall NET_D2GS_CLIENT_Send_0x66(void * pData, uint32_t nLen) {
       pPacket->nId = 0x66;
       pPacket->nDataLength = (short int)nLen;
       memcpy(pPacket->Data, pData, nLen);
-      NET_D2GS_CLIENT_Send(&pPacket->nId, nLen + 3);
+      sD2GSSend(&pPacket->nId, nLen + 3);
       return;
     }
 

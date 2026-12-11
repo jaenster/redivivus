@@ -4,7 +4,7 @@
   "file": "Source/D2Client/Skills/SkillsNec.cpp",
   "functions": [
     {
-      "name": "Skills_CltStFunc_SpawnCltMissileC",
+      "name": "CltStFuncSpawnCltMissileC",
       "address": "004f34d0",
       "lines": [
         {
@@ -14,8 +14,8 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsNec",
       "calledFunctions": [
-        "Skills_CltStFunc_SpawnCltMissileC",
-        "MakeMissileAtSkillTarget"
+        "CltStFuncSpawnCltMissileC",
+        "CreateMissileAtSkillTarget"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -40,7 +40,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_Nec_CurseCenter_StreamMissile",
+      "name": "CltDoFuncNecCurseCenterStreamMissile",
       "address": "004f3530",
       "lines": [
         {
@@ -50,11 +50,11 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsNec",
       "calledFunctions": [
-        "Skills_CltDoFunc_Nec_CurseCenter_StreamMissile",
+        "CltDoFuncNecCurseCenterStreamMissile",
         "GetCooordinates",
         "D2GetSkillCalc",
         "memset",
-        "MakeMissile",
+        "CreateMissile",
         "FreeLightMap",
         "AllocLightMap",
         "SetRadiusY",
@@ -86,7 +86,7 @@
       ]
     },
     {
-      "name": "SKILLSNEC_CltSetBoneWallGfx",
+      "name": "sCltSetBoneWallGfx",
       "address": "004f3680",
       "lines": [
         {
@@ -96,13 +96,13 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsNec",
       "calledFunctions": [
-        "SKILLSNEC_CltSetBoneWallGfx",
+        "sCltSetBoneWallGfx",
         "GetCooordinates",
         "GetXPos",
         "GetYPos",
         "GetDistanceToXY",
         "memset",
-        "MakeMissile",
+        "CreateMissile",
         "GetDirectionToCoords",
         "SetNewDirection"
       ],
@@ -136,7 +136,7 @@
       ]
     },
     {
-      "name": "Skills_CltStFunc_SpawnCltMissileCTowardTarget",
+      "name": "CltStFuncSpawnCltMissileCTowardTarget",
       "address": "004f3810",
       "lines": [
         {
@@ -146,8 +146,8 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsNec",
       "calledFunctions": [
-        "Skills_CltStFunc_SpawnCltMissileCTowardTarget",
-        "SKILLSNEC_CltSetBoneWallGfx"
+        "CltStFuncSpawnCltMissileCTowardTarget",
+        "sCltSetBoneWallGfx"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -173,7 +173,7 @@
       ]
     },
     {
-      "name": "Skills_CltStFunc_CheckCorpseSetPositionParams",
+      "name": "CltStFuncCheckCorpseSetPositionParams",
       "address": "004f3870",
       "lines": [
         {
@@ -183,7 +183,7 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsNec",
       "calledFunctions": [
-        "Skills_CltStFunc_CheckCorpseSetPositionParams",
+        "CltStFuncCheckCorpseSetPositionParams",
         "GetCurrentSkill",
         "GetConfirmedTargetUnit",
         "D2CheckIfCorpseIsConsumable",
@@ -216,7 +216,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_Nec_TargetedMissileAtParam",
+      "name": "CltDoFuncNecTargetedMissileAtParam",
       "address": "004f38d0",
       "lines": [
         {
@@ -226,13 +226,13 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsNec",
       "calledFunctions": [
-        "Skills_CltDoFunc_Nec_TargetedMissileAtParam",
-        "SKILLSASS_GetCltMissileByAuraLevel",
+        "CltDoFuncNecTargetedMissileAtParam",
+        "GetCltMissileByAuraLevel",
         "GetCurrentSkill",
         "memset",
         "GetParam1",
         "GetParam2",
-        "MakeMissile",
+        "CreateMissile",
         "SetParam1",
         "SetParam2"
       ],
@@ -261,7 +261,7 @@
       ]
     },
     {
-      "name": "Skills_CltStFunc_CheckSelectableCorpseSetParams",
+      "name": "CltStFuncCheckSelectableCorpseSetParams",
       "address": "004f39a0",
       "lines": [
         {
@@ -271,10 +271,10 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsNec",
       "calledFunctions": [
-        "Skills_CltStFunc_CheckSelectableCorpseSetParams",
+        "CltStFuncCheckSelectableCorpseSetParams",
         "GetCurrentSkill",
         "GetConfirmedTargetUnit",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "IsSelectableCorpse2",
         "GetXPos",
         "SetParam1",
@@ -306,7 +306,7 @@
       ]
     },
     {
-      "name": "SKILLSNEC_CltCreateTeethMissiles",
+      "name": "CltCreateTeethMissiles",
       "address": "004f3a60",
       "lines": [
         {
@@ -316,15 +316,15 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsNec",
       "calledFunctions": [
-        "SKILLSNEC_CltCreateTeethMissiles",
+        "CltCreateTeethMissiles",
         "MonStatsGetMonStats2",
         "memset",
         "UnitGetModuloFromSeed",
-        "SKILLS_CreateMissileScatter",
+        "CreateMissileScatter",
         "GetMissleById",
-        "MakeMissile",
+        "CreateMissile",
         "GetConfirmedTargetUnit",
-        "SOUND_PlaySound"
+        "SoundPlaySound"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -366,7 +366,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_Nec_CorpseExplosion",
+      "name": "CltDoFuncNecCorpseExplosion",
       "address": "004f3c80",
       "lines": [
         {
@@ -376,12 +376,12 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsNec",
       "calledFunctions": [
-        "Skills_CltDoFunc_Nec_CorpseExplosion",
+        "CltDoFuncNecCorpseExplosion",
         "GetCurrentSkill",
         "GetParam1",
         "GetParam2",
         "GetParam3",
-        "SKILLSNEC_CltCreateTeethMissiles"
+        "CltCreateTeethMissiles"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -406,7 +406,7 @@
       ]
     },
     {
-      "name": "SKILLSNEC_CltCreateBoneSpearMissile",
+      "name": "CltCreateBoneSpearMissile",
       "address": "004f3ce0",
       "lines": [
         {
@@ -416,12 +416,12 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsNec",
       "calledFunctions": [
-        "SKILLSNEC_CltCreateBoneSpearMissile",
+        "CltCreateBoneSpearMissile",
         "memset",
-        "MakeMissile",
-        "MISSILE_CreateRadialBurst",
+        "CreateMissile",
+        "CreateRadialBurst",
         "GetConfirmedTargetUnit",
-        "SOUND_PlaySound"
+        "SoundPlaySound"
       ],
       "usedTypes": [
         "D2SkillArgStrc",
@@ -460,7 +460,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_Nec_PoisonExplosion",
+      "name": "CltDoFuncNecPoisonExplosion",
       "address": "004f3e50",
       "lines": [
         {
@@ -470,12 +470,12 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsNec",
       "calledFunctions": [
-        "Skills_CltDoFunc_Nec_PoisonExplosion",
+        "CltDoFuncNecPoisonExplosion",
         "GetCurrentSkill",
         "GetParam1",
         "GetParam2",
         "GetParam3",
-        "SKILLSNEC_CltCreateBoneSpearMissile"
+        "CltCreateBoneSpearMissile"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -500,7 +500,7 @@
       ]
     },
     {
-      "name": "Skills_CltStFunc_CheckCasterRoomNotInTownNec",
+      "name": "CltStFuncCheckCasterRoomNotInTownNec",
       "address": "004f3eb0",
       "lines": [
         {
@@ -510,7 +510,7 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsNec",
       "calledFunctions": [
-        "Skills_CltStFunc_CheckCasterRoomNotInTownNec",
+        "CltStFuncCheckCasterRoomNotInTownNec",
         "UnitGetRoom",
         "GetCooordinates",
         "DungeonFindRoomGame",
@@ -540,7 +540,7 @@
       ]
     },
     {
-      "name": "Skills_CltStFunc_CheckTargetIsUnclaimedGroundItem",
+      "name": "CltStFuncCheckTargetIsUnclaimedGroundItem",
       "address": "004f3f50",
       "lines": [
         {
@@ -550,7 +550,7 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsNec",
       "calledFunctions": [
-        "Skills_CltStFunc_CheckTargetIsUnclaimedGroundItem",
+        "CltStFuncCheckTargetIsUnclaimedGroundItem",
         "GetConfirmedTargetUnit",
         "ItemsGetBitFieldAnd0x02",
         "CheckItemFlag",
@@ -581,7 +581,7 @@
       ]
     },
     {
-      "name": "Unreferenced_004f3fb0",
+      "name": "GetRevivableTarget",
       "address": "004f3fb0",
       "lines": [
         {
@@ -591,11 +591,11 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsNec",
       "calledFunctions": [
-        "Unreferenced_004f3fb0",
+        "GetRevivableTarget",
         "GetConfirmedTargetUnit",
         "MonStatsMonStats2GetFlagsByBitOffset",
         "D2CheckIfCorpseIsConsumable",
-        "MONSTER_CanBeConverted"
+        "CanBeConverted"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -609,7 +609,7 @@
       ]
     },
     {
-      "name": "Skills_CltStFunc_SelectReviveMissileByMonsterSize",
+      "name": "CltStFuncSelectReviveMissileByMonsterSize",
       "address": "004f4000",
       "lines": [
         {
@@ -619,14 +619,14 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsNec",
       "calledFunctions": [
-        "Skills_CltStFunc_SelectReviveMissileByMonsterSize",
+        "CltStFuncSelectReviveMissileByMonsterSize",
         "GetConfirmedTargetUnit",
         "MonStatsMonStats2GetFlagsByBitOffset",
         "D2CheckIfCorpseIsConsumable",
-        "MONSTER_CanBeConverted",
+        "CanBeConverted",
         "MonStatsGetMonStats2",
         "memset",
-        "MakeMissile"
+        "CreateMissile"
       ],
       "usedTypes": [
         "D2MonStats2Txt",

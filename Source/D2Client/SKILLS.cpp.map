@@ -4,7 +4,7 @@
   "file": "Source/D2Client/SKILLS.cpp",
   "functions": [
     {
-      "name": "Skills_CltDoFunc_BaalCorpseExplosion",
+      "name": "CltDoFuncBaalCorpseExplosion",
       "address": "004f1430",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Client::SKILLS",
       "calledFunctions": [
-        "Skills_CltDoFunc_BaalCorpseExplosion",
+        "CltDoFuncBaalCorpseExplosion",
         "GetXPos",
         "GetYPos",
         "memset",
@@ -55,7 +55,7 @@
       ]
     },
     {
-      "name": "SKILLSCLT_CreateMultiMissileDirected",
+      "name": "sCreateMultiMissileDirected",
       "address": "004f1a30",
       "lines": [
         {
@@ -65,11 +65,11 @@
       ],
       "namespace": "D2Client::SKILLS",
       "calledFunctions": [
-        "SKILLSCLT_CreateMultiMissileDirected",
+        "sCreateMultiMissileDirected",
         "GetXPos",
         "GetYPos",
         "memset",
-        "MakeMissile",
+        "CreateMissile",
         "D2GetSkillCalc",
         "UnitGetModuloFromSeed",
         "SetPosVectorShifted",
@@ -108,7 +108,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_MultiMissileDirected",
+      "name": "CltDoFuncMultiMissileDirected",
       "address": "004f1c80",
       "lines": [
         {
@@ -118,14 +118,14 @@
       ],
       "namespace": "D2Client::SKILLS",
       "calledFunctions": [
-        "Skills_CltDoFunc_MultiMissileDirected",
+        "CltDoFuncMultiMissileDirected",
         "UnitGetRoom",
         "DrlgRoomIsRoomInTown",
-        "UNITSND_GetMissileSound",
-        "SOUND_PlaySound",
-        "SOUND_StopUnitSoundByIndex",
+        "GetMissileSound",
+        "SoundPlaySound",
+        "StopUnitSoundByIndex",
         "D2GetSkillCalc",
-        "SKILLSCLT_CreateMultiMissileDirected"
+        "sCreateMultiMissileDirected"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -151,7 +151,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_DualMissileWithZ",
+      "name": "CltDoFuncDualMissileWithZ",
       "address": "004f1d80",
       "lines": [
         {
@@ -161,11 +161,11 @@
       ],
       "namespace": "D2Client::SKILLS",
       "calledFunctions": [
-        "Skills_CltDoFunc_DualMissileWithZ",
+        "CltDoFuncDualMissileWithZ",
         "D2GetSkillCalc",
         "GetCooordinates",
         "memset",
-        "MakeMissile",
+        "CreateMissile",
         "SetPosVectorShifted",
         "SetOffsetVector"
       ],
@@ -193,7 +193,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_DualMissileAtCoords",
+      "name": "CltDoFuncDualMissileAtCoords",
       "address": "004f1f20",
       "lines": [
         {
@@ -203,10 +203,10 @@
       ],
       "namespace": "D2Client::SKILLS",
       "calledFunctions": [
-        "Skills_CltDoFunc_DualMissileAtCoords",
+        "CltDoFuncDualMissileAtCoords",
         "GetCooordinates",
         "memset",
-        "MakeMissile",
+        "CreateMissile",
         "SetTargetX"
       ],
       "usedTypes": [
@@ -233,7 +233,7 @@
       ]
     },
     {
-      "name": "Skills_CltStFunc_CheckTargetIsMonsterOrPlayer",
+      "name": "CltStFuncCheckTargetIsMonsterOrPlayer",
       "address": "004f2870",
       "lines": [
         {
@@ -243,7 +243,7 @@
       ],
       "namespace": "D2Client::SKILLS",
       "calledFunctions": [
-        "Skills_CltStFunc_CheckTargetIsMonsterOrPlayer",
+        "CltStFuncCheckTargetIsMonsterOrPlayer",
         "GetConfirmedTargetUnit"
       ],
       "usedTypes": [
@@ -268,7 +268,7 @@
       ]
     },
     {
-      "name": "SKILLSCLT_CreateMissileWithGfx",
+      "name": "CreateMissileWithGfx",
       "address": "004f28a0",
       "lines": [
         {
@@ -278,12 +278,12 @@
       ],
       "namespace": "D2Client::SKILLS",
       "calledFunctions": [
-        "SKILLSCLT_CreateMissileWithGfx",
+        "CreateMissileWithGfx",
         "InitSeedParam666",
         "memset",
         "UnitGetRoom",
         "DungeonFindRoomGame",
-        "MakeMissile"
+        "CreateMissile"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -332,7 +332,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_AuraLevel_MissileAtTarget",
+      "name": "CltDoFuncAuraLevelMissileAtTarget",
       "address": "004f29f0",
       "lines": [
         {
@@ -342,15 +342,15 @@
       ],
       "namespace": "D2Client::SKILLS",
       "calledFunctions": [
-        "Skills_CltDoFunc_AuraLevel_MissileAtTarget",
-        "SKILLSASS_GetCltMissileByAuraLevel",
-        "SKILLSASS_GetPrgCalcByAuraLevel",
+        "CltDoFuncAuraLevelMissileAtTarget",
+        "GetCltMissileByAuraLevel",
+        "GetPrgCalcByAuraLevel",
         "D2GetSkillCalc",
         "GetConfirmedTargetUnit",
         "GetCooordinates",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
-        "SKILLSCLT_CreateMissileWithGfx"
+        "CreateMissileWithGfx"
       ],
       "usedTypes": [
         "D2SkillsTxt",
@@ -377,7 +377,7 @@
       ]
     },
     {
-      "name": "SKILLSCLT_SetMissilePathAndCalc",
+      "name": "SetMissilePathAndCalc",
       "address": "004f2ac0",
       "lines": [
         {
@@ -387,7 +387,7 @@
       ],
       "namespace": "D2Client::SKILLS",
       "calledFunctions": [
-        "SKILLSCLT_SetMissilePathAndCalc",
+        "SetMissilePathAndCalc",
         "GetTotalFrames",
         "SetTotalFrames",
         "SetCurrentFrame",
@@ -415,7 +415,7 @@
       ]
     },
     {
-      "name": "SKILLSCLT_CltCreateMissileAtTarget",
+      "name": "sCltCreateMissileAtTarget",
       "address": "004f2b20",
       "lines": [
         {
@@ -425,10 +425,10 @@
       ],
       "namespace": "D2Client::SKILLS",
       "calledFunctions": [
-        "SKILLSCLT_CltCreateMissileAtTarget",
+        "sCltCreateMissileAtTarget",
         "InitSeedParam666",
         "memset",
-        "MakeMissile",
+        "CreateMissile",
         "GetSkilParam1",
         "SetTargetX"
       ],
@@ -482,7 +482,7 @@
       ]
     },
     {
-      "name": "SKILLSCLT_SetMissilePathExtended",
+      "name": "SetMissilePathExtended",
       "address": "004f2be0",
       "lines": [
         {
@@ -492,7 +492,7 @@
       ],
       "namespace": "D2Client::SKILLS",
       "calledFunctions": [
-        "SKILLSCLT_SetMissilePathExtended",
+        "SetMissilePathExtended",
         "GetTotalFrames",
         "SetTotalFrames",
         "SetCurrentFrame",
@@ -533,7 +533,7 @@
       ]
     },
     {
-      "name": "SKILLS_CltCreateMissileSpreadAtTarget_ExtendedPath",
+      "name": "sCltCreateMissileSpreadAtTargetExtendedPath",
       "address": "004f2dd0",
       "lines": [
         {
@@ -544,10 +544,10 @@
       "namespace": "D2Client::SKILLS",
       "calledFunctions": [
         "SetTargetX",
-        "SKILLS_CltCreateMissileSpreadAtTarget_ExtendedPath",
+        "sCltCreateMissileSpreadAtTargetExtendedPath",
         "InitSeedParam666",
         "memset",
-        "MakeMissile",
+        "CreateMissile",
         "GetSkilParam1"
       ],
       "usedTypes": [
@@ -600,7 +600,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_AuraLevel_MissilesOnTargetVelocity",
+      "name": "CltDoFuncAuraLevelMissilesOnTargetVelocity",
       "address": "004f2e90",
       "lines": [
         {
@@ -610,11 +610,11 @@
       ],
       "namespace": "D2Client::SKILLS",
       "calledFunctions": [
-        "Skills_CltDoFunc_AuraLevel_MissilesOnTargetVelocity",
-        "SKILLSASS_GetCltMissileByAuraLevel",
+        "CltDoFuncAuraLevelMissilesOnTargetVelocity",
+        "GetCltMissileByAuraLevel",
         "GetConfirmedTargetUnit",
         "CalcVelocity",
-        "SKILL_SpawnMissilesAtTarget"
+        "SpawnMissilesAtTarget"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -639,7 +639,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_AuraLevel_CltCreateMissileAtTarget",
+      "name": "CltDoFuncAuraLevelCltCreateMissileAtTarget",
       "address": "004f2f20",
       "lines": [
         {
@@ -649,14 +649,14 @@
       ],
       "namespace": "D2Client::SKILLS",
       "calledFunctions": [
-        "Skills_CltDoFunc_AuraLevel_CltCreateMissileAtTarget",
-        "SKILLSASS_GetCltMissileByAuraLevel",
+        "CltDoFuncAuraLevelCltCreateMissileAtTarget",
+        "GetCltMissileByAuraLevel",
         "GetConfirmedTargetUnit",
-        "SKILLSASS_GetPrgCalcByAuraLevel",
+        "GetPrgCalcByAuraLevel",
         "D2GetSkillCalc",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
-        "SKILLSCLT_CltCreateMissileAtTarget"
+        "sCltCreateMissileAtTarget"
       ],
       "usedTypes": [
         "D2SkillsTxt",
@@ -682,7 +682,7 @@
       ]
     },
     {
-      "name": "SKILLS_CltDoFunc_AuraLevelMissileAtTarget_ExtendedPath",
+      "name": "CltDoFuncAuraLevelMissileAtTargetExtendedPath",
       "address": "004f2fe0",
       "lines": [
         {
@@ -692,14 +692,14 @@
       ],
       "namespace": "D2Client::SKILLS",
       "calledFunctions": [
-        "SKILLS_CltDoFunc_AuraLevelMissileAtTarget_ExtendedPath",
-        "SKILLSASS_GetCltMissileByAuraLevel",
+        "CltDoFuncAuraLevelMissileAtTargetExtendedPath",
+        "GetCltMissileByAuraLevel",
         "GetConfirmedTargetUnit",
-        "SKILLSASS_GetPrgCalcByAuraLevel",
+        "GetPrgCalcByAuraLevel",
         "D2GetSkillCalc",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
-        "SKILLS_CltCreateMissileSpreadAtTarget_ExtendedPath"
+        "sCltCreateMissileSpreadAtTargetExtendedPath"
       ],
       "usedTypes": [
         "D2SkillsTxt",
@@ -725,7 +725,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_AuraState_OverlayOnTarget",
+      "name": "CltDoFuncAuraStateOverlayOnTarget",
       "address": "004f30a0",
       "lines": [
         {
@@ -735,12 +735,12 @@
       ],
       "namespace": "D2Client::SKILLS",
       "calledFunctions": [
-        "Skills_CltDoFunc_AuraState_OverlayOnTarget",
+        "CltDoFuncAuraStateOverlayOnTarget",
         "GetConfirmedTargetUnit",
         "GetStatsByState",
         "GetBaseStatValue",
-        "GFX_AddOverlayToUnit",
-        "SOUND_PlaySound"
+        "AddOverlayToUnit",
+        "SoundPlaySound"
       ],
       "usedTypes": [
         "D2SkillsTxt",
@@ -768,7 +768,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_AuraState_OverlayOnCaster",
+      "name": "CltDoFuncAuraStateOverlayOnCaster",
       "address": "004f31a0",
       "lines": [
         {
@@ -778,11 +778,11 @@
       ],
       "namespace": "D2Client::SKILLS",
       "calledFunctions": [
-        "Skills_CltDoFunc_AuraState_OverlayOnCaster",
+        "CltDoFuncAuraStateOverlayOnCaster",
         "GetStatsByState",
         "GetBaseStatValue",
-        "GFX_AddOverlayToUnit",
-        "SOUND_PlaySound"
+        "AddOverlayToUnit",
+        "SoundPlaySound"
       ],
       "usedTypes": [
         "D2SkillsTxt",
@@ -810,7 +810,7 @@
       ]
     },
     {
-      "name": "SKILLSCLT_CreateProjectileMissile",
+      "name": "sCreateProjectileMissile",
       "address": "004f3290",
       "lines": [
         {
@@ -820,10 +820,10 @@
       ],
       "namespace": "D2Client::SKILLS",
       "calledFunctions": [
-        "SKILLSCLT_CreateProjectileMissile",
+        "sCreateProjectileMissile",
         "InitSeedParam666",
         "memset",
-        "MakeMissile",
+        "CreateMissile",
         "GetSeedSeedLow2",
         "SetTargetX",
         "SetTargetY"
@@ -879,7 +879,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_AuraLevel_CastAttackAtCoords",
+      "name": "CltDoFuncAuraLevelCastAttackAtCoords",
       "address": "004f33b0",
       "lines": [
         {
@@ -889,8 +889,8 @@
       ],
       "namespace": "D2Client::SKILLS",
       "calledFunctions": [
-        "Skills_CltDoFunc_AuraLevel_CastAttackAtCoords",
-        "SKILLSASS_GetCltMissileByAuraLevel",
+        "CltDoFuncAuraLevelCastAttackAtCoords",
+        "GetCltMissileByAuraLevel",
         "GetCooordinates",
         "CastAttackWithDistanceCheck"
       ],
@@ -917,7 +917,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_AuraLevel_ProjectileMissile",
+      "name": "CltDoFuncAuraLevelProjectileMissile",
       "address": "004f3430",
       "lines": [
         {
@@ -927,11 +927,11 @@
       ],
       "namespace": "D2Client::SKILLS",
       "calledFunctions": [
-        "Skills_CltDoFunc_AuraLevel_ProjectileMissile",
-        "SKILLSASS_GetCltMissileByAuraLevel",
+        "CltDoFuncAuraLevelProjectileMissile",
+        "GetCltMissileByAuraLevel",
         "GetCooordinates",
-        "SKILLSASS_GetPrgCalcByAuraLevel",
-        "SKILLSCLT_CreateProjectileMissile"
+        "GetPrgCalcByAuraLevel",
+        "sCreateProjectileMissile"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -956,7 +956,7 @@
       ]
     },
     {
-      "name": "SKILLSCLT_ValidateSkillAndMissile",
+      "name": "CheckSkillAndMissile",
       "address": "004f4ec0",
       "lines": [
         {
@@ -966,8 +966,8 @@
       ],
       "namespace": "D2Client::SKILLS",
       "calledFunctions": [
-        "SKILLSCLT_ValidateSkillAndMissile",
-        "GFX_AddOverlayToUnit"
+        "CheckSkillAndMissile",
+        "AddOverlayToUnit"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -995,7 +995,7 @@
       ]
     },
     {
-      "name": "SKILLSCLT_CalcChargeSkillDuration",
+      "name": "CalcChargeSkillDuration",
       "address": "004f4f40",
       "lines": [
         {
@@ -1005,7 +1005,7 @@
       ],
       "namespace": "D2Client::SKILLS",
       "calledFunctions": [
-        "SKILLSCLT_CalcChargeSkillDuration",
+        "CalcChargeSkillDuration",
         "TxtGetMonSoundsLine"
       ],
       "usedTypes": [

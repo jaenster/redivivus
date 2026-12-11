@@ -32,7 +32,7 @@
       ]
     },
     {
-      "name": "CLIENTMODE_GetCurrentAppMode",
+      "name": "GetCurrentAppMode",
       "address": "0044b480",
       "lines": [
         {
@@ -42,7 +42,7 @@
       ],
       "namespace": "D2Client::ClientModeInGame",
       "calledFunctions": [
-        "CLIENTMODE_GetCurrentAppMode",
+        "GetCurrentAppMode",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -54,7 +54,7 @@
       "dh": "fcee8b66"
     },
     {
-      "name": "CmdLine_ShowHelpIfNotDeveloper",
+      "name": "CmdLineShowHelpIfNotDeveloper",
       "address": "0044b4e0",
       "lines": [
         {
@@ -64,7 +64,7 @@
       ],
       "namespace": "D2Client::ClientModeInGame",
       "calledFunctions": [
-        "CmdLine_ShowHelpIfNotDeveloper",
+        "CmdLineShowHelpIfNotDeveloper",
         "SStrCmp"
       ],
       "usedTypes": [
@@ -84,7 +84,7 @@
       ]
     },
     {
-      "name": "WINMAIN_TestMemoryAccess",
+      "name": "WinMainTestMemoryAccess",
       "address": "0044b550",
       "lines": [
         {
@@ -94,7 +94,7 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "WINMAIN_TestMemoryAccess",
+        "WinMainTestMemoryAccess",
         "AllocClientMemory",
         "FreeClientMemory"
       ],
@@ -115,7 +115,7 @@
       ]
     },
     {
-      "name": "CmdLine_StopRecordingSetFlags",
+      "name": "CmdLineStopRecordingSetFlags",
       "address": "0044b5a0",
       "lines": [
         {
@@ -125,7 +125,7 @@
       ],
       "namespace": "D2Client::ClientModeInGame",
       "calledFunctions": [
-        "CmdLine_StopRecordingSetFlags",
+        "CmdLineStopRecordingSetFlags",
         "StopRecordingSetFlags"
       ],
       "usedTypes": [
@@ -144,7 +144,7 @@
       ]
     },
     {
-      "name": "CmdLine_EnableRecording",
+      "name": "CmdLineEnableRecording",
       "address": "0044b5b0",
       "lines": [
         {
@@ -154,8 +154,8 @@
       ],
       "namespace": "D2Client::ClientModeInGame",
       "calledFunctions": [
-        "CmdLine_EnableRecording",
-        "SetupRecording"
+        "CmdLineEnableRecording",
+        "InitRecording"
       ],
       "usedTypes": [
         "CMDPARAMS"
@@ -173,7 +173,7 @@
       ]
     },
     {
-      "name": "CmdLine_ShowHelpCallback",
+      "name": "CmdLineShowHelpCallback",
       "address": "0044b5c0",
       "lines": [
         {
@@ -183,8 +183,8 @@
       ],
       "namespace": "D2Client::ClientModeInGame",
       "calledFunctions": [
-        "CmdLine_ShowHelpCallback",
-        "CmdLine_ShowHelpIfNotDeveloper"
+        "CmdLineShowHelpCallback",
+        "CmdLineShowHelpIfNotDeveloper"
       ],
       "dh": "f167e64f",
       "paramStorage": [
@@ -195,7 +195,7 @@
       ]
     },
     {
-      "name": "CLIENTMODEIN_CmdLineCallback_ShowHelp",
+      "name": "CmdLineCallbackShowHelp",
       "address": "0044b5d0",
       "lines": [
         {
@@ -205,8 +205,8 @@
       ],
       "namespace": "D2Client::ClientModeInGame",
       "calledFunctions": [
-        "CLIENTMODEIN_CmdLineCallback_ShowHelp",
-        "CmdLine_ShowHelpIfNotDeveloper"
+        "CmdLineCallbackShowHelp",
+        "CmdLineShowHelpIfNotDeveloper"
       ],
       "usedTypes": [
         "uint32_t"
@@ -220,7 +220,7 @@
       ]
     },
     {
-      "name": "CmdLine_SaveDefaultCommandLine",
+      "name": "CmdLineSaveDefaultCommandLine",
       "address": "0044b5e0",
       "lines": [
         {
@@ -231,7 +231,7 @@
       "namespace": "D2Client::ClientModeInGame",
       "calledFunctions": [
         "SRegSaveString",
-        "CmdLine_SaveDefaultCommandLine"
+        "CmdLineSaveDefaultCommandLine"
       ],
       "usedTypes": [
         "CMDPARAMS",
@@ -250,7 +250,7 @@
       ]
     },
     {
-      "name": "CmdLine_SetAppMode",
+      "name": "CmdLineSetAppMode",
       "address": "0044b600",
       "lines": [
         {
@@ -260,7 +260,7 @@
       ],
       "namespace": "D2Client::ClientModeInGame",
       "calledFunctions": [
-        "CmdLine_SetAppMode",
+        "CmdLineSetAppMode",
         "_stricmp",
         "SStrCmp"
       ],
@@ -282,7 +282,7 @@
       ]
     },
     {
-      "name": "LoadDataForGameAndSetupServer",
+      "name": "LoadDataForGameAndInitServer",
       "address": "0044b6b0",
       "lines": [
         {
@@ -292,7 +292,7 @@
       ],
       "namespace": "D2Client::ClientModeInGame",
       "calledFunctions": [
-        "LoadDataForGameAndSetupServer",
+        "LoadDataForGameAndInitServer",
         "SCmdRegisterArgList",
         "LoadDataForGame",
         "SRegLoadString",
@@ -312,7 +312,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0044b780",
+      "name": "ReactivateGameWindow",
       "address": "0044b780",
       "lines": [
         {
@@ -322,14 +322,14 @@
       ],
       "namespace": "D2Client::ClientModeInGame",
       "calledFunctions": [
-        "Unreferenced_0044b780",
+        "ReactivateGameWindow",
         "GetHwnd",
         "ResetViewport"
       ],
       "dh": "024584a4"
     },
     {
-      "name": "D2IniData_Getter",
+      "name": "D2IniDataGetter",
       "address": "0044b7a0",
       "lines": [
         {
@@ -339,7 +339,7 @@
       ],
       "namespace": "D2Client::ClientModeInGame",
       "calledFunctions": [
-        "D2IniData_Getter"
+        "D2IniDataGetter"
       ],
       "usedTypes": [
         "D2IniConfigStrc"
@@ -347,7 +347,7 @@
       "dh": "6d9b822b"
     },
     {
-      "name": "CLIENT_GetBNetClientCallbacks",
+      "name": "GetBNetClientCallbacks",
       "address": "0044b7b0",
       "lines": [
         {
@@ -357,7 +357,7 @@
       ],
       "namespace": "D2Client::ClientModeInGame",
       "calledFunctions": [
-        "CLIENT_GetBNetClientCallbacks"
+        "GetBNetClientCallbacks"
       ],
       "usedTypes": [
         "D2BNetClientCallbacksStrc"
@@ -365,7 +365,7 @@
       "dh": "7369f3c3"
     },
     {
-      "name": "CLIENTMODE_GetGamePasswordPart1",
+      "name": "GetGamePasswordPart1",
       "address": "0044b7c0",
       "lines": [
         {
@@ -375,12 +375,12 @@
       ],
       "namespace": "D2Client::ClientModeInGame",
       "calledFunctions": [
-        "CLIENTMODE_GetGamePasswordPart1"
+        "GetGamePasswordPart1"
       ],
       "dh": "a823d2e1"
     },
     {
-      "name": "CLIENTMODE_GetGamePasswordPart2",
+      "name": "GetGamePasswordPart2",
       "address": "0044b7f0",
       "lines": [
         {
@@ -390,12 +390,12 @@
       ],
       "namespace": "D2Client::ClientModeInGame",
       "calledFunctions": [
-        "CLIENTMODE_GetGamePasswordPart2"
+        "GetGamePasswordPart2"
       ],
       "dh": "2bc202a7"
     },
     {
-      "name": "CLIENTMODE_GetGamePasswordPart3",
+      "name": "GetGamePasswordPart3",
       "address": "0044b820",
       "lines": [
         {
@@ -405,12 +405,12 @@
       ],
       "namespace": "D2Client::ClientModeInGame",
       "calledFunctions": [
-        "CLIENTMODE_GetGamePasswordPart3"
+        "GetGamePasswordPart3"
       ],
       "dh": "7688ee55"
     },
     {
-      "name": "CLIENTMODE_IsHardcoreCharacter",
+      "name": "IsHardcoreCharacter",
       "address": "0044b850",
       "lines": [
         {
@@ -420,7 +420,7 @@
       ],
       "namespace": "D2Client::ClientModeInGame",
       "calledFunctions": [
-        "CLIENTMODE_IsHardcoreCharacter"
+        "IsHardcoreCharacter"
       ],
       "usedTypes": [
         "uint32_t"
@@ -428,7 +428,7 @@
       "dh": "b8473be6"
     },
     {
-      "name": "CLIENTMODE_SetCharacterDied",
+      "name": "SetCharacterDied",
       "address": "0044b860",
       "lines": [
         {
@@ -438,12 +438,12 @@
       ],
       "namespace": "D2Client::ClientModeInGame",
       "calledFunctions": [
-        "CLIENTMODE_SetCharacterDied"
+        "SetCharacterDied"
       ],
       "dh": "b3339659"
     },
     {
-      "name": "D2CLIENT_SetExitVar1",
+      "name": "SetExitVar1",
       "address": "0044b880",
       "lines": [
         {
@@ -453,7 +453,7 @@
       ],
       "namespace": "D2Client::ClientModeInGame",
       "calledFunctions": [
-        "D2CLIENT_SetExitVar1"
+        "SetExitVar1"
       ],
       "dh": "80900777",
       "paramStorage": [
@@ -464,7 +464,7 @@
       ]
     },
     {
-      "name": "GAME_GetQuitGame",
+      "name": "GetQuitGame",
       "address": "0044b890",
       "lines": [
         {
@@ -474,12 +474,12 @@
       ],
       "namespace": "D2Client::ClientModeInGame",
       "calledFunctions": [
-        "GAME_GetQuitGame"
+        "GetQuitGame"
       ],
       "dh": "68773999"
     },
     {
-      "name": "fAPPMODE_client_ReturnAppMode",
+      "name": "AppModeClientReturnAppMode",
       "address": "0044b8a0",
       "lines": [
         {
@@ -489,11 +489,11 @@
       ],
       "namespace": "D2Client::ClientModeInGame",
       "calledFunctions": [
-        "fAPPMODE_client_ReturnAppMode",
+        "AppModeClientReturnAppMode",
         "InitMemoryManagers",
         "SetPoolIdForMemoryManager",
-        "LoadDataForGameAndSetupServer",
-        "CLIENT_LoadLNG",
+        "LoadDataForGameAndInitServer",
+        "LoadLNG",
         "UIInit",
         "InitSetWndProcBGlobalPointer",
         "D2CheckExpansionGame",
@@ -530,7 +530,7 @@
       ]
     },
     {
-      "name": "StaticInit_gpszCmdLineCaptionStr",
+      "name": "StaticInitGpszCmdLineCaptionStr",
       "address": "006ca9a0",
       "lines": [
         {
@@ -540,7 +540,7 @@
       ],
       "namespace": "D2Client::ClientModeInGame",
       "calledFunctions": [
-        "StaticInit_gpszCmdLineCaptionStr"
+        "StaticInitGpszCmdLineCaptionStr"
       ],
       "dh": "1db6ef9f"
     }

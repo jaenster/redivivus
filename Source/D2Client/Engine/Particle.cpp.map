@@ -65,7 +65,7 @@
       ]
     },
     {
-      "name": "PARTICLE_GetX",
+      "name": "GetX",
       "address": "004da0b0",
       "lines": [
         {
@@ -75,7 +75,7 @@
       ],
       "namespace": "D2Client::Engine::Particle",
       "calledFunctions": [
-        "PARTICLE_GetX",
+        "GetX",
         "GetParticleFromUnit"
       ],
       "usedTypes": [
@@ -92,7 +92,7 @@
       ]
     },
     {
-      "name": "PARTICLE_GetY",
+      "name": "GetY",
       "address": "004da0d0",
       "lines": [
         {
@@ -102,7 +102,7 @@
       ],
       "namespace": "D2Client::Engine::Particle",
       "calledFunctions": [
-        "PARTICLE_GetY",
+        "GetY",
         "GetParticleFromUnit"
       ],
       "usedTypes": [
@@ -119,7 +119,7 @@
       ]
     },
     {
-      "name": "PARTICLE_GetScreenZ",
+      "name": "GetScreenZ",
       "address": "004da0f0",
       "lines": [
         {
@@ -129,7 +129,7 @@
       ],
       "namespace": "D2Client::Engine::Particle",
       "calledFunctions": [
-        "PARTICLE_GetScreenZ",
+        "GetScreenZ",
         "GetParticleFromUnit"
       ],
       "usedTypes": [
@@ -146,7 +146,7 @@
       ]
     },
     {
-      "name": "PARTICLE_GetPosXShifted",
+      "name": "GetPosXShifted",
       "address": "004da110",
       "lines": [
         {
@@ -156,7 +156,7 @@
       ],
       "namespace": "D2Client::Engine::Particle",
       "calledFunctions": [
-        "PARTICLE_GetPosXShifted",
+        "GetPosXShifted",
         "GetParticleFromUnit"
       ],
       "usedTypes": [
@@ -173,7 +173,7 @@
       ]
     },
     {
-      "name": "PARTICLE_GetPosYShifted",
+      "name": "GetPosYShifted",
       "address": "004da130",
       "lines": [
         {
@@ -183,7 +183,7 @@
       ],
       "namespace": "D2Client::Engine::Particle",
       "calledFunctions": [
-        "PARTICLE_GetPosYShifted",
+        "GetPosYShifted",
         "GetParticleFromUnit"
       ],
       "usedTypes": [
@@ -200,7 +200,7 @@
       ]
     },
     {
-      "name": "PARTICLE_GetPosZShifted",
+      "name": "GetPosZShifted",
       "address": "004da150",
       "lines": [
         {
@@ -210,7 +210,7 @@
       ],
       "namespace": "D2Client::Engine::Particle",
       "calledFunctions": [
-        "PARTICLE_GetPosZShifted",
+        "GetPosZShifted",
         "GetParticleFromUnit"
       ],
       "usedTypes": [
@@ -227,7 +227,7 @@
       ]
     },
     {
-      "name": "PARTICLE_GetPosXRaw",
+      "name": "GetPosXRaw",
       "address": "004da170",
       "lines": [
         {
@@ -237,7 +237,7 @@
       ],
       "namespace": "D2Client::Engine::Particle",
       "calledFunctions": [
-        "PARTICLE_GetPosXRaw",
+        "GetPosXRaw",
         "GetParticleFromUnit"
       ],
       "usedTypes": [
@@ -254,7 +254,7 @@
       ]
     },
     {
-      "name": "PARTICLE_GetPosYRaw",
+      "name": "GetPosYRaw",
       "address": "004da190",
       "lines": [
         {
@@ -264,7 +264,7 @@
       ],
       "namespace": "D2Client::Engine::Particle",
       "calledFunctions": [
-        "PARTICLE_GetPosYRaw",
+        "GetPosYRaw",
         "GetParticleFromUnit"
       ],
       "usedTypes": [
@@ -281,7 +281,7 @@
       ]
     },
     {
-      "name": "PARTICLE_GetPosZRaw",
+      "name": "GetPosZRaw",
       "address": "004da1b0",
       "lines": [
         {
@@ -291,7 +291,7 @@
       ],
       "namespace": "D2Client::Engine::Particle",
       "calledFunctions": [
-        "PARTICLE_GetPosZRaw",
+        "GetPosZRaw",
         "GetParticleFromUnit"
       ],
       "usedTypes": [
@@ -390,7 +390,7 @@
       ]
     },
     {
-      "name": "PARTICLE_SetVelocityOffset",
+      "name": "SetVelocityOffset",
       "address": "004da250",
       "lines": [
         {
@@ -400,7 +400,7 @@
       ],
       "namespace": "D2Client::Engine::Particle",
       "calledFunctions": [
-        "PARTICLE_SetVelocityOffset",
+        "SetVelocityOffset",
         "GetParticleFromUnit"
       ],
       "usedTypes": [
@@ -433,7 +433,7 @@
       ]
     },
     {
-      "name": "PARTICLE_SetBoundsOffset",
+      "name": "SetBoundsOffset",
       "address": "004da2a0",
       "lines": [
         {
@@ -443,7 +443,7 @@
       ],
       "namespace": "D2Client::Engine::Particle",
       "calledFunctions": [
-        "PARTICLE_SetBoundsOffset",
+        "SetBoundsOffset",
         "GetParticleFromUnit"
       ],
       "usedTypes": [
@@ -476,7 +476,7 @@
       ]
     },
     {
-      "name": "PARTICLE_SetBounceParams",
+      "name": "SetBounceParams",
       "address": "004da2f0",
       "lines": [
         {
@@ -486,7 +486,7 @@
       ],
       "namespace": "D2Client::Engine::Particle",
       "calledFunctions": [
-        "PARTICLE_SetBounceParams",
+        "SetBounceParams",
         "GetParticleFromUnit"
       ],
       "usedTypes": [
@@ -511,7 +511,7 @@
       ]
     },
     {
-      "name": "PARTICLE_GetBounceCount",
+      "name": "GetBounceCount",
       "address": "004da320",
       "lines": [
         {
@@ -521,7 +521,7 @@
       ],
       "namespace": "D2Client::Engine::Particle",
       "calledFunctions": [
-        "PARTICLE_GetBounceCount",
+        "GetBounceCount",
         "GetParticleFromUnit"
       ],
       "usedTypes": [
@@ -538,7 +538,7 @@
       ]
     },
     {
-      "name": "PARTICLE_ClearLifetimeFlag",
+      "name": "ClearLifetimeFlag",
       "address": "004da340",
       "lines": [
         {
@@ -548,7 +548,7 @@
       ],
       "namespace": "D2Client::Engine::Particle",
       "calledFunctions": [
-        "PARTICLE_ClearLifetimeFlag",
+        "ClearLifetimeFlag",
         "GetParticleFromUnit"
       ],
       "usedTypes": [
@@ -564,7 +564,7 @@
       ]
     },
     {
-      "name": "PARTICLE_UpdatePosition",
+      "name": "UpdatePosition",
       "address": "004da350",
       "lines": [
         {
@@ -574,15 +574,15 @@
       ],
       "namespace": "D2Client::Engine::Particle",
       "calledFunctions": [
-        "PARTICLE_UpdatePosition",
+        "UpdatePosition",
         "GetParticleFromUnit",
-        "MISSILE_GetOwnerUnit",
+        "MissileGetOwnerUnit",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "GFX_GetUnitSpriteOffset",
-        "PARTICLE_GetX",
-        "PARTICLE_GetScreenZ",
+        "GetUnitSpriteOffset",
+        "GetX",
+        "GetScreenZ",
         "ScreenToWorldShift5",
         "MapWorldToScreenCoords"
       ],
@@ -603,7 +603,7 @@
       ]
     },
     {
-      "name": "PARTICLE_InitProjectile",
+      "name": "InitProjectile",
       "address": "004da5b0",
       "lines": [
         {
@@ -613,7 +613,7 @@
       ],
       "namespace": "D2Client::Engine::Particle",
       "calledFunctions": [
-        "PARTICLE_InitProjectile",
+        "InitProjectile",
         "GetParticleFromUnit"
       ],
       "usedTypes": [
@@ -638,7 +638,7 @@
       ]
     },
     {
-      "name": "PARTICLE_SetAttachedToOwner",
+      "name": "SetAttachedToOwner",
       "address": "004da620",
       "lines": [
         {
@@ -648,7 +648,7 @@
       ],
       "namespace": "D2Client::Engine::Particle",
       "calledFunctions": [
-        "PARTICLE_SetAttachedToOwner",
+        "SetAttachedToOwner",
         "GetParticleFromUnit"
       ],
       "usedTypes": [
@@ -668,7 +668,7 @@
       ]
     },
     {
-      "name": "PARTICLE_SetStopped",
+      "name": "SetStopped",
       "address": "004da640",
       "lines": [
         {
@@ -678,7 +678,7 @@
       ],
       "namespace": "D2Client::Engine::Particle",
       "calledFunctions": [
-        "PARTICLE_SetStopped",
+        "SetStopped",
         "GetParticleFromUnit"
       ],
       "usedTypes": [
@@ -694,7 +694,7 @@
       ]
     },
     {
-      "name": "PARTICLE_IsStopped",
+      "name": "IsStopped",
       "address": "004da660",
       "lines": [
         {
@@ -704,7 +704,7 @@
       ],
       "namespace": "D2Client::Engine::Particle",
       "calledFunctions": [
-        "PARTICLE_IsStopped",
+        "IsStopped",
         "GetParticleFromUnit"
       ],
       "usedTypes": [
@@ -720,7 +720,7 @@
       ]
     },
     {
-      "name": "PARTICLE_SetStoppedWithFade",
+      "name": "SetStoppedWithFade",
       "address": "004da690",
       "lines": [
         {
@@ -730,7 +730,7 @@
       ],
       "namespace": "D2Client::Engine::Particle",
       "calledFunctions": [
-        "PARTICLE_SetStoppedWithFade",
+        "SetStoppedWithFade",
         "GetParticleFromUnit"
       ],
       "usedTypes": [
@@ -746,7 +746,7 @@
       ]
     },
     {
-      "name": "PARTICLE_IsStoppedOrFading",
+      "name": "IsStoppedOrFading",
       "address": "004da6b0",
       "lines": [
         {
@@ -756,7 +756,7 @@
       ],
       "namespace": "D2Client::Engine::Particle",
       "calledFunctions": [
-        "PARTICLE_IsStoppedOrFading",
+        "IsStoppedOrFading",
         "GetParticleFromUnit"
       ],
       "usedTypes": [
@@ -772,7 +772,7 @@
       ]
     },
     {
-      "name": "PARTICLE_SetReverseDirection",
+      "name": "SetReverseDirection",
       "address": "004da6e0",
       "lines": [
         {
@@ -782,7 +782,7 @@
       ],
       "namespace": "D2Client::Engine::Particle",
       "calledFunctions": [
-        "PARTICLE_SetReverseDirection",
+        "SetReverseDirection",
         "GetParticleFromUnit"
       ],
       "usedTypes": [

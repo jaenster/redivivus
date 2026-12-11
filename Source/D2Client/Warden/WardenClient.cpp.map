@@ -4,7 +4,7 @@
   "file": "Source/D2Client/Warden/WardenClient.cpp",
   "functions": [
     {
-      "name": "WARDEN_RC4Decrypt",
+      "name": "RC4Decrypt",
       "address": "0047f8c0",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Client::Warden::WardenClient",
       "calledFunctions": [
-        "WARDEN_RC4Decrypt"
+        "RC4Decrypt"
       ],
       "usedTypes": [
         "D2RC4StateStrc",
@@ -38,7 +38,7 @@
       ]
     },
     {
-      "name": "WARDEN_CheckSignatureMagic",
+      "name": "sCheckSignatureMagic",
       "address": "0047f950",
       "lines": [
         {
@@ -48,7 +48,7 @@
       ],
       "namespace": "D2Client::Warden::WardenClient",
       "calledFunctions": [
-        "WARDEN_CheckSignatureMagic",
+        "sCheckSignatureMagic",
         "SMemCopy"
       ],
       "usedTypes": [
@@ -76,7 +76,7 @@
       ]
     },
     {
-      "name": "WARDEN_ComputeModuleHash",
+      "name": "sCalcModuleHash",
       "address": "0047f990",
       "lines": [
         {
@@ -86,7 +86,7 @@
       ],
       "namespace": "D2Client::Warden::WardenClient",
       "calledFunctions": [
-        "WARDEN_ComputeModuleHash",
+        "sCalcModuleHash",
         "Sha1Init",
         "Sha1Append",
         "SStrCopy",
@@ -124,7 +124,7 @@
       ]
     },
     {
-      "name": "WARDEN_VerifyModuleSignature",
+      "name": "sVerifyModuleSignature",
       "address": "0047fa20",
       "lines": [
         {
@@ -134,14 +134,14 @@
       ],
       "namespace": "D2Client::Warden::WardenClient",
       "calledFunctions": [
-        "WARDEN_VerifyModuleSignature",
+        "sVerifyModuleSignature",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "SMemCopy",
         "SMemAlloc",
         "SMemFill",
-        "WARDEN_ComputeModuleHash",
+        "sCalcModuleHash",
         "SBigNew",
         "SBigFromBinary",
         "SBigPowMod",
@@ -193,7 +193,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0047fbc0",
+      "name": "InitModule",
       "address": "0047fbc0",
       "lines": [
         {
@@ -203,7 +203,7 @@
       ],
       "namespace": "D2Client::Warden::WardenClient",
       "calledFunctions": [
-        "Unreferenced_0047fbc0"
+        "InitModule"
       ],
       "dh": "611bc381",
       "paramStorage": [
@@ -214,7 +214,7 @@
       ]
     },
     {
-      "name": "WARDEN_CbAllocModuleStruct",
+      "name": "CallbackAllocModuleStruct",
       "address": "0047fbf0",
       "lines": [
         {
@@ -224,7 +224,7 @@
       ],
       "namespace": "D2Client::Warden::WardenClient",
       "calledFunctions": [
-        "WARDEN_CbAllocModuleStruct",
+        "CallbackAllocModuleStruct",
         "SMemAlloc"
       ],
       "usedTypes": [
@@ -239,7 +239,7 @@
       ]
     },
     {
-      "name": "WARDEN_CbFreeModuleStruct",
+      "name": "CallbackFreeModuleStruct",
       "address": "0047fc10",
       "lines": [
         {
@@ -249,7 +249,7 @@
       ],
       "namespace": "D2Client::Warden::WardenClient",
       "calledFunctions": [
-        "WARDEN_CbFreeModuleStruct",
+        "CallbackFreeModuleStruct",
         "SMemFree"
       ],
       "dh": "ea854ab9",
@@ -285,7 +285,7 @@
       ]
     },
     {
-      "name": "WARDEN_DestroyModuleObject",
+      "name": "DestroyModuleObject",
       "address": "0047fc40",
       "lines": [
         {
@@ -295,8 +295,8 @@
       ],
       "namespace": "D2Client::Warden::WardenClient",
       "calledFunctions": [
-        "WARDEN_DestroyModuleObject",
-        "WARDEN_FreeModuleLibraries",
+        "DestroyModuleObject",
+        "FreeModuleLibraries",
         "SMemFree"
       ],
       "usedTypes": [
@@ -315,7 +315,7 @@
       ]
     },
     {
-      "name": "WARDEN_DecryptAndLoadModule",
+      "name": "sDecryptAndLoadModule",
       "address": "0047fc70",
       "lines": [
         {
@@ -325,17 +325,17 @@
       ],
       "namespace": "D2Client::Warden::WardenClient",
       "calledFunctions": [
-        "WARDEN_DecryptAndLoadModule",
-        "WARDEN_FreeModuleLibraries",
+        "sDecryptAndLoadModule",
+        "FreeModuleLibraries",
         "SMemFree",
         "SMemAlloc",
         "SMemCopy",
-        "WARDEN_RC4Init",
-        "WARDEN_RC4Decrypt",
-        "WARDEN_VerifyModuleSignature",
+        "WardenRC4Init",
+        "RC4Decrypt",
+        "sVerifyModuleSignature",
         "uncompress",
-        "WARDEN_DecryptModule",
-        "WARDEN_DecryptBuffer"
+        "WardenDecryptModule",
+        "WardenDecryptBuffer"
       ],
       "usedTypes": [
         "D2RC4StateStrc",
@@ -362,7 +362,7 @@
       ]
     },
     {
-      "name": "WARDEN_ResolveAndLoadModule",
+      "name": "sResolveAndLoadModule",
       "address": "0047fee0",
       "lines": [
         {
@@ -372,9 +372,9 @@
       ],
       "namespace": "D2Client::Warden::WardenClient",
       "calledFunctions": [
-        "WARDEN_ResolveAndLoadModule",
+        "sResolveAndLoadModule",
         "SMemCmp",
-        "WARDEN_DecryptAndLoadModule",
+        "sDecryptAndLoadModule",
         "sprintf",
         "SStrCopy"
       ],
@@ -395,7 +395,7 @@
       ]
     },
     {
-      "name": "WARDEN_DownloadModule",
+      "name": "DownloadModule",
       "address": "0047ffb0",
       "lines": [
         {
@@ -405,7 +405,7 @@
       ],
       "namespace": "D2Client::Warden::WardenClient",
       "calledFunctions": [
-        "WARDEN_DownloadModule"
+        "DownloadModule"
       ],
       "usedTypes": [
         "_FILETIME",
@@ -439,7 +439,7 @@
       "namespace": "WardenClient",
       "calledFunctions": [
         "SendPacket",
-        "NET_D2GS_CLIENT_Send_0x66"
+        "SendWardenResponse"
       ],
       "usedTypes": [
         "WardenClient",
@@ -473,7 +473,7 @@
       "namespace": "WardenClient",
       "calledFunctions": [
         "CheckModule",
-        "WARDEN_ResolveAndLoadModule"
+        "sResolveAndLoadModule"
       ],
       "usedTypes": [
         "WardenClient",
@@ -691,7 +691,7 @@
       ]
     },
     {
-      "name": "WARDEN_UnloadActiveModule",
+      "name": "UnloadActiveModule",
       "address": "004801d0",
       "lines": [
         {
@@ -701,8 +701,8 @@
       ],
       "namespace": "D2Client::Warden::WardenClient",
       "calledFunctions": [
-        "WARDEN_UnloadActiveModule",
-        "WARDEN_FreeModuleLibraries",
+        "UnloadActiveModule",
+        "FreeModuleLibraries",
         "SMemFree"
       ],
       "usedTypes": [
@@ -711,7 +711,7 @@
       "dh": "dcd16a8e"
     },
     {
-      "name": "WARDEN_ActivatePendingModule",
+      "name": "ActivatePendingModule",
       "address": "00480230",
       "lines": [
         {
@@ -721,8 +721,8 @@
       ],
       "namespace": "D2Client::Warden::WardenClient",
       "calledFunctions": [
-        "WARDEN_ActivatePendingModule",
-        "WARDEN_FreeModuleLibraries",
+        "ActivatePendingModule",
+        "FreeModuleLibraries",
         "SMemFree"
       ],
       "usedTypes": [
@@ -738,7 +738,7 @@
       ]
     },
     {
-      "name": "WARDEN_HandleServerPacket",
+      "name": "HandleServerPacket",
       "address": "004802e0",
       "lines": [
         {
@@ -748,8 +748,8 @@
       ],
       "namespace": "D2Client::Warden::WardenClient",
       "calledFunctions": [
-        "WARDEN_HandleServerPacket",
-        "WARDEN_ActivatePendingModule"
+        "HandleServerPacket",
+        "ActivatePendingModule"
       ],
       "usedTypes": [
         "uint32_t"
@@ -767,7 +767,7 @@
       ]
     },
     {
-      "name": "WARDEN_Tick",
+      "name": "Update",
       "address": "00480320",
       "lines": [
         {
@@ -777,8 +777,8 @@
       ],
       "namespace": "D2Client::Warden::WardenClient",
       "calledFunctions": [
-        "WARDEN_Tick",
-        "WARDEN_ActivatePendingModule"
+        "Update",
+        "ActivatePendingModule"
       ],
       "usedTypes": [
         "uint32_t"
@@ -792,7 +792,7 @@
       ]
     },
     {
-      "name": "WARDEN_Cleanup",
+      "name": "Shutdown",
       "address": "00480340",
       "lines": [
         {
@@ -802,10 +802,10 @@
       ],
       "namespace": "D2Client::Warden::WardenClient",
       "calledFunctions": [
-        "WARDEN_Cleanup",
-        "WARDEN_FreeModuleLibraries",
+        "Shutdown",
+        "FreeModuleLibraries",
         "SMemFree",
-        "WARDEN_UnloadActiveModule"
+        "UnloadActiveModule"
       ],
       "usedTypes": [
         "D2WardenModuleStrc"
@@ -813,7 +813,7 @@
       "dh": "9fdbb09a"
     },
     {
-      "name": "WARDEN_Initialize",
+      "name": "Init",
       "address": "004803c0",
       "lines": [
         {
@@ -823,11 +823,11 @@
       ],
       "namespace": "D2Client::Warden::WardenClient",
       "calledFunctions": [
-        "WARDEN_Initialize",
-        "WARDEN_Cleanup",
+        "Init",
+        "Shutdown",
         "GetCallbackTable",
-        "WARDEN_ResolveAndLoadModule",
-        "WARDEN_ActivatePendingModule"
+        "sResolveAndLoadModule",
+        "ActivatePendingModule"
       ],
       "dh": "82b90197",
       "paramStorage": [
@@ -838,7 +838,7 @@
       ]
     },
     {
-      "name": "WARDEN_SetGlobalFlag",
+      "name": "SetGlobalFlag",
       "address": "004e0690",
       "lines": [
         {
@@ -848,7 +848,7 @@
       ],
       "namespace": "D2Client::Warden::WardenClient",
       "calledFunctions": [
-        "WARDEN_SetGlobalFlag"
+        "SetGlobalFlag"
       ],
       "dh": "2edf18d6",
       "paramStorage": [
@@ -859,7 +859,7 @@
       ]
     },
     {
-      "name": "WARDEN_FreeModuleLibraries",
+      "name": "FreeModuleLibraries",
       "address": "004e06a0",
       "lines": [
         {
@@ -869,7 +869,7 @@
       ],
       "namespace": "D2Client::Warden::WardenClient",
       "calledFunctions": [
-        "WARDEN_FreeModuleLibraries"
+        "FreeModuleLibraries"
       ],
       "dh": "da0ad0cb",
       "paramStorage": [

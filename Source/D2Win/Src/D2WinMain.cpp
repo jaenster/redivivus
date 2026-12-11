@@ -1062,7 +1062,7 @@ void __stdcall ToggleMusicOptions(D2UIMouseMsgStrc * pMsg) {
 
     bMusicEnabled = D2Sound::Src::D2SoundFast::GetOptionsMusic();
     if (bMusicEnabled) {
-      D2Sound::Src::D2SoundFast::SOUND_FadeOutMusic();
+      D2Sound::Src::D2SoundFast::FadeOutMusic();
       D2Sound::Src::D2SoundFast::SetOptionsMusic((uint32_t)!bMusicEnabled);
     } else {
       D2Sound::Src::D2SoundFast::SetMusicEnabled(1);

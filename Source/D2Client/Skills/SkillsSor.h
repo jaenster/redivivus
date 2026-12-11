@@ -23,35 +23,35 @@ namespace D2Client::SKILLS::SkillsSor {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
-// Client DoFunc for Sorceress skills that fire a counted number of linear missiles (e.g. Charged Bolt variants). Reads missile count from skill calc[0], sets UNITFLAG_SKSRVDOFUNC, resolves target coords, then loops MakeMissile nMissileCount times using SKILLSMON_SetMissilePathLinear as the path function. Missile type selected via SKILLSASS_GetCltMissileByAuraLevel.
-BOOL __fastcall Skills_CltDoFunc_Sor_LinearMissileCount(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
-// Client StFunc for Sorceress Inferno. Checks if STATE_inferno is already active on pUnit; if not, adds the skill overlay and plays the prgsound. Retrieves or allocates a stat list for STATE_inferno, sets the expire callback to SKILLSSOR_StatExpireCallback_ClearState, attaches it to the unit, and sets the unit sequence frame to 8 with a frame count of 0x500. Maintains the continuous beam visual and state.
-BOOL __fastcall Skills_CltStFunc_ApplyInfernoState(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
-void __fastcall SKILLSSOR_SetInfernoFrames(struct D2UnitStrc * pUnit, int32_t nTotalFrames);
+// Client DoFunc for Sorceress skills that fire a counted number of linear missiles (e.g. Charged Bolt variants). Reads missile count from skill calc[0], sets UNITFLAG_SKSRVDOFUNC, resolves target coords, then loops MakeMissile nMissileCount times using SetMissilePathLinear as the path function. Missile type selected via GetCltMissileByAuraLevel.
+BOOL __fastcall CltDoFuncSorLinearMissileCount(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
+// Client StFunc for Sorceress Inferno. Checks if STATE_inferno is already active on pUnit; if not, adds the skill overlay and plays the prgsound. Retrieves or allocates a stat list for STATE_inferno, sets the expire callback to SkillsSorStatExpireCallbackClearState, attaches it to the unit, and sets the unit sequence frame to 8 with a frame count of 0x500. Maintains the continuous beam visual and state.
+BOOL __fastcall CltStFuncApplyInfernoState(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
+void __fastcall SetInfernoFrames(struct D2UnitStrc * pUnit, int32_t nTotalFrames);
 // Client-side: spawns an Inferno (or Hydra-fire variant) missile for the Sorceress. Looks up cltmissilea/cltmissileb from SkillsTxt; randomly picks between them using the unit seed (50/50). Reads target coords via GetCooordinates, evaluates calc[0] for frame count (min 1), fires MakeMissile with nFlags=0x8020. If the missile is created and the unit has STATE_inferno active: advances the animation sequence to frame 8 (or decrements nGfxCurrentFrame by 0x200 if no anim sequence).
-struct D2UnitStrc * __fastcall SKILLSSOR_CltCreateInfernoMissile(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
-BOOL __fastcall Skills_CltDoFunc_Sor_Inferno(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
+struct D2UnitStrc * __fastcall CltCreateInfernoMissile(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
+BOOL __fastcall CltDoFuncSorInferno(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
 // Client-side StFunc that checks whether the caster's confirmed target unit falls within the aura's range. Computes squared distance between caster and target (handling static/dynamic paths), compares against (aurarangecalc)^2, and additionally verifies neither unit is in town and that CanInteractWith returns true for non-monster targets. Returns TRUE if in range.
-BOOL __fastcall Skills_CltStFunc_CheckTargetInAuraRange(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nTargetY);
-BOOL __fastcall Skills_CltDoFunc_Nova(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
+BOOL __fastcall CltStFuncCheckTargetInAuraRange(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nTargetY);
+BOOL __fastcall CltDoFuncNova(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
 // Client do-func 26: Fire Wall and its monster copies. Resolves the primary and sub-missile from skills.txt, validates the caster's collision and room, then spawns two missiles running perpendicular to the caster-to-target vector plus a centred sub-missile.
 // Slot from skills.txt cltdofunc 26.
-BOOL __fastcall Skills_CltDoFunc_Sor_FireWall(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
-BOOL __fastcall Skills_CltDoFunc_Sor_MissileWithChargeCount(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
-// Client DoFunc for Sorceress aura-level missile skills. Resolves the missile id via SKILLSASS_GetCltMissileByAuraLevel, then computes a positional offset from the caster to the confirmed target unit. Builds a D2SkillArgStrc (flags=0x21, owner, offset-adjusted X/Y, skill level in nToHit) and spawns a client missile via MakeMissile. On success sets the missile's target-X (used as the missile count or distance parameter) from calc[0]. Returns 1 on success, 0 if skill/missile record invalid or missile creation fails.
-BOOL __fastcall Skills_CltDoFunc_Sor_OffsetMissileCount(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
-BOOL __fastcall Skills_CltDoFunc_Sor_CollisionCheckedMissile(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
-BOOL __fastcall Skills_CltStFunc_CheckCasterHasRoomNotInTown(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
-BOOL __fastcall Skills_CltDoFunc_Sor_SimpleMakeMissile(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
+BOOL __fastcall CltDoFuncSorFireWall(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
+BOOL __fastcall CltDoFuncSorMissileWithChargeCount(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
+// Client DoFunc for Sorceress aura-level missile skills. Resolves the missile id via GetCltMissileByAuraLevel, then computes a positional offset from the caster to the confirmed target unit. Builds a D2SkillArgStrc (flags=0x21, owner, offset-adjusted X/Y, skill level in nToHit) and spawns a client missile via MakeMissile. On success sets the missile's target-X (used as the missile count or distance parameter) from calc[0]. Returns 1 on success, 0 if skill/missile record invalid or missile creation fails.
+BOOL __fastcall CltDoFuncSorOffsetMissileCount(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
+BOOL __fastcall CltDoFuncSorCollisionCheckedMissile(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
+BOOL __fastcall CltStFuncCheckCasterHasRoomNotInTown(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
+BOOL __fastcall CltDoFuncSorSimpleMakeMissile(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
 // Client-side per-frame tick for the Sorceress Blaze skill. Called when the unit is moving (dynamic path flags non-zero) and has the STATE_blaze stat list active. Reads the skill ID and level from the blaze stat list, looks up the skill's client missile entries (cltmissilea/b/c), and spawns a Blaze trail missile at the unit's current tile position via MakeMissile, randomly selecting among missile variants when multiple are configured. Skips spawn in town rooms.
-void __fastcall SKILLSSOR_CltCreateBlazeMissile(struct D2UnitStrc * pUnit);
-// Client do-func 84: the Thunder Storm bolt, reached only as Thunder Storm's cltprgfunc1. Spawns the cltmissilea at the confirmed target's position with nSkillLvl as ToHit, sets its Z position to 0x118 and Z offset to -0x28 (strike from above), calls WEATHER_InitBlizzardState(0) and adds the skill overlay to the target.
+void __fastcall CltCreateBlazeMissile(struct D2UnitStrc * pUnit);
+// Client do-func 84: the Thunder Storm bolt, reached only as Thunder Storm's cltprgfunc1. Spawns the cltmissilea at the confirmed target's position with nSkillLvl as ToHit, sets its Z position to 0x118 and Z offset to -0x28 (strike from above), calls InitBlizzardState(0) and adds the skill overlay to the target.
 // Slot from skills.txt cltdofunc 84.
-BOOL __fastcall Skills_CltDoFunc_Sor_ThunderStormBolt(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
+BOOL __fastcall CltDoFuncSorThunderStormBolt(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
 // Client missile collision event callback for Sorceress Blizzard/Frozen Orb ice shard spawning. Fires only on nParam1==0 (hit event). Validates pUnit can interact with the missile owner, checks missile flags2 bit 1 (piercing/spawning flag), then spawns a cltmissilea sub-missile at the owner's position and adds the cltoverlaya overlay to the struck unit.
-int32_t __fastcall SKILLSSOR_StateCltEventFn01_ChillingArmor(int32_t nParam1, struct D2UnitStrc * pUnit, struct D2UnitStrc * pMissile, int32_t nUnused, eD2Skills eSkill, int32_t nSkillLevel);
+int32_t __fastcall CltEventFuncChillingArmor(int32_t nParam1, struct D2UnitStrc * pUnit, struct D2UnitStrc * pMissile, int32_t nUnused, eD2Skills eSkill, int32_t nSkillLevel);
 // Client DoFunc for Sorceress skills that fire missiles at random positions within a radius on a timer (e.g. Frozen Orb bolt scatter). Reads fire interval from cltcalc[0], radius from cltcalc[1], duration from cltcalc[2]. Increments skill param1 each tick; fires one missile at a random offset within radius only when param1 % fireInterval == 0, using a random duration offset from cltcalc[2].
-BOOL __fastcall Skills_CltDoFunc_Sor_RandomRadiusMissile(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
+BOOL __fastcall CltDoFuncSorRandomRadiusMissile(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
 #endif // D2_MODULE_D2Client
 
 } // namespace D2Client::SKILLS::SkillsSor

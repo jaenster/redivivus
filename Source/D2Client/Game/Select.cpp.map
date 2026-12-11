@@ -4,7 +4,7 @@
   "file": "Source/D2Client/Game/Select.cpp",
   "functions": [
     {
-      "name": "SELECT_GetConstant13_X",
+      "name": "GetConstant13X",
       "address": "00466dc0",
       "lines": [
         {
@@ -14,12 +14,12 @@
       ],
       "namespace": "D2Client::GAME::Select",
       "calledFunctions": [
-        "SELECT_GetConstant13_X"
+        "GetConstant13X"
       ],
       "dh": "3d0aa76a"
     },
     {
-      "name": "SELECT_GetConstant13_Y",
+      "name": "GetConstant13Y",
       "address": "00466dd0",
       "lines": [
         {
@@ -29,12 +29,12 @@
       ],
       "namespace": "D2Client::GAME::Select",
       "calledFunctions": [
-        "SELECT_GetConstant13_Y"
+        "GetConstant13Y"
       ],
       "dh": "34713aae"
     },
     {
-      "name": "SetSelectedUnit_I",
+      "name": "sSetSelectedUnitI",
       "address": "00466de0",
       "lines": [
         {
@@ -44,7 +44,7 @@
       ],
       "namespace": "D2Client::GAME::Select",
       "calledFunctions": [
-        "SetSelectedUnit_I",
+        "sSetSelectedUnitI",
         "IsScrollingTextActive",
         "GetOverheadSpeakerUnit",
         "SetNpcMenuSelection",
@@ -53,7 +53,7 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "UNITS_FindClientSideUnit",
+        "UnitGetFromId",
         "UnitGetRoom",
         "UpdateWarpRoomDeselect",
         "SetFlag0x1",
@@ -62,7 +62,7 @@
         "IsDoor",
         "GetTickCount",
         "sprintf",
-        "NET_D2GS_CLIENT_Send_INT",
+        "D2GSSendInt",
         "UpdateWarpRoomSelect"
       ],
       "usedTypes": [
@@ -113,7 +113,7 @@
       "dh": "d08304ab"
     },
     {
-      "name": "SELECT_IsWarpDoubleClicked",
+      "name": "sIsWarpDoubleClicked",
       "address": "00467000",
       "lines": [
         {
@@ -123,13 +123,13 @@
       ],
       "namespace": "D2Client::GAME::Select",
       "calledFunctions": [
-        "SELECT_IsWarpDoubleClicked",
-        "WARP_IsPointInClickArea",
+        "sIsWarpDoubleClicked",
+        "WarpIsPointInClickArea",
         "IsInMovingMode",
-        "GAMEDATA_GetQueuedPrimaryClick",
-        "GAMEDATA_GetGlobalTickCount",
-        "GAME_GetSyncTickCount",
-        "GAME_SetSyncTickCount"
+        "GetQueuedPrimaryClick",
+        "GetGlobalTickCount",
+        "GetSyncTickCount",
+        "SetSyncTickCount"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -173,7 +173,7 @@
       ]
     },
     {
-      "name": "SELECT_ScreenToWorldCoords",
+      "name": "sScreenToWorldCoords",
       "address": "004670a0",
       "lines": [
         {
@@ -183,7 +183,7 @@
       ],
       "namespace": "D2Client::GAME::Select",
       "calledFunctions": [
-        "SELECT_ScreenToWorldCoords",
+        "sScreenToWorldCoords",
         "IsPerspectiveActive",
         "DrawGetWorldOffsetX",
         "DrawGetWorldOffsetY"
@@ -205,7 +205,7 @@
       ]
     },
     {
-      "name": "SELECT_HandleMouseInput",
+      "name": "sHandleMouseInput",
       "address": "00467130",
       "lines": [
         {
@@ -215,20 +215,20 @@
       ],
       "namespace": "D2Client::GAME::Select",
       "calledFunctions": [
-        "SELECT_HandleMouseInput",
+        "sHandleMouseInput",
         "DrawGetTypeOfBorder",
         "IsScrollingTextActive",
         "GetOverheadSpeakerUnit",
         "SetNpcMenuSelection",
         "ClearNpcMenuSelection",
-        "UNITS_FindClientSideUnit",
+        "UnitGetFromId",
         "UnitGetRoom",
         "UpdateWarpRoomDeselect",
         "SetFlag0x1",
         "GetMouseX",
         "GetMouseY",
-        "SELECT_ScreenToWorldCoords",
-        "SetSelectedUnit_I"
+        "sScreenToWorldCoords",
+        "sSetSelectedUnitI"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -249,7 +249,7 @@
       ]
     },
     {
-      "name": "SELECT_IsDoorBlockingUnit",
+      "name": "sIsDoorBlockingUnit",
       "address": "00467250",
       "lines": [
         {
@@ -259,8 +259,8 @@
       ],
       "namespace": "D2Client::GAME::Select",
       "calledFunctions": [
-        "SELECT_IsDoorBlockingUnit",
-        "GetPlayerUnit_UI",
+        "sIsDoorBlockingUnit",
+        "GetPlayerUnitUI",
         "GetCoords",
         "GetObjectTxtRecordFromObject"
       ],
@@ -283,7 +283,7 @@
       ]
     },
     {
-      "name": "SELECT_IsUnitBehindDoor",
+      "name": "sIsUnitBehindDoor",
       "address": "00467310",
       "lines": [
         {
@@ -293,9 +293,9 @@
       ],
       "namespace": "D2Client::GAME::Select",
       "calledFunctions": [
-        "SELECT_IsUnitBehindDoor",
+        "sIsUnitBehindDoor",
         "GetObjectTxtRecordFromObject",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "GetCoords"
       ],
       "usedTypes": [
@@ -317,7 +317,7 @@
       ]
     },
     {
-      "name": "SELECT_GetDistanceSquared",
+      "name": "sGetDistanceSquared",
       "address": "004673c0",
       "lines": [
         {
@@ -327,7 +327,7 @@
       ],
       "namespace": "D2Client::GAME::Select",
       "calledFunctions": [
-        "SELECT_GetDistanceSquared",
+        "sGetDistanceSquared",
         "GetScreenX",
         "GetScreenY"
       ],
@@ -348,7 +348,7 @@
       ]
     },
     {
-      "name": "SELECT_HasSelectedUnit",
+      "name": "HasSelectedUnit",
       "address": "00467400",
       "lines": [
         {
@@ -358,12 +358,12 @@
       ],
       "namespace": "D2Client::GAME::Select",
       "calledFunctions": [
-        "SELECT_HasSelectedUnit"
+        "HasSelectedUnit"
       ],
       "dh": "3f2e3ac2"
     },
     {
-      "name": "SELECT_SetPetSeedTimestamp",
+      "name": "SetPetSeedTimestamp",
       "address": "00467410",
       "lines": [
         {
@@ -373,7 +373,7 @@
       ],
       "namespace": "D2Client::GAME::Select",
       "calledFunctions": [
-        "SELECT_SetPetSeedTimestamp",
+        "SetPetSeedTimestamp",
         "GetSeed"
       ],
       "usedTypes": [
@@ -398,7 +398,7 @@
       ]
     },
     {
-      "name": "SELECT_SetExclusionRect",
+      "name": "SetExclusionRect",
       "address": "00467430",
       "lines": [
         {
@@ -408,7 +408,7 @@
       ],
       "namespace": "D2Client::GAME::Select",
       "calledFunctions": [
-        "SELECT_SetExclusionRect"
+        "SetExclusionRect"
       ],
       "usedTypes": [
         "RECT"
@@ -422,7 +422,7 @@
       ]
     },
     {
-      "name": "SKILL_FindTargetInRange",
+      "name": "sSkillFindTargetInRange",
       "address": "00467490",
       "lines": [
         {
@@ -432,14 +432,14 @@
       ],
       "namespace": "D2Client::GAME::Select",
       "calledFunctions": [
-        "SKILL_FindTargetInRange",
+        "sSkillFindTargetInRange",
         "IsActive",
         "GetXPos",
         "GetYPos",
         "GetSkillId",
         "ItemsGetBitFieldAnd0x02",
         "memset",
-        "GetPlayerUnit_Net",
+        "UnitGetControlUnit",
         "GetCurrentRoom",
         "InitUnitFindData",
         "UnitFindCullRange",
@@ -514,7 +514,7 @@
       ]
     },
     {
-      "name": "SELECT_FindTargetInFacingDirection",
+      "name": "FindTargetInFacingDirection",
       "address": "00467660",
       "lines": [
         {
@@ -524,7 +524,7 @@
       ],
       "namespace": "D2Client::GAME::Select",
       "calledFunctions": [
-        "SELECT_FindTargetInFacingDirection",
+        "FindTargetInFacingDirection",
         "PathGetCurrentDirection",
         "UnitGetRoom",
         "GetXPos",
@@ -556,7 +556,7 @@
       ]
     },
     {
-      "name": "SELECT_GetTargetCoords",
+      "name": "sGetTargetCoords",
       "address": "004677b0",
       "lines": [
         {
@@ -567,7 +567,7 @@
       "namespace": "D2Client::GAME::Select",
       "calledFunctions": [
         "GetFreeCoordinatesWithMaxDistance",
-        "SELECT_GetTargetCoords",
+        "sGetTargetCoords",
         "GetXPos",
         "GetYPos",
         "GetCurrentRoom",
@@ -597,7 +597,7 @@
       ]
     },
     {
-      "name": "SKILL_ValidateTarget",
+      "name": "CheckTarget",
       "address": "00467880",
       "lines": [
         {
@@ -607,21 +607,21 @@
       ],
       "namespace": "D2Client::GAME::Select",
       "calledFunctions": [
-        "SKILL_ValidateTarget",
+        "CheckTarget",
         "GetSkillsTxt",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "IsActive",
-        "SetSelectedUnit_I",
+        "sSetSelectedUnitI",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
         "GetXPos",
         "GetYPos",
         "GetPositionNextToPlayerDirection",
         "IsInMovingMode",
-        "PLRSKILLS_CanUseSkillCheck",
-        "SKILL_FindTargetInRange",
-        "SELECT_FindTargetInFacingDirection",
-        "SELECT_GetTargetCoords"
+        "CanUseSkillCheck",
+        "sSkillFindTargetInRange",
+        "FindTargetInFacingDirection",
+        "sGetTargetCoords"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -661,7 +661,7 @@
       ]
     },
     {
-      "name": "SELECT_InitConstants",
+      "name": "InitConstants",
       "address": "00467a00",
       "lines": [
         {
@@ -671,7 +671,7 @@
       ],
       "namespace": "D2Client::GAME::Select",
       "calledFunctions": [
-        "SELECT_InitConstants"
+        "InitConstants"
       ],
       "dh": "b46e9cbc"
     },
@@ -687,7 +687,7 @@
       "namespace": "D2Client::GAME::Select",
       "calledFunctions": [
         "GetSelectedUnit",
-        "UNITS_FindClientSideUnit",
+        "UnitGetFromId",
         "HitTestScreen"
       ],
       "usedTypes": [
@@ -697,7 +697,7 @@
       "dh": "d9955e41"
     },
     {
-      "name": "SELECT_UpdateUnitSelection",
+      "name": "UpdateUnitSelection",
       "address": "00467a70",
       "lines": [
         {
@@ -707,9 +707,9 @@
       ],
       "namespace": "D2Client::GAME::Select",
       "calledFunctions": [
-        "SELECT_UpdateUnitSelection",
+        "UpdateUnitSelection",
         "HitTestScreen",
-        "SetSelectedUnit_I"
+        "sSetSelectedUnitI"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -724,7 +724,7 @@
       ]
     },
     {
-      "name": "SELECT_UpdateSelectedUnit",
+      "name": "UpdateSelectedUnit",
       "address": "00467ac0",
       "lines": [
         {
@@ -734,12 +734,12 @@
       ],
       "namespace": "D2Client::GAME::Select",
       "calledFunctions": [
-        "SELECT_UpdateSelectedUnit",
-        "SELECT_HandleMouseInput",
+        "UpdateSelectedUnit",
+        "sHandleMouseInput",
         "GetSelectedUnit",
         "HitTestScreen",
-        "SetSelectedUnit_I",
-        "GetPlayerUnit_UI",
+        "sSetSelectedUnitI",
+        "GetPlayerUnitUI",
         "UnitGetRoom",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
@@ -748,14 +748,14 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "SELECT_IsWarpDoubleClicked",
+        "sIsWarpDoubleClicked",
         "IsActive",
         "CheckIfMonsterIsDead",
         "StatsGetState",
         "IsDoor",
-        "SELECT_IsUnitBehindDoor",
-        "SELECT_IsDoorBlockingUnit",
-        "SELECT_GetDistanceSquared"
+        "sIsUnitBehindDoor",
+        "sIsDoorBlockingUnit",
+        "sGetDistanceSquared"
       ],
       "usedTypes": [
         "D2RoomStrc",

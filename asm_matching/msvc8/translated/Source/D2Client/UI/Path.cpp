@@ -68,7 +68,7 @@ void __fastcall TypeOfUiOverlayOverWorld(uint32_t eBorderType) {
       return;
       case 3:
         GAME::View::SetViewRectangleSize(GAME::Game::D2GameView, 0, 0, SpellSel::WindowSizeX, ui::WindowSizeY);
-      GAME::Game::GAMEDATA_ClearQueuedClicks();
+      GAME::Game::ClearQueuedClicks();
       return;
     }
 }
@@ -123,7 +123,7 @@ void __fastcall DrawDrawRoomUnits(D2RoomStrc * pRoom) {
         if (pUnit && UnitGetType(pUnit) == UNIT_WARP) {
           // The asm walks unit+0x54 as a list of {x at 0x0, y at 0x4, next at 0x20} nodes, a
           // layout that is not D2GfxInfoStrc (0x00..0x27 are its component flags). The body never
-          // runs in 1.14d: warps never get a pGfxInfo (InitCommonData skips WALL2_InitUnitGfx for
+          // runs in 1.14d: warps never get a pGfxInfo (InitCommonData skips InitUnitGfx for
           // UNIT_WARP and AllocUnit zeroes the unit), and nothing calls this function. The next
           // link is read as 4 bytes, as the 32-bit pointer was.
           for (D2GfxInfoStrc* pGfxInfo = pUnit->pGfxInfo; pGfxInfo; pGfxInfo = (D2GfxInfoStrc*)(uintptr_t)*(uint32_t*)(pGfxInfo->nComponentFlags + 0x20)) {
@@ -215,12 +215,12 @@ void __stdcall DrawUpdateMouseWorldOffsets() {
       gnMouseWorldXBorder = 0;
     }
 
-    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnit_UI();
+    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
     int32_t nTargetX = D2Common::Units::GetScreenX(pUnit);
     int32_t nTargetY = D2Common::Units::GetScreenY(pUnit);
     MouseXOffset = nTargetX - ui::ScreenSizeX / 2;
     MouseYOffset = nTargetY - Inv::ScreenSizeY / 2 + 0x10;
-    BOOL bHasShake = GAME::View::SHAKE_GetShake(&nShakeX, &nShakeY);
+    BOOL bHasShake = GAME::View::ShakeGetShake(&nShakeX, &nShakeY);
     if (!bHasShake) {
       return;
     }
@@ -350,7 +350,7 @@ void __stdcall DebugDrawLogicalRoomOverlay() {
       return;
     }
 
-    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnit_Net();
+    D2UnitStrc* pUnit = UNIT::Player::UnitGetControlUnit();
     eD2UnitType eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nX = pUnit->pPath.pStaticPath->nPosX;

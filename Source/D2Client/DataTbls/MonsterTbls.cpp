@@ -10,7 +10,7 @@
 
 namespace D2Client::DataTbls::MonsterTbls {
 
-D2MonStats2Txt * __fastcall Unreferenced_00451fb0(int nIndex) {
+D2MonStats2Txt * __fastcall MonStats2GetLine(int nIndex) {
     if (nIndex >= 0 && nIndex < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsExSize) {
       return D2Common::ITEMS::Items::sgptDataTable->pTxtMonStatsEx + nIndex;
     }
@@ -18,11 +18,11 @@ D2MonStats2Txt * __fastcall Unreferenced_00451fb0(int nIndex) {
     return nullptr;
 }
 
-int Unreferenced_00452020() {
+int GetOverlayCount() {
     return D2Common::ITEMS::Items::sgptDataTable->nTxtOverlaySize;
 }
 
-int Unreferenced_00452030() {
+int GetItemStatCostCount() {
     return D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize;
 }
 

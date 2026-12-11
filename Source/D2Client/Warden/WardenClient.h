@@ -77,26 +77,26 @@ namespace D2Client::Warden {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
-void __thiscall WARDEN_RC4Decrypt(struct D2RC4StateStrc * pState, uint8_t * pData, uint32_t nLen);
-struct D2WardenModuleStrc * __fastcall Unreferenced_0047fbc0(struct D2WardenModuleStrc * pModule);
+void __thiscall RC4Decrypt(struct D2RC4StateStrc * pState, uint8_t * pData, uint32_t nLen);
+struct D2WardenModuleStrc * __fastcall InitModule(struct D2WardenModuleStrc * pModule);
 // @sourcefile .\WARDEN\WardenClient.cpp
-void __fastcall WARDEN_CbAllocModuleStruct(uint32_t nSize);
+void __fastcall CallbackAllocModuleStruct(uint32_t nSize);
 // @sourcefile .\WARDEN\WardenClient.cpp
-void __fastcall WARDEN_CbFreeModuleStruct(void * pModuleStruct);
+void __fastcall CallbackFreeModuleStruct(void * pModuleStruct);
 // @sourcefile .\WARDEN\WardenClient.cpp
-struct D2WardenModuleStrc * __thiscall WARDEN_DestroyModuleObject(struct D2WardenModuleStrc * ppModule, uint8_t bFreeStruct);
-BOOL __stdcall WARDEN_DownloadModule(char * szKey, void * pData, uint32_t nSize);
+struct D2WardenModuleStrc * __thiscall DestroyModuleObject(struct D2WardenModuleStrc * ppModule, uint8_t bFreeStruct);
+BOOL __stdcall DownloadModule(char * szKey, void * pData, uint32_t nSize);
 // @sourcefile .\WARDEN\WardenClient.cpp
-void __stdcall WARDEN_UnloadActiveModule();
+void __stdcall UnloadActiveModule();
 // @sourcefile .\WARDEN\WardenClient.cpp
-void __fastcall WARDEN_ActivatePendingModule();
-void __fastcall WARDEN_HandleServerPacket(void * pPacket, uint32_t nPacketLen);
-void __fastcall WARDEN_Tick(uint32_t dwTickArg);
+void __fastcall ActivatePendingModule();
+void __fastcall HandleServerPacket(void * pPacket, uint32_t nPacketLen);
+void __fastcall Update(uint32_t dwTickArg);
 // @sourcefile .\WARDEN\WardenClient.cpp
-void __stdcall WARDEN_Cleanup();
-BOOL __fastcall WARDEN_Initialize(uint32_t dwModuleParam);
-void __fastcall WARDEN_SetGlobalFlag(uint32_t dwParam);
-void __fastcall WARDEN_FreeModuleLibraries(struct D2WardenModuleStrc * pModule);
+void __stdcall Shutdown();
+BOOL __fastcall Init(uint32_t dwModuleParam);
+void __fastcall SetGlobalFlag(uint32_t dwParam);
+void __fastcall FreeModuleLibraries(struct D2WardenModuleStrc * pModule);
 #endif // D2_MODULE_D2Client
 // 5 internal functions (defined in .cpp)
 

@@ -4,7 +4,7 @@
   "file": "Source/D2Client/Unit/Missile.cpp",
   "functions": [
     {
-      "name": "MISSILE_CheckLineOfSight",
+      "name": "sCheckLineOfSight",
       "address": "004cc800",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CheckLineOfSight",
+        "sCheckLineOfSight",
         "TestCollision"
       ],
       "usedTypes": [
@@ -51,7 +51,7 @@
       ]
     },
     {
-      "name": "MISSILE_InitializeVisual",
+      "name": "InitVisual",
       "address": "004cc870",
       "lines": [
         {
@@ -61,7 +61,7 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_InitializeVisual",
+        "InitVisual",
         "UnitGetModuloFromSeed",
         "SetPosVectorShifted",
         "GetDirection",
@@ -90,7 +90,7 @@
       ]
     },
     {
-      "name": "MISSILE_GetSpeedByRemainingFrames",
+      "name": "sGetSpeedByRemainingFrames",
       "address": "004cc910",
       "lines": [
         {
@@ -100,7 +100,7 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_GetSpeedByRemainingFrames",
+        "sGetSpeedByRemainingFrames",
         "GetRemainingFrames"
       ],
       "usedTypes": [
@@ -116,7 +116,7 @@
       ]
     },
     {
-      "name": "MISSILE_GetPoisonNovaRadius",
+      "name": "sGetPoisonNovaRadius",
       "address": "004cc950",
       "lines": [
         {
@@ -126,7 +126,7 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_GetPoisonNovaRadius"
+        "sGetPoisonNovaRadius"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -145,7 +145,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltHitFn10_ProgOverlay",
+      "name": "CltHitFuncProgOverlay",
       "address": "004cc9a0",
       "lines": [
         {
@@ -155,8 +155,8 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltHitFn10_ProgOverlay",
-        "GFX_AddOverlayToUnit"
+        "CltHitFuncProgOverlay",
+        "AddOverlayToUnit"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -175,7 +175,7 @@
       ]
     },
     {
-      "name": "MISSILE_SetupHoming",
+      "name": "sInitHoming",
       "address": "004cca00",
       "lines": [
         {
@@ -185,7 +185,7 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_SetupHoming",
+        "sInitHoming",
         "IsActive",
         "GetLevel",
         "SetTotalFrames",
@@ -220,7 +220,7 @@
       ]
     },
     {
-      "name": "MISSILE_RetargetClosest",
+      "name": "sRetargetClosest",
       "address": "004ccb50",
       "lines": [
         {
@@ -230,13 +230,13 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_RetargetClosest",
+        "sRetargetClosest",
         "GetTargetX",
-        "MISSILE_GetOwnerUnit",
+        "MissileGetOwnerUnit",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
-        "SKILL_FindClosestTargetWithStats",
-        "MISSILE_SetupHoming"
+        "FindClosestTargetWithStats",
+        "sInitHoming"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -252,7 +252,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltHitFn13_Homing",
+      "name": "CltHitFuncHoming",
       "address": "004ccbe0",
       "lines": [
         {
@@ -262,14 +262,14 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltHitFn13_Homing",
-        "MISSILE_GetOwnerUnit",
+        "CltHitFuncHoming",
+        "MissileGetOwnerUnit",
         "IsActive",
         "UnitGetRoom",
         "DrlgRoomIsRoomInTown",
         "GetTargetX",
         "GetCurrentFrame",
-        "MISSILE_RetargetClosest",
+        "sRetargetClosest",
         "GetTargetUnit"
       ],
       "usedTypes": [
@@ -292,7 +292,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltHitFn34_MephistoDoNotDraw",
+      "name": "CltHitFuncMephistoDoNotDraw",
       "address": "004ccca0",
       "lines": [
         {
@@ -302,8 +302,8 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltHitFn34_MephistoDoNotDraw",
-        "MISSILE_GetOwnerUnit"
+        "CltHitFuncMephistoDoNotDraw",
+        "MissileGetOwnerUnit"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -322,7 +322,7 @@
       ]
     },
     {
-      "name": "MISSILE_SetPathFromTotalFrames_ForCatapultChargedBall",
+      "name": "SetPathFromTotalFramesForCatapultChargedBall",
       "address": "004cccc0",
       "lines": [
         {
@@ -332,7 +332,7 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_SetPathFromTotalFrames_ForCatapultChargedBall",
+        "SetPathFromTotalFramesForCatapultChargedBall",
         "GetTotalFrames",
         "GetXSP1",
         "InitSeedParam666",
@@ -359,7 +359,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltHitFn46_CatapultChargedBall",
+      "name": "CltHitFuncCatapultChargedBall",
       "address": "004ccd20",
       "lines": [
         {
@@ -369,8 +369,8 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltHitFn46_CatapultChargedBall",
-        "MISSILE_GetOwnerUnit",
+        "CltHitFuncCatapultChargedBall",
+        "MissileGetOwnerUnit",
         "memset",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
@@ -378,7 +378,7 @@
         "GetLevel",
         "SkillsGetLine",
         "D2GetSkillCalc",
-        "SKILLS_CreateMissileSpiralGrid"
+        "CreateMissileSpiralGrid"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -401,7 +401,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltHitFn51_LightTrailJavelin",
+      "name": "CltHitFuncLightTrailJavelin",
       "address": "004cce40",
       "lines": [
         {
@@ -411,14 +411,14 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltHitFn51_LightTrailJavelin",
+        "CltHitFuncLightTrailJavelin",
         "memset",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
         "GetSkillId",
-        "MISSILE_GetOwnerUnit",
+        "MissileGetOwnerUnit",
         "GetLevel",
-        "SKILLS_CreateMissileSpiralGrid"
+        "CreateMissileSpiralGrid"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -439,7 +439,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltHitFn61_WorldStoneShake",
+      "name": "CltHitFuncWorldStoneShake",
       "address": "004ccf00",
       "lines": [
         {
@@ -449,8 +449,8 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltHitFn61_WorldStoneShake",
-        "SHAKE_Reset"
+        "CltHitFuncWorldStoneShake",
+        "ShakeReset"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -469,7 +469,7 @@
       ]
     },
     {
-      "name": "LIGHTMAP_SetQualityLevel",
+      "name": "LightMapSetQualityLevel",
       "address": "004ccf20",
       "lines": [
         {
@@ -479,7 +479,7 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "LIGHTMAP_SetQualityLevel"
+        "LightMapSetQualityLevel"
       ],
       "dh": "78bc975c",
       "paramStorage": [
@@ -490,7 +490,7 @@
       ]
     },
     {
-      "name": "LIGHTMAP_GetQualityLevel",
+      "name": "GetQualityLevel",
       "address": "004ccf30",
       "lines": [
         {
@@ -500,12 +500,12 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "LIGHTMAP_GetQualityLevel"
+        "GetQualityLevel"
       ],
       "dh": "f70f0280"
     },
     {
-      "name": "MISSILE_CanHitTarget",
+      "name": "sCanHitTarget",
       "address": "004ccf40",
       "lines": [
         {
@@ -515,7 +515,7 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CanHitTarget",
+        "sCanHitTarget",
         "StatsGetState",
         "CheckUnitIfOwner",
         "CanInteractWith"
@@ -546,7 +546,7 @@
       ]
     },
     {
-      "name": "Missiles_SrvDoFuncData_02",
+      "name": "SrvDoFuncData02",
       "address": "004ccfb0",
       "lines": [
         {
@@ -556,8 +556,8 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "Missiles_SrvDoFuncData_02",
-        "MISSILE_CanHitTarget"
+        "SrvDoFuncData02",
+        "sCanHitTarget"
       ],
       "usedTypes": [
         "D2MissileCltCollideCtxStrc",
@@ -578,7 +578,7 @@
       ]
     },
     {
-      "name": "Missiles_SrvDoFuncData_01",
+      "name": "SrvDoFuncData01",
       "address": "004ccfe0",
       "lines": [
         {
@@ -588,9 +588,9 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "Missiles_SrvDoFuncData_01",
+        "SrvDoFuncData01",
         "StatsGetAlignment",
-        "MISSILE_CanHitTarget"
+        "sCanHitTarget"
       ],
       "usedTypes": [
         "D2MissileCltCollideCtxStrc",
@@ -611,7 +611,7 @@
       ]
     },
     {
-      "name": "Missiles_SrvDoFuncData_03",
+      "name": "SrvDoFuncData03",
       "address": "004cd020",
       "lines": [
         {
@@ -621,8 +621,8 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "Missiles_SrvDoFuncData_03",
-        "MISSILE_CanHitTarget"
+        "SrvDoFuncData03",
+        "sCanHitTarget"
       ],
       "usedTypes": [
         "D2MissileCltCollideCtxStrc",
@@ -643,7 +643,7 @@
       ]
     },
     {
-      "name": "Missiles_SrvDoFuncData_07",
+      "name": "SrvDoFuncData07",
       "address": "004cd050",
       "lines": [
         {
@@ -653,7 +653,7 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "Missiles_SrvDoFuncData_07"
+        "SrvDoFuncData07"
       ],
       "usedTypes": [
         "D2MissileCltCollideCtxStrc",
@@ -673,7 +673,7 @@
       ]
     },
     {
-      "name": "MISSILE_InitMissileUnit",
+      "name": "InitMissileUnit",
       "address": "004cd0a0",
       "lines": [
         {
@@ -683,7 +683,7 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_InitMissileUnit",
+        "InitMissileUnit",
         "AllocMissileData",
         "ChangeAnimMode",
         "AllocDynamicPath",
@@ -723,7 +723,7 @@
       ]
     },
     {
-      "name": "MISSILE_FreeClientMissile",
+      "name": "FreeClientMissile",
       "address": "004cd170",
       "lines": [
         {
@@ -733,7 +733,7 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_FreeClientMissile",
+        "FreeClientMissile",
         "FreeMissileStream",
         "FreeMissileData",
         "FreeParticle",
@@ -754,7 +754,7 @@
       ]
     },
     {
-      "name": "MISSILE_UpdateLightFlicker",
+      "name": "sUpdateLightFlicker",
       "address": "004cd1c0",
       "lines": [
         {
@@ -764,7 +764,7 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_UpdateLightFlicker",
+        "sUpdateLightFlicker",
         "GetRadiusX",
         "RandomRandomNumberSelector",
         "SetRadiusY"
@@ -785,7 +785,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltHitFn40_HealingBolt",
+      "name": "CltHitFuncHealingBolt",
       "address": "004cd240",
       "lines": [
         {
@@ -795,8 +795,8 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltHitFn40_HealingBolt",
-        "MISSILE_GetOwnerUnit",
+        "CltHitFuncHealingBolt",
+        "MissileGetOwnerUnit",
         "GetRosterOwnerGUID"
       ],
       "usedTypes": [
@@ -830,7 +830,7 @@
       ]
     },
     {
-      "name": "MISSILE_GetSpeedTier",
+      "name": "sGetSpeedTier",
       "address": "004cd2d0",
       "lines": [
         {
@@ -840,7 +840,7 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_GetSpeedTier"
+        "sGetSpeedTier"
       ],
       "usedTypes": [
         "int32_t"
@@ -854,7 +854,7 @@
       ]
     },
     {
-      "name": "MISSILE_CheckAndDecrementPierce",
+      "name": "sCheckAndDecrementPierce",
       "address": "004cd310",
       "lines": [
         {
@@ -864,7 +864,7 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CheckAndDecrementPierce",
+        "sCheckAndDecrementPierce",
         "GetClassId",
         "StatsGetCurrentStat",
         "SetUnitStat"
@@ -883,7 +883,7 @@
       ]
     },
     {
-      "name": "MISSILES_StatExpireCallback_ClearState",
+      "name": "MissilesStatExpireCallbackClearState",
       "address": "004cd380",
       "lines": [
         {
@@ -893,7 +893,7 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "MISSILES_StatExpireCallback_ClearState",
+        "MissilesStatExpireCallbackClearState",
         "SetState"
       ],
       "usedTypes": [
@@ -918,7 +918,7 @@
       ]
     },
     {
-      "name": "MISSILE_RemoveClientSide",
+      "name": "RemoveClientSide",
       "address": "004cd390",
       "lines": [
         {
@@ -928,12 +928,12 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_RemoveClientSide",
-        "UNITSND_GetMissileSound",
-        "SOUND_StopUnitSoundByIndex",
+        "RemoveClientSide",
+        "GetMissileSound",
+        "StopUnitSoundByIndex",
         "GetLightMap",
-        "LIGHTMAP_ValidateAndReset",
-        "UNITS_RemoveFromClientHashTable",
+        "CheckAndReset",
+        "RemoveFromClientHashTable",
         "RemoveObjectFromServerObjectTable"
       ],
       "usedTypes": [
@@ -950,7 +950,7 @@
       ]
     },
     {
-      "name": "MISSILE_CalculatePierceCount",
+      "name": "sCalcPierceCount",
       "address": "004cd420",
       "lines": [
         {
@@ -960,11 +960,11 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CalculatePierceCount",
+        "sCalcPierceCount",
         "GetClassId",
         "StatsGetCurrentStat",
         "UnitGetStatValueUnchecked",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "GetUnitStat",
         "InitSeedParam666",
         "SetUnitStat"
@@ -988,7 +988,7 @@
       ]
     },
     {
-      "name": "MakeMissile",
+      "name": "CreateMissile",
       "address": "004cd540",
       "lines": [
         {
@@ -998,10 +998,10 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MakeMissile",
+        "CreateMissile",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "UnitGetRoom",
         "DungeonFindRoomGame",
         "FindRoomBySubtileCoordinates",
@@ -1029,23 +1029,23 @@
         "UnitGetModuloFromSeed",
         "SetDirectionAndNewDirection",
         "AllocParticle",
-        "PARTICLE_SetStoppedWithFade",
+        "SetStoppedWithFade",
         "GetDistanceToXY",
         "GetTotalFrames",
-        "PARTICLE_InitProjectile",
-        "PARTICLE_UpdatePosition",
+        "InitProjectile",
+        "UpdatePosition",
         "SetUnsetFlags0x40",
         "SetSkill",
         "SetLevel",
         "StoreOwner",
-        "MISSILE_CalculatePierceCount",
+        "sCalcPierceCount",
         "FreeLightMap",
         "AllocLightMap",
-        "SOUND_PlaySound",
-        "UNITSND_GetMissileSound",
-        "SOUND_StopById",
-        "MONUNIQUE_DispatchModAttack",
-        "UNITS_RemoveFromClientHashTable"
+        "SoundPlaySound",
+        "GetMissileSound",
+        "StopById",
+        "MonUniqueDispatchModAttack",
+        "RemoveFromClientHashTable"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -1081,7 +1081,7 @@
       "calledFunctions": [
         "CastAttack",
         "memset",
-        "MakeMissile"
+        "CreateMissile"
       ],
       "usedTypes": [
         "D2SkillArgStrc",
@@ -1119,7 +1119,7 @@
       ]
     },
     {
-      "name": "MakeMissileAtXY",
+      "name": "CreateMissileAtXY",
       "address": "004cdba0",
       "lines": [
         {
@@ -1129,10 +1129,10 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MakeMissileAtXY",
-        "MISSILE_GetOwnerUnit",
+        "CreateMissileAtXY",
+        "MissileGetOwnerUnit",
         "memset",
-        "MakeMissile"
+        "CreateMissile"
       ],
       "usedTypes": [
         "D2SkillArgStrc",
@@ -1170,7 +1170,7 @@
       ]
     },
     {
-      "name": "MISSILE_CreateFromUnitWithOffset",
+      "name": "CreateFromUnitWithOffset",
       "address": "004cdc30",
       "lines": [
         {
@@ -1180,13 +1180,13 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CreateFromUnitWithOffset",
-        "MISSILE_GetOwnerUnit",
+        "CreateFromUnitWithOffset",
+        "MissileGetOwnerUnit",
         "GetCooordinates",
         "memset",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
-        "MakeMissile"
+        "CreateMissile"
       ],
       "usedTypes": [
         "D2SkillArgStrc",
@@ -1237,7 +1237,7 @@
       ]
     },
     {
-      "name": "MISSILE_CreateAtOwnerCoords",
+      "name": "CreateAtOwnerCoords",
       "address": "004cdd10",
       "lines": [
         {
@@ -1247,11 +1247,11 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CreateAtOwnerCoords",
-        "MISSILE_GetOwnerUnit",
+        "CreateAtOwnerCoords",
+        "MissileGetOwnerUnit",
         "GetCooordinates",
         "memset",
-        "MakeMissile"
+        "CreateMissile"
       ],
       "usedTypes": [
         "D2SkillArgStrc",
@@ -1281,7 +1281,7 @@
       ]
     },
     {
-      "name": "MISSILE_SpawnAreaOfEffect",
+      "name": "SpawnAreaOfEffect",
       "address": "004cddb0",
       "lines": [
         {
@@ -1291,10 +1291,10 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_SpawnAreaOfEffect",
+        "SpawnAreaOfEffect",
         "UnitGetRoom",
         "memset",
-        "MISSILE_GetOwnerUnit",
+        "MissileGetOwnerUnit",
         "GetSkillId",
         "GetLevel",
         "GetXPos",
@@ -1302,7 +1302,7 @@
         "TestCollision",
         "DungeonFindRoomGame",
         "DrlgRoomIsRoomInTown",
-        "MakeMissile"
+        "CreateMissile"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -1344,7 +1344,7 @@
       ]
     },
     {
-      "name": "MISSILE_CreateTrailMissile",
+      "name": "CreateTrailMissile",
       "address": "004ce050",
       "lines": [
         {
@@ -1354,15 +1354,15 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CreateTrailMissile",
+        "CreateTrailMissile",
         "Get8FlagsFromDynamicPath",
         "memset",
-        "MISSILE_GetOwnerUnit",
+        "MissileGetOwnerUnit",
         "GetXPos",
         "GetYPos",
         "GetSkillId",
         "GetLevel",
-        "MakeMissile"
+        "CreateMissile"
       ],
       "usedTypes": [
         "D2SkillArgStrc",
@@ -1393,7 +1393,7 @@
       ]
     },
     {
-      "name": "MISSILE_SpawnRandomScatter",
+      "name": "SpawnRandomScatter",
       "address": "004ce140",
       "lines": [
         {
@@ -1403,16 +1403,16 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_SpawnRandomScatter",
+        "SpawnRandomScatter",
         "GetCurrentFrame",
         "RandomRandomNumberSelector",
         "memset",
-        "MISSILE_GetOwnerUnit",
+        "MissileGetOwnerUnit",
         "GetSkillId",
         "GetLevel",
         "GetXPos",
         "GetYPos",
-        "MakeMissile"
+        "CreateMissile"
       ],
       "usedTypes": [
         "D2SeedStrc",
@@ -1448,7 +1448,7 @@
       ]
     },
     {
-      "name": "MISSILE_CreatePeriodicTrail",
+      "name": "CreatePeriodicTrail",
       "address": "004ce320",
       "lines": [
         {
@@ -1458,9 +1458,9 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CreatePeriodicTrail",
+        "CreatePeriodicTrail",
         "GetRemainingFrames",
-        "MISSILE_GetOwnerUnit",
+        "MissileGetOwnerUnit",
         "UnitGetRoom",
         "GetXPosFromDynamicPathUnit",
         "InitSeedParam666",
@@ -1470,7 +1470,7 @@
         "RandomRandomNumberSelector",
         "GetYPosFromDynamicPathUnit",
         "CheckCollisionBlockPlayerMissile",
-        "MakeMissile"
+        "CreateMissile"
       ],
       "usedTypes": [
         "D2SkillArgStrc",
@@ -1501,7 +1501,7 @@
       ]
     },
     {
-      "name": "MISSILE_SetupFallingZPos",
+      "name": "InitFallingZPos",
       "address": "004ce420",
       "lines": [
         {
@@ -1511,12 +1511,12 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_SetupFallingZPos",
+        "InitFallingZPos",
         "SetPosVectorShifted",
         "SetOffsetVector",
         "SetTotalFrames",
         "SetCurrentFrame",
-        "MISSILE_RemoveClientSide"
+        "RemoveClientSide"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -1531,7 +1531,7 @@
       ]
     },
     {
-      "name": "MISSILE_SetupDescentAnim",
+      "name": "InitDescentAnim",
       "address": "004ce4b0",
       "lines": [
         {
@@ -1541,12 +1541,12 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_SetupDescentAnim",
+        "InitDescentAnim",
         "SetPosVectorShifted",
         "SetOffsetVector",
         "SetTotalFrames",
         "SetCurrentFrame",
-        "MISSILE_RemoveClientSide"
+        "RemoveClientSide"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -1561,7 +1561,7 @@
       ]
     },
     {
-      "name": "MISSILE_CreateRandomOffset",
+      "name": "sCreateRandomOffset",
       "address": "004ce530",
       "lines": [
         {
@@ -1571,12 +1571,12 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CreateRandomOffset",
+        "sCreateRandomOffset",
         "memset",
         "GetSkillId",
         "GetLevel",
         "UnitGetModuloFromSeed",
-        "MakeMissile",
+        "CreateMissile",
         "SetTargetX",
         "SetTargetY"
       ],
@@ -1610,7 +1610,7 @@
       ]
     },
     {
-      "name": "MISSILE_CreateMultiShatter",
+      "name": "CreateMultiShatter",
       "address": "004ce650",
       "lines": [
         {
@@ -1620,15 +1620,15 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CreateMultiShatter",
+        "CreateMultiShatter",
         "memset",
         "GetSkillId",
         "GetLevel",
-        "MakeMissile",
+        "CreateMissile",
         "AllocParticle",
         "SetPosVectorShifted",
         "SetOffsetVector",
-        "PARTICLE_SetVelocityOffset"
+        "SetVelocityOffset"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -1660,7 +1660,7 @@
       ]
     },
     {
-      "name": "MISSILE_CreateSubWithSound",
+      "name": "CreateSubWithSound",
       "address": "004ce850",
       "lines": [
         {
@@ -1670,16 +1670,16 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CreateSubWithSound",
-        "MISSILE_CreateMultiShatter",
-        "SOUND_PlaySound",
+        "CreateSubWithSound",
+        "CreateMultiShatter",
+        "SoundPlaySound",
         "RandomRandomNumberSelector",
         "memset",
         "GetSkillId",
         "GetLevel",
         "GetXPos",
         "GetYPos",
-        "MakeMissile"
+        "CreateMissile"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -1715,7 +1715,7 @@
       ]
     },
     {
-      "name": "MISSILE_CreateRandomSubInRadius",
+      "name": "CreateRandomSubInRadius",
       "address": "004cea00",
       "lines": [
         {
@@ -1725,7 +1725,7 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CreateRandomSubInRadius",
+        "CreateRandomSubInRadius",
         "UnitGetRoom",
         "RandomRandomNumberSelector",
         "memset",
@@ -1735,7 +1735,7 @@
         "GetYPos",
         "DungeonFindRoomGame",
         "CheckCollisionBlockPlayerType",
-        "MakeMissile",
+        "CreateMissile",
         "AllocParticle",
         "SetPosVectorShifted",
         "SetOffsetVector"
@@ -1772,7 +1772,7 @@
       ]
     },
     {
-      "name": "MISSILE_CreatePeriodicAreaSub",
+      "name": "CreatePeriodicAreaSub",
       "address": "004cecc0",
       "lines": [
         {
@@ -1782,8 +1782,8 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CreatePeriodicAreaSub",
-        "MISSILE_CreateRandomSubInRadius"
+        "CreatePeriodicAreaSub",
+        "CreateRandomSubInRadius"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1811,7 +1811,7 @@
       ]
     },
     {
-      "name": "MISSILE_CreateDirectionalSub",
+      "name": "CreateDirectionalSub",
       "address": "004ced20",
       "lines": [
         {
@@ -1821,10 +1821,10 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CreateDirectionalSub",
+        "CreateDirectionalSub",
         "GetLevel",
         "GetSkillId",
-        "MakeMissileAtXY",
+        "CreateMissileAtXY",
         "GetDirection",
         "SetDirectionAndNewDirection"
       ],
@@ -1848,7 +1848,7 @@
       ]
     },
     {
-      "name": "MISSILE_SpawnMissilesInArea",
+      "name": "SpawnMissilesInArea",
       "address": "004ced60",
       "lines": [
         {
@@ -1858,12 +1858,12 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_SpawnMissilesInArea",
-        "MISSILE_GetOwnerUnit",
+        "SpawnMissilesInArea",
+        "MissileGetOwnerUnit",
         "memset",
         "UnitGetRoom",
         "DungeonFindRoomGame",
-        "MakeMissile"
+        "CreateMissile"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -1917,7 +1917,7 @@
       ]
     },
     {
-      "name": "MISSILE_CreatePatternAtUnitPos",
+      "name": "CreatePatternAtUnitPos",
       "address": "004cef50",
       "lines": [
         {
@@ -1927,10 +1927,10 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CreatePatternAtUnitPos",
+        "CreatePatternAtUnitPos",
         "GetYPos",
         "GetXPos",
-        "MISSILE_SpawnMissilesInArea"
+        "SpawnMissilesInArea"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1973,7 +1973,7 @@
       ]
     },
     {
-      "name": "MISSILE_CreateRadialBurst",
+      "name": "CreateRadialBurst",
       "address": "004cefe0",
       "lines": [
         {
@@ -1983,14 +1983,14 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CreateRadialBurst",
+        "CreateRadialBurst",
         "memset",
-        "MISSILE_GetOwnerUnit",
+        "MissileGetOwnerUnit",
         "GetXPos",
         "GetYPos",
         "GetSkillId",
         "GetLevel",
-        "MakeMissile"
+        "CreateMissile"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -2025,7 +2025,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltHitFn64_Unused",
+      "name": "CltHitFuncSubMissileFan",
       "address": "004cf150",
       "lines": [
         {
@@ -2035,12 +2035,12 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltHitFn64_Unused",
-        "MISSILE_GetOwnerUnit",
+        "CltHitFuncSubMissileFan",
+        "MissileGetOwnerUnit",
         "memset",
         "GetSkillId",
         "GetLevel",
-        "MakeMissile",
+        "CreateMissile",
         "SetTargetX",
         "SetTargetY"
       ],
@@ -2063,7 +2063,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltHitFn01_FireExplosion",
+      "name": "CltHitFuncFireExplosion",
       "address": "004cf250",
       "lines": [
         {
@@ -2073,10 +2073,10 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltHitFn01_FireExplosion",
+        "CltHitFuncFireExplosion",
         "GetLevel",
         "GetSkillId",
-        "MISSILE_CreatePatternAtUnitPos"
+        "CreatePatternAtUnitPos"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -2098,7 +2098,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltHitFn02_GasCloud",
+      "name": "CltHitFuncGasCloud",
       "address": "004cf2b0",
       "lines": [
         {
@@ -2108,8 +2108,8 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltHitFn02_GasCloud",
-        "MISSILE_CreateRadialBurst"
+        "CltHitFuncGasCloud",
+        "CreateRadialBurst"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -2129,7 +2129,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltHitFn03_PotionExplode",
+      "name": "CltHitFuncPotionExplode",
       "address": "004cf300",
       "lines": [
         {
@@ -2139,10 +2139,10 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltHitFn03_PotionExplode",
+        "CltHitFuncPotionExplode",
         "GetLevel",
         "GetSkillId",
-        "MakeMissileAtXY",
+        "CreateMissileAtXY",
         "RollRangeInclusive",
         "SetDeadFlag"
       ],
@@ -2166,7 +2166,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltHitFn09_HolyBolt",
+      "name": "CltHitFuncHolyBolt",
       "address": "004cf3c0",
       "lines": [
         {
@@ -2176,17 +2176,17 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltHitFn09_HolyBolt",
-        "MISSILE_GetOwnerUnit",
-        "SKILL_IsTargetOwnedPet",
-        "SKILL_IsTargetAlliedUnit",
+        "CltHitFuncHolyBolt",
+        "MissileGetOwnerUnit",
+        "SkillIsTargetOwnedPet",
+        "SkillIsTargetAlliedUnit",
         "IsDemon",
         "IsMonsterUndead",
         "memset",
         "GetSkillId",
         "GetLevel",
-        "MakeMissile",
-        "GFX_AddOverlayToUnit"
+        "CreateMissile",
+        "AddOverlayToUnit"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -2208,7 +2208,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltHitFn12_ImmolationArrow",
+      "name": "CltHitFuncImmolationArrow",
       "address": "004cf500",
       "lines": [
         {
@@ -2218,13 +2218,13 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltHitFn12_ImmolationArrow",
+        "CltHitFuncImmolationArrow",
         "GetSkillId",
         "GetLevel",
-        "MISSILE_GetOwnerUnit",
+        "MissileGetOwnerUnit",
         "D2GetSkillCalc",
         "EvalMissileCalc",
-        "MISSILE_SpawnAreaOfEffect"
+        "SpawnAreaOfEffect"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -2247,7 +2247,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltHitFn14_IceShatter",
+      "name": "CltHitFuncIceShatter",
       "address": "004cf640",
       "lines": [
         {
@@ -2257,12 +2257,12 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltHitFn14_IceShatter",
+        "CltHitFuncIceShatter",
         "GetXPos",
         "GetYPos",
         "GetLevel",
         "GetSkillId",
-        "MakeMissileAtXY",
+        "CreateMissileAtXY",
         "SetDirectionToTarget"
       ],
       "usedTypes": [
@@ -2287,7 +2287,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltHitFn16_ChainLightning",
+      "name": "CltHitFuncChainLightning",
       "address": "004cf800",
       "lines": [
         {
@@ -2297,9 +2297,9 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltHitFn16_ChainLightning",
-        "MISSILE_GetOwnerUnit",
-        "GFX_AddOverlayToUnit",
+        "CltHitFuncChainLightning",
+        "MissileGetOwnerUnit",
+        "AddOverlayToUnit",
         "GetTargetX",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
@@ -2307,9 +2307,9 @@
         "GetLevel",
         "SkillsGetLine",
         "D2GetSkillCalc",
-        "SKILL_FindClosestTargetWithStats",
+        "FindClosestTargetWithStats",
         "memset",
-        "MakeMissile",
+        "CreateMissile",
         "SetTargetX",
         "SetOwner"
       ],
@@ -2334,7 +2334,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltHitFn18_MeteorCenter",
+      "name": "CltHitFuncMeteorCenter",
       "address": "004cf9b0",
       "lines": [
         {
@@ -2344,15 +2344,15 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltHitFn18_MeteorCenter",
+        "CltHitFuncMeteorCenter",
         "GetSkillId",
         "GetLevel",
-        "MISSILE_GetOwnerUnit",
+        "MissileGetOwnerUnit",
         "GetXPos",
         "GetYPos",
         "memset",
-        "MakeMissile",
-        "LIGHTMAP_SetRadius"
+        "CreateMissile",
+        "SetRadius"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -2377,7 +2377,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltHitFn19_RandomSubMissile",
+      "name": "CltHitFuncRandomSubMissile",
       "address": "004cfc80",
       "lines": [
         {
@@ -2387,11 +2387,11 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltHitFn19_RandomSubMissile",
+        "CltHitFuncRandomSubMissile",
         "RandomRandomNumberSelector",
         "GetLevel",
         "GetSkillId",
-        "MakeMissileAtXY"
+        "CreateMissileAtXY"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -2414,7 +2414,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltHitFn24_BoneSpear",
+      "name": "CltHitFuncBoneSpear",
       "address": "004cfd00",
       "lines": [
         {
@@ -2424,10 +2424,10 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltHitFn24_BoneSpear",
+        "CltHitFuncBoneSpear",
         "GetLevel",
         "GetSkillId",
-        "MakeMissileAtXY"
+        "CreateMissileAtXY"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -2448,7 +2448,7 @@
       ]
     },
     {
-      "name": "MISSILE_SkillFuncCreateAtTarget",
+      "name": "SkillFuncCreateAtTarget",
       "address": "004cfd70",
       "lines": [
         {
@@ -2458,11 +2458,11 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_SkillFuncCreateAtTarget",
+        "SkillFuncCreateAtTarget",
         "memset",
         "GetXPos",
         "GetYPos",
-        "MakeMissile"
+        "CreateMissile"
       ],
       "usedTypes": [
         "D2SkillArgStrc",
@@ -2484,7 +2484,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltHitFn25_LightningFury",
+      "name": "CltHitFuncLightningFury",
       "address": "004cfe30",
       "lines": [
         {
@@ -2494,14 +2494,14 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltHitFn25_LightningFury",
+        "CltHitFuncLightningFury",
         "GetSkillId",
         "GetLevel",
-        "MISSILE_GetOwnerUnit",
+        "MissileGetOwnerUnit",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
         "D2GetSkillCalc",
-        "SKILL_ForEachUnitInRadius"
+        "ForEachUnitInRadius"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -2524,7 +2524,7 @@
       ]
     },
     {
-      "name": "MISSILE_SkillFuncCreateAtTargetB",
+      "name": "SkillFuncCreateAtTargetB",
       "address": "004cffa0",
       "lines": [
         {
@@ -2534,11 +2534,11 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_SkillFuncCreateAtTargetB",
+        "SkillFuncCreateAtTargetB",
         "memset",
         "GetXPos",
         "GetYPos",
-        "MakeMissile"
+        "CreateMissile"
       ],
       "usedTypes": [
         "D2SkillArgStrc",
@@ -2560,7 +2560,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltHitFn26_FistOfHeavensDelay",
+      "name": "CltHitFuncFistOfHeavensDelay",
       "address": "004d0060",
       "lines": [
         {
@@ -2570,17 +2570,17 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltHitFn26_FistOfHeavensDelay",
-        "MISSILE_GetOwnerUnit",
+        "CltHitFuncFistOfHeavensDelay",
+        "MissileGetOwnerUnit",
         "GetSkillId",
         "GetLevel",
         "GetTargetX",
         "GetTargetY",
-        "UNITS_FindClientSideUnit",
+        "UnitGetFromId",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
         "D2GetSkillCalc",
-        "SKILL_ForEachUnitInRadius"
+        "ForEachUnitInRadius"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -2604,7 +2604,7 @@
       ]
     },
     {
-      "name": "MISSILE_Create8DirectionalClient",
+      "name": "Create8DirectionalClient",
       "address": "004d01d0",
       "lines": [
         {
@@ -2614,11 +2614,11 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_Create8DirectionalClient",
+        "Create8DirectionalClient",
         "memset",
         "GetXPos",
         "GetYPos",
-        "MakeMissile"
+        "CreateMissile"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -2659,7 +2659,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltHitFn28_PantherPotGreen",
+      "name": "CltHitFuncPantherPotGreen",
       "address": "004d02e0",
       "lines": [
         {
@@ -2669,11 +2669,11 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltHitFn28_PantherPotGreen",
-        "MISSILE_GetOwnerUnit",
+        "CltHitFuncPantherPotGreen",
+        "MissileGetOwnerUnit",
         "GetLevel",
         "GetSkillId",
-        "MISSILE_Create8DirectionalClient"
+        "Create8DirectionalClient"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -2694,7 +2694,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltHitFn29_GrimWard",
+      "name": "CltHitFuncGrimWard",
       "address": "004d0380",
       "lines": [
         {
@@ -2704,15 +2704,15 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltHitFn29_GrimWard",
-        "MISSILE_GetOwnerUnit",
+        "CltHitFuncGrimWard",
+        "MissileGetOwnerUnit",
         "GetSkillId",
         "GetLevel",
         "D2GetSkillCalc",
         "memset",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
-        "MakeMissile",
+        "CreateMissile",
         "GetDirection",
         "SetDirectionAndNewDirection"
       ],
@@ -2737,7 +2737,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltHitFn30_FrozenOrb",
+      "name": "CltHitFuncFrozenOrb",
       "address": "004d04d0",
       "lines": [
         {
@@ -2747,12 +2747,12 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltHitFn30_FrozenOrb",
-        "MISSILE_GetOwnerUnit",
+        "CltHitFuncFrozenOrb",
+        "MissileGetOwnerUnit",
         "memset",
         "GetSkillId",
         "GetLevel",
-        "MakeMissile",
+        "CreateMissile",
         "SetTargetX",
         "SetTargetY"
       ],
@@ -2775,7 +2775,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltHitFn04_Unused",
+      "name": "CltHitFuncSubMissileBurst",
       "address": "004d05e0",
       "lines": [
         {
@@ -2785,12 +2785,12 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltHitFn04_Unused",
-        "MISSILE_GetOwnerUnit",
+        "CltHitFuncSubMissileBurst",
+        "MissileGetOwnerUnit",
         "memset",
         "GetSkillId",
         "GetLevel",
-        "MakeMissile",
+        "CreateMissile",
         "SetTargetX",
         "SetTargetY"
       ],
@@ -2813,7 +2813,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltHitFn32_FireHead",
+      "name": "CltHitFuncFireHead",
       "address": "004d06f0",
       "lines": [
         {
@@ -2823,13 +2823,13 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltHitFn32_FireHead",
+        "CltHitFuncFireHead",
         "GetSkillId",
         "GetLevel",
-        "MakeMissileAtXY",
-        "MISSILE_CreatePatternAtUnitPos",
-        "GFX_AddOverlayToUnit",
-        "MISSILE_GetOwnerUnit"
+        "CreateMissileAtXY",
+        "CreatePatternAtUnitPos",
+        "AddOverlayToUnit",
+        "MissileGetOwnerUnit"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -2850,7 +2850,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltHitFn33_MephistoFlyingRocks",
+      "name": "CltHitFuncMephistoFlyingRocks",
       "address": "004d07e0",
       "lines": [
         {
@@ -2860,13 +2860,13 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltHitFn33_MephistoFlyingRocks",
-        "MISSILE_GetOwnerUnit",
+        "CltHitFuncMephistoFlyingRocks",
+        "MissileGetOwnerUnit",
         "memset",
         "GetSkillId",
         "GetTargetX",
         "UnitGetModuloFromSeed",
-        "MakeMissile"
+        "CreateMissile"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -2889,7 +2889,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltHitFn36_HellMeteorDown",
+      "name": "CltHitFuncHellMeteorDown",
       "address": "004d0920",
       "lines": [
         {
@@ -2899,12 +2899,12 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltHitFn36_HellMeteorDown",
+        "CltHitFuncHellMeteorDown",
         "GetYPos",
         "GetXPos",
         "UnitGetRoom",
         "CheckCollisionBlockAllWidth",
-        "MISSILE_SpawnAreaOfEffect"
+        "SpawnAreaOfEffect"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -2927,7 +2927,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltHitFn44_InAirLanding",
+      "name": "CltHitFuncInAirLanding",
       "address": "004d09e0",
       "lines": [
         {
@@ -2937,10 +2937,10 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltHitFn44_InAirLanding",
+        "CltHitFuncInAirLanding",
         "GetLevel",
         "GetSkillId",
-        "MakeMissileAtXY",
+        "CreateMissileAtXY",
         "GetDirection",
         "SetDirectionAndNewDirection",
         "SetUnsetFlags0x40",
@@ -2968,7 +2968,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltHitFn47_CatapultSpikeBall",
+      "name": "CltHitFuncCatapultSpikeBall",
       "address": "004d0a80",
       "lines": [
         {
@@ -2978,16 +2978,16 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltHitFn47_CatapultSpikeBall",
-        "MISSILE_GetOwnerUnit",
+        "CltHitFuncCatapultSpikeBall",
+        "MissileGetOwnerUnit",
         "GetLevel",
         "GetSkillId",
         "SkillsGetLine",
         "D2GetSkillCalc",
-        "SKILL_SpawnRandomMissilesInArea",
+        "SpawnRandomMissilesInArea",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
-        "MakeMissileAtXY"
+        "CreateMissileAtXY"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -3009,7 +3009,7 @@
       ]
     },
     {
-      "name": "MISSILE_CreateFlyingRockDebris",
+      "name": "sCreateFlyingRockDebris",
       "address": "004d0b90",
       "lines": [
         {
@@ -3019,15 +3019,15 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CreateFlyingRockDebris",
-        "MISSILE_GetOwnerUnit",
+        "sCreateFlyingRockDebris",
+        "MissileGetOwnerUnit",
         "GetSkillId",
         "GetLevel",
         "GetXPos",
         "GetYPos",
         "memset",
         "GetDistanceToXY",
-        "MakeMissile"
+        "CreateMissile"
       ],
       "usedTypes": [
         "D2SeedStrc",
@@ -3065,7 +3065,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltHitFn50_CatapultMeteorBall",
+      "name": "CltHitFuncCatapultMeteorBall",
       "address": "004d0db0",
       "lines": [
         {
@@ -3075,8 +3075,8 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltHitFn50_CatapultMeteorBall",
-        "MISSILE_CreateFlyingRockDebris"
+        "CltHitFuncCatapultMeteorBall",
+        "sCreateFlyingRockDebris"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -3096,7 +3096,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltHitFn52_MoltenBoulder",
+      "name": "CltHitFuncMoltenBoulder",
       "address": "004d0e00",
       "lines": [
         {
@@ -3106,15 +3106,15 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltHitFn52_MoltenBoulder",
+        "CltHitFuncMoltenBoulder",
         "MonStatsMonStats2GetFlagsByBitOffset",
         "GetLevel",
         "GetSkillId",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
-        "MISSILE_GetOwnerUnit",
+        "MissileGetOwnerUnit",
         "CastAttack",
-        "MISSILE_CreateFlyingRockDebris"
+        "sCreateFlyingRockDebris"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -3135,7 +3135,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltHitFn53_MoltenBoulderEmerge",
+      "name": "CltHitFuncMoltenBoulderEmerge",
       "address": "004d0eb0",
       "lines": [
         {
@@ -3145,19 +3145,19 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltHitFn53_MoltenBoulderEmerge",
+        "CltHitFuncMoltenBoulderEmerge",
         "memset",
-        "MISSILE_GetOwnerUnit",
+        "MissileGetOwnerUnit",
         "GetXPos",
         "GetYPos",
         "GetSkillId",
         "GetLevel",
         "GetXSP1",
         "GetYSP1",
-        "MakeMissile",
-        "PARTICLE_SetBounceParams",
-        "PARTICLE_InitProjectile",
-        "PARTICLE_ClearLifetimeFlag"
+        "CreateMissile",
+        "SetBounceParams",
+        "InitProjectile",
+        "ClearLifetimeFlag"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -3179,7 +3179,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltHitFn54_VinesTrail",
+      "name": "CltHitFuncVinesTrail",
       "address": "004d0ff0",
       "lines": [
         {
@@ -3189,8 +3189,8 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltHitFn54_VinesTrail",
-        "MISSILE_CreateDirectionalSub"
+        "CltHitFuncVinesTrail",
+        "CreateDirectionalSub"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -3209,7 +3209,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltHitFn55_FallingRock",
+      "name": "CltHitFuncFallingRock",
       "address": "004d1040",
       "lines": [
         {
@@ -3219,12 +3219,12 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltHitFn55_FallingRock",
-        "MISSILE_GetOwnerUnit",
+        "CltHitFuncFallingRock",
+        "MissileGetOwnerUnit",
         "memset",
         "GetSkillId",
         "GetLevel",
-        "MakeMissile"
+        "CreateMissile"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -3245,7 +3245,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltHitFn56_RecyclerVine",
+      "name": "CltHitFuncRecyclerVine",
       "address": "004d1110",
       "lines": [
         {
@@ -3255,12 +3255,12 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltHitFn56_RecyclerVine",
-        "MISSILE_GetOwnerUnit",
+        "CltHitFuncRecyclerVine",
+        "MissileGetOwnerUnit",
         "memset",
         "GetSkillId",
         "GetLevel",
-        "MakeMissile",
+        "CreateMissile",
         "GetDirection",
         "SetDirectionAndNewDirection"
       ],
@@ -3284,7 +3284,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltHitFn57_BaalSpawnMonsters",
+      "name": "CltHitFuncBaalSpawnMonsters",
       "address": "004d11d0",
       "lines": [
         {
@@ -3294,10 +3294,10 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltHitFn57_BaalSpawnMonsters",
+        "CltHitFuncBaalSpawnMonsters",
         "GetLevel",
         "GetSkillId",
-        "MISSILE_CreatePatternAtUnitPos"
+        "CreatePatternAtUnitPos"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -3319,7 +3319,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltHitFn60_Nihlithak",
+      "name": "CltHitFuncNihlithak",
       "address": "004d1240",
       "lines": [
         {
@@ -3329,12 +3329,12 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltHitFn60_Nihlithak",
+        "CltHitFuncNihlithak",
         "memset",
-        "MISSILE_GetOwnerUnit",
+        "MissileGetOwnerUnit",
         "GetSkillId",
         "GetLevel",
-        "MakeMissile",
+        "CreateMissile",
         "SetPosVectorShifted"
       ],
       "usedTypes": [
@@ -3356,7 +3356,7 @@
       ]
     },
     {
-      "name": "MISSILE_CreateRandomOffsetHit",
+      "name": "sCreateRandomOffsetHit",
       "address": "004d1300",
       "lines": [
         {
@@ -3366,14 +3366,14 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CreateRandomOffsetHit",
+        "sCreateRandomOffsetHit",
         "memset",
-        "MISSILE_GetOwnerUnit",
+        "MissileGetOwnerUnit",
         "GetXPos",
         "GetYPos",
         "GetSkillId",
         "GetLevel",
-        "MakeMissile"
+        "CreateMissile"
       ],
       "usedTypes": [
         "D2SkillArgStrc",
@@ -3401,7 +3401,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltHitFn31_IceBreak",
+      "name": "CltHitFuncIceBreak",
       "address": "004d14a0",
       "lines": [
         {
@@ -3411,13 +3411,13 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltHitFn31_IceBreak",
+        "CltHitFuncIceBreak",
         "GetClassId",
         "GetYPos",
         "GetXPos",
         "GetLevel",
         "GetSkillId",
-        "MISSILE_GetOwnerUnit",
+        "MissileGetOwnerUnit",
         "CastAttack",
         "GetDirection",
         "SetDirectionAndNewDirection",
@@ -3445,7 +3445,7 @@
       ]
     },
     {
-      "name": "MISSILE_CreateFootprint",
+      "name": "CreateFootprint",
       "address": "004d1640",
       "lines": [
         {
@@ -3455,10 +3455,10 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CreateFootprint",
+        "CreateFootprint",
         "GetDirection",
         "memset",
-        "MakeMissile",
+        "CreateMissile",
         "SetNewDirection",
         "SetDeadFlag"
       ],
@@ -3481,7 +3481,7 @@
       ]
     },
     {
-      "name": "MISSILE_CreateTowardObject",
+      "name": "CreateTowardObject",
       "address": "004d16c0",
       "lines": [
         {
@@ -3491,18 +3491,18 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CreateTowardObject",
-        "UNITS_FindClientSideUnit",
+        "CreateTowardObject",
+        "UnitGetFromId",
         "GetXPos",
         "GetYPos",
         "memset",
         "GetSkillId",
         "GetLevel",
-        "MakeMissile",
+        "CreateMissile",
         "AllocParticle",
         "SetPosVectorShifted",
         "SetOffsetVector",
-        "PARTICLE_SetVelocityOffset",
+        "SetVelocityOffset",
         "SetTargetX",
         "SetTargetY"
       ],
@@ -3529,7 +3529,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltHitFn42_HfFragment1",
+      "name": "CltHitFuncHfFragment1",
       "address": "004d1820",
       "lines": [
         {
@@ -3539,12 +3539,12 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltHitFn42_HfFragment1",
-        "MISSILE_GetOwnerUnit",
+        "CltHitFuncHfFragment1",
+        "MissileGetOwnerUnit",
         "memset",
         "GetSkillId",
         "GetLevel",
-        "MakeMissile",
+        "CreateMissile",
         "GetTargetX",
         "SetTargetX"
       ],
@@ -3566,7 +3566,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltHitFn43_HfFragment2",
+      "name": "CltHitFuncHfFragment2",
       "address": "004d1890",
       "lines": [
         {
@@ -3576,14 +3576,14 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltHitFn43_HfFragment2",
-        "MISSILE_GetOwnerUnit",
+        "CltHitFuncHfFragment2",
+        "MissileGetOwnerUnit",
         "memset",
         "GetSkillId",
         "GetLevel",
         "GetXPos",
         "GetYPos",
-        "MakeMissile",
+        "CreateMissile",
         "GetTargetX",
         "SetTargetX",
         "SetTargetY"
@@ -3608,7 +3608,7 @@
       ]
     },
     {
-      "name": "MISSILE_CreateCircularRing",
+      "name": "sCreateCircularRing",
       "address": "004d19d0",
       "lines": [
         {
@@ -3618,12 +3618,12 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CreateCircularRing",
-        "MISSILE_GetOwnerUnit",
+        "sCreateCircularRing",
+        "MissileGetOwnerUnit",
         "memset",
         "GetSkillId",
         "GetLevel",
-        "MakeMissile",
+        "CreateMissile",
         "SetTargetX",
         "SetTargetY"
       ],
@@ -3647,7 +3647,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltHitFn37_RadamentHandOfGod",
+      "name": "CltHitFuncRadamentHandOfGod",
       "address": "004d1bd0",
       "lines": [
         {
@@ -3657,18 +3657,18 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltHitFn37_RadamentHandOfGod",
+        "CltHitFuncRadamentHandOfGod",
         "GetTargetY",
         "InitSeedParam666",
         "GetTargetX",
         "GetXPos",
         "GetYPos",
         "memset",
-        "MISSILE_GetOwnerUnit",
+        "MissileGetOwnerUnit",
         "GetSkillId",
         "GetLevel",
-        "MakeMissile",
-        "SKILLSMON_SetMissilePathLinear"
+        "CreateMissile",
+        "SetMissilePathLinear"
       ],
       "usedTypes": [
         "D2SkillArgStrc",
@@ -3690,7 +3690,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltHitFn38_TaintedSunFlash",
+      "name": "CltHitFuncTaintedSunFlash",
       "address": "004d1d70",
       "lines": [
         {
@@ -3700,17 +3700,17 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltHitFn38_TaintedSunFlash",
+        "CltHitFuncTaintedSunFlash",
         "GetTargetX",
-        "UNITS_FindServerSideUnit",
+        "FindServerSideUnit",
         "memset",
-        "MISSILE_GetOwnerUnit",
+        "MissileGetOwnerUnit",
         "GetSkillId",
         "GetLevel",
         "GetCurrentFrame",
         "GetXPos",
         "GetYPos",
-        "MakeMissile",
+        "CreateMissile",
         "SetTargetX"
       ],
       "usedTypes": [
@@ -3732,7 +3732,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltHitFn39_QueenDeathGlob",
+      "name": "CltHitFuncQueenDeathGlob",
       "address": "004d1ec0",
       "lines": [
         {
@@ -3742,10 +3742,10 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltHitFn39_QueenDeathGlob",
+        "CltHitFuncQueenDeathGlob",
         "GetLevel",
         "GetSkillId",
-        "MakeMissileAtXY",
+        "CreateMissileAtXY",
         "GetDirection",
         "SetDirectionAndNewDirection",
         "SetUnsetFlags0x40"
@@ -3771,7 +3771,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltHitFn41_DurielDeathRock",
+      "name": "CltHitFuncDurielDeathRock",
       "address": "004d1f50",
       "lines": [
         {
@@ -3781,11 +3781,11 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltHitFn41_DurielDeathRock",
+        "CltHitFuncDurielDeathRock",
         "GetLevel",
         "GetSkillId",
-        "SKILL_SpawnRandomMissilesInArea",
-        "MakeMissileAtXY"
+        "SpawnRandomMissilesInArea",
+        "CreateMissileAtXY"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -3805,7 +3805,7 @@
       ]
     },
     {
-      "name": "MISSILE_CreateAtMonsterFacing",
+      "name": "sCreateAtMonsterFacing",
       "address": "004d1fa0",
       "lines": [
         {
@@ -3815,7 +3815,7 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CreateAtMonsterFacing",
+        "sCreateAtMonsterFacing",
         "GetUpgradeSkillsAndCount",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -3825,11 +3825,11 @@
         "GetLevel",
         "GetXPos",
         "GetYPos",
-        "MakeMissile",
+        "CreateMissile",
         "CoordsMapToScreen",
         "SetPosVectorShifted",
         "SetOffsetVector",
-        "PARTICLE_UpdatePosition"
+        "UpdatePosition"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -3856,7 +3856,7 @@
       ]
     },
     {
-      "name": "MISSILE_CreateRandomCardinal",
+      "name": "sCreateRandomCardinal",
       "address": "004d2190",
       "lines": [
         {
@@ -3866,13 +3866,13 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CreateRandomCardinal",
+        "sCreateRandomCardinal",
         "GetXPos",
         "GetYPos",
         "memset",
         "GetSkillId",
         "GetLevel",
-        "MakeMissile",
+        "CreateMissile",
         "SetPosVectorShifted",
         "SetTargetX",
         "SetTargetY"
@@ -3898,7 +3898,7 @@
       ]
     },
     {
-      "name": "MISSILE_CreateBaalLightningBolt",
+      "name": "sCreateBaalLightningBolt",
       "address": "004d2400",
       "lines": [
         {
@@ -3908,11 +3908,11 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CreateBaalLightningBolt",
+        "sCreateBaalLightningBolt",
         "memset",
         "GetSkillId",
         "GetLevel",
-        "MakeMissile",
+        "CreateMissile",
         "SetTargetX",
         "SetTargetY",
         "SetPosVectorShifted"
@@ -3936,7 +3936,7 @@
       ]
     },
     {
-      "name": "MISSILE_CreateDebrisWithCollision",
+      "name": "sCreateDebrisWithCollision",
       "address": "004d2520",
       "lines": [
         {
@@ -3946,14 +3946,14 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CreateDebrisWithCollision",
+        "sCreateDebrisWithCollision",
         "UnitGetRoom",
         "CheckCollisionBlockAllWidth",
         "memset",
-        "MISSILE_GetOwnerUnit",
+        "MissileGetOwnerUnit",
         "GetSkillId",
         "GetLevel",
-        "MakeMissile",
+        "CreateMissile",
         "SetPosVectorShifted",
         "SetOffsetVector",
         "SetTotalFrames",
@@ -3985,7 +3985,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltDoFn66_WorldStoneShake",
+      "name": "CltDoFuncWorldStoneShake",
       "address": "004d2610",
       "lines": [
         {
@@ -3995,8 +3995,8 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltDoFn66_WorldStoneShake",
-        "MISSILE_GetOwnerUnit",
+        "CltDoFuncWorldStoneShake",
+        "MissileGetOwnerUnit",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
         "MoveUnitToUnitPosition",
@@ -4006,8 +4006,8 @@
         "SetTargetX",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
-        "MISSILE_CreateDebrisWithCollision",
-        "MISSILE_RemoveClientSide"
+        "sCreateDebrisWithCollision",
+        "RemoveClientSide"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -4026,7 +4026,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltHitFn48_CatapultColdBall",
+      "name": "CltHitFuncCatapultColdBall",
       "address": "004d2760",
       "lines": [
         {
@@ -4036,18 +4036,18 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltHitFn48_CatapultColdBall",
+        "CltHitFuncCatapultColdBall",
         "GetXPos",
         "GetYPos",
         "GetLevel",
         "GetSkillId",
-        "MakeMissileAtXY",
+        "CreateMissileAtXY",
         "SetDirectionToTarget",
         "GetTotalFrames",
         "SetTotalFrames",
         "GetVelocity",
         "SetVelocities",
-        "PARTICLE_InitProjectile"
+        "InitProjectile"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -4072,7 +4072,7 @@
       ]
     },
     {
-      "name": "MISSILE_CreateSteamVent",
+      "name": "sCreateSteamVent",
       "address": "004d2990",
       "lines": [
         {
@@ -4082,13 +4082,13 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CreateSteamVent",
+        "sCreateSteamVent",
         "UnitGetRoom",
         "CheckCollisionBlockPlayerMissile",
         "memset",
         "GetSkillId",
         "GetLevel",
-        "MakeMissile"
+        "CreateMissile"
       ],
       "usedTypes": [
         "D2SkillArgStrc",
@@ -4117,7 +4117,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltHitFn62_BaalTauntLightning",
+      "name": "CltHitFuncBaalTauntLightning",
       "address": "004d2af0",
       "lines": [
         {
@@ -4127,8 +4127,8 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltHitFn62_BaalTauntLightning",
-        "MISSILE_GetOwnerUnit",
+        "CltHitFuncBaalTauntLightning",
+        "MissileGetOwnerUnit",
         "GetXPosFromDynamicPathUnit",
         "InitSeedParam666",
         "GetYPosFromDynamicPathUnit",
@@ -4136,7 +4136,7 @@
         "memset",
         "GetSkillId",
         "GetLevel",
-        "MakeMissile"
+        "CreateMissile"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -4158,7 +4158,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltHitFn63_BaalTauntPoison",
+      "name": "CltHitFuncBaalTauntPoison",
       "address": "004d2c10",
       "lines": [
         {
@@ -4168,8 +4168,8 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltHitFn63_BaalTauntPoison",
-        "MISSILE_CreateRadialBurst"
+        "CltHitFuncBaalTauntPoison",
+        "CreateRadialBurst"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -4189,7 +4189,7 @@
       ]
     },
     {
-      "name": "MISSILE_ClientFrameUpdate",
+      "name": "ClientFrameUpdate",
       "address": "004d2c70",
       "lines": [
         {
@@ -4199,9 +4199,9 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_ClientFrameUpdate",
-        "MISSILE_RemoveClientSide",
-        "MISSILE_UpdateLightFlicker",
+        "ClientFrameUpdate",
+        "RemoveClientSide",
+        "sUpdateLightFlicker",
         "UnitGetRoom",
         "GetYPos",
         "GetXPos",
@@ -4224,7 +4224,7 @@
       ]
     },
     {
-      "name": "MISSILE_ClientHitExplode",
+      "name": "ClientHitExplode",
       "address": "004d2d70",
       "lines": [
         {
@@ -4234,11 +4234,11 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_ClientHitExplode",
-        "MISSILE_GetOwnerUnit",
+        "ClientHitExplode",
+        "MissileGetOwnerUnit",
         "StatsGetState",
         "UnitGetStatValueUnchecked",
-        "MISSILE_CheckAndDecrementPierce",
+        "sCheckAndDecrementPierce",
         "CheckUnitIfOwner",
         "SetOwner",
         "CanInteractWith",
@@ -4246,25 +4246,25 @@
         "SetState",
         "SetExpireFunc",
         "AttachStatListToUnit",
-        "CUNITEVENT_DispatchCallbacks",
-        "SOUND_PlaySound",
+        "CUnitEventDispatchCallbacks",
+        "SoundPlaySound",
         "GetLevel",
         "GetSkillId",
-        "MakeMissileAtXY",
-        "PARTICLE_GetPosZShifted",
-        "PARTICLE_GetPosYShifted",
-        "PARTICLE_GetPosXShifted",
+        "CreateMissileAtXY",
+        "GetPosZShifted",
+        "GetPosYShifted",
+        "GetPosXShifted",
         "SetPosVectorShifted",
-        "PARTICLE_SetStopped",
-        "PARTICLE_SetStoppedWithFade",
+        "SetStopped",
+        "SetStoppedWithFade",
         "UnitGetModuloFromSeed",
         "GetDirection",
         "SetNewDirection",
-        "UNITSND_GetMissileSound",
-        "SOUND_StopUnitSoundByIndex",
+        "GetMissileSound",
+        "StopUnitSoundByIndex",
         "GetLightMap",
-        "LIGHTMAP_ValidateAndReset",
-        "UNITS_RemoveFromClientHashTable",
+        "CheckAndReset",
+        "RemoveFromClientHashTable",
         "RemoveObjectFromServerObjectTable"
       ],
       "usedTypes": [
@@ -4295,7 +4295,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltDoFn43_FollowOwner",
+      "name": "CltDoFuncFollowOwner",
       "address": "004d3070",
       "lines": [
         {
@@ -4305,11 +4305,11 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltDoFn43_FollowOwner",
-        "MISSILE_GetOwnerUnit",
-        "MISSILE_RemoveClientSide",
+        "CltDoFuncFollowOwner",
+        "MissileGetOwnerUnit",
+        "RemoveClientSide",
         "IsActive",
-        "MISSILE_ClientHitExplode",
+        "ClientHitExplode",
         "MoveUnitToUnitPosition",
         "UpdateFrame"
       ],
@@ -4325,7 +4325,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltDoFn01_BasicMissile",
+      "name": "CltDoFuncBasicMissile",
       "address": "004d30c0",
       "lines": [
         {
@@ -4335,13 +4335,13 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltDoFn01_BasicMissile",
-        "MISSILE_GetOwnerUnit",
-        "GetPlayerUnit_UI",
+        "CltDoFuncBasicMissile",
+        "MissileGetOwnerUnit",
+        "GetPlayerUnitUI",
         "GetCurrentFrame",
         "GetActivateFrame",
         "GetRemainingFrames",
-        "PARTICLE_IsStoppedOrFading",
+        "IsStoppedOrFading",
         "IsAtEndOfFrameCycle",
         "UpdateFrame",
         "SetFrameNonRate",
@@ -4349,7 +4349,7 @@
         "GetStepsOfMissileMovement",
         "AdvanceUnitAlongPath",
         "SetCurrentFrame",
-        "MISSILE_ClientHitExplode",
+        "ClientHitExplode",
         "UnitGetRoom",
         "DrlgRoomIsRoomInTown",
         "GetAnimMode",
@@ -4379,7 +4379,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltDoFn02_GroundSplat",
+      "name": "CltDoFuncGroundSplat",
       "address": "004d33e0",
       "lines": [
         {
@@ -4389,7 +4389,7 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltDoFn02_GroundSplat",
+        "CltDoFuncGroundSplat",
         "IsAtEndOfFrameCycle",
         "SetDeadFlag",
         "SetVelocities",
@@ -4398,8 +4398,8 @@
         "GetScreenY",
         "DrawGetWorldOffsetY",
         "SetCurrentFrame",
-        "MISSILE_CltDoFn01_BasicMissile",
-        "MISSILE_ClientHitExplode"
+        "CltDoFuncBasicMissile",
+        "ClientHitExplode"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -4415,7 +4415,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltDoFn03_TrailOnStep",
+      "name": "CltDoFuncTrailOnStep",
       "address": "004d3460",
       "lines": [
         {
@@ -4425,13 +4425,13 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltDoFn03_TrailOnStep",
+        "CltDoFuncTrailOnStep",
         "Get8FlagsFromDynamicPath",
         "GetLevel",
-        "MISSILE_GetOwnerUnit",
+        "MissileGetOwnerUnit",
         "EvalMissileCalc",
-        "MISSILE_CreateTrailMissile",
-        "MISSILE_CltDoFn01_BasicMissile"
+        "CreateTrailMissile",
+        "CltDoFuncBasicMissile"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -4448,7 +4448,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltDoFn04_PoisonCloud",
+      "name": "CltDoFuncPoisonCloud",
       "address": "004d34e0",
       "lines": [
         {
@@ -4458,9 +4458,9 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltDoFn04_PoisonCloud",
-        "MISSILE_SpawnRandomScatter",
-        "MISSILE_CltDoFn01_BasicMissile"
+        "CltDoFuncPoisonCloud",
+        "SpawnRandomScatter",
+        "CltDoFuncBasicMissile"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -4475,7 +4475,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltDoFn05_FireWall",
+      "name": "CltDoFuncFireWall",
       "address": "004d3540",
       "lines": [
         {
@@ -4485,10 +4485,10 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltDoFn05_FireWall",
-        "MISSILE_RemoveClientSide",
+        "CltDoFuncFireWall",
+        "RemoveClientSide",
         "RandomRandomNumberSelector",
-        "MISSILE_CltDoFn01_BasicMissile",
+        "CltDoFuncBasicMissile",
         "GetCurrentFrame"
       ],
       "usedTypes": [
@@ -4507,7 +4507,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltDoFn06_FireWallMaker",
+      "name": "CltDoFuncFireWallMaker",
       "address": "004d3630",
       "lines": [
         {
@@ -4517,22 +4517,22 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltDoFn06_FireWallMaker",
-        "MISSILE_GetOwnerUnit",
+        "CltDoFuncFireWallMaker",
+        "MissileGetOwnerUnit",
         "Get8FlagsFromDynamicPath",
-        "MISSILE_RemoveClientSide",
+        "RemoveClientSide",
         "GetXPosFromDynamicPathUnit",
         "memset",
         "GetYPosFromDynamicPathUnit",
         "GetSkillId",
         "GetLevel",
         "UnitGetModuloFromSeed",
-        "MakeMissile",
+        "CreateMissile",
         "GetPrecisionX",
         "GetPrecisionY",
         "SetPrecisionX",
         "SetPrecisionY",
-        "MISSILE_CltDoFn01_BasicMissile"
+        "CltDoFuncBasicMissile"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -4551,7 +4551,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltDoFn07_Homing",
+      "name": "CltDoFuncHoming",
       "address": "004d37f0",
       "lines": [
         {
@@ -4561,8 +4561,8 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltDoFn07_Homing",
-        "MISSILE_GetOwnerUnit",
+        "CltDoFuncHoming",
+        "MissileGetOwnerUnit",
         "UnitGetRoom",
         "DrlgRoomIsRoomInTown",
         "GetTargetX",
@@ -4573,8 +4573,8 @@
         "GetRemainingFrames",
         "GetCollisionDistance",
         "CalcPath",
-        "MISSILE_CltDoFn01_BasicMissile",
-        "MISSILE_RemoveClientSide"
+        "CltDoFuncBasicMissile",
+        "RemoveClientSide"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -4592,7 +4592,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltDoFn08_LightningTrail",
+      "name": "CltDoFuncLightningTrail",
       "address": "004d38d0",
       "lines": [
         {
@@ -4602,18 +4602,18 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltDoFn08_LightningTrail",
+        "CltDoFuncLightningTrail",
         "GetRemainingFrames",
         "Get8FlagsFromDynamicPath",
         "memset",
-        "MISSILE_GetOwnerUnit",
+        "MissileGetOwnerUnit",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
         "GetSkillId",
         "GetLevel",
-        "MakeMissile",
-        "MISSILE_CltDoFn01_BasicMissile",
-        "MISSILE_RemoveClientSide"
+        "CreateMissile",
+        "CltDoFuncBasicMissile",
+        "RemoveClientSide"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -4631,7 +4631,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltDoFn09_MeteorCenter",
+      "name": "CltDoFuncMeteorCenter",
       "address": "004d39c0",
       "lines": [
         {
@@ -4641,25 +4641,25 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltDoFn09_MeteorCenter",
+        "CltDoFuncMeteorCenter",
         "GetSkillId",
         "GetLevel",
-        "MISSILE_GetOwnerUnit",
+        "MissileGetOwnerUnit",
         "D2GetSkillCalc",
         "GetRadiusX",
         "GetRemainingFrames",
-        "LIGHTMAP_SetRadius",
+        "SetRadius",
         "memset",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
-        "MakeMissile",
+        "CreateMissile",
         "SetPosVectorShifted",
         "SetOffsetVector",
-        "UNITSND_GetMissileLoopSound",
-        "SOUND_StopUnitSoundByIndex",
-        "SOUND_PlaySound",
-        "MISSILE_CltDoFn01_BasicMissile",
-        "MISSILE_RemoveClientSide"
+        "GetMissileLoopSound",
+        "StopUnitSoundByIndex",
+        "SoundPlaySound",
+        "CltDoFuncBasicMissile",
+        "RemoveClientSide"
       ],
       "usedTypes": [
         "D2LightMapStrc",
@@ -4679,7 +4679,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltDoFn10_MonBlizzCenter",
+      "name": "CltDoFuncMonBlizzCenter",
       "address": "004d3c40",
       "lines": [
         {
@@ -4689,13 +4689,13 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltDoFn10_MonBlizzCenter",
+        "CltDoFuncMonBlizzCenter",
         "RandomRandomNumberSelector",
         "GetLevel",
-        "MISSILE_CreatePeriodicTrail",
-        "MISSILE_SetupFallingZPos",
-        "MISSILE_CltDoFn01_BasicMissile",
-        "MISSILE_RemoveClientSide"
+        "CreatePeriodicTrail",
+        "InitFallingZPos",
+        "CltDoFuncBasicMissile",
+        "RemoveClientSide"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -4713,7 +4713,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltDoFn11_DieAtAnimEnd",
+      "name": "CltDoFuncDieAtAnimEnd",
       "address": "004d3d00",
       "lines": [
         {
@@ -4723,11 +4723,11 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltDoFn11_DieAtAnimEnd",
+        "CltDoFuncDieAtAnimEnd",
         "IsAtEndOfFrameCycle",
         "SetDeadFlag",
         "FreeLightMap",
-        "MISSILE_CltDoFn01_BasicMissile"
+        "CltDoFuncBasicMissile"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -4742,7 +4742,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltDoFn12_ScreenShake",
+      "name": "CltDoFuncScreenShake",
       "address": "004d3d30",
       "lines": [
         {
@@ -4752,11 +4752,11 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltDoFn12_ScreenShake",
+        "CltDoFuncScreenShake",
         "GetRemainingFrames",
         "SetShake",
-        "MISSILE_CltDoFn01_BasicMissile",
-        "MISSILE_RemoveClientSide"
+        "CltDoFuncBasicMissile",
+        "RemoveClientSide"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -4772,7 +4772,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltDoFn67_Unused",
+      "name": "CltDoFuncTimedSubMissiles",
       "address": "004d3e00",
       "lines": [
         {
@@ -4782,16 +4782,16 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltDoFn67_Unused",
+        "CltDoFuncTimedSubMissiles",
         "GetRemainingFrames",
         "GetLevel",
         "GetSkillId",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
-        "MISSILE_GetOwnerUnit",
+        "MissileGetOwnerUnit",
         "CastAttack",
-        "MISSILE_CltDoFn01_BasicMissile",
-        "MISSILE_RemoveClientSide"
+        "CltDoFuncBasicMissile",
+        "RemoveClientSide"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -4808,7 +4808,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltDoFn13_Blizzard",
+      "name": "CltDoFuncBlizzard",
       "address": "004d3f10",
       "lines": [
         {
@@ -4818,16 +4818,16 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltDoFn13_Blizzard",
+        "CltDoFuncBlizzard",
         "RandomRandomNumberSelector",
         "GetSkillId",
-        "MISSILE_GetOwnerUnit",
+        "MissileGetOwnerUnit",
         "GetLevel",
         "D2GetSkillCalc",
-        "MISSILE_CreatePeriodicTrail",
-        "MISSILE_SetupFallingZPos",
-        "MISSILE_CltDoFn01_BasicMissile",
-        "MISSILE_RemoveClientSide"
+        "CreatePeriodicTrail",
+        "InitFallingZPos",
+        "CltDoFuncBasicMissile",
+        "RemoveClientSide"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -4847,7 +4847,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltDoFn14_Unused",
+      "name": "CltDoFuncSteerToTarget",
       "address": "004d4040",
       "lines": [
         {
@@ -4857,8 +4857,8 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltDoFn14_Unused",
-        "MISSILE_GetOwnerUnit",
+        "CltDoFuncSteerToTarget",
+        "MissileGetOwnerUnit",
         "GetConfirmedTargetUnit",
         "GetRemainingFrames",
         "GetCollisionDistance",
@@ -4866,8 +4866,8 @@
         "GetYPosFromDynamicPathUnit",
         "SetSP1",
         "CalcPath",
-        "MISSILE_CltDoFn01_BasicMissile",
-        "MISSILE_RemoveClientSide"
+        "CltDoFuncBasicMissile",
+        "RemoveClientSide"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -4883,7 +4883,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltDoFn15_FingerMageSpider",
+      "name": "CltDoFuncFingerMageSpider",
       "address": "004d4180",
       "lines": [
         {
@@ -4893,10 +4893,10 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltDoFn15_FingerMageSpider",
-        "MISSILE_GetOwnerUnit",
+        "CltDoFuncFingerMageSpider",
+        "MissileGetOwnerUnit",
         "GetTargetX",
-        "MISSILE_RemoveClientSide",
+        "RemoveClientSide",
         "SetTargetX",
         "GetVelocity",
         "GetTargetUnit",
@@ -4911,8 +4911,8 @@
         "GetTotalFrames",
         "GetSkillId",
         "GetLevel",
-        "MakeMissile",
-        "MISSILE_CltDoFn01_BasicMissile"
+        "CreateMissile",
+        "CltDoFuncBasicMissile"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -4929,7 +4929,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltDoFn16_DiabWallMaker",
+      "name": "CltDoFuncDiabWallMaker",
       "address": "004d43a0",
       "lines": [
         {
@@ -4939,8 +4939,8 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltDoFn16_DiabWallMaker",
-        "MISSILE_GetOwnerUnit",
+        "CltDoFuncDiabWallMaker",
+        "MissileGetOwnerUnit",
         "Get8FlagsFromDynamicPath",
         "memset",
         "UnitGetModuloFromSeed",
@@ -4948,9 +4948,9 @@
         "GetYPosFromDynamicPathUnit",
         "GetSkillId",
         "GetLevel",
-        "MakeMissile",
-        "MISSILE_CltDoFn01_BasicMissile",
-        "MISSILE_RemoveClientSide"
+        "CreateMissile",
+        "CltDoFuncBasicMissile",
+        "RemoveClientSide"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -4967,7 +4967,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltDoFn17_CurseCenter",
+      "name": "CltDoFuncCurseCenter",
       "address": "004d44b0",
       "lines": [
         {
@@ -4977,15 +4977,15 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltDoFn17_CurseCenter",
+        "CltDoFuncCurseCenter",
         "GetStreamMissile",
         "GetStreamRange",
         "GetRemainingFrames",
         "GetLevel",
         "GetSkillId",
-        "MISSILE_CreatePatternAtUnitPos",
-        "MISSILE_CltDoFn01_BasicMissile",
-        "MISSILE_RemoveClientSide"
+        "CreatePatternAtUnitPos",
+        "CltDoFuncBasicMissile",
+        "RemoveClientSide"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -5004,7 +5004,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltDoFn18_BoneSpear",
+      "name": "CltDoFuncBoneSpear",
       "address": "004d4590",
       "lines": [
         {
@@ -5014,25 +5014,25 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltDoFn18_BoneSpear",
+        "CltDoFuncBoneSpear",
         "GetRemainingFrames",
         "Get8FlagsFromDynamicPath",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
         "memset",
-        "MISSILE_GetOwnerUnit",
+        "MissileGetOwnerUnit",
         "GetSkillId",
         "GetLevel",
-        "MakeMissile",
+        "CreateMissile",
         "GetDirection",
         "SetDirectionAndNewDirection",
         "GetPrecisionX",
         "SetPrecisionX",
         "GetPrecisionY",
         "SetPrecisionY",
-        "PARTICLE_GetPosZShifted",
+        "GetPosZShifted",
         "SetPosVectorShifted",
-        "MISSILE_CltDoFn01_BasicMissile"
+        "CltDoFuncBasicMissile"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -5051,7 +5051,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltDoFn19_FrozenOrb",
+      "name": "CltDoFuncFrozenOrb",
       "address": "004d46d0",
       "lines": [
         {
@@ -5061,17 +5061,17 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltDoFn19_FrozenOrb",
-        "MISSILE_GetOwnerUnit",
+        "CltDoFuncFrozenOrb",
+        "MissileGetOwnerUnit",
         "GetRemainingFrames",
         "memset",
         "GetSkillId",
         "GetLevel",
         "GetTargetX",
         "SetTargetX",
-        "MakeMissile",
-        "MISSILE_CltDoFn01_BasicMissile",
-        "MISSILE_RemoveClientSide"
+        "CreateMissile",
+        "CltDoFuncBasicMissile",
+        "RemoveClientSide"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -5089,7 +5089,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltDoFn20_FrozenOrbNova",
+      "name": "CltDoFuncFrozenOrbNova",
       "address": "004d47f0",
       "lines": [
         {
@@ -5099,7 +5099,7 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltDoFn20_FrozenOrbNova",
+        "CltDoFuncFrozenOrbNova",
         "GetRemainingFrames",
         "GetTargetX",
         "GetTargetY",
@@ -5109,8 +5109,8 @@
         "CalcPath",
         "SetTargetX",
         "SetTargetY",
-        "MISSILE_CltDoFn01_BasicMissile",
-        "MISSILE_RemoveClientSide"
+        "CltDoFuncBasicMissile",
+        "RemoveClientSide"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -5126,7 +5126,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltDoFn21_BrDeathControl",
+      "name": "CltDoFuncBrDeathControl",
       "address": "004d48b0",
       "lines": [
         {
@@ -5136,19 +5136,19 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltDoFn21_BrDeathControl",
-        "MISSILE_GetOwnerUnit",
+        "CltDoFuncBrDeathControl",
+        "MissileGetOwnerUnit",
         "GetTargetX",
         "memset",
         "GetSkillId",
         "GetLevel",
         "UnitGetModuloFromSeed",
-        "MakeMissile",
+        "CreateMissile",
         "SetTargetX",
         "SetTargetY",
-        "MISSILE_GetSpeedByRemainingFrames",
-        "MISSILE_CltDoFn01_BasicMissile",
-        "MISSILE_RemoveClientSide"
+        "sGetSpeedByRemainingFrames",
+        "CltDoFuncBasicMissile",
+        "RemoveClientSide"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -5166,7 +5166,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltDoFn22_BrDeathLightningBolt",
+      "name": "CltDoFuncBrDeathLightningBolt",
       "address": "004d49f0",
       "lines": [
         {
@@ -5176,14 +5176,14 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltDoFn22_BrDeathLightningBolt",
-        "MISSILE_GetOwnerUnit",
+        "CltDoFuncBrDeathLightningBolt",
+        "MissileGetOwnerUnit",
         "Get8FlagsFromDynamicPath",
         "memset",
         "GetSkillId",
         "GetLevel",
-        "MakeMissile",
-        "PARTICLE_GetPosZShifted",
+        "CreateMissile",
+        "GetPosZShifted",
         "SetPosVectorShifted",
         "GetRemainingFrames",
         "GetTargetX",
@@ -5194,8 +5194,8 @@
         "CalcPath",
         "SetTargetX",
         "SetTargetY",
-        "MISSILE_CltDoFn01_BasicMissile",
-        "MISSILE_RemoveClientSide"
+        "CltDoFuncBasicMissile",
+        "RemoveClientSide"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -5213,7 +5213,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltDoFn23_DenOfEvilLight",
+      "name": "CltDoFuncDenOfEvilLight",
       "address": "004d4b80",
       "lines": [
         {
@@ -5223,10 +5223,10 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltDoFn23_DenOfEvilLight",
+        "CltDoFuncDenOfEvilLight",
         "GetCurrentFrame",
         "SetCurrentFrame",
-        "MISSILE_CltDoFn01_BasicMissile"
+        "CltDoFuncBasicMissile"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -5241,7 +5241,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltDoFn24_CairnStones",
+      "name": "CltDoFuncCairnStones",
       "address": "004d4bb0",
       "lines": [
         {
@@ -5251,11 +5251,11 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltDoFn24_CairnStones",
+        "CltDoFuncCairnStones",
         "GetCurrentFrame",
-        "MISSILE_GetOwnerUnit",
-        "MISSILE_CreatePeriodicTrail",
-        "MISSILE_SetupDescentAnim",
+        "MissileGetOwnerUnit",
+        "CreatePeriodicTrail",
+        "InitDescentAnim",
         "UnitGetRoom",
         "GetLevel",
         "GetSkillId",
@@ -5263,13 +5263,13 @@
         "GetXPosFromDynamicPathUnit",
         "CastAttack",
         "GetTargetX",
-        "UNITS_FindClientSideUnit",
+        "UnitGetFromId",
         "SetTargetX",
         "memset",
-        "MakeMissile",
+        "CreateMissile",
         "UnitGetModuloFromSeed",
-        "MISSILE_CltDoFn01_BasicMissile",
-        "MISSILE_RemoveClientSide"
+        "CltDoFuncBasicMissile",
+        "RemoveClientSide"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -5289,7 +5289,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltDoFn25_Mist",
+      "name": "CltDoFuncMist",
       "address": "004d4dc0",
       "lines": [
         {
@@ -5299,18 +5299,18 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltDoFn25_Mist",
+        "CltDoFuncMist",
         "GetRemainingFrames",
         "RandomRandomNumberSelector",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
         "memset",
-        "MISSILE_GetOwnerUnit",
+        "MissileGetOwnerUnit",
         "GetSkillId",
         "GetLevel",
-        "MakeMissile",
-        "MISSILE_CltDoFn01_BasicMissile",
-        "MISSILE_RemoveClientSide"
+        "CreateMissile",
+        "CltDoFuncBasicMissile",
+        "RemoveClientSide"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -5329,7 +5329,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltDoFn26_MephistoDeathControl",
+      "name": "CltDoFuncMephistoDeathControl",
       "address": "004d4f20",
       "lines": [
         {
@@ -5339,19 +5339,19 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltDoFn26_MephistoDeathControl",
-        "MISSILE_GetOwnerUnit",
-        "MISSILE_CltDoFn01_BasicMissile",
+        "CltDoFuncMephistoDeathControl",
+        "MissileGetOwnerUnit",
+        "CltDoFuncBasicMissile",
         "GetTargetX",
-        "MISSILE_CreateRandomOffset",
+        "sCreateRandomOffset",
         "SetTargetX",
         "GetTargetY",
         "memset",
         "GetSkillId",
         "UnitGetModuloFromSeed",
-        "MakeMissile",
+        "CreateMissile",
         "SetTargetY",
-        "MISSILE_RemoveClientSide"
+        "RemoveClientSide"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -5369,7 +5369,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltDoFn27_BossFireWallMaker",
+      "name": "CltDoFuncBossFireWallMaker",
       "address": "004d5090",
       "lines": [
         {
@@ -5379,14 +5379,14 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltDoFn27_BossFireWallMaker",
-        "MISSILE_RemoveClientSide",
-        "MISSILE_GetOwnerUnit",
+        "CltDoFuncBossFireWallMaker",
+        "RemoveClientSide",
+        "MissileGetOwnerUnit",
         "Get8FlagsFromDynamicPath",
         "memset",
         "GetSkillId",
         "GetLevel",
-        "MakeMissile",
+        "CreateMissile",
         "GetRemainingFrames",
         "GetTargetX",
         "GetTargetY",
@@ -5396,7 +5396,7 @@
         "CalcPath",
         "SetTargetX",
         "SetTargetY",
-        "MISSILE_CltDoFn01_BasicMissile"
+        "CltDoFuncBasicMissile"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -5415,7 +5415,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltDoFn28_MephistoDoNotDraw",
+      "name": "CltDoFuncMephistoDoNotDraw",
       "address": "004d5200",
       "lines": [
         {
@@ -5425,17 +5425,17 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltDoFn28_MephistoDoNotDraw",
-        "MISSILE_GetOwnerUnit",
+        "CltDoFuncMephistoDoNotDraw",
+        "MissileGetOwnerUnit",
         "GetRemainingFrames",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
         "memset",
         "GetSkillId",
         "GetLevel",
-        "MakeMissile",
-        "MISSILE_CltDoFn01_BasicMissile",
-        "MISSILE_RemoveClientSide"
+        "CreateMissile",
+        "CltDoFuncBasicMissile",
+        "RemoveClientSide"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -5452,7 +5452,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltDoFn29_AndyControl",
+      "name": "CltDoFuncAndyControl",
       "address": "004d5310",
       "lines": [
         {
@@ -5462,16 +5462,16 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltDoFn29_AndyControl",
-        "MISSILE_GetOwnerUnit",
-        "MISSILE_CltDoFn01_BasicMissile",
+        "CltDoFuncAndyControl",
+        "MissileGetOwnerUnit",
+        "CltDoFuncBasicMissile",
         "GetRemainingFrames",
-        "MISSILE_GetPoisonNovaRadius",
-        "MISSILE_CreateSubWithSound",
-        "MISSILE_CreateRandomOffset",
+        "sGetPoisonNovaRadius",
+        "CreateSubWithSound",
+        "sCreateRandomOffset",
         "SetShake",
-        "MISSILE_CreatePeriodicAreaSub",
-        "MISSILE_RemoveClientSide"
+        "CreatePeriodicAreaSub",
+        "RemoveClientSide"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -5488,7 +5488,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltDoFn30_TowerChestSpawner",
+      "name": "CltDoFuncTowerChestSpawner",
       "address": "004d5470",
       "lines": [
         {
@@ -5498,20 +5498,20 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltDoFn30_TowerChestSpawner",
+        "CltDoFuncTowerChestSpawner",
         "GetRemainingFrames",
         "SetTargetY",
         "GetTargetY",
         "RandomRandomNumberSelector",
         "memset",
-        "MISSILE_GetOwnerUnit",
+        "MissileGetOwnerUnit",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
         "GetSkillId",
         "GetLevel",
-        "MakeMissile",
-        "MISSILE_CltDoFn01_BasicMissile",
-        "MISSILE_RemoveClientSide"
+        "CreateMissile",
+        "CltDoFuncBasicMissile",
+        "RemoveClientSide"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -5529,7 +5529,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltDoFn44_Distraction",
+      "name": "CltDoFuncDistraction",
       "address": "004d55c0",
       "lines": [
         {
@@ -5539,16 +5539,16 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltDoFn44_Distraction",
-        "UNITS_RemoveFromClientHashTable",
-        "MISSILE_GetOwnerUnit",
+        "CltDoFuncDistraction",
+        "RemoveFromClientHashTable",
+        "MissileGetOwnerUnit",
         "GetCurrentSkill",
         "GetSkillId",
         "Get8FlagsFromDynamicPath",
         "GetLevel",
-        "MakeMissileAtXY",
+        "CreateMissileAtXY",
         "MoveUnitToUnitPosition",
-        "MISSILE_CltDoFn01_BasicMissile"
+        "CltDoFuncBasicMissile"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -5567,7 +5567,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltDoFn45_DistractionFog",
+      "name": "CltDoFuncDistractionFog",
       "address": "004d56b0",
       "lines": [
         {
@@ -5577,10 +5577,10 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltDoFn45_DistractionFog",
-        "MISSILE_SpawnRandomScatter",
-        "MISSILE_CltDoFn01_BasicMissile",
-        "MISSILE_RemoveClientSide"
+        "CltDoFuncDistractionFog",
+        "SpawnRandomScatter",
+        "CltDoFuncBasicMissile",
+        "RemoveClientSide"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -5595,7 +5595,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltDoFn46_LightningTrailingJavelin",
+      "name": "CltDoFuncLightningTrailingJavelin",
       "address": "004d5710",
       "lines": [
         {
@@ -5605,8 +5605,8 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltDoFn46_LightningTrailingJavelin",
-        "UNITS_RemoveFromClientHashTable",
+        "CltDoFuncLightningTrailingJavelin",
+        "RemoveFromClientHashTable",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
         "GetRemainingFrames",
@@ -5616,13 +5616,13 @@
         "SetTargetY",
         "Get8FlagsFromDynamicPath",
         "memset",
-        "MISSILE_GetOwnerUnit",
+        "MissileGetOwnerUnit",
         "GetSkillId",
         "GetLevel",
         "GetTargetX",
         "GetTargetY",
-        "MakeMissile",
-        "MISSILE_CltDoFn01_BasicMissile"
+        "CreateMissile",
+        "CltDoFuncBasicMissile"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -5640,7 +5640,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltDoFn68_SucFireball",
+      "name": "CltDoFuncSucFireball",
       "address": "004d5880",
       "lines": [
         {
@@ -5650,17 +5650,17 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltDoFn68_SucFireball",
+        "CltDoFuncSucFireball",
         "Get8FlagsFromDynamicPath",
         "memset",
-        "MISSILE_GetOwnerUnit",
+        "MissileGetOwnerUnit",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
         "GetSkillId",
         "GetLevel",
-        "MakeMissile",
-        "MISSILE_CltDoFn01_BasicMissile",
-        "MISSILE_RemoveClientSide"
+        "CreateMissile",
+        "CltDoFuncBasicMissile",
+        "RemoveClientSide"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -5677,7 +5677,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltDoFn47_MoltenBoulder",
+      "name": "CltDoFuncMoltenBoulder",
       "address": "004d5950",
       "lines": [
         {
@@ -5687,13 +5687,13 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltDoFn47_MoltenBoulder",
+        "CltDoFuncMoltenBoulder",
         "GetTargetX",
-        "PARTICLE_GetBounceCount",
-        "SOUND_PlaySound",
+        "GetBounceCount",
+        "SoundPlaySound",
         "SetTargetX",
-        "MISSILE_CltDoFn06_FireWallMaker",
-        "MISSILE_RemoveClientSide"
+        "CltDoFuncFireWallMaker",
+        "RemoveClientSide"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -5709,7 +5709,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltDoFn48_EruptionCenter",
+      "name": "CltDoFuncEruptionCenter",
       "address": "004d59e0",
       "lines": [
         {
@@ -5719,8 +5719,8 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltDoFn48_EruptionCenter",
-        "MISSILE_GetOwnerUnit",
+        "CltDoFuncEruptionCenter",
+        "MissileGetOwnerUnit",
         "UnitGetRoom",
         "GetSkillId",
         "SkillsGetLine",
@@ -5733,10 +5733,10 @@
         "GetYPosFromDynamicPathUnit",
         "CheckCollisionBlockPlayerMissile",
         "memset",
-        "MakeMissile",
+        "CreateMissile",
         "SetDeadFlag",
-        "MISSILE_CltDoFn01_BasicMissile",
-        "MISSILE_RemoveClientSide"
+        "CltDoFuncBasicMissile",
+        "RemoveClientSide"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -5758,7 +5758,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltDoFn49_Vines",
+      "name": "CltDoFuncVines",
       "address": "004d5ba0",
       "lines": [
         {
@@ -5768,11 +5768,11 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltDoFn49_Vines",
+        "CltDoFuncVines",
         "GetRemainingFrames",
-        "MISSILE_CreateDirectionalSub",
-        "MISSILE_CltDoFn01_BasicMissile",
-        "MISSILE_RemoveClientSide"
+        "CreateDirectionalSub",
+        "CltDoFuncBasicMissile",
+        "RemoveClientSide"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -5788,7 +5788,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltDoFn50_Volcano",
+      "name": "CltDoFuncVolcano",
       "address": "004d5c10",
       "lines": [
         {
@@ -5798,10 +5798,10 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltDoFn50_Volcano",
+        "CltDoFuncVolcano",
         "GetSkillId",
         "GetLevel",
-        "MISSILE_GetOwnerUnit",
+        "MissileGetOwnerUnit",
         "D2GetSkillCalc",
         "GetRemainingFrames",
         "GetTargetX",
@@ -5811,9 +5811,9 @@
         "GetYPosFromDynamicPathUnit",
         "GetSeedSeedLow2",
         "SetTargetX",
-        "MISSILE_CreateFromUnitWithOffset",
-        "MISSILE_CltDoFn01_BasicMissile",
-        "MISSILE_RemoveClientSide"
+        "CreateFromUnitWithOffset",
+        "CltDoFuncBasicMissile",
+        "RemoveClientSide"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -5833,7 +5833,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltDoFn51_RecyclerDelay",
+      "name": "CltDoFuncRecyclerDelay",
       "address": "004d5dd0",
       "lines": [
         {
@@ -5843,19 +5843,19 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltDoFn51_RecyclerDelay",
+        "CltDoFuncRecyclerDelay",
         "GetRemainingFrames",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
         "memset",
-        "MISSILE_GetOwnerUnit",
+        "MissileGetOwnerUnit",
         "GetSkillId",
         "GetLevel",
-        "MakeMissile",
+        "CreateMissile",
         "UnitGetModuloFromSeed",
-        "SOUND_PlaySound",
-        "MISSILE_CltDoFn01_BasicMissile",
-        "MISSILE_RemoveClientSide"
+        "SoundPlaySound",
+        "CltDoFuncBasicMissile",
+        "RemoveClientSide"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -5873,7 +5873,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltDoFn52_WakeMaker",
+      "name": "CltDoFuncWakeMaker",
       "address": "004d5f80",
       "lines": [
         {
@@ -5883,17 +5883,17 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltDoFn52_WakeMaker",
-        "MISSILE_GetOwnerUnit",
+        "CltDoFuncWakeMaker",
+        "MissileGetOwnerUnit",
         "Get8FlagsFromDynamicPath",
         "GetTargetX",
         "GetTargetY",
         "memset",
         "GetSkillId",
         "GetLevel",
-        "MakeMissile",
-        "MISSILE_CltDoFn01_BasicMissile",
-        "MISSILE_RemoveClientSide"
+        "CreateMissile",
+        "CltDoFuncBasicMissile",
+        "RemoveClientSide"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -5911,7 +5911,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltDoFn53_TigerFury",
+      "name": "CltDoFuncTigerFury",
       "address": "004d6080",
       "lines": [
         {
@@ -5921,15 +5921,15 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltDoFn53_TigerFury",
+        "CltDoFuncTigerFury",
         "Get8FlagsFromDynamicPath",
         "memset",
-        "MISSILE_GetOwnerUnit",
+        "MissileGetOwnerUnit",
         "GetSkillId",
         "GetLevel",
-        "MakeMissile",
-        "MISSILE_CltDoFn07_Homing",
-        "MISSILE_RemoveClientSide"
+        "CreateMissile",
+        "CltDoFuncHoming",
+        "RemoveClientSide"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -5946,7 +5946,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltDoFn56_BaalTauntControl",
+      "name": "CltDoFuncBaalTauntControl",
       "address": "004d6130",
       "lines": [
         {
@@ -5956,18 +5956,18 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltDoFn56_BaalTauntControl",
+        "CltDoFuncBaalTauntControl",
         "GetRemainingFrames",
-        "MISSILE_ClientHitExplode",
+        "ClientHitExplode",
         "GetXPos",
         "InitSeedParam666",
         "memset",
-        "MISSILE_GetOwnerUnit",
+        "MissileGetOwnerUnit",
         "GetSkillId",
         "GetLevel",
-        "MakeMissile",
-        "MISSILE_CltDoFn01_BasicMissile",
-        "MISSILE_RemoveClientSide"
+        "CreateMissile",
+        "CltDoFuncBasicMissile",
+        "RemoveClientSide"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -5987,7 +5987,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltDoFn57_BladeShield",
+      "name": "CltDoFuncBladeShield",
       "address": "004d62b0",
       "lines": [
         {
@@ -5997,10 +5997,10 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltDoFn57_BladeShield",
-        "MISSILE_GetOwnerUnit",
-        "MISSILE_RemoveClientSide",
-        "MISSILE_CltDoFn43_FollowOwner",
+        "CltDoFuncBladeShield",
+        "MissileGetOwnerUnit",
+        "RemoveClientSide",
+        "CltDoFuncFollowOwner",
         "GetCooordinates",
         "GetTargetY",
         "GetTargetX",
@@ -6008,10 +6008,10 @@
         "memset",
         "GetSkillId",
         "GetLevel",
-        "MakeMissile",
+        "CreateMissile",
         "SetPathType",
         "CalcPath",
-        "MISSILE_CltDoFn01_BasicMissile"
+        "CltDoFuncBasicMissile"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -6028,7 +6028,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltDoFn58_RoyalStrikeChaosIce",
+      "name": "CltDoFuncRoyalStrikeChaosIce",
       "address": "004d63e0",
       "lines": [
         {
@@ -6038,10 +6038,10 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltDoFn58_RoyalStrikeChaosIce",
-        "MISSILE_RemoveClientSide",
+        "CltDoFuncRoyalStrikeChaosIce",
+        "RemoveClientSide",
         "GetRemainingFrames",
-        "MISSILE_CltDoFn01_BasicMissile",
+        "CltDoFuncBasicMissile",
         "GetTargetX",
         "InitSeedParam666",
         "GetTargetY",
@@ -6068,7 +6068,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltDoFn37_DiabloAppears",
+      "name": "CltDoFuncDiabloAppears",
       "address": "004d6540",
       "lines": [
         {
@@ -6078,11 +6078,11 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltDoFn37_DiabloAppears",
+        "CltDoFuncDiabloAppears",
         "GetCurrentFrame",
         "SetShake",
-        "MISSILE_CltDoFn01_BasicMissile",
-        "SOUND_PlaySound"
+        "CltDoFuncBasicMissile",
+        "SoundPlaySound"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -6097,7 +6097,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltDoFn41_HfSpirit",
+      "name": "CltDoFuncHfSpirit",
       "address": "004d6590",
       "lines": [
         {
@@ -6107,11 +6107,11 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltDoFn41_HfSpirit",
+        "CltDoFuncHfSpirit",
         "GetRemainingFrames",
-        "PARTICLE_SetVelocityOffset",
+        "SetVelocityOffset",
         "SetAnimationSpeed",
-        "MISSILE_CltDoFn01_BasicMissile"
+        "CltDoFuncBasicMissile"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -6126,7 +6126,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltDoFn40_HfFragment3",
+      "name": "CltDoFuncHfFragment3",
       "address": "004d65e0",
       "lines": [
         {
@@ -6136,12 +6136,12 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltDoFn40_HfFragment3",
-        "MISSILE_GetOwnerUnit",
-        "MISSILE_CltDoFn01_BasicMissile",
+        "CltDoFuncHfFragment3",
+        "MissileGetOwnerUnit",
+        "CltDoFuncBasicMissile",
         "GetTargetY",
         "GetTargetX",
-        "MISSILE_CreateTowardObject",
+        "CreateTowardObject",
         "SetTargetY"
       ],
       "usedTypes": [
@@ -6157,7 +6157,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltDoFn39_HfFragment",
+      "name": "CltDoFuncHfFragment",
       "address": "004d6660",
       "lines": [
         {
@@ -6167,9 +6167,9 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltDoFn39_HfFragment",
-        "MISSILE_GetOwnerUnit",
-        "MISSILE_CltDoFn01_BasicMissile"
+        "CltDoFuncHfFragment",
+        "MissileGetOwnerUnit",
+        "CltDoFuncBasicMissile"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -6183,7 +6183,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltDoFn38_HfControl",
+      "name": "CltDoFuncHfControl",
       "address": "004d6680",
       "lines": [
         {
@@ -6193,12 +6193,12 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltDoFn38_HfControl",
+        "CltDoFuncHfControl",
         "GetTargetX",
         "GetRemainingFrames",
-        "UNITS_FindClientSideUnit",
-        "MISSILE_CltDoFn01_BasicMissile",
-        "MISSILE_CreateCircularRing",
+        "UnitGetFromId",
+        "CltDoFuncBasicMissile",
+        "sCreateCircularRing",
         "SetShake"
       ],
       "usedTypes": [
@@ -6214,7 +6214,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltDoFn42_IzualControl",
+      "name": "CltDoFuncIzualControl",
       "address": "004d66e0",
       "lines": [
         {
@@ -6224,21 +6224,21 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CreateRandomOffsetHit",
-        "MISSILE_CltDoFn42_IzualControl",
+        "sCreateRandomOffsetHit",
+        "CltDoFuncIzualControl",
         "GetCurrentFrame",
-        "MISSILE_GetOwnerUnit",
+        "MissileGetOwnerUnit",
         "UnitGetModuloFromSeed",
         "GetXPosFromDynamicPathUnit",
         "memset",
         "GetYPosFromDynamicPathUnit",
         "GetSkillId",
         "GetLevel",
-        "MakeMissile",
-        "PARTICLE_SetVelocityOffset",
-        "PARTICLE_InitProjectile",
-        "PARTICLE_ClearLifetimeFlag",
-        "MISSILE_CltDoFn01_BasicMissile"
+        "CreateMissile",
+        "SetVelocityOffset",
+        "InitProjectile",
+        "ClearLifetimeFlag",
+        "CltDoFuncBasicMissile"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -6256,7 +6256,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltDoFn31_HoradricStaff",
+      "name": "CltDoFuncHoradricStaff",
       "address": "004d6820",
       "lines": [
         {
@@ -6266,16 +6266,16 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltDoFn31_HoradricStaff",
+        "CltDoFuncHoradricStaff",
         "GetCurrentFrame",
-        "MISSILE_GetOwnerUnit",
+        "MissileGetOwnerUnit",
         "SetShake",
         "GetYPos",
         "GetXPos",
         "GetLevel",
         "GetSkillId",
         "memset",
-        "MakeMissile",
+        "CreateMissile",
         "SetDirectionAndNewDirection",
         "SetTotalFrames",
         "SetCurrentFrame",
@@ -6283,7 +6283,7 @@
         "SetOffsetVector",
         "SetUnsetFlags0x40",
         "SetAnimationSpeed",
-        "MISSILE_CltDoFn01_BasicMissile"
+        "CltDoFuncBasicMissile"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -6305,7 +6305,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltDoFn32_RadamentDeath",
+      "name": "CltDoFuncRadamentDeath",
       "address": "004d6c00",
       "lines": [
         {
@@ -6315,18 +6315,18 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltDoFn32_RadamentDeath",
+        "CltDoFuncRadamentDeath",
         "GetCurrentFrame",
-        "MISSILE_GetOwnerUnit",
+        "MissileGetOwnerUnit",
         "GetYPos",
         "GetXPos",
         "GetLevel",
         "GetSkillId",
         "memset",
-        "MakeMissile",
+        "CreateMissile",
         "SetTargetX",
         "SetTargetY",
-        "MISSILE_CltDoFn01_BasicMissile"
+        "CltDoFuncBasicMissile"
       ],
       "usedTypes": [
         "D2SkillArgStrc",
@@ -6345,7 +6345,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltDoFn33_TaintedSunControl",
+      "name": "CltDoFuncTaintedSunControl",
       "address": "004d6d40",
       "lines": [
         {
@@ -6355,22 +6355,22 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltDoFn33_TaintedSunControl",
+        "CltDoFuncTaintedSunControl",
         "GetCurrentFrame",
         "GetXPos",
         "GetYPos",
         "memset",
-        "MISSILE_GetOwnerUnit",
+        "MissileGetOwnerUnit",
         "GetSkillId",
         "GetLevel",
-        "MakeMissile",
+        "CreateMissile",
         "GetGUID",
         "SetTargetX",
         "GetTargetY",
-        "UNITS_FindClientSideUnit",
-        "GFX_AddOverlayToUnit",
+        "UnitGetFromId",
+        "AddOverlayToUnit",
         "AllocLightMap",
-        "MISSILE_CltDoFn01_BasicMissile"
+        "CltDoFuncBasicMissile"
       ],
       "usedTypes": [
         "D2LightMapStrc",
@@ -6389,7 +6389,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltDoFn34_TaintedSunBall",
+      "name": "CltDoFuncTaintedSunBall",
       "address": "004d6fa0",
       "lines": [
         {
@@ -6399,14 +6399,14 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltDoFn34_TaintedSunBall",
+        "CltDoFuncTaintedSunBall",
         "GetTargetY",
-        "MISSILE_CltDoFn01_BasicMissile",
+        "CltDoFuncBasicMissile",
         "GetTargetX",
-        "UNITS_FindServerSideUnit",
+        "FindServerSideUnit",
         "GetCollisionDistance",
         "SetTargetY",
-        "PARTICLE_SetStoppedWithFade",
+        "SetStoppedWithFade",
         "SetOffsetVector",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
@@ -6414,8 +6414,8 @@
         "SetVelocities",
         "CalcPath",
         "UnitGetModuloFromSeed",
-        "PARTICLE_SetBoundsOffset",
-        "PARTICLE_SetReverseDirection"
+        "SetBoundsOffset",
+        "SetReverseDirection"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -6434,7 +6434,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltDoFn35_QueenDeathCenter",
+      "name": "CltDoFuncQueenDeathCenter",
       "address": "004d72c0",
       "lines": [
         {
@@ -6444,16 +6444,16 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltDoFn35_QueenDeathCenter",
+        "CltDoFuncQueenDeathCenter",
         "GetCurrentFrame",
         "memset",
-        "MISSILE_GetOwnerUnit",
+        "MissileGetOwnerUnit",
         "GetSkillId",
         "GetLevel",
         "GetXPos",
         "GetYPos",
-        "MakeMissile",
-        "MISSILE_CltDoFn01_BasicMissile"
+        "CreateMissile",
+        "CltDoFuncBasicMissile"
       ],
       "usedTypes": [
         "D2SkillArgStrc",
@@ -6470,7 +6470,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltDoFn36_DurielDeathControl",
+      "name": "CltDoFuncDurielDeathControl",
       "address": "004d7400",
       "lines": [
         {
@@ -6480,22 +6480,22 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltDoFn36_DurielDeathControl",
+        "CltDoFuncDurielDeathControl",
         "GetCurrentFrame",
         "SetShake",
         "GetXPos",
         "GetYPos",
         "memset",
-        "MISSILE_GetOwnerUnit",
+        "MissileGetOwnerUnit",
         "GetSkillId",
         "GetLevel",
-        "MakeMissile",
+        "CreateMissile",
         "SetPosVectorShifted",
         "SetOffsetVector",
         "SetTotalFrames",
         "SetCurrentFrame",
         "SetAnimSpeed",
-        "MISSILE_CltDoFn01_BasicMissile"
+        "CltDoFuncBasicMissile"
       ],
       "usedTypes": [
         "D2SkillArgStrc",
@@ -6514,7 +6514,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltDoFn61_OverseerControl",
+      "name": "CltDoFuncOverseerControl",
       "address": "004d7690",
       "lines": [
         {
@@ -6524,13 +6524,13 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltDoFn61_OverseerControl",
-        "MISSILE_GetOwnerUnit",
+        "CltDoFuncOverseerControl",
+        "MissileGetOwnerUnit",
         "GetTargetX",
-        "MISSILE_CltDoFn01_BasicMissile",
-        "MISSILE_CreateAtMonsterFacing",
+        "CltDoFuncBasicMissile",
+        "sCreateAtMonsterFacing",
         "GetRemainingFrames",
-        "MISSILE_GetSpeedTier",
+        "sGetSpeedTier",
         "SetTargetX"
       ],
       "usedTypes": [
@@ -6547,7 +6547,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltDoFn62_NehlithakControl",
+      "name": "CltDoFuncNehlithakControl",
       "address": "004d7710",
       "lines": [
         {
@@ -6557,17 +6557,17 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltDoFn62_NehlithakControl",
-        "MISSILE_GetOwnerUnit",
+        "CltDoFuncNehlithakControl",
+        "MissileGetOwnerUnit",
         "GetRemainingFrames",
-        "MISSILE_CreateRandomCardinal",
-        "MISSILE_CreateBaalLightningBolt",
+        "sCreateRandomCardinal",
+        "sCreateBaalLightningBolt",
         "GetYPos",
         "GetXPos",
         "GetLevel",
         "GetSkillId",
         "CastAttack",
-        "MISSILE_CltDoFn01_BasicMissile"
+        "CltDoFuncBasicMissile"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -6584,7 +6584,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltDoFn63_NehlithakOrbit",
+      "name": "CltDoFuncNehlithakOrbit",
       "address": "004d7880",
       "lines": [
         {
@@ -6594,14 +6594,14 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltDoFn63_NehlithakOrbit",
+        "CltDoFuncNehlithakOrbit",
         "GetXPos",
         "GetYPos",
         "GetTargetX",
         "GetTargetY",
         "SetSP1",
         "CalcPath",
-        "MISSILE_CltDoFn01_BasicMissile"
+        "CltDoFuncBasicMissile"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -6618,7 +6618,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltDoFn64_BaalFxControl",
+      "name": "CltDoFuncBaalFxControl",
       "address": "004d7930",
       "lines": [
         {
@@ -6628,14 +6628,14 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltDoFn64_BaalFxControl",
-        "MISSILE_GetOwnerUnit",
-        "MISSILE_CltDoFn01_BasicMissile",
+        "CltDoFuncBaalFxControl",
+        "MissileGetOwnerUnit",
+        "CltDoFuncBasicMissile",
         "GetCurrentFrame",
         "memset",
         "GetSkillId",
         "GetLevel",
-        "MakeMissile",
+        "CreateMissile",
         "SetTargetX",
         "GetYPos",
         "GetXPos",
@@ -6643,7 +6643,7 @@
         "GetTargetY",
         "UnitGetRoom",
         "FindUnitInNeighboredRooms",
-        "MISSILE_CreateDebrisWithCollision"
+        "sCreateDebrisWithCollision"
       ],
       "usedTypes": [
         "D2BaalFxSpiritSpawnStrc",
@@ -6666,7 +6666,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltDoFn65_BaalFxSpirit",
+      "name": "CltDoFuncBaalFxSpirit",
       "address": "004d7e00",
       "lines": [
         {
@@ -6676,14 +6676,14 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltDoFn65_BaalFxSpirit",
+        "CltDoFuncBaalFxSpirit",
         "GetTargetY",
-        "MISSILE_CltDoFn01_BasicMissile",
+        "CltDoFuncBasicMissile",
         "GetTargetX",
-        "UNITS_FindServerSideUnit",
+        "FindServerSideUnit",
         "UnitGetModuloFromSeed",
         "SetTargetY",
-        "PARTICLE_SetStoppedWithFade",
+        "SetStoppedWithFade",
         "SetVelocities",
         "SetOffsetVector",
         "GetXPosFromDynamicPathUnit",
@@ -6707,7 +6707,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltDoFn59_WorldStoneChip",
+      "name": "CltDoFuncWorldStoneChip",
       "address": "004d7fc0",
       "lines": [
         {
@@ -6717,12 +6717,12 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltDoFn59_WorldStoneChip",
+        "CltDoFuncWorldStoneChip",
         "GetTargetX",
         "GetTargetY",
-        "PARTICLE_GetPosZShifted",
-        "MISSILE_CltDoFn01_BasicMissile",
-        "MISSILE_RemoveClientSide"
+        "GetPosZShifted",
+        "CltDoFuncBasicMissile",
+        "RemoveClientSide"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -6737,7 +6737,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltDoFn54_AnyaCenter",
+      "name": "CltDoFuncAnyaCenter",
       "address": "004d8000",
       "lines": [
         {
@@ -6747,8 +6747,8 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltDoFn54_AnyaCenter",
-        "MISSILE_GetOwnerUnit",
+        "CltDoFuncAnyaCenter",
+        "MissileGetOwnerUnit",
         "GetRemainingFrames",
         "GetXPos",
         "GetYPos",
@@ -6756,12 +6756,12 @@
         "GetSkillId",
         "CastAttack",
         "memset",
-        "MakeMissile",
+        "CreateMissile",
         "SetPosVectorShifted",
         "SetOffsetVector",
         "SetShake",
-        "MISSILE_CreateSteamVent",
-        "MISSILE_CltDoFn01_BasicMissile"
+        "sCreateSteamVent",
+        "CltDoFuncBasicMissile"
       ],
       "usedTypes": [
         "D2SeedStrc",
@@ -6780,7 +6780,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltDoFn55_AncientDeathCenter",
+      "name": "CltDoFuncAncientDeathCenter",
       "address": "004d8260",
       "lines": [
         {
@@ -6790,16 +6790,16 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltDoFn55_AncientDeathCenter",
+        "CltDoFuncAncientDeathCenter",
         "GetRemainingFrames",
         "GetXPos",
         "GetYPos",
         "memset",
-        "MISSILE_GetOwnerUnit",
+        "MissileGetOwnerUnit",
         "GetSkillId",
         "GetLevel",
-        "MakeMissile",
-        "MISSILE_CltDoFn01_BasicMissile"
+        "CreateMissile",
+        "CltDoFuncBasicMissile"
       ],
       "usedTypes": [
         "D2SeedStrc",
@@ -6818,7 +6818,7 @@
       ]
     },
     {
-      "name": "MISSILE_CltDoFn60_Hurricane",
+      "name": "CltDoFuncHurricane",
       "address": "004d8400",
       "lines": [
         {
@@ -6828,7 +6828,7 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_CltDoFn60_Hurricane",
+        "CltDoFuncHurricane",
         "GetRemainingFrames",
         "GetXPos",
         "GetYPos",
@@ -6836,7 +6836,7 @@
         "GetTargetY",
         "SetSP1",
         "CalcPath",
-        "MISSILE_CltDoFn01_BasicMissile"
+        "CltDoFuncBasicMissile"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",

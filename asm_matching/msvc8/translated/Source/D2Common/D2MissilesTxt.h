@@ -44,7 +44,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2MissilesTxt {
     };
     /* 0x006 */ uint8_t field_0x6;
     /* 0x007 */ uint8_t field_0x7;
-    /* 0x008 */ short nCltDoFunc; // function index (MISSILE_ClientFrameUpdate reads it as an index)
+    /* 0x008 */ short nCltDoFunc; // function index (ClientFrameUpdate reads it as an index)
     /* 0x00A */ short nCltHitFunc; // function index
     /* 0x00C */ short nSrvDoFunc; // function index
     /* 0x00E */ short nSrvHitFunc; // function index

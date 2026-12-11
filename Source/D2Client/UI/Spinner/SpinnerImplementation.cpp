@@ -158,7 +158,7 @@ void __thiscall Destructor(::SpinnerImplementation * pThis) {
       }
     };
     EhState0 eh0{pThis};
-    Core::Archive::DC6_FreeAndDelete(pThis->pDC6);
+    Core::Archive::DC6FreeAndDelete(pThis->pDC6);
 }
 
 // 1.14d mac: 000ee67c D2Client::UI::Spinner::SpinnerImplementation::Draw
@@ -361,7 +361,7 @@ SpinnerImplementationClass::SpinnerImplementationClass(int nPosX, int nPosY, BOO
     D2GfxDataStrc sGfxData;
     pVtable = (UIWidgetVtable*)(void*)D2Client::UI::Spinner::SpinnerImplementation::vftable;
     sprintf(szPath, "%s\\ui\\menu\\spinner", "DATA\\GLOBAL");
-    DC6* pImage = D2Client::Core::Archive::IMAGE_LoadDC6Ex(szPath, 0);
+    DC6* pImage = D2Client::Core::Archive::ImageLoadDC6Ex(szPath, 0);
     nX = nPosX;
     pDC6 = pImage;
     nY = nPosY;

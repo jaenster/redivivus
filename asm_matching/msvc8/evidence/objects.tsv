@@ -57,12 +57,12 @@ start	name	tu	kind	live_in	foreign_callers	sourcefile	caller_sourcefiles
 00463a50	D2Client::UNIT::Player::InsertIntoHashTable	D2Client/UNIT/Player	object	esi	D2Client/UNIT/CUnit:2		
 00465400	D2Client::UNIT::CUnit::GetPlayerUnitPartyId	D2Client/UNIT/CUnit	object	eax	D2Client/GAME/Roster:2, D2Client/UI/Automap:6, D2Client/UI/Hireables:1		.\UI\automap.cpp
 00465ee0	D2Client::UNIT::CUnit::RemoveObjectFromServerObjectTable	D2Client/UNIT/CUnit	convention	ecx+edx	D2Client/GAME/SCmd:1, D2Client/UI/npcmenu/Merc:1, D2Client/UNIT/Item:30, D2Client/UNIT/Missile:2, D2Client/UNIT/Player:1		.\UNIT\Item.cpp
-0046dcc0	D2Client::Engine::Gfx::GFX_LoadCofFile	D2Client/Engine/Gfx	object	eax	D2Client/Engine/GfxInfo:1	.\ENGINE\Gfx.cpp	.\ENGINE\Gfx.cpp
-0046e740	D2Client::Engine::GfxInfo::GFX_LoadCompositCof	D2Client/Engine/GfxInfo	object	eax	D2Client/Engine/Gfx:2	.\ENGINE\Gfx.cpp	.\ENGINE\Gfx.cpp
-0046e8d0	D2Client::Engine::GfxInfo::GFX_LoadMonsterModeCof	D2Client/Engine/GfxInfo	object	edi+esi	D2Client/Engine/Gfx:2	.\ENGINE\Gfx.cpp	.\ENGINE\Gfx.cpp
-0046e980	D2Client::Engine::GfxInfo::GFX_LoadObjectModeCof	D2Client/Engine/GfxInfo	object	edi+esi	D2Client/Engine/Gfx:2	.\ENGINE\Gfx.cpp	.\ENGINE\Gfx.cpp
-0046ed50	D2Client::Engine::GfxInfo::GFX_GetUnitHealthBarColor	D2Client/Engine/GfxInfo	object	esi	D2Client/Engine/Gfx:2	.\ENGINE\Gfx.cpp	.\ENGINE\Gfx.cpp
-004792e0	D2Client::GAME::Roster::GetRosterPlayerByGUID	D2Client/GAME/Roster	convention	edx			
+0046dcc0	D2Client::Engine::Gfx::sLoadCofFile	D2Client/Engine/Gfx	object	eax	D2Client/Engine/GfxInfo:1	.\ENGINE\Gfx.cpp	.\ENGINE\Gfx.cpp
+0046e740	D2Client::Engine::GfxInfo::sLoadCompositCof	D2Client/Engine/GfxInfo	object	eax	D2Client/Engine/Gfx:2	.\ENGINE\Gfx.cpp	.\ENGINE\Gfx.cpp
+0046e8d0	D2Client::Engine::GfxInfo::sLoadMonsterModeCof	D2Client/Engine/GfxInfo	object	edi+esi	D2Client/Engine/Gfx:2	.\ENGINE\Gfx.cpp	.\ENGINE\Gfx.cpp
+0046e980	D2Client::Engine::GfxInfo::sLoadObjectModeCof	D2Client/Engine/GfxInfo	object	edi+esi	D2Client/Engine/Gfx:2	.\ENGINE\Gfx.cpp	.\ENGINE\Gfx.cpp
+0046ed50	D2Client::Engine::GfxInfo::sGetUnitHealthBarColor	D2Client/Engine/GfxInfo	object	esi	D2Client/Engine/Gfx:2	.\ENGINE\Gfx.cpp	.\ENGINE\Gfx.cpp
+004792e0	D2Client::GAME::Roster::sGetRosterPlayerByGUID	D2Client/GAME/Roster	convention	edx			
 00479bc0	D2Client::GAME::Roster::GetRosterPartyId	D2Client/GAME/Roster	object	eax	D2Client/GAME/RosterPets:2, D2Client/UI/Automap:2, D2Client/UI/Hireables:1, D2Client/UI/Party:7, D2Client/UI/ui:2		
 00479c00	D2Client::GAME::Roster::GetUnitPartyId	D2Client/GAME/Roster	object	eax	D2Client/UNIT/CUnit:1		
 0047c420	D2Client::UI::Chat::ChatCommandProcessor	D2Client/UI/Chat	convention	ecx			
@@ -76,7 +76,7 @@ start	name	tu	kind	live_in	foreign_callers	sourcefile	caller_sourcefiles
 004b1640	D2Client::UI::npcmenu::sSetInteractedUnitInfo	D2Client/UI/npcmenu	object	eax	D2Client/UI/ui:2		
 004b1a10	D2Client::UI::npcmenu::sInlineNPCIsInteractableSideNpc	D2Client/UI/npcmenu	object	eax	D2Client/UI/ui:1		
 004b66b0	D2Client::UI::npcmenu::sHandleMenuSelection	D2Client/UI/npcmenu	object	esi	D2Client/UI/ui:1		
-004ba020	D2Client::Sound::SOUND_UpdateAllChannels	D2Client/Sound/Sound	object	ebx	D2Client/Sound/SoundHdr:1		
+004ba020	D2Client::Sound::UpdateAllChannels	D2Client/Sound/Sound	object	ebx	D2Client/Sound/SoundHdr:1		
 004baf20	D2Client::UI::Button::ButtonImplementation::Constructor	D2Client/UI/Button/ButtonImplementation	convention	ecx	D2Client/UI/Button/ButtonWrapper:1		
 004bb0f0	D2Client::UI::Button::ButtonWrapper::Constructor	D2Client/UI/Button/ButtonWrapper	convention	ecx	D2Client/UI/ui:2		.\UI\ui.cpp
 004bbbb0	D2Client::UI::Editbox::EditBoxImplementation::Constructor	D2Client/UI/Editbox/EditBoxImplementation	convention	ecx	D2Client/UI/Editbox/EditBoxWrapper:1		
@@ -102,7 +102,7 @@ start	name	tu	kind	live_in	foreign_callers	sourcefile	caller_sourcefiles
 004bf8f0	D2Client::UI::ListBox::ListBoxWrapper::Constructor	D2Client/UI/ListBox/ListBoxWrapper	convention	ecx	D2Client/UI/Text:1, D2Client/UI/npcmenu:1		
 004bfa70	D2Client::sItemToggleHandState	D2Client/D2Client	object	esi	D2Client/UI/UseItem:1, D2Client/UI/ui:1		.\UI\UseItem.cpp
 004c0550	D2Client::UI::ui::HandleHoradricCubePacket	D2Client/UI/ui	object	ebx	D2Client/GAME/SCmd:1		
-004db7b0	D2Client::Engine::GfxUtil::GFXUTIL_BuildCofParams	D2Client/Engine/GfxUtil	object	eax+ecx+edx	D2Client/D2Client:5	.\ENGINE\GfxUtil.cpp	
+004db7b0	D2Client::Engine::GfxUtil::sBuildCofParams	D2Client/Engine/GfxUtil	object	eax+ecx+edx	D2Client/D2Client:5	.\ENGINE\GfxUtil.cpp	
 004f5570	D2gfx::D2GFX::GetWindowSizeByResolutionMode	D2gfx/D2GFX	object	ebx+edi	D2Win/Src/D2WinMain:2		
 00515950	D2Sound::Src::D2SoundSmp::Set3DPosition	D2Sound/Src/D2SoundSmp	convention	ecx	D2Client/GAME/Sound:1		
 00517df5	D2FILE_CleanupCryptHandles	Storm/_unnamespaced	object	ebx	Bnclient/Bnclient:1		

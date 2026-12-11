@@ -60,7 +60,7 @@ const CARVE = [_]Extent{
     // SEH scope tables: an __except filter and block (SEH4, /GS) are roots, not a vtable pair.
     .{ .s = 0x00401a70, .e = 0x00401aff, .roots = &.{ 0x00401adf, 0x00401ae3 }, .name = "DebugThread __except" },
     // The same for SEH3 (/GS-, _except_handler3: the records from the table's start).
-    .{ .s = 0x004e0730, .e = 0x004e09b0, .roots = &.{ 0x004e0977, 0x004e097d }, .name = "WARDEN_DecryptModule __except" },
+    .{ .s = 0x004e0730, .e = 0x004e09b0, .roots = &.{ 0x004e0977, 0x004e097d }, .name = "WardenDecryptModule __except" },
     // A __finally block the normal path calls two bytes past its entry (`xor ebx, ebx` first).
     .{ .s = 0x00517c30, .e = 0x00517e39, .roots = &.{0x00517df3}, .name = "D2FILE_GetSignerOrganization __finally" },
     // `call $+5; pop` reads EIP: the next instruction is no function start.

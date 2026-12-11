@@ -2052,7 +2052,7 @@
         "SrvDoFuncFireMissileRingOnTarget",
         "GetTargetEx",
         "CalcVelocity",
-        "SKILLS_CreateMissileRing"
+        "CreateMissileRing"
       ],
       "usedTypes": [
         "D2UnitStrc",

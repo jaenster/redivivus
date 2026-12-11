@@ -4,7 +4,7 @@
   "file": "Source/D2Client/Sound/SoundInst.cpp",
   "functions": [
     {
-      "name": "SOUND_GetChannelArray",
+      "name": "GetChannelArray",
       "address": "004b93f0",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Client::Sound",
       "calledFunctions": [
-        "SOUND_GetChannelArray",
+        "GetChannelArray",
         "memset",
         "D2SoundSmpAlloc"
       ],
@@ -24,7 +24,7 @@
       "dh": "77ecbc1f"
     },
     {
-      "name": "Unreferenced_004b9440",
+      "name": "FindChannelByHandle",
       "address": "004b9440",
       "lines": [
         {
@@ -34,7 +34,7 @@
       ],
       "namespace": "D2Client::Sound",
       "calledFunctions": [
-        "Unreferenced_004b9440"
+        "FindChannelByHandle"
       ],
       "usedTypes": [
         "D2SoundChannelStrc"
@@ -62,7 +62,7 @@
       ]
     },
     {
-      "name": "SOUNDINST_StopChannel",
+      "name": "StopChannel",
       "address": "004b94a0",
       "lines": [
         {
@@ -72,8 +72,8 @@
       ],
       "namespace": "D2Client::Sound",
       "calledFunctions": [
-        "SOUNDINST_StopChannel",
-        "SOUND_StopAndDetach",
+        "StopChannel",
+        "StopAndDetach",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -90,7 +90,7 @@
       ]
     },
     {
-      "name": "SOUND_ReleaseChannel",
+      "name": "sReleaseChannel",
       "address": "004b94e0",
       "lines": [
         {
@@ -100,11 +100,11 @@
       ],
       "namespace": "D2Client::Sound",
       "calledFunctions": [
-        "SOUND_ReleaseChannel",
+        "sReleaseChannel",
         "D2SoundSmpFree",
         "FreeSfxData",
         "FreeLinkedList",
-        "SOUND_StopAndDetach",
+        "StopAndDetach",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -123,7 +123,7 @@
       ]
     },
     {
-      "name": "Unreferenced_004b9560",
+      "name": "IsChannelHandleActive",
       "address": "004b9560",
       "lines": [
         {
@@ -133,7 +133,7 @@
       ],
       "namespace": "D2Client::Sound",
       "calledFunctions": [
-        "Unreferenced_004b9560"
+        "IsChannelHandleActive"
       ],
       "dh": "3db0e901",
       "paramStorage": [
@@ -144,7 +144,7 @@
       ]
     },
     {
-      "name": "SOUND_GetSoundId",
+      "name": "GetSoundId",
       "address": "004b9590",
       "lines": [
         {
@@ -154,7 +154,7 @@
       ],
       "namespace": "D2Client::Sound",
       "calledFunctions": [
-        "SOUND_GetSoundId"
+        "GetSoundId"
       ],
       "usedTypes": [
         "int32_t",
@@ -169,7 +169,7 @@
       ]
     },
     {
-      "name": "SOUND_GetSoundByIndex",
+      "name": "GetSoundByIndex",
       "address": "004b95c0",
       "lines": [
         {
@@ -179,9 +179,9 @@
       ],
       "namespace": "D2Client::Sound",
       "calledFunctions": [
-        "SOUND_GetSoundByIndex",
-        "SOUND_GetSoundId",
-        "SOUND_GetPlaybackStatus"
+        "GetSoundByIndex",
+        "GetSoundId",
+        "GetPlaybackStatus"
       ],
       "usedTypes": [
         "D2ClientSoundChannelStrc",
@@ -197,7 +197,7 @@
       ]
     },
     {
-      "name": "SOUND_StopSound",
+      "name": "StopSound",
       "address": "004b9610",
       "lines": [
         {
@@ -207,7 +207,7 @@
       ],
       "namespace": "D2Client::Sound",
       "calledFunctions": [
-        "SOUND_StopSound"
+        "StopSound"
       ],
       "usedTypes": [
         "int32_t"
@@ -221,7 +221,7 @@
       ]
     },
     {
-      "name": "SOUND_IsChannelPlaying",
+      "name": "IsChannelPlaying",
       "address": "004b9640",
       "lines": [
         {
@@ -231,8 +231,8 @@
       ],
       "namespace": "D2Client::Sound",
       "calledFunctions": [
-        "SOUND_IsChannelPlaying",
-        "TXT_sounds_GetLineBySoundId"
+        "IsChannelPlaying",
+        "SoundsGetLineBySoundId"
       ],
       "usedTypes": [
         "D2SoundChannelStrc",
@@ -248,7 +248,7 @@
       ]
     },
     {
-      "name": "SOUND_SetChannelProperties",
+      "name": "SetChannelProperties",
       "address": "004b9690",
       "lines": [
         {
@@ -258,8 +258,8 @@
       ],
       "namespace": "D2Client::Sound",
       "calledFunctions": [
-        "SOUND_SetChannelProperties",
-        "TXT_sounds_GetLineBySoundId",
+        "SetChannelProperties",
+        "SoundsGetLineBySoundId",
         "FindInLinkedList"
       ],
       "usedTypes": [
@@ -284,7 +284,7 @@
       ]
     },
     {
-      "name": "SOUND_FindActiveStreamChannel",
+      "name": "sFindActiveStreamChannel",
       "address": "004b9700",
       "lines": [
         {
@@ -294,7 +294,7 @@
       ],
       "namespace": "D2Client::Sound",
       "calledFunctions": [
-        "SOUND_FindActiveStreamChannel",
+        "sFindActiveStreamChannel",
         "FindInLinkedList"
       ],
       "usedTypes": [
@@ -314,7 +314,7 @@
       ]
     },
     {
-      "name": "SOUND_CalculateDistance",
+      "name": "CalcDistance",
       "address": "004b9760",
       "lines": [
         {
@@ -324,10 +324,10 @@
       ],
       "namespace": "D2Client::Sound",
       "calledFunctions": [
-        "SOUND_CalculateDistance",
-        "TXT_sounds_GetLineBySoundId",
-        "SOUNDHDR_GetSoundField0x60",
-        "SOUNDHDR_GetGlobal3"
+        "CalcDistance",
+        "SoundsGetLineBySoundId",
+        "GetSoundField0x60",
+        "GetGlobal3"
       ],
       "usedTypes": [
         "D2SoundChannelStrc",
@@ -347,7 +347,7 @@
       ]
     },
     {
-      "name": "SOUND_CalculateUnitDirection",
+      "name": "sCalcUnitDirection",
       "address": "004b97d0",
       "lines": [
         {
@@ -357,8 +357,8 @@
       ],
       "namespace": "D2Client::Sound",
       "calledFunctions": [
-        "SOUND_CalculateUnitDirection",
-        "GetPlayerUnit_UI",
+        "sCalcUnitDirection",
+        "GetPlayerUnitUI",
         "GetScreenCoords"
       ],
       "usedTypes": [
@@ -383,7 +383,7 @@
       ]
     },
     {
-      "name": "SOUND_CalculateUnitDistance",
+      "name": "sCalcUnitDistance",
       "address": "004b9890",
       "lines": [
         {
@@ -393,11 +393,11 @@
       ],
       "namespace": "D2Client::Sound",
       "calledFunctions": [
-        "SOUND_CalculateUnitDistance",
-        "TXT_sounds_GetLineBySoundId",
+        "sCalcUnitDistance",
+        "SoundsGetLineBySoundId",
         "GetSoundEnv",
         "GetSoundEnvironLine",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "TestCollisionWithUnit"
       ],
       "usedTypes": [
@@ -420,7 +420,7 @@
       ]
     },
     {
-      "name": "SOUND_Calculate3DPosition",
+      "name": "sCalculate3DPosition",
       "address": "004b98f0",
       "lines": [
         {
@@ -430,9 +430,9 @@
       ],
       "namespace": "D2Client::Sound",
       "calledFunctions": [
-        "SOUND_Calculate3DPosition",
-        "SOUND_CalculatePanning",
-        "CalculateHypotenusePowered",
+        "sCalculate3DPosition",
+        "CalcPanning",
+        "CalcHypotenusePowered",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -454,7 +454,7 @@
       ]
     },
     {
-      "name": "SOUND_PlayEnvironmentSound",
+      "name": "PlayEnvironmentSound",
       "address": "004b99a0",
       "lines": [
         {
@@ -464,8 +464,8 @@
       ],
       "namespace": "D2Client::Sound",
       "calledFunctions": [
-        "SOUND_PlayEnvironmentSound",
-        "SOUND_Calculate3DPosition"
+        "PlayEnvironmentSound",
+        "sCalculate3DPosition"
       ],
       "usedTypes": [
         "D2SoundChannelNodeStrc",
@@ -493,7 +493,7 @@
       ]
     },
     {
-      "name": "SOUND_PlaySound",
+      "name": "SoundPlaySound",
       "address": "004b9a00",
       "lines": [
         {
@@ -503,15 +503,15 @@
       ],
       "namespace": "D2Client::Sound",
       "calledFunctions": [
-        "SOUND_PlaySound",
-        "TXT_sounds_GetLineBySoundId",
-        "SOUNDHDR_GetGlobal3",
-        "SOUND_CalculateDistance",
-        "SOUND_GetChannelArray",
-        "SOUND_Calculate3DPosition",
-        "SOUND_CalculateUnitDirection",
-        "SOUND_CalculateUnitDistance",
-        "GetPlayerUnit_UI",
+        "SoundPlaySound",
+        "SoundsGetLineBySoundId",
+        "GetGlobal3",
+        "CalcDistance",
+        "GetChannelArray",
+        "sCalculate3DPosition",
+        "sCalcUnitDirection",
+        "sCalcUnitDistance",
+        "GetPlayerUnitUI",
         "D2SoundSmpAlloc",
         "AllocUnitSfxData"
       ],
@@ -547,7 +547,7 @@
       ]
     },
     {
-      "name": "SOUND_SetMasterVolume",
+      "name": "SetMasterVolume",
       "address": "004b9b20",
       "lines": [
         {
@@ -557,7 +557,7 @@
       ],
       "namespace": "D2Client::Sound",
       "calledFunctions": [
-        "SOUND_SetMasterVolume"
+        "SetMasterVolume"
       ],
       "usedTypes": [
         "int32_t"
@@ -571,7 +571,7 @@
       ]
     },
     {
-      "name": "SOUND_SetChannelPriority",
+      "name": "SetChannelPriority",
       "address": "004b9b50",
       "lines": [
         {
@@ -581,7 +581,7 @@
       ],
       "namespace": "D2Client::Sound",
       "calledFunctions": [
-        "SOUND_SetChannelPriority"
+        "SetChannelPriority"
       ],
       "usedTypes": [
         "D2SoundChannelNodeStrc",
@@ -601,7 +601,7 @@
       ]
     },
     {
-      "name": "SOUND_PlayItemSound",
+      "name": "PlayItemSound",
       "address": "004b9b80",
       "lines": [
         {
@@ -611,7 +611,7 @@
       ],
       "namespace": "D2Client::Sound",
       "calledFunctions": [
-        "SOUND_PlayItemSound"
+        "PlayItemSound"
       ],
       "usedTypes": [
         "D2SoundChannelStrc",
@@ -649,7 +649,7 @@
       "namespace": "D2Client::Sound"
     },
     {
-      "name": "SOUND_GetSoundChannel",
+      "name": "GetSoundChannel",
       "address": "004b9be0",
       "lines": [
         {
@@ -659,7 +659,7 @@
       ],
       "namespace": "D2Client::Sound",
       "calledFunctions": [
-        "SOUND_GetSoundChannel"
+        "GetSoundChannel"
       ],
       "usedTypes": [
         "D2SoundListNodeStrc",
@@ -674,7 +674,7 @@
       ]
     },
     {
-      "name": "SOUND_IsMusicPlaying",
+      "name": "IsMusicPlaying",
       "address": "004b9c20",
       "lines": [
         {
@@ -684,12 +684,12 @@
       ],
       "namespace": "D2Client::Sound",
       "calledFunctions": [
-        "SOUND_IsMusicPlaying"
+        "IsMusicPlaying"
       ],
       "dh": "59cc71a8"
     },
     {
-      "name": "SOUND_GetAmbientMusicState",
+      "name": "GetAmbientMusicState",
       "address": "004b9c60",
       "lines": [
         {
@@ -699,12 +699,12 @@
       ],
       "namespace": "D2Client::Sound",
       "calledFunctions": [
-        "SOUND_GetAmbientMusicState"
+        "GetAmbientMusicState"
       ],
       "dh": "cde18b34"
     },
     {
-      "name": "SOUND_GetSoundIdByChannelHandle",
+      "name": "GetSoundIdByChannelHandle",
       "address": "004b9ca0",
       "lines": [
         {
@@ -714,7 +714,7 @@
       ],
       "namespace": "D2Client::Sound",
       "calledFunctions": [
-        "SOUND_GetSoundIdByChannelHandle"
+        "GetSoundIdByChannelHandle"
       ],
       "usedTypes": [
         "int32_t"
@@ -728,7 +728,7 @@
       ]
     },
     {
-      "name": "Unreferenced_004b9cd0",
+      "name": "SetChannelPriorityByHandle",
       "address": "004b9cd0",
       "lines": [
         {
@@ -738,7 +738,7 @@
       ],
       "namespace": "D2Client::Sound",
       "calledFunctions": [
-        "Unreferenced_004b9cd0"
+        "SetChannelPriorityByHandle"
       ],
       "usedTypes": [
         "uint8_t"
@@ -756,7 +756,7 @@
       ]
     },
     {
-      "name": "SOUND_PauseAll",
+      "name": "PauseAll",
       "address": "004b9d00",
       "lines": [
         {
@@ -766,13 +766,13 @@
       ],
       "namespace": "D2Client::Sound",
       "calledFunctions": [
-        "SOUND_PauseAll",
-        "SOUND_TogglePauseAll"
+        "PauseAll",
+        "TogglePauseAll"
       ],
       "dh": "51ceca54"
     },
     {
-      "name": "SOUND_ResumeAll",
+      "name": "ResumeAll",
       "address": "004b9d20",
       "lines": [
         {
@@ -782,14 +782,14 @@
       ],
       "namespace": "D2Client::Sound",
       "calledFunctions": [
-        "SOUND_ResumeAll",
-        "SOUND_TogglePauseAll",
-        "SOUND_ReleaseChannel"
+        "ResumeAll",
+        "TogglePauseAll",
+        "sReleaseChannel"
       ],
       "dh": "d016ccd0"
     },
     {
-      "name": "SOUND_GetCurrentMusic",
+      "name": "GetCurrentMusic",
       "address": "004b9d50",
       "lines": [
         {
@@ -799,8 +799,8 @@
       ],
       "namespace": "D2Client::Sound",
       "calledFunctions": [
-        "SOUND_GetCurrentMusic",
-        "SOUND_GetStreamProgress",
+        "GetCurrentMusic",
+        "GetStreamProgress",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -819,7 +819,7 @@
       ]
     },
     {
-      "name": "SOUND_IsChannelAvailable",
+      "name": "IsChannelAvailable",
       "address": "004b9da0",
       "lines": [
         {
@@ -829,7 +829,7 @@
       ],
       "namespace": "D2Client::Sound",
       "calledFunctions": [
-        "SOUND_IsChannelAvailable"
+        "IsChannelAvailable"
       ],
       "usedTypes": [
         "D2SoundChannelStrc",
@@ -868,9 +868,9 @@
       "namespace": "D2Client::Units",
       "calledFunctions": [
         "IsUnitDistanceLowerThan700",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "GetScreenCoords",
-        "CalculateHypotenusePowered"
+        "CalcHypotenusePowered"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -885,7 +885,7 @@
       ]
     },
     {
-      "name": "SOUND_FindChannelForSound",
+      "name": "FindChannelForSound",
       "address": "004b9e90",
       "lines": [
         {
@@ -895,8 +895,8 @@
       ],
       "namespace": "D2Client::Sound",
       "calledFunctions": [
-        "SOUND_FindChannelForSound",
-        "SOUND_FindActiveStreamChannel"
+        "FindChannelForSound",
+        "sFindActiveStreamChannel"
       ],
       "usedTypes": [
         "D2SoundChannelStrc",
@@ -912,7 +912,7 @@
       ]
     },
     {
-      "name": "Unreferenced_004b9eb0",
+      "name": "PlayRandomSound",
       "address": "004b9eb0",
       "lines": [
         {
@@ -922,15 +922,15 @@
       ],
       "namespace": "D2Client::Sound",
       "calledFunctions": [
-        "Unreferenced_004b9eb0",
-        "SOUNDHDR_GetGlobal3",
+        "PlayRandomSound",
+        "GetGlobal3",
         "RollRandomNumber",
-        "SOUND_PlaySound"
+        "SoundPlaySound"
       ],
       "dh": "6a77430d"
     },
     {
-      "name": "SOUND_StopChannelGracefully",
+      "name": "StopChannelGracefully",
       "address": "004b9ef0",
       "lines": [
         {
@@ -940,13 +940,13 @@
       ],
       "namespace": "D2Client::Sound",
       "calledFunctions": [
-        "SOUND_StopChannelGracefully",
-        "TXT_sounds_GetLineBySoundId",
-        "SOUNDHDR_GetGlobal3",
+        "StopChannelGracefully",
+        "SoundsGetLineBySoundId",
+        "GetGlobal3",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "SOUND_SetChannelPriority"
+        "SetChannelPriority"
       ],
       "usedTypes": [
         "D2SoundChannelNodeStrc",
@@ -979,7 +979,7 @@
       ]
     },
     {
-      "name": "SOUND_UpdateAllChannels",
+      "name": "UpdateAllChannels",
       "address": "004ba020",
       "lines": [
         {
@@ -989,33 +989,33 @@
       ],
       "namespace": "D2Client::Sound",
       "calledFunctions": [
-        "SOUND_UpdateAllChannels",
-        "SOUNDHDR_GetGlobal3",
+        "UpdateAllChannels",
+        "GetGlobal3",
         "RollRandomNumber",
-        "SOUND_PlaySound",
-        "SOUND_StopAndDetach",
+        "SoundPlaySound",
+        "StopAndDetach",
         "GetMasterVolume",
-        "TXT_sounds_GetLineBySoundId",
-        "SOUNDHDR_GetGlobal0",
-        "SOUNDHDR_GetGlobal1",
+        "SoundsGetLineBySoundId",
+        "GetGlobal0",
+        "GetGlobal1",
         "GetMusicVolume",
         "D2SoundSmpAlloc",
-        "SOUND_CalculateUnitDirection",
-        "CalculateHypotenusePowered",
-        "GetPlayerUnit_UI",
+        "sCalcUnitDirection",
+        "CalcHypotenusePowered",
+        "GetPlayerUnitUI",
         "TestCollisionWithUnit",
         "GetSoundEnv",
         "GetSoundEnvironLine",
-        "SOUND_Calculate3DPosition",
-        "SOUNDHDR_GetFalloffMax",
-        "SOUND_SetChannelProperties",
-        "SOUND_FindActiveStreamChannel",
-        "SOUND_PlaySoundWithPanning",
-        "SOUND_UpdateChannelParams",
-        "SOUNDHDR_UpdateLRUTimestamp",
-        "SOUND_ReleaseChannel",
+        "sCalculate3DPosition",
+        "GetFalloffMax",
+        "SetChannelProperties",
+        "sFindActiveStreamChannel",
+        "PlaySoundWithPanning",
+        "UpdateChannelParams",
+        "UpdateLRUTimestamp",
+        "sReleaseChannel",
         "FreeLinkedList",
-        "CLIENT_GetD2GSGameType",
+        "GetD2GSGameType",
         "GetFlag",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -1044,7 +1044,7 @@
       ]
     },
     {
-      "name": "SOUND_StopUnitSound",
+      "name": "sStopUnitSound",
       "address": "004ba760",
       "lines": [
         {
@@ -1054,9 +1054,9 @@
       ],
       "namespace": "D2Client::Sound",
       "calledFunctions": [
-        "SOUND_StopUnitSound",
-        "TXT_sounds_GetLineBySoundId",
-        "SOUND_StopChannelGracefully"
+        "sStopUnitSound",
+        "SoundsGetLineBySoundId",
+        "StopChannelGracefully"
       ],
       "usedTypes": [
         "D2SoundChannelStrc",
@@ -1071,7 +1071,7 @@
       ]
     },
     {
-      "name": "SOUND_StopUnitSoundByIndex",
+      "name": "StopUnitSoundByIndex",
       "address": "004ba790",
       "lines": [
         {
@@ -1081,14 +1081,14 @@
       ],
       "namespace": "D2Client::Sound",
       "calledFunctions": [
-        "SOUND_StopUnitSoundByIndex",
+        "StopUnitSoundByIndex",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "FreeSfxData",
-        "TXT_sounds_GetLineBySoundId",
+        "SoundsGetLineBySoundId",
         "D2SoundSmpFree",
-        "SOUND_StopUnitSound"
+        "sStopUnitSound"
       ],
       "usedTypes": [
         "D2SoundChannelStrc",

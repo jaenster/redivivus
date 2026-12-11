@@ -90,12 +90,12 @@
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
         "DrawStatWindowIii",
-        "GetPlayerUnit_Net",
-        "CLIENT_CheckExpansion",
+        "UnitGetControlUnit",
+        "CheckExpansion",
         "GetBlockRate",
         "sGetStatDescriptionStringId",
         "GetWeaponClassWithTransform",
-        "SELECT_GetConstant13_Y",
+        "GetConstant13Y",
         "MonStatsGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -167,16 +167,16 @@
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
         "GetStatValueForDisplay",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "GetDificulity",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "SELECT_GetConstant13_X",
+        "GetConstant13X",
         "memset",
-        "GAMEDATA_GetLadderOrGameType",
+        "GetLadderOrGameType",
         "CalcLevelScaledStats",
-        "CLIENT_CheckExpansion",
+        "CheckExpansion",
         "CharAddClassToHitFactor",
         "StatsGetCurrentStat"
       ],
@@ -208,18 +208,18 @@
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
         "BuildStatWindowDescriptions",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "GetDefense",
         "StatsGetCurrentStat",
         "GetDificulity",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "SELECT_GetConstant13_Y",
+        "GetConstant13Y",
         "memset",
-        "GAMEDATA_GetLadderOrGameType",
+        "GetLadderOrGameType",
         "CalcLevelScaledStats",
-        "CLIENT_CheckExpansion"
+        "CheckExpansion"
       ],
       "usedTypes": [
         "D2MonStatsInitStrc",
@@ -303,11 +303,11 @@
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
         "InputStatScreenMouseDown",
-        "SOUND_PlaySound",
+        "SoundPlaySound",
         "SMsgBreakHandlerChain",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "GetUnitStat",
-        "UI_HandleCursorMouseMove",
+        "UIHandleCursorMouseMove",
         "sInputHighResLeftPanelClick"
       ],
       "usedTypes": [
@@ -336,14 +336,14 @@
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
         "InputStatScreenMouseUp",
-        "UI_HandleCursorMouseUp",
+        "UIHandleCursorMouseUp",
         "SetUIFlag",
         "sInputHighResLeftPanelClick",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "GetUnitStat",
         "StatsGetCurrentStat",
-        "NET_D2GS_CLIENT_Send_SHORT",
-        "GAMEDATA_ClearQueuedClicks",
+        "D2GSSendShort",
+        "ClearQueuedClicks",
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
@@ -440,10 +440,10 @@
       "calledFunctions": [
         "sDrawStatWindowII",
         "SetRedToBlack",
-        "D2GFX_DrawSolidRectExBySize",
+        "DrawSolidRectExBySize",
         "GetLocaleString",
         "D2WinFontDrawText",
-        "SELECT_GetConstant13_X",
+        "GetConstant13X",
         "sprintf",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -485,7 +485,7 @@
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
         "DrawStatWindowI",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "memset",
         "DrawImage",
         "GetMouseX",
@@ -529,7 +529,7 @@
         "StatesHasRcRedFlagState",
         "StatesHasRpBlueFlagState",
         "StatesHasRpRedFlagState",
-        "CLIENT_CheckExpansion",
+        "CheckExpansion",
         "TextCalcTextDimensions"
       ],
       "usedTypes": [

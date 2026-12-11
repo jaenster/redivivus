@@ -4,7 +4,7 @@
   "file": "Source/D2Client/Skills/SkillsAss.cpp",
   "functions": [
     {
-      "name": "Skills_CltStFunc_CheckTargetLivingAndOutOfTown",
+      "name": "CltStFuncCheckTargetLivingAndOutOfTown",
       "address": "004f2010",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsAss",
       "calledFunctions": [
-        "Skills_CltStFunc_CheckTargetLivingAndOutOfTown",
+        "CltStFuncCheckTargetLivingAndOutOfTown",
         "GetConfirmedTargetUnit",
         "UnitGetRoom",
         "DrlgRoomIsRoomInTown",
@@ -44,7 +44,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_Ass_Melee_TargetValidate",
+      "name": "CltDoFuncAssMeleeTargetValidate",
       "address": "004f2060",
       "lines": [
         {
@@ -54,7 +54,7 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsAss",
       "calledFunctions": [
-        "Skills_CltDoFunc_Ass_Melee_TargetValidate",
+        "CltDoFuncAssMeleeTargetValidate",
         "GetConfirmedTargetUnit",
         "UnitGetRoom",
         "DrlgRoomIsRoomInTown",
@@ -84,7 +84,7 @@
       ]
     },
     {
-      "name": "Skills_CltStFunc_SetParam1FromCalc",
+      "name": "CltStFuncSetParam1FromCalc",
       "address": "004f20c0",
       "lines": [
         {
@@ -94,7 +94,7 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsAss",
       "calledFunctions": [
-        "Skills_CltStFunc_SetParam1FromCalc",
+        "CltStFuncSetParam1FromCalc",
         "GetConfirmedTargetUnit",
         "GetCurrentSkill",
         "SetParam1",
@@ -124,7 +124,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_Ass_Blade_DecrementCharge",
+      "name": "CltDoFuncAssBladeDecrementCharge",
       "address": "004f2160",
       "lines": [
         {
@@ -134,12 +134,12 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsAss",
       "calledFunctions": [
-        "Skills_CltDoFunc_Ass_Blade_DecrementCharge",
+        "CltDoFuncAssBladeDecrementCharge",
         "GetCurrentSkill",
         "GetConfirmedTargetUnit",
         "GetParam1",
         "SetParam1",
-        "SKILLS_ApplyDamageReduction"
+        "ApplyDamageReduction"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -164,7 +164,7 @@
       ]
     },
     {
-      "name": "SKILLSASS_GetCltMissileByAuraLevel",
+      "name": "GetCltMissileByAuraLevel",
       "address": "004f21b0",
       "lines": [
         {
@@ -174,7 +174,7 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsAss",
       "calledFunctions": [
-        "SKILLSASS_GetCltMissileByAuraLevel",
+        "GetCltMissileByAuraLevel",
         "GetStatsByState",
         "GetBaseStatValue"
       ],
@@ -197,7 +197,7 @@
       ]
     },
     {
-      "name": "SKILLSASS_GetPrgCalcByAuraLevel",
+      "name": "GetPrgCalcByAuraLevel",
       "address": "004f2260",
       "lines": [
         {
@@ -207,7 +207,7 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsAss",
       "calledFunctions": [
-        "SKILLSASS_GetPrgCalcByAuraLevel",
+        "GetPrgCalcByAuraLevel",
         "D2GetSkillCalc",
         "GetStatsByState",
         "GetBaseStatValue"
@@ -237,7 +237,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_Ass_AuraLevel_SpawnMissileRandom",
+      "name": "CltDoFuncAssAuraLevelSpawnMissileRandom",
       "address": "004f2340",
       "lines": [
         {
@@ -247,11 +247,11 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsAss",
       "calledFunctions": [
-        "Skills_CltDoFunc_Ass_AuraLevel_SpawnMissileRandom",
-        "SKILLSASS_GetCltMissileByAuraLevel",
-        "SKILLSASS_GetPrgCalcByAuraLevel",
+        "CltDoFuncAssAuraLevelSpawnMissileRandom",
+        "GetCltMissileByAuraLevel",
+        "GetPrgCalcByAuraLevel",
         "D2GetSkillCalc",
-        "SKILL_SpawnRandomMissilesInArea"
+        "SpawnRandomMissilesInArea"
       ],
       "usedTypes": [
         "D2SkillsTxt",
@@ -278,7 +278,7 @@
       ]
     },
     {
-      "name": "Skills_CltStFunc_CheckAuraStateInactive",
+      "name": "CltStFuncCheckAuraStateInactive",
       "address": "004f23e0",
       "lines": [
         {
@@ -288,7 +288,7 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsAss",
       "calledFunctions": [
-        "Skills_CltStFunc_CheckAuraStateInactive",
+        "CltStFuncCheckAuraStateInactive",
         "StatsGetState"
       ],
       "usedTypes": [
@@ -313,7 +313,7 @@
       ]
     },
     {
-      "name": "SKILLSASS_CltSetChargeUpState",
+      "name": "CltSetChargeUpState",
       "address": "004f2450",
       "lines": [
         {
@@ -323,10 +323,10 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsAss",
       "calledFunctions": [
-        "SKILLSASS_CltSetChargeUpState",
+        "CltSetChargeUpState",
         "StatsGetState",
-        "GFX_AddOverlayToUnit",
-        "SOUND_PlaySound",
+        "AddOverlayToUnit",
+        "SoundPlaySound",
         "GetStatsByState",
         "AllocStatList",
         "GetSkillByEnum",
@@ -363,7 +363,7 @@
       ]
     },
     {
-      "name": "Skills_CltStFunc_SetChargeUpState",
+      "name": "CltStFuncSetChargeUpState",
       "address": "004f2590",
       "lines": [
         {
@@ -373,8 +373,8 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsAss",
       "calledFunctions": [
-        "Skills_CltStFunc_SetChargeUpState",
-        "SKILLSASS_CltSetChargeUpState"
+        "CltStFuncSetChargeUpState",
+        "CltSetChargeUpState"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -398,7 +398,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_Ass_AuraLevel_SpawnMissileCharge",
+      "name": "CltDoFuncAssAuraLevelSpawnMissileCharge",
       "address": "004f25a0",
       "lines": [
         {
@@ -408,14 +408,14 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsAss",
       "calledFunctions": [
-        "Skills_CltDoFunc_Ass_AuraLevel_SpawnMissileCharge",
-        "SKILLSASS_GetCltMissileByAuraLevel",
+        "CltDoFuncAssAuraLevelSpawnMissileCharge",
+        "GetCltMissileByAuraLevel",
         "GetSkillByEnum",
-        "SKILLSASS_GetPrgCalcByAuraLevel",
+        "GetPrgCalcByAuraLevel",
         "GetCooordinates",
         "GetParam1",
         "memset",
-        "MakeMissile",
+        "CreateMissile",
         "SetPosVectorShifted",
         "SetParam1",
         "StatsGetState",
@@ -448,7 +448,7 @@
       ]
     },
     {
-      "name": "Skills_CltStFunc_AllocStatListByParam3",
+      "name": "CltStFuncAllocStatListByParam3",
       "address": "004f26d0",
       "lines": [
         {
@@ -458,8 +458,8 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsAss",
       "calledFunctions": [
-        "Skills_CltStFunc_AllocStatListByParam3",
-        "SKILLS_CltAllocStatListForSkill"
+        "CltStFuncAllocStatListByParam3",
+        "CltAllocStatListForSkill"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -483,7 +483,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_Ass_AuraLevel_CastAttackTarget",
+      "name": "CltDoFuncAssAuraLevelCastAttackTarget",
       "address": "004f2720",
       "lines": [
         {
@@ -493,9 +493,9 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsAss",
       "calledFunctions": [
-        "Skills_CltDoFunc_Ass_AuraLevel_CastAttackTarget",
+        "CltDoFuncAssAuraLevelCastAttackTarget",
         "GetConfirmedTargetUnit",
-        "SKILLSASS_GetCltMissileByAuraLevel",
+        "GetCltMissileByAuraLevel",
         "CastAttackWithDistanceCheck"
       ],
       "usedTypes": [
@@ -521,7 +521,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_Ass_AuraLevel_StreamMissile",
+      "name": "CltDoFuncAssAuraLevelStreamMissile",
       "address": "004f2790",
       "lines": [
         {
@@ -531,11 +531,11 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsAss",
       "calledFunctions": [
-        "Skills_CltDoFunc_Ass_AuraLevel_StreamMissile",
+        "CltDoFuncAssAuraLevelStreamMissile",
         "GetCooordinates",
         "D2GetSkillCalc",
         "memset",
-        "MakeMissile",
+        "CreateMissile",
         "SetStreamMissile",
         "SetStreamRange"
       ],

@@ -4,7 +4,7 @@
   "file": "Source/D2Client/Skills/SkillsAma.cpp",
   "functions": [
     {
-      "name": "Skills_CltStFunc_CheckThrowableAmmo",
+      "name": "CltStFuncCheckThrowableAmmo",
       "address": "004f4140",
       "lines": [
         {
@@ -14,8 +14,8 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsAma",
       "calledFunctions": [
-        "Skills_CltStFunc_CheckThrowableAmmo",
-        "SKILLS_CltCheckThrowableAmmo"
+        "CltStFuncCheckThrowableAmmo",
+        "CltCheckThrowableAmmo"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -39,7 +39,7 @@
       ]
     },
     {
-      "name": "Skills_CltStFunc_SetParam1Zero",
+      "name": "CltStFuncSetParam1Zero",
       "address": "004f4150",
       "lines": [
         {
@@ -49,7 +49,7 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsAma",
       "calledFunctions": [
-        "Skills_CltStFunc_SetParam1Zero",
+        "CltStFuncSetParam1Zero",
         "GetCurrentSkill",
         "SetParam1"
       ],
@@ -76,7 +76,7 @@
       ]
     },
     {
-      "name": "Skills_CltStFunc_CheckAmmoFindClosestTarget",
+      "name": "CltStFuncCheckAmmoFindClosestTarget",
       "address": "004f4170",
       "lines": [
         {
@@ -86,13 +86,13 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsAma",
       "calledFunctions": [
-        "Skills_CltStFunc_CheckAmmoFindClosestTarget",
-        "SKILLS_CltCheckThrowableAmmo",
+        "CltStFuncCheckAmmoFindClosestTarget",
+        "CltCheckThrowableAmmo",
         "GetCurrentSkill",
         "D2GetSkillCalc",
         "GetConfirmedTargetUnit",
-        "SKILL_FindClosestTargetWithStats",
-        "SKILL_FindClosestTarget",
+        "FindClosestTargetWithStats",
+        "FindClosestTarget",
         "SetParam1",
         "SetParam2",
         "SetParam3",
@@ -124,7 +124,7 @@
       ]
     },
     {
-      "name": "Skills_CltStFunc_FindClosestMeleeTargetSetParams",
+      "name": "CltStFuncFindClosestMeleeTargetSetParams",
       "address": "004f42e0",
       "lines": [
         {
@@ -134,13 +134,13 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsAma",
       "calledFunctions": [
-        "Skills_CltStFunc_FindClosestMeleeTargetSetParams",
+        "CltStFuncFindClosestMeleeTargetSetParams",
         "GetCurrentSkill",
         "GetMeleeRangePlusFour",
         "GetConfirmedTargetUnit",
-        "SKILL_FindClosestTargetWithStats",
+        "FindClosestTargetWithStats",
         "SetParam1",
-        "SKILL_FindClosestTarget",
+        "FindClosestTarget",
         "D2GetSkillCalc",
         "GetYPos",
         "GetXPos",
@@ -174,7 +174,7 @@
       ]
     },
     {
-      "name": "Skills_CltStFunc_FindMeleeTargetSetCalcParam",
+      "name": "CltStFuncFindMeleeTargetSetCalcParam",
       "address": "004f4450",
       "lines": [
         {
@@ -184,11 +184,11 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsAma",
       "calledFunctions": [
-        "Skills_CltStFunc_FindMeleeTargetSetCalcParam",
+        "CltStFuncFindMeleeTargetSetCalcParam",
         "GetCurrentSkill",
         "GetMeleeRangePlusFour",
         "GetConfirmedTargetUnit",
-        "SKILL_FindClosestTargetWithStats",
+        "FindClosestTargetWithStats",
         "SetParam1",
         "D2GetSkillCalc",
         "GetYPos",
@@ -222,7 +222,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_Ama_PlayDoSound",
+      "name": "CltDoFuncAmaPlayDoSound",
       "address": "004f4590",
       "lines": [
         {
@@ -232,8 +232,8 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsAma",
       "calledFunctions": [
-        "Skills_CltDoFunc_Ama_PlayDoSound",
-        "SOUND_PlaySound"
+        "CltDoFuncAmaPlayDoSound",
+        "SoundPlaySound"
       ],
       "usedTypes": [
         "D2SkillsTxt",
@@ -258,7 +258,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_Ama_MultiShotArrows",
+      "name": "CltDoFuncAmaMultiShotArrows",
       "address": "004f4610",
       "lines": [
         {
@@ -268,16 +268,16 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsAma",
       "calledFunctions": [
-        "Skills_CltDoFunc_Ama_MultiShotArrows",
+        "CltDoFuncAmaMultiShotArrows",
         "GetWeaponClass",
         "D2GetSkillCalc",
         "GetCooordinates",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
-        "SKILL_ScaleUpVelocityVector",
-        "SKILL_ComputePerpendicularUnitVector",
+        "ScaleUpVelocityVector",
+        "CalcPerpendicularUnitVector",
         "memset",
-        "MakeMissile"
+        "CreateMissile"
       ],
       "usedTypes": [
         "D2SkillArgStrc",
@@ -305,7 +305,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_Ama_GuidedArrow",
+      "name": "CltDoFuncAmaGuidedArrow",
       "address": "004f47b0",
       "lines": [
         {
@@ -315,12 +315,12 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsAma",
       "calledFunctions": [
-        "Skills_CltDoFunc_Ama_GuidedArrow",
+        "CltDoFuncAmaGuidedArrow",
         "GetCooordinates",
-        "SKILLSASS_GetCltMissileByAuraLevel",
+        "GetCltMissileByAuraLevel",
         "GetConfirmedTargetUnit",
         "memset",
-        "MakeMissile",
+        "CreateMissile",
         "SetTargetX",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
@@ -350,7 +350,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_Ama_LinearMissileSpray",
+      "name": "CltDoFuncAmaLinearMissileSpray",
       "address": "004f48f0",
       "lines": [
         {
@@ -360,14 +360,14 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsAma",
       "calledFunctions": [
-        "Skills_CltDoFunc_Ama_LinearMissileSpray",
+        "CltDoFuncAmaLinearMissileSpray",
         "GetConfirmedTargetUnit",
-        "SKILLSASS_GetCltMissileByAuraLevel",
+        "GetCltMissileByAuraLevel",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
         "D2GetSkillCalc",
         "memset",
-        "MakeMissile"
+        "CreateMissile"
       ],
       "usedTypes": [
         "D2SkillArgStrc",
@@ -394,7 +394,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_Ama_Strafe",
+      "name": "CltDoFuncAmaStrafe",
       "address": "004f4a30",
       "lines": [
         {
@@ -404,27 +404,27 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsAma",
       "calledFunctions": [
-        "Skills_CltDoFunc_Ama_Strafe",
+        "CltDoFuncAmaStrafe",
         "GetCurrentSkill",
         "GetParam1",
         "D2GetSkillCalc",
         "GetParam3",
         "GetParam2",
-        "UNITS_FindClientSideUnit",
-        "SKILL_FindClosestTargetWithStats",
+        "UnitGetFromId",
+        "FindClosestTargetWithStats",
         "SetTargetUnitForDynamicUnit",
         "GetCooordinates",
         "GetWeaponClass",
         "memset",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
-        "MakeMissile",
+        "CreateMissile",
         "SetParam1",
         "SetDirectionToTarget",
         "SetParam2",
         "SetParam3",
         "GetTxtSkillParam5",
-        "SKILLS_ApplyDamageReduction"
+        "ApplyDamageReduction"
       ],
       "usedTypes": [
         "D2SkillArgStrc",
@@ -454,7 +454,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_Ama_Fend",
+      "name": "CltDoFuncAmaFend",
       "address": "004f4c20",
       "lines": [
         {
@@ -464,14 +464,14 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsAma",
       "calledFunctions": [
-        "Skills_CltDoFunc_Ama_Fend",
+        "CltDoFuncAmaFend",
         "GetCurrentSkill",
         "GetParam3",
         "GetParam2",
-        "UNITS_FindClientSideUnit",
+        "UnitGetFromId",
         "GetMeleeRangePlusFour",
         "IsInMeleeRange",
-        "SKILL_FindClosestTargetWithStats",
+        "FindClosestTargetWithStats",
         "GetParam1",
         "SetParam1",
         "GetYPosFromDynamicPathUnit",
@@ -481,10 +481,10 @@
         "SetParam3",
         "GetSkillId",
         "GetSkilParam1",
-        "SKILLS_ApplyDamageReduction",
+        "ApplyDamageReduction",
         "GetHitClassForPlayerOrMonster",
-        "UNITSND_GetSkillCastSound",
-        "SOUND_PlaySound"
+        "GetSkillCastSound",
+        "SoundPlaySound"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -512,7 +512,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_Ama_PiercingShot",
+      "name": "CltDoFuncAmaPiercingShot",
       "address": "004f4d90",
       "lines": [
         {
@@ -522,15 +522,15 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsAma",
       "calledFunctions": [
-        "Skills_CltDoFunc_Ama_PiercingShot",
-        "SKILLSASS_GetCltMissileByAuraLevel",
+        "CltDoFuncAmaPiercingShot",
+        "GetCltMissileByAuraLevel",
         "GetConfirmedTargetUnit",
         "D2GetSkillCalc",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
-        "SKILL_FindClosestTargetWithStats",
+        "FindClosestTargetWithStats",
         "memset",
-        "MakeMissile",
+        "CreateMissile",
         "SetTargetX"
       ],
       "usedTypes": [

@@ -126,259 +126,259 @@ namespace D2Client { namespace GAME { namespace Game {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
-uint32_t __stdcall GAME_HasQueuedPrimaryClick_Unref_00402a80();
-void __fastcall TSIntrusiveList_Clear_Unref_0040f860(struct StormLinkedListStrc * pListHead);
-void __fastcall TSIntrusiveList_Clear_Unref_004179f0(struct StormLinkedListStrc * pListHead);
-void __fastcall TSIntrusiveList_Clear_Unref_00417a30(struct StormLinkedListStrc * pListHead);
-void __fastcall TSIntrusiveList_Clear_Unref_00417c30(struct StormLinkedListStrc * pListHead);
-void __fastcall TSIntrusiveList_Clear_Unref_0041c540(struct StormLinkedListStrc * pListHead);
-void __fastcall TSIntrusiveList_Clear_Unref_0041eb20(struct StormLinkedListStrc * pListHead);
-void __fastcall TSIntrusiveList_Clear_Unref_00426ac0(struct StormLinkedListStrc * pListHead);
-void __stdcall GAME_SetAppModeContinue();
-void __fastcall GAMEDATA_TimerInitWithTickCount(uint32_t * pTimerStruct, int, uint32_t dwDurationMs);
-int __fastcall Unreferenced_0044be10(int * pPair);
-uint16_t __fastcall GAMEDATA_SetByteInUshort(uint16_t * pWord, uint16_t byteValue);
+uint32_t __stdcall HasQueuedPrimaryClick();
+void __fastcall TSIntrusiveListClear(struct StormLinkedListStrc * pListHead);
+void __fastcall TSIntrusiveListClear2(struct StormLinkedListStrc * pListHead);
+void __fastcall TSIntrusiveListClear3(struct StormLinkedListStrc * pListHead);
+void __fastcall TSIntrusiveListClear4(struct StormLinkedListStrc * pListHead);
+void __fastcall TSIntrusiveListClear5(struct StormLinkedListStrc * pListHead);
+void __fastcall TSIntrusiveListClear6(struct StormLinkedListStrc * pListHead);
+void __fastcall TSIntrusiveListClear7(struct StormLinkedListStrc * pListHead);
+void __stdcall SetAppModeContinue();
+void __fastcall TimerInitWithTickCount(uint32_t * pTimerStruct, int, uint32_t dwDurationMs);
+int __fastcall Unknown1(int * pPair);
+uint16_t __fastcall SetByteInUshort(uint16_t * pWord, uint16_t byteValue);
 // Setter for gRunKeyDown (run modifier).
 void __fastcall SetRunKeyDown(BOOL bRunKeyDown);
-BOOL __stdcall GAME_GetRunKeyDown();
+BOOL __stdcall GetRunKeyDown();
 void __fastcall SetGlobalAlwaysRun(int32_t nValue);
 BOOL __stdcall GetGlobalAlwaysRun();
-void __fastcall GAMEDATA_SetClickModifier(int32_t bModifierDown);
-BOOL __stdcall GAME_GetClickModifierDown();
+void __fastcall SetClickModifier(int32_t bModifierDown);
+BOOL __stdcall GetClickModifierDown();
 // Compute mouse click modifier flags (run/always-run, modifier key).
 uint16_t __stdcall GetMouseClickFlags();
-void __stdcall GAME_SetMouseButtonEventPending();
-uint32_t __stdcall GAME_GetPrimaryClickState();
-int __stdcall GAME_GetMouseButtonEventState();
-int __stdcall GAME_GetQueuedSecondaryClick();
-int __stdcall GAMEDATA_GetQueuedPrimaryClick();
+void __stdcall SetMouseButtonEventPending();
+uint32_t __stdcall GetPrimaryClickState();
+int __stdcall GetMouseButtonEventState();
+int __stdcall GetQueuedSecondaryClick();
+int __stdcall GetQueuedPrimaryClick();
 // Handle under-mouse primary click: set queued click, build flags, call ClickMap(0,...).
-void __stdcall UnderMouse_PrimaryClick(struct D2UIMouseMsgStrc * pMsg);
-uint32_t __stdcall GAME_HasQueuedPrimaryClick();
-uint32_t __stdcall GAME_HasQueuedSecondaryClickX();
+void __stdcall UnderMousePrimaryClick(struct D2UIMouseMsgStrc * pMsg);
+uint32_t __stdcall HasQueuedPrimaryClick2();
+uint32_t __stdcall HasQueuedSecondaryClickX();
 // Process queued primary click: build flags and call ClickMap(1,x,y,flags).
-// The player pointer stays in ECX across the call to GetMouseClickFlags (MOV ECX,EAX after GetPlayerUnit_UI, CALL GetMouseClickFlags, TEST ECX,ECX): GetMouseClickFlags (0044bec0) writes only EAX.
+// The player pointer stays in ECX across the call to GetMouseClickFlags (MOV ECX,EAX after GetPlayerUnitUI, CALL GetMouseClickFlags, TEST ECX,ECX): GetMouseClickFlags (0044bec0) writes only EAX.
 void __stdcall ProcessQueuedPrimaryClick();
 // Immediate primary click handling: reset click state and call ClickMap(2,...).
 void __stdcall ProcessPrimaryClickImmediate();
 // WM_LBUTTONUP handler: forwards to ProcessPrimaryClickImmediate.
-void __stdcall INPUT_HandlePrimaryClickUp(struct D2UIMouseMsgStrc * pMsg);
-// The player pointer stays in ECX across the call to GetMouseClickFlags (MOV ECX,EAX after GetPlayerUnit_UI, CALL GetMouseClickFlags, TEST ECX,ECX): GetMouseClickFlags (0044bec0) writes only EAX.
-void __stdcall INPUT_HandleRightClick(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall InputHandlePrimaryClickUp(struct D2UIMouseMsgStrc * pMsg);
+// The player pointer stays in ECX across the call to GetMouseClickFlags (MOV ECX,EAX after GetPlayerUnitUI, CALL GetMouseClickFlags, TEST ECX,ECX): GetMouseClickFlags (0044bec0) writes only EAX.
+void __stdcall InputHandleRightClick(struct D2UIMouseMsgStrc * pMsg);
 // Process queued secondary click: build flags (run/modifier) and call ClickMap(4,x,y,flags).
 void __stdcall ProcessQueuedSecondaryClick();
-void Unreferenced_0044c340();
-void __stdcall INPUT_HandleSecondaryClick(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall INPUT_HandleMouseWheel(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall INPUT_HandleScrollDown(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall INPUT_HandleScrollUp(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall INPUT_HandlePageUpDown(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall INPUT_HandleScrollToEnd(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall INPUT_HandleSysCommand(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall INPUT_HandlePassthrough(struct D2UIMouseMsgStrc * pMsg);
+void ResetMouseClickState();
+void __stdcall InputHandleSecondaryClick(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall InputHandleMouseWheel(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall InputHandleScrollDown(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall InputHandleScrollUp(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall InputHandlePageUpDown(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall InputHandleScrollToEnd(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall InputHandleSysCommand(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall InputHandlePassthrough(struct D2UIMouseMsgStrc * pMsg);
 // Handle mouse button event: clear selection/UI, update run key, and normalize queued click state.
 void __stdcall HandleMouseButtonEvent(struct D2UIMouseMsgStrc * pMouseEvent);
-void __fastcall ClientInit_Noop04_Unref_0044c6a0(struct D2IniConfigStrc * pIni);
-void __stdcall GAMEDATA_CheckAutomapCenterOnLoad();
-void __stdcall NET_D2GS_CLIENT_HandleAllNonVariableSizePackets();
+void __fastcall Unknown2(struct D2IniConfigStrc * pIni);
+void __stdcall CheckAutomapCenterOnLoad();
+void __stdcall D2GSHandleAllNonVariableSizePackets();
 // Client-side world tick: init room, missiles, and DenOfEvil lighting for current act.
 void __stdcall GameLoop();
 // Client-side world update. Runs at 25 FPS (same cadence as server loop).
-// Per-frame: GameLoop -> UpdateGfxState -> AnimateTiles -> UpdateLights -> Gfx_UpdateNearbyUnitGfx.
+// Per-frame: GameLoop -> UpdateGfxState -> AnimateTiles -> UpdateLights -> sUpdateNearbyUnitGfx.
 // Also: day/night cycle, room activation, automap, periodic FreeDungeons (13th frame).
 void __stdcall ClientSideGameLoop();
-void __stdcall GAMEDATA_InitializeEclipseEnvironment();
-void __stdcall ExitFunction(uint32_t dwArg1, uint32_t dwArg2, uint32_t dwArg3);
-void __fastcall D2CLIENT_SetExitVar2(BOOL bResult);
-BOOL __stdcall GAMEDATA_GetExitFlag2();
-void __stdcall thunk_WEATHER_FreeDC6Graphics();
-// GAME_FreeClientSideStructures - Client-side cleanup: frees game structures, UI elements, memory pools.
+void __stdcall InitEclipseEnvironment();
+void __stdcall ExitFunc(uint32_t dwArg1, uint32_t dwArg2, uint32_t dwArg3);
+void __fastcall SetExitVar2(BOOL bResult);
+BOOL __stdcall GetExitFlag2();
+void __stdcall WeatherFreeDC6GraphicsThunk();
+// FreeClientSideStructures - Client-side cleanup: frees game structures, UI elements, memory pools.
 // @sourcefile .\GAME\Game.cpp
-void __stdcall GAME_FreeClientSideStructures();
-void __fastcall GAMEDATA_SetDrawFunction(int32_t nDrawMode);
+void __stdcall FreeClientSideStructures();
+void __fastcall SetDrawFunc(int32_t nDrawMode);
 // Returns Levels.txt BlankScreen for the level of the player's current room, 0 when there is no room; halts (line 1502) when the level has no txt line.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-int __stdcall GAMEDATA_GetCurrentLevelBlankScreen();
-// Main render entry point. Called per-frame from CLIENT_GameLoopFrame.
+int __stdcall GetCurrentLevelBlankScreen();
+// Main render entry point. Called per-frame from GameLoopFrame.
 // Flow: BeginScene -> Draw world (floor/units/roofs) -> Draw UI -> EndScene -> Present.
 // Viewport centered on player, supports shake, perspective, isometric transform.
 void __fastcall InGameDraw(int32_t bSkipCursor);
 // Draw localized loading message (single or multi-line) centered on screen.
 void __stdcall DrawLoadingMessage();
 // Compute frame-skip level based on elapsed ticks and fps_drawn.
-uint32_t __fastcall ComputeFrameSkipLevel(int32_t nElapsedTicks, int, int32_t nFpsDrawn);
+uint32_t __fastcall CalcFrameSkipLevel(int32_t nElapsedTicks, int, int32_t nFpsDrawn);
 void __stdcall UpdateFrameStats();
-int Unreferenced_0044cd40();
-void __stdcall GAMEDATA_SendPeriodicPing();
-void __fastcall NET_D2GS_CLIENT_Incoming0x8F_HEARTBEAT_PING(char * pBytes);
-void __fastcall GAME_SetSkillDelayEndFrame(int32_t nValue);
-uint32_t __stdcall GAME_GetSkillDelayEndFrame();
+int ResetFrameStats();
+void __stdcall SendPeriodicPing();
+void __fastcall SCmdHeartbeatPing(char * pBytes);
+void __fastcall SetSkillDelayEndFrame(int32_t nValue);
+uint32_t __stdcall GetSkillDelayEndFrame();
 uint32_t __stdcall GetPing();
-uint32_t __stdcall GAME_GetAveragePing();
-char * GAME_GetWardenResponseTickPart4Ptr();
+uint32_t __stdcall GetAveragePing();
+char * GetWardenResponseTickPart4Ptr();
 // Update mouse modifier key state by reading keybind for command id 0x24; sets INT_007a0664 while pressed.
 void __stdcall UpdateMouseModifierKeyState();
-// pfModes_Save: if hosting, queue EnterGame; otherwise return current client app mode.
-eD2ClientAppMode __stdcall pfModes_Save();
+// PfModesSave: if hosting, queue EnterGame; otherwise return current client app mode.
+eD2ClientAppMode __stdcall PfModesSave();
 // Advance beta screen slideshow to next page.
-void __stdcall BetaScreen_NextPage(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall BetaScreenNextPage(struct D2UIMouseMsgStrc * pMsg);
 // Advance beta screen slideshow if not blocked by input flag.
-void __stdcall BetaScreen_NextPageIfVisible(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall BetaScreenNextPageIfVisible(struct D2UIMouseMsgStrc * pMsg);
 // Draw beta screens; caches result in `gBetaScreenEntries[]` and uses `gD2QServer` congrats image/palette handles when the slideshow is active.
 uint32_t __stdcall DrawBetaScreen(uint32_t dwUnused);
 // Set gCongratzOkClicked when congratz screen is clicked.
-void __stdcall Congratz_SetOkClicked(struct D2UIMouseMsgStrc * pMsg);
-int32_t __fastcall GAMEDATA_GetCenteredTextX(uint16_t nStringId, int32_t nCenterX);
-void __stdcall GAMEDATA_DrawLoadingScreenText();
+void __stdcall CongratzSetOkClicked(struct D2UIMouseMsgStrc * pMsg);
+int32_t __fastcall GetCenteredTextX(uint16_t nStringId, int32_t nCenterX);
+void __stdcall DrawLoadingScreenText();
 // Set gExitCutscenePlayed flag.
 void __stdcall SetExitCutscenePlayed();
-void __stdcall D2CLIENT_SetExitVar3ToTrue();
+void __stdcall SetExitVar3ToTrue();
 // Set pending exit cutscene id (quest/cutscene).
 void __fastcall SetPendingExitCutsceneId(int32_t nCutsceneId);
-struct D2BNetClientCallbacksStrc * __stdcall GAME_GetBNetClientCallbacks();
-// pfModes_ExitGame: cleanup view/UI/record/rosters, then return APPMODE_CONTINUE.
-eD2ClientAppMode __stdcall pfModes_ExitGame();
+struct D2BNetClientCallbacksStrc * __stdcall GetBNetClientCallbacks();
+// PfModesExitGame: cleanup view/UI/record/rosters, then return APPMODE_CONTINUE.
+eD2ClientAppMode __stdcall PfModesExitGame();
 // Apply no-save option (disables saving).
-void __fastcall ClientInit_NoSaveFlag(struct D2IniConfigStrc * pIniConfig);
+void __fastcall NoSaveFlag(struct D2IniConfigStrc * pIniConfig);
 // Set starting act from config; validates and halts on invalid values.
-void __fastcall ClientInit_StartingAct(struct D2IniConfigStrc * pIniConfig);
+void __fastcall StartingAct(struct D2IniConfigStrc * pIniConfig);
 // Apply TCP/IP game server address from config.
-void __fastcall ClientInit_JoinTcpIpServer(struct D2IniConfigStrc * pIniConfig);
+void __fastcall JoinTcpIpServer(struct D2IniConfigStrc * pIniConfig);
 // Apply Battle.net server address from config.
-void __fastcall ClientInit_JoinBNetServer(struct D2IniConfigStrc * pIniConfig);
+void __fastcall JoinBNetServer(struct D2IniConfigStrc * pIniConfig);
 // Apply MCP server address from config.
-void __fastcall ClientInit_JoinMcpServer(struct D2IniConfigStrc * pIniConfig);
+void __fastcall JoinMcpServer(struct D2IniConfigStrc * pIniConfig);
 // Apply player class selection from config (string).
-void __fastcall ClientInit_PlayerClass(struct D2IniConfigStrc * pIniConfig);
-void __fastcall ClientInit_Noop04(struct D2IniConfigStrc * pIni);
-void __fastcall ClientInit_Noop05(struct D2IniConfigStrc * pIni);
-void __fastcall ClientInit_Noop03(struct D2IniConfigStrc * pIni);
+void __fastcall PlayerClass(struct D2IniConfigStrc * pIniConfig);
+void __fastcall Unknown3(struct D2IniConfigStrc * pIni);
+void __fastcall Unknown4(struct D2IniConfigStrc * pIni);
+void __fastcall InitInvincible(struct D2IniConfigStrc * pIni);
 // Set fullscreen rendering mode.
 // Body continues at 0044d76b, the JZ target of 0044d764 - a branch, not a call. Ghidra had a CALL_RETURN flow override there and a separate function named 'GAMEDATA_Noop1'; that made EBP look like a parameter and turned this frame's locals into wild pointers.
 // Retired notes from 'GAMEDATA_Noop1':
-void __fastcall ClientInit_Fullscreen(struct D2IniConfigStrc * pIni);
+void __fastcall Fullscreen(struct D2IniConfigStrc * pIni);
 // Adjust fixed aspect ratio setting based on config.
-void __fastcall ClientInit_AspectRatio(struct D2IniConfigStrc * pIniConfig);
+void __fastcall AspectRatio(struct D2IniConfigStrc * pIniConfig);
 // Select 3DFX renderer.
-void __fastcall ClientInit_Renderer_3DFX(struct D2IniConfigStrc * pIniConfig);
+void __fastcall Renderer3DFX(struct D2IniConfigStrc * pIniConfig);
 // Select OpenGL renderer.
-void __fastcall ClientInit_Renderer_OpenGL(struct D2IniConfigStrc * pIniConfig);
+void __fastcall RendererOpenGL(struct D2IniConfigStrc * pIniConfig);
 // Select Direct3D renderer.
-void __fastcall ClientInit_Renderer_D3D(struct D2IniConfigStrc * pIniConfig);
+void __fastcall RendererD3D(struct D2IniConfigStrc * pIniConfig);
 // Select Rave renderer.
-void __fastcall ClientInit_Renderer_Rave(struct D2IniConfigStrc * pIniConfig);
-void __fastcall ClientInit_Noop01(struct D2IniConfigStrc * pIni);
+void __fastcall RendererRave(struct D2IniConfigStrc * pIniConfig);
+void __fastcall Unknown5(struct D2IniConfigStrc * pIni);
 // Apply gamma setting from config.
-void __fastcall ClientInit_Gamma(struct D2IniConfigStrc * pIniConfig);
+void __fastcall Gamma(struct D2IniConfigStrc * pIniConfig);
 // Apply vsync setting from config.
 // Body continues at 0044d7eb, the JZ target of 0044d7e4 - a branch, not a call. Ghidra had a CALL_RETURN flow override there and a separate function named 'GAMEDATA_Noop2'; that made EBP look like a parameter and turned this frame's locals into wild pointers.
 // Retired notes from 'GAMEDATA_Noop2':
-void __fastcall ClientInit_Vsync(struct D2IniConfigStrc * pIniConfig);
-void __fastcall ClientInit_Noop06(struct D2IniConfigStrc * pIni);
-void __fastcall ClientInit_Noop12(struct D2IniConfigStrc * pIni);
-void __fastcall ClientInit_Noop02(struct D2IniConfigStrc * pIni);
-void __fastcall ClientInit_Noop07(struct D2IniConfigStrc * pIni);
-void __fastcall ClientInit_Noop08(struct D2IniConfigStrc * pIni);
+void __fastcall Vsync(struct D2IniConfigStrc * pIniConfig);
+void __fastcall Unknown7(struct D2IniConfigStrc * pIni);
+void __fastcall InitNoSound(struct D2IniConfigStrc * pIni);
+void __fastcall InitFrameRate(struct D2IniConfigStrc * pIni);
+void __fastcall Unknown6(struct D2IniConfigStrc * pIni);
+void __fastcall Unknown9(struct D2IniConfigStrc * pIni);
 // Enable/init logging from config.
-void __fastcall ClientInit_Log(struct D2IniConfigStrc * pIniConfig);
+void __fastcall Log(struct D2IniConfigStrc * pIniConfig);
 // Apply forced game seed from config.
-void __fastcall ClientInit_CustomSeed(struct D2IniConfigStrc * pIniConfig);
-void __fastcall ClientInit_Noop09(struct D2IniConfigStrc * pIni);
+void __fastcall CustomSeed(struct D2IniConfigStrc * pIniConfig);
+void __fastcall Unknown8(struct D2IniConfigStrc * pIni);
 // Apply character name from config.
-void __fastcall ClientInit_CharName(struct D2IniConfigStrc * pIniConfig);
+void __fastcall CharName(struct D2IniConfigStrc * pIniConfig);
 // Apply realm selection from config.
-void __fastcall ClientInit_Realm(struct D2IniConfigStrc * pIniConfig);
+void __fastcall GameRealm(struct D2IniConfigStrc * pIniConfig);
 // Set arena flags from config.
-void __fastcall ClientInit_ArenaFlags(struct D2IniConfigStrc * pIni);
-void __fastcall ClientInit_Noop10(struct D2IniConfigStrc * pIni);
-void __fastcall ClientInit_Noop11(struct D2IniConfigStrc * pIni);
-void __fastcall ClientInit_Noop15(struct D2IniConfigStrc * pIni);
+void __fastcall ArenaFlags(struct D2IniConfigStrc * pIni);
+void __fastcall InitCheats(struct D2IniConfigStrc * pIni);
+void __fastcall InitTeen(struct D2IniConfigStrc * pIni);
+void __fastcall InitQuestAll(struct D2IniConfigStrc * pIni);
 // Apply player class selection by id.
-void __fastcall ClientInit_PlayerClassId(struct D2IniConfigStrc * pIniConfig);
-void __fastcall GLOBAL_SetGameVersionInfo(struct D2IniConfigStrc * pIniConfig);
-void __fastcall ClientInit_Noop13(struct D2IniConfigStrc * pIni);
-void __fastcall ClientInit_Noop14(struct D2IniConfigStrc * pIni);
+void __fastcall PlayerClassId(struct D2IniConfigStrc * pIniConfig);
+void __fastcall GlobalSetGameVersionInfo(struct D2IniConfigStrc * pIniConfig);
+void __fastcall InitNoPreload(struct D2IniConfigStrc * pIni);
+void __fastcall InitLowEnd(struct D2IniConfigStrc * pIni);
 // Disable data compression and persist setting to registry.
-void __fastcall ClientInit_NoCompression(struct D2IniConfigStrc * pIniConfig);
+void __fastcall NoCompression(struct D2IniConfigStrc * pIniConfig);
 // Enable use of TXT data tables (modding/dev override).
-void __fastcall ClientInit_UseTxt(struct D2IniConfigStrc * pIniConfig);
-void __fastcall ClientInit_Noop16(struct D2IniConfigStrc * pIni);
+void __fastcall UseTxt(struct D2IniConfigStrc * pIniConfig);
+void __fastcall InitBuild(struct D2IniConfigStrc * pIni);
 // Iterates ClientInitFunctions table (52 entries) and calls each non-null init callback; returns data_0070f414 success flag.
 BOOL __fastcall LoadDataForGame(struct D2IniConfigStrc * pIni);
-BOOL __stdcall GAMEDATA_GetExitFlag3();
-void __stdcall UI_ResetInputState();
-void __stdcall GAMEDATA_ClearQueuedClicks();
+BOOL __stdcall GetExitFlag3();
+void __stdcall UIResetInputState();
+void __stdcall ClearQueuedClicks();
 int32_t __stdcall GetEntryIndex();
-uint32_t __stdcall GAMEDATA_GetGlobalTickCount();
-uint32_t __stdcall GAMEDATA_GetGlobalTickCount_Unref_0044dab0();
-uint32_t __stdcall GAME_GetSyncTickCount();
-void __fastcall GAME_SetSyncTickCount(uint32_t dwTickCount);
-uint32_t __stdcall GAMEDATA_GetFpsDrawn();
+uint32_t __stdcall GetGlobalTickCount();
+uint32_t __stdcall GetGlobalTickCount2();
+uint32_t __stdcall GetSyncTickCount();
+void __fastcall SetSyncTickCount(uint32_t dwTickCount);
+uint32_t __stdcall GetFpsDrawn();
 uint32_t __stdcall GetFPSSkip();
-int32_t __stdcall gnRecordingIndex();
+int32_t __stdcall GnRecordingIndex();
 uint32_t __stdcall GetStepsOfMissileMovement();
-struct D2PoolManagerStrc * __stdcall GAME_GetClientPoolManager();
-eD2GSGameType __stdcall CLIENT_GetD2GSGameType();
-void __fastcall GAMEDATA_ExtendTimeout(int32_t nDelayMs);
-void __stdcall GAMEDATA_LoadActTiles(uint8_t nAct);
+struct D2PoolManagerStrc * __stdcall GetClientPoolManager();
+eD2GSGameType __stdcall GetD2GSGameType();
+void __fastcall ExtendTimeout(int32_t nDelayMs);
+void __stdcall LoadActTiles(uint8_t nAct);
 // ESI is not an argument: the body never reads it.
-void GAMEDATA_CheckColorTxtOverride();
-void __stdcall GAME_ToggleBloodFlag();
-BOOL __stdcall GAMEDATA_GetBloodFlag();
-void __fastcall CLIENT_SetDifficulty(char nDifficulty);
-void __fastcall CLIENT_SetExpansion(uint8_t bExpansion);
-void __fastcall CLIENT_SetLadder(BOOL bLadder);
-uint32_t __stdcall GAMEDATA_GetLadderOrGameType();
-BOOL __stdcall CLIENT_CheckExpansion();
+void CheckColorTxtOverride();
+void __stdcall ToggleBloodFlag();
+BOOL __stdcall GetBloodFlag();
+void __fastcall SetDifficulty(char nDifficulty);
+void __fastcall SetExpansion(uint8_t bExpansion);
+void __fastcall SetLadder(BOOL bLadder);
+uint32_t __stdcall GetLadderOrGameType();
+BOOL __stdcall CheckExpansion();
 uint8_t __stdcall GetDificulity();
 // Clear in-game UI flags for several UI elements (data_0070f2c4/348/360).
 void __stdcall ClearInGameUIFlags();
-void __stdcall GAMEDATA_RegisterEventHandlers();
-void __fastcall D2CLIENT_ExitGame(int32_t nParam);
-int32_t __fastcall GAMEDATA_TimerGetRemaining(int32_t * pTimerStruct);
-uint32_t __fastcall GAMEDATA_CheckTimerExpired(struct D2ClientTimerStrc * pTimer);
+void __stdcall RegisterEventHandlers();
+void __fastcall ExitGame(int32_t nParam);
+int32_t __fastcall TimerGetRemaining(int32_t * pTimerStruct);
+uint32_t __fastcall CheckTimerExpired(struct D2ClientTimerStrc * pTimer);
 // Timer helper: checks [start,duration] pair, clears when expired, returns active status.
-uint32_t __fastcall Timer_IsActiveAndUpdate(struct D2ClientTimerStrc * pTimer);
+uint32_t __fastcall TimerIsActiveAndUpdate(struct D2ClientTimerStrc * pTimer);
 // Send exit-game request (0x69) if not already exiting; updates exit flags.
 void __stdcall SendExitGameRequest(struct D2UIMouseMsgStrc * pMsg);
-void __fastcall CLIENT_AllocAct(uint8_t nActNo, int32_t nMapSeed, int32_t nAutomap, eD2LevelId eLevel);
-// GAME_InitClientSide: reset globals, init client pool, view/UI, loading screen, send join packet for network games, init palette/weather/lighting/chat; set CurrentDrawFunction and flags.
+void __fastcall AllocAct(uint8_t nActNo, int32_t nMapSeed, int32_t nAutomap, eD2LevelId eLevel);
+// InitClientSide: reset globals, init client pool, view/UI, loading screen, send join packet for network games, init palette/weather/lighting/chat; set CurrentDrawFunction and flags.
 // @sourcefile .\GAME\Game.cpp
-void __stdcall GAME_InitClientSide();
-void __fastcall CLIENT_ConnectionRefused(int32_t nReason);
+void __stdcall InitClientSide();
+void __fastcall ConnectionRefused(int32_t nReason);
 // While load timer active, draw loading message; otherwise cleanup after loading act.
-uint32_t __stdcall LoadingScreen_TickOrCleanup(uint32_t dwArg1);
-void __stdcall INPUT_HandleMinimapClick(struct D2UIMouseMsgStrc * pMsg);
+uint32_t __stdcall LoadingScreenUpdateOrCleanup(uint32_t dwArg1);
+void __stdcall InputHandleMinimapClick(struct D2UIMouseMsgStrc * pMsg);
 // Handle congratz OK button hit-test; sets gCongratzOkClicked or clears click queues.
-void __stdcall Congratz_HandleOkButton(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall GAMEDATA_DrawCharacterPortrait();
+void __stdcall CongratzHandleOkButton(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall DrawCharacterPortrait();
 // End-game congrats screen; caches images in `gD2QServer.congratsBgImage`/`congratsOkButton` and uses `gD2QServer.frameSkipLevel` to decide whether to skip frames.
-uint32_t __stdcall DRAW_Congratz(uint32_t dwUnused);
-void __stdcall GAMEDATA_ShowEndGameCutscene();
-void __fastcall TSIntrusiveList_Clear(struct StormLinkedListStrc * pListHead);
-void __fastcall TSIntrusiveList_Clear_Unreferenced(struct StormLinkedListStrc * pListHead);
-// Client network timeout checks; triggers CLIENT_ConnectionRefused on long waits or failed connects.
-void __stdcall Client_CheckConnectionTimeouts();
+uint32_t __stdcall DrawCongratz(uint32_t dwUnused);
+void __stdcall ShowEndGameCutscene();
+void __fastcall TSIntrusiveListClear8(struct StormLinkedListStrc * pListHead);
+void __fastcall TSIntrusiveListClear9(struct StormLinkedListStrc * pListHead);
+// Client network timeout checks; triggers ConnectionRefused on long waits or failed connects.
+void __stdcall CheckConnectionTimeouts();
 // Main game loop tick. Runs at ~25 FPS.
 // SP: Server tick (QSERVER_TickAllGames) + ClientSideGameLoop + render
 // MP: Receive packets + ClientSideGameLoop + render
 // Frame skip logic prevents runaway when overloaded. Exits when D2CLIENT_ExitVar3 set.
-uint32_t __stdcall CLIENT_GameLoopFrame(uint32_t dwUnused);
+uint32_t __stdcall GameLoopFrame(uint32_t dwUnused);
 // EnterGame mode. Setup UI flags, start host thread if hosting, init client-side game + sound, then run _Message::MessageGameLoop with DRAW_LowLevelDrawing (main in-game loop). Handles end-of-game cutscenes/cleanup.
-eD2ClientAppMode __stdcall pfModes_EnterGame();
-void __fastcall GAME_TryCopyFrom(::SGAMEDATA * pGame, ::SGAMEDATA * pGame2);
+eD2ClientAppMode __stdcall PfModesEnterGame();
+void __fastcall TryCopyFrom(::SGAMEDATA * pGame, ::SGAMEDATA * pGame2);
 // Register -lng command-line option handler (language file) via SCMD::SCmdRegisterArgument.
 BOOL __stdcall RegisterCmdLineLngOption();
 void __stdcall FreeLanguage();
-void __fastcall ClientInit_Noop16_Unref_00452160(struct D2IniConfigStrc * pIni);
-void __fastcall TSIntrusiveList_Clear_Unreferenced_Unref_0045bb10(struct StormLinkedListStrc * pListHead);
-void __stdcall thunk_GAMEDATA_CheckAutomapCenterOnLoad();
-void __fastcall TSIntrusiveList_Clear_Unreferenced_Unref_00602370(struct StormLinkedListStrc * pListHead);
-void __fastcall TSIntrusiveList_Clear_Unreferenced_Unref_00602390(struct StormLinkedListStrc * pListHead);
-void __fastcall TSIntrusiveList_Clear_Unreferenced_Unref_00603510(struct StormLinkedListStrc * pListHead);
-::CELLIST * __fastcall Unreferenced_00603570(::CELLIST * pCellList);
-void __fastcall TSIntrusiveList_Clear_Unreferenced_Unref_0060e610(struct StormLinkedListStrc * pListHead);
-void __fastcall TSIntrusiveList_Clear_Unreferenced_Unref_006c4140(struct StormLinkedListStrc * pListHead);
+void __fastcall Unknown10(struct D2IniConfigStrc * pIni);
+void __fastcall TSIntrusiveListClear10(struct StormLinkedListStrc * pListHead);
+void __stdcall CheckAutomapCenterOnLoadThunk();
+void __fastcall TSIntrusiveListClear11(struct StormLinkedListStrc * pListHead);
+void __fastcall TSIntrusiveListClear12(struct StormLinkedListStrc * pListHead);
+void __fastcall TSIntrusiveListClear13(struct StormLinkedListStrc * pListHead);
+::CELLIST * __fastcall ConstructCelList(::CELLIST * pCellList);
+void __fastcall TSIntrusiveListClear14(struct StormLinkedListStrc * pListHead);
+void __fastcall TSIntrusiveListClear15(struct StormLinkedListStrc * pListHead);
 #endif // D2_MODULE_D2Client
 // 1 internal function (defined in .cpp)
 

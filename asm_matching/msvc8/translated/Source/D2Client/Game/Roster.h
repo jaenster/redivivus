@@ -70,51 +70,51 @@ void __stdcall ClearBothRosterLists();
 struct D2RosterStrc * __fastcall GetNextRosterPlayer(struct D2RosterStrc * pRoster);
 char * __fastcall GetRosterName(struct D2RosterStrc * pRoster);
 // Insertion-sorts a singly-linked D2RosterStrc list ascending by szRosterName (lexicographic). Builds a new sorted list by walking the original and inserting each node at its comparison position. Returns the sorted head, or NULL on NULL input.
-struct D2RosterStrc * __stdcall ROSTER_SortByName(struct D2RosterStrc * pRoster);
-struct D2RosterStrc * Unreferenced_004796b0();
-struct D2RosterStrc * Unreferenced_00479740();
-struct D2RosterPartyListStrc * __fastcall Unreferenced_00479750(uint16_t nPartyId);
+struct D2RosterStrc * __stdcall SortByName(struct D2RosterStrc * pRoster);
+struct D2RosterStrc * SortPlayersByName();
+struct D2RosterStrc * SortPlayersByLevel();
+struct D2RosterPartyListStrc * __fastcall FindPartyList(uint16_t nPartyId);
 // @sourcefile .\GAME\Roster.cpp
 void __stdcall FreeRosterPartyList();
 // Insertion-sorts the global pRosterPartyList singly-linked list ascending by nPartyId. Rebuilds the list in-place by relinking pNext pointers and reassigns the global head when done. No allocation; operates on the existing D2RosterPartyListStrc chain.
-void __stdcall ROSTER_SortPartyListsByPartyId();
+void __stdcall SortPartyListsByPartyId();
 // @sourcefile .\GAME\Roster.cpp
-void __stdcall ROSTER_GroupPlayersIntoParties();
-void __stdcall ROSTER_SortAllParties();
-void __stdcall ROSTER_FlattenPartyListsIntoSingleRosterChain();
-void __stdcall ROSTER_RebuildPlayerParty();
+void __stdcall GroupPlayersIntoParties();
+void __stdcall SortAllParties();
+void __stdcall FlattenPartyListsIntoSingleRosterChain();
+void __stdcall RebuildPlayerParty();
 // Sets arena score on roster entry by GUID. Score is uint16 from packet 0x65, sign-extended if bit 15 set (negative scores). Triggers party UI rebuild.
-void __fastcall ROSTER_SetArenaScore(int32_t nRosterGUID, uint16_t nArenaScore);
-uint16_t __fastcall Unreferenced_00479b50(struct D2RosterStrc * pRoster);
-int __fastcall Unreferenced_00479b60(int param_1);
-int __fastcall Unreferenced_00479b70(int param_1);
+void __fastcall SetArenaScore(int32_t nRosterGUID, uint16_t nArenaScore);
+uint16_t __fastcall GetRosterGuildFlags(struct D2RosterStrc * pRoster);
+int __fastcall GetRosterGuildTag(int param_1);
+int __fastcall GetRosterGuildName(int param_1);
 // Returns arena score from roster entry field 0x18. Returns 0 if roster is null.
-int32_t __fastcall ROSTER_GetArenaScore(struct D2RosterStrc * pRoster);
+int32_t __fastcall GetArenaScore(struct D2RosterStrc * pRoster);
 uint32_t __fastcall GetRosterLevel(struct D2RosterStrc * pRoster);
 int32_t __fastcall GetRosterCharType(struct D2RosterStrc * pRoster);
 struct D2RosterStrc * __fastcall GetRosterByGUID(int32_t nRosterGUID);
 uint16_t __fastcall GetRosterPartyId(struct D2RosterStrc * pRoster);
 int16_t __fastcall GetUnitPartyId(struct D2UnitStrc * pUnit);
-uint32_t __fastcall ROSTER_GetLootFlag(struct D2RosterStrc * pRoster);
-uint32_t __fastcall ROSTER_GetListenFlag(struct D2RosterStrc * pRoster);
-uint32_t __fastcall ROSTER_GetMuteFlag(struct D2RosterStrc * pRoster);
-int __fastcall ROSTER_GetHostileFlag(struct D2RosterStrc * pRoster);
+uint32_t __fastcall GetLootFlag(struct D2RosterStrc * pRoster);
+uint32_t __fastcall GetListenFlag(struct D2RosterStrc * pRoster);
+uint32_t __fastcall GetMuteFlag(struct D2RosterStrc * pRoster);
+int __fastcall GetHostileFlag(struct D2RosterStrc * pRoster);
 BOOL __fastcall GetRosterInPartyBool(struct D2RosterStrc * pRoster);
-void __fastcall ROSTER_ToggleLootAndSend(struct D2RosterStrc * pRoster);
-void __fastcall ROSTER_ToggleListenAndSend(struct D2RosterStrc * pRoster);
-void __fastcall ROSTER_ToggleMuteAndSend(struct D2RosterStrc * pRoster);
-// Handles a UI party-button click for a roster entry. Transitions bInParty state: 0→4 sends invite (NET 0x5E action 6), 4→0 cancels invite (action 7), 2/3 send accept/decline actions (8/9). State 1 (pending) is an internal error that halts. Always calls ROSTER_RebuildPlayerParty and ResetPartyUi after any state change.
-void __fastcall ClickParty_i(struct D2RosterStrc * pRoster);
-struct D2RosterStrc * __stdcall ROSTER_LeaveParty();
+void __fastcall ToggleLootAndSend(struct D2RosterStrc * pRoster);
+void __fastcall ToggleListenAndSend(struct D2RosterStrc * pRoster);
+void __fastcall ToggleMuteAndSend(struct D2RosterStrc * pRoster);
+// Handles a UI party-button click for a roster entry. Transitions bInParty state: 0→4 sends invite (NET 0x5E action 6), 4→0 cancels invite (action 7), 2/3 send accept/decline actions (8/9). State 1 (pending) is an internal error that halts. Always calls RebuildPlayerParty and ResetPartyUi after any state change.
+void __fastcall ClickPartyI(struct D2RosterStrc * pRoster);
+struct D2RosterStrc * __stdcall LeaveParty2();
 void __stdcall LeaveParty();
-void __fastcall ROSTER_ToggleHostileAndSend(struct D2RosterStrc * pRoster);
+void __fastcall ToggleHostileAndSend(struct D2RosterStrc * pRoster);
 uint32_t __fastcall CheckRostersArePartied(int32_t nRoster1GUID, int32_t nRoster2GUID);
 int32_t __fastcall GetRosterGUID(struct D2RosterStrc * pRoster);
 void __fastcall SetRosterHpAndArea(int32_t nRosterGUID, int32_t nHpPercent, uint16_t eLevel);
 void __fastcall SetRosterPosition(int32_t nRosterGUID, int32_t nX, int32_t nY);
-BOOL __fastcall ROSTER_CheckPlayerInSameParty(struct D2RosterStrc * pRoster);
+BOOL __fastcall CheckPlayerInSameParty(struct D2RosterStrc * pRoster);
 int32_t __fastcall GetRosterHP(int32_t nRosterGUID);
-uint32_t __fastcall ROSTER_CheckPlayerNotHostile(int32_t nRosterGUID);
+uint32_t __fastcall CheckPlayerNotHostile(int32_t nRosterGUID);
 void __fastcall GetRosterPosition(struct D2RosterStrc * pRoster, int * pX, int * pY);
 eD2LevelId __fastcall GetRosterArea(struct D2RosterStrc * pRoster);
 // @wasnamed GetRosterName - one name on two different functions.
@@ -128,26 +128,26 @@ BOOL __fastcall CheckIfUnitHasPartiedRosters(struct D2UnitStrc * pUnit);
 struct D2PlayerListStrc * __fastcall GetPlayerList(int32_t nRosterGUID);
 void __fastcall SetRosterPartyId(int32_t nRosterGUID, uint16_t nPartyId);
 void __fastcall SetRosterInParty(int32_t nRosterGUID, uint8_t bInParty);
-void __fastcall ROSTER_SetPlayerHostileFlag(int32_t nUnitGUID, int32_t nRosterGUID, uint16_t nFlag);
+void __fastcall SetPlayerHostileFlag(int32_t nUnitGUID, int32_t nRosterGUID, uint16_t nFlag);
 // @sourcefile .\GAME\Roster.cpp
 void __fastcall AllocRosterOther(int32_t nOwnerGUID, int32_t nRosterGUID);
 // @sourcefile .\GAME\Roster.cpp
 void __fastcall FreeAllRosterPlayer(int32_t nOwnerGUID, int32_t nRosterGUID);
-BOOL __fastcall ROSTER_CheckPlayerCanLoot(int32_t nLooterGUID, int32_t nOwnerGUID);
-BOOL __fastcall ROSTER_CheckPlayersInSameParty(int32_t nRoster1GUID, int32_t nRoster2GUID);
-BOOL __stdcall ROSTER_CheckAnyPlayerHostileToMe();
-BOOL __fastcall ROSTER_HasIncomingHostile(struct D2RosterStrc * pRoster);
-BOOL __fastcall ROSTER_HasOutgoingHostile(struct D2RosterStrc * pRoster);
-BOOL __fastcall ROSTER_HasIncomingLoot(struct D2RosterStrc * pRoster);
-BOOL __fastcall ROSTER_HasOutgoingLoot(struct D2RosterStrc * pRoster);
+BOOL __fastcall CheckPlayerCanLoot(int32_t nLooterGUID, int32_t nOwnerGUID);
+BOOL __fastcall CheckPlayersInSameParty(int32_t nRoster1GUID, int32_t nRoster2GUID);
+BOOL __stdcall CheckAnyPlayerHostileToMe();
+BOOL __fastcall HasIncomingHostile(struct D2RosterStrc * pRoster);
+BOOL __fastcall HasOutgoingHostile(struct D2RosterStrc * pRoster);
+BOOL __fastcall HasIncomingLoot(struct D2RosterStrc * pRoster);
+BOOL __fastcall HasOutgoingLoot(struct D2RosterStrc * pRoster);
 BOOL __fastcall RosterIsFemale(struct D2RosterStrc * pRoster);
 void __fastcall SetRosterPlayerHpPercent(int32_t nRosterGUID, uint8_t nHpPercent);
 int32_t __fastcall GetRosterPlayerHpPercent(int32_t nRosterGUID);
-// Adds or refreshes a player entry in gpRosterPlayers. Looks up the player by name/GUID; if absent, allocates a new D2RosterStrc (recycling from gpRosterOther if available), attaches a fresh player list, populates fields via ROSTER_InitializeFields, and prepends to gpRosterPlayers. If the player already exists, only refreshes fields. Always rebuilds the party list and resets the party UI afterward.
+// Adds or refreshes a player entry in gpRosterPlayers. Looks up the player by name/GUID; if absent, allocates a new D2RosterStrc (recycling from gpRosterOther if available), attaches a fresh player list, populates fields via InitFields, and prepends to gpRosterPlayers. If the player already exists, only refreshes fields. Always rebuilds the party list and resets the party UI afterward.
 // @sourcefile .\GAME\Roster.cpp
-void __fastcall ROSTER_AllocOrUpdatePlayer(int nPlayerGUID, int nCharType, char * szPlayerName, short nUnitLevel, short nPartyId, short nUnk1, int bInParty, short nGuildFlags, char * szGuildTag, char * szGuildName);
-void __fastcall ROSTER_UpdatePlayerPartyInfo(int32_t nUnitGuid, int16_t nPartyId, int16_t nUnitLevel, uint32_t nRelationship, BOOL bInParty);
-// Removes a departing player from gpRosterPlayers by nPlayerUid (GUID). Unlinks the matching D2RosterStrc, frees its pPlayerList and pRosterLinkList chain, then frees the node itself. Always calls ROSTER_RebuildPlayerParty and ResetPartyUi at the end, whether or not the player was found.
+void __fastcall AllocOrUpdatePlayer(int nPlayerGUID, int nCharType, char * szPlayerName, short nUnitLevel, short nPartyId, short nUnk1, int bInParty, short nGuildFlags, char * szGuildTag, char * szGuildName);
+void __fastcall UpdatePlayerPartyInfo(int32_t nUnitGuid, int16_t nPartyId, int16_t nUnitLevel, uint32_t nRelationship, BOOL bInParty);
+// Removes a departing player from gpRosterPlayers by nPlayerUid (GUID). Unlinks the matching D2RosterStrc, frees its pPlayerList and pRosterLinkList chain, then frees the node itself. Always calls RebuildPlayerParty and ResetPartyUi at the end, whether or not the player was found.
 // @sourcefile .\GAME\Roster.cpp
 void __fastcall PlayerLeft(int32_t nPlayerUid);
 #endif // D2_MODULE_D2Client

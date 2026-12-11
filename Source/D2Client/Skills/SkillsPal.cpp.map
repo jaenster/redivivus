@@ -4,7 +4,7 @@
   "file": "Source/D2Client/Skills/SkillsPal.cpp",
   "functions": [
     {
-      "name": "Skills_CltDoFunc_Pal_Sacrifice",
+      "name": "CltDoFuncPalSacrifice",
       "address": "004c9490",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsPal",
       "calledFunctions": [
-        "Skills_CltDoFunc_Pal_Sacrifice",
+        "CltDoFuncPalSacrifice",
         "GetConfirmedTargetUnit",
         "GetVelocity",
         "UnitGetModuloFromSeed",
@@ -22,7 +22,7 @@
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
         "D2GetSkillCalc",
-        "MakeMissileAtXY"
+        "CreateMissileAtXY"
       ],
       "usedTypes": [
         "D2SkillsTxt",
@@ -50,7 +50,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_Pal_BlessedHammer",
+      "name": "CltDoFuncPalBlessedHammer",
       "address": "004c95e0",
       "lines": [
         {
@@ -60,11 +60,11 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsPal",
       "calledFunctions": [
-        "Skills_CltDoFunc_Pal_BlessedHammer",
-        "SKILLSASS_GetCltMissileByAuraLevel",
+        "CltDoFuncPalBlessedHammer",
+        "GetCltMissileByAuraLevel",
         "GetCooordinates",
         "memset",
-        "MakeMissile",
+        "CreateMissile",
         "SetPathType",
         "CalcPath"
       ],
@@ -93,7 +93,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_Pal_FistOfHeavens",
+      "name": "CltDoFuncPalFistOfHeavens",
       "address": "004c96d0",
       "lines": [
         {
@@ -103,13 +103,13 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsPal",
       "calledFunctions": [
-        "Skills_CltDoFunc_Pal_FistOfHeavens",
-        "SKILLSASS_GetCltMissileByAuraLevel",
+        "CltDoFuncPalFistOfHeavens",
+        "GetCltMissileByAuraLevel",
         "GetConfirmedTargetUnit",
         "memset",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
-        "MakeMissile",
+        "CreateMissile",
         "SetTargetX",
         "SetTargetY"
       ],
@@ -137,7 +137,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_Pal_RandomRadiusMissileField",
+      "name": "CltDoFuncPalRandomRadiusMissileField",
       "address": "004c97c0",
       "lines": [
         {
@@ -147,17 +147,17 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsPal",
       "calledFunctions": [
-        "Skills_CltDoFunc_Pal_RandomRadiusMissileField",
+        "CltDoFuncPalRandomRadiusMissileField",
         "UnitGetRoom",
         "DrlgRoomIsRoomInTown",
-        "SKILLSASS_GetCltMissileByAuraLevel",
+        "GetCltMissileByAuraLevel",
         "D2GetSkillCalc",
         "UnitGetModuloFromSeed",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
         "memset",
         "RandomRandomNumberSelector",
-        "MakeMissile",
+        "CreateMissile",
         "SetDirectionAndNewDirection"
       ],
       "usedTypes": [
@@ -188,7 +188,7 @@
       ]
     },
     {
-      "name": "SKILL_DrawChargeTrail",
+      "name": "DrawChargeTrail",
       "address": "004c9990",
       "lines": [
         {
@@ -198,7 +198,7 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsPal",
       "calledFunctions": [
-        "SKILL_DrawChargeTrail",
+        "DrawChargeTrail",
         "GetCurrentSkill",
         "GetScreenX",
         "GetScreenY",
@@ -210,7 +210,7 @@
         "PerspecitveScalePosition",
         "DrawGetWorldOffsetX",
         "DrawGetWorldOffsetY",
-        "DRAW_WORLD_Unit_1"
+        "DrawWorldUnit1"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -236,7 +236,7 @@
       ]
     },
     {
-      "name": "Skills_CltStFunc_SetupHolyChargeMovement",
+      "name": "CltStFuncInitHolyChargeMovement",
       "address": "004c9b40",
       "lines": [
         {
@@ -246,16 +246,16 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsPal",
       "calledFunctions": [
-        "Skills_CltStFunc_SetupHolyChargeMovement",
+        "CltStFuncInitHolyChargeMovement",
         "GetCurrentSkill",
         "GetSkillId",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "GetFlags",
         "GetConfirmedTargetUnit",
         "IsInMeleeRange",
-        "CLIENT_HandleUnitMessage0x16",
-        "SKILLSCLT_CalcChargeSkillDuration",
-        "SOUND_PlaySound",
+        "HandleUnitMessage0x16",
+        "CalcChargeSkillDuration",
+        "SoundPlaySound",
         "StatsGetState",
         "SetParam1",
         "SetParam2",
@@ -271,7 +271,7 @@
         "FaceTarget",
         "SetFlags",
         "SetParam3",
-        "SKILL_CreateActiveSkillStatList"
+        "CreateActiveSkillStatList"
       ],
       "usedTypes": [
         "D2CharStatsTxt",
@@ -302,7 +302,7 @@
       ]
     },
     {
-      "name": "SKILLS_FindClosestTargetExcludingGUID",
+      "name": "FindClosestTargetExcludingGUID",
       "address": "004c9d50",
       "lines": [
         {
@@ -312,8 +312,8 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsPal",
       "calledFunctions": [
-        "SKILLS_FindClosestTargetExcludingGUID",
-        "SKILL_FindClosestTargetWithStats"
+        "FindClosestTargetExcludingGUID",
+        "FindClosestTargetWithStats"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -331,7 +331,7 @@
       ]
     },
     {
-      "name": "SKILL_GetSequenceEventFrame",
+      "name": "GetSequenceEventFrame",
       "address": "004c9d70",
       "lines": [
         {
@@ -341,7 +341,7 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsPal",
       "calledFunctions": [
-        "SKILL_GetSequenceEventFrame",
+        "GetSequenceEventFrame",
         "GetSequenceTxt",
         "GetCounter2"
       ],
@@ -359,7 +359,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_Pal_Charge",
+      "name": "CltDoFuncPalCharge",
       "address": "004c9db0",
       "lines": [
         {
@@ -369,21 +369,21 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsPal",
       "calledFunctions": [
-        "Skills_CltDoFunc_Pal_Charge",
+        "CltDoFuncPalCharge",
         "GetCurrentSkill",
         "GetFlags",
         "GetSequenceTxt",
         "GetCounter2",
-        "SKILL_GetSequenceEventFrame",
+        "GetSequenceEventFrame",
         "GetParam1",
         "GetParam2",
-        "UNITS_FindClientSideUnit",
+        "UnitGetFromId",
         "IsInMeleeRange",
         "SetFlags",
         "SetSequenceFrame",
         "GetParam3",
         "SetParam3",
-        "SKILL_FindClosestTargetWithStats",
+        "FindClosestTargetWithStats",
         "SetParam1",
         "SetParam2",
         "MonStatsGetBaseId",
@@ -391,7 +391,7 @@
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
         "SetDirectionToTarget",
-        "UNITSND_PlayAttackSound"
+        "PlayAttackSound"
       ],
       "usedTypes": [
         "D2MonSeqTxt",
@@ -419,7 +419,7 @@
       ]
     },
     {
-      "name": "SKILL_StopAndClearUninterruptable",
+      "name": "StopAndClearUninterruptable",
       "address": "004ca000",
       "lines": [
         {
@@ -429,7 +429,7 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsPal",
       "calledFunctions": [
-        "SKILL_StopAndClearUninterruptable",
+        "StopAndClearUninterruptable",
         "GetSkillByEnum",
         "GetFlags",
         "SetFlags",
@@ -454,7 +454,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_State_OpenWounds",
+      "name": "CltDoFuncStateOpenWounds",
       "address": "004ca030",
       "lines": [
         {
@@ -464,9 +464,9 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsPal",
       "calledFunctions": [
-        "Skills_CltDoFunc_State_OpenWounds",
+        "CltDoFuncStateOpenWounds",
         "GetEntryIndex",
-        "MONSTER_SpawnBloodParticles"
+        "SpawnBloodParticles"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -491,7 +491,7 @@
       ]
     },
     {
-      "name": "SKILL_ExecuteItemCast",
+      "name": "ExecuteItemCast",
       "address": "004ca060",
       "lines": [
         {
@@ -501,7 +501,7 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsPal",
       "calledFunctions": [
-        "SKILL_ExecuteItemCast",
+        "ExecuteItemCast",
         "GetConfirmedTargetUnit",
         "GetXSP1",
         "GetYSP1",
@@ -510,10 +510,10 @@
         "IsActive",
         "StatsGetState",
         "SetState",
-        "SKILLS_CastSkillClientArgsReversed",
-        "SOUND_PlaySound",
-        "GFX_AddOverlayToUnit",
-        "SKILL_ExecuteClientDoFunc"
+        "CastSkillClientArgsReversed",
+        "SoundPlaySound",
+        "AddOverlayToUnit",
+        "ExecuteClientDoFunc"
       ],
       "usedTypes": [
         "D2SkillsTxt",
@@ -558,7 +558,7 @@
       ]
     },
     {
-      "name": "SKILL_ExecuteItemCastOnUnit",
+      "name": "ExecuteItemCastOnUnit",
       "address": "004ca200",
       "lines": [
         {
@@ -568,8 +568,8 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsPal",
       "calledFunctions": [
-        "SKILL_ExecuteItemCastOnUnit",
-        "SKILL_ExecuteItemCast"
+        "ExecuteItemCastOnUnit",
+        "ExecuteItemCast"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -602,7 +602,7 @@
       ]
     },
     {
-      "name": "SKILL_ExecuteItemCastAtCoords",
+      "name": "ExecuteItemCastAtCoords",
       "address": "004ca230",
       "lines": [
         {
@@ -612,8 +612,8 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsPal",
       "calledFunctions": [
-        "SKILL_ExecuteItemCastAtCoords",
-        "SKILL_ExecuteItemCast"
+        "ExecuteItemCastAtCoords",
+        "ExecuteItemCast"
       ],
       "usedTypes": [
         "D2UnitStrc",

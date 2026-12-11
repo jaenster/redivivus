@@ -270,7 +270,7 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_3(D2UnitStrc * p)
 }
 
 // 1.14d mac: 000695f4
-static uint32_t GFX_HashTextureName(char * pArchive) {
+static uint32_t sHashTextureName(char * pArchive) {
     char DVar1;
     int nLen = (int)strlen(pArchive);
     if ((uint32_t)nLen >= 8) {
@@ -283,7 +283,7 @@ static uint32_t GFX_HashTextureName(char * pArchive) {
 }
 
 // 1.14d mac: 000695a0
-static void __fastcall GFX_ExtractFilenameFromPath(char * szPath, char * szOutFilename) {
+static void __fastcall sExtractFilenameFromPath(char * szPath, char * szOutFilename) {
     char* pcEnd = szPath;
     pcEnd = pcEnd + strlen(pcEnd) + 1;
     char* pcCur = szPath + (int)(pcEnd - (szPath + 1) - 4);
@@ -305,11 +305,11 @@ static void __fastcall GFX_ExtractFilenameFromPath(char * szPath, char * szOutFi
 }
 
 // 1.14d mac: 0006938b
-void * __stdcall GFX_FindTextureInCache(D2CofCacheStrc * pTextureCache, char * szPath) {
+void * __stdcall FindTextureInCache(D2CofCacheStrc * pTextureCache, char * szPath) {
     char szFilename[260] = { 0 };
-    GFX_ExtractFilenameFromPath(szPath, szFilename);
+    sExtractFilenameFromPath(szPath, szFilename);
     _strlwr(szFilename);
-    for (D2CofTextureCacheEntryStrc* pEntry = pTextureCache->apBuckets[GFX_HashTextureName(szFilename)]; pEntry; pEntry = pEntry->pNext) {
+    for (D2CofTextureCacheEntryStrc* pEntry = pTextureCache->apBuckets[sHashTextureName(szFilename)]; pEntry; pEntry = pEntry->pNext) {
       if (((uint32_t*)szFilename)[0] == ((uint32_t*)pEntry->szName)[0] && ((uint32_t*)szFilename)[1] == ((uint32_t*)pEntry->szName)[1]) {
         return pEntry;
       }
@@ -320,11 +320,11 @@ void * __stdcall GFX_FindTextureInCache(D2CofCacheStrc * pTextureCache, char * s
 
 // @sourcefile .\ENGINE\Gfx.cpp
 // 1.14d mac: 00069427
-static void * __stdcall GFX_LoadCofFile(D2CofCacheStrc * pTextureCache, char * szPath) {
+static void * __stdcall sLoadCofFile(D2CofCacheStrc * pTextureCache, char * szPath) {
     char szFilename[MAX_PATH] = { 0 };
-    GFX_ExtractFilenameFromPath(szPath, szFilename);
+    sExtractFilenameFromPath(szPath, szFilename);
     _strlwr(szFilename);
-    if (!GFX_FindTextureInCache(pTextureCache, szFilename)) {
+    if (!FindTextureInCache(pTextureCache, szFilename)) {
       D2CofTextureCacheEntryStrc* pEntry = D2_NEW_AT(D2CofTextureCacheEntryStrc, ".\\ENGINE\\Gfx.cpp", 0xdc);
       memset(pEntry, 0, sizeof(*pEntry));
       pEntry->dwFlags |= 1;
@@ -339,7 +339,7 @@ static void * __stdcall GFX_LoadCofFile(D2CofCacheStrc * pTextureCache, char * s
         exit(-1);
       }
 
-      const uint32_t nHash = GFX_HashTextureName(szFilename);
+      const uint32_t nHash = sHashTextureName(szFilename);
       pEntry->pNext = pTextureCache->apBuckets[nHash];
       pTextureCache->apBuckets[nHash] = pEntry;
       gnCofCacheMemUsage += pEntry->nFileSize + sizeof(*pEntry);
@@ -350,7 +350,7 @@ static void * __stdcall GFX_LoadCofFile(D2CofCacheStrc * pTextureCache, char * s
 }
 
 // @sourcefile .\ENGINE\Gfx.cpp
-static void __stdcall GFX_LoadAndHashCofArchive(char * szPath, D2CofCacheStrc * pCache) {
+static void __stdcall sLoadAndHashCofArchive(char * szPath, D2CofCacheStrc * pCache) {
     uint32_t* puVar1;
     uint32_t nBucket;
     char DVar1;
@@ -461,7 +461,7 @@ static void __stdcall GFX_LoadAndHashCofArchive(char * szPath, D2CofCacheStrc * 
     pCache->nFrameCount = 1;
 }
 
-static void GFX_SyncStateOverlayPriority(D2GfxUnknown_0xa8 * pOverlay, D2GfxInfoStrc * pGfxInfo) {
+static void sSyncStateOverlayPriority(D2GfxUnknown_0xa8 * pOverlay, D2GfxInfoStrc * pGfxInfo) {
     D2GfxUnknown_0xa8* pCur = pGfxInfo->pOverlayList;
     do {
       if (!pCur) {
@@ -486,7 +486,7 @@ static void GFX_SyncStateOverlayPriority(D2GfxUnknown_0xa8 * pOverlay, D2GfxInfo
 }
 
 // 1.14d mac: 000643c0
-static void __stdcall GFX_RemoveStateOverlayAndReprioritize(D2UnitStrc * pUnit, D2GfxInfoStrc * pGfxInfo, D2GfxUnknown_0xa8 * pOverlay) {
+static void __stdcall sRemoveStateOverlayAndReprioritize(D2UnitStrc * pUnit, D2GfxInfoStrc * pGfxInfo, D2GfxUnknown_0xa8 * pOverlay) {
     int nState = pOverlay->nStatePriorityValue;
     BOOL bHasState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, nState);
     if (bHasState) {
@@ -539,7 +539,7 @@ static void __stdcall GFX_RemoveStateOverlayAndReprioritize(D2UnitStrc * pUnit, 
 // @sourcefile .\ENGINE\Gfx.cpp
 // 1.14d mac: 000644e7
 // codegen-chosen: file-static and not inlined; only this file calls it, and as a static the walk compares pOverlay from the frame
-static __declspec(noinline) void __stdcall GFX_RemoveOverlayFromUnit(D2UnitStrc * pUnit, D2GfxUnknown_0xa8 * pOverlay) {
+static __declspec(noinline) void __stdcall RemoveOverlayFromUnit(D2UnitStrc * pUnit, D2GfxUnknown_0xa8 * pOverlay) {
     D2GfxUnknown_0xa8* pMemoryToFree;
     D2GfxInfoStrc* pGfxInfo = UNIT::CUnit::GetGfxInfo(pUnit);
     if (!pGfxInfo) {
@@ -567,14 +567,14 @@ static __declspec(noinline) void __stdcall GFX_RemoveOverlayFromUnit(D2UnitStrc 
       pGfxInfo->pOverlayList = pMemoryToFree->pNext;
     }
     if (pMemoryToFree->nOverlayType == 8) {
-      GFX_RemoveStateOverlayAndReprioritize(pUnit, pGfxInfo, pMemoryToFree);
+      sRemoveStateOverlayAndReprioritize(pUnit, pGfxInfo, pMemoryToFree);
     }
 
     D2_FREE_AT(pMemoryToFree, ".\\ENGINE\\Gfx.cpp", 0x1e1);
 }
 
 // 1.14d mac: 00063d90
-BOOL __fastcall GFX_HasOverlayOfType(D2UnitStrc * pUnit, int32_t nOverlayType) {
+BOOL __fastcall HasOverlayOfType(D2UnitStrc * pUnit, int32_t nOverlayType) {
     D2GfxInfoStrc* pGfxInfo = UNIT::CUnit::GetGfxInfo(pUnit);
     if (!pGfxInfo) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1ea);
@@ -596,7 +596,7 @@ BOOL __fastcall GFX_HasOverlayOfType(D2UnitStrc * pUnit, int32_t nOverlayType) {
     return 1;
 }
 
-void __fastcall GFX_SetOverlayFrame(D2UnitStrc * pUnit, int32_t nOverlayId, int32_t nFrame) {
+void __fastcall SetOverlayFrame(D2UnitStrc * pUnit, int32_t nOverlayId, int32_t nFrame) {
     D2GfxUnknown_0xa8* pCur;
     D2GfxInfoStrc* pGfxInfo = UNIT::CUnit::GetGfxInfo(pUnit);
     if (!pGfxInfo) {
@@ -623,7 +623,7 @@ void __fastcall GFX_SetOverlayFrame(D2UnitStrc * pUnit, int32_t nOverlayId, int3
 }
 
 // 1.14d mac: 00063df5
-void __fastcall GFX_DrawOverlayOnUnit(D2UnitStrc * pUnit, int32_t nOverlayId, int32_t nScreenX, int32_t nScreenY) {
+void __fastcall DrawOverlayOnUnit(D2UnitStrc * pUnit, int32_t nOverlayId, int32_t nScreenX, int32_t nScreenY) {
     D2GfxDataStrc sGfxData;
     int nAssignResult;
     D2GfxInfoStrc* pGfxInfo = UNIT::CUnit::GetGfxInfo(pUnit);
@@ -662,7 +662,7 @@ void __fastcall GFX_DrawOverlayOnUnit(D2UnitStrc * pUnit, int32_t nOverlayId, in
 
           memset(&sGfxData, 0, sizeof(sGfxData));
           sGfxData.nOverlayId = nOverlayId;
-          if (!GfxUtil::DC6_AssignParams(&sGfxData, nullptr, nullptr, (uint32_t)D2Common::Units::GetDirection(pUnit), nFrame, &nAssignResult, 1, -1)) {
+          if (!GfxUtil::DC6AssignParams(&sGfxData, nullptr, nullptr, (uint32_t)D2Common::Units::GetDirection(pUnit), nFrame, &nAssignResult, 1, -1)) {
             return;
           }
 
@@ -675,7 +675,7 @@ void __fastcall GFX_DrawOverlayOnUnit(D2UnitStrc * pUnit, int32_t nOverlayId, in
 }
 
 // 1.14d mac: 00066730
-void __stdcall DRAW_UNIT_States(D2UnitStrc * pUnit, int32_t nBlendMode, int32_t bSecondPass, int32_t nScreenX, int32_t nScreenY, int32_t bRaiseY) {
+void __stdcall DrawUnitStates(D2UnitStrc * pUnit, int32_t nBlendMode, int32_t bSecondPass, int32_t nScreenX, int32_t nScreenY, int32_t bRaiseY) {
     D2GfxDataStrc sGfxData;
     D2GfxInfoStrc* pGfxInfo = UNIT::CUnit::GetGfxInfo(pUnit);
     if (!pGfxInfo) {
@@ -713,9 +713,9 @@ void __stdcall DRAW_UNIT_States(D2UnitStrc * pUnit, int32_t nBlendMode, int32_t 
       nDrawY = nScreenY + 0x10;
     }
 
-    nDrawX += Particle::PARTICLE_GetX(pUnit);
-    nDrawY += Particle::PARTICLE_GetY(pUnit);
-    nDrawY += Particle::PARTICLE_GetScreenZ(pUnit);
+    nDrawX += Particle::GetX(pUnit);
+    nDrawY += Particle::GetY(pUnit);
+    nDrawY += Particle::GetScreenZ(pUnit);
     if (bRaiseY) {
       nDrawY -= 8;
     }
@@ -748,13 +748,13 @@ void __stdcall DRAW_UNIT_States(D2UnitStrc * pUnit, int32_t nBlendMode, int32_t 
 
       memset(&sGfxData, 0, sizeof(sGfxData));
       sGfxData.nOverlayId = nThisOverlayId;
-      if (!GfxUtil::DC6_AssignParams(&sGfxData, nullptr, nullptr, (uint32_t)D2Common::Units::GetDirection(pUnit), nFrame, &nScreenX, 1, -1)) {
+      if (!GfxUtil::DC6AssignParams(&sGfxData, nullptr, nullptr, (uint32_t)D2Common::Units::GetDirection(pUnit), nFrame, &nScreenX, 1, -1)) {
         return;
       }
 
       if (nFrame < (int)pCur->nFrameDelay >> 8) {
-        if (pOverlayTxt->LocalBlood && GAME::Game::GAMEDATA_GetBloodFlag()) {
-          GAME::PalShift::PALSHIFT_GetGreenBloodTable();
+        if (pOverlayTxt->LocalBlood && GAME::Game::GetBloodFlag()) {
+          GAME::PalShift::GetGreenBloodTable();
         }
 
         D2gfx::D2GFX::DrawImage(&sGfxData, pCur->nOffsetX + nDrawX, pCur->nOffsetY + nDrawY, nBlendMode, (DRAWMODE)pOverlayTxt->Trans, nullptr);
@@ -768,7 +768,7 @@ void __stdcall DRAW_UNIT_States_HaltTail(int nLine) {
 }
 
 // 1.14d mac: 000649f0
-D2_INLINE uint8_t * __fastcall GFX_GetGfxInfoCofData(D2UnitStrc * pUnit, int32_t pAnimMode) {
+D2_INLINE uint8_t * __fastcall GetGfxInfoCofData(D2UnitStrc * pUnit, int32_t pAnimMode) {
     D2GfxInfoUnkStrc* pCur;
     D2GfxInfoStrc* pGfxInfo = UNIT::CUnit::GetGfxInfo(pUnit);
     if (!pGfxInfo) {
@@ -785,14 +785,14 @@ D2_INLINE uint8_t * __fastcall GFX_GetGfxInfoCofData(D2UnitStrc * pUnit, int32_t
 }
 
 // 1.14d mac: 00064a27
-D2GfxInfoUnkStrc * __fastcall GFX_FindGfxInfoByModeAndWeapon(D2UnitStrc * pUnit, int32_t nWeaponParam, int nAnimMode) {
+D2GfxInfoUnkStrc * __fastcall FindGfxInfoByModeAndWeapon(D2UnitStrc * pUnit, int32_t nWeaponParam, int nAnimMode) {
     D2GfxInfoStrc* pGfxInfo = UNIT::CUnit::GetGfxInfo(pUnit);
     if (!pGfxInfo) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3ac);
       exit(-1);
     }
     if (nAnimMode == -1) {
-      nAnimMode = Source::ClientEngine::CLIENT_GetEffectiveAnimMode(pUnit);
+      nAnimMode = Source::ClientEngine::GetEffectiveAnimMode(pUnit);
     }
 
     D2GfxInfoUnkStrc* pCur = pGfxInfo->pGfxInfoUnk;
@@ -811,7 +811,7 @@ D2GfxInfoUnkStrc * __fastcall GFX_FindGfxInfoByModeAndWeapon(D2UnitStrc * pUnit,
 }
 
 // @sourcefile .\ENGINE\Gfx.cpp
-static BOOL GFX_FreeGfxInfoEntry(D2UnitStrc * pUnit, D2GfxInfoUnkStrc * pGfxInfoUnk) {
+static BOOL sFreeGfxInfoEntry(D2UnitStrc * pUnit, D2GfxInfoUnkStrc * pGfxInfoUnk) {
     D2GfxInfoUnkStrc* pMemoryToFree;
     D2GfxInfoStrc* pGfxInfo = UNIT::CUnit::GetGfxInfo(pUnit);
     if (!pGfxInfo) {
@@ -845,7 +845,7 @@ static BOOL GFX_FreeGfxInfoEntry(D2UnitStrc * pUnit, D2GfxInfoUnkStrc * pGfxInfo
     return 1;
 }
 
-static BOOL __stdcall GFX_FindOrEvictGfxInfoEntry(int32_t nWeaponParam, D2GfxInfoUnkStrc * * ppGfxInfoUnk, uint8_t * * pnOutCofData, D2UnitStrc * pUnit, int nAnimMode) {
+static BOOL __stdcall sFindOrEvictGfxInfoEntry(int32_t nWeaponParam, D2GfxInfoUnkStrc * * ppGfxInfoUnk, uint8_t * * pnOutCofData, D2UnitStrc * pUnit, int nAnimMode) {
     BOOL bFreed;
     D2GfxInfoUnkStrc* pCur;
     D2GfxInfoStrc* pGfxInfo = UNIT::CUnit::GetGfxInfo(pUnit);
@@ -855,7 +855,7 @@ static BOOL __stdcall GFX_FindOrEvictGfxInfoEntry(int32_t nWeaponParam, D2GfxInf
     } else {
       uint8_t* pCofData;
       if (nAnimMode == -1) {
-        nAnimMode = Source::ClientEngine::CLIENT_GetEffectiveAnimMode(pUnit);
+        nAnimMode = Source::ClientEngine::GetEffectiveAnimMode(pUnit);
       }
 
       pCur = pGfxInfo->pGfxInfoUnk;
@@ -876,9 +876,9 @@ static BOOL __stdcall GFX_FindOrEvictGfxInfoEntry(int32_t nWeaponParam, D2GfxInf
       }
 
       *ppGfxInfoUnk = 0;
-      pCofData = GFX_GetGfxInfoCofData(pUnit, nAnimMode);
+      pCofData = GetGfxInfoCofData(pUnit, nAnimMode);
       *pnOutCofData = pCofData;
-      bFreed = GFX_FreeGfxInfoEntry(pUnit, (D2GfxInfoUnkStrc*)pCur->pCofDataArray);
+      bFreed = sFreeGfxInfoEntry(pUnit, (D2GfxInfoUnkStrc*)pCur->pCofDataArray);
       if (!bFreed) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x406);
         exit(-1);
@@ -890,16 +890,16 @@ static BOOL __stdcall GFX_FindOrEvictGfxInfoEntry(int32_t nWeaponParam, D2GfxInf
 
 // @sourcefile .\ENGINE\Gfx.cpp
 // 1.14d mac: 00069668
-static uint8_t * __stdcall GFX_LoadCompositCof(uint8_t * * pnOutCofData, uint32_t nAnimMode, D2UnitStrc * pUnit) {
+static uint8_t * __stdcall sLoadCompositCof(uint8_t * * pnOutCofData, uint32_t nAnimMode, D2UnitStrc * pUnit) {
     int nWeaponParam = 0;
     char szCofPath[260] = {0};
-    if (!GfxUtil::GFXUTIL_IsValidUnitType(pUnit)) {
+    if (!GfxUtil::IsValidUnitType(pUnit)) {
       return nullptr;
     }
 
     D2UnitStrc* pOwner;
     D2InventoryStrc* pInventory;
-    if (pUnit && FlagBit_D2UnitStrc_eUnitFlagsEx_3(pUnit) && D2Common::DATATBLS::ItemStats::CheckUnitHasStateFlagIndex(pUnit, 0x25) && (pOwner = UNIT::CUnit::MISSILE_GetOwnerUnit(pUnit)) != nullptr) {
+    if (pUnit && FlagBit_D2UnitStrc_eUnitFlagsEx_3(pUnit) && D2Common::DATATBLS::ItemStats::CheckUnitHasStateFlagIndex(pUnit, 0x25) && (pOwner = UNIT::CUnit::MissileGetOwnerUnit(pUnit)) != nullptr) {
       pInventory = pOwner->pInventory;
     } else {
       pInventory = pUnit->pInventory;
@@ -915,7 +915,7 @@ static uint8_t * __stdcall GFX_LoadCompositCof(uint8_t * * pnOutCofData, uint32_
       return nullptr;
     }
 
-    if (GFX_FindOrEvictGfxInfoEntry(nWeaponParam, (D2GfxInfoUnkStrc**)&pnOutCofData, pnOutCofData, pUnit, nAnimMode)) {
+    if (sFindOrEvictGfxInfoEntry(nWeaponParam, (D2GfxInfoUnkStrc**)&pnOutCofData, pnOutCofData, pUnit, nAnimMode)) {
       D2GfxInfoUnkStrc* pNewEntry = D2_NEW_AT(D2GfxInfoUnkStrc, ".\\ENGINE\\Gfx.cpp", 0x434);
       if (!pNewEntry) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x435);
@@ -924,10 +924,10 @@ static uint8_t * __stdcall GFX_LoadCompositCof(uint8_t * * pnOutCofData, uint32_
 
       memset(pNewEntry, 0, sizeof(*pNewEntry));
 
-      D2CofCacheStrc* pCofCache = Source::ClientEngine::CLIENT_GetEffectiveUnitType(pUnit) == UNIT_PLAYER ? &gPlayerCofCache : &gMonsterCofCache;
-      D2CofTextureCacheEntryStrc* pCofEntry = (D2CofTextureCacheEntryStrc*)GFX_FindTextureInCache(pCofCache, szCofPath);
+      D2CofCacheStrc* pCofCache = Source::ClientEngine::GetEffectiveUnitType(pUnit) == UNIT_PLAYER ? &gPlayerCofCache : &gMonsterCofCache;
+      D2CofTextureCacheEntryStrc* pCofEntry = (D2CofTextureCacheEntryStrc*)FindTextureInCache(pCofCache, szCofPath);
       if (!pCofEntry) {
-        pCofEntry = (D2CofTextureCacheEntryStrc*)GFX_LoadCofFile(pCofCache, szCofPath);
+        pCofEntry = (D2CofTextureCacheEntryStrc*)sLoadCofFile(pCofCache, szCofPath);
         if (!pCofEntry) {
           return nullptr;
         }
@@ -942,7 +942,7 @@ static uint8_t * __stdcall GFX_LoadCompositCof(uint8_t * * pnOutCofData, uint32_
       pGfxInfo->pGfxInfoUnk = pNewEntry;
     }
 
-    return GFX_GetGfxInfoCofData(pUnit, nAnimMode);
+    return GetGfxInfoCofData(pUnit, nAnimMode);
 }
 
 using ::D2Common::Units::GetTypeInline;
@@ -952,17 +952,17 @@ using ::D2Common::Units::GetClassIdInline;
 // Loads a unit's composite COF for one mode and marks that component loaded.
 static inline BOOL GFX_LoadCompositeModeCof(D2UnitStrc * pUnit, int32_t nMode) {
     uint8_t* pCofData;
-    if (!GFX_LoadCompositCof(&pCofData, nMode, pUnit)) {
+    if (!sLoadCompositCof(&pCofData, nMode, pUnit)) {
         return 0;
     }
 
-    GfxUtil::GFXUTIL_SetGfxInfoComponent(pUnit, nMode, '\x01');
+    GfxUtil::SetGfxInfoComponent(pUnit, nMode, '\x01');
     return 1;
 }
 
 // @sourcefile .\ENGINE\Gfx.cpp
 // 1.14d mac: 00069a64
-static uint32_t GFX_LoadMonsterModeCof(D2UnitStrc * pUnit, uint32_t nComponent) {
+static uint32_t sLoadMonsterModeCof(D2UnitStrc * pUnit, uint32_t nComponent) {
     eD2UnitType eUnitType;
     int32_t nAnimMode;
     int nClassId;
@@ -972,16 +972,16 @@ static uint32_t GFX_LoadMonsterModeCof(D2UnitStrc * pUnit, uint32_t nComponent) 
     nAnimMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
     D2Common::Skills::GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nAnimMode, ".\\ENGINE\\Gfx.cpp", 0x464);
     if (D2Common::DATATBLS::MonsterTbls::GetSomeMonsterStatFlag(nClassId, nComponent)) {
-      if (GfxUtil::GFXUTIL_GetGfxInfoComponent(pUnit, nComponent)) {
+      if (GfxUtil::GetGfxInfoComponent(pUnit, nComponent)) {
         return 0;
       }
 
       uint8_t* nOutCofData;
-      if (!GFX_LoadCompositCof(&nOutCofData, nComponent, pUnit)) {
+      if (!sLoadCompositCof(&nOutCofData, nComponent, pUnit)) {
         return 0;
       }
 
-      GfxUtil::GFXUTIL_SetGfxInfoComponent(pUnit, nComponent, '\x01');
+      GfxUtil::SetGfxInfoComponent(pUnit, nComponent, '\x01');
       return 1;
     }
 
@@ -991,7 +991,7 @@ static uint32_t GFX_LoadMonsterModeCof(D2UnitStrc * pUnit, uint32_t nComponent) 
 
 // @sourcefile .\ENGINE\Gfx.cpp
 // 1.14d mac: 00064d30
-static uint32_t GFX_LoadObjectModeCof(D2UnitStrc * pUnit, uint32_t nComponent) {
+static uint32_t sLoadObjectModeCof(D2UnitStrc * pUnit, uint32_t nComponent) {
     uint8_t* nCofDataResult;
     eD2UnitType eUnitType;
     int32_t nAnimMode;
@@ -1008,16 +1008,16 @@ static uint32_t GFX_LoadObjectModeCof(D2UnitStrc * pUnit, uint32_t nComponent) {
     }
 
     if (pObjectsTxt->Mode[nComponent] == 1) {
-      if (GfxUtil::GFXUTIL_GetGfxInfoComponent(pUnit, nComponent)) {
+      if (GfxUtil::GetGfxInfoComponent(pUnit, nComponent)) {
         return 0;
       }
 
-      if (!GFX_LoadCompositCof(&nCofDataResult, nComponent, pUnit)) {
+      if (!sLoadCompositCof(&nCofDataResult, nComponent, pUnit)) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4d4);
         exit(-1);
       }
 
-      GfxUtil::GFXUTIL_SetGfxInfoComponent(pUnit, nComponent, '\x01');
+      GfxUtil::SetGfxInfoComponent(pUnit, nComponent, '\x01');
       return 1;
     }
 
@@ -1025,33 +1025,33 @@ static uint32_t GFX_LoadObjectModeCof(D2UnitStrc * pUnit, uint32_t nComponent) {
     exit(-1);
 }
 
-static uint32_t GFX_LoadGenericModeCof(D2UnitStrc * pUnit, uint32_t nComponent) {
+static uint32_t sLoadGenericModeCof(D2UnitStrc * pUnit, uint32_t nComponent) {
     uint8_t* nOutCofData;
-    uint8_t* bLoaded = GFX_LoadCompositCof(&nOutCofData, nComponent, pUnit);
+    uint8_t* bLoaded = sLoadCompositCof(&nOutCofData, nComponent, pUnit);
     if (!bLoaded) {
       return 0;
     }
 
-    GfxUtil::GFXUTIL_SetGfxInfoComponent(pUnit, nComponent, '\x01');
+    GfxUtil::SetGfxInfoComponent(pUnit, nComponent, '\x01');
     return 1;
 }
 
 // Clears the loaded flag of each of a player's twenty component modes.
 static D2_FORCEINLINE void GFX_ClearPlayerGfxComponents(D2UnitStrc * pUnit) {
     for (uint32_t nComponent = 0; nComponent < 0x14; nComponent++) {
-      GfxUtil::GFXUTIL_SetGfxInfoComponent(pUnit, nComponent, '\0');
+      GfxUtil::SetGfxInfoComponent(pUnit, nComponent, '\0');
     }
 }
 
 // The same for a monster's sixteen modes.
 static D2_FORCEINLINE void GFX_ClearMonsterGfxComponents(D2UnitStrc * pUnit) {
     for (int nComponent = 0; nComponent < 0x10; nComponent++) {
-      GfxUtil::GFXUTIL_SetGfxInfoComponent(pUnit, nComponent, '\0');
+      GfxUtil::SetGfxInfoComponent(pUnit, nComponent, '\0');
     }
 }
 
 // @sourcefile .\ENGINE\Gfx.cpp
-static void __stdcall GFX_FreeAllGfxInfoEntries(int32_t nComponentCount, D2UnitStrc * pUnit) {
+static void __stdcall sFreeAllGfxInfoEntries(int32_t nComponentCount, D2UnitStrc * pUnit) {
     D2GfxInfoUnkStrc* pMemoryToFree;
     D2GfxInfoUnkStrc* pNext;
     if (!(nComponentCount < 0x10)) {
@@ -1083,12 +1083,12 @@ static void __stdcall GFX_FreeAllGfxInfoEntries(int32_t nComponentCount, D2UnitS
 // The same for an object's eight modes.
 static D2_FORCEINLINE void GFX_ClearObjectGfxComponents(D2UnitStrc * pUnit) {
     for (int nComponent = 0; nComponent < 8; nComponent++) {
-      GfxUtil::GFXUTIL_SetGfxInfoComponent(pUnit, nComponent, '\0');
+      GfxUtil::SetGfxInfoComponent(pUnit, nComponent, '\0');
     }
 }
 
 // @sourcefile .\ENGINE\Gfx.cpp
-static void GFX_FreeOverlayList(D2GfxInfoStrc * pGfxInfo) {
+static void sFreeOverlayList(D2GfxInfoStrc * pGfxInfo) {
     D2GfxUnknown_0xa8* pMemoryToFree = pGfxInfo->pOverlayList;
     while (pMemoryToFree) {
       D2GfxUnknown_0xa8* pNext;
@@ -1134,13 +1134,13 @@ void __fastcall FreeGfxInfo(D2UnitStrc * pUnit) {
       pMemoryToFree = pNext;
     }
 
-    GFX_FreeOverlayList(pGfxInfo);
+    sFreeOverlayList(pGfxInfo);
     D2_FREE_AT(pGfxInfo, ".\\ENGINE\\Gfx.cpp", 0x820);
 }
 
 // @sourcefile .\ENGINE\Gfx.cpp
 // 1.14d mac: 000651e7
-void __fastcall GFX_FreeUnitGfxInfoList(D2UnitStrc * pUnit) {
+void __fastcall FreeUnitGfxInfoList(D2UnitStrc * pUnit) {
     D2GfxInfoUnkStrc* pNext;
     D2GfxInfoStrc* pGfxInfo = UNIT::CUnit::GetGfxInfo(pUnit);
     if (!pGfxInfo) {
@@ -1160,7 +1160,7 @@ void __fastcall GFX_FreeUnitGfxInfoList(D2UnitStrc * pUnit) {
 
 // @sourcefile .\ENGINE\Gfx.cpp
 // 1.14d mac: 00065267
-void __fastcall GFX_FreeNonBaseGfxInfoEntries(D2UnitStrc * pUnit) {
+void __fastcall FreeNonBaseGfxInfoEntries(D2UnitStrc * pUnit) {
     D2GfxInfoUnkStrc* pCurrent;
     D2GfxInfoUnkStrc* pNext;
     D2GfxInfoUnkStrc* pPrev;
@@ -1190,13 +1190,13 @@ void __fastcall GFX_FreeNonBaseGfxInfoEntries(D2UnitStrc * pUnit) {
 
 // @sourcefile .\ENGINE\Gfx.cpp
 // 1.14d mac: 00065f56
-static uint8_t GFX_GetUnitHealthBarColor(D2UnitStrc * pUnit) {
+static uint8_t sGetUnitHealthBarColor(D2UnitStrc * pUnit) {
     // Static local variables (originally global data)
-    static uint8_t gbHealthBarColorGreen; D2_STATIC_GUARD_BSS(gbHealthBarColorGreen, "D2Client::Engine::Gfx::GFX_GetUnitHealthBarColor::gbHealthBarColorGreen");
-    static uint8_t gbHealthBarColorYellow; D2_STATIC_GUARD_BSS(gbHealthBarColorYellow, "D2Client::Engine::Gfx::GFX_GetUnitHealthBarColor::gbHealthBarColorYellow");
-    static uint8_t gbHealthBarColorRed; D2_STATIC_GUARD_BSS(gbHealthBarColorRed, "D2Client::Engine::Gfx::GFX_GetUnitHealthBarColor::gbHealthBarColorRed");
-    static uint8_t gbHealthBarColorBlue; D2_STATIC_GUARD_BSS(gbHealthBarColorBlue, "D2Client::Engine::Gfx::GFX_GetUnitHealthBarColor::gbHealthBarColorBlue");
-    static BOOL BOOL_007a8924; D2_STATIC_GUARD_BSS(BOOL_007a8924, "D2Client::Engine::Gfx::GFX_GetUnitHealthBarColor::BOOL_007a8924");
+    static uint8_t gbHealthBarColorGreen; D2_STATIC_GUARD_BSS(gbHealthBarColorGreen, "D2Client::Engine::Gfx::sGetUnitHealthBarColor::gbHealthBarColorGreen");
+    static uint8_t gbHealthBarColorYellow; D2_STATIC_GUARD_BSS(gbHealthBarColorYellow, "D2Client::Engine::Gfx::sGetUnitHealthBarColor::gbHealthBarColorYellow");
+    static uint8_t gbHealthBarColorRed; D2_STATIC_GUARD_BSS(gbHealthBarColorRed, "D2Client::Engine::Gfx::sGetUnitHealthBarColor::gbHealthBarColorRed");
+    static uint8_t gbHealthBarColorBlue; D2_STATIC_GUARD_BSS(gbHealthBarColorBlue, "D2Client::Engine::Gfx::sGetUnitHealthBarColor::gbHealthBarColorBlue");
+    static BOOL BOOL_007a8924; D2_STATIC_GUARD_BSS(BOOL_007a8924, "D2Client::Engine::Gfx::sGetUnitHealthBarColor::BOOL_007a8924");
 
     if (!BOOL_007a8924) {
       gbHealthBarColorGreen = D2Win::Src::D2WinPalette::GetColorFromCurrentPallete(0, 0xc0, 0);
@@ -1262,13 +1262,13 @@ uint32_t __fastcall DrawItemGfx(D2UnitStrc * pUnit, int32_t nX, int32_t nY) {
     }
 
     memset(&sGfxData, 0, sizeof(sGfxData));
-    nDC6Height = GfxUtil::DC6_AssignParams(&sGfxData, pUnit, nullptr, nDC6Height, 0, &nPalShiftIndex, '\x01', -1);
+    nDC6Height = GfxUtil::DC6AssignParams(&sGfxData, pUnit, nullptr, nDC6Height, 0, &nPalShiftIndex, '\x01', -1);
     if (!nDC6Height) {
       return 0;
     }
 
     int nDrawX = D2CMP::SRC::SpriteCache::GetOrLoadSprite(&sGfxData, 0, 1);
-    uint32_t bOnScreen = nDrawX ? GfxUtil::GFXUTIL_IsDC6BlockOnScreen(sGfxData.pDC6Block, nX, D2CMP::SRC::CelCmp::GetDC6Height(sGfxData.pDC6Block) + nY, 0) : 0;
+    uint32_t bOnScreen = nDrawX ? GfxUtil::IsDC6BlockOnScreen(sGfxData.pDC6Block, nX, D2CMP::SRC::CelCmp::GetDC6Height(sGfxData.pDC6Block) + nY, 0) : 0;
     if (!bOnScreen) {
       return 0;
     }
@@ -1281,26 +1281,26 @@ uint32_t __fastcall DrawItemGfx(D2UnitStrc * pUnit, int32_t nX, int32_t nY) {
     }
 
     D2gfx::D2GFX::DrawImage(&sGfxData, nSavedX, D2CMP::SRC::CelCmp::GetDC6Height(sGfxData.pDC6Block) + nY, -1, eDrawMode, pPalette);
-    DRAW_UNIT_States(pUnit, 0xff, 0, ((uint32_t)D2CMP::SRC::CelCmp::GetDC6Width(sGfxData.pDC6Block) >> 1) + nSavedX, ((uint32_t)D2CMP::SRC::CelCmp::GetDC6Height(sGfxData.pDC6Block) >> 1) + nY, 0);
+    DrawUnitStates(pUnit, 0xff, 0, ((uint32_t)D2CMP::SRC::CelCmp::GetDC6Width(sGfxData.pDC6Block) >> 1) + nSavedX, ((uint32_t)D2CMP::SRC::CelCmp::GetDC6Height(sGfxData.pDC6Block) >> 1) + nY, 0);
     return 1;
 }
 
 // 1.14d mac: 00067787
-void __fastcall D2GFX_DrawSolidRectExBySize(int32_t nStartX, int32_t nStartY, int32_t nSizeX, int32_t nSizeY, uint8_t nColor, DRAWMODE nDrawMode) {
+void __fastcall DrawSolidRectExBySize(int32_t nStartX, int32_t nStartY, int32_t nSizeX, int32_t nSizeY, uint8_t nColor, DRAWMODE nDrawMode) {
     D2gfx::D2GFX::DrawSolidRectEx(nStartX, nStartY, nSizeX + nStartX, nSizeY + nStartY, nColor, nDrawMode);
 }
 
 // 1.14d mac: 000677c5
-void __fastcall GFX_FreeAllModesGfxInfo(D2UnitStrc * pUnit) {
+void __fastcall FreeAllModesGfxInfo(D2UnitStrc * pUnit) {
     int nMode = 0;
     do {
-      GFX_FreeAllGfxInfoEntries(nMode, pUnit);
+      sFreeAllGfxInfoEntries(nMode, pUnit);
       nMode++;
     } while (nMode < 0x10);
 }
 
 // 1.14d mac: 00067882
-void __fastcall GFX_SetAllGfxInfoFlags(D2UnitStrc * pUnit, uint8_t byFlag) {
+void __fastcall SetAllGfxInfoFlags(D2UnitStrc * pUnit, uint8_t byFlag) {
     D2GfxInfoStrc* pGfxInfo = UNIT::CUnit::GetGfxInfo(pUnit);
     if (!pGfxInfo) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xbba);
@@ -1343,9 +1343,9 @@ static BOOL GFX_CanUnitShowOverlays(D2UnitStrc * pUnit) {
     return !D2Common::DATATBLS::MonsterTbls::MonStatsMonStats2GetFlagsByBitOffset(D2Common::Units::GetClassIdInline(pUnit), noOvly);
 }
 
-// nPreDraw is never read here; every caller still loads EDX (12 pass 0, GFX_AddOverlayToUnit passes pOverlayTxt->PreDraw).
+// nPreDraw is never read here; every caller still loads EDX (12 pass 0, AddOverlayToUnit passes pOverlayTxt->PreDraw).
 // 1.14d mac: 00067bf2
-void __fastcall GFX_RemoveOverlayById(D2UnitStrc * pUnit, int32_t nPreDraw, int32_t nOverlayId) {
+void __fastcall RemoveOverlayById(D2UnitStrc * pUnit, int32_t nPreDraw, int32_t nOverlayId) {
     if (!pUnit) {
       return;
     }
@@ -1365,7 +1365,7 @@ void __fastcall GFX_RemoveOverlayById(D2UnitStrc * pUnit, int32_t nPreDraw, int3
     while (pOverlay) {
       D2GfxUnknown_0xa8* pNextOverlay = pOverlay->pNext;
       if (pOverlay->neOverlayId == nOverlayId || (pOverlay->nOverlayType == 4 || pOverlay->nOverlayType == 9) && (pOverlay->nValue0 == nOverlayId || pOverlay->nValue1 == nOverlayId)) {
-        GFX_RemoveOverlayFromUnit(pUnit, pOverlay);
+        RemoveOverlayFromUnit(pUnit, pOverlay);
         return;
       }
 
@@ -1374,7 +1374,7 @@ void __fastcall GFX_RemoveOverlayById(D2UnitStrc * pUnit, int32_t nPreDraw, int3
 }
 
 // 1.14d mac: 00067ca5
-void __fastcall GFX_RemoveAllOverlays(D2UnitStrc * pUnit) {
+void __fastcall RemoveAllOverlays(D2UnitStrc * pUnit) {
     D2GfxUnknown_0xa8* pNextOverlay;
     D2GfxInfoStrc* pGfxInfo = UNIT::CUnit::GetGfxInfo(pUnit);
     if (!pGfxInfo) {
@@ -1385,12 +1385,12 @@ void __fastcall GFX_RemoveAllOverlays(D2UnitStrc * pUnit) {
     D2GfxUnknown_0xa8* pOverlay = pGfxInfo->pOverlayList;
     while (pOverlay) {
       pNextOverlay = pOverlay->pNext;
-      GFX_RemoveOverlayFromUnit(pUnit, pOverlay);
+      RemoveOverlayFromUnit(pUnit, pOverlay);
       pOverlay = pNextOverlay;
     }
 }
 
-void __fastcall GFX_SetCofDataFlags(D2GfxInfoStrc * pGfxInfo, DWORD dwCofDataFlags) {
+void __fastcall SetCofDataFlags(D2GfxInfoStrc * pGfxInfo, DWORD dwCofDataFlags) {
     if (!pGfxInfo) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xce4);
       exit(-1);
@@ -1399,7 +1399,7 @@ void __fastcall GFX_SetCofDataFlags(D2GfxInfoStrc * pGfxInfo, DWORD dwCofDataFla
     pGfxInfo->dwCofDataFlags = dwCofDataFlags;
 }
 
-int32_t __fastcall GFX_GetCofDataFlags(D2GfxInfoStrc * pGfxInfo) {
+int32_t __fastcall GetCofDataFlags(D2GfxInfoStrc * pGfxInfo) {
     if (!pGfxInfo) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xcf1);
       exit(-1);
@@ -1408,7 +1408,7 @@ int32_t __fastcall GFX_GetCofDataFlags(D2GfxInfoStrc * pGfxInfo) {
     return pGfxInfo->dwCofDataFlags;
 }
 
-void __fastcall GFX_SetPalShiftIndex(D2GfxInfoStrc * pGfxInfo, int32_t nPalShiftIndex) {
+void __fastcall SetPalShiftIndex(D2GfxInfoStrc * pGfxInfo, int32_t nPalShiftIndex) {
     if (!pGfxInfo) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xcfd);
       exit(-1);
@@ -1417,7 +1417,7 @@ void __fastcall GFX_SetPalShiftIndex(D2GfxInfoStrc * pGfxInfo, int32_t nPalShift
     pGfxInfo->nPalShiftIndex = nPalShiftIndex;
 }
 
-int32_t __fastcall GFX_GetPalShiftIndex(D2GfxInfoStrc * pGfxInfo) {
+int32_t __fastcall GetPalShiftIndex(D2GfxInfoStrc * pGfxInfo) {
     if (!pGfxInfo) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd0a);
       exit(-1);
@@ -1427,12 +1427,12 @@ int32_t __fastcall GFX_GetPalShiftIndex(D2GfxInfoStrc * pGfxInfo) {
 }
 
 // 1.14d mac: 00067ecb
-void __fastcall GFX_ClearAllModeFlags(D2UnitStrc * pUnit, int32_t nMaxMode) {
+void __fastcall ClearAllModeFlags(D2UnitStrc * pUnit, int32_t nMaxMode) {
     if (nMaxMode >= 0x10) {
       return;
     }
 
-    eD2UnitType eUnitType = Source::ClientEngine::CLIENT_GetEffectiveUnitType(pUnit);
+    eD2UnitType eUnitType = Source::ClientEngine::GetEffectiveUnitType(pUnit);
     switch (eUnitType) {
       case UNIT_PLAYER:
         {
@@ -1459,18 +1459,18 @@ void __fastcall GFX_ClearAllModeFlags(D2UnitStrc * pUnit, int32_t nMaxMode) {
 
 // Builds the COF archive path for a monster COF name index and loads it. The index is a single byte: the prologue does MOVZX EAX, CL before indexing the name table at 0x6d6c30, so the upper 24 bits of ECX are dead.
 // 1.14d mac: 00068325
-void __fastcall GFX_LoadMonsterCofArchive(uint8_t nCofNameIndex) {
+void __fastcall LoadMonsterCofArchive(uint8_t nCofNameIndex) {
     // Static local variables (originally global data)
-    static char * gpszMonsterCofNameTable[5] = { (char*)"cmncof_a1.d2", (char*)"cmncof_a2.d2", (char*)"cmncof_a3.d2", (char*)"cmncof_a4.d2", (char*)"cmncof_a6.d2" }; D2_STATIC_GUARD(gpszMonsterCofNameTable, "D2Client::Engine::Gfx::GFX_LoadMonsterCofArchive::gpszMonsterCofNameTable");
+    static char * gpszMonsterCofNameTable[5] = { (char*)"cmncof_a1.d2", (char*)"cmncof_a2.d2", (char*)"cmncof_a3.d2", (char*)"cmncof_a4.d2", (char*)"cmncof_a6.d2" }; D2_STATIC_GUARD(gpszMonsterCofNameTable, "D2Client::Engine::Gfx::LoadMonsterCofArchive::gpszMonsterCofNameTable");
 
     char szCofPath[260];
     /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szCofPath, "%s\\%s", "DATA\\GLOBAL", gpszMonsterCofNameTable[nCofNameIndex]);
-    GFX_LoadAndHashCofArchive(szCofPath, &gMonsterCofCache);
+    sLoadAndHashCofArchive(szCofPath, &gMonsterCofCache);
 }
 
 // @sourcefile .\ENGINE\Gfx.cpp
 // 1.14d mac: 0006847c
-static void GFX_FreeUnusedCofEntries(D2CofCacheStrc * pCacheTable) {
+static void sFreeUnusedCofEntries(D2CofCacheStrc * pCacheTable) {
     D2CofTextureCacheEntryStrc* pMemoryToFree;
     D2CofTextureCacheEntryStrc** ppBucketHead = pCacheTable->apBuckets;
     int nBucketsLeft = 0x200;
@@ -1493,8 +1493,8 @@ static void GFX_FreeUnusedCofEntries(D2CofCacheStrc * pCacheTable) {
 
 // @sourcefile .\ENGINE\Gfx.cpp
 // 1.14d mac: 00064f8d
-void __fastcall GFX_FreePlayerCofCache(int32_t nParam) {
-    GFX_FreeUnusedCofEntries(&gPlayerCofCache);
+void __fastcall FreePlayerCofCache(int32_t nParam) {
+    sFreeUnusedCofEntries(&gPlayerCofCache);
     gnCofCacheMemUsage -= gPlayerCofCache.nCacheEntryCount;
     if (gPlayerCofCache.pCacheMemory) {
       D2_FREE_AT(gPlayerCofCache.pCacheMemory, ".\\ENGINE\\Gfx.cpp", 0xe50);
@@ -1505,8 +1505,8 @@ void __fastcall GFX_FreePlayerCofCache(int32_t nParam) {
 
 // @sourcefile .\ENGINE\Gfx.cpp
 // 1.14d mac: 00065001
-void GFX_FreeMonsterCofCache() {
-    GFX_FreeUnusedCofEntries(&gMonsterCofCache);
+void FreeMonsterCofCache() {
+    sFreeUnusedCofEntries(&gMonsterCofCache);
     gnCofCacheMemUsage -= gMonsterCofCache.nCacheEntryCount;
     if (gMonsterCofCache.pCacheMemory) {
       D2_FREE_AT(gMonsterCofCache.pCacheMemory, ".\\ENGINE\\Gfx.cpp", 0xe61);
@@ -1515,14 +1515,14 @@ void GFX_FreeMonsterCofCache() {
     memset(&gMonsterCofCache, 0, sizeof(gMonsterCofCache));
 }
 
-static void __stdcall GFX_BuildMonsterCofPath(uint32_t nModeId, LPSTR szOutputPath, int * pnComponentCode, int32_t nMonsterClassId) {
+static void __stdcall sBuildMonsterCofPath(uint32_t nModeId, LPSTR szOutputPath, int * pnComponentCode, int32_t nMonsterClassId) {
     static D2CofPathOverrideStrc gnMonsterCofPathBuildTotalItems[1] = {
     {
         /* .dwToken = */ 0x20206867,
         /* .nMode = */ 0xd
     }
-}; D2_STATIC_GUARD(gnMonsterCofPathBuildTotalItems, "D2Client::Engine::Gfx::GFX_BuildMonsterCofPath::gnMonsterCofPathBuildTotalItems");
-    static uint32_t gnMonsterCofPathCount = 0x1; D2_STATIC_GUARD(gnMonsterCofPathCount, "D2Client::Engine::Gfx::GFX_BuildMonsterCofPath::gnMonsterCofPathCount");
+}; D2_STATIC_GUARD(gnMonsterCofPathBuildTotalItems, "D2Client::Engine::Gfx::sBuildMonsterCofPath::gnMonsterCofPathBuildTotalItems");
+    static uint32_t gnMonsterCofPathCount = 0x1; D2_STATIC_GUARD(gnMonsterCofPathCount, "D2Client::Engine::Gfx::sBuildMonsterCofPath::gnMonsterCofPathCount");
 
     if (!D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nMonsterClassId)) {
       return;
@@ -1575,13 +1575,13 @@ static void __stdcall GFX_BuildMonsterCofPath(uint32_t nModeId, LPSTR szOutputPa
     wsprintfA(szOutputPath, "%s\\%s\\COF\\%s%s%s.COF", "DATA\\GLOBAL\\MONSTERS", szMonCode, szMonCode, szAnimToken, szCompToken);
 }
 
-static void __stdcall GFX_PrecacheMonsterCofSprites(D2MonStatsTxt * pMonStatsTxt, uint32_t nModeId, int32_t bSync, D2MonCofComponentTableStrc * pComponentTable) {
+static void __stdcall sPrecacheMonsterCofSprites(D2MonStatsTxt * pMonStatsTxt, uint32_t nModeId, int32_t bSync, D2MonCofComponentTableStrc * pComponentTable) {
     char szCofPath[MAX_PATH] = { 0 };
     int nComponentCode;
-    GFX_BuildMonsterCofPath(nModeId, szCofPath, &nComponentCode, pComponentTable->nClassId);
-    D2CofTextureCacheEntryStrc* pCofFile = (D2CofTextureCacheEntryStrc*)GFX_FindTextureInCache(&gMonsterCofCache, szCofPath);
+    sBuildMonsterCofPath(nModeId, szCofPath, &nComponentCode, pComponentTable->nClassId);
+    D2CofTextureCacheEntryStrc* pCofFile = (D2CofTextureCacheEntryStrc*)FindTextureInCache(&gMonsterCofCache, szCofPath);
     if (!pCofFile) {
-      pCofFile = (D2CofTextureCacheEntryStrc*)GFX_LoadCofFile(&gMonsterCofCache, szCofPath);
+      pCofFile = (D2CofTextureCacheEntryStrc*)sLoadCofFile(&gMonsterCofCache, szCofPath);
       if (!pCofFile) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xec3);
         exit(-1);
@@ -1594,13 +1594,13 @@ static void __stdcall GFX_PrecacheMonsterCofSprites(D2MonStatsTxt * pMonStatsTxt
       exit(-1);
     }
 
-    uint8_t* pLayerCount = (uint8_t*)GfxUtil::GFXUTIL_Identity(pCofData);
+    uint8_t* pLayerCount = (uint8_t*)GfxUtil::Identity(pCofData);
     if (!pLayerCount) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xecb);
       exit(-1);
     }
 
-    uint8_t* pLayerData = GfxUtil::GFXUTIL_GetCofLayerData(pCofData, 0, 0);
+    uint8_t* pLayerData = GfxUtil::GetCofLayerData(pCofData, 0, 0);
     if (!pLayerData) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xed0);
       exit(-1);
@@ -1617,7 +1617,7 @@ static void __stdcall GFX_PrecacheMonsterCofSprites(D2MonStatsTxt * pMonStatsTxt
         for (uint32_t nComponentRow = 0; nComponentRow < pComponentTable->nRows; ++nComponentRow) {
           D2GfxDataStrc sGfxData;
           memset(&sGfxData, 0, sizeof(sGfxData));
-          if (GfxUtil::GFXUTIL_InitAndBuildMonsterCofParams(&sGfxData, 0, 0, nComponent, nModeId, nComponentCode, pCofFile, &pComponentTable->nClassId, pMonStatsTxt, nComponentRow)) {
+          if (GfxUtil::InitAndBuildMonsterCofParams(&sGfxData, 0, 0, nComponent, nModeId, nComponentCode, pCofFile, &pComponentTable->nClassId, pMonStatsTxt, nComponentRow)) {
             if (bSync) {
               if (!D2CMP::SRC::SpriteCache::GetOrLoadSprite(&sGfxData, 1, 1)) {
                 sGfxData.pDC6 = nullptr;
@@ -1631,7 +1631,7 @@ static void __stdcall GFX_PrecacheMonsterCofSprites(D2MonStatsTxt * pMonStatsTxt
       } else {
         D2GfxDataStrc sGfxData;
         memset(&sGfxData, 0, sizeof(sGfxData));
-        if (GfxUtil::GFXUTIL_InitAndBuildMonsterCofParams(&sGfxData, 0, 0, nComponent, nModeId, nComponentCode, pCofFile, &pComponentTable->nClassId, pMonStatsTxt, 0)) {
+        if (GfxUtil::InitAndBuildMonsterCofParams(&sGfxData, 0, 0, nComponent, nModeId, nComponentCode, pCofFile, &pComponentTable->nClassId, pMonStatsTxt, 0)) {
           if (bSync) {
             if (!D2CMP::SRC::SpriteCache::GetOrLoadSprite(&sGfxData, 1, 1)) {
               sGfxData.pDC6 = nullptr;
@@ -1646,7 +1646,7 @@ static void __stdcall GFX_PrecacheMonsterCofSprites(D2MonStatsTxt * pMonStatsTxt
 }
 
 // 1.14d mac: 00068515
-void __fastcall GFX_PrecacheMonsterAllModes(int32_t nMonsterClassId, int32_t nFlags) {
+void __fastcall PrecacheMonsterAllModes(int32_t nMonsterClassId, int32_t nFlags) {
     D2MonStatsTxt* pMonStats = nMonsterClassId >= 0 && nMonsterClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonsterClassId : nullptr;
     if (!pMonStats) {
       return;
@@ -1665,7 +1665,7 @@ void __fastcall GFX_PrecacheMonsterAllModes(int32_t nMonsterClassId, int32_t nFl
         D2MonCofComponentTableStrc sComponentTable;
         memset(&sComponentTable, 0, sizeof(sComponentTable));
         sComponentTable.nClassId = nMonsterClassId;
-        GFX_PrecacheMonsterCofSprites(pMonStats, nModeId, nFlags, &sComponentTable);
+        sPrecacheMonsterCofSprites(pMonStats, nModeId, nFlags, &sComponentTable);
       }
     }
 }
@@ -1689,31 +1689,31 @@ void __fastcall IfPlayer(D2UnitStrc * pUnit) {
 namespace D2Client { namespace Engine { namespace Gfx {
 
 // 1.14d mac: 00068c43
-int __stdcall GFX_GetGfxMemory() {
+int __stdcall GetGfxMemory() {
     // Static local variables (originally global data)
-    static int gnGfxMemory; D2_STATIC_GUARD_BSS(gnGfxMemory, "D2Client::Engine::Gfx::GFX_GetGfxMemory::gnGfxMemory");
+    static int gnGfxMemory; D2_STATIC_GUARD_BSS(gnGfxMemory, "D2Client::Engine::Gfx::GetGfxMemory::gnGfxMemory");
 
     return gnGfxMemory;
 }
 
 // 1.14d mac: 00068c4a
-int __stdcall GFX_GetCofCacheMemUsage() {
+int __stdcall GetCofCacheMemUsage() {
     return gnCofCacheMemUsage;
 }
 
 // 1.14d mac: 00068c5b
-int __stdcall GFX_GetCofCacheMemLimit() {
+int __stdcall GetCofCacheMemLimit() {
     return gnCofCacheMemLimit;
 }
 
 // 1.14d mac: 00068c6e
-D2MonsterCofStatusEntryStrc * __fastcall GFX_GetModeStatusEntry(int32_t nClassId) {
+D2MonsterCofStatusEntryStrc * __fastcall GetModeStatusEntry(int32_t nClassId) {
     return g_pMonsterSpriteCofStatusTable + nClassId;
 }
 
 // @sourcefile .\ENGINE\Gfx.cpp
 // 1.14d mac: 00064bd1
-static void GFX_LoadMonsterModeCofByState(D2UnitStrc * pUnit, uint32_t nAnimMode) {
+static void sLoadMonsterModeCofByState(D2UnitStrc * pUnit, uint32_t nAnimMode) {
     eD2UnitType eUnitType;
     int nClassId;
     int32_t nSeqMode;
@@ -1737,21 +1737,21 @@ static void GFX_LoadMonsterModeCofByState(D2UnitStrc * pUnit, uint32_t nAnimMode
       return;
     }
     if (nAnimMode == 0xc) {
-      GFX_FreeUnitGfxInfoList(pUnit);
-      GFX_SetAllGfxInfoFlags(pUnit, '\0');
-      GFX_LoadMonsterModeCof(pUnit, 0xc);
+      FreeUnitGfxInfoList(pUnit);
+      SetAllGfxInfoFlags(pUnit, '\0');
+      sLoadMonsterModeCof(pUnit, 0xc);
       return;
     }
     if (nAnimMode == 0xe) {
       nAnimMode = nSeqModeOrig;
     }
 
-    GFX_LoadMonsterModeCof(pUnit, nAnimMode);
+    sLoadMonsterModeCof(pUnit, nAnimMode);
 }
 
 // @sourcefile .\ENGINE\Gfx.cpp
 // 1.14d mac: 00064afb
-D2GfxInfoUnkStrc * __fastcall GFX_EnsureUnitCofLoaded(D2UnitStrc * pUnit, int32_t nWeaponClass, int nAnimMode) {
+D2GfxInfoUnkStrc * __fastcall EnsureUnitCofLoaded(D2UnitStrc * pUnit, int32_t nWeaponClass, int nAnimMode) {
     eD2UnitType eUnitType;
     int32_t nModeDefault;
     int nClassId;
@@ -1765,22 +1765,22 @@ D2GfxInfoUnkStrc * __fastcall GFX_EnsureUnitCofLoaded(D2UnitStrc * pUnit, int32_
     }
 
     if (eUnitType == UNIT_MONSTER) {
-      GFX_LoadMonsterModeCofByState(pUnit, nAnimMode);
-      return GFX_FindGfxInfoByModeAndWeapon(pUnit, nWeaponClass, nAnimMode);
+      sLoadMonsterModeCofByState(pUnit, nAnimMode);
+      return FindGfxInfoByModeAndWeapon(pUnit, nWeaponClass, nAnimMode);
     }
 
     if (eUnitType == UNIT_PLAYER) {
       uint8_t* pCofData;
-      if (GFX_LoadCompositCof(&pCofData, nAnimMode, pUnit)) {
-        GfxUtil::GFXUTIL_SetGfxInfoComponent(pUnit, nAnimMode, '\x01');
+      if (sLoadCompositCof(&pCofData, nAnimMode, pUnit)) {
+        GfxUtil::SetGfxInfoComponent(pUnit, nAnimMode, '\x01');
       }
 
-      return GFX_FindGfxInfoByModeAndWeapon(pUnit, nWeaponClass, -1);
+      return FindGfxInfoByModeAndWeapon(pUnit, nWeaponClass, -1);
     }
 
     if (eUnitType == UNIT_OBJECT) {
-      GFX_LoadObjectModeCof(pUnit, nAnimMode);
-      return GFX_FindGfxInfoByModeAndWeapon(pUnit, nWeaponClass, -1);
+      sLoadObjectModeCof(pUnit, nAnimMode);
+      return FindGfxInfoByModeAndWeapon(pUnit, nWeaponClass, -1);
     }
 
     return nullptr;
@@ -1788,11 +1788,11 @@ D2GfxInfoUnkStrc * __fastcall GFX_EnsureUnitCofLoaded(D2UnitStrc * pUnit, int32_
 
 // Loads unit sprite COF and precaches sprites asynchronously. Returns GfxInfoUnk on success, 0 on failure, or 0xffffffff on cache miss. Custom convention: nAsyncBlockId (stack), pUnit (EAX), pWeaponClass (EBX) - already documented in this comment but never applied to the signature, so both registers reached the reconstruction as uninitialised locals.
 // 1.14d mac: 00068fa1
-static int __stdcall GFX_AsyncLoadUnitSprites(int32_t nAsyncBlockId, D2UnitStrc * pUnit, int nAnimMode) {
+static int __stdcall AsyncLoadUnitSprites(int32_t nAsyncBlockId, D2UnitStrc * pUnit, int nAnimMode) {
     int nResult = 1;
     D2UnitStrc* pOwner;
     D2InventoryStrc* pInventory;
-    if (pUnit && FlagBit_D2UnitStrc_eUnitFlagsEx_3(pUnit) && D2Common::DATATBLS::ItemStats::CheckUnitHasStateFlagIndex(pUnit, 0x25) && (pOwner = UNIT::CUnit::MISSILE_GetOwnerUnit(pUnit)) != nullptr) {
+    if (pUnit && FlagBit_D2UnitStrc_eUnitFlagsEx_3(pUnit) && D2Common::DATATBLS::ItemStats::CheckUnitHasStateFlagIndex(pUnit, 0x25) && (pOwner = UNIT::CUnit::MissileGetOwnerUnit(pUnit)) != nullptr) {
       pInventory = pOwner->pInventory;
     } else {
       pInventory = pUnit->pInventory;
@@ -1800,9 +1800,9 @@ static int __stdcall GFX_AsyncLoadUnitSprites(int32_t nAsyncBlockId, D2UnitStrc 
 
     uint32_t nWeaponClassIndex;
     const int32_t nWeaponClass = D2Common::COMPOSIT::Composit::GetWeaponClassWithTransform(pUnit, pInventory, &nWeaponClassIndex, nAnimMode, 0);
-    D2GfxInfoUnkStrc* pGfxInfoUnk = GFX_FindGfxInfoByModeAndWeapon(pUnit, nWeaponClass, nAnimMode);
+    D2GfxInfoUnkStrc* pGfxInfoUnk = FindGfxInfoByModeAndWeapon(pUnit, nWeaponClass, nAnimMode);
     if (!pGfxInfoUnk) {
-      pGfxInfoUnk = GFX_EnsureUnitCofLoaded(pUnit, nWeaponClass, nAnimMode);
+      pGfxInfoUnk = EnsureUnitCofLoaded(pUnit, nWeaponClass, nAnimMode);
     }
 
     if (!pGfxInfoUnk) {
@@ -1812,12 +1812,12 @@ static int __stdcall GFX_AsyncLoadUnitSprites(int32_t nAsyncBlockId, D2UnitStrc 
       return 0;
     }
 
-    uint8_t* pCofData = GFX_GetGfxInfoCofData(pUnit, nAnimMode);
+    uint8_t* pCofData = GetGfxInfoCofData(pUnit, nAnimMode);
     if (!pCofData) {
       return 0;
     }
 
-    uint8_t* pCofHeader = (uint8_t*)GfxUtil::GFXUTIL_Identity(pCofData);
+    uint8_t* pCofHeader = (uint8_t*)GfxUtil::Identity(pCofData);
     if (!pCofHeader) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6c3);
       exit(-1);
@@ -1832,8 +1832,8 @@ static int __stdcall GFX_AsyncLoadUnitSprites(int32_t nAsyncBlockId, D2UnitStrc 
     int32_t nSeqMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
     D2Common::Skills::GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nSeqMode, ".\\ENGINE\\Gfx.cpp", 0x6cd);
     int nFrameCount;
-    GfxUtil::GFXUTIL_CalcDirectionAndFrame(pUnit, eUnitType, nClassId, nAnimMode, &nDirection, &nFrame, &nFrameCount, nNumDirs, 0);
-    uint8_t* pLayerOrder = GfxUtil::GFXUTIL_GetCofLayerData(pCofData, nFrame, 0);
+    GfxUtil::CalcDirectionAndFrame(pUnit, eUnitType, nClassId, nAnimMode, &nDirection, &nFrame, &nFrameCount, nNumDirs, 0);
+    uint8_t* pLayerOrder = GfxUtil::GetCofLayerData(pCofData, nFrame, 0);
     if (!pLayerOrder) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6d6);
       exit(-1);
@@ -1849,7 +1849,7 @@ static int __stdcall GFX_AsyncLoadUnitSprites(int32_t nAsyncBlockId, D2UnitStrc 
       D2GfxDataStrc sSpriteParams;
       memset(&sSpriteParams, 0, sizeof(sSpriteParams));
       int nFrameResult;
-      if (GfxUtil::DC6_AssignParams(&sSpriteParams, pUnit, nullptr, D2Common::Units::GetDirection(pUnit), 0, &nFrameResult, nComponent, nAnimMode)) {
+      if (GfxUtil::DC6AssignParams(&sSpriteParams, pUnit, nullptr, D2Common::Units::GetDirection(pUnit), 0, &nFrameResult, nComponent, nAnimMode)) {
         if (!D2CMP::SRC::SpriteCache::GetOrLoadSprite(&sSpriteParams, nAsyncBlockId, nAsyncBlockId)) {
           sSpriteParams.pDC6 = 0;
           if (!D2CMP::SRC::SpriteCache::PrecacheSpriteSync(&sSpriteParams)) {
@@ -1867,7 +1867,7 @@ static int __stdcall GFX_AsyncLoadUnitSprites(int32_t nAsyncBlockId, D2UnitStrc 
 }
 
 // @sourcefile .\ENGINE\Gfx.cpp
-static void __stdcall GFX_AsyncLoadMonsterSprites(int32_t nAsyncBlockId, int32_t nModeIndex, D2UnitStrc * pUnit) {
+static void __stdcall sAsyncLoadMonsterSprites(int32_t nAsyncBlockId, int32_t nModeIndex, D2UnitStrc * pUnit) {
     eD2UnitType eUnitType = GetTypeInline(pUnit);
     int nClassId = GetClassIdInline(pUnit);
     int32_t nSeqMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
@@ -1877,7 +1877,7 @@ static void __stdcall GFX_AsyncLoadMonsterSprites(int32_t nAsyncBlockId, int32_t
     }
 
     if (!g_pMonsterSpriteCofStatusTable[nClassId].nModePrecacheStatus[nModeIndex]) {
-      if (GFX_AsyncLoadUnitSprites(nAsyncBlockId, pUnit, nModeIndex) != 1) {
+      if (AsyncLoadUnitSprites(nAsyncBlockId, pUnit, nModeIndex) != 1) {
         g_pMonsterSpriteCofStatusTable[nClassId].nModePrecacheStatus[nModeIndex] = 0;
         g_pMonsterSpriteCofStatusTable[nClassId].nModeLoadStatus[nModeIndex] = 0;
       } else {
@@ -1889,8 +1889,8 @@ static void __stdcall GFX_AsyncLoadMonsterSprites(int32_t nAsyncBlockId, int32_t
 }
 
 // 1.14d mac: 00068d66
-static void __stdcall GFX_PrecacheMonsterModeSprites(int32_t nAsyncBlockId, D2UnitStrc * pUnit) {
-    const int nClassId = (int)Source::ClientEngine::CLIENT_GetEffectiveClassId(pUnit);
+static void __stdcall sPrecacheMonsterModeSprites(int32_t nAsyncBlockId, D2UnitStrc * pUnit) {
+    const int nClassId = (int)Source::ClientEngine::GetEffectiveClassId(pUnit);
     if (nClassId < 0 || nClassId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
       return;
     }
@@ -1908,13 +1908,13 @@ static void __stdcall GFX_PrecacheMonsterModeSprites(int32_t nAsyncBlockId, D2Un
     for (uint32_t nModeIdx = 0; nModeIdx < gnMonsterModePrecacheCount; ++nModeIdx) {
       const uint32_t nModeId = gaMonsterModePrecacheEntries[nModeIdx];
       if (pMonStatsEx->mDT[nModeId >> 3] & Fog::BitBuffer::gadwBitMasks[nModeId & 7]) {
-        GFX_AsyncLoadMonsterSprites(nAsyncBlockId, nModeId, pUnit);
+        sAsyncLoadMonsterSprites(nAsyncBlockId, nModeId, pUnit);
       }
     }
 }
 
 // @sourcefile .\ENGINE\Gfx.cpp
-static void __stdcall GFX_AsyncLoadPlayerSprites(int32_t nAsyncBlockId, int32_t nModeIndex, D2UnitStrc * pUnit) {
+static void __stdcall sAsyncLoadPlayerSprites(int32_t nAsyncBlockId, int32_t nModeIndex, D2UnitStrc * pUnit) {
     eD2UnitType eUnitType = GetTypeInline(pUnit);
     int nClassId = GetClassIdInline(pUnit);
     int32_t nSeqMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
@@ -1924,7 +1924,7 @@ static void __stdcall GFX_AsyncLoadPlayerSprites(int32_t nAsyncBlockId, int32_t 
     }
 
     if (!gaSpriteLoadStatusTable[nClassId].aAsyncPending[nModeIndex]) {
-      if (GFX_AsyncLoadUnitSprites(nAsyncBlockId, pUnit, nModeIndex) != 1) {
+      if (AsyncLoadUnitSprites(nAsyncBlockId, pUnit, nModeIndex) != 1) {
         gaSpriteLoadStatusTable[nClassId].aAsyncPending[nModeIndex] = 0;
         gaSpriteLoadStatusTable[nClassId].aLoaded[nModeIndex] = 0;
       } else {
@@ -1938,15 +1938,15 @@ static void __stdcall GFX_AsyncLoadPlayerSprites(int32_t nAsyncBlockId, int32_t 
 // Starts the async sprite load of every precached player mode for pUnit.
 static inline void GFX_PrecachePlayerModeSprites(int32_t nAsyncBlockId, D2UnitStrc * pUnit) {
     for (uint32_t nModeIdx = 0; nModeIdx < gnNearbyPlayerCofCount; ++nModeIdx) {
-      GFX_AsyncLoadPlayerSprites(nAsyncBlockId, gaNearbyPlayerCofUpdateQueue[nModeIdx], pUnit);
+      sAsyncLoadPlayerSprites(nAsyncBlockId, gaNearbyPlayerCofUpdateQueue[nModeIdx], pUnit);
     }
 }
 
 // Iterate units in adjacent rooms; update gfx/anim state, may show loading UI while streaming.
 // @sourcefile .\ENGINE\Gfx.cpp
 // 1.14d mac: 000678dd
-static void Gfx_UpdateNearbyUnitGfx(int32_t bShowLoadingUi) {
-    D2RoomStrc* pPlayerRoom = D2Common::Units::UnitGetRoom(UNIT::Player::GetPlayerUnit_UI());
+static void sUpdateNearbyUnitGfx(int32_t bShowLoadingUi) {
+    D2RoomStrc* pPlayerRoom = D2Common::Units::UnitGetRoom(UNIT::Player::GetPlayerUnitUI());
     if (!pPlayerRoom) {
       return;
     }
@@ -1975,7 +1975,7 @@ static void Gfx_UpdateNearbyUnitGfx(int32_t bShowLoadingUi) {
         D2Common::Skills::GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nSeqMode, ".\\ENGINE\\Gfx.cpp", 0x7aa);
         if (eUnitType == UNIT_MONSTER) {
           if (nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize && (nSeqMode != 0xc || !g_pMonsterSpriteCofStatusTable[nClassId].nModeLoadStatus[0xc])) {
-            GFX_PrecacheMonsterModeSprites(bShowLoadingUi, pUnit);
+            sPrecacheMonsterModeSprites(bShowLoadingUi, pUnit);
           }
         } else if (eUnitType == UNIT_PLAYER) {
           if (gnGfxDirectionCountCache) {
@@ -1994,7 +1994,7 @@ static void Gfx_UpdateNearbyUnitGfx(int32_t bShowLoadingUi) {
 
 // @sourcefile .\ENGINE\Gfx.cpp
 // 1.14d mac: 00064e66
-void __fastcall GFX_InitCofSystem(int nCofCacheMemLimit) {
+void __fastcall InitCofSystem(int nCofCacheMemLimit) {
     gnGfxThrottleUpdateFrame = 0;
     gnCofCacheMemLimit = nCofCacheMemLimit;
     memset(&gPlayerCofCache, 0, sizeof(gPlayerCofCache));
@@ -2004,20 +2004,20 @@ void __fastcall GFX_InitCofSystem(int nCofCacheMemLimit) {
     g_pMonsterSpriteCofStatusTable = (D2MonsterCofStatusEntryStrc*)D2_ALLOC_POOL_AT(nullptr, nMonSpriteTableSize, ".\\ENGINE\\Gfx.cpp", 0x7e1);
     memset(g_pMonsterSpriteCofStatusTable, 0, nMonSpriteTableSize);
     gnGfxDirectionCountCache = D2Win::Src::D2WinArchive::GetArchiveHandle();
-    GfxUtil::InitializeModeTokens();
+    GfxUtil::InitModeTokens();
 }
 
 // @sourcefile .\ENGINE\Gfx.cpp
 // 1.14d mac: 00064f32
-void GFX_ShutdownCofSystem() {
-    GFX_FreeUnusedCofEntries(&gPlayerCofCache);
+void ShutdownCofSystem() {
+    sFreeUnusedCofEntries(&gPlayerCofCache);
     gnCofCacheMemUsage -= gPlayerCofCache.nCacheEntryCount;
     if (gPlayerCofCache.pCacheMemory) {
       D2_FREE_AT(gPlayerCofCache.pCacheMemory, ".\\ENGINE\\Gfx.cpp", 0xe50);
     }
 
     memset(&gPlayerCofCache, 0, sizeof(gPlayerCofCache));
-    GFX_FreeUnusedCofEntries(&gMonsterCofCache);
+    sFreeUnusedCofEntries(&gMonsterCofCache);
     gnCofCacheMemUsage -= gMonsterCofCache.nCacheEntryCount;
     if (gMonsterCofCache.pCacheMemory) {
       D2_FREE_AT(gMonsterCofCache.pCacheMemory, ".\\ENGINE\\Gfx.cpp", 0xe61);
@@ -2036,12 +2036,12 @@ void GFX_ShutdownCofSystem() {
 // second global plus the literal 600, delegate once to the nearby-unit-gfx worker passing the int
 // argument through, then restamp the timestamp global with GetTickCount. The 600 ms period and the
 // two-global gate/timestamp pair are the identifying constants. Discriminated from the sibling
-// GFX_UpdateGfxThrottled (00470b10) by arity and call count: that one takes no argument and calls the
+// UpdateGfxThrottled (00470b10) by arity and call count: that one takes no argument and calls the
 // worker twice (0 then 1) while setting the gate itself; this one takes an int and calls the worker
 // once.
 // @wasnamed Gfx_UpdateNearbyUnitGfx_Throttled
-// Throttle wrapper (~600ms) for Gfx_UpdateNearbyUnitGfx.
-void __fastcall GFXProcessGameGfxLists(int32_t bShowLoadingUi) {
+// Throttle wrapper (~600ms) for sUpdateNearbyUnitGfx.
+void __fastcall GfxProcessGameGfxLists(int32_t bShowLoadingUi) {
     if (!gnGfxThrottleUpdateFrameCountDynamic) {
       DWORD nTickCount;
       nTickCount = GetTickCount();
@@ -2050,7 +2050,7 @@ void __fastcall GFXProcessGameGfxLists(int32_t bShowLoadingUi) {
       }
     }
 
-    Gfx_UpdateNearbyUnitGfx(bShowLoadingUi);
+    sUpdateNearbyUnitGfx(bShowLoadingUi);
     gnGfxThrottleUpdateFrame = GetTickCount();
 }
 
@@ -2063,7 +2063,7 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_18(D2UnitStrc * p
 }
 
 // @sourcefile .\ENGINE\Gfx.cpp
-void __fastcall GFX_AddOverlayToUnit(D2UnitStrc * pUnit, eOverlayId eOverlay, int32_t nOverlayType, int32_t nColorScale, uint32_t nValue0, int32_t nValue1, int32_t nValue2, int32_t nRandomMod) {
+void __fastcall AddOverlayToUnit(D2UnitStrc * pUnit, eOverlayId eOverlay, int32_t nOverlayType, int32_t nColorScale, uint32_t nValue0, int32_t nValue1, int32_t nValue2, int32_t nRandomMod) {
     D2LightMapStrc* pLightMap;
     D2GfxInfoStrc* pGfxInfo;
     int nHeight;
@@ -2078,7 +2078,7 @@ void __fastcall GFX_AddOverlayToUnit(D2UnitStrc * pUnit, eOverlayId eOverlay, in
       return;
     }
 
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
+    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
     if (pUnit) {
       if (FlagBit_D2UnitStrc_eUnitFlagsEx_18(pUnit)) {
         return;
@@ -2091,13 +2091,13 @@ void __fastcall GFX_AddOverlayToUnit(D2UnitStrc * pUnit, eOverlayId eOverlay, in
       }
     }
     if (nOverlayType == 8) {
-      bResultFlag = GFX_HasOverlayOfType(pUnit, eOverlay);
+      bResultFlag = HasOverlayOfType(pUnit, eOverlay);
       if (bResultFlag) {
         return;
       }
     }
     if ((int)eOverlay < 0x8c || (int)eOverlay > 0x8e && eOverlay != OVERLAY_handofgod) {
-      GFX_RemoveOverlayById(pUnit, (uint32_t)pOverlayTxt->PreDraw, eOverlay);
+      RemoveOverlayById(pUnit, (uint32_t)pOverlayTxt->PreDraw, eOverlay);
     }
 
     D2GfxUnknown_0xa8* pOverlay = D2_NEW_AT(D2GfxUnknown_0xa8, ".\\ENGINE\\Gfx.cpp", 0xc48);
@@ -2109,7 +2109,7 @@ void __fastcall GFX_AddOverlayToUnit(D2UnitStrc * pUnit, eOverlayId eOverlay, in
       memset(pOverlay, 0, sizeof(D2GfxUnknown_0xa8));
       pOverlay->nOverlayType = nOverlayType;
       pOverlay->neOverlayId = eOverlay;
-      nRandomValue = GfxUtil::GFXUTIL_GetOverlayFrameDelay(pUnit, pOverlay);
+      nRandomValue = GfxUtil::GetOverlayFrameDelay(pUnit, pOverlay);
       pOverlay->nFrameDelay = nRandomValue;
       switch (nOverlayType) {
         case 2:
@@ -2173,7 +2173,7 @@ void __fastcall GFX_AddOverlayToUnit(D2UnitStrc * pUnit, eOverlayId eOverlay, in
       pGfxInfo->pOverlayList = pOverlay;
       if (pOverlay->nOverlayType == 8) {
         pOverlay->nStatePriorityValue = nValue0;
-        GFX_SyncStateOverlayPriority(pOverlay, pGfxInfo);
+        sSyncStateOverlayPriority(pOverlay, pGfxInfo);
       }
       if (nColorScale) {
         nRandomValue = D2Common::Seed::RandomRandomNumberSelector(&pPlayer->sSeed, nColorScale << 8);
@@ -2193,7 +2193,7 @@ void __fastcall GFX_AddOverlayToUnit(D2UnitStrc * pUnit, eOverlayId eOverlay, in
 
 // @sourcefile .\ENGINE\Gfx.cpp
 // 1.14d mac: 00067e08
-void __fastcall GFX_LoadUnitModeCof(D2UnitStrc * pUnit, int32_t nUnused) {
+void __fastcall LoadUnitModeCof(D2UnitStrc * pUnit, int32_t nUnused) {
     eD2UnitType eUnitType;
     int32_t nSeqMode;
     int nClassId;
@@ -2207,10 +2207,10 @@ void __fastcall GFX_LoadUnitModeCof(D2UnitStrc * pUnit, int32_t nUnused) {
         GFX_LoadCompositeModeCof(pUnit, nSeqMode);
         return;
       case UNIT_MONSTER:
-        GFX_LoadMonsterModeCofByState(pUnit, nSeqMode);
+        sLoadMonsterModeCofByState(pUnit, nSeqMode);
         return;
       case UNIT_OBJECT:
-        GFX_LoadObjectModeCof(pUnit, nSeqMode);
+        sLoadObjectModeCof(pUnit, nSeqMode);
         return;
     }
 
@@ -2220,7 +2220,7 @@ void __fastcall GFX_LoadUnitModeCof(D2UnitStrc * pUnit, int32_t nUnused) {
 
 // @sourcefile .\ENGINE\Gfx.cpp
 // 1.14d mac: 00067fcb
-void __fastcall GFX_GetUnitSpriteOffset(D2UnitStrc * pUnit, int byComponent, int32_t * pOffsetX, int32_t * pOffsetY) {
+void __fastcall GetUnitSpriteOffset(D2UnitStrc * pUnit, int byComponent, int32_t * pOffsetX, int32_t * pOffsetY) {
     // Frame slots -32..-16 are ONE object: &nFrameResult is passed out and the callee reaches the rest by byte offset.
     // Separate locals let the compiler reorder them, so the run is one struct.
     int nFrameResult;
@@ -2235,27 +2235,27 @@ void __fastcall GFX_GetUnitSpriteOffset(D2UnitStrc * pUnit, int byComponent, int
     int nClassId = UnitGetClass(pUnit);
     int32_t pSeqMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
     D2Common::Skills::GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &pSeqMode, ".\\ENGINE\\Gfx.cpp", 0xd4d);
-    if (!FlagBit_D2UnitStrc_eUnitFlagsEx_3(pUnit) || (nFrameShifted = D2Common::DATATBLS::ItemStats::CheckUnitHasStateFlagIndex(pUnit, 0x25) , !nFrameShifted) || (pOwnerUnit = UNIT::CUnit::MISSILE_GetOwnerUnit(pUnit) , !pOwnerUnit)) {
+    if (!FlagBit_D2UnitStrc_eUnitFlagsEx_3(pUnit) || (nFrameShifted = D2Common::DATATBLS::ItemStats::CheckUnitHasStateFlagIndex(pUnit, 0x25) , !nFrameShifted) || (pOwnerUnit = UNIT::CUnit::MissileGetOwnerUnit(pUnit) , !pOwnerUnit)) {
       pInventoryUsed = pUnit->pInventory;
     } else {
       pInventoryUsed = pOwnerUnit->pInventory;
     }
 
     uint32_t nWeaponClass = D2Common::COMPOSIT::Composit::GetWeaponClassWithTransform(pUnit, pInventoryUsed, (uint32_t*)&nTransformGfx, pSeqMode, 0);
-    D2GfxInfoUnkStrc* pGfxInfoUnk = GFX_FindGfxInfoByModeAndWeapon(pUnit, nWeaponClass, -1);
+    D2GfxInfoUnkStrc* pGfxInfoUnk = FindGfxInfoByModeAndWeapon(pUnit, nWeaponClass, -1);
     if (!pGfxInfoUnk) {
-      pGfxInfoUnk = GFX_EnsureUnitCofLoaded(pUnit, nWeaponClass, -1);
+      pGfxInfoUnk = EnsureUnitCofLoaded(pUnit, nWeaponClass, -1);
       if (!pGfxInfoUnk) {
         return;
       }
     }
 
-    if (!GFX_GetGfxInfoCofData(pUnit, pSeqMode)) {
+    if (!GetGfxInfoCofData(pUnit, pSeqMode)) {
       return;
     }
 
     memset(&sSpriteParams, 0, sizeof(sSpriteParams));
-    if (!GfxUtil::DC6_AssignParams(&sSpriteParams, pUnit, nullptr, (uint32_t)D2Common::PATH::DynamicPath::GetDirection(uPathUnion.pDynamicPath), pUnit->nGfxCurrentFrame >> 8, &nFrameResult, (uint8_t)byComponent, -1)) {
+    if (!GfxUtil::DC6AssignParams(&sSpriteParams, pUnit, nullptr, (uint32_t)D2Common::PATH::DynamicPath::GetDirection(uPathUnion.pDynamicPath), pUnit->nGfxCurrentFrame >> 8, &nFrameResult, (uint8_t)byComponent, -1)) {
       return;
     }
 
@@ -2273,32 +2273,32 @@ void __fastcall GFX_GetUnitSpriteOffset(D2UnitStrc * pUnit, int byComponent, int
 
 // @sourcefile .\ENGINE\Gfx.cpp
 // 1.14d mac: 000681ad
-BOOL __fastcall GFX_IsUnitInsideBounds(D2UnitStrc * pUnit, int32_t nOriginX, int32_t nOriginY, int32_t nTestX, int32_t nTestY) {
+BOOL __fastcall IsUnitInsideBounds(D2UnitStrc * pUnit, int32_t nOriginX, int32_t nOriginY, int32_t nTestX, int32_t nTestY) {
     uint8_t* pData;
     BOOL nCofIdentity;
     D2UnitStrc* pOwnerUnit;
     D2InventoryStrc* pInventoryUsed;
     D2CofHeaderDisk* pCofHeader;
     int32_t nTransformGfx;
-    if (!pUnit || !FlagBit_D2UnitStrc_eUnitFlagsEx_3(pUnit) || (nCofIdentity = D2Common::DATATBLS::ItemStats::CheckUnitHasStateFlagIndex(pUnit, 0x25) , !nCofIdentity) || (pOwnerUnit = UNIT::CUnit::MISSILE_GetOwnerUnit(pUnit) , !pOwnerUnit)) {
+    if (!pUnit || !FlagBit_D2UnitStrc_eUnitFlagsEx_3(pUnit) || (nCofIdentity = D2Common::DATATBLS::ItemStats::CheckUnitHasStateFlagIndex(pUnit, 0x25) , !nCofIdentity) || (pOwnerUnit = UNIT::CUnit::MissileGetOwnerUnit(pUnit) , !pOwnerUnit)) {
       pInventoryUsed = pUnit->pInventory;
     } else {
       pInventoryUsed = pOwnerUnit->pInventory;
     }
 
     uint32_t nWeaponClass = D2Common::COMPOSIT::Composit::GetWeaponClassWithTransform(pUnit, pInventoryUsed, (uint32_t*)&nTransformGfx, -1, 1);
-    D2GfxInfoUnkStrc* pGfxInfoUnk = GFX_FindGfxInfoByModeAndWeapon(pUnit, nWeaponClass, -1);
+    D2GfxInfoUnkStrc* pGfxInfoUnk = FindGfxInfoByModeAndWeapon(pUnit, nWeaponClass, -1);
     if (!pGfxInfoUnk) {
-      GFX_EnsureUnitCofLoaded(pUnit, nWeaponClass, -1);
+      EnsureUnitCofLoaded(pUnit, nWeaponClass, -1);
     }
 
     eD2UnitType eUnitType = UnitGetType(pUnit);
     int nClassId = UnitGetClass(pUnit);
     int pSeqMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
     D2Common::Skills::GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &pSeqMode, ".\\ENGINE\\Gfx.cpp", 0xd90);
-    pData = GFX_GetGfxInfoCofData(pUnit, pSeqMode);
+    pData = GetGfxInfoCofData(pUnit, pSeqMode);
     if (pData) {
-      pCofHeader = (D2CofHeaderDisk*)GfxUtil::GFXUTIL_Identity(pData);
+      pCofHeader = (D2CofHeaderDisk*)GfxUtil::Identity(pData);
       if (!pCofHeader) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xda4);
         exit(-1);
@@ -2314,11 +2314,11 @@ BOOL __fastcall GFX_IsUnitInsideBounds(D2UnitStrc * pUnit, int32_t nOriginX, int
 
 // @sourcefile .\ENGINE\Gfx.cpp
 // 1.14d mac: 00065583
-BOOL __fastcall GFX_IsUnitOnScreen(D2UnitStrc * pUnit, int32_t nOriginX, int32_t nOriginY, uint32_t nUnused, int32_t bCenterAdjust) {
+BOOL __fastcall IsUnitOnScreen(D2UnitStrc * pUnit, int32_t nOriginX, int32_t nOriginY, uint32_t nUnused, int32_t bCenterAdjust) {
     D2UnitStrc* pOwner;
     D2InventoryStrc* pInventory;
     // codegen-chosen: no null test on pUnit; it is read unconditionally below
-    if (FlagBit_D2UnitStrc_eUnitFlagsEx_3(pUnit) && D2Common::DATATBLS::ItemStats::CheckUnitHasStateFlagIndex(pUnit, 0x25) && (pOwner = UNIT::CUnit::MISSILE_GetOwnerUnit(pUnit)) != nullptr) {
+    if (FlagBit_D2UnitStrc_eUnitFlagsEx_3(pUnit) && D2Common::DATATBLS::ItemStats::CheckUnitHasStateFlagIndex(pUnit, 0x25) && (pOwner = UNIT::CUnit::MissileGetOwnerUnit(pUnit)) != nullptr) {
       pInventory = pOwner->pInventory;
     } else {
       pInventory = pUnit->pInventory;
@@ -2326,20 +2326,20 @@ BOOL __fastcall GFX_IsUnitOnScreen(D2UnitStrc * pUnit, int32_t nOriginX, int32_t
 
     uint32_t nWeaponClassIndex;
     const int32_t nWeaponClass = D2Common::COMPOSIT::Composit::GetWeaponClassWithTransform(pUnit, pInventory, &nWeaponClassIndex, -1, 1);
-    if (!GFX_FindGfxInfoByModeAndWeapon(pUnit, nWeaponClass, -1)) {
-      GFX_EnsureUnitCofLoaded(pUnit, nWeaponClass, -1);
+    if (!FindGfxInfoByModeAndWeapon(pUnit, nWeaponClass, -1)) {
+      EnsureUnitCofLoaded(pUnit, nWeaponClass, -1);
     }
 
     eD2UnitType eUnitType = UnitGetType(pUnit);
     int nClassId = UnitGetClass(pUnit);
     int nSeqMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
     D2Common::Skills::GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nSeqMode, ".\\ENGINE\\Gfx.cpp", 0xdc2);
-    uint8_t* pCofData = GFX_GetGfxInfoCofData(pUnit, nSeqMode);
+    uint8_t* pCofData = GetGfxInfoCofData(pUnit, nSeqMode);
     if (!pCofData) {
       return 0;
     }
 
-    D2CofHeaderDisk* pCofHeader = (D2CofHeaderDisk*)GfxUtil::GFXUTIL_Identity(pCofData);
+    D2CofHeaderDisk* pCofHeader = (D2CofHeaderDisk*)GfxUtil::Identity(pCofData);
     if (!pCofHeader) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xdd3);
       exit(-1);
@@ -2370,9 +2370,9 @@ BOOL __fastcall GFX_IsUnitOnScreen(D2UnitStrc * pUnit, int32_t nOriginX, int32_t
 
 // Registers: nAct (ECX) is passed by the caller but not read.
 // 1.14d mac: 00068bc7
-void __fastcall GFX_UpdateGfxThrottled(int32_t nAct) {
+void __fastcall UpdateGfxThrottled(int32_t nAct) {
     gnGfxThrottleUpdateFrameCountDynamic = 1;
-    Gfx_UpdateNearbyUnitGfx(0);
+    sUpdateNearbyUnitGfx(0);
     gnGfxThrottleUpdateFrame = GetTickCount();
     if (!gnGfxThrottleUpdateFrameCountDynamic) {
       DWORD nTickCount;
@@ -2383,14 +2383,14 @@ void __fastcall GFX_UpdateGfxThrottled(int32_t nAct) {
       }
     }
 
-    Gfx_UpdateNearbyUnitGfx(1);
+    sUpdateNearbyUnitGfx(1);
     gnGfxThrottleUpdateFrame = GetTickCount();
     gnGfxThrottleUpdateFrameCountDynamic = 0;
 }
 
 // @sourcefile .\ENGINE\Gfx.cpp
 // 1.14d mac: 00068c86
-void __fastcall ANIM_ResetMonsterFrameCache(D2UnitStrc * pUnit) {
+void __fastcall AnimResetMonsterFrameCache(D2UnitStrc * pUnit) {
     eD2UnitType eUnitType = GetTypeInline(pUnit);
     int nClassId = GetClassIdInline(pUnit);
     int nSeqMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
@@ -2405,14 +2405,14 @@ void __fastcall ANIM_ResetMonsterFrameCache(D2UnitStrc * pUnit) {
             bShowLoadingUi = 0;
           }
 
-          GFX_PrecacheMonsterModeSprites(bShowLoadingUi, pUnit);
+          sPrecacheMonsterModeSprites(bShowLoadingUi, pUnit);
         }
         break;
     }
 }
 
 // 1.14d mac: 00063f9f
-void __fastcall GFX_UpdateOverlayAnimations(D2UnitStrc * pUnit) {
+void __fastcall UpdateOverlayAnimations(D2UnitStrc * pUnit) {
     D2GfxInfoStrc* pGfxInfo = UNIT::CUnit::GetGfxInfo(pUnit);
     if (!pGfxInfo) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2fe);
@@ -2435,7 +2435,7 @@ void __fastcall GFX_UpdateOverlayAnimations(D2UnitStrc * pUnit) {
       BOOL bRemove = FALSE;
       switch (pOverlayCur->nOverlayType) {
         case 0:
-          if (Source::ClientEngine::CLIENT_GetEffectiveAnimMode(pUnit) != pOverlayCur->nValue0) {
+          if (Source::ClientEngine::GetEffectiveAnimMode(pUnit) != pOverlayCur->nValue0) {
             bRemove = TRUE;
           }
           break;
@@ -2463,7 +2463,7 @@ void __fastcall GFX_UpdateOverlayAnimations(D2UnitStrc * pUnit) {
             bRemove = TRUE;
           } else if (*(int*)&pOverlayCur->field_0x3c) {
             if ((int)pOverlayCur->nValue0 >= 0x32) {
-              GFX_RemoveStateOverlayAndReprioritize(pUnit, pGfxInfo, pOverlayCur);
+              sRemoveStateOverlayAndReprioritize(pUnit, pGfxInfo, pOverlayCur);
             } else {
               pOverlayCur->nValue0++;
             }
@@ -2472,7 +2472,7 @@ void __fastcall GFX_UpdateOverlayAnimations(D2UnitStrc * pUnit) {
       }
 
       if (bRemove) {
-        GFX_RemoveOverlayFromUnit(pUnit, pOverlayCur);
+        RemoveOverlayFromUnit(pUnit, pOverlayCur);
         continue;
       }
 
@@ -2496,27 +2496,27 @@ void __fastcall GFX_UpdateOverlayAnimations(D2UnitStrc * pUnit) {
         case 4:
           eOverlayA = pOverlayCur->nValue0;
           eOverlayB = pOverlayCur->nValue1;
-          GFX_RemoveOverlayFromUnit(pUnit, pOverlayCur);
+          RemoveOverlayFromUnit(pUnit, pOverlayCur);
           if (eOverlayA != ~OVERLAY_null) {
-            GFX_AddOverlayToUnit(pUnit, eOverlayA, 3, 0, 0, 0, 0, 0);
+            AddOverlayToUnit(pUnit, eOverlayA, 3, 0, 0, 0, 0, 0);
           }
           if (eOverlayB != ~OVERLAY_null) {
-            GFX_AddOverlayToUnit(pUnit, eOverlayB, 3, 0, 0, 0, 0, 0);
+            AddOverlayToUnit(pUnit, eOverlayB, 3, 0, 0, 0, 0, 0);
           }
           break;
         case 9:
           eOverlayA = pOverlayCur->nValue0;
           eOverlayB = pOverlayCur->nValue1;
           eState = pOverlayCur->nValue2;
-          GFX_RemoveOverlayFromUnit(pUnit, pOverlayCur);
+          RemoveOverlayFromUnit(pUnit, pOverlayCur);
           if (!D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, eState)) {
             break;
           }
           if (eOverlayA != ~OVERLAY_null) {
-            GFX_AddOverlayToUnit(pUnit, eOverlayA, 8, 0, eState, 0, 0, 0);
+            AddOverlayToUnit(pUnit, eOverlayA, 8, 0, eState, 0, 0, 0);
           }
           if (eOverlayB != ~OVERLAY_null) {
-            GFX_AddOverlayToUnit(pUnit, eOverlayB, 8, 0, eState, 0, 0, 0);
+            AddOverlayToUnit(pUnit, eOverlayB, 8, 0, eState, 0, 0, 0);
           }
           break;
         case 1:
@@ -2530,8 +2530,8 @@ void __fastcall GFX_UpdateOverlayAnimations(D2UnitStrc * pUnit) {
           *(DWORD*)&pOverlayCur->field_0x30 = GetTickCount();
           break;
         case 7:
-          GFX_RemoveOverlayFromUnit(pUnit, pOverlayCur);
-          GFX_AddOverlayToUnit(pUnit, OVERLAY_bonearmor_cast, 4, 0, 0x8d, 0x8e, 0, 0);
+          RemoveOverlayFromUnit(pUnit, pOverlayCur);
+          AddOverlayToUnit(pUnit, OVERLAY_bonearmor_cast, 4, 0, 0x8d, 0x8e, 0, 0);
           break;
       }
     }
@@ -2553,7 +2553,7 @@ static inline uint8_t* GFX_FindCofDataByMode(D2UnitStrc* pUnit, int32_t nAnimMod
 #define GFX_MIN(a, b) ((a) < (b) ? (a) : (b))
 
 // @sourcefile .\ENGINE\Gfx.cpp
-static BOOL __stdcall GFX_DrawUnitComponents(int32_t nWorldX, uint32_t nLightColor, int32_t bTransparent, int32_t bDrawStates, int32_t nWorldY, D2UnitStrc * pUnit) {
+static BOOL __stdcall sDrawUnitComponents(int32_t nWorldX, uint32_t nLightColor, int32_t bTransparent, int32_t bDrawStates, int32_t nWorldY, D2UnitStrc * pUnit) {
     eD2UnitType eType = UNIT_COUNT;
     if (pUnit) {
       eType = UnitGetType(pUnit);
@@ -2580,13 +2580,13 @@ static BOOL __stdcall GFX_DrawUnitComponents(int32_t nWorldX, uint32_t nLightCol
 
     int32_t bPerspToggled = 0;
     BOOL bPerspCapable = D2gfx::D2GFX::GetPerspectiveCapable();
-    if (bPerspCapable && bPerspective && pUnit == UNIT::Player::GetPlayerUnit_UI() && eUnitType == UNIT_PLAYER) {
+    if (bPerspCapable && bPerspective && pUnit == UNIT::Player::GetPlayerUnitUI() && eUnitType == UNIT_PLAYER) {
       D2gfx::D2GFX::SetPerspectiveCapable(0);
       bPerspToggled = 1;
       bPerspective = 0;
     }
 
-    if (!GFX_IsUnitOnScreen(pUnit, nDrawX, nDrawY, 1, 0)) {
+    if (!IsUnitOnScreen(pUnit, nDrawX, nDrawY, 1, 0)) {
       if (bPerspToggled) {
         D2gfx::D2GFX::SetPerspectiveCapable(bPerspCapable);
       }
@@ -2594,7 +2594,7 @@ static BOOL __stdcall GFX_DrawUnitComponents(int32_t nWorldX, uint32_t nLightCol
     }
 
     if (bDrawStates) {
-      DRAW_UNIT_States(pUnit, nLightColor, 1, -1, -1, bPerspToggled);
+      DrawUnitStates(pUnit, nLightColor, 1, -1, -1, bPerspToggled);
     }
 
     int32_t nFrameMetricX;
@@ -2607,7 +2607,7 @@ static BOOL __stdcall GFX_DrawUnitComponents(int32_t nWorldX, uint32_t nLightCol
 
     D2InventoryStrc* pInventory;
     D2UnitStrc* pOwner;
-    if (FlagBit_D2UnitStrc_eUnitFlagsEx_3(pUnit) && D2Common::DATATBLS::ItemStats::CheckUnitHasStateFlagIndex(pUnit, 0x25) && (pOwner = UNIT::CUnit::MISSILE_GetOwnerUnit(pUnit)) != nullptr) {
+    if (FlagBit_D2UnitStrc_eUnitFlagsEx_3(pUnit) && D2Common::DATATBLS::ItemStats::CheckUnitHasStateFlagIndex(pUnit, 0x25) && (pOwner = UNIT::CUnit::MissileGetOwnerUnit(pUnit)) != nullptr) {
       pInventory = pOwner->pInventory;
     } else {
       pInventory = pUnit->pInventory;
@@ -2615,7 +2615,7 @@ static BOOL __stdcall GFX_DrawUnitComponents(int32_t nWorldX, uint32_t nLightCol
 
     int32_t nTransformGfx;
     uint32_t nWeaponClass = D2Common::COMPOSIT::Composit::GetWeaponClassWithTransform(pUnit, pInventory, (uint32_t*)&nTransformGfx, nSeqMode, 0);
-    if (!GFX_FindGfxInfoByModeAndWeapon(pUnit, nWeaponClass, -1) && !GFX_EnsureUnitCofLoaded(pUnit, nWeaponClass, -1)) {
+    if (!FindGfxInfoByModeAndWeapon(pUnit, nWeaponClass, -1) && !EnsureUnitCofLoaded(pUnit, nWeaponClass, -1)) {
       return 0;
     }
 
@@ -2624,17 +2624,17 @@ static BOOL __stdcall GFX_DrawUnitComponents(int32_t nWorldX, uint32_t nLightCol
       return 0;
     }
 
-    uint8_t* pCofIdentity = (uint8_t*)GfxUtil::GFXUTIL_Identity(pCofData);
+    uint8_t* pCofIdentity = (uint8_t*)GfxUtil::Identity(pCofData);
     if (!pPalShift) {
-      pPalShift = (D2GamePalShiftGreenBloodStrc*)GAME::PalShift::PALSHIFT_GetMonsterTransform(pUnit);
+      pPalShift = (D2GamePalShiftGreenBloodStrc*)GAME::PalShift::GetMonsterTransform(pUnit);
     }
 
     uint32_t bIsSelected = UNIT::CUnit::IsSelected(pUnit);
     uint32_t nDirection = D2Common::Units::GetDirection(pUnit);
     uint32_t nFrame;
     int nFrameCount;
-    GfxUtil::GFXUTIL_CalcDirectionAndFrame(pUnit, eUnitType, nClassId, nSeqMode, &nDirection, &nFrame, &nFrameCount, (uint32_t)pCofIdentity[2], 1);
-    uint8_t* pCofLayerData = GfxUtil::GFXUTIL_GetCofLayerData(pCofData, nFrame, nFrameMetricX);
+    GfxUtil::CalcDirectionAndFrame(pUnit, eUnitType, nClassId, nSeqMode, &nDirection, &nFrame, &nFrameCount, (uint32_t)pCofIdentity[2], 1);
+    uint8_t* pCofLayerData = GfxUtil::GetCofLayerData(pCofData, nFrame, nFrameMetricX);
     if (!pCofLayerData) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x58e);
       exit(-1);
@@ -2647,7 +2647,7 @@ static BOOL __stdcall GFX_DrawUnitComponents(int32_t nWorldX, uint32_t nLightCol
 
     int bApplyItemColor = 1;
     if (D2Common::DATATBLS::ItemStats::StatesHasGreenFlagState(pUnit)) {
-      if (pUnit != UNIT::Player::GetPlayerUnit_UI()) {
+      if (pUnit != UNIT::Player::GetPlayerUnitUI()) {
         bApplyItemColor = 0;
       } else if (!GAME::Rendering::IsWindowMode()) {
         bApplyItemColor = 0;
@@ -2661,14 +2661,14 @@ static BOOL __stdcall GFX_DrawUnitComponents(int32_t nWorldX, uint32_t nLightCol
         pPalette = nullptr;
         if (eUnitType == UNIT_MONSTER) {
           D2MonStats2Txt* pMonStats2 = D2Common::DATATBLS::MonsterTbls::MonStatsGetMonStats2(D2Common::Units::GetClassId(pUnit));
-          if (pMonStats2 && pMonStats2->byLocalBlood && GAME::Game::GAMEDATA_GetBloodFlag()) {
-            pPalette = GAME::PalShift::PALSHIFT_GetGreenBloodTable();
+          if (pMonStats2 && pMonStats2->byLocalBlood && GAME::Game::GetBloodFlag()) {
+            pPalette = GAME::PalShift::GetGreenBloodTable();
           }
         }
       } else if (nComponent == 0xe) {
-        D2UnitStrc* pAttached = UNIT::CUnit::MISSILE_GetOwnerUnit(pUnit);
+        D2UnitStrc* pAttached = UNIT::CUnit::MissileGetOwnerUnit(pUnit);
         if (pAttached && (UnitGetType(pAttached) == UNIT_MISSILE || D2Common::DATATBLS::ItemStats::StatsGetState(pAttached, STATE_attached))) {
-          GAME::Wall2::DRAW_WORLD_Unit(pAttached, nLightColor, 1);
+          GAME::Wall2::DrawWorldUnit(pAttached, nLightColor, 1);
         }
         continue;
       }
@@ -2676,21 +2676,21 @@ static BOOL __stdcall GFX_DrawUnitComponents(int32_t nWorldX, uint32_t nLightCol
       D2GfxDataStrc sGfxData;
       memset(&sGfxData, 0, sizeof(sGfxData));
       uint32_t nFrameResult = -1;
-      if (!GfxUtil::DC6_AssignParams(&sGfxData, pUnit, nullptr, nDirection, nFrameMetricX, (int*)&nFrameResult, nComponent, -1)) {
+      if (!GfxUtil::DC6AssignParams(&sGfxData, pUnit, nullptr, nDirection, nFrameMetricX, (int*)&nFrameResult, nComponent, -1)) {
         continue;
       }
 
       DRAWMODE eDrawMode = DRAW_SOLID;
-      BOOL bEthereal = GfxUtil::GFXUTIL_GetEtherealTransparency(pUnit, nComponent, &eDrawMode, nFrameResult);
+      BOOL bEthereal = GfxUtil::GetEtherealTransparency(pUnit, nComponent, &eDrawMode, nFrameResult);
       if (bApplyItemColor && (eUnitType != UNIT_PLAYER || pUnit->uSideData.pClientSide.nPaletteIndex != 0x6c)) {
-        pPalette = (D2GamePalShiftGreenBloodStrc*)GfxUtil::GFXUTIL_GetItemColorForBodyLoc(pUnit, nComponent, pPalette->abyRemap);
+        pPalette = (D2GamePalShiftGreenBloodStrc*)GfxUtil::GetItemColorForBodyLoc(pUnit, nComponent, pPalette->abyRemap);
       }
 
-      if (GfxUtil::GFXUTIL_GetCofFrameCount(pCofData, nComponent)) {
+      if (GfxUtil::GetCofFrameCount(pCofData, nComponent)) {
         if (bTransparent) {
           eDrawMode = DRAW_TRANSPARENT;
         } else if (!bEthereal) {
-          eDrawMode = GfxUtil::GFXUTIL_GetCofDrawOrder(pCofData, nComponent);
+          eDrawMode = GfxUtil::GetCofDrawOrder(pCofData, nComponent);
         }
         if (bPerspective && bOrderedDraw) {
           int nPrecisionX = D2Common::Units::GetPrecisionX(pUnit);
@@ -2721,7 +2721,7 @@ static BOOL __stdcall GFX_DrawUnitComponents(int32_t nWorldX, uint32_t nLightCol
     }
 
     if (bDrawStates) {
-      DRAW_UNIT_States(pUnit, nLightColor, 0, -1, -1, bPerspToggled);
+      DrawUnitStates(pUnit, nLightColor, 0, -1, -1, bPerspToggled);
     }
     if (bPerspToggled) {
       D2gfx::D2GFX::SetPerspectiveCapable(bPerspCapable);
@@ -2739,7 +2739,7 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_5(D2UnitStrc * p) {
 
 // @sourcefile .\ENGINE\Gfx.cpp
 // 1.14d mac: 0006530e
-BOOL __fastcall GFX_DrawUnitShadow(D2UnitStrc * pUnit) {
+BOOL __fastcall DrawUnitShadow(D2UnitStrc * pUnit) {
     if (FlagBit_D2UnitStrc_eUnitFlags_5(pUnit) || D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_invis)) {
       return 0;
     }
@@ -2766,8 +2766,8 @@ BOOL __fastcall GFX_DrawUnitShadow(D2UnitStrc * pUnit) {
       nOffsetY = pObjectsTxt->Yoffset;
     }
 
-    int nDrawX = nOffsetX - UI::Path::DrawGetWorldOffsetX() + D2Common::Units::GetScreenX(pUnit) + Particle::PARTICLE_GetPosXShifted(pUnit);
-    int nDrawY = nOffsetY - UI::Path::DrawGetWorldOffsetY() + D2Common::Units::GetScreenY(pUnit) + Particle::PARTICLE_GetPosYShifted(pUnit);
+    int nDrawX = nOffsetX - UI::Path::DrawGetWorldOffsetX() + D2Common::Units::GetScreenX(pUnit) + Particle::GetPosXShifted(pUnit);
+    int nDrawY = nOffsetY - UI::Path::DrawGetWorldOffsetY() + D2Common::Units::GetScreenY(pUnit) + Particle::GetPosYShifted(pUnit);
     if (bPerspective) {
       switch (UI::Path::DrawGetTypeOfBorder()) {
         case 1:
@@ -2781,7 +2781,7 @@ BOOL __fastcall GFX_DrawUnitShadow(D2UnitStrc * pUnit) {
       nDrawY += 0x10;
     }
 
-    if (!GFX_IsUnitOnScreen(pUnit, nDrawX, nDrawY, 0, 1)) {
+    if (!IsUnitOnScreen(pUnit, nDrawX, nDrawY, 0, 1)) {
       return 0;
     }
 
@@ -2792,7 +2792,7 @@ BOOL __fastcall GFX_DrawUnitShadow(D2UnitStrc * pUnit) {
     D2GfxDataStrc sGfxData;
     memset(&sGfxData, 0, sizeof(sGfxData));
     int nFrameResult;
-    if (!GfxUtil::DC6_AssignParams(&sGfxData, pUnit, nullptr, nDirection, nFrameMetricX, &nFrameResult, 1, -1)) {
+    if (!GfxUtil::DC6AssignParams(&sGfxData, pUnit, nullptr, nDirection, nFrameMetricX, &nFrameResult, 1, -1)) {
       return 0;
     }
 
@@ -2807,8 +2807,8 @@ int32_t __fastcall DrawUnitShadows(D2UnitStrc * pUnit) {
       return 0;
     }
 
-    if (!GfxUtil::GFXUTIL_IsValidUnitType(pUnit)) {
-      GFX_DrawUnitShadow(pUnit);
+    if (!GfxUtil::IsValidUnitType(pUnit)) {
+      DrawUnitShadow(pUnit);
       return 1;
     }
 
@@ -2838,14 +2838,14 @@ int32_t __fastcall DrawUnitShadows(D2UnitStrc * pUnit) {
 
     bPerspectiveToggled = FALSE;
     bPerspectiveCapable = D2gfx::D2GFX::GetPerspectiveCapable();
-    if (bPerspectiveCapable && D2gfx::D2GFX::IsPerspectiveActive() && pUnit == UNIT::Player::GetPlayerUnit_UI() && Source::ClientEngine::CLIENT_GetEffectiveUnitType(pUnit) == UNIT_PLAYER) {
+    if (bPerspectiveCapable && D2gfx::D2GFX::IsPerspectiveActive() && pUnit == UNIT::Player::GetPlayerUnitUI() && Source::ClientEngine::GetEffectiveUnitType(pUnit) == UNIT_PLAYER) {
       D2gfx::D2GFX::SetPerspectiveCapable(FALSE);
       bPerspectiveToggled = TRUE;
     }
 
     bPerspective = D2gfx::D2GFX::IsPerspectiveActive();
     if (bPerspective) {
-      int nZHalf = Particle::PARTICLE_GetPosZRaw(pUnit) / 2;
+      int nZHalf = Particle::GetPosZRaw(pUnit) / 2;
       int nPrecisionX = D2Common::Units::GetPrecisionX(pUnit) - nZHalf;
       int nPrecisionY = D2Common::Units::GetPrecisionY(pUnit) - nZHalf;
       if (!D2gfx::D2GFX::IsInPerspectiveBounds(nPrecisionX, nPrecisionY)) {
@@ -2859,7 +2859,7 @@ int32_t __fastcall DrawUnitShadows(D2UnitStrc * pUnit) {
       nScreenX += UI::Path::DrawGetWorldOffsetX();
       nScreenY += UI::Path::DrawGetWorldOffsetY() + 16;
     } else {
-      int nZHalf = Particle::PARTICLE_GetScreenZ(pUnit) / 2;
+      int nZHalf = Particle::GetScreenZ(pUnit) / 2;
       nScreenX = D2Common::Units::GetScreenX(pUnit) + nZHalf;
       nScreenY = D2Common::Units::GetScreenY(pUnit) + nZHalf;
     }
@@ -2868,8 +2868,8 @@ int32_t __fastcall DrawUnitShadows(D2UnitStrc * pUnit) {
       nScreenY -= 8;
     }
 
-    nScreenX += Particle::PARTICLE_GetX(pUnit);
-    nScreenY += Particle::PARTICLE_GetY(pUnit);
+    nScreenX += Particle::GetX(pUnit);
+    nScreenY += Particle::GetY(pUnit);
     nDrawX = nScreenX - UI::Path::DrawGetWorldOffsetX() - 2;
     nDrawY = nScreenY - UI::Path::DrawGetWorldOffsetY();
     if (pUnit && UnitGetType(pUnit) == UNIT_OBJECT) {
@@ -2889,7 +2889,7 @@ int32_t __fastcall DrawUnitShadows(D2UnitStrc * pUnit) {
       }
     }
 
-    if (!GFX_IsUnitOnScreen(pUnit, nDrawX, nDrawY, 0, 1)) {
+    if (!IsUnitOnScreen(pUnit, nDrawX, nDrawY, 0, 1)) {
       if (bPerspectiveToggled) {
         D2gfx::D2GFX::SetPerspectiveCapable(bPerspectiveCapable);
       }
@@ -2901,33 +2901,33 @@ int32_t __fastcall DrawUnitShadows(D2UnitStrc * pUnit) {
     nMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
     D2Common::Skills::GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nMode, ".\\ENGINE\\Gfx.cpp", 0x926);
     D2Common::Units::GetShiftedFrameMetrics(pUnit, &nFrame, &nFrameCount);
-    if (pUnit && FlagBit_D2UnitStrc_eUnitFlagsEx_3(pUnit) && D2Common::DATATBLS::ItemStats::CheckUnitHasStateFlagIndex(pUnit, 0x25) && (pOwner = UNIT::CUnit::MISSILE_GetOwnerUnit(pUnit)) != nullptr) {
+    if (pUnit && FlagBit_D2UnitStrc_eUnitFlagsEx_3(pUnit) && D2Common::DATATBLS::ItemStats::CheckUnitHasStateFlagIndex(pUnit, 0x25) && (pOwner = UNIT::CUnit::MissileGetOwnerUnit(pUnit)) != nullptr) {
       pInventory = pOwner->pInventory;
     } else {
       pInventory = pUnit->pInventory;
     }
 
     nWeaponClass = D2Common::COMPOSIT::Composit::GetWeaponClassWithTransform(pUnit, pInventory, (uint32_t*)&nWeaponClassId, nMode, 0);
-    if (!GFX_FindGfxInfoByModeAndWeapon(pUnit, nWeaponClass, -1) && !GFX_EnsureUnitCofLoaded(pUnit, nWeaponClass, -1)) {
+    if (!FindGfxInfoByModeAndWeapon(pUnit, nWeaponClass, -1) && !EnsureUnitCofLoaded(pUnit, nWeaponClass, -1)) {
       return 0;
     }
 
-    pCofData = GFX_GetGfxInfoCofData(pUnit, nMode);
+    pCofData = GetGfxInfoCofData(pUnit, nMode);
     if (!pCofData) {
       return 0;
     }
 
-    pCofHeader = (uint8_t*)GfxUtil::GFXUTIL_Identity(pCofData);
+    pCofHeader = (uint8_t*)GfxUtil::Identity(pCofData);
     nDirection = D2Common::Units::GetDirection(pUnit);
-    GfxUtil::GFXUTIL_CalcDirectionAndFrame(pUnit, eUnitType, nClassId, nMode, &nDirection, &nComponent, &nNumDirections, pCofHeader[2], 1);
-    pLayerOrder = GfxUtil::GFXUTIL_GetCofLayerData(pCofData, nComponent, nFrame);
+    GfxUtil::CalcDirectionAndFrame(pUnit, eUnitType, nClassId, nMode, &nDirection, &nComponent, &nNumDirections, pCofHeader[2], 1);
+    pLayerOrder = GfxUtil::GetCofLayerData(pCofData, nComponent, nFrame);
     if (!pLayerOrder) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x94e);
       exit(-1);
     }
 
     nMaxY = 0;
-    if (GfxUtil::GFXUTIL_CalcMaxSpriteHeight(pUnit, pCofHeader, pLayerOrder, &nMaxY, nDirection, nFrame) <= 0) {
+    if (GfxUtil::CalcMaxSpriteHeight(pUnit, pCofHeader, pLayerOrder, &nMaxY, nDirection, nFrame) <= 0) {
       if (bPerspectiveToggled) {
         D2gfx::D2GFX::SetPerspectiveCapable(bPerspectiveCapable);
       }
@@ -2941,11 +2941,11 @@ int32_t __fastcall DrawUnitShadows(D2UnitStrc * pUnit) {
         exit(-1);
       }
 
-      if (GfxUtil::GFXUTIL_GetCofAnimSpeed(pCofData, nComponentType)) {
+      if (GfxUtil::GetCofAnimSpeed(pCofData, nComponentType)) {
         D2GfxDataStrc sGfxData;
         int nItemClassId;
         memset(&sGfxData, 0, sizeof(sGfxData));
-        if (GfxUtil::DC6_AssignParams(&sGfxData, pUnit, nullptr, nDirection, nFrame, &nItemClassId, nComponentType, -1)) {
+        if (GfxUtil::DC6AssignParams(&sGfxData, pUnit, nullptr, nDirection, nFrame, &nItemClassId, nComponentType, -1)) {
           D2gfx::D2GFX::DrawShadow(&sGfxData, nDrawX, nDrawY);
         }
       }
@@ -2959,7 +2959,7 @@ int32_t __fastcall DrawUnitShadows(D2UnitStrc * pUnit) {
 
 // @sourcefile .\ENGINE\Gfx.cpp
 // 1.14d mac: 00065d21
-BOOL __fastcall GFX_DrawUnitColoredShape(D2UnitStrc * pUnit) {
+BOOL __fastcall DrawUnitColoredShape(D2UnitStrc * pUnit) {
     int nOffsetX = 0;
     int nOffsetY = 0;
     eD2UnitType eUnitType = GetTypeInline(pUnit);
@@ -2996,11 +2996,11 @@ BOOL __fastcall GFX_DrawUnitColoredShape(D2UnitStrc * pUnit) {
       }
     }
 
-    if (!GFX_IsUnitOnScreen(pUnit, nDrawX, nDrawY, 0, 0)) {
+    if (!IsUnitOnScreen(pUnit, nDrawX, nDrawY, 0, 0)) {
       return 0;
     }
 
-    const uint8_t nHealthColor = GFX_GetUnitHealthBarColor(pUnit);
+    const uint8_t nHealthColor = sGetUnitHealthBarColor(pUnit);
     const uint8_t nDirection = D2Common::Units::GetDirection(pUnit);
     int32_t nFrame;
     int nFrameCount;
@@ -3008,7 +3008,7 @@ BOOL __fastcall GFX_DrawUnitColoredShape(D2UnitStrc * pUnit) {
     D2GfxDataStrc sGfxData;
     memset(&sGfxData, 0, sizeof(sGfxData));
     int nFrameResult;
-    if (!GfxUtil::DC6_AssignParams(&sGfxData, pUnit, nullptr, nDirection, nFrame, &nFrameResult, 1, -1)) {
+    if (!GfxUtil::DC6AssignParams(&sGfxData, pUnit, nullptr, nDirection, nFrame, &nFrameResult, 1, -1)) {
       return 0;
     }
 
@@ -3018,13 +3018,13 @@ BOOL __fastcall GFX_DrawUnitColoredShape(D2UnitStrc * pUnit) {
 
 // @sourcefile .\ENGINE\Gfx.cpp
 // 1.14d mac: 000660ec
-BOOL __fastcall GFX_DrawUnitSelectionShape(D2UnitStrc * pUnit) {
+BOOL __fastcall DrawUnitSelectionShape(D2UnitStrc * pUnit) {
     int nX;
     int nY;
     uint32_t bPerspective = D2gfx::D2GFX::IsPerspectiveActive();
     if (pUnit && (int)UnitGetType(pUnit) >= 0 && (int)UnitGetType(pUnit) <= 2) {
       if (bPerspective) {
-        int32_t nZ = Particle::PARTICLE_GetScreenZ(pUnit);
+        int32_t nZ = Particle::GetScreenZ(pUnit);
         D2gfx::D2GFX::AdjustPerspectivePosition(D2Common::Units::GetPrecisionX(pUnit), D2Common::Units::GetPrecisionY(pUnit), nZ, &nX, &nY);
         switch (UI::Path::DrawGetTypeOfBorder()) {
           case 1:
@@ -3036,19 +3036,19 @@ BOOL __fastcall GFX_DrawUnitSelectionShape(D2UnitStrc * pUnit) {
         }
 
         nY += 16;
-        nX += Particle::PARTICLE_GetX(pUnit);
-        nY += Particle::PARTICLE_GetY(pUnit);
+        nX += Particle::GetX(pUnit);
+        nY += Particle::GetY(pUnit);
       } else {
-        nX = D2Common::Units::GetScreenX(pUnit) - UI::Path::DrawGetWorldOffsetX() + Particle::PARTICLE_GetX(pUnit);
-        nY = D2Common::Units::GetScreenY(pUnit) - UI::Path::DrawGetWorldOffsetY() + Particle::PARTICLE_GetY(pUnit);
-        nY += Particle::PARTICLE_GetScreenZ(pUnit);
+        nX = D2Common::Units::GetScreenX(pUnit) - UI::Path::DrawGetWorldOffsetX() + Particle::GetX(pUnit);
+        nY = D2Common::Units::GetScreenY(pUnit) - UI::Path::DrawGetWorldOffsetY() + Particle::GetY(pUnit);
+        nY += Particle::GetScreenZ(pUnit);
       }
 
-      if (!GFX_IsUnitOnScreen(pUnit, nX, nY, 0, 0)) {
+      if (!IsUnitOnScreen(pUnit, nX, nY, 0, 0)) {
         return 0;
       }
 
-      uint8_t nColor = GFX_GetUnitHealthBarColor(pUnit);
+      uint8_t nColor = sGetUnitHealthBarColor(pUnit);
       eD2UnitType eUnitType = UnitGetType(pUnit);
       int nClassId = UnitGetClass(pUnit);
       int32_t nSeqMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
@@ -3059,7 +3059,7 @@ BOOL __fastcall GFX_DrawUnitSelectionShape(D2UnitStrc * pUnit) {
       D2Common::Units::GetShiftedFrameMetrics(pUnit, &nFrame, &nFrameCount);
       D2InventoryStrc* pInventory;
       D2UnitStrc* pOwner;
-      if (FlagBit_D2UnitStrc_eUnitFlagsEx_3(pUnit) && D2Common::DATATBLS::ItemStats::CheckUnitHasStateFlagIndex(pUnit, 0x25) && (pOwner = UNIT::CUnit::MISSILE_GetOwnerUnit(pUnit)) != nullptr) {
+      if (FlagBit_D2UnitStrc_eUnitFlagsEx_3(pUnit) && D2Common::DATATBLS::ItemStats::CheckUnitHasStateFlagIndex(pUnit, 0x25) && (pOwner = UNIT::CUnit::MissileGetOwnerUnit(pUnit)) != nullptr) {
         pInventory = pOwner->pInventory;
       } else {
         pInventory = pUnit->pInventory;
@@ -3067,34 +3067,34 @@ BOOL __fastcall GFX_DrawUnitSelectionShape(D2UnitStrc * pUnit) {
 
       uint32_t nWeaponClass;
       int32_t nComponent = D2Common::COMPOSIT::Composit::GetWeaponClassWithTransform(pUnit, pInventory, &nWeaponClass, nSeqMode, 0);
-      if (!GFX_FindGfxInfoByModeAndWeapon(pUnit, nComponent, -1) && !GFX_EnsureUnitCofLoaded(pUnit, nComponent, -1)) {
+      if (!FindGfxInfoByModeAndWeapon(pUnit, nComponent, -1) && !EnsureUnitCofLoaded(pUnit, nComponent, -1)) {
         return 0;
       }
 
-      uint8_t* pCofData = GFX_GetGfxInfoCofData(pUnit, nSeqMode);
+      uint8_t* pCofData = GetGfxInfoCofData(pUnit, nSeqMode);
       if (!pCofData) {
         return 0;
       }
 
-      uint8_t* pCofHeader = (uint8_t*)GfxUtil::GFXUTIL_Identity(pCofData);
+      uint8_t* pCofHeader = (uint8_t*)GfxUtil::Identity(pCofData);
       uint32_t nCofDirection;
       int nNumDirections;
-      GfxUtil::GFXUTIL_CalcDirectionAndFrame(pUnit, eUnitType, nClassId, nSeqMode, &nDirection, &nCofDirection, &nNumDirections, pCofHeader[2], 1);
-      uint8_t* pLayers = GfxUtil::GFXUTIL_GetCofLayerData(pCofData, nCofDirection, nFrame);
+      GfxUtil::CalcDirectionAndFrame(pUnit, eUnitType, nClassId, nSeqMode, &nDirection, &nCofDirection, &nNumDirections, pCofHeader[2], 1);
+      uint8_t* pLayers = GfxUtil::GetCofLayerData(pCofData, nCofDirection, nFrame);
       if (!pLayers) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa56);
         exit(-1);
       }
 
       int nMaxSpriteHeight = 0;
-      if (GfxUtil::GFXUTIL_CalcMaxSpriteHeight(pUnit, pCofHeader, pLayers, &nMaxSpriteHeight, nDirection, nFrame) > 0) {
+      if (GfxUtil::CalcMaxSpriteHeight(pUnit, pCofHeader, pLayers, &nMaxSpriteHeight, nDirection, nFrame) > 0) {
         for (uint32_t nLayerIdx = 0; nLayerIdx < pCofHeader[0]; ++nLayerIdx) {
           int nComponentType = pLayers[nLayerIdx];
-          if (GfxUtil::GFXUTIL_GetUnitCofDirectionOnScreen(pUnit, nComponentType)) {
+          if (GfxUtil::GetUnitCofDirectionOnScreen(pUnit, nComponentType)) {
             D2GfxDataStrc sGfxData;
             memset(&sGfxData, 0, sizeof(sGfxData));
             int nItemClassId;
-            if (GfxUtil::DC6_AssignParams(&sGfxData, pUnit, nullptr, nDirection, nFrame, &nItemClassId, nComponentType, -1)) {
+            if (GfxUtil::DC6AssignParams(&sGfxData, pUnit, nullptr, nDirection, nFrame, &nItemClassId, nComponentType, -1)) {
               D2gfx::D2GFX::DrawImageColoredShape(&sGfxData, nX, nY, nColor);
             }
           }
@@ -3106,20 +3106,20 @@ BOOL __fastcall GFX_DrawUnitSelectionShape(D2UnitStrc * pUnit) {
       return 0;
     }
 
-    GFX_DrawUnitColoredShape(pUnit);
+    DrawUnitColoredShape(pUnit);
     return 1;
 }
 
 // @sourcefile .\ENGINE\Gfx.cpp
 // 1.14d mac: 00066a50
-BOOL __fastcall DRAW_WORLD_Unit_1(D2UnitStrc * pUnit, uint32_t nGamma, int32_t nX, int32_t nY, int32_t pPalShift, int32_t bDrawStates) {
+BOOL __fastcall DrawWorldUnit1(D2UnitStrc * pUnit, uint32_t nGamma, int32_t nX, int32_t nY, int32_t pPalShift, int32_t bDrawStates) {
     const uint32_t bPerspective = D2gfx::D2GFX::IsPerspectiveActive();
     if (pUnit && UnitGetType(pUnit) == UNIT_WARP) {
       return 0;
     }
 
     if (UNIT::CUnit::DecrementGfxTimer(pUnit)) {
-      GFX_DrawUnitSelectionShape(pUnit);
+      DrawUnitSelectionShape(pUnit);
     }
 
     eD2UnitType eUnitType = D2Common::Units::GetTypeInline(pUnit);
@@ -3129,9 +3129,9 @@ BOOL __fastcall DRAW_WORLD_Unit_1(D2UnitStrc * pUnit, uint32_t nGamma, int32_t n
 
     int nOffsetX = 0;
     int nOffsetY = 0;
-    nX += Particle::PARTICLE_GetX(pUnit);
-    nY += Particle::PARTICLE_GetY(pUnit);
-    nY += Particle::PARTICLE_GetScreenZ(pUnit);
+    nX += Particle::GetX(pUnit);
+    nY += Particle::GetY(pUnit);
+    nY += Particle::GetScreenZ(pUnit);
     if (eUnitType == UNIT_OBJECT) {
       D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(nClassId);
       if (!pObjectsTxt) {
@@ -3149,8 +3149,8 @@ BOOL __fastcall DRAW_WORLD_Unit_1(D2UnitStrc * pUnit, uint32_t nGamma, int32_t n
       nY += pObjectsTxt->Yoffset;
     }
 
-    if (GfxUtil::GFXUTIL_IsValidUnitType(pUnit)) {
-      return GFX_DrawUnitComponents(nX, nGamma, pPalShift, bDrawStates, nY, pUnit);
+    if (GfxUtil::IsValidUnitType(pUnit)) {
+      return sDrawUnitComponents(nX, nGamma, pPalShift, bDrawStates, nY, pUnit);
     }
 
     const uint8_t nDirection = D2Common::Units::GetDirection(pUnit);
@@ -3160,7 +3160,7 @@ BOOL __fastcall DRAW_WORLD_Unit_1(D2UnitStrc * pUnit, uint32_t nGamma, int32_t n
 
     const int nPaletteIndex = pUnit->uSideData.pClientSide.nPaletteIndex;
     D2GamePalShiftGreenBloodStrc* pPaletteShift = nullptr;
-    if (nPaletteIndex && pUnit != UNIT::Player::GetPlayerUnit_UI()) {
+    if (nPaletteIndex && pUnit != UNIT::Player::GetPlayerUnitUI()) {
       pPaletteShift = (D2GamePalShiftGreenBloodStrc*)D2Win::Src::D2WinPalette::GetActPalettePointer(nPaletteIndex - 1);
     }
 
@@ -3179,7 +3179,7 @@ BOOL __fastcall DRAW_WORLD_Unit_1(D2UnitStrc * pUnit, uint32_t nGamma, int32_t n
     D2GfxDataStrc sGfxData;
     memset(&sGfxData, 0, sizeof(sGfxData));
     int nFrameOut;
-    if (!GfxUtil::DC6_AssignParams(&sGfxData, pUnit, nullptr, nCelDirection, nFrame, &nFrameOut, 1, -1)) {
+    if (!GfxUtil::DC6AssignParams(&sGfxData, pUnit, nullptr, nCelDirection, nFrame, &nFrameOut, 1, -1)) {
       return 0;
     }
 
@@ -3222,8 +3222,8 @@ BOOL __fastcall DRAW_WORLD_Unit_1(D2UnitStrc * pUnit, uint32_t nGamma, int32_t n
       }
 
       D2GamePalShiftGreenBloodStrc* pPalette;
-      if (pMissilesTxt->LocalBlood && GAME::Game::GAMEDATA_GetBloodFlag()) {
-        pPalette = GAME::PalShift::PALSHIFT_GetGreenBloodTable();
+      if (pMissilesTxt->LocalBlood && GAME::Game::GetBloodFlag()) {
+        pPalette = GAME::PalShift::GetGreenBloodTable();
       } else {
         pPalette = pPaletteShift;
       }
@@ -3247,17 +3247,17 @@ BOOL __fastcall DRAW_WORLD_Unit_1(D2UnitStrc * pUnit, uint32_t nGamma, int32_t n
 
     D2gfx::D2GFX::DrawImage(&sGfxData, nDrawX, nDrawY, nGamma, eDrawMode, pPalette);
     if (bDrawStates) {
-      DRAW_UNIT_States(pUnit, nGamma, 0, -1, -1, 0);
+      DrawUnitStates(pUnit, nGamma, 0, -1, -1, 0);
     }
 
     return 1;
 }
 
-int __stdcall GFX_GetWeatherCurrentTransitionState() {
+int __stdcall GetWeatherCurrentTransitionState() {
     return gnWeatherCurrentTransitionState;
 }
 
-static void * keep_0046ea50 = (0 ? (GFX_LoadGenericModeCof(*(D2UnitStrc * *)0, *(uint32_t *)0), (void *)0) : (void *)0);
+static void * keep_0046ea50 = (0 ? (sLoadGenericModeCof(*(D2UnitStrc * *)0, *(uint32_t *)0), (void *)0) : (void *)0);
 static void * keep_0046ea80 = (0 ? (GFX_ClearPlayerGfxComponents(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0046eaa0 = (0 ? (GFX_ClearMonsterGfxComponents(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0046eb50 = (0 ? (GFX_ClearObjectGfxComponents(*(D2UnitStrc * *)0), (void *)0) : (void *)0);

@@ -344,7 +344,7 @@ int __thiscall OnUpArrow(::ListBoxImplementation * pThis, D2UIMouseMsgStrc * pMs
     }
     if (pThis->nSelectedIndex > 0) {
       pThis->nSelectedIndex--;
-      Sound::SOUND_PlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
+      Sound::SoundPlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
       int nSelIdx = pThis->nSelectedIndex;
       if (nSelIdx < pThis->nFirstVisibleIndex) {
         pThis->nFirstVisibleIndex = nSelIdx;
@@ -372,7 +372,7 @@ int __thiscall OnDownArrow(::ListBoxImplementation * pThis, D2UIMouseMsgStrc * p
     }
     if (pThis->nSelectedIndex < (int)(pThis->nItemCount - 1)) {
       pThis->nSelectedIndex++;
-      Sound::SOUND_PlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
+      Sound::SoundPlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
       int* pFirst = &pThis->nFirstVisibleIndex;
       if (pThis->nSelectedIndex < (*pFirst)) {
         (*pFirst) = pThis->nSelectedIndex;
@@ -623,7 +623,7 @@ int __thiscall HandleScrollTrackClick(::ListBoxImplementation * pThis, D2UIMouse
         }
 
         pThis->nFirstVisibleIndex = pThis->nSelectedIndex;
-        Sound::SOUND_PlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
+        Sound::SoundPlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
         EnsureSelectionVisible(pThis);
         return 1;
       }

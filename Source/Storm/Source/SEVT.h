@@ -151,7 +151,7 @@ int32_t __thiscall LinkedListGetNextOrHead(int32_t pThis, int32_t nNode);
 // @oracle The 1.10b PPC Storm .debug namespace gives TSList<T,TSGetLink<T>>::LinkNode(T*, unsigned long,
 // T*) - three arguments plus this = four - while the real IsEmpty(void) const takes zero.
 // @note The same relink body is instantiated at least seven more times in 1.14d and is named correctly
-// everywhere else (ARCHIVE_LinkNode @0045bbe0, SFILE_InsertFileRecordIntoList1..5). This was the only
+// everywhere else (LinkNode @0045bbe0, SFILE_InsertFileRecordIntoList1..5). This was the only
 // false one.
 void __thiscall LinkedListLinkNode(int * * pList, int * * ppNodeSlot, int32_t nInsertMode, int * * ppTargetList);
 // Retrieves the count field from a linked list node with bitwise masking. Returns count masked with sign-extend logic to handle special count encodings. Used for size queries on list structures.

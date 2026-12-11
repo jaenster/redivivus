@@ -128,13 +128,13 @@
       "namespace": "D2Client::UI::npcmenu::Merc",
       "calledFunctions": [
         "HandleMercListPacket",
-        "UNITS_FindClientSideUnit",
+        "UnitGetFromId",
         "GetOwnerGUID",
-        "SOUND_PlaySound",
-        "GFX_AddOverlayToUnit",
+        "SoundPlaySound",
+        "AddOverlayToUnit",
         "GetInteractedUnit",
         "GetQuestState",
-        "CUNIT_IterateItemsWithCallback"
+        "IterateItemsWithCallback"
       ],
       "usedTypes": [
         "D2GSPacketSrv0x8A",
@@ -178,10 +178,10 @@
       "namespace": "D2Client::UI::npcmenu::Merc",
       "calledFunctions": [
         "ShowMercResurrectDialog",
-        "SOUND_PlaySound",
-        "GetPlayerUnit_UI",
+        "SoundPlaySound",
+        "GetPlayerUnitUI",
         "GetRosterPetGUID",
-        "CLIENT_CheckExpansion",
+        "CheckExpansion",
         "HireMerc",
         "CountRostersForUnitFilterBySkill",
         "ResurrectMerc"

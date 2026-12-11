@@ -81,12 +81,12 @@ void __fastcall Init(uint32_t dwLanguageCode, BOOL bSoundInBackground);
 namespace D2Sound::Src::D2SoundFast {
 BOOL __stdcall IsAmbientStreaming();
 void __fastcall SetMusicEnabled(int32_t nEnabled);
-void __stdcall SOUND_StopMusic();
-void __stdcall SOUND_FadeOutMusic();
+void __stdcall StopMusic();
+void __stdcall FadeOutMusic();
 int32_t __stdcall GetSoundMixer();
-int32_t __fastcall SOUND_SetSoundMixer(int32_t nMixerType);
+int32_t __fastcall SetSoundMixer(int32_t nMixerType);
 int __stdcall GetMasterVolume();
-int32_t __fastcall SOUND_SetMasterVolume(int32_t nVolume);
+int32_t __fastcall SetMasterVolume(int32_t nVolume);
 int __stdcall GetMusicVolume();
 int32_t __fastcall SetMusicVolume(int32_t nVolume);
 int __stdcall GetPositionalBias();

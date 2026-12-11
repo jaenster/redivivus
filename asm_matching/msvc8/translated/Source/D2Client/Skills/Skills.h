@@ -59,17 +59,17 @@ namespace D2Client { namespace SKILLS { namespace Skills {
 void __fastcall GetPositionNextToPlayerDirection(struct D2UnitStrc * pUnit, int32_t * pX, int32_t * pY);
 // Resolves the target coordinates for a skill cast. If pUnit has a confirmed target, returns that target's world position; otherwise uses the unit's sub-tile path SP1 destination (cursor position). If both coordinates are zero, falls back to GetPositionNextToPlayerDirection. Always returns TRUE.
 BOOL __fastcall GetCooordinates(struct D2UnitStrc * pUnit, int32_t * pX, int32_t * pY);
-void __fastcall SKILL_ScaleUpVelocityVector(int * pVX, int * pVY);
-void __fastcall SKILL_ComputePerpendicularUnitVector(int * pVX, int * pVY);
+void __fastcall ScaleUpVelocityVector(int * pVX, int * pVY);
+void __fastcall CalcPerpendicularUnitVector(int * pVX, int * pVY);
 // @wasnamed MakeMissile - one name on two different functions.
 // @evidence Calls GetCooordinates then the 6-argument Unit::Missile::MakeMissile.
 // 004c57b0 builds the full D2SkillArgStrc with nOffsetX/Y.
-struct D2UnitStrc * __fastcall MakeMissileAtSkillTarget(struct D2UnitStrc * pUnit, eMissilesId neMissilesId, eD2Skills eSkill, int32_t nSkillLevel);
+struct D2UnitStrc * __fastcall CreateMissileAtSkillTarget(struct D2UnitStrc * pUnit, eMissilesId neMissilesId, eD2Skills eSkill, int32_t nSkillLevel);
 struct D2UnitStrc * __fastcall CastAttackWithDistanceCheck(struct D2UnitStrc * pUnit, eMissilesId neMissilesId, eD2Skills eSkill, int32_t nSkillLevel);
 // Client-side check that the player has usable throwable/stackable ammo for the current skill. Returns 0 if no ammo, 1 if infinite (magic arrow stat, non-throwable weapon, or NPC), or the remaining quantity from CheckItemQuantity for the right-hand or left-hand belt/ammo slot. Skips non-player units.
 // @sourcefile .\SKILLS\Skills.cpp
-BOOL __fastcall SKILLS_CltCheckThrowableAmmo(struct D2UnitStrc * pUnit);
-void __stdcall MISSILE_SetSpeedByDistance(struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2);
+BOOL __fastcall CltCheckThrowableAmmo(struct D2UnitStrc * pUnit);
+void __stdcall MissileSetSpeedByDistance(struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2);
 void __fastcall AssignProperLight(struct D2UnitStrc * pUnit, int32_t nMissileId);
 // MISSILE SPAWN: Creates D2UnitStrc (UNIT_MISSILE).
 // Fills D2SkillArgStrc with owner, skill, level, position, target
@@ -78,60 +78,60 @@ void __fastcall AssignProperLight(struct D2UnitStrc * pUnit, int32_t nMissileId)
 // → 53 mode functions drive physics/collision
 // → 71 hit handlers apply damage/effects
 // This connects skills → simulation loop.
-struct D2UnitStrc * __fastcall MakeMissile(eMissilesId neMissilesId, struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLevel, int32_t nOffsetX, int32_t nOffsetY, int32_t nX, int32_t nY);
-uint32_t __fastcall SKILLS_GetTargetTypeForSkill(struct D2UnitStrc * pUnit, struct D2UnitStrc * pTargetUnit);
+struct D2UnitStrc * __fastcall CreateMissile(eMissilesId neMissilesId, struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLevel, int32_t nOffsetX, int32_t nOffsetY, int32_t nX, int32_t nY);
+uint32_t __fastcall GetTargetTypeForSkill(struct D2UnitStrc * pUnit, struct D2UnitStrc * pTargetUnit);
 // Tests whether pUnit2 is a legal skill target for caster pUnit under the skill's target-flags bitmask (nTargetFlags). Switches on the target's unit type, requiring the matching allow-bit (player/monster/object/missile/item) and checking liveness/anim-mode (e.g. dead/death rejected unless the corpse-target bit 0x1000 is set). Applies optional filters per bit: undead-only (0x4), exclude-boss (0x4000), monster-stat flag (0x40000), not-in-town (0x100), skill-target-type & non-NPC (0x10000), CanInteractWith (0x8000), in-melee-range (0x20000), not just-hit (0x80000), and line-of-sight wall collision (0x200). Returns 1 if the target passes all applicable checks, 0 otherwise.
-uint32_t __fastcall SKILL_ValidateTarget(struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, uint32_t nTargetFlags);
-// Iterates all units in adjacent rooms within nRadius of (nCenterX, nCenterY) and invokes fpCallback for each valid target. Builds a room list via DrlgRoomGetAdjacentRoomsList, skips town rooms if nTargetFlags has bit 0x2000, filters by distance-squared, calls SKILL_ValidateTarget with nTargetFlags, optionally skips aura-immune monsters (bExcludeAuraImmune), and passes a D2fpSkillFuncArg to the callback. Accumulates hit count in sCallbackArg.nSize.
-void __fastcall SKILL_ForEachUnitInRadius(struct D2UnitStrc * pUnit, int32_t nCenterX, int32_t nCenterY, int32_t nRadius, uint32_t nTargetFlags, fpSkillsFunc fpCallback, void * pCallbackData, int32_t bExcludeAuraImmune);
-BOOL __fastcall SKILLS_RadiusCallback_IncrementCounter(struct D2fpSkillFuncArg * pFuncArg, struct D2UnitStrc * pUnit);
-int32_t __fastcall SKILL_FindClosestTarget(struct D2UnitStrc * pUnit, int32_t nCenterX, int32_t nCenterY, int32_t nRadius, uint32_t nTargetFlags);
-BOOL __fastcall SKILLS_RadiusCallback_FindMinMaxGUID(struct D2fpSkillFuncArg * pFuncArg, struct D2UnitStrc * pUnit);
-struct D2UnitStrc * __fastcall SKILL_FindClosestTargetWithStats(struct D2UnitStrc * pUnit, int32_t nCenterX, int32_t nCenterY, int32_t nRadius, uint32_t nTargetFlags, int nExcludeGUID, uint32_t * pdwResultCount);
-BOOL __fastcall Skills_CltStFunc_CheckThrowableAmmoOrWeapon(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
-BOOL __fastcall Skills_CltStFunc_CheckThrowableAmmoAndWeapon(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
-BOOL __fastcall Skills_CltStFunc_CheckTargetIsPetWithFlag(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
-BOOL __fastcall Skills_CltStFunc_AlwaysAllow(struct D2UnitStrc * pUnit, eD2Skills eD2Skill, int nSkillLvl);
-BOOL __fastcall Skills_CltDoFunc_Bow_ShootArrow(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
-BOOL __fastcall Skills_CltDoFunc_Bow_ThrowItem(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
-int32_t __fastcall SKILLS_CastSkillClientArgsReversed(struct D2UnitStrc * pUnit, eD2Skills eSkill, uint32_t nSkillLevel, int32_t nOwnerGUID);
-// Runs the client-side visual/audio presentation for a cast skill. Validates eSkill against Skills.txt and its cltdofunc index. If the skill has a cltmissile, spawns that client missile from the unit toward the target coords (resolved via GetCooordinates when bHasTarget, offset from the unit's path position) using either MakeMissile or MISSILE_CreateFromUnitWithOffset depending on skill flag bit1. Then invokes the skill's client DoFunc from the SKILLCLTDOFUNCS dispatch table (or ItemCltEffect override when targeted); both paths set the unit's SKSRVDOFUNC flag. Frees/swaps the skill light map. On success plays dosound on the caster and tgtsound/tgtoverlay on the confirmed target unit, and for the local player applies the skill's cast delay to the game data timer (clamped to 0xC, anim-mode guarded). Returns 1 if anything fired (missile/dofunc), else 0. Pure client effect, no gameplay state.
-uint32_t __fastcall SKILL_ExecuteClientDoFunc(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLevel, int32_t bHasTarget);
+uint32_t __fastcall CheckTarget(struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, uint32_t nTargetFlags);
+// Iterates all units in adjacent rooms within nRadius of (nCenterX, nCenterY) and invokes fpCallback for each valid target. Builds a room list via DrlgRoomGetAdjacentRoomsList, skips town rooms if nTargetFlags has bit 0x2000, filters by distance-squared, calls CheckTarget with nTargetFlags, optionally skips aura-immune monsters (bExcludeAuraImmune), and passes a D2fpSkillFuncArg to the callback. Accumulates hit count in sCallbackArg.nSize.
+void __fastcall ForEachUnitInRadius(struct D2UnitStrc * pUnit, int32_t nCenterX, int32_t nCenterY, int32_t nRadius, uint32_t nTargetFlags, fpSkillsFunc fpCallback, void * pCallbackData, int32_t bExcludeAuraImmune);
+BOOL __fastcall RadiusCallbackIncrementCounter(struct D2fpSkillFuncArg * pFuncArg, struct D2UnitStrc * pUnit);
+int32_t __fastcall FindClosestTarget(struct D2UnitStrc * pUnit, int32_t nCenterX, int32_t nCenterY, int32_t nRadius, uint32_t nTargetFlags);
+BOOL __fastcall RadiusCallbackFindMinMaxGUID(struct D2fpSkillFuncArg * pFuncArg, struct D2UnitStrc * pUnit);
+struct D2UnitStrc * __fastcall FindClosestTargetWithStats(struct D2UnitStrc * pUnit, int32_t nCenterX, int32_t nCenterY, int32_t nRadius, uint32_t nTargetFlags, int nExcludeGUID, uint32_t * pdwResultCount);
+BOOL __fastcall CltStFuncCheckThrowableAmmoOrWeapon(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
+BOOL __fastcall CltStFuncCheckThrowableAmmoAndWeapon(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
+BOOL __fastcall CltStFuncCheckTargetIsPetWithFlag(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
+BOOL __fastcall CltStFuncAlwaysAllow(struct D2UnitStrc * pUnit, eD2Skills eD2Skill, int nSkillLvl);
+BOOL __fastcall CltDoFuncBowShootArrow(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
+BOOL __fastcall CltDoFuncBowThrowItem(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
+int32_t __fastcall CastSkillClientArgsReversed(struct D2UnitStrc * pUnit, eD2Skills eSkill, uint32_t nSkillLevel, int32_t nOwnerGUID);
+// Runs the client-side visual/audio presentation for a cast skill. Validates eSkill against Skills.txt and its cltdofunc index. If the skill has a cltmissile, spawns that client missile from the unit toward the target coords (resolved via GetCooordinates when bHasTarget, offset from the unit's path position) using either MakeMissile or CreateFromUnitWithOffset depending on skill flag bit1. Then invokes the skill's client DoFunc from the SKILLCLTDOFUNCS dispatch table (or ItemCltEffect override when targeted); both paths set the unit's SKSRVDOFUNC flag. Frees/swaps the skill light map. On success plays dosound on the caster and tgtsound/tgtoverlay on the confirmed target unit, and for the local player applies the skill's cast delay to the game data timer (clamped to 0xC, anim-mode guarded). Returns 1 if anything fired (missile/dofunc), else 0. Pure client effect, no gameplay state.
+uint32_t __fastcall ExecuteClientDoFunc(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLevel, int32_t bHasTarget);
 // @sourcefile .\SKILLS\Skills.cpp
-uint32_t __fastcall SKILLS_CltSetSkillFromCurrent(struct D2UnitStrc * pUnit);
+uint32_t __fastcall CltSetSkillFromCurrent(struct D2UnitStrc * pUnit);
 // Invokes a skill's client progress function (SkillsTxt.cltprgfunc[0]) for pUnit, temporarily redirecting the unit's target/SP1 to the supplied target unit (pUnit2) or target coords (nTargetX/nTargetY) and stashing bDirection in nInitSeed. Looks up the cltprgfunc in the SKILLCLTDOFUNCS dispatch table and calls it (pUnit,eSkill,nSkillLevel); on success plays the skill's dosound, the target's tgtsound, and adds the tgtoverlay to the confirmed target. Restores the unit's original target, SP1 coordinates and nInitSeed before returning. No-op if unit null or eSkill out of range.
-void __fastcall SKILL_ExecuteClientProgressFunc(struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, eD2Skills eSkill, int32_t nSkillLevel, int32_t nTargetX, int32_t nTargetY, uint8_t bDirection);
+void __fastcall ExecuteClientProgressFunc(struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, eD2Skills eSkill, int32_t nSkillLevel, int32_t nTargetX, int32_t nTargetY, uint8_t bDirection);
 // Drives a unit through a skill's client progressive sequence while maintaining its aura state. Validates eSkill against D2SkillsTxt; lazily allocates/attaches the aura statlist for the skill's aurastate and seeds aurastat[0]. Saves the unit's SP1 path target/confirmed target and (when a Y-less X is supplied) nInitSeed, retargets to pUnit2 or the supplied X/Y, then for FLAG 0x80 skills steps the cltprgfunc table up to nProgressIndex, dispatching SKILLCLTDOFUNCS by unit type. Spawns the skill's client missile (cltmissile, plain or offset variant), runs the final progress-overlay func, and on success plays dosound/tgtsound and adds tgtoverlay to the confirmed target. Restores saved target/SP1/initseed before returning. Client-side cosmetic progression; no damage.
-void __fastcall SKILL_ExecuteClientProgressWithAura(struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, eD2Skills eSkill, int32_t nSkillLevel, int32_t nTargetX, int32_t nTargetY, int32_t nProgressIndex);
+void __fastcall ExecuteClientProgressWithAura(struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, eD2Skills eSkill, int32_t nSkillLevel, int32_t nTargetX, int32_t nTargetY, int32_t nProgressIndex);
 // @sourcefile .\SKILLS\Skills.cpp
-int32_t __fastcall SKILLS_CltStartSkillCast(struct D2UnitStrc * pUnit, int * pnCastArgs);
-int32_t __fastcall SKILL_ProcessCastFromPacket(struct D2UnitStrc * pUnit, int * pnCastArgs);
-// Fires one or two missile types at a target unit's world position. Builds a D2SkillArgStrc from the target's path (static or dynamic), sets owner/skill/level. If eMissilesId2 is -2 (sentinel), fires a full 360° ring via ganMissileRingCosOffsets/SinOffsets (64 missiles). Otherwise copies the arg and fires a second missile ring via SKILLS_CreateMissileRing using eMissilesId2. Optional nParam overrides missile velocity.
-void __fastcall SKILL_SpawnMissilesAtTarget(struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, eMissilesId neMissilesId, eMissilesId eMissilesId2, eD2Skills eSkill, int32_t nSkillLevel, int32_t nVelocity);
+int32_t __fastcall CltStartSkillCast(struct D2UnitStrc * pUnit, int * pnCastArgs);
+int32_t __fastcall ProcessCastFromPacket(struct D2UnitStrc * pUnit, int * pnCastArgs);
+// Fires one or two missile types at a target unit's world position. Builds a D2SkillArgStrc from the target's path (static or dynamic), sets owner/skill/level. If eMissilesId2 is -2 (sentinel), fires a full 360° ring via ganMissileRingCosOffsets/SinOffsets (64 missiles). Otherwise copies the arg and fires a second missile ring via CreateMissileRing using eMissilesId2. Optional nParam overrides missile velocity.
+void __fastcall SpawnMissilesAtTarget(struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, eMissilesId neMissilesId, eMissilesId eMissilesId2, eD2Skills eSkill, int32_t nSkillLevel, int32_t nVelocity);
 // Emits a spiral grid pattern of missiles whose count is driven by nSkillLevel (each level adds 5 ring slots, capped at 8 rings or halts with error 0x848). Fires a fixed outer missile first, then iterates through gaSkillSpiralGridOffsets tables, spawning pairs of missiles per grid step and decrementing a remaining-count. Used for skills like Frozen Orb inner grid.
-void __fastcall SKILLS_CreateMissileSpiralGrid(int32_t nSkillLevel, struct D2SkillArgStrc * pSkillArg);
+void __fastcall CreateMissileSpiralGrid(int32_t nSkillLevel, struct D2SkillArgStrc * pSkillArg);
 // Client-side tick: iterates all states flagged in pAllStatesDataTblFlag0x05, and for each that is active on pUnit and has a valid cltactivefunc, dispatches the corresponding SKILLCLTDOFUNCS handler. Reads the state's stat list to pass the originating skill ID and level to the handler. Called each client frame to sustain aura/state visual/missile effects.
-void __fastcall SKILL_ProcessActiveStateEffects(struct D2UnitStrc * pUnit);
-void __fastcall SKILL_CreateMissileAtCoords(struct D2UnitStrc * pUnit, eMissilesId pMissileId, eD2Skills eSkill, int32_t nToHit, uint32_t nX, uint32_t nY);
-void __fastcall SKILLS_SetMissileDirectionCallback(struct D2UnitStrc * pUnit, intptr_t nDirection);
-// Spawns nCount missiles scattered randomly within a square of half-side nRadius around the skill target (pSkillArg->nX/nY). Advances the caster unit's RNG seed to pick a starting quadrant, then for each missile picks independent random X/Y offsets in [0, 2*nRadius), sets nUnitX/nUnitY to a quadrant-biased aim point (±16 tiles), assigns SKILLS_SetMissileDirectionCallback, and calls MakeMissile. Restores nX/nY in pSkillArg after all missiles are created.
-void __fastcall SKILLS_CreateMissileScatter(struct D2UnitStrc * pUnit, struct D2SkillArgStrc * pSkillArg, int32_t nRadius, int32_t nCount);
-BOOL __fastcall CLIENT_HandleUnitMessage0x16(struct D2UnitStrc * pUnit, struct D2UnitStrc * pTargetUnit);
-uint32_t __fastcall SKILL_GetWeaponClassMask(struct D2UnitStrc * pUnit);
-void __fastcall SKILLS_ApplyDamageReduction(struct D2UnitStrc * pUnit, int32_t nReductionPercent);
-// Spawns nCount missiles at random positions within nRadius of the casting unit. Seeds the unit's RNG from its current map coordinates, then for each spawn picks a random (X,Y) offset within the diameter, rejects positions within 3 distance units of the caster, and calls MISSILE_CreateFromUnitWithOffset with the given missile ID array, skill, and skill level. Returns 1 on success, 0 if coordinates could not be retrieved.
-uint32_t __fastcall SKILL_SpawnRandomMissilesInArea(struct D2UnitStrc * pUnit, eMissilesId pMissileId, int32_t nCount, int32_t nRadius, eD2Skills eSkill, int32_t nSkillLevel);
+void __fastcall ProcessActiveStateEffects(struct D2UnitStrc * pUnit);
+void __fastcall CreateMissileAtCoords(struct D2UnitStrc * pUnit, eMissilesId pMissileId, eD2Skills eSkill, int32_t nToHit, uint32_t nX, uint32_t nY);
+void __fastcall SetMissileDirectionCallback(struct D2UnitStrc * pUnit, intptr_t nDirection);
+// Spawns nCount missiles scattered randomly within a square of half-side nRadius around the skill target (pSkillArg->nX/nY). Advances the caster unit's RNG seed to pick a starting quadrant, then for each missile picks independent random X/Y offsets in [0, 2*nRadius), sets nUnitX/nUnitY to a quadrant-biased aim point (±16 tiles), assigns SetMissileDirectionCallback, and calls MakeMissile. Restores nX/nY in pSkillArg after all missiles are created.
+void __fastcall CreateMissileScatter(struct D2UnitStrc * pUnit, struct D2SkillArgStrc * pSkillArg, int32_t nRadius, int32_t nCount);
+BOOL __fastcall HandleUnitMessage0x16(struct D2UnitStrc * pUnit, struct D2UnitStrc * pTargetUnit);
+uint32_t __fastcall GetWeaponClassMask(struct D2UnitStrc * pUnit);
+void __fastcall ApplyDamageReduction(struct D2UnitStrc * pUnit, int32_t nReductionPercent);
+// Spawns nCount missiles at random positions within nRadius of the casting unit. Seeds the unit's RNG from its current map coordinates, then for each spawn picks a random (X,Y) offset within the diameter, rejects positions within 3 distance units of the caster, and calls CreateFromUnitWithOffset with the given missile ID array, skill, and skill level. Returns 1 on success, 0 if coordinates could not be retrieved.
+uint32_t __fastcall SpawnRandomMissilesInArea(struct D2UnitStrc * pUnit, eMissilesId pMissileId, int32_t nCount, int32_t nRadius, eD2Skills eSkill, int32_t nSkillLevel);
 // Client-side skill expiry handler called when a skill animation completes. If the unit's current skill is not STATE_skill_move and has no loop flag (bit 1), looks up the skill's srvdofunc: 0x43 stops and clears the uninterruptable skill (Paladin Holy Shield etc.), 0x4C stops and clears sound (Barbarian), 0x4D/0x4E handles teleport landing. No-ops for all other srvdofunc values.
 // @sourcefile .\SKILLS\Skills.cpp
-void __fastcall SKILLS_CltProcessActiveSkill(struct D2UnitStrc * pUnit, eD2Skills eExpiredSkill, struct D2StatListExStrc * nExpiredSkillLevel);
-void __fastcall SKILL_CreateActiveSkillStatList(struct D2UnitStrc * pUnit);
+void __fastcall CltProcessActiveSkill(struct D2UnitStrc * pUnit, eD2Skills eExpiredSkill, struct D2StatListExStrc * nExpiredSkillLevel);
+void __fastcall CreateActiveSkillStatList(struct D2UnitStrc * pUnit);
 // Iterates all skills in a player's skill list and adjusts bonus levels by nBonusDelta for skills matching eSkillEType (element type, 0=all) and nSkillPage (skill tree tab, 4=all). Only affects player-owned skills (owner GUID == -1) with base level > 0 and flag bit 1 set. Removes skills whose total level drops to 0. Triggers UpdateAllPassiveSkills afterward.
 // @sourcefile .\SKILLS\Skills.cpp
-void __fastcall SKILLS_CltAdjustSkillTabBonuses(struct D2UnitStrc * pUnit, int32_t nBonusDelta, uint32_t neSkillEType, uint8_t nSkillPage);
-uint32_t __fastcall SKILL_CheckMissileCollisionAtTarget(struct D2UnitStrc * pUnit, int32_t nMissileId);
+void __fastcall CltAdjustSkillTabBonuses(struct D2UnitStrc * pUnit, int32_t nBonusDelta, uint32_t neSkillEType, uint8_t nSkillPage);
+uint32_t __fastcall CheckMissileCollisionAtTarget(struct D2UnitStrc * pUnit, int32_t nMissileId);
 int32_t __fastcall GetMeleeRangePlusFour(struct D2UnitStrc * pUnit);
 // @sourcefile .\SKILLS\Skills.cpp
-void __fastcall SKILLS_CltAllocStatListForSkill(struct D2UnitStrc * pUnit, int32_t nAttackRate);
+void __fastcall CltAllocStatListForSkill(struct D2UnitStrc * pUnit, int32_t nAttackRate);
 struct D2CUnitEventStrc * __fastcall AttachClientStateHandler(struct D2UnitStrc * pUnit, int nClientEvent, int32_t nMsgParam1, int32_t nMsgParam2, uint32_t nHandlerIdx, int32_t nEventType, int32_t nEventState);
 #endif // D2_MODULE_D2Client
 // 6 internal functions (defined in .cpp)

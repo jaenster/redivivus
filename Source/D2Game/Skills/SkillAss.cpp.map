@@ -1037,7 +1037,7 @@
         "GetChargeUpMissile",
         "CalcVelocity",
         "D2GetSkillCalc",
-        "SKILLS_CreateMissileRing"
+        "CreateMissileRing"
       ],
       "usedTypes": [
         "D2SkillsTxt",

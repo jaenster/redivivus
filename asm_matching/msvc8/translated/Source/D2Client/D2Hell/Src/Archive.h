@@ -59,35 +59,35 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct TALLOCREC {
 namespace D2Client { namespace Archive {
 
 // Function declarations
-__declspec(noinline) inline void __fastcall ARCHIVE_ClearList(struct StormLinkedListStrc * nList);
+__declspec(noinline) inline void __fastcall ClearList(struct StormLinkedListStrc * nList);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
 // Writes formatted text to a file handle using wvsprintfA. Variadic printf-style format arguments follow pFormat on the stack. Epilogue is a bare RET (no stack cleanup by callee), so the convention is __cdecl, not __stdcall.
-BOOL ARCHIVE_WriteFormattedText(HANDLE hFile, char * pFormat, ...);
-struct StormLinkStrc * __fastcall ARCHIVE_ComputeAddress(struct StormLinkStrc * pNode, int, intptr_t nBaseAddr);
-intptr_t __fastcall Unreferenced_0045b9d0(struct StormLinkStrc * pLink);
-uintptr_t __fastcall Unreferenced_0045b9e0(struct StormLinkStrc * pLink);
-intptr_t __fastcall Unreferenced_0045ba80(struct StormLinkedListStrc * pList);
-intptr_t __fastcall Unreferenced_0045baa0(struct StormLinkStrc * pLink);
-uint32_t __fastcall Unreferenced_0045bab0(int * pList);
-uint32_t * __fastcall Unreferenced_0045bac0(uint32_t * pData);
-void __fastcall LINKEDLIST_UnlinkSelf_Unref_0045bad0(struct StormLinkStrc * pNode);
-int32_t __fastcall ARCHIVE_GetNodeOrDefault(int32_t pThis, int, int32_t nNode);
-uintptr_t __fastcall ARCHIVE_GetNodeValue(struct StormLinkedListStrc * pThis, int, struct StormLinkStrc * nNode);
-void __fastcall ARCHIVE_UnlinkNode(struct StormLinkedListStrc * pThis, int, int * pNode);
-void __fastcall ARCHIVE_LinkNode(struct StormLinkedListStrc * pList, int, struct StormLinkStrc * pNode, int32_t nMode, struct StormLinkStrc * pTarget);
-intptr_t __fastcall ARCHIVE_GetNodeSize(struct StormLinkedListStrc * pThis, int, struct StormLinkStrc * nNode);
-struct StormLinkStrc * __fastcall Unreferenced_0045bcb0(struct StormLinkStrc * pLink);
-void __fastcall LINKEDLIST_UnlinkSelf_Unref_0045bcc0(struct StormLinkStrc * pNode);
-void __fastcall ARCHIVE_ClearAndFreeHead(struct StormLinkedListStrc * nList);
-uint32_t * __fastcall Unreferenced_0045bd80(uint32_t * pData);
-void __fastcall LINKEDLIST_UnlinkSelf_Unref_0045bd90(struct StormLinkStrc * pNode);
-struct StormLinkStrc * __fastcall ARCHIVE_AllocNode(struct StormLinkedListStrc * pList, int, int32_t nLinkMode, int32_t nSize, uint32_t dwAllocFlags);
-int * __fastcall ARCHIVE_FreeNode(struct StormLinkStrc * pNode, int, uint8_t byFree);
-uintptr_t __fastcall ARCHIVE_RemoveNode(struct StormLinkedListStrc * pThis, int, struct StormLinkStrc * pNode);
+BOOL WriteFormattedText(HANDLE hFile, char * pFormat, ...);
+struct StormLinkStrc * __fastcall CalcAddress(struct StormLinkStrc * pNode, int, intptr_t nBaseAddr);
+intptr_t __fastcall GetNextNode(struct StormLinkStrc * pLink);
+uintptr_t __fastcall ArchiveGetNextLink(struct StormLinkStrc * pLink);
+intptr_t __fastcall InitTerminator(struct StormLinkedListStrc * pList);
+intptr_t __fastcall GetNextNode2(struct StormLinkStrc * pLink);
+uint32_t __fastcall GetHead(int * pList);
+uint32_t * __fastcall InitLink(uint32_t * pData);
+void __fastcall LinkedListUnlinkSelf(struct StormLinkStrc * pNode);
+int32_t __fastcall GetNodeOrDefault(int32_t pThis, int, int32_t nNode);
+uintptr_t __fastcall GetNodeValue(struct StormLinkedListStrc * pThis, int, struct StormLinkStrc * nNode);
+void __fastcall UnlinkNode(struct StormLinkedListStrc * pThis, int, int * pNode);
+void __fastcall LinkNode(struct StormLinkedListStrc * pList, int, struct StormLinkStrc * pNode, int32_t nMode, struct StormLinkStrc * pTarget);
+intptr_t __fastcall GetNodeSize(struct StormLinkedListStrc * pThis, int, struct StormLinkStrc * nNode);
+struct StormLinkStrc * __fastcall InitLink2(struct StormLinkStrc * pLink);
+void __fastcall LinkedListUnlinkSelf2(struct StormLinkStrc * pNode);
+void __fastcall ClearAndFreeHead(struct StormLinkedListStrc * nList);
+uint32_t * __fastcall InitLink3(uint32_t * pData);
+void __fastcall LinkedListUnlinkSelf3(struct StormLinkStrc * pNode);
+struct StormLinkStrc * __fastcall AllocNode(struct StormLinkedListStrc * pList, int, int32_t nLinkMode, int32_t nSize, uint32_t dwAllocFlags);
+int * __fastcall FreeNode(struct StormLinkStrc * pNode, int, uint8_t byFree);
+uintptr_t __fastcall RemoveNode(struct StormLinkedListStrc * pThis, int, struct StormLinkStrc * pNode);
 // NOTE: Callee-saved register params inferred (medium confidence): param_esi (ESI): LPOVERLAPPED, param_edi (EDI): LPOVERLAPPED, param_ebx (EBX): LPOVERLAPPED
 // @sourcefile SOURCE\D2HELL\Src\Archive.cpp
-void ARCHIVE_WriteMemoryCheckReport();
+void WriteMemoryCheckReport();
 void __fastcall ReadByteShortOrDword(struct D2BitBufferStrc * pBitBuffer);
 void __fastcall ReadByteOrShort(struct D2BitBufferStrc * pBitBuffer);
 #endif // D2_MODULE_D2Client

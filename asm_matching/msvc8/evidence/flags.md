@@ -652,8 +652,8 @@ does. This gives `/Ob2` to one function without a file of its own, provided the 
 matches the same way.
 
 What did match: the original's unoptimised functions, written out in the form `/Od` keeps -
-PaletteLoadFromFile (006009c0) and PALSHIFT_LoadMonsterPalShift (00477170) - and
+PaletteLoadFromFile (006009c0) and LoadMonsterPalShift (00477170) - and
 TriggerManualStackDump (0040d7d0), whose register capture is inline assembly. Under `/Od` the
 frame order follows the block nesting, not the declaration order (all 24 orders of
-PALSHIFT_LoadMonsterPalShift's four scalars gave the same frame); a static callee's parameter
+LoadMonsterPalShift's four scalars gave the same frame); a static callee's parameter
 order decides which argument is loaded first.

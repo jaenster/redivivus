@@ -15,7 +15,7 @@
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
         "InitStatDescriptionPointers",
-        "CLIENT_CheckExpansion"
+        "CheckExpansion"
       ],
       "dh": "fcd9e25a"
     },
@@ -612,7 +612,7 @@
         "ControlConfigInit",
         "InitStatDescriptionPointers",
         "sprintf",
-        "IMAGE_LoadDC6Ex",
+        "ImageLoadDC6Ex",
         "ControlConfigCalcColumnBounds"
       ],
       "dh": "77264182"
@@ -629,7 +629,7 @@
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
         "ControlConfigShutdown",
-        "DC6_FreeAndDelete"
+        "DC6FreeAndDelete"
       ],
       "dh": "0108e6db"
     },
@@ -649,9 +649,9 @@
         "AcceptKeyBindings",
         "ToggleKeyConfigMode",
         "ClearInGameUIFlags",
-        "SELECT_UpdateUnitSelection",
+        "UpdateUnitSelection",
         "ControlConfigCalcColumnBounds",
-        "GAMEDATA_RegisterEventHandlers",
+        "RegisterEventHandlers",
         "ClearSelectedUnit"
       ],
       "usedTypes": [
@@ -682,7 +682,7 @@
         "InitStatDescriptionPointers",
         "UpdateConfigControlsState",
         "SetAndReturnLastFont",
-        "D2GFX_DrawSolidRectExBySize",
+        "DrawSolidRectExBySize",
         "DrawDirectRectFrame",
         "GetLocaleString",
         "D2WinFontDrawText",
@@ -715,7 +715,7 @@
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
         "InitConfigUiFlags",
-        "GAMEDATA_GetExitFlag3",
+        "GetExitFlag3",
         "UpdateConfigControlsState",
         "SMsgBreakHandlerChain"
       ],
@@ -742,9 +742,9 @@
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
         "InputSkillTreeScroll",
-        "GAMEDATA_GetExitFlag3",
+        "GetExitFlag3",
         "ScrollConfigListVertical",
-        "SOUND_PlaySound",
+        "SoundPlaySound",
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
@@ -770,9 +770,9 @@
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
         "InputSkillTreeNavigateUp",
-        "GAMEDATA_GetExitFlag3",
+        "GetExitFlag3",
         "ScrollConfigListHorizontal",
-        "SOUND_PlaySound",
+        "SoundPlaySound",
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
@@ -799,9 +799,9 @@
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
         "InputSkillTreeNavigateDown",
-        "GAMEDATA_GetExitFlag3",
+        "GetExitFlag3",
         "ScrollConfigListHorizontal",
-        "SOUND_PlaySound",
+        "SoundPlaySound",
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
@@ -828,8 +828,8 @@
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
         "InputConfigToggleLeft",
-        "GAMEDATA_GetExitFlag3",
-        "SOUND_PlaySound",
+        "GetExitFlag3",
+        "SoundPlaySound",
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
@@ -855,8 +855,8 @@
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
         "InputConfigToggleRight",
-        "GAMEDATA_GetExitFlag3",
-        "SOUND_PlaySound",
+        "GetExitFlag3",
+        "SoundPlaySound",
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
@@ -882,9 +882,9 @@
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
         "InputConfigAcceptBinding",
-        "GAMEDATA_GetExitFlag3",
+        "GetExitFlag3",
         "UnbindCommand",
-        "SOUND_PlaySound",
+        "SoundPlaySound",
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
@@ -910,11 +910,11 @@
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
         "InputConfigCancel",
-        "GAMEDATA_GetExitFlag3",
+        "GetExitFlag3",
         "RevertKeyBindings",
         "SetUIFlag",
         "ShowMenu",
-        "SOUND_PlaySound",
+        "SoundPlaySound",
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
@@ -942,7 +942,7 @@
         "ConfigKeyBindModeEnable",
         "UnregisterHandlersForPanel",
         "GetHwnd",
-        "MESSAGE_RegisterEventHandlerBatch"
+        "RegisterEventHandlerBatch"
       ],
       "usedTypes": [
         "int32_t"
@@ -962,7 +962,7 @@
       "calledFunctions": [
         "ConfigKeyBindModeDisable",
         "GetHwnd",
-        "MESSAGE_UnregisterEventHandlerBatch",
+        "UnregisterEventHandlerBatch",
         "DrawRegisterDrawHandlers"
       ],
       "usedTypes": [
@@ -989,10 +989,10 @@
       "calledFunctions": [
         "ConfigKeyBindModeCancelAndRevert",
         "GetHwnd",
-        "MESSAGE_UnregisterEventHandlerBatch",
+        "UnregisterEventHandlerBatch",
         "RevertKeyBindings",
         "ToggleKeyConfigMode",
-        "GAMEDATA_RegisterEventHandlers",
+        "RegisterEventHandlers",
         "ClearSelectedUnit"
       ],
       "usedTypes": [
@@ -1014,7 +1014,7 @@
         "sConfigHandleMouseClick",
         "sIsControlConfigCellClickable",
         "ConfigKeyBindModeEnable",
-        "SOUND_PlaySound",
+        "SoundPlaySound",
         "sGetControlConfigTabIndex"
       ],
       "usedTypes": [
@@ -1045,7 +1045,7 @@
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
         "InputConfigMouseDown",
-        "GAMEDATA_GetExitFlag3",
+        "GetExitFlag3",
         "sConfigHandleMouseClick",
         "UpdateConfigControlsState",
         "SMsgBreakHandlerChain"
@@ -1074,9 +1074,9 @@
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
         "InputConfigConfirmEntry",
-        "GAMEDATA_GetExitFlag3",
+        "GetExitFlag3",
         "ConfigKeyBindModeEnable",
-        "SOUND_PlaySound",
+        "SoundPlaySound",
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
@@ -1102,9 +1102,9 @@
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
         "InputConfigScreenOpen",
-        "GAMEDATA_GetExitFlag3",
+        "GetExitFlag3",
         "GetHwnd",
-        "MESSAGE_UnregisterEventHandlerBatch",
+        "UnregisterEventHandlerBatch",
         "DrawRegisterDrawHandlers",
         "UpdateConfigControlsState",
         "SMsgBreakHandlerChain"
@@ -1134,9 +1134,9 @@
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
         "InputConfigKeyBind",
-        "GAMEDATA_GetExitFlag3",
+        "GetExitFlag3",
         "ConfigKeyBindModeDisable",
-        "SOUND_PlaySound",
+        "SoundPlaySound",
         "SetKeyBinding",
         "GetTickCount",
         "SMsgBreakHandlerChain"
@@ -1164,10 +1164,10 @@
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
         "InputConfigKeyBindAlternate",
-        "GAMEDATA_GetExitFlag3",
+        "GetExitFlag3",
         "SetKeyBinding",
         "ConfigKeyBindModeDisable",
-        "SOUND_PlaySound",
+        "SoundPlaySound",
         "GetTickCount",
         "SMsgBreakHandlerChain"
       ],
@@ -1196,7 +1196,7 @@
         "ConfigSetKeyBinding",
         "SetKeyBinding",
         "GetHwnd",
-        "MESSAGE_UnregisterEventHandlerBatch",
+        "UnregisterEventHandlerBatch",
         "DrawRegisterDrawHandlers",
         "GetTickCount"
       ],
@@ -1224,7 +1224,7 @@
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
         "InputConfigMouseClick",
-        "GAMEDATA_GetExitFlag3",
+        "GetExitFlag3",
         "ConfigSetKeyBinding",
         "SMsgBreakHandlerChain"
       ],
@@ -1251,7 +1251,7 @@
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
         "InputConfigMouseButtonHandler",
-        "GAMEDATA_GetExitFlag3",
+        "GetExitFlag3",
         "ConfigSetKeyBinding",
         "SMsgBreakHandlerChain"
       ],
@@ -1279,7 +1279,7 @@
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
         "InputConfigMouseWheelScroll",
-        "GAMEDATA_GetExitFlag3",
+        "GetExitFlag3",
         "SetKeyBinding",
         "GetTickCount",
         "ConfigKeyBindModeDisable",

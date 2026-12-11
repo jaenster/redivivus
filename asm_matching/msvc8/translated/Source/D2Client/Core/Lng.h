@@ -19,8 +19,8 @@ namespace D2Client { namespace Lng {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
-BOOL __stdcall LNG_FormatErrorMessageWithFallback(DWORD dwErrorCode, char * szBuffer, DWORD dwBufferSize);
-BOOL __stdcall CLIENT_LoadLNG();
+BOOL __stdcall FormatErrorMessageWithFallback(DWORD dwErrorCode, char * szBuffer, DWORD dwBufferSize);
+BOOL __stdcall LoadLNG();
 #endif // D2_MODULE_D2Client
 
 }} // namespace D2Client::Lng

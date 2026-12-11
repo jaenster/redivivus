@@ -22,9 +22,9 @@ namespace D2Client::DataTbls::MonsterTbls {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
-struct D2MonStats2Txt * __fastcall Unreferenced_00451fb0(int nIndex);
-int Unreferenced_00452020();
-int Unreferenced_00452030();
+struct D2MonStats2Txt * __fastcall MonStats2GetLine(int nIndex);
+int GetOverlayCount();
+int GetItemStatCostCount();
 #endif // D2_MODULE_D2Client
 
 } // namespace D2Client::DataTbls::MonsterTbls

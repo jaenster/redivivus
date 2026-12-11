@@ -4,7 +4,7 @@
   "file": "Source/D2Client/Draw/dLightMap.cpp",
   "functions": [
     {
-      "name": "WEATHER_ApproximateDistanceCustomCC",
+      "name": "WeatherApproximateDistanceCustomCC",
       "address": "004740d0",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Client::Draw::LightMap",
       "calledFunctions": [
-        "WEATHER_ApproximateDistanceCustomCC"
+        "WeatherApproximateDistanceCustomCC"
       ],
       "usedTypes": [
         "uint32_t"
@@ -46,7 +46,7 @@
       ]
     },
     {
-      "name": "LIGHTMAP_ToggleColorEnabled",
+      "name": "ToggleColorEnabled",
       "address": "00474140",
       "lines": [
         {
@@ -56,7 +56,7 @@
       ],
       "namespace": "D2Client::Draw::LightMap",
       "calledFunctions": [
-        "LIGHTMAP_ToggleColorEnabled"
+        "ToggleColorEnabled"
       ],
       "dh": "c1c3e19a"
     },
@@ -149,7 +149,7 @@
       ]
     },
     {
-      "name": "LIGHTMAP_SetRadius",
+      "name": "SetRadius",
       "address": "004742d0",
       "lines": [
         {
@@ -159,7 +159,7 @@
       ],
       "namespace": "D2Client::Draw::LightMap",
       "calledFunctions": [
-        "LIGHTMAP_SetRadius",
+        "SetRadius",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -210,7 +210,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00474380",
+      "name": "Unknown1",
       "address": "00474380",
       "lines": [
         {
@@ -220,7 +220,7 @@
       ],
       "namespace": "D2Client::Draw::LightMap",
       "calledFunctions": [
-        "Unreferenced_00474380"
+        "Unknown1"
       ],
       "dh": "da1c6352"
     },
@@ -295,7 +295,7 @@
       ]
     },
     {
-      "name": "LIGHTMAP_ValidateAndReset",
+      "name": "CheckAndReset",
       "address": "00474470",
       "lines": [
         {
@@ -305,7 +305,7 @@
       ],
       "namespace": "D2Client::Draw::LightMap",
       "calledFunctions": [
-        "LIGHTMAP_ValidateAndReset",
+        "CheckAndReset",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -323,7 +323,7 @@
       ]
     },
     {
-      "name": "LIGHTMAP_FillGridRect",
+      "name": "sFillGridRect",
       "address": "004744b0",
       "lines": [
         {
@@ -333,7 +333,7 @@
       ],
       "namespace": "D2Client::Draw::LightMap",
       "calledFunctions": [
-        "LIGHTMAP_FillGridRect"
+        "sFillGridRect"
       ],
       "usedTypes": [
         "D2LightMapCellStrc",
@@ -365,7 +365,7 @@
       ]
     },
     {
-      "name": "ROOM_GetAmbientLightColor",
+      "name": "RoomGetAmbientLightColor",
       "address": "00474550",
       "lines": [
         {
@@ -375,8 +375,8 @@
       ],
       "namespace": "D2Client::Draw::LightMap",
       "calledFunctions": [
-        "ROOM_GetAmbientLightColor",
-        "ROOM_GetLevelLightColor",
+        "RoomGetAmbientLightColor",
+        "RoomGetLevelLightColor",
         "GetRGBIntensityFromRoom",
         "DrlgEnvGetLightColorFromAct",
         "DrlgEnvGetIntensityFromAct"
@@ -415,7 +415,7 @@
       ]
     },
     {
-      "name": "LIGHTMAP_InitFromPlayerAndRooms",
+      "name": "InitFromPlayerAndRooms",
       "address": "00474610",
       "lines": [
         {
@@ -425,12 +425,12 @@
       ],
       "namespace": "D2Client::Draw::LightMap",
       "calledFunctions": [
-        "LIGHTMAP_InitFromPlayerAndRooms",
-        "GetPlayerUnit_UI",
+        "InitFromPlayerAndRooms",
+        "GetPlayerUnitUI",
         "UnitGetRoom",
-        "LIGHTMAP_FillGridRect",
+        "sFillGridRect",
         "DrlgRoomGetAdjacentRoomsList",
-        "ROOM_GetAmbientLightColor",
+        "RoomGetAmbientLightColor",
         "DrlgRoomGetRoomCoordinates"
       ],
       "usedTypes": [
@@ -449,7 +449,7 @@
       ]
     },
     {
-      "name": "LIGHTMAP_ClearToBlack",
+      "name": "ClearToBlack",
       "address": "00474790",
       "lines": [
         {
@@ -459,10 +459,10 @@
       ],
       "namespace": "D2Client::Draw::LightMap",
       "calledFunctions": [
-        "LIGHTMAP_ClearToBlack",
-        "GetPlayerUnit_UI",
+        "ClearToBlack",
+        "GetPlayerUnitUI",
         "UnitGetRoom",
-        "LIGHTMAP_FillGridRect"
+        "sFillGridRect"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -470,7 +470,7 @@
       "dh": "f4075d5e"
     },
     {
-      "name": "LIGHTMAP_AddLightToCell",
+      "name": "sAddLightToCell",
       "address": "004747c0",
       "lines": [
         {
@@ -480,7 +480,7 @@
       ],
       "namespace": "D2Client::Draw::LightMap",
       "calledFunctions": [
-        "LIGHTMAP_AddLightToCell"
+        "sAddLightToCell"
       ],
       "usedTypes": [
         "uint32_t",
@@ -515,7 +515,7 @@
       ]
     },
     {
-      "name": "LIGHTMAP_ApplyPointLight",
+      "name": "sApplyPointLight",
       "address": "004748d0",
       "lines": [
         {
@@ -525,10 +525,10 @@
       ],
       "namespace": "D2Client::Draw::LightMap",
       "calledFunctions": [
-        "LIGHTMAP_ApplyPointLight",
-        "GetPlayerUnit_Net",
-        "WEATHER_ApproximateDistanceCustomCC",
-        "LIGHTMAP_AddLightToCell"
+        "sApplyPointLight",
+        "UnitGetControlUnit",
+        "WeatherApproximateDistanceCustomCC",
+        "sAddLightToCell"
       ],
       "usedTypes": [
         "D2LightMapStrc",
@@ -564,7 +564,7 @@
       ]
     },
     {
-      "name": "LIGHTMAP_SampleGridToBuffer",
+      "name": "SampleGridToBuffer",
       "address": "00474a70",
       "lines": [
         {
@@ -574,7 +574,7 @@
       ],
       "namespace": "D2Client::Draw::LightMap",
       "calledFunctions": [
-        "LIGHTMAP_SampleGridToBuffer"
+        "SampleGridToBuffer"
       ],
       "usedTypes": [
         "D2LightMapStrc",
@@ -590,7 +590,7 @@
       ]
     },
     {
-      "name": "LIGHTMAP_ComputeInterpolationDir",
+      "name": "sCalcInterpolationDir",
       "address": "00474b50",
       "lines": [
         {
@@ -600,7 +600,7 @@
       ],
       "namespace": "D2Client::Draw::LightMap",
       "calledFunctions": [
-        "LIGHTMAP_ComputeInterpolationDir"
+        "sCalcInterpolationDir"
       ],
       "usedTypes": [
         "D2LightMapStrc",
@@ -623,7 +623,7 @@
       ]
     },
     {
-      "name": "LIGHTMAP_InterpolateCell",
+      "name": "sInterpolateCell",
       "address": "00474c00",
       "lines": [
         {
@@ -633,7 +633,7 @@
       ],
       "namespace": "D2Client::Draw::LightMap",
       "calledFunctions": [
-        "LIGHTMAP_InterpolateCell"
+        "sInterpolateCell"
       ],
       "usedTypes": [
         "uint32_t"
@@ -651,7 +651,7 @@
       ]
     },
     {
-      "name": "LIGHTMAP_ApplyStaticLightWithShadow",
+      "name": "sApplyStaticLightWithShadow",
       "address": "00474d70",
       "lines": [
         {
@@ -661,12 +661,12 @@
       ],
       "namespace": "D2Client::Draw::LightMap",
       "calledFunctions": [
-        "LIGHTMAP_ApplyStaticLightWithShadow",
+        "sApplyStaticLightWithShadow",
         "memset",
-        "LIGHTMAP_SampleGridToBuffer",
-        "LIGHTMAP_ComputeInterpolationDir",
-        "LIGHTMAP_InterpolateCell",
-        "LIGHTMAP_AddLightToCell"
+        "SampleGridToBuffer",
+        "sCalcInterpolationDir",
+        "sInterpolateCell",
+        "sAddLightToCell"
       ],
       "usedTypes": [
         "D2LightMapStrc",
@@ -683,7 +683,7 @@
       ]
     },
     {
-      "name": "LIGHTMAP_ApplyCollisionOccludedLight",
+      "name": "sApplyCollisionOccludedLight",
       "address": "004750f0",
       "lines": [
         {
@@ -693,16 +693,16 @@
       ],
       "namespace": "D2Client::Draw::LightMap",
       "calledFunctions": [
-        "LIGHTMAP_ApplyCollisionOccludedLight",
+        "sApplyCollisionOccludedLight",
         "memset",
-        "UNITS_FindClientSideUnit",
-        "UNITS_FindServerSideUnit",
+        "UnitGetFromId",
+        "FindServerSideUnit",
         "UnitGetRoom",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
         "CheckCollisionBlockPlayerMissile",
-        "LIGHTMAP_ComputeInterpolationDir",
-        "LIGHTMAP_InterpolateCell",
+        "sCalcInterpolationDir",
+        "sInterpolateCell",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -725,7 +725,7 @@
       ]
     },
     {
-      "name": "LIGHTMAP_ApplyLightWithPixelMap",
+      "name": "sApplyLightWithPixelMap",
       "address": "00475420",
       "lines": [
         {
@@ -735,9 +735,9 @@
       ],
       "namespace": "D2Client::Draw::LightMap",
       "calledFunctions": [
-        "LIGHTMAP_ApplyLightWithPixelMap",
-        "WEATHER_ApproximateDistance",
-        "LIGHTMAP_AddLightToCell",
+        "sApplyLightWithPixelMap",
+        "ApproximateDistance",
+        "sAddLightToCell",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -757,7 +757,7 @@
       ]
     },
     {
-      "name": "LIGHTMAP_UpdateSingleLight",
+      "name": "sUpdateSingleLight",
       "address": "004755a0",
       "lines": [
         {
@@ -767,18 +767,18 @@
       ],
       "namespace": "D2Client::Draw::LightMap",
       "calledFunctions": [
-        "LIGHTMAP_UpdateSingleLight",
-        "UNITS_FindClientSideUnit",
-        "UNITS_FindServerSideUnit",
+        "sUpdateSingleLight",
+        "UnitGetFromId",
+        "FindServerSideUnit",
         "GetPrecisionX",
         "GetPrecisionY",
         "FreeClientMemory",
         "FreeLightMap",
-        "LIGHTMAP_ApplyStaticLightWithShadow",
-        "LIGHTMAP_ApplyPointLight",
+        "sApplyStaticLightWithShadow",
+        "sApplyPointLight",
         "AllocClientMemory",
-        "LIGHTMAP_ApplyCollisionOccludedLight",
-        "LIGHTMAP_ApplyLightWithPixelMap"
+        "sApplyCollisionOccludedLight",
+        "sApplyLightWithPixelMap"
       ],
       "usedTypes": [
         "D2LightMapStrc",
@@ -799,7 +799,7 @@
       ]
     },
     {
-      "name": "LIGHTMAP_BuildCollisionFlags",
+      "name": "BuildCollisionFlags",
       "address": "004756d0",
       "lines": [
         {
@@ -809,8 +809,8 @@
       ],
       "namespace": "D2Client::Draw::LightMap",
       "calledFunctions": [
-        "LIGHTMAP_BuildCollisionFlags",
-        "GetPlayerUnit_UI",
+        "BuildCollisionFlags",
+        "GetPlayerUnitUI",
         "UnitGetRoom",
         "DungeonFindRoomGame",
         "CheckCollisionBlockPlayerMissile"
@@ -823,7 +823,7 @@
       "dh": "f4309e39"
     },
     {
-      "name": "LIGHTMAP_GetQualityLevel",
+      "name": "GetQualityLevel",
       "address": "00475780",
       "lines": [
         {
@@ -833,9 +833,9 @@
       ],
       "namespace": "D2Client::Draw::LightMap",
       "calledFunctions": [
-        "LIGHTMAP_GetQualityLevel",
+        "GetQualityLevel",
         "GetLowQuality",
-        "GAMEDATA_GetFpsDrawn",
+        "GetFpsDrawn",
         "GetTickCount"
       ],
       "usedTypes": [
@@ -855,13 +855,13 @@
       "namespace": "D2Client::Draw::LightMap",
       "calledFunctions": [
         "dLightMapUpdate",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "GetXPos",
         "GetYPos",
-        "LIGHTMAP_InitFromPlayerAndRooms",
-        "LIGHTMAP_BuildCollisionFlags",
-        "LIGHTMAP_GetQualityLevel",
-        "LIGHTMAP_UpdateSingleLight"
+        "InitFromPlayerAndRooms",
+        "BuildCollisionFlags",
+        "GetQualityLevel",
+        "sUpdateSingleLight"
       ],
       "usedTypes": [
         "D2LightMapStrc",
@@ -871,7 +871,7 @@
       "dh": "94fd4a5f"
     },
     {
-      "name": "LIGHTMAP_FreeAll",
+      "name": "FreeAll",
       "address": "004758d0",
       "lines": [
         {
@@ -881,7 +881,7 @@
       ],
       "namespace": "D2Client::Draw::LightMap",
       "calledFunctions": [
-        "LIGHTMAP_FreeAll",
+        "FreeAll",
         "FreeClientMemory"
       ],
       "usedTypes": [
@@ -890,7 +890,7 @@
       "dh": "9a982379"
     },
     {
-      "name": "ACTCALLBACKFN",
+      "name": "ActCallbackFunc",
       "address": "00475930",
       "lines": [
         {
@@ -900,12 +900,12 @@
       ],
       "namespace": "D2Client::Draw::LightMap",
       "calledFunctions": [
-        "ACTCALLBACKFN",
+        "ActCallbackFunc",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "UNITS_FindClientSideUnit",
-        "UNITS_FindServerSideUnit",
+        "UnitGetFromId",
+        "FindServerSideUnit",
         "UnitGetRoom",
         "GetXPos",
         "GetYPos",

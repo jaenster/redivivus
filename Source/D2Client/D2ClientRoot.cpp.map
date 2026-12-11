@@ -4,7 +4,7 @@
   "file": "Source/D2Client/D2ClientRoot.cpp",
   "functions": [
     {
-      "name": "CMD_AutomapCenterOnPlayer_Unref_0040d530",
+      "name": "CmdAutomapCenterOnPlayer",
       "address": "0040d530",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "CMD_AutomapCenterOnPlayer_Unref_0040d530",
+        "CmdAutomapCenterOnPlayer",
         "FreeSymbolsWithRefcount"
       ],
       "dh": "d91ba8ea"
@@ -31,12 +31,12 @@
       "namespace": "D2Client",
       "calledFunctions": [
         "TriggerEndGameCongratsExit",
-        "NET_D2GS_CLIENT_Send_0x69"
+        "SendLeaveGame"
       ],
       "dh": "d6a4b489"
     },
     {
-      "name": "SKILL_SelectProc_IsSelectableCorpse2",
+      "name": "SkillSelectProcIsSelectableCorpse2",
       "address": "00464210",
       "lines": [
         {
@@ -46,7 +46,7 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "SKILL_SelectProc_IsSelectableCorpse2",
+        "SkillSelectProcIsSelectableCorpse2",
         "IsSelectableCorpse2"
       ],
       "usedTypes": [
@@ -65,7 +65,7 @@
       ]
     },
     {
-      "name": "SKILL_SelectProc_IsCorpseValidForRevive",
+      "name": "SkillSelectProcIsCorpseValidForRevive",
       "address": "00464280",
       "lines": [
         {
@@ -75,7 +75,7 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "SKILL_SelectProc_IsCorpseValidForRevive",
+        "SkillSelectProcIsCorpseValidForRevive",
         "IsCorpseValidForRevive"
       ],
       "usedTypes": [
@@ -95,7 +95,7 @@
       ]
     },
     {
-      "name": "SKILL_SelectProc_CanReviveMonster",
+      "name": "SkillSelectProcCanReviveMonster",
       "address": "00464290",
       "lines": [
         {
@@ -105,7 +105,7 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "SKILL_SelectProc_CanReviveMonster",
+        "SkillSelectProcCanReviveMonster",
         "CanReviveMonster"
       ],
       "usedTypes": [
@@ -125,7 +125,7 @@
       ]
     },
     {
-      "name": "SKILL_SelectProc_IsSelectableCorpse",
+      "name": "SkillSelectProcIsSelectableCorpse",
       "address": "004642a0",
       "lines": [
         {
@@ -135,7 +135,7 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "SKILL_SelectProc_IsSelectableCorpse",
+        "SkillSelectProcIsSelectableCorpse",
         "IsSelectableCorpse"
       ],
       "usedTypes": [
@@ -154,7 +154,7 @@
       ]
     },
     {
-      "name": "ITEM_IsQuestItem",
+      "name": "ItemIsQuestItem",
       "address": "00467470",
       "lines": [
         {
@@ -164,7 +164,7 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "ITEM_IsQuestItem",
+        "ItemIsQuestItem",
         "ItemsGetBitFieldAnd0x02"
       ],
       "usedTypes": [
@@ -185,7 +185,7 @@
       ]
     },
     {
-      "name": "CMD_ToggleCharScreen",
+      "name": "CmdToggleCharScreen",
       "address": "00468940",
       "lines": [
         {
@@ -195,13 +195,13 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "CMD_ToggleCharScreen",
+        "CmdToggleCharScreen",
         "SetUIFlag"
       ],
       "dh": "00d665ba"
     },
     {
-      "name": "CMD_ToggleInventory",
+      "name": "CmdToggleInventory",
       "address": "00468950",
       "lines": [
         {
@@ -211,13 +211,13 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "CMD_ToggleInventory",
+        "CmdToggleInventory",
         "SetUIFlag"
       ],
       "dh": "7e15822d"
     },
     {
-      "name": "CMD_TogglePartyScreen",
+      "name": "CmdTogglePartyScreen",
       "address": "00468960",
       "lines": [
         {
@@ -227,8 +227,8 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "CMD_TogglePartyScreen",
-        "CLIENT_GetD2GSGameType",
+        "CmdTogglePartyScreen",
+        "GetD2GSGameType",
         "SetUIFlag"
       ],
       "usedTypes": [
@@ -237,7 +237,7 @@
       "dh": "cc75cda4"
     },
     {
-      "name": "CMD_ToggleMsgLog",
+      "name": "CmdToggleMsgLog",
       "address": "00468980",
       "lines": [
         {
@@ -247,13 +247,13 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "CMD_ToggleMsgLog",
+        "CmdToggleMsgLog",
         "SetUIFlag"
       ],
       "dh": "148a8701"
     },
     {
-      "name": "CMD_ToggleQuestLog",
+      "name": "CmdToggleQuestLog",
       "address": "00468990",
       "lines": [
         {
@@ -263,8 +263,8 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "CMD_ToggleQuestLog",
-        "GAMEDATA_GetExitFlag3",
+        "CmdToggleQuestLog",
+        "GetExitFlag3",
         "IsPlayerDead",
         "ToggleQuestScreen"
       ],
@@ -274,7 +274,7 @@
       "dh": "a1f90dab"
     },
     {
-      "name": "CMD_ToggleChatBox",
+      "name": "CmdToggleChatBox",
       "address": "004689b0",
       "lines": [
         {
@@ -284,8 +284,8 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "CMD_ToggleChatBox",
-        "GAMEDATA_GetExitFlag3",
+        "CmdToggleChatBox",
+        "GetExitFlag3",
         "SetUIFlag"
       ],
       "dh": "951a35aa"
@@ -302,7 +302,7 @@
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
         "ToggleHelpScreen",
-        "GAMEDATA_GetExitFlag3",
+        "GetExitFlag3",
         "IsPlayerDead",
         "SetUIFlag",
         "SRegLoadValue",
@@ -315,7 +315,7 @@
       "dh": "dbb71b60"
     },
     {
-      "name": "CMD_ToggleAutomap",
+      "name": "CmdToggleAutomap",
       "address": "00468a30",
       "lines": [
         {
@@ -325,7 +325,7 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "CMD_ToggleAutomap",
+        "CmdToggleAutomap",
         "SetUIFlag",
         "GetUIFlag",
         "CenterOnPlayer"
@@ -333,7 +333,7 @@
       "dh": "bcf5fa5b"
     },
     {
-      "name": "CMD_AutomapCenterOnPlayer",
+      "name": "CmdAutomapCenterOnPlayer2",
       "address": "00468a60",
       "lines": [
         {
@@ -343,13 +343,13 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "CMD_AutomapCenterOnPlayer",
+        "CmdAutomapCenterOnPlayer2",
         "CenterOnPlayer"
       ],
       "dh": "12ff61ba"
     },
     {
-      "name": "CMD_AutomapCycleFade",
+      "name": "CmdAutomapCycleFade",
       "address": "00468a70",
       "lines": [
         {
@@ -359,7 +359,7 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "CMD_AutomapCycleFade",
+        "CmdAutomapCycleFade",
         "GetFade",
         "SetFade"
       ],
@@ -369,7 +369,7 @@
       "dh": "9697f71c"
     },
     {
-      "name": "CMD_AutomapToggleParty",
+      "name": "CmdAutomapToggleParty",
       "address": "00468a90",
       "lines": [
         {
@@ -379,14 +379,14 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "CMD_AutomapToggleParty",
+        "CmdAutomapToggleParty",
         "GetParty",
         "SetParty"
       ],
       "dh": "de27ce37"
     },
     {
-      "name": "CMD_AutomapTogglePartyNames",
+      "name": "CmdAutomapTogglePartyNames",
       "address": "00468ab0",
       "lines": [
         {
@@ -396,7 +396,7 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "CMD_AutomapTogglePartyNames",
+        "CmdAutomapTogglePartyNames",
         "GetPartyNames",
         "SetPartyNames"
       ],
@@ -406,7 +406,7 @@
       "dh": "8bc1d05e"
     },
     {
-      "name": "CMD_AutomapToggleLeft",
+      "name": "CmdAutomapToggleLeft",
       "address": "00468ad0",
       "lines": [
         {
@@ -416,7 +416,7 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "CMD_AutomapToggleLeft",
+        "CmdAutomapToggleLeft",
         "GetLeft",
         "SetLeft"
       ],
@@ -426,7 +426,7 @@
       "dh": "d8574156"
     },
     {
-      "name": "CMD_ToggleSkillTree",
+      "name": "CmdToggleSkillTree",
       "address": "00468af0",
       "lines": [
         {
@@ -436,13 +436,13 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "CMD_ToggleSkillTree",
+        "CmdToggleSkillTree",
         "SetUIFlag"
       ],
       "dh": "e429a2d0"
     },
     {
-      "name": "CMD_ToggleSkillSelect",
+      "name": "CmdToggleSkillSelect",
       "address": "00468b00",
       "lines": [
         {
@@ -452,14 +452,14 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "CMD_ToggleSkillSelect",
+        "CmdToggleSkillSelect",
         "SetUIFlag",
         "SetMouseHandFlag"
       ],
       "dh": "7fea3748"
     },
     {
-      "name": "CMD_SelectSkillHotkeySlot",
+      "name": "CmdSelectSkillHotkeySlot",
       "address": "00468b20",
       "lines": [
         {
@@ -469,10 +469,10 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "CMD_SelectSkillHotkeySlot",
-        "GAMEDATA_GetExitFlag3",
+        "CmdSelectSkillHotkeySlot",
+        "GetExitFlag3",
         "IsPlayerDead",
-        "CLIENT_CheckExpansion",
+        "CheckExpansion",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -492,7 +492,7 @@
       ]
     },
     {
-      "name": "CMD_ActivateSkillSlot_F1",
+      "name": "CmdActivateSkillSlotF1",
       "address": "00468b90",
       "lines": [
         {
@@ -502,8 +502,8 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "CMD_ActivateSkillSlot_F1",
-        "GAMEDATA_GetExitFlag3",
+        "CmdActivateSkillSlotF1",
+        "GetExitFlag3",
         "IsPlayerDead",
         "GetUIFlag",
         "HandleSkillSelection",
@@ -515,7 +515,7 @@
       "dh": "f94c12e5"
     },
     {
-      "name": "CMD_ActivateSkillSlot_F2",
+      "name": "CmdActivateSkillSlotF2",
       "address": "00468bc0",
       "lines": [
         {
@@ -525,8 +525,8 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "CMD_ActivateSkillSlot_F2",
-        "GAMEDATA_GetExitFlag3",
+        "CmdActivateSkillSlotF2",
+        "GetExitFlag3",
         "IsPlayerDead",
         "GetUIFlag",
         "HandleSkillSelection",
@@ -538,7 +538,7 @@
       "dh": "573f6f92"
     },
     {
-      "name": "CMD_ActivateSkillSlot_F3",
+      "name": "CmdActivateSkillSlotF3",
       "address": "00468bf0",
       "lines": [
         {
@@ -548,8 +548,8 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "CMD_ActivateSkillSlot_F3",
-        "GAMEDATA_GetExitFlag3",
+        "CmdActivateSkillSlotF3",
+        "GetExitFlag3",
         "IsPlayerDead",
         "GetUIFlag",
         "HandleSkillSelection",
@@ -561,7 +561,7 @@
       "dh": "21be2797"
     },
     {
-      "name": "CMD_ActivateSkillSlot_F4",
+      "name": "CmdActivateSkillSlotF4",
       "address": "00468c20",
       "lines": [
         {
@@ -571,8 +571,8 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "CMD_ActivateSkillSlot_F4",
-        "GAMEDATA_GetExitFlag3",
+        "CmdActivateSkillSlotF4",
+        "GetExitFlag3",
         "IsPlayerDead",
         "GetUIFlag",
         "HandleSkillSelection",
@@ -584,7 +584,7 @@
       "dh": "c0360bdd"
     },
     {
-      "name": "CMD_ActivateSkillSlot_F5",
+      "name": "CmdActivateSkillSlotF5",
       "address": "00468c50",
       "lines": [
         {
@@ -594,8 +594,8 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "CMD_ActivateSkillSlot_F5",
-        "GAMEDATA_GetExitFlag3",
+        "CmdActivateSkillSlotF5",
+        "GetExitFlag3",
         "IsPlayerDead",
         "GetUIFlag",
         "HandleSkillSelection",
@@ -607,7 +607,7 @@
       "dh": "9101c275"
     },
     {
-      "name": "CMD_ActivateSkillSlot_F6",
+      "name": "CmdActivateSkillSlotF6",
       "address": "00468c80",
       "lines": [
         {
@@ -617,8 +617,8 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "CMD_ActivateSkillSlot_F6",
-        "GAMEDATA_GetExitFlag3",
+        "CmdActivateSkillSlotF6",
+        "GetExitFlag3",
         "IsPlayerDead",
         "GetUIFlag",
         "HandleSkillSelection",
@@ -630,7 +630,7 @@
       "dh": "6622a844"
     },
     {
-      "name": "CMD_ActivateSkillSlot_F7",
+      "name": "CmdActivateSkillSlotF7",
       "address": "00468cb0",
       "lines": [
         {
@@ -640,8 +640,8 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "CMD_ActivateSkillSlot_F7",
-        "GAMEDATA_GetExitFlag3",
+        "CmdActivateSkillSlotF7",
+        "GetExitFlag3",
         "IsPlayerDead",
         "GetUIFlag",
         "HandleSkillSelection",
@@ -653,7 +653,7 @@
       "dh": "dc7ae0c2"
     },
     {
-      "name": "CMD_ActivateSkillSlot_F8",
+      "name": "CmdActivateSkillSlotF8",
       "address": "00468ce0",
       "lines": [
         {
@@ -663,8 +663,8 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "CMD_ActivateSkillSlot_F8",
-        "GAMEDATA_GetExitFlag3",
+        "CmdActivateSkillSlotF8",
+        "GetExitFlag3",
         "IsPlayerDead",
         "GetUIFlag",
         "HandleSkillSelection",
@@ -676,7 +676,7 @@
       "dh": "635f0788"
     },
     {
-      "name": "CMD_ActivateSkillSlot_F9",
+      "name": "CmdActivateSkillSlotF9",
       "address": "00468d10",
       "lines": [
         {
@@ -686,8 +686,8 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "CMD_ActivateSkillSlot_F9",
-        "GAMEDATA_GetExitFlag3",
+        "CmdActivateSkillSlotF9",
+        "GetExitFlag3",
         "IsPlayerDead",
         "GetUIFlag",
         "HandleSkillSelection",
@@ -699,7 +699,7 @@
       "dh": "0e7ae784"
     },
     {
-      "name": "CMD_ActivateSkillSlot_F10",
+      "name": "CmdActivateSkillSlotF10",
       "address": "00468d40",
       "lines": [
         {
@@ -709,10 +709,10 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "CMD_ActivateSkillSlot_F10",
-        "GAMEDATA_GetExitFlag3",
+        "CmdActivateSkillSlotF10",
+        "GetExitFlag3",
         "IsPlayerDead",
-        "CLIENT_CheckExpansion",
+        "CheckExpansion",
         "GetUIFlag",
         "HandleSkillSelection",
         "ActivateSkillSlot"
@@ -723,7 +723,7 @@
       "dh": "58d98531"
     },
     {
-      "name": "CMD_ActivateSkillSlot_F11",
+      "name": "CmdActivateSkillSlotF11",
       "address": "00468d80",
       "lines": [
         {
@@ -733,10 +733,10 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "CMD_ActivateSkillSlot_F11",
-        "GAMEDATA_GetExitFlag3",
+        "CmdActivateSkillSlotF11",
+        "GetExitFlag3",
         "IsPlayerDead",
-        "CLIENT_CheckExpansion",
+        "CheckExpansion",
         "GetUIFlag",
         "HandleSkillSelection",
         "ActivateSkillSlot"
@@ -747,7 +747,7 @@
       "dh": "c093d221"
     },
     {
-      "name": "CMD_ActivateSkillSlot_F12",
+      "name": "CmdActivateSkillSlotF12",
       "address": "00468dc0",
       "lines": [
         {
@@ -757,10 +757,10 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "CMD_ActivateSkillSlot_F12",
-        "GAMEDATA_GetExitFlag3",
+        "CmdActivateSkillSlotF12",
+        "GetExitFlag3",
         "IsPlayerDead",
-        "CLIENT_CheckExpansion",
+        "CheckExpansion",
         "GetUIFlag",
         "HandleSkillSelection",
         "ActivateSkillSlot"
@@ -771,7 +771,7 @@
       "dh": "12ded19f"
     },
     {
-      "name": "CMD_ActivateSkillSlot_F13",
+      "name": "CmdActivateSkillSlotF13",
       "address": "00468e00",
       "lines": [
         {
@@ -781,10 +781,10 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "CMD_ActivateSkillSlot_F13",
-        "GAMEDATA_GetExitFlag3",
+        "CmdActivateSkillSlotF13",
+        "GetExitFlag3",
         "IsPlayerDead",
-        "CLIENT_CheckExpansion",
+        "CheckExpansion",
         "GetUIFlag",
         "HandleSkillSelection",
         "ActivateSkillSlot"
@@ -795,7 +795,7 @@
       "dh": "65261fbe"
     },
     {
-      "name": "CMD_ActivateSkillSlot_F14",
+      "name": "CmdActivateSkillSlotF14",
       "address": "00468e40",
       "lines": [
         {
@@ -805,10 +805,10 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "CMD_ActivateSkillSlot_F14",
-        "GAMEDATA_GetExitFlag3",
+        "CmdActivateSkillSlotF14",
+        "GetExitFlag3",
         "IsPlayerDead",
-        "CLIENT_CheckExpansion",
+        "CheckExpansion",
         "GetUIFlag",
         "HandleSkillSelection",
         "ActivateSkillSlot"
@@ -819,7 +819,7 @@
       "dh": "33c219a7"
     },
     {
-      "name": "CMD_ActivateSkillSlot_F15",
+      "name": "CmdActivateSkillSlotF15",
       "address": "00468e80",
       "lines": [
         {
@@ -829,10 +829,10 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "CMD_ActivateSkillSlot_F15",
-        "GAMEDATA_GetExitFlag3",
+        "CmdActivateSkillSlotF15",
+        "GetExitFlag3",
         "IsPlayerDead",
-        "CLIENT_CheckExpansion",
+        "CheckExpansion",
         "GetUIFlag",
         "HandleSkillSelection",
         "ActivateSkillSlot"
@@ -843,7 +843,7 @@
       "dh": "7b44572e"
     },
     {
-      "name": "CMD_ActivateSkillSlot_F16",
+      "name": "CmdActivateSkillSlotF16",
       "address": "00468ec0",
       "lines": [
         {
@@ -853,10 +853,10 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "CMD_ActivateSkillSlot_F16",
-        "GAMEDATA_GetExitFlag3",
+        "CmdActivateSkillSlotF16",
+        "GetExitFlag3",
         "IsPlayerDead",
-        "CLIENT_CheckExpansion",
+        "CheckExpansion",
         "GetUIFlag",
         "HandleSkillSelection",
         "ActivateSkillSlot"
@@ -878,7 +878,7 @@
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
         "ToggleBeltRows",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "GetItemByGridOffset",
         "ITEMSIsA",
         "SetUIFlag"
@@ -890,7 +890,7 @@
       "dh": "d59697a5"
     },
     {
-      "name": "thunk_NET_D2GS_CLIENT_Send_SHORT_Walk",
+      "name": "D2GSSendShortWalkThunk",
       "address": "00468f80",
       "lines": [
         {
@@ -900,13 +900,13 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "thunk_NET_D2GS_CLIENT_Send_SHORT_Walk",
-        "NET_D2GS_CLIENT_Send_SHORT"
+        "D2GSSendShortWalkThunk",
+        "D2GSSendShort"
       ],
       "dh": "e20166a1"
     },
     {
-      "name": "thunk_NET_D2GS_CLIENT_Send_SHORT_WalkToEntity",
+      "name": "D2GSSendShortWalkToEntityThunk",
       "address": "00468fa0",
       "lines": [
         {
@@ -916,13 +916,13 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "thunk_NET_D2GS_CLIENT_Send_SHORT_WalkToEntity",
-        "NET_D2GS_CLIENT_Send_SHORT"
+        "D2GSSendShortWalkToEntityThunk",
+        "D2GSSendShort"
       ],
       "dh": "d80e520e"
     },
     {
-      "name": "thunk_NET_D2GS_CLIENT_Send_SHORT_Run",
+      "name": "D2GSSendShortRunThunk",
       "address": "00468fb0",
       "lines": [
         {
@@ -932,13 +932,13 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "thunk_NET_D2GS_CLIENT_Send_SHORT_Run",
-        "NET_D2GS_CLIENT_Send_SHORT"
+        "D2GSSendShortRunThunk",
+        "D2GSSendShort"
       ],
       "dh": "20f78ad4"
     },
     {
-      "name": "thunk_NET_D2GS_CLIENT_Send_SHORT_RunToEntity",
+      "name": "D2GSSendShortRunToEntityThunk",
       "address": "00468fc0",
       "lines": [
         {
@@ -948,13 +948,13 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "thunk_NET_D2GS_CLIENT_Send_SHORT_RunToEntity",
-        "NET_D2GS_CLIENT_Send_SHORT"
+        "D2GSSendShortRunToEntityThunk",
+        "D2GSSendShort"
       ],
       "dh": "66170559"
     },
     {
-      "name": "thunk_NET_D2GS_CLIENT_Send_SHORT_LeftSkillOnLoc",
+      "name": "D2GSSendShortLeftSkillOnLocThunk",
       "address": "00468fd0",
       "lines": [
         {
@@ -964,13 +964,13 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "thunk_NET_D2GS_CLIENT_Send_SHORT_LeftSkillOnLoc",
-        "NET_D2GS_CLIENT_Send_SHORT"
+        "D2GSSendShortLeftSkillOnLocThunk",
+        "D2GSSendShort"
       ],
       "dh": "a426d85f"
     },
     {
-      "name": "thunk_NET_D2GS_CLIENT_Send_SHORT_LeftSkillOnEntity",
+      "name": "D2GSSendShortLeftSkillOnEntityThunk",
       "address": "00468fe0",
       "lines": [
         {
@@ -980,13 +980,13 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "thunk_NET_D2GS_CLIENT_Send_SHORT_LeftSkillOnEntity",
-        "NET_D2GS_CLIENT_Send_SHORT"
+        "D2GSSendShortLeftSkillOnEntityThunk",
+        "D2GSSendShort"
       ],
       "dh": "fcc82ddb"
     },
     {
-      "name": "thunk_NET_D2GS_CLIENT_Send_SHORT_LeftSkillOnLocEx",
+      "name": "D2GSSendShortLeftSkillOnLocExThunk",
       "address": "00468ff0",
       "lines": [
         {
@@ -996,13 +996,13 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "thunk_NET_D2GS_CLIENT_Send_SHORT_LeftSkillOnLocEx",
-        "NET_D2GS_CLIENT_Send_SHORT"
+        "D2GSSendShortLeftSkillOnLocExThunk",
+        "D2GSSendShort"
       ],
       "dh": "d9f62616"
     },
     {
-      "name": "CMD_SetHoldAlt",
+      "name": "CmdSetHoldAlt",
       "address": "00469090",
       "lines": [
         {
@@ -1012,13 +1012,13 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "CMD_SetHoldAlt",
+        "CmdSetHoldAlt",
         "SetUIFlag"
       ],
       "dh": "594aa893"
     },
     {
-      "name": "CMD_StopRun",
+      "name": "CmdStopRun",
       "address": "004691c0",
       "lines": [
         {
@@ -1028,17 +1028,17 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "CMD_StopRun",
+        "CmdStopRun",
         "SetRunKeyDown",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "GetGlobalAlwaysRun",
-        "UNITMODE_SetAnimMode",
-        "NET_D2GS_CLIENT_Send_CMD"
+        "SetAnimMode",
+        "D2GSSendCmd"
       ],
       "dh": "722f0eee"
     },
     {
-      "name": "CMD_ClearClickModifier",
+      "name": "CmdClearClickModifier",
       "address": "00469200",
       "lines": [
         {
@@ -1048,13 +1048,13 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "CMD_ClearClickModifier",
-        "GAMEDATA_SetClickModifier"
+        "CmdClearClickModifier",
+        "SetClickModifier"
       ],
       "dh": "ef368bbe"
     },
     {
-      "name": "CMD_ReleaseHoldAltAndClearSelection",
+      "name": "CmdReleaseHoldAltAndClearSelection",
       "address": "00469210",
       "lines": [
         {
@@ -1064,14 +1064,14 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "CMD_ReleaseHoldAltAndClearSelection",
+        "CmdReleaseHoldAltAndClearSelection",
         "SetUIFlag",
         "ClearSelectedUnit"
       ],
       "dh": "2e5ba1a5"
     },
     {
-      "name": "ClientLight_UpdateRoomLightPulse",
+      "name": "UpdateRoomLightPulse",
       "address": "0046ad10",
       "lines": [
         {
@@ -1081,9 +1081,9 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "ClientLight_UpdateRoomLightPulse",
+        "UpdateRoomLightPulse",
         "GetCurrentRoom",
-        "ROOM_GetAmbientLightColor",
+        "RoomGetAmbientLightColor",
         "MathSinTableF32GetOffset",
         "DrlgRoomGetLevelIdFromRoom",
         "memset"
@@ -1097,7 +1097,7 @@
       "dh": "f8b908ef"
     },
     {
-      "name": "RNG_GetRandomInRangeWithMin",
+      "name": "RngGetRandomInRangeWithMin",
       "address": "00472240",
       "lines": [
         {
@@ -1107,7 +1107,7 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "RNG_GetRandomInRangeWithMin"
+        "RngGetRandomInRangeWithMin"
       ],
       "usedTypes": [
         "int32_t",
@@ -1131,7 +1131,7 @@
       ]
     },
     {
-      "name": "CLIENT_IsArenaLevel",
+      "name": "IsArenaLevel",
       "address": "0047a980",
       "lines": [
         {
@@ -1141,7 +1141,7 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "CLIENT_IsArenaLevel"
+        "IsArenaLevel"
       ],
       "usedTypes": [
         "int32_t"
@@ -1149,7 +1149,7 @@
       "dh": "e6d94f08"
     },
     {
-      "name": "CLIENT_GetArenaFlags",
+      "name": "GetArenaFlags",
       "address": "0047a990",
       "lines": [
         {
@@ -1159,7 +1159,7 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "CLIENT_GetArenaFlags"
+        "GetArenaFlags"
       ],
       "usedTypes": [
         "eD2ArenaFlags"
@@ -1167,7 +1167,7 @@
       "dh": "5b1741ae"
     },
     {
-      "name": "CLIENT_SetArenaFlags",
+      "name": "SetArenaFlags",
       "address": "0047a9a0",
       "lines": [
         {
@@ -1177,7 +1177,7 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "CLIENT_SetArenaFlags"
+        "SetArenaFlags"
       ],
       "usedTypes": [
         "eD2ArenaFlags"
@@ -1191,7 +1191,7 @@
       ]
     },
     {
-      "name": "CLIENT_ToggleDefaultActiveFlag",
+      "name": "ToggleDefaultActiveFlag",
       "address": "0047a9b0",
       "lines": [
         {
@@ -1201,7 +1201,7 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "CLIENT_ToggleDefaultActiveFlag"
+        "ToggleDefaultActiveFlag"
       ],
       "usedTypes": [
         "int32_t"
@@ -1215,7 +1215,7 @@
       ]
     },
     {
-      "name": "ROSTER_GetArenaKillCountGlobal",
+      "name": "RosterGetArenaKillCountGlobal",
       "address": "0047a9d0",
       "lines": [
         {
@@ -1225,12 +1225,12 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "ROSTER_GetArenaKillCountGlobal"
+        "RosterGetArenaKillCountGlobal"
       ],
       "dh": "5223b6f4"
     },
     {
-      "name": "Unreferenced_0047a9e0",
+      "name": "Unknown1",
       "address": "0047a9e0",
       "lines": [
         {
@@ -1240,12 +1240,12 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "Unreferenced_0047a9e0"
+        "Unknown1"
       ],
       "dh": "3546f667"
     },
     {
-      "name": "Unreferenced_0047a9f0",
+      "name": "Unknown2",
       "address": "0047a9f0",
       "lines": [
         {
@@ -1255,12 +1255,12 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "Unreferenced_0047a9f0"
+        "Unknown2"
       ],
       "dh": "44f60de1"
     },
     {
-      "name": "Unreferenced_0047aa00",
+      "name": "Unknown3",
       "address": "0047aa00",
       "lines": [
         {
@@ -1270,12 +1270,12 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "Unreferenced_0047aa00"
+        "Unknown3"
       ],
       "dh": "6528c661"
     },
     {
-      "name": "CLIENT_SetDefaultCharClass",
+      "name": "SetDefaultCharClass",
       "address": "0047aa10",
       "lines": [
         {
@@ -1285,7 +1285,7 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "CLIENT_SetDefaultCharClass"
+        "SetDefaultCharClass"
       ],
       "usedTypes": [
         "eD2PlayerClassIDDWORD"
@@ -1299,7 +1299,7 @@
       ]
     },
     {
-      "name": "CLIENT_GetDefaultCharClass",
+      "name": "GetDefaultCharClass",
       "address": "0047aa20",
       "lines": [
         {
@@ -1309,7 +1309,7 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "CLIENT_GetDefaultCharClass"
+        "GetDefaultCharClass"
       ],
       "usedTypes": [
         "eD2PlayerClassIDDWORD"
@@ -1317,7 +1317,7 @@
       "dh": "96d6409a"
     },
     {
-      "name": "CLIENT_IsArenaMode",
+      "name": "IsArenaMode",
       "address": "0047aa30",
       "lines": [
         {
@@ -1327,7 +1327,7 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "CLIENT_IsArenaMode"
+        "IsArenaMode"
       ],
       "usedTypes": [
         "uint32_t"
@@ -1335,7 +1335,7 @@
       "dh": "a34412cf"
     },
     {
-      "name": "Unreferenced_0047aa40",
+      "name": "IsWhitespace",
       "address": "0047aa40",
       "lines": [
         {
@@ -1345,7 +1345,7 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "Unreferenced_0047aa40",
+        "IsWhitespace",
         "isspace"
       ],
       "usedTypes": [
@@ -1360,7 +1360,7 @@
       ]
     },
     {
-      "name": "AUTOMAP_UpdatePartyNamesCallback",
+      "name": "AutomapUpdatePartyNamesCallback",
       "address": "0047d4c0",
       "lines": [
         {
@@ -1370,7 +1370,7 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "AUTOMAP_UpdatePartyNamesCallback",
+        "AutomapUpdatePartyNamesCallback",
         "SetPartyNames"
       ],
       "usedTypes": [
@@ -1390,7 +1390,7 @@
       ]
     },
     {
-      "name": "MONUNIQUE_Clt_SpawnPainWormDeathExplosion",
+      "name": "MonUniqueCltSpawnPainWormDeathExplosion",
       "address": "004add80",
       "lines": [
         {
@@ -1400,8 +1400,8 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "MONUNIQUE_Clt_SpawnPainWormDeathExplosion",
-        "MONUNIQUE_PregnantCorpseBurst"
+        "MonUniqueCltSpawnPainWormDeathExplosion",
+        "PregnantCorpseBurst"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1424,7 +1424,7 @@
       ]
     },
     {
-      "name": "TRADE_HandleTradeComplete",
+      "name": "TradeHandleTradeComplete",
       "address": "004b90d0",
       "lines": [
         {
@@ -1434,7 +1434,7 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "TRADE_HandleTradeComplete"
+        "TradeHandleTradeComplete"
       ],
       "usedTypes": [
         "int32_t"
@@ -1452,7 +1452,7 @@
       ]
     },
     {
-      "name": "D2CLIENT_GetTradeAcceptedFlags",
+      "name": "GetTradeAcceptedFlags",
       "address": "004b90f0",
       "lines": [
         {
@@ -1462,12 +1462,12 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "D2CLIENT_GetTradeAcceptedFlags"
+        "GetTradeAcceptedFlags"
       ],
       "dh": "f7395268"
     },
     {
-      "name": "D2CLIENT_GetTradePlayerGoldAmount",
+      "name": "GetTradePlayerGoldAmount",
       "address": "004b9100",
       "lines": [
         {
@@ -1477,12 +1477,12 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "D2CLIENT_GetTradePlayerGoldAmount"
+        "GetTradePlayerGoldAmount"
       ],
       "dh": "9e64532e"
     },
     {
-      "name": "TRADE_SendGoldToPartner",
+      "name": "TradeSendGoldToPartner",
       "address": "004b9110",
       "lines": [
         {
@@ -1492,10 +1492,10 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "TRADE_SendGoldToPartner",
-        "GetPlayerUnit_UI",
+        "TradeSendGoldToPartner",
+        "GetPlayerUnitUI",
         "StatsGetCurrentStat",
-        "NET_D2GS_CLIENT_Send_SHORT_SHORT_SHORT"
+        "D2GSSendShortShortShort"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1512,7 +1512,7 @@
       ]
     },
     {
-      "name": "TRADE_IsTradeThrottled",
+      "name": "TradeIsTradeThrottled",
       "address": "004b9180",
       "lines": [
         {
@@ -1522,19 +1522,19 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "TRADE_IsTradeThrottled",
+        "TradeIsTradeThrottled",
         "GetTickCount",
         "ResetShopState",
         "CloseTradeWindow",
-        "NET_D2GS_CLIENT_Send_0x69",
-        "D2CLIENT_SetExitVar1",
-        "D2CLIENT_SetExitVar2",
-        "D2CLIENT_SetExitVar3ToTrue"
+        "SendLeaveGame",
+        "SetExitVar1",
+        "SetExitVar2",
+        "SetExitVar3ToTrue"
       ],
       "dh": "a322d9ac"
     },
     {
-      "name": "SHOP_CleanupAssets",
+      "name": "ShopFreeAssets",
       "address": "004b91f0",
       "lines": [
         {
@@ -1544,13 +1544,13 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "SHOP_CleanupAssets",
+        "ShopFreeAssets",
         "CloseTradeWindow"
       ],
       "dh": "cc1fd369"
     },
     {
-      "name": "NET_D2GS_CLIENT_Handle0x50_QuestSpecial",
+      "name": "SCmdQuestSpecial",
       "address": "004b9210",
       "lines": [
         {
@@ -1560,15 +1560,15 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "NET_D2GS_CLIENT_Handle0x50_QuestSpecial",
+        "SCmdQuestSpecial",
         "HandleSpecialPacket",
         "SetSelectedMercIndex",
         "SetTransactionMode",
         "HandleScrollLinePacket",
-        "NET_D2GS_CLIENT_Send_0x69",
-        "D2CLIENT_SetExitVar1",
-        "D2CLIENT_SetExitVar2",
-        "D2CLIENT_SetExitVar3ToTrue",
+        "SendLeaveGame",
+        "SetExitVar1",
+        "SetExitVar2",
+        "SetExitVar3ToTrue",
         "SetZooSpawnFlag"
       ],
       "usedTypes": [
@@ -1583,7 +1583,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_CLIENT_Incoming0x5E_QUESTPICKS",
+      "name": "SCmdQuestPickS",
       "address": "004b92b0",
       "lines": [
         {
@@ -1593,7 +1593,7 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "NET_D2GS_CLIENT_Incoming0x5E_QUESTPICKS"
+        "SCmdQuestPickS"
       ],
       "usedTypes": [
         "uint8_t"
@@ -1607,7 +1607,7 @@
       ]
     },
     {
-      "name": "Unreferenced_004b92d0",
+      "name": "HasReceivedQuestAvailability",
       "address": "004b92d0",
       "lines": [
         {
@@ -1617,7 +1617,7 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "Unreferenced_004b92d0"
+        "HasReceivedQuestAvailability"
       ],
       "dh": "b4891cba",
       "paramStorage": [
@@ -1660,7 +1660,7 @@
       ]
     },
     {
-      "name": "thunk_ExitGamePlayCutScene",
+      "name": "ExitGamePlayCutSceneThunk",
       "address": "004b9320",
       "lines": [
         {
@@ -1670,7 +1670,7 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "thunk_ExitGamePlayCutScene",
+        "ExitGamePlayCutSceneThunk",
         "ExitGamePlayCutScene"
       ],
       "usedTypes": [
@@ -1685,7 +1685,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_CLIENT_Incoming0x89_QUESTEVENTTRIGGER",
+      "name": "SCmdQuestEventTrigger",
       "address": "004b9330",
       "lines": [
         {
@@ -1695,8 +1695,8 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "NET_D2GS_CLIENT_Incoming0x89_QUESTEVENTTRIGGER",
-        "HandleIncoming0x89"
+        "SCmdQuestEventTrigger",
+        "DispatchQuestEvent"
       ],
       "dh": "17cccfb1",
       "paramStorage": [
@@ -1718,7 +1718,7 @@
       "namespace": "D2Client"
     },
     {
-      "name": "TEXT_EmptyCallback",
+      "name": "TextEmptyCallback",
       "address": "004bf9b0",
       "lines": [
         {
@@ -1728,12 +1728,12 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "TEXT_EmptyCallback"
+        "TextEmptyCallback"
       ],
       "dh": "abcbf27c"
     },
     {
-      "name": "TEXT_InitializeTextSystem",
+      "name": "TextInitTextSystem",
       "address": "004bf9d0",
       "lines": [
         {
@@ -1743,7 +1743,7 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "TEXT_InitializeTextSystem",
+        "TextInitTextSystem",
         "ArchiveLoadOverlayImageUsedInGame"
       ],
       "usedTypes": [
@@ -1752,7 +1752,7 @@
       "dh": "cbc16874"
     },
     {
-      "name": "TEXT_SetUnknownFlag",
+      "name": "TextSetUnknownFlag",
       "address": "004bfa30",
       "lines": [
         {
@@ -1762,7 +1762,7 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "TEXT_SetUnknownFlag",
+        "TextSetUnknownFlag",
         "TextTooltipSetAttributes",
         "CalcBeltSlotIndex",
         "HandleInventoryMouseMove"
@@ -1779,7 +1779,7 @@
       ]
     },
     {
-      "name": "TEXT_EmptyCallback_Unref_004c2530",
+      "name": "TextEmptyCallback2",
       "address": "004c2530",
       "lines": [
         {
@@ -1789,12 +1789,12 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "TEXT_EmptyCallback_Unref_004c2530"
+        "TextEmptyCallback2"
       ],
       "dh": "b88e89b3"
     },
     {
-      "name": "SOUND_ClearGlobalState",
+      "name": "SoundClearGlobalState",
       "address": "004ca280",
       "lines": [
         {
@@ -1804,13 +1804,13 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "SOUND_ClearGlobalState",
+        "SoundClearGlobalState",
         "memset"
       ],
       "dh": "ecd46aaa"
     },
     {
-      "name": "DRAW_WORLD_SetWarpFadeTimer",
+      "name": "DrawWorldSetWarpFadeTimer",
       "address": "004dbfe0",
       "lines": [
         {
@@ -1820,13 +1820,13 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "DRAW_WORLD_SetWarpFadeTimer",
+        "DrawWorldSetWarpFadeTimer",
         "GetTickCount"
       ],
       "dh": "f3f6b941"
     },
     {
-      "name": "dSceneTransitionDraw",
+      "name": "DSceneTransitionDraw",
       "address": "004dc000",
       "lines": [
         {
@@ -1836,7 +1836,7 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "dSceneTransitionDraw",
+        "DSceneTransitionDraw",
         "GetTickCount",
         "DrawGetTypeOfBorder",
         "DrawSolidRectAlpha"
@@ -1848,7 +1848,7 @@
       "dh": "6ba327db"
     },
     {
-      "name": "DRAW_WORLD_ClearWarpFadeTimer",
+      "name": "DrawWorldClearWarpFadeTimer",
       "address": "004dc0a0",
       "lines": [
         {
@@ -1858,12 +1858,12 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "DRAW_WORLD_ClearWarpFadeTimer"
+        "DrawWorldClearWarpFadeTimer"
       ],
       "dh": "5714f90f"
     },
     {
-      "name": "CUNITEVENT_DispatchCallbacks",
+      "name": "CUnitEventDispatchCallbacks",
       "address": "004dc210",
       "lines": [
         {
@@ -1873,7 +1873,7 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "CUNITEVENT_DispatchCallbacks"
+        "CUnitEventDispatchCallbacks"
       ],
       "usedTypes": [
         "D2CUnitEventStrc",
@@ -1901,7 +1901,7 @@
       ]
     },
     {
-      "name": "UI_GetDialogLineCount",
+      "name": "UIGetDialogLineCount",
       "address": "004e0650",
       "lines": [
         {
@@ -1911,7 +1911,7 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "UI_GetDialogLineCount"
+        "UIGetDialogLineCount"
       ],
       "usedTypes": [
         "int16_t",
@@ -1927,7 +1927,7 @@
       ]
     },
     {
-      "name": "WARDEN_DecryptBuffer",
+      "name": "WardenDecryptBuffer",
       "address": "004e0700",
       "lines": [
         {
@@ -1937,7 +1937,7 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "WARDEN_DecryptBuffer"
+        "WardenDecryptBuffer"
       ],
       "usedTypes": [
         "D2WardenModuleStrc",
@@ -1958,7 +1958,7 @@
       ]
     },
     {
-      "name": "WARDEN_DecryptModule",
+      "name": "WardenDecryptModule",
       "address": "004e0730",
       "lines": [
         {
@@ -1968,9 +1968,9 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "WARDEN_DecryptModule",
+        "WardenDecryptModule",
         "memcpy",
-        "WARDEN_FreeModuleLibraries"
+        "FreeModuleLibraries"
       ],
       "usedTypes": [
         "EH3_EXCEPTION_REGISTRATION",
@@ -2000,7 +2000,7 @@
       ]
     },
     {
-      "name": "WARDEN_RC4Init",
+      "name": "WardenRC4Init",
       "address": "004e09b0",
       "lines": [
         {
@@ -2010,7 +2010,7 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "WARDEN_RC4Init"
+        "WardenRC4Init"
       ],
       "usedTypes": [
         "D2RC4StateStrc",
@@ -2034,7 +2034,7 @@
       ]
     },
     {
-      "name": "SKILLSSOR_StatExpireCallback_ClearState",
+      "name": "SkillsSorStatExpireCallbackClearState",
       "address": "004e3050",
       "lines": [
         {
@@ -2044,7 +2044,7 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "SKILLSSOR_StatExpireCallback_ClearState",
+        "SkillsSorStatExpireCallbackClearState",
         "SetState"
       ],
       "usedTypes": [
@@ -2069,7 +2069,7 @@
       ]
     },
     {
-      "name": "SKILLSASS_StatExpireCallback_ClearState",
+      "name": "SkillsAssStatExpireCallbackClearState",
       "address": "004f2440",
       "lines": [
         {
@@ -2079,7 +2079,7 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "SKILLSASS_StatExpireCallback_ClearState",
+        "SkillsAssStatExpireCallbackClearState",
         "SetState"
       ],
       "usedTypes": [

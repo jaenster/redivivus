@@ -161,7 +161,7 @@
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
         "sApplyPassiveFireMasteryDamage",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "StatsGetCurrentStat",
         "D2ApplyPercent"
       ],
@@ -198,7 +198,7 @@
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
         "sApplyPassiveLightningMasteryDamage",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "StatsGetCurrentStat",
         "D2ApplyPercent"
       ],
@@ -285,7 +285,7 @@
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
         "GetAuraBonusDamage",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "StatsGetState",
         "GetStatsByState",
         "GetBaseStatValue",
@@ -3757,7 +3757,7 @@
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
         "DrawSkillDmgFist",
-        "CLIENT_CheckExpansion",
+        "CheckExpansion",
         "sCalcSkillElemDamage",
         "StatsGetCurrentStat",
         "GetConcentrationDamageBonus",
@@ -4120,7 +4120,7 @@
         "sDescLineDAppendDuration",
         "GetDificulity",
         "memset",
-        "GAMEDATA_GetLadderOrGameType",
+        "GetLadderOrGameType",
         "CalcLevelScaledStats",
         "sFormatSignedValue"
       ],
@@ -4863,7 +4863,7 @@
         "sDescLineSkillElemCalc",
         "memset",
         "GetDificulity",
-        "GAMEDATA_GetLadderOrGameType",
+        "GetLadderOrGameType",
         "CalcLevelScaledStats",
         "D2GetSkillCalc",
         "_alldiv",
@@ -4918,7 +4918,7 @@
         "DescLineFormatMonster",
         "GetDificulity",
         "memset",
-        "GAMEDATA_GetLadderOrGameType",
+        "GetLadderOrGameType",
         "CalcLevelScaledStats",
         "sGetDamageTypeLocale",
         "toUnicode",
@@ -5004,7 +5004,7 @@
         "DescLineSkillSynergies",
         "memset",
         "GetDificulity",
-        "GAMEDATA_GetLadderOrGameType",
+        "GetLadderOrGameType",
         "CalcLevelScaledStats",
         "D2GetSkillCalc",
         "_alldiv",
@@ -5145,7 +5145,7 @@
         "strcpy",
         "TranslateWideCharacterLookup",
         "DrawTextCentered",
-        "PLRSKILLS_CanUseSkillCheck",
+        "CanUseSkillCheck",
         "CONTAINER_InitializeBuffer",
         "sprintf",
         "AppendColorCodeToString",
@@ -5410,7 +5410,7 @@
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
         "sDescLineDamageMinMax",
-        "CLIENT_CheckExpansion",
+        "CheckExpansion",
         "sCalcSkillElemDamage",
         "sFormatDamageMinMax",
         "sDescLineBSignedFormat",

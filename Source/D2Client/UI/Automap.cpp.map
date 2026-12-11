@@ -1149,7 +1149,7 @@
       "namespace": "D2Client::UI::Automap",
       "calledFunctions": [
         "AutoMapUpdate",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "GetScreenX",
         "GetScreenY",
         "GetCurrentRoom",
@@ -1283,7 +1283,7 @@
         "DrawGetTypeOfBorder",
         "memset",
         "GetFade",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "IsNotInMercPurchaseMode",
         "DrawSprite6"
       ],
@@ -1343,14 +1343,14 @@
       "namespace": "D2Client::UI::Automap",
       "calledFunctions": [
         "sGetUnitColor",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "GetPlayerUnitPartyId",
         "GetOwnerGUID",
         "MonStatsGetFlagsByBitOffset",
         "GetStateTransformGfx",
         "CheckUnitHasStateFlagIndex",
-        "MISSILE_GetOwnerUnit",
-        "ROSTER_GetPetOwnershipRelation",
+        "MissileGetOwnerUnit",
+        "GetPetOwnershipRelation",
         "CheckFlags",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom"
@@ -1390,8 +1390,8 @@
       "namespace": "D2Client::UI::Automap",
       "calledFunctions": [
         "DrawGamePassword",
-        "CLIENTMODE_GetGamePasswordPart1",
-        "CLIENTMODE_GetGamePasswordPart3",
+        "GetGamePasswordPart1",
+        "GetGamePasswordPart3",
         "sprintf",
         "toUnicode",
         "GetLocaleString",
@@ -1399,7 +1399,7 @@
         "toUnicode",
         "DrawText0",
         "D2WinFontDrawText",
-        "CLIENTMODE_GetGamePasswordPart2"
+        "GetGamePasswordPart2"
       ],
       "usedTypes": [
         "WCHAR",
@@ -1544,7 +1544,7 @@
       "namespace": "D2Client::UI::Automap",
       "calledFunctions": [
         "FreeDC6Sprites",
-        "DC6_FreeAndDelete"
+        "DC6FreeAndDelete"
       ],
       "dh": "86e841d8"
     },
@@ -1561,9 +1561,9 @@
       "calledFunctions": [
         "LoadDC6Sprites",
         "memset",
-        "DC6_FreeAndDelete",
+        "DC6FreeAndDelete",
         "sprintf",
-        "IMAGE_LoadDC6Ex",
+        "ImageLoadDC6Ex",
         "ImageGetFramesCount",
         "D2CheckExpansionGame"
       ],
@@ -1607,7 +1607,7 @@
         "Free",
         "SaveCurrentLayer",
         "FreeCurrentLayerCells",
-        "DC6_FreeAndDelete",
+        "DC6FreeAndDelete",
         "FreeClientMemory"
       ],
       "usedTypes": [
@@ -1769,7 +1769,7 @@
         "GetScreenX",
         "GetScreenY",
         "sDrawXMarker",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "GetPlayerData",
         "sDrawTextCentered",
         "SetAndReturnLastFont",
@@ -1780,7 +1780,7 @@
         "GetName",
         "GetStateTransformGfx",
         "CheckUnitHasStateFlagIndex",
-        "MISSILE_GetOwnerUnit",
+        "MissileGetOwnerUnit",
         "GetPlayerUnitPartyId"
       ],
       "usedTypes": [
@@ -1814,7 +1814,7 @@
       "namespace": "D2Client::UI::Automap",
       "calledFunctions": [
         "sDrawPartyMember",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
         "GetRosterArea",
@@ -1854,13 +1854,13 @@
       "calledFunctions": [
         "DrawPlayersAndParty",
         "GetNextRosterPlayer",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "UnitGetRoom",
         "DrlgRoomGetAdjacentRoomsList",
         "sDrawUnitMarker",
         "GetRosterPartyId",
         "GetRosterGUID",
-        "UNITS_FindClientSideUnit",
+        "UnitGetFromId",
         "sDrawPartyMember"
       ],
       "usedTypes": [
@@ -1886,19 +1886,19 @@
       "namespace": "D2Client::UI::Automap",
       "calledFunctions": [
         "Draw",
-        "GetPlayerUnit_Net",
+        "UnitGetControlUnit",
         "UnitGetRoom",
         "InitPosition",
         "DrawMap",
         "DrawPlayersAndParty",
-        "CLIENT_GetD2GSGameType",
+        "GetD2GSGameType",
         "SetAndReturnLastFont",
         "DrawGamePassword",
         "DrawLevelName",
         "DrawVersion",
         "DrawDifficulty",
         "DrawServerIP",
-        "CLIENT_CheckExpansion",
+        "CheckExpansion",
         "DrawExpansionTag"
       ],
       "usedTypes": [

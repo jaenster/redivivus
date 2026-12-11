@@ -33,7 +33,7 @@
       ]
     },
     {
-      "name": "CUNITEVENT_Alloc",
+      "name": "Alloc",
       "address": "004dc110",
       "lines": [
         {
@@ -43,7 +43,7 @@
       ],
       "namespace": "D2Client::UNIT::CUnitEvent",
       "calledFunctions": [
-        "CUNITEVENT_Alloc",
+        "Alloc",
         "AllocServerMemory"
       ],
       "usedTypes": [
@@ -84,7 +84,7 @@
       ]
     },
     {
-      "name": "CUNITEVENT_RemoveByTypeAndState",
+      "name": "RemoveByTypeAndState",
       "address": "004dc190",
       "lines": [
         {
@@ -94,7 +94,7 @@
       ],
       "namespace": "D2Client::UNIT::CUnitEvent",
       "calledFunctions": [
-        "CUNITEVENT_RemoveByTypeAndState",
+        "RemoveByTypeAndState",
         "GetMemPool",
         "FreeServerMemory"
       ],

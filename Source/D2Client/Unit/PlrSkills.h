@@ -27,66 +27,66 @@ namespace D2Client::UNIT::PlrSkills {
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
 // @sourcefile .\UNIT\PlrSkills.cpp
-void __fastcall PLRSKILLS_CheckSkillWhipAndLeap(struct D2UnitStrc * pUnit, uint32_t nGamma);
-void __fastcall PLRSKILLS_DrawChargeTrailIfPrimary(struct D2UnitStrc * pUnit, uint32_t nGamma);
+void __fastcall CheckSkillWhipAndLeap(struct D2UnitStrc * pUnit, uint32_t nGamma);
+void __fastcall DrawChargeTrailIfPrimary(struct D2UnitStrc * pUnit, uint32_t nGamma);
 // @sourcefile .\UNIT\PlrSkills.cpp
-void __fastcall PLRSKILLS_DrawSkillTrail_Secondary(struct D2UnitStrc * pUnit, uint32_t nGamma);
-void __fastcall PLRSKILLS_DrawChargeTrailIfSecondary(struct D2UnitStrc * pUnit, uint32_t nGamma);
-void __fastcall PLRSKILLS_StateSetFn01_ProgressiveCharge(struct D2UnitStrc * pUnit, eD2States eState);
-void __fastcall PLRSKILLS_StateRemFn01_ProgressiveCharge(struct D2UnitStrc * pUnit, eD2States eState);
-void __fastcall PLRSKILLS_StateSetFn02_CloakOfShadows(struct D2UnitStrc * pUnit, eD2States eState);
+void __fastcall DrawSkillTrailSecondary(struct D2UnitStrc * pUnit, uint32_t nGamma);
+void __fastcall DrawChargeTrailIfSecondary(struct D2UnitStrc * pUnit, uint32_t nGamma);
+void __fastcall SetFuncProgressiveCharge(struct D2UnitStrc * pUnit, eD2States eState);
+void __fastcall RemFuncProgressiveCharge(struct D2UnitStrc * pUnit, eD2States eState);
+void __fastcall SetFuncCloakOfShadows(struct D2UnitStrc * pUnit, eD2States eState);
 // @sourcefile .\UNIT\PlrSkills.cpp
-void __fastcall PLRSKILLS_StateSetFn03_Blaze(struct D2UnitStrc * pUnit, eD2States eState);
-void __fastcall PLRSKILLS_StateSetFn04_SourceUnit(struct D2UnitStrc * pUnit, eD2States eState);
-void __fastcall PLRSKILLS_StateRemFn02_SourceUnit(struct D2UnitStrc * pUnit, eD2States eState);
-void __fastcall PLRSKILLS_StateSetFn05_ChangeClass(struct D2UnitStrc * pUnit, eD2States eState);
-// State removal callback (index 03) invoked when a buff/state expires on a unit. Reads the castoverlay and all four overlay IDs from the D2StatesTxt entry for eState, then calls STATES_RemoveOverlayById three times each for castoverlay, overlay[0], overlay[1] (triple removal, likely for multi-layer overlays), and once each for overlay[2] and overlay[3]. Skips any overlay with a negative (invalid) ID.
-void __fastcall PLRSKILLS_StateRemFn03_BoneArmor(struct D2UnitStrc * pUnit, eD2States eState);
-// Bone Armor state update callback. Computes a 3-tier armor tier from current vs. max bone armor values (UNITSTAT_bonearmor/bonearmormax), stores the new tier in shortparam1, then adds or removes tier-keyed overlays via GFX_AddOverlayToUnit / STATES_RemoveOverlayById. Called each tick while Bone Armor state is active.
-void __fastcall PLRSKILLS_StateSetFn06_BoneArmor(struct D2UnitStrc * pUnit, eD2States eState);
-// State-removal overlay cleanup: reads overlay[0..2] from the states.txt row for eState and removes each valid overlay (and overlay+1) from pUnit via STATES_RemoveOverlayById. Called as part of the state removal pipeline (RemFunc slot 5).
-void __fastcall PLRSKILLS_StateRemFn05_CycloneArmor(struct D2UnitStrc * pUnit, eD2States eState);
-// State set-callback for Bone Armor (and similar tiered-overlay states). Reads current bonearmor and bonearmormax stats from the state's stat list to compute a tier (1–3) based on remaining fraction. Compares to the previously stored tier (shortparam1). If tier increased, calls States_RemFunc05 then adds the appropriate overlay+lightning-overlay pairs via GFX_AddOverlayToUnit. If tier decreased, removes the no-longer-applicable overlays via STATES_RemoveOverlayById. Up to three overlay slots (pDVar1->overlay[0..2]) are supported.
-void __fastcall PLRSKILLS_StateSetFn08_CycloneArmor(struct D2UnitStrc * pUnit, eD2States eState);
-void __fastcall PLRSKILLS_StateSetFn07_Hurricane(struct D2UnitStrc * pUnit, eD2States eState);
-void __fastcall PLRSKILLS_StateRemFn04_Hurricane(struct D2UnitStrc * pUnit, eD2States eState);
-void __fastcall PLRSKILLS_StateSetFn09_ShrineSkill(struct D2UnitStrc * pUnit, eD2States eState);
-void __fastcall PLRSKILLS_StateRemFn06_ShrineSkill(struct D2UnitStrc * pUnit, eD2States eState);
-void __fastcall PLRSKILLS_StateSetFn10_Redeemed(struct D2UnitStrc * pUnit, eD2States eState);
+void __fastcall SetFuncBlaze(struct D2UnitStrc * pUnit, eD2States eState);
+void __fastcall SetFuncSourceUnit(struct D2UnitStrc * pUnit, eD2States eState);
+void __fastcall RemFuncSourceUnit(struct D2UnitStrc * pUnit, eD2States eState);
+void __fastcall SetFuncChangeClass(struct D2UnitStrc * pUnit, eD2States eState);
+// State removal callback (index 03) invoked when a buff/state expires on a unit. Reads the castoverlay and all four overlay IDs from the D2StatesTxt entry for eState, then calls sStatesRemoveOverlayById three times each for castoverlay, overlay[0], overlay[1] (triple removal, likely for multi-layer overlays), and once each for overlay[2] and overlay[3]. Skips any overlay with a negative (invalid) ID.
+void __fastcall RemFuncBoneArmor(struct D2UnitStrc * pUnit, eD2States eState);
+// Bone Armor state update callback. Computes a 3-tier armor tier from current vs. max bone armor values (UNITSTAT_bonearmor/bonearmormax), stores the new tier in shortparam1, then adds or removes tier-keyed overlays via AddOverlayToUnit / sStatesRemoveOverlayById. Called each tick while Bone Armor state is active.
+void __fastcall SetFuncBoneArmor(struct D2UnitStrc * pUnit, eD2States eState);
+// State-removal overlay cleanup: reads overlay[0..2] from the states.txt row for eState and removes each valid overlay (and overlay+1) from pUnit via sStatesRemoveOverlayById. Called as part of the state removal pipeline (RemFunc slot 5).
+void __fastcall RemFuncCycloneArmor(struct D2UnitStrc * pUnit, eD2States eState);
+// State set-callback for Bone Armor (and similar tiered-overlay states). Reads current bonearmor and bonearmormax stats from the state's stat list to compute a tier (1–3) based on remaining fraction. Compares to the previously stored tier (shortparam1). If tier increased, calls States_RemFunc05 then adds the appropriate overlay+lightning-overlay pairs via AddOverlayToUnit. If tier decreased, removes the no-longer-applicable overlays via sStatesRemoveOverlayById. Up to three overlay slots (pDVar1->overlay[0..2]) are supported.
+void __fastcall SetFuncCycloneArmor(struct D2UnitStrc * pUnit, eD2States eState);
+void __fastcall SetFuncHurricane(struct D2UnitStrc * pUnit, eD2States eState);
+void __fastcall RemFuncHurricane(struct D2UnitStrc * pUnit, eD2States eState);
+void __fastcall SetFuncShrineSkill(struct D2UnitStrc * pUnit, eD2States eState);
+void __fastcall RemFuncShrineSkill(struct D2UnitStrc * pUnit, eD2States eState);
+void __fastcall SetFuncRedeemed(struct D2UnitStrc * pUnit, eD2States eState);
 // @sourcefile .\UNIT\PlrSkills.cpp
-void __fastcall PLRSKILLS_StateRemFn07_Uninterruptable(struct D2UnitStrc * pUnit, eD2States eState);
-void __fastcall PLRSKILLS_StateSetFn11_VineBeast(struct D2UnitStrc * pUnit, eD2States eState);
-void __fastcall PLRSKILLS_StateSetFn12_Invis(struct D2UnitStrc * pUnit, eD2States eState);
-void __fastcall PLRSKILLS_StateRemFn08_Invis(struct D2UnitStrc * pUnit, eD2States eState);
-void __fastcall PLRSKILLS_StateSetFn13_Attached(struct D2UnitStrc * pUnit, eD2States eState);
-void __fastcall PLRSKILLS_StateRemFn09_Attached(struct D2UnitStrc * pUnit, eD2States eState);
-void __fastcall PLRSKILLS_StateRemFn10_Pregnant(struct D2UnitStrc * pUnit);
-void __fastcall PLRSKILLS_StateSetFn14_Shapeshift(struct D2UnitStrc * pUnit, eD2States eState);
-void __fastcall PLRSKILLS_StateSetFn15_Revive(struct D2UnitStrc * pUnit, eD2States eState);
+void __fastcall RemFuncUninterruptable(struct D2UnitStrc * pUnit, eD2States eState);
+void __fastcall SetFuncVineBeast(struct D2UnitStrc * pUnit, eD2States eState);
+void __fastcall SetFuncInvis(struct D2UnitStrc * pUnit, eD2States eState);
+void __fastcall RemFuncInvis(struct D2UnitStrc * pUnit, eD2States eState);
+void __fastcall SetFuncAttached(struct D2UnitStrc * pUnit, eD2States eState);
+void __fastcall RemFuncAttached(struct D2UnitStrc * pUnit, eD2States eState);
+void __fastcall RemFuncPregnant(struct D2UnitStrc * pUnit);
+void __fastcall SetFuncShapeshift(struct D2UnitStrc * pUnit, eD2States eState);
+void __fastcall SetFuncRevive(struct D2UnitStrc * pUnit, eD2States eState);
 // State overlay update function for Frenzy (state func 16). Reads the Frenzy stack count (UNITSTAT_skill_frenzy) and calculates the maximum overlay count from the skill's calc[1] expression. Iterates overlay ranges from pTxtStates->overlay[0..1] and overlay[2..3], adding the correct overlay for the current stack tier and removing all others, so the visual effect steps proportionally with Frenzy stacks.
-void __fastcall PLRSKILLS_StateSetFn16_StackOverlay(struct D2UnitStrc * pUnit, eD2States eState);
-void __fastcall PLRSKILLS_StateRemFn11_StackOverlay(struct D2UnitStrc * pUnit, eD2States eState);
-void __fastcall PLRSKILLS_StateSetFn17_RestInPeace(struct D2UnitStrc * pUnit, eD2States eState);
-void __fastcall PLRSKILLS_StateSetFn18_CorpseExp(struct D2UnitStrc * pUnit, eD2States eState);
-void __fastcall PLRSKILLS_StateSetFn19RemFn12_SkillDelay(struct D2UnitStrc * pUnit, eD2States eState);
+void __fastcall SetFuncStackOverlay(struct D2UnitStrc * pUnit, eD2States eState);
+void __fastcall RemFuncStackOverlay(struct D2UnitStrc * pUnit, eD2States eState);
+void __fastcall SetFuncRestInPeace(struct D2UnitStrc * pUnit, eD2States eState);
+void __fastcall SetFuncCorpseExp(struct D2UnitStrc * pUnit, eD2States eState);
+void __fastcall SetAndRemFuncSkillDelay(struct D2UnitStrc * pUnit, eD2States eState);
 // Scans all active states on pUnit to find the highest-priority one with a non-zero colorshift overlay, then applies its color palette index to pUnit->uSideData.pClientSide.nPaletteIndex (skipping colorshift 'h' in windowed mode for the local player). If pUnit is the local player and has a light map, also calls SetRGB from the winning state's light_r/g/b fields. Resets palette to 0 and light to full white (0xFF,0xFF,0xFF) if no qualifying state is found.
-void __stdcall STATES_UpdateColorShiftAndLight(struct D2UnitStrc * pUnit);
-// Attaches visual overlay effects to a unit when a state is applied. Reads the States.txt row for eState, resolves cast/overlay/overlay2 IDs (randomly selecting from 1-of-N groups via the unit seed), and calls GFX_AddOverlayToUnit with the appropriate mode (3=normal, 4=cast, 8/9=linked-state). Skips if nooverlays is set or eState is out of range. For linked states, temporarily sets/clears the state flag to determine whether the cast overlay should be suppressed by a hide-state.
-void __fastcall STATES_AddStateOverlays(struct D2UnitStrc * pUnit, eD2States eState);
+void __stdcall StatesUpdateColorShiftAndLight(struct D2UnitStrc * pUnit);
+// Attaches visual overlay effects to a unit when a state is applied. Reads the States.txt row for eState, resolves cast/overlay/overlay2 IDs (randomly selecting from 1-of-N groups via the unit seed), and calls AddOverlayToUnit with the appropriate mode (3=normal, 4=cast, 8/9=linked-state). Skips if nooverlays is set or eState is out of range. For linked states, temporarily sets/clears the state flag to determine whether the cast overlay should be suppressed by a hide-state.
+void __fastcall StatesAddStateOverlays(struct D2UnitStrc * pUnit, eD2States eState);
 // Applies eState to pUnit: validates bounds, skips dead units if notondead is set, plays onsound, clears/reuses existing stat-list if noclear=0, sets the state bit, updates color-shift/light, adds overlays, and if the unit is active with a light-state sets NODRAW+DRAWSHADOW flags. If transform!=0, resets gfx/anim mode.
-void __fastcall STATES_SetStateOnUnit(struct D2UnitStrc * pUnit, eD2States eState);
+void __fastcall StatesSetStateOnUnit(struct D2UnitStrc * pUnit, eD2States eState);
 // Removes eState from pUnit: if a matching stat-list exists, removes and recalculates stats then frees it, plays offsound, clears the state bit, updates color-shift, adds the removerlay overlay (random 1-of-N selection), removes overlay[0..1], and if transform!=0 resets gfx/anim mode. Calls UpdateAnimSpeed at the end.
 // @sourcefile .\UNIT\PlrSkills.cpp
-void __fastcall PLRSKILLS_RemoveStateFromUnit(struct D2UnitStrc * pUnit, eD2States eState);
+void __fastcall RemoveStateFromUnit(struct D2UnitStrc * pUnit, eD2States eState);
 // @sourcefile .\UNIT\PlrSkills.cpp
-struct D2StatListExStrc * __fastcall NET_D2GS_CLIENT_HandleAddSTatUnit(struct D2UnitStrc * pUnit, struct D2StatListExStrc * pStatList, eD2States eState, eD2UnitStat eUnitStat, eD2Skills eSkill, uint32_t nLayer);
+struct D2StatListExStrc * __fastcall D2GSHandleAddSTatUnit(struct D2UnitStrc * pUnit, struct D2StatListExStrc * pStatList, eD2States eState, eD2UnitStat eUnitStat, eD2Skills eSkill, uint32_t nLayer);
 // Invokes the state's setfunc dispatch table entry (STATESSETFUNC[]) and attaches a client state event handler with modifier skill/level stats. Guards: pUnit non-null, eState in bounds, notondead check vs unit type/mode.
-void __fastcall STATES_DispatchSetFunc(struct D2UnitStrc * pUnit, eD2States eState);
+void __fastcall StatesDispatchSetFunc(struct D2UnitStrc * pUnit, eD2States eState);
 // Dispatches the removal function for a state being stripped from pUnit. Looks up the state's remfunc index in D2StatesTxt, bounds-checks against STATESREMFUNC table (max 0x1e entries), calls the matching removal callback if non-null, then removes any unit-event of type 1 tied to the state if a matching stat-list exists. Validates pUnit non-null and eState in-range before any action.
-void __fastcall STATES_DispatchRemFunc(struct D2UnitStrc * pUnit, eD2States eState);
-int32_t __fastcall PLRSKILLS_CanUseSkillCheck(struct D2UnitStrc * pUnit, struct D2SkillStrc * pSkill);
-void __fastcall PLRSKILLS_GetParticleFromUnit_Thunk(struct D2UnitStrc * pUnit);
-void __fastcall PLRSKILLS_DrawUnitShadow_Thunk(struct D2UnitStrc * pUnit);
+void __fastcall StatesDispatchRemFunc(struct D2UnitStrc * pUnit, eD2States eState);
+int32_t __fastcall CanUseSkillCheck(struct D2UnitStrc * pUnit, struct D2SkillStrc * pSkill);
+void __fastcall GetParticleFromUnitThunk(struct D2UnitStrc * pUnit);
+void __fastcall DrawUnitShadowThunk(struct D2UnitStrc * pUnit);
 #endif // D2_MODULE_D2Client
 // 5 internal functions (defined in .cpp)
 

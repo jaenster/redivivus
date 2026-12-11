@@ -86,7 +86,7 @@ void __fastcall AdjustMemoryBudget(D2PoolManagerStrc * pMemory, int32_t bInitSpr
     dwCelCacheSize = dwAvailMemOverride * 10 / 100;
     dwCelCacheSize = min(max(dwCelCacheSize, 0x300000), 0x500000); // steer-ok: windef.h min/max macros
 
-    Sound::SoundHdr::SOUNDHDR_SetGlobal4(dwCelCacheSize);
+    Sound::SoundHdr::SetGlobal4(dwCelCacheSize);
     uint32_t nRemainingBytes;
     nRemainingBytes = dwAvailMemOverride - dwCelCacheSize;
     if (bInitSpriteCache) {
@@ -97,14 +97,14 @@ void __fastcall AdjustMemoryBudget(D2PoolManagerStrc * pMemory, int32_t bInitSpr
     nRemainingBytes -= 0x200000;
     dwCelCacheSize = min(max(nRemainingBytes / 3, 0x1800000), 0x4000000); // steer-ok: windef.h min/max macros
     D2CMP::SRC::SpriteCache::GfxInitCelDataCache(pMemory, dwCelCacheSize, 0x7d000, dwAvailMemOverride);
-    Engine::Gfx::GFX_InitCofSystem(0x200000);
+    Engine::Gfx::InitCofSystem(0x200000);
 }
 
 // 1.14d mac: 0005d2d3
 void __fastcall GfxShutdownSpriteCacheAndCofSystem(int32_t nMemoryPoolHandle) {
     D2CMP::SRC::SpriteCache::Init(nMemoryPoolHandle);
     D2CMP::SRC::SpriteCache::Shutdown(nMemoryPoolHandle);
-    Engine::Gfx::GFX_ShutdownCofSystem();
+    Engine::Gfx::ShutdownCofSystem();
 }
 
 // 1.14d mac: 0005d2fa

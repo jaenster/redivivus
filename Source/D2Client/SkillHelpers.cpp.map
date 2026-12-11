@@ -4,7 +4,7 @@
   "file": "Source/D2Client/SkillHelpers.cpp",
   "functions": [
     {
-      "name": "INV_SkipColorCodeSuffix",
+      "name": "InvSkipColorCodeSuffix",
       "address": "004834a0",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Client::_SkillHelpers",
       "calledFunctions": [
-        "INV_SkipColorCodeSuffix",
+        "InvSkipColorCodeSuffix",
         "strlen"
       ],
       "usedTypes": [
@@ -29,7 +29,7 @@
       ]
     },
     {
-      "name": "INV_SubstituteFormatToken",
+      "name": "InvSubstituteFormatToken",
       "address": "004834e0",
       "lines": [
         {
@@ -39,7 +39,7 @@
       ],
       "namespace": "D2Client::_SkillHelpers",
       "calledFunctions": [
-        "INV_SubstituteFormatToken",
+        "InvSubstituteFormatToken",
         "strlen",
         "toUnicode",
         "strcpy"

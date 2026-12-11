@@ -6003,7 +6003,7 @@ BOOL __stdcall ShowCinematicsMenu(D2ControlMsg * pControlMsg) {
     uint8_t byCineLevel;
     char szRegVersion[100];
     D2Sound::Src::D2SoundSmp::FreeSoundBuffer(0xb4);
-    D2Sound::Src::D2SoundFast::SOUND_StopMusic();
+    D2Sound::Src::D2SoundFast::StopMusic();
     D2Sound::Src::D2SoundSmp::SetGlobalVolume(0xff);
     Launcher::UIMenuMainMenuWithoutMenuButWithDiabloLogo();
     if (Storm::Source::SReg::SRegLoadString("Diablo II", "Aux Battle.net", 0, szRegVersion, 100)) {

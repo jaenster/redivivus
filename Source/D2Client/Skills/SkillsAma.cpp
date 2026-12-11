@@ -29,13 +29,13 @@
 namespace D2Client::SKILLS::SkillsAma {
 
 // 1.14d mac: 0008451d
-BOOL __fastcall Skills_CltStFunc_CheckThrowableAmmo(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    BOOL nCheckResult = Skills::SKILLS_CltCheckThrowableAmmo(pUnit);
+BOOL __fastcall CltStFuncCheckThrowableAmmo(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+    BOOL nCheckResult = Skills::CltCheckThrowableAmmo(pUnit);
     return (uint32_t)(nCheckResult != 0);
 }
 
 // 1.14d mac: 0008453b
-BOOL __fastcall Skills_CltStFunc_SetParam1Zero(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall CltStFuncSetParam1Zero(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillStrc* pSkill = D2Common::Units::GetCurrentSkill(pUnit);
     if (!pSkill) {
       return 0;
@@ -45,10 +45,10 @@ BOOL __fastcall Skills_CltStFunc_SetParam1Zero(D2UnitStrc * pUnit, eD2Skills eSk
     return 1;
 }
 
-// Client-side start function for Amazon throwable/guided skills. First verifies the player has throwable ammo. Then finds the best target: uses the confirmed target if one exists, otherwise calls SKILL_FindClosestTargetWithStats within aurarange. Clamps the final param (target count or spread) between calc[0] and calc[2] results, stores it in skill param1. Sets skill param2/param3 to the target's unit type and GUID (or 1/-1 for no target) and orients the player's path toward the target. Returns 0 if no ammo or skill txt is missing.
+// Client-side start function for Amazon throwable/guided skills. First verifies the player has throwable ammo. Then finds the best target: uses the confirmed target if one exists, otherwise calls FindClosestTargetWithStats within aurarange. Clamps the final param (target count or spread) between calc[0] and calc[2] results, stores it in skill param1. Sets skill param2/param3 to the target's unit type and GUID (or 1/-1 for no target) and orients the player's path toward the target. Returns 0 if no ammo or skill txt is missing.
 // 1.14d mac: 0008456e
-BOOL __fastcall Skills_CltStFunc_CheckAmmoFindClosestTarget(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    BOOL bHasAmmo = Skills::SKILLS_CltCheckThrowableAmmo(pUnit);
+BOOL __fastcall CltStFuncCheckAmmoFindClosestTarget(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+    BOOL bHasAmmo = Skills::CltCheckThrowableAmmo(pUnit);
     if (!bHasAmmo) {
       return 0;
     }
@@ -67,9 +67,9 @@ BOOL __fastcall Skills_CltStFunc_CheckAmmoFindClosestTarget(D2UnitStrc * pUnit, 
     D2UnitStrc* pConfirmedTarget = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
     int32_t pFoundTarget = 0;
     if (!pConfirmedTarget) {
-      pConfirmedTarget = Skills::SKILL_FindClosestTargetWithStats(pUnit, 0, 0, nAuraRange, 3, -1, (uint32_t*)&pFoundTarget);
+      pConfirmedTarget = Skills::FindClosestTargetWithStats(pUnit, 0, 0, nAuraRange, 3, -1, (uint32_t*)&pFoundTarget);
     } else {
-      pFoundTarget = Skills::SKILL_FindClosestTarget(pUnit, 0, 0, nAuraRange, 3);
+      pFoundTarget = Skills::FindClosestTarget(pUnit, 0, 0, nAuraRange, 3);
     }
 
     int32_t nMaxCount = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[2], eSkill, nSkillLvl);
@@ -98,9 +98,9 @@ BOOL __fastcall Skills_CltStFunc_CheckAmmoFindClosestTarget(D2UnitStrc * pUnit, 
 
 using ::D2Common::Units::GetTypeInline;
 using ::D2Common::Units::GetGUIDInline;
-// Client Start handler for Amazon melee skills. Finds the closest valid melee target within GetMeleeRangePlusFour: uses the confirmed target if available, otherwise SKILL_FindClosestTargetWithStats. Caps the travel distance to the skill's calc[0] value, sets SKILL param1 (distance), then writes the target's position into the path direction and stores the target type/GUID into SKILL param2/param3. Returns TRUE on success.
+// Client Start handler for Amazon melee skills. Finds the closest valid melee target within GetMeleeRangePlusFour: uses the confirmed target if available, otherwise FindClosestTargetWithStats. Caps the travel distance to the skill's calc[0] value, sets SKILL param1 (distance), then writes the target's position into the path direction and stores the target type/GUID into SKILL param2/param3. Returns TRUE on success.
 // 1.14d mac: 000847c8
-BOOL __fastcall Skills_CltStFunc_FindClosestMeleeTargetSetParams(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall CltStFuncFindClosestMeleeTargetSetParams(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     int nTargetX;
     D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
@@ -116,13 +116,13 @@ BOOL __fastcall Skills_CltStFunc_FindClosestMeleeTargetSetParams(D2UnitStrc * pU
     D2UnitStrc* pConfirmedTarget = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
     uint32_t pFoundTarget = 0;
     if (!pConfirmedTarget) {
-      pConfirmedTarget = Skills::SKILL_FindClosestTargetWithStats(pUnit, 0, 0, nMeleeRange, 0x20003, -1, &pFoundTarget);
+      pConfirmedTarget = Skills::FindClosestTargetWithStats(pUnit, 0, 0, nMeleeRange, 0x20003, -1, &pFoundTarget);
       if (!pConfirmedTarget) {
         D2Common::Skills::SetParam1(pSkill, 0);
         return 1;
       }
     } else {
-      pFoundTarget = Skills::SKILL_FindClosestTarget(pUnit, 0, 0, nMeleeRange, 0x20003);
+      pFoundTarget = Skills::FindClosestTarget(pUnit, 0, 0, nMeleeRange, 0x20003);
     }
 
     int32_t nCalcMaxRange = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[0], eSkill, nSkillLvl);
@@ -155,9 +155,9 @@ BOOL __fastcall Skills_CltStFunc_FindClosestMeleeTargetSetParams(D2UnitStrc * pU
     return 1;
 }
 
-// Client StFunc for Amazon melee skills (e.g. Jab, Impale). Validates skill bounds and retrieves current skill. Computes melee range, searches for a confirmed or nearest target via SKILL_FindClosestTargetWithStats. If no target, clears param1 and returns. Otherwise stores the skill calc[0] result in param1, steers the unit's path toward the target, and stores target eUnitType in param2 and GUID in param3 for use by the DoFunc.
+// Client StFunc for Amazon melee skills (e.g. Jab, Impale). Validates skill bounds and retrieves current skill. Computes melee range, searches for a confirmed or nearest target via FindClosestTargetWithStats. If no target, clears param1 and returns. Otherwise stores the skill calc[0] result in param1, steers the unit's path toward the target, and stores target eUnitType in param2 and GUID in param3 for use by the DoFunc.
 // 1.14d mac: 000849d7
-BOOL __fastcall Skills_CltStFunc_FindMeleeTargetSetCalcParam(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall CltStFuncFindMeleeTargetSetCalcParam(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     int nTargetX;
     D2SkillsTxt* pSkillTxt = nullptr;
     if ((int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
@@ -175,7 +175,7 @@ BOOL __fastcall Skills_CltStFunc_FindMeleeTargetSetCalcParam(D2UnitStrc * pUnit,
     int32_t nMeleeRange = Skills::GetMeleeRangePlusFour(pUnit);
     D2UnitStrc* pConfirmedTarget = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
     if (!pConfirmedTarget) {
-      pConfirmedTarget = Skills::SKILL_FindClosestTargetWithStats(pUnit, 0, 0, nMeleeRange, 0x20003, -1, nullptr);
+      pConfirmedTarget = Skills::FindClosestTargetWithStats(pUnit, 0, 0, nMeleeRange, 0x20003, -1, nullptr);
       if (!pConfirmedTarget) {
         D2Common::Skills::SetParam1(pSkill, 0);
         return 1;
@@ -208,7 +208,7 @@ BOOL __fastcall Skills_CltStFunc_FindMeleeTargetSetCalcParam(D2UnitStrc * pUnit,
 }
 
 // 1.14d mac: 00084bb2
-BOOL __fastcall Skills_CltDoFunc_Ama_PlayDoSound(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall CltDoFuncAmaPlayDoSound(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     if (pUnit->nActionFrame == 3) {
       D2SkillsTxt* pSkillTxt = nullptr;
       if ((int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
@@ -218,10 +218,10 @@ BOOL __fastcall Skills_CltDoFunc_Ama_PlayDoSound(D2UnitStrc * pUnit, eD2Skills e
         return 0;
       }
       if (UnitGetType(pUnit) == UNIT_PLAYER && pSkillTxt->dosounda > 0) {
-        Sound::SOUND_PlaySound((int)pSkillTxt->dosounda, pUnit, 0, 0, 0);
+        Sound::SoundPlaySound((int)pSkillTxt->dosounda, pUnit, 0, 0, 0);
       }
       if (UnitGetType(pUnit) == UNIT_MONSTER && pSkillTxt->dosoundb > 0) {
-        Sound::SOUND_PlaySound((int)pSkillTxt->dosoundb, pUnit, 0, 0, 0);
+        Sound::SoundPlaySound((int)pSkillTxt->dosoundb, pUnit, 0, 0, 0);
       }
     }
 
@@ -230,7 +230,7 @@ BOOL __fastcall Skills_CltDoFunc_Ama_PlayDoSound(D2UnitStrc * pUnit, eD2Skills e
 
 // Client-side do-function for the Amazon Multi Shot skill. Selects the missile type from cltmissilea/cltmissileb based on weapon class, computes the arrow count via calc[0], then fans out nArrowCount missiles in a line perpendicular to the target direction, spacing them by a scaled perpendicular unit vector. Sets UNITFLAG_SKSRVDOFUNC on the caster and returns TRUE on success.
 // 1.14d mac: 00084c7f
-BOOL __fastcall Skills_CltDoFunc_Ama_MultiShotArrows(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall CltDoFuncAmaMultiShotArrows(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillArgStrc sSkillArg;
     int nDirY;
     int nDirX;
@@ -259,8 +259,8 @@ BOOL __fastcall Skills_CltDoFunc_Ama_MultiShotArrows(D2UnitStrc * pUnit, eD2Skil
     if (bGotCoords) {
       nDirX = nTargetX - D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
       nDirY = nTargetY - D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-      Skills::SKILL_ScaleUpVelocityVector(&nDirX, &nDirY);
-      Skills::SKILL_ComputePerpendicularUnitVector(&nDirX, &nDirY);
+      Skills::ScaleUpVelocityVector(&nDirX, &nDirY);
+      Skills::CalcPerpendicularUnitVector(&nDirX, &nDirY);
       nTargetX -= nDirX * nArrowCount / 2;
       nTargetY -= nDirY * nArrowCount / 2;
       memset(&sSkillArg, 0, sizeof(sSkillArg));
@@ -278,7 +278,7 @@ BOOL __fastcall Skills_CltDoFunc_Ama_MultiShotArrows(D2UnitStrc * pUnit, eD2Skil
       do {
         sSkillArg.nUnitX = nTargetX;
         sSkillArg.nUnitY = nTargetY;
-        UNIT::Missile::MakeMissile(&sSkillArg);
+        UNIT::Missile::CreateMissile(&sSkillArg);
         nTargetX += nDirX;
         nTargetY += nDirY;
         nArrowCount--;
@@ -290,9 +290,9 @@ BOOL __fastcall Skills_CltDoFunc_Ama_MultiShotArrows(D2UnitStrc * pUnit, eD2Skil
     return 0;
 }
 
-// Client DoFunc for Amazon Guided Arrow. Sets UNITFLAG_SKSRVDOFUNC, resolves target coords via GetCoordinates, selects missile via SKILLSASS_GetCltMissileByAuraLevel. If target present uses flag 0x20, otherwise 0x420 (no-lock). Spawns missile via MakeMissile, sets TargetX to mode 1 (locked) or 2 (free-flight), and encodes the relative target offset into TargetY as a packed short pair for the homing system.
+// Client DoFunc for Amazon Guided Arrow. Sets UNITFLAG_SKSRVDOFUNC, resolves target coords via GetCoordinates, selects missile via GetCltMissileByAuraLevel. If target present uses flag 0x20, otherwise 0x420 (no-lock). Spawns missile via MakeMissile, sets TargetX to mode 1 (locked) or 2 (free-flight), and encodes the relative target offset into TargetY as a packed short pair for the homing system.
 // 1.14d mac: 00084ed1
-BOOL __fastcall Skills_CltDoFunc_Ama_GuidedArrow(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall CltDoFuncAmaGuidedArrow(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     int nTargetX;
     int nTargetY;
     D2SkillArgStrc sSkillArg;
@@ -307,7 +307,7 @@ BOOL __fastcall Skills_CltDoFunc_Ama_GuidedArrow(D2UnitStrc * pUnit, eD2Skills e
       return 0;
     }
 
-    eMissilesId eMissileId = SkillsAss::SKILLSASS_GetCltMissileByAuraLevel(pUnit, eSkill);
+    eMissilesId eMissileId = SkillsAss::GetCltMissileByAuraLevel(pUnit, eSkill);
     if ((int)eMissileId < 0 || (int)eMissileId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
       return 0;
     }
@@ -327,7 +327,7 @@ BOOL __fastcall Skills_CltDoFunc_Ama_GuidedArrow(D2UnitStrc * pUnit, eD2Skills e
       sSkillArg.nFlags = 0x420;
     }
 
-    D2UnitStrc* pMissile = UNIT::Missile::MakeMissile(&sSkillArg);
+    D2UnitStrc* pMissile = UNIT::Missile::CreateMissile(&sSkillArg);
     if (pMissile) {
       if (pTarget) {
         D2Common::Units::Missile::SetTargetX(pMissile, 1);
@@ -343,9 +343,9 @@ BOOL __fastcall Skills_CltDoFunc_Ama_GuidedArrow(D2UnitStrc * pUnit, eD2Skills e
     return 1;
 }
 
-// Client DoFunc for Amazon linear missile spray skills (e.g. Multiple Shot variant). Validates skill/missile indices, resolves the confirmed target position, evaluates calc[0] for missile count, then fires that many missiles in a line from caster toward target using SKILLSMON_SetMissilePathLinear. Returns TRUE if any missiles were launched.
+// Client DoFunc for Amazon linear missile spray skills (e.g. Multiple Shot variant). Validates skill/missile indices, resolves the confirmed target position, evaluates calc[0] for missile count, then fires that many missiles in a line from caster toward target using SetMissilePathLinear. Returns TRUE if any missiles were launched.
 // 1.14d mac: 00085088
-BOOL __fastcall Skills_CltDoFunc_Ama_LinearMissileSpray(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall CltDoFuncAmaLinearMissileSpray(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillArgStrc sSkillArg;
     D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
@@ -357,7 +357,7 @@ BOOL __fastcall Skills_CltDoFunc_Ama_LinearMissileSpray(D2UnitStrc * pUnit, eD2S
       return 0;
     }
 
-    eMissilesId eMissileId = SkillsAss::SKILLSASS_GetCltMissileByAuraLevel(pUnit, eSkill);
+    eMissilesId eMissileId = SkillsAss::GetCltMissileByAuraLevel(pUnit, eSkill);
     if ((int)eMissileId >= 0 && (int)eMissileId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
       int32_t nTargetX = D2Common::Units::GetXPosFromDynamicPathUnit(pConfirmedTarget);
       int32_t nTargetY = D2Common::Units::GetYPosFromDynamicPathUnit(pConfirmedTarget);
@@ -374,10 +374,10 @@ BOOL __fastcall Skills_CltDoFunc_Ama_LinearMissileSpray(D2UnitStrc * pUnit, eD2S
       sSkillArg.eSkillNo = eSkill;
       sSkillArg.nSkillLevel = nSkillLvl;
       sSkillArg.nMissileTxtNo = eMissileId;
-      sSkillArg.fpFunction = SkillsMon::SKILLSMON_SetMissilePathLinear;
+      sSkillArg.fpFunction = SkillsMon::SetMissilePathLinear;
       for (int nMissileIdx = 0; nMissileIdx < nMissileCount; nMissileIdx++) {
         sSkillArg.nFunctionParam = nMissileIdx;
-        UNIT::Missile::MakeMissile(&sSkillArg);
+        UNIT::Missile::CreateMissile(&sSkillArg);
       }
 
       return 1;
@@ -389,7 +389,7 @@ BOOL __fastcall Skills_CltDoFunc_Ama_LinearMissileSpray(D2UnitStrc * pUnit, eD2S
 using ::D2Common::Units::GetGUIDInline;
 // Client-side do-function for the Amazon Strafe skill. Each call fires one missile (cltmissilea or cltmissileb based on weapon class) toward the current or nearest valid target within aura range, decrements the remaining shot counter (GetParam1), and if shots remain, finds the next closest target (excluding the one just shot), redirects the unit's dynamic path toward it, and updates the stored target GUID/type in skill params 2/3. Returns FALSE when no target or no shots left.
 // 1.14d mac: 00085297
-BOOL __fastcall Skills_CltDoFunc_Ama_Strafe(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall CltDoFuncAmaStrafe(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     int pCltMissileId;
     eMissilesId eMissileId;
     D2SkillArgStrc sSkillArg;
@@ -414,8 +414,8 @@ BOOL __fastcall Skills_CltDoFunc_Ama_Strafe(D2UnitStrc * pUnit, eD2Skills eSkill
     int32_t nAuraRange = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->aurarangecalc, eCurrentSkill, nSkillLvl);
     eMissilesId nPrevTargetGUID = D2Common::Skills::GetParam3(pSkill);
     eD2UnitType ePrevTargetType = D2Common::Skills::GetParam2(pSkill);
-    D2UnitStrc* pTargetUnit = UNIT::CUnit::UNITS_FindClientSideUnit(nPrevTargetGUID, ePrevTargetType);
-    if (pTargetUnit || (pTargetUnit = Skills::SKILL_FindClosestTargetWithStats(pUnit, 0, 0, nAuraRange, 3, nPrevTargetGUID, nullptr) , pTargetUnit != 0)) {
+    D2UnitStrc* pTargetUnit = UNIT::CUnit::UnitGetFromId(nPrevTargetGUID, ePrevTargetType);
+    if (pTargetUnit || (pTargetUnit = Skills::FindClosestTargetWithStats(pUnit, 0, 0, nAuraRange, 3, nPrevTargetGUID, nullptr) , pTargetUnit != 0)) {
       D2Common::Units::SetTargetUnitForDynamicUnit(pUnit, pTargetUnit);
     }
 
@@ -443,7 +443,7 @@ BOOL __fastcall Skills_CltDoFunc_Ama_Strafe(D2UnitStrc * pUnit, eD2Skills eSkill
     sSkillArg.nMissileTxtNo = eMissileId;
     sSkillArg.nUnitX = nTargetY;
     sSkillArg.nUnitY = nTargetX2;
-    UNIT::Missile::MakeMissile(&sSkillArg);
+    UNIT::Missile::CreateMissile(&sSkillArg);
     nShotsLeft--;
     D2Common::Skills::SetParam1(pSkill, nShotsLeft);
     if (nShotsLeft <= 0) {
@@ -455,7 +455,7 @@ BOOL __fastcall Skills_CltDoFunc_Ama_Strafe(D2UnitStrc * pUnit, eD2Skills eSkill
       pCltMissileId = -1;
     }
 
-    D2UnitStrc* pNextTarget = Skills::SKILL_FindClosestTargetWithStats(pUnit, 0, 0, nAuraRange, 3, pCltMissileId, nullptr);
+    D2UnitStrc* pNextTarget = Skills::FindClosestTargetWithStats(pUnit, 0, 0, nAuraRange, 3, pCltMissileId, nullptr);
     if (!pNextTarget) {
       return 0;
     }
@@ -464,7 +464,7 @@ BOOL __fastcall Skills_CltDoFunc_Ama_Strafe(D2UnitStrc * pUnit, eD2Skills eSkill
     D2Common::Skills::SetParam2(pSkill, UnitGetType(pNextTarget));
     D2Common::Skills::SetParam3(pSkill, GetGUIDInline(pNextTarget));
     nShotsLeft = D2Common::Skills::GetTxtSkillParam5(eCurrentSkill);
-    Skills::SKILLS_ApplyDamageReduction(pUnit, nShotsLeft);
+    Skills::ApplyDamageReduction(pUnit, nShotsLeft);
     return 1;
 }
 
@@ -473,7 +473,7 @@ using ::D2Common::Units::GetTypeInline;
 // Slot from skills.txt cltdofunc 21.
 // @sourcefile .\SKILLS\SkillsAma.cpp
 // 1.14d mac: 0008562e
-BOOL __fastcall Skills_CltDoFunc_Ama_Fend(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall CltDoFuncAmaFend(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     BOOL bInMeleeRange;
     int nExcludeGUID;
     D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
@@ -488,10 +488,10 @@ BOOL __fastcall Skills_CltDoFunc_Ama_Fend(D2UnitStrc * pUnit, eD2Skills eSkill, 
 
     int32_t nShotsLeft = D2Common::Skills::GetParam3(pSkill);
     eD2UnitType ePrevTargetType = D2Common::Skills::GetParam2(pSkill);
-    D2UnitStrc* pNextTarget = UNIT::CUnit::UNITS_FindClientSideUnit(nShotsLeft, ePrevTargetType);
+    D2UnitStrc* pNextTarget = UNIT::CUnit::UnitGetFromId(nShotsLeft, ePrevTargetType);
     int32_t nMeleeRange = Skills::GetMeleeRangePlusFour(pUnit);
     if (!pNextTarget || (bInMeleeRange = D2Common::Units::IsInMeleeRange(pUnit, pNextTarget, 0) , !bInMeleeRange)) {
-      pNextTarget = Skills::SKILL_FindClosestTargetWithStats(pUnit, 0, 0, nMeleeRange, 0x20003, nShotsLeft, nullptr);
+      pNextTarget = Skills::FindClosestTargetWithStats(pUnit, 0, 0, nMeleeRange, 0x20003, nShotsLeft, nullptr);
       if (!pNextTarget) {
         return 0;
       }
@@ -508,7 +508,7 @@ BOOL __fastcall Skills_CltDoFunc_Ama_Fend(D2UnitStrc * pUnit, eD2Skills eSkill, 
       nExcludeGUID = UnitGetId(pNextTarget);
     }
 
-    pNextTarget = Skills::SKILL_FindClosestTargetWithStats(pUnit, 0, 0, nMeleeRange, 0x20003, nExcludeGUID, nullptr);
+    pNextTarget = Skills::FindClosestTargetWithStats(pUnit, 0, 0, nMeleeRange, 0x20003, nExcludeGUID, nullptr);
     if (!pNextTarget) {
       return 0;
     }
@@ -518,22 +518,22 @@ BOOL __fastcall Skills_CltDoFunc_Ama_Fend(D2UnitStrc * pUnit, eD2Skills eSkill, 
     D2Common::Skills::SetParam3(pSkill, GetGUIDInline(pNextTarget));
     eD2Skills eCurrentSkill = D2Common::Skills::GetSkillId(pSkill, ".\\SKILLS\\SkillsAma.cpp", 0x250);
     nShotsLeft = D2Common::Skills::GetSkilParam1(eCurrentSkill);
-    Skills::SKILLS_ApplyDamageReduction(pUnit, nShotsLeft);
+    Skills::ApplyDamageReduction(pUnit, nShotsLeft);
     uint32_t nHitSound = D2Common::Units::GetHitClassForPlayerOrMonster(pUnit);
-    Sound::SOUND_PlaySound(UNIT::UnitSnd::UNITSND_GetSkillCastSound(pUnit, nHitSound), pUnit, 0, 0, 0);
+    Sound::SoundPlaySound(UNIT::UnitSnd::GetSkillCastSound(pUnit, nHitSound), pUnit, 0, 0, 0);
     return 1;
 }
 
 // Client DoFunc for Amazon piercing shot skill. Finds the confirmed primary target, then searches within calc[0] range for a secondary target nearby (excluding the primary by GUID). If a secondary is found, spawns a missile aimed at the secondary with a pierce-range of calc[1] set via SetTargetX. Returns TRUE on success.
 // 1.14d mac: 000858b9
-BOOL __fastcall Skills_CltDoFunc_Ama_PiercingShot(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall CltDoFuncAmaPiercingShot(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillArgStrc sSkillArg;
     D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
       return 0;
     }
 
-    eMissilesId eCltMissileId = SkillsAss::SKILLSASS_GetCltMissileByAuraLevel(pUnit, eSkill);
+    eMissilesId eCltMissileId = SkillsAss::GetCltMissileByAuraLevel(pUnit, eSkill);
     if ((int)eCltMissileId < 0) {
       return 0;
     }
@@ -548,7 +548,7 @@ BOOL __fastcall Skills_CltDoFunc_Ama_PiercingShot(D2UnitStrc * pUnit, eD2Skills 
 
     int32_t nSearchRange = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[0], eSkill, nSkillLvl);
     int nExcludeGUID = UnitGetId(pConfirmedTarget);
-    D2UnitStrc* pSecondaryTarget = Skills::SKILL_FindClosestTargetWithStats(pUnit, D2Common::Units::GetXPosFromDynamicPathUnit(pConfirmedTarget), D2Common::Units::GetYPosFromDynamicPathUnit(pConfirmedTarget), nSearchRange, 3, nExcludeGUID, 0);
+    D2UnitStrc* pSecondaryTarget = Skills::FindClosestTargetWithStats(pUnit, D2Common::Units::GetXPosFromDynamicPathUnit(pConfirmedTarget), D2Common::Units::GetYPosFromDynamicPathUnit(pConfirmedTarget), nSearchRange, 3, nExcludeGUID, 0);
     if (!pSecondaryTarget) {
       return 0;
     }
@@ -563,7 +563,7 @@ BOOL __fastcall Skills_CltDoFunc_Ama_PiercingShot(D2UnitStrc * pUnit, eD2Skills 
     sSkillArg.nMissileTxtNo = eCltMissileId;
     sSkillArg.nUnitX = D2Common::Units::GetXPosFromDynamicPathUnit(pSecondaryTarget);
     sSkillArg.nUnitY = D2Common::Units::GetYPosFromDynamicPathUnit(pSecondaryTarget);
-    pConfirmedTarget = UNIT::Missile::MakeMissile(&sSkillArg);
+    pConfirmedTarget = UNIT::Missile::CreateMissile(&sSkillArg);
     if (pConfirmedTarget) {
       D2Common::Units::Missile::SetTargetX(pConfirmedTarget, nSearchRange);
     }

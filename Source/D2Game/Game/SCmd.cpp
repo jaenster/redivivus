@@ -601,8 +601,8 @@ void __fastcall SendUnitChangeMonsterNeutral(D2ClientStrc * pClient, uint32_t dw
 // Server-to-client unit warp to an X/Y. Opcode 0x15.
 // Blizzard packet name SCMD_WARP_XY. This sender packs
 // byPacketId / byUnitType / pUnitGUID / pkt_wX / pkt_wY / byFlag, which is byte-for-byte the layout
-// that NET_D2GS_CLIENT_Incoming0x15_WarpXY @0045d160 decodes ([1]=type, [2..5]=GUID, [6..7]=X,
-// [8..9]=Y, [10]=flag), and that handler calls CLIENT_TeleportUnitToPosition.
+// that SCmdWarpXY @0045d160 decodes ([1]=type, [2..5]=GUID, [6..7]=X,
+// [8..9]=Y, [10]=flag), and that handler calls TeleportUnitToPosition.
 // Two of the four callers (SendReassignPlayer @00548010, CheckIfInrangeAndReassign @005497aa) carry
 // "Reassign" in their names; they warp a unit like the other two.
 // 1.14d mac: 001b0e48
@@ -1806,7 +1806,7 @@ void __fastcall SendPlayerQuestLog(D2ClientStrc * pClient, uint8_t * pPacket) {
 
 // Blizzard packet name SCMD_UNIT_DOOVERLAY. This function's only two callers are both
 // PlayerSendOverlayToClient (005715e0, 005715f1), and the handler it feeds
-// (NET_D2GS_CLIENT_Incoming0x11_UnitDoOverlay @0045d0f0) bounds-checks the payload against the
+// (SCmdUnitDoOverlay @0045d0f0) bounds-checks the payload against the
 // Overlay.txt row count.
 // The parameters byKillFlags / dwKilledUnitGUID_in / wKillParam are most likely overlay id / unit GUID /
 // duration; not established.

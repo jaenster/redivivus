@@ -64,49 +64,49 @@ static ARGLIST gaClientCmdLineArgs[8] = {
         /* .dwFlags = */ 0x0,
         /* .dwId = */ 0xffffffff,
         /* .szName = */ (char*)"\?",
-        /* .pfnCallback = */ &D2Client::ClientModeInGame::CmdLine_ShowHelpIfNotDeveloper
+        /* .pfnCallback = */ &D2Client::ClientModeInGame::CmdLineShowHelpIfNotDeveloper
     },
     {
         /* .dwFlags = */ 0x0,
         /* .dwId = */ 0xffffffff,
         /* .szName = */ (char*)"h",
-        /* .pfnCallback = */ &D2Client::ClientModeInGame::CmdLine_ShowHelpIfNotDeveloper
+        /* .pfnCallback = */ &D2Client::ClientModeInGame::CmdLineShowHelpIfNotDeveloper
     },
     {
         /* .dwFlags = */ 0x0,
         /* .dwId = */ 0xffffffff,
         /* .szName = */ (char*)"help",
-        /* .pfnCallback = */ &D2Client::ClientModeInGame::CmdLine_ShowHelpIfNotDeveloper
+        /* .pfnCallback = */ &D2Client::ClientModeInGame::CmdLineShowHelpIfNotDeveloper
     },
     {
         /* .dwFlags = */ 0x20000,
         /* .dwId = */ 0xffffffff,
         /* .szName = */ (char*)"set",
-        /* .pfnCallback = */ &D2Client::ClientModeInGame::CmdLine_SaveDefaultCommandLine
+        /* .pfnCallback = */ &D2Client::ClientModeInGame::CmdLineSaveDefaultCommandLine
     },
     {
         /* .dwFlags = */ 0x20000,
         /* .dwId = */ 0xffffffff,
         /* .szName = */ (char*)"mode",
-        /* .pfnCallback = */ &D2Client::ClientModeInGame::CmdLine_SetAppMode
+        /* .pfnCallback = */ &D2Client::ClientModeInGame::CmdLineSetAppMode
     },
     {
         /* .dwFlags = */ 0x0,
         /* .dwId = */ 0xffffffff,
         /* .szName = */ (char*)"c",
-        /* .pfnCallback = */ &D2Client::WINMAIN_TestMemoryAccess
+        /* .pfnCallback = */ &D2Client::WinMainTestMemoryAccess
     },
     {
         /* .dwFlags = */ 0x0,
         /* .dwId = */ 0xffffffff,
         /* .szName = */ (char*)"r",
-        /* .pfnCallback = */ &D2Client::ClientModeInGame::CmdLine_StopRecordingSetFlags
+        /* .pfnCallback = */ &D2Client::ClientModeInGame::CmdLineStopRecordingSetFlags
     },
     {
         /* .dwFlags = */ 0x0,
         /* .dwId = */ 0xffffffff,
         /* .szName = */ (char*)"p",
-        /* .pfnCallback = */ &D2Client::ClientModeInGame::CmdLine_EnableRecording
+        /* .pfnCallback = */ &D2Client::ClientModeInGame::CmdLineEnableRecording
     }
 }; D2_STATIC_GUARD(gaClientCmdLineArgs, "gaClientCmdLineArgs");
 static BOOL gbQuitGame = 0x1; D2_STATIC_GUARD(gbQuitGame, "gbQuitGame");
@@ -129,7 +129,7 @@ void __fastcall ClientAppModeQueue(eD2ClientAppMode eAppMode) {
 }
 
 // 1.14d mac: 0005db09
-eD2ClientAppMode __stdcall CLIENTMODE_GetCurrentAppMode() {
+eD2ClientAppMode __stdcall GetCurrentAppMode() {
     if (!gClientAppModeQueueCounter) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb4);
       exit(-1);
@@ -145,7 +145,7 @@ eD2ClientAppMode __stdcall CLIENTMODE_GetCurrentAppMode() {
 
 // If first time and user != "rseis", show MessageBox with available command-line options text.
 // 1.14d mac: 0005e069
-BOOL __stdcall CmdLine_ShowHelpIfNotDeveloper(CMDPARAMS * pParams, char * szCmdLine) {
+BOOL __stdcall CmdLineShowHelpIfNotDeveloper(CMDPARAMS * pParams, char * szCmdLine) {
     char szUserName[16];
     DWORD dwUserNameSize;
     if (!gnClientAppModeQueueState) {
@@ -168,7 +168,7 @@ namespace D2Client {
 
 // @sourcefile .\CORE\WINMAIN.CPP
 // 1.14d mac: 0005e1b6
-BOOL __stdcall WINMAIN_TestMemoryAccess(CMDPARAMS * pParams, char * szCmdLine) {
+BOOL __stdcall WinMainTestMemoryAccess(CMDPARAMS * pParams, char * szCmdLine) {
     uint8_t* pPage;
     uint8_t* pMemory = (uint8_t*)D2_ALLOC_AT(0x6000000, ".\\CORE\\WINMAIN.CPP", 0x121);
     for (pPage = pMemory; pPage < pMemory + 0x6000000; pPage += 0x1000) {
@@ -186,34 +186,34 @@ namespace D2Client::ClientModeInGame {
 // Callback for the "-r" ARGLIST entry (gaClientCmdLineArgs[6]): calls StopRecordingSetFlags and returns TRUE.
 // Provenance: 1.14d table entry 006d5c54 -> 0044b5a0: CALL 004519a0 / MOV EAX,1 / RET 8.
 // 1.14d mac: 0005e225
-BOOL __stdcall CmdLine_StopRecordingSetFlags(CMDPARAMS * pParams, char * szCmdLine) {
+BOOL __stdcall CmdLineStopRecordingSetFlags(CMDPARAMS * pParams, char * szCmdLine) {
     GAME::Record::StopRecordingSetFlags();
     return 1;
 }
 
 // Cmdline option handler to enable game recording (calls Game::Record::SetupRecording).
 // 1.14d mac: 0005e23a
-BOOL __stdcall CmdLine_EnableRecording(CMDPARAMS * pParams, char * szCmdLine) {
-    GAME::Record::SetupRecording();
+BOOL __stdcall CmdLineEnableRecording(CMDPARAMS * pParams, char * szCmdLine) {
+    GAME::Record::InitRecording();
     return 1;
 }
 
 // Callback wrapper to show command-line help message box.
 // 1.14d mac: 0005e029
-int __stdcall CmdLine_ShowHelpCallback(uint32_t dwArg1) {
-    CmdLine_ShowHelpIfNotDeveloper(nullptr, nullptr);
+int __stdcall CmdLineShowHelpCallback(uint32_t dwArg1) {
+    CmdLineShowHelpIfNotDeveloper(nullptr, nullptr);
     return 0;
 }
 
 // 1.14d mac: 0005e04a
-void __stdcall CLIENTMODEIN_CmdLineCallback_ShowHelp(uint32_t * pnErrorCode) {
-    CmdLine_ShowHelpIfNotDeveloper(nullptr, nullptr);
+void __stdcall CmdLineCallbackShowHelp(uint32_t * pnErrorCode) {
+    CmdLineShowHelpIfNotDeveloper(nullptr, nullptr);
 }
 
 // "-set" command-line callback: saves the option's string value with SRegSaveString("Diablo II", "Default Command Line") and returns its result.
-// @provenance 1.14d asm 0044b5e0; the help text in CmdLine_SetAppMode lists -set as "Set new default command line string".
+// @provenance 1.14d asm 0044b5e0; the help text in CmdLineSetAppMode lists -set as "Set new default command line string".
 // 1.14d mac: 0005e109
-BOOL __stdcall CmdLine_SaveDefaultCommandLine(CMDPARAMS * pParams, char * szCmdLine) {
+BOOL __stdcall CmdLineSaveDefaultCommandLine(CMDPARAMS * pParams, char * szCmdLine) {
     int32_t bSaved = Storm::Source::SReg::SRegSaveString("Diablo II", "Default Command Line", 0, pParams->uValue.szStringValue);
     return bSaved;
 }
@@ -221,9 +221,9 @@ BOOL __stdcall CmdLine_SaveDefaultCommandLine(CMDPARAMS * pParams, char * szCmdL
 // App-mode command-line callback: matches the option's string value case-insensitively against gaClientModeHandlerTable and sets gdwAppMode on a hit (returns TRUE). Otherwise, once, shows the command-line help box (skipped for user name "rseis") and returns FALSE.
 // @provenance 1.14d asm 0044b600.
 // 1.14d mac: 0005e144
-BOOL __stdcall CmdLine_SetAppMode(CMDPARAMS * pParams, char * szCmdLine) {
+BOOL __stdcall CmdLineSetAppMode(CMDPARAMS * pParams, char * szCmdLine) {
     // Static local variables (originally global data)
-    static char * gaClientModeHandlerTable[7] = { nullptr, nullptr, (char*)"Game", nullptr, nullptr, nullptr, nullptr }; D2_STATIC_GUARD(gaClientModeHandlerTable, "D2Client::ClientModeInGame::CmdLine_SetAppMode::gaClientModeHandlerTable");
+    static char * gaClientModeHandlerTable[7] = { nullptr, nullptr, (char*)"Game", nullptr, nullptr, nullptr, nullptr }; D2_STATIC_GUARD(gaClientModeHandlerTable, "D2Client::ClientModeInGame::CmdLineSetAppMode::gaClientModeHandlerTable");
 
     int nNameCmp;
     char szUserName[16];
@@ -256,9 +256,9 @@ BOOL __stdcall CmdLine_SetAppMode(CMDPARAMS * pParams, char * szCmdLine) {
 }
 
 // LoadDataForGameAndSetupServer: registers cmdline options, loads core data, parses default command line from registry, ensures Save::szSaveCharacterName (username or "noname").
-BOOL __stdcall LoadDataForGameAndSetupServer(D2IniConfigStrc * D2IniData) {
+BOOL __stdcall LoadDataForGameAndInitServer(D2IniConfigStrc * D2IniData) {
     // Static local variables (originally global data)
-    static fnCmdLineOptionInit gCmdLineOptionTable[1] = { &D2Client::GAME::Game::RegisterCmdLineLngOption }; D2_STATIC_GUARD(gCmdLineOptionTable, "D2Client::ClientModeInGame::LoadDataForGameAndSetupServer::gCmdLineOptionTable");
+    static fnCmdLineOptionInit gCmdLineOptionTable[1] = { &D2Client::GAME::Game::RegisterCmdLineLngOption }; D2_STATIC_GUARD(gCmdLineOptionTable, "D2Client::ClientModeInGame::LoadDataForGameAndInitServer::gCmdLineOptionTable");
 
     BOOL gotUserName;
     char defaultCmdLine[260];
@@ -280,7 +280,7 @@ BOOL __stdcall LoadDataForGameAndSetupServer(D2IniConfigStrc * D2IniData) {
 
     int32_t bRegReadOk = Storm::Source::SReg::SRegLoadString("Diablo II", "Default Command Line", 0, defaultCmdLine, 0x104);
     if (bRegReadOk) {
-      Storm::Source::SCmdProcess(defaultCmdLine, 0, (pfnSCmdUnknownArgCallback)CmdLine_ShowHelpCallback, (pfnSCmdErrorCallback)CLIENTMODEIN_CmdLineCallback_ShowHelp);
+      Storm::Source::SCmdProcess(defaultCmdLine, 0, (pfnSCmdUnknownArgCallback)CmdLineShowHelpCallback, (pfnSCmdErrorCallback)CmdLineCallbackShowHelp);
     }
 
     D2IniData = (D2IniConfigStrc*)0xf;
@@ -298,7 +298,7 @@ BOOL __stdcall LoadDataForGameAndSetupServer(D2IniConfigStrc * D2IniData) {
 }
 
 #if !D2_MAC_CARBON
-void Unreferenced_0044b780() {
+void ReactivateGameWindow() {
     HWND hWnd = D2gfx::D2GFX::GetHwnd();
     if (hWnd) {
       SendMessageA(hWnd, 0x1c, 0, 0);
@@ -309,17 +309,17 @@ void Unreferenced_0044b780() {
 #endif
 
 // 1.14d mac: 0005db6b
-D2IniConfigStrc * __stdcall D2IniData_Getter() {
+D2IniConfigStrc * __stdcall D2IniDataGetter() {
     return D2IniData_client;
 }
 
 // 1.14d mac: 0005db7c
-D2BNetClientCallbacksStrc * __stdcall CLIENT_GetBNetClientCallbacks() {
+D2BNetClientCallbacksStrc * __stdcall GetBNetClientCallbacks() {
     return D2IniData_client->pBNetClientCallbacks;
 }
 
 // 1.14d mac: 0005db93
-char * __stdcall CLIENTMODE_GetGamePasswordPart1() {
+char * __stdcall GetGamePasswordPart1() {
     char cChar;
     if (D2IniData_client) {
       char* pszCursor;
@@ -332,7 +332,7 @@ char * __stdcall CLIENTMODE_GetGamePasswordPart1() {
 }
 
 // 1.14d mac: 0005dbb8
-char * __stdcall CLIENTMODE_GetGamePasswordPart2() {
+char * __stdcall GetGamePasswordPart2() {
     char cChar;
     if (D2IniData_client) {
       char* pszCursor;
@@ -345,7 +345,7 @@ char * __stdcall CLIENTMODE_GetGamePasswordPart2() {
 }
 
 // 1.14d mac: 0005dbe3
-char * __stdcall CLIENTMODE_GetGamePasswordPart3() {
+char * __stdcall GetGamePasswordPart3() {
     char ch;
     if (D2IniData_client) {
       char* pServerIp;
@@ -358,32 +358,32 @@ char * __stdcall CLIENTMODE_GetGamePasswordPart3() {
 }
 
 // 1.14d mac: 0005dc08
-uint32_t __stdcall CLIENTMODE_IsHardcoreCharacter() {
+uint32_t __stdcall IsHardcoreCharacter() {
     return (uint8_t)(char)D2IniData_client->eCTEMP_eD2PlayerStatus & 4;
 }
 
 // 1.14d mac: 0005dc23
-void __stdcall CLIENTMODE_SetCharacterDied() {
+void __stdcall SetCharacterDied() {
     D2IniData_client->eCTEMP_eD2PlayerStatus |= PLAYERSTATUS_Died;
 }
 
 // 1.14d mac: 0005dc3c
-void __fastcall D2CLIENT_SetExitVar1(BOOL bResult) {
+void __fastcall SetExitVar1(BOOL bResult) {
     gbQuitGame = bResult;
 }
 
 // 1.14d mac: 0005dc50
-BOOL __stdcall GAME_GetQuitGame() {
+BOOL __stdcall GetQuitGame() {
     return gbQuitGame;
 }
 
 // Client app-mode entry. Init memory/UI, load language + string tables, init TXT tables, then run pfModes[] loop. Returns to launcher based on quit/game type.
-int32_t __stdcall fAPPMODE_client_ReturnAppMode(HMODULE hModule, D2IniConfigStrc * pIniData) {
+int32_t __stdcall AppModeClientReturnAppMode(HMODULE hModule, D2IniConfigStrc * pIniData) {
     // Static local variables (originally global data)
-    static fnClientAppModeProc pfModes[7] = { nullptr, nullptr, &D2Client::GAME::Game::pfModes_EnterGame, &D2Client::GAME::Game::pfModes_Save, &D2Client::GAME::Game::pfModes_ExitGame, &D2Client::ClientModeInGame::NET_QServer_StartServer, &D2Client::ClientModeInGame::NET_QServer_ShutdownServer }; D2_STATIC_GUARD(pfModes, "D2Client::ClientModeInGame::fAPPMODE_client_ReturnAppMode::pfModes");
-    static char gszModuleFileName[260] = {}; D2_STATIC_GUARD(gszModuleFileName, "D2Client::ClientModeInGame::fAPPMODE_client_ReturnAppMode::gszModuleFileName");
-    static HMODULE HMODULE_007a043c; D2_STATIC_GUARD_BSS(HMODULE_007a043c, "D2Client::ClientModeInGame::fAPPMODE_client_ReturnAppMode::HMODULE_007a043c");
-    static int LastReturnTypeClientMode; D2_STATIC_GUARD_BSS(LastReturnTypeClientMode, "D2Client::ClientModeInGame::fAPPMODE_client_ReturnAppMode::LastReturnTypeClientMode");
+    static fnClientAppModeProc pfModes[7] = { nullptr, nullptr, &D2Client::GAME::Game::PfModesEnterGame, &D2Client::GAME::Game::PfModesSave, &D2Client::GAME::Game::PfModesExitGame, &D2Client::ClientModeInGame::QServerStartServer, &D2Client::ClientModeInGame::QServerShutdownServer }; D2_STATIC_GUARD(pfModes, "D2Client::ClientModeInGame::AppModeClientReturnAppMode::pfModes");
+    static char gszModuleFileName[260] = {}; D2_STATIC_GUARD(gszModuleFileName, "D2Client::ClientModeInGame::AppModeClientReturnAppMode::gszModuleFileName");
+    static HMODULE HMODULE_007a043c; D2_STATIC_GUARD_BSS(HMODULE_007a043c, "D2Client::ClientModeInGame::AppModeClientReturnAppMode::HMODULE_007a043c");
+    static int LastReturnTypeClientMode; D2_STATIC_GUARD_BSS(LastReturnTypeClientMode, "D2Client::ClientModeInGame::AppModeClientReturnAppMode::LastReturnTypeClientMode");
 
     D2IniConfigStrc* pIniDataSlot;
     D2IniData_client = pIniData;
@@ -391,13 +391,13 @@ int32_t __stdcall fAPPMODE_client_ReturnAppMode(HMODULE hModule, D2IniConfigStrc
     Fog::Memory::SetPoolIdForMemoryManager(nullptr, 1);
     /* DWORD nSize for GetModuleFileNameA */ /* LPSTR lpFilename for GetModuleFileNameA */ /* HMODULE hModule for GetModuleFileNameA */ HMODULE_007a043c = hModule;
     GetModuleFileNameA(hModule, gszModuleFileName, 0x104);
-    BOOL bIsExpansion = LoadDataForGameAndSetupServer(pIniData);
+    BOOL bIsExpansion = LoadDataForGameAndInitServer(pIniData);
     if (!bIsExpansion) {
       return 0;
     }
 
 #if defined(_WIN32)
-    bIsExpansion = Lng::CLIENT_LoadLNG();
+    bIsExpansion = Lng::LoadLNG();
     if (!bIsExpansion) {
       return 0;
     }
@@ -459,7 +459,7 @@ int32_t __stdcall fAPPMODE_client_ReturnAppMode(HMODULE hModule, D2IniConfigStrc
     return nReturnMode;
 }
 
-void StaticInit_gpszCmdLineCaptionStr() {
+void StaticInitGpszCmdLineCaptionStr() {
     gpszCmdLineCaptionStr = gpszDiabloIICaption;
 }
 

@@ -33,12 +33,12 @@ Source/Bnclient/net_sid.cpp	1410	NOTWIN	Win: LoadLibraryA kernel32 + GetProcAddr
 Source/D2CMP/Draw.h	43	CARBON	Win32 SDK stand-ins, off where a Win32 layer owns the types (Win32Mac or Win32Posix): no-layer fallback tagRGBQUAD; Mac gets it from Win32Mac.h (
 Source/D2CMP/Src/SpriteCache.cpp	1837	CARBON	Mac: STORM_StoreValue (StormMac SVID.CPP / Win32MacUser.h) eviction callback
 Source/D2CMP/Src/SpriteCache.cpp	2173	CARBON	Mac: SPRITECACHE_EvictCelCacheEntry for StormMac callback; 0x64 record layout = Win32Mac pthread CRITICAL_SECTION
-Source/D2Client/Core/WINMAIN.cpp	300	CARBON	Win: Unreferenced_0044b780 SendMessageA + ResetViewport; plain Win32 absent from Mac binary
-Source/D2Client/Core/WINMAIN.cpp	399	NOTWIN	Win: CLIENT_LoadLNG = LoadLibraryExA(D2.LNG) PE resource DLL + LoadAcceleratorsA
+Source/D2Client/Core/WINMAIN.cpp	300	CARBON	Win: ReactivateGameWindow SendMessageA + ResetViewport; plain Win32 absent from Mac binary
+Source/D2Client/Core/WINMAIN.cpp	399	NOTWIN	Win: LoadLNG = LoadLibraryExA(D2.LNG) PE resource DLL + LoadAcceleratorsA
 Source/D2Client/D2Client.h	3054	CARBON	struct layout: D2SoundSmpStrc pDS3DBuffer/pEaxInterface absent in Win32Mac DirectSound emulation (0x58 bytes)
-Source/D2Client/D2ClientRoot.cpp	896	CARBON	Win: INPUT_HandleIMEComposition ImmGetContext/ImmGetCompositionStringA; Mac uses TSM; Win32PosixUser.h declares IMM32 (no POSIX IME: no context)
-Source/D2Client/D2ClientRoot.cpp	3044	NOTWIN	Win: WARDEN_DecryptModule VirtualAlloc/VirtualProtect/LoadLibraryA/GetProcAddress, SEH (D2_SEH_EXCEPT)
-Source/D2Client/D2Hell/Src/Archive.cpp	289	CARBON	Win: ARCHIVE_WriteMemoryCheckReport CreateFileA + SMemFindNextHeap/SMemFindNextBlock (Windows Storm only, not StormMac)
+Source/D2Client/D2ClientRoot.cpp	896	CARBON	Win: InputHandleIMEComposition ImmGetContext/ImmGetCompositionStringA; Mac uses TSM; Win32PosixUser.h declares IMM32 (no POSIX IME: no context)
+Source/D2Client/D2ClientRoot.cpp	3044	NOTWIN	Win: WardenDecryptModule VirtualAlloc/VirtualProtect/LoadLibraryA/GetProcAddress, SEH (D2_SEH_EXCEPT)
+Source/D2Client/D2Hell/Src/Archive.cpp	289	CARBON	Win: WriteMemoryCheckReport CreateFileA + SMemFindNextHeap/SMemFindNextBlock (Windows Storm only, not StormMac)
 Source/D2Client/Engine.cpp	30	CARBON	Mac: #include <Carbon/Carbon.h>, decl STORM_IsCDVolume (StormMac SFILE), ARCHIVE_UnmountCdVolumes (MacShell)
 Source/D2Client/Engine.cpp	419	CARBON	Mac: PBHGetVInfoSync, EqualString, Str255 Pascal strings, STORM_IsCDVolume
 Source/D2Client/Engine.cpp	452	CARBON	Mac: fpGameLoopFunction calls LOADER_IsNamedVolumeMounted (Carbon) + ARCHIVE_UnmountCdVolumes (MacShell); Win: D2GFX draw loop
@@ -61,12 +61,12 @@ Source/D2Client/Message.cpp	14	CARBON	Mac: #include MacShell/MacShell.h
 Source/D2Client/Message.cpp	101	CARBON	Mac: MAC_ProcessEvents (MacShell)
 Source/D2Client/Message.cpp	107	NOTWIN	Win: TranslateAcceleratorA with ghAccelTable, which only LoadAcceleratorsA of the LNG PE DLL fills: no PE DLL off Windows
 Source/D2Client/Message.h	35	CARBON	Win32 SDK stand-ins, off where a Win32 layer owns the types (Win32Mac or Win32Posix): no-layer fallback tagMSG; Mac gets it from Win32MacUser.h (
-Source/D2Client/Renderer/Direct3D.cpp	19	NOTWIN	Win: RENDERER_D3D_CloseRegistryKey RegCloseKey (registry)
+Source/D2Client/Renderer/Direct3D.cpp	19	NOTWIN	Win: CloseRegistryKey RegCloseKey (registry)
 Source/D2Client/Sound/Sound.cpp	631	MAC	Mac: SOUND_IsClientSampleActive (shared GetStatus), SOUND_Inc/DecreaseOffsetA/B; no Carbon
 Source/D2Client/Sound/Sound.h	159	CARBON	struct layout: D2SoundSmpStrc pDS3DBuffer/pEaxInterface absent in Win32Mac DirectSound emulation (0x58 bytes)
 Source/D2Client/Sound/SoundInst.cpp	1190	MAC	Mac: SOUND_IsStreamChannelSampleActive walks channel list; no Carbon
-Source/D2Client/Source/ClientEngine.cpp	2396	NOTWIN	Win: WARDEN_FreeModuleLibraries thunk (Warden)
-Source/D2Client/Source/ClientEngine.cpp	2402	NOTWIN	Win: WARDEN_FreeModuleLibraries thunk (Warden)
+Source/D2Client/Source/ClientEngine.cpp	2396	NOTWIN	Win: FreeModuleLibraries thunk (Warden)
+Source/D2Client/Source/ClientEngine.cpp	2402	NOTWIN	Win: FreeModuleLibraries thunk (Warden)
 Source/D2Client/UI/Button/ButtonWrapper.cpp	267	MAC	Mac: BUTTON_ConstructWrapper out-of-line ctor wrapper; no Carbon
 Source/D2Client/UI/Chat.cpp	27	CARBON	Mac: #include MacShell.h, decl CHAT_OnIMEInputText (TSM callback), MAC_DisposeTSMDocument
 Source/D2Client/UI/Chat.cpp	133	CARBON	Win: sHandleIMECandidateList ImmGetCandidateListA/CountA; Win32PosixUser.h declares IMM32
@@ -81,9 +81,9 @@ Source/D2Client/UI/CmdTbl.cpp	1073	CARBON	Mac: CreateFileAThunk hTemplate passed
 Source/D2Client/UI/CmdTbl.cpp	2199	MAC	Mac: CMD_DisableKeyConfigMode -> ToggleKeyConfigMode; no Carbon
 Source/D2Client/UI/CmdTbl.h	101	MAC	Mac: decl CMD_DisableKeyConfigMode
 Source/D2Client/UI/Draw.cpp	492	MAC	Mac: CMD_DisableKeyConfigMode vs Win ExitKeyConfigMode; 1.14d Mac behaviour
-Source/D2Client/UI/EscMenu.cpp	58630	NOTWIN	Win: Warden::WARDEN_SetGlobalFlag(1)
-Source/D2Client/UI/EscMenu.cpp	58638	NOTWIN	Win: Warden::WARDEN_SetGlobalFlag(0)
-Source/D2Client/UI/EscMenu.cpp	58646	NOTWIN	Win: Warden::WARDEN_SetGlobalFlag(1)
+Source/D2Client/UI/EscMenu.cpp	58630	NOTWIN	Win: Warden::SetGlobalFlag(1)
+Source/D2Client/UI/EscMenu.cpp	58638	NOTWIN	Win: Warden::SetGlobalFlag(0)
+Source/D2Client/UI/EscMenu.cpp	58646	NOTWIN	Win: Warden::SetGlobalFlag(1)
 Source/D2Client/UI/EscMenu.cpp	59800	MIXED	split: MouseSensitivityApply decl and its call CARBON (MacShell MAC_ApplyMouseSensitivity); quit menus + SReg mouse prefs stay MAC. Mac: quit/confirm menus + SReg "Diablo II Mac" mouse prefs (MAC); MouseSensitivityApply = MacShell MAC_ApplyMouseSensitivity (CARBON)
 Source/D2Client/UI/EscMenu.h	166	MAC	Mac: decls ESCMENU_ShowConfirmMenuSave/IsQuitRequested/ShowConfirmMenuQuit
 Source/D2Client/UI/QuestLog.cpp	3063	MAC	Mac: QUESTLOG_ClearOpenState1, plain C
@@ -94,10 +94,10 @@ Source/D2Client/UI/Text.cpp	3073	CARBON	Mac: MAC_ConvertTextToUnicode (MacShell)
 Source/D2Client/UI/Text.cpp	3927	CARBON	Mac: MAC_ConvertTextToUnicode (MacShell); Win: MultiByteToWideChar
 Source/D2Client/UI/editbox.cpp	834	MAC	Mac: EDITBOX_ConstructWrapper out-of-line ctor wrapper
 Source/D2Client/Unit/UnitMode.cpp	924	MAC	Mac: UNITMODE_ExecuteAttackAndQueueSkill, GetMouseClickFlags modifier bit 8 picks alt attack; no Carbon
-Source/D2Client/Unit/UnitMode.cpp	949	MAC	Mac: UNITMODE_ExecuteDeferredAction Mac body (UNITS_FindClientSideUnit, SELECT_UpdateUnitSelection); no Carbon
-Source/D2Client/Warden/WardenClient.cpp	793	NOTWIN	Win: WARDEN_DownloadModule GetSystemTimeAsFileTime + pfnCacheWriteData (Warden)
+Source/D2Client/Unit/UnitMode.cpp	949	MAC	Mac: ExecuteDeferredAction Mac body (UnitGetFromId, UpdateUnitSelection); no Carbon
+Source/D2Client/Warden/WardenClient.cpp	793	NOTWIN	Win: DownloadModule GetSystemTimeAsFileTime + pfnCacheWriteData (Warden)
 Source/D2Client/Warden/WardenClient.cpp	817	NOTWIN	Win: Warden LoadModule writes .mod cache (Warden)
-Source/D2Client/Warden/WardenMac.cpp	12	NOTWIN	Mac: WARDEN_Tick/Cleanup/Initialize/HandleServerPacket empty stubs = portable no-Warden replacement
+Source/D2Client/Warden/WardenMac.cpp	12	NOTWIN	Mac: Update/Cleanup/Initialize/HandleServerPacket empty stubs = portable no-Warden replacement
 Source/D2Common/DataTbls/DataTbls.cpp	2195	MAC	Mac: DATATBLS_SwapTableRecords -> Fog TXT_SwapTableRecords (shared Fog Excel); no Carbon
 Source/D2Common/DataTbls/DataTbls.h	159	MAC	Mac: decl DATATBLS_SwapTableRecords
 Source/D2Common/DataTbls/MonsterTbls.cpp	463	MAC	Mac: monstats DATATBLS_SwapTableRecords fix-up

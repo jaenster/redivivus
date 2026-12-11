@@ -18,7 +18,7 @@ namespace D2Client::Core::Archive {
 
 // @sourcefile .\CORE\ARCHIVE.CPP
 // 1.14d mac: 0005cf38
-DC6 * __fastcall IMAGE_LoadDC6Ex(char * szFilename, BOOL bUseDccExtension) {
+DC6 * __fastcall ImageLoadDC6Ex(char * szFilename, BOOL bUseDccExtension) {
     char aFullName[260];
     strcpy(aFullName, szFilename);
     strcat(aFullName, D2CMP::SRC::SpriteCache::ImageReturnImageExtension(bUseDccExtension));
@@ -30,7 +30,7 @@ DC6 * __fastcall IMAGE_LoadDC6Ex(char * szFilename, BOOL bUseDccExtension) {
 
 // @sourcefile .\CORE\ARCHIVE.CPP
 // 1.14d mac: 0005cffd
-DC6 * __fastcall IMAGE_LoadWeatherDC6ToPointer(char * szFilename, uint32_t * pnSize, BOOL bUseDccExtension) {
+DC6 * __fastcall ImageLoadWeatherDC6ToPointer(char * szFilename, uint32_t * pnSize, BOOL bUseDccExtension) {
     char aFullName[260];
     strcpy(aFullName, szFilename);
     strcat(aFullName, D2CMP::SRC::SpriteCache::ImageReturnImageExtension(bUseDccExtension));
@@ -42,7 +42,7 @@ DC6 * __fastcall IMAGE_LoadWeatherDC6ToPointer(char * szFilename, uint32_t * pnS
 
 // @sourcefile .\CORE\ARCHIVE.CPP
 // 1.14d mac: 0005d0c1
-void __fastcall DC6_FreeAndDelete(DC6 * pDC6) {
+void __fastcall DC6FreeAndDelete(DC6 * pDC6) {
     D2CMP::SRC::CelCmp::DeleteCellFile(pDC6);
     if (!pDC6) {
       return;

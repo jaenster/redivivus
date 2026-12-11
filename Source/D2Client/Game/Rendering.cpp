@@ -20,7 +20,7 @@ static uint32_t gbHideExtendedFPSStats = 0; D2_STATIC_GUARD(gbHideExtendedFPSSta
 namespace D2Client::GAME::Rendering {
 
 // 1.14d mac: 0005e6a3
-void __fastcall SetupGamma(DWORD dwGamma) {
+void __fastcall InitGamma(DWORD dwGamma) {
     D2gfx::D2GFX::SetGamma(dwGamma);
 }
 
@@ -41,22 +41,22 @@ void __stdcall SetCurrentEngineToOne() {
 }
 
 // 1.14d mac: 0005e6e8
-void __stdcall RENDERER_Set3DFX() {
+void __stdcall RendererSet3DFX() {
     CurrentRendingEngine = 4;
 }
 
 // 1.14d mac: 0005e6fd
-void __stdcall RENDERER_SetOpenGL() {
+void __stdcall RendererSetOpenGL() {
     CurrentRendingEngine = 5;
 }
 
 // 1.14d mac: 0005e712
-void __stdcall RENDERER_SetMode6() {
+void __stdcall RendererSetMode6() {
     CurrentRendingEngine = 6;
 }
 
 // 1.14d mac: 0005e727
-void __stdcall RENDERER_SetMode7() {
+void __stdcall RendererSetMode7() {
     CurrentRendingEngine = 7;
 }
 
@@ -65,7 +65,7 @@ int __stdcall GetCurrentEngine() {
     return CurrentRendingEngine;
 }
 
-int __stdcall RENDERING_GetCurrentEngineIndex() {
+int __stdcall GetCurrentEngineIndex() {
     return gnCurrentEngineIndex;
 }
 
@@ -130,12 +130,12 @@ void __stdcall DrawRenderStats() {
 
 // Renders the in-game FPS and diagnostic stats overlay (toggled by gbFPSStatsEnabled). Maintains a per-second frame counter (fps global) and a cumulative frame accumulator. When enabled, draws: FPS + skip count, ping, physical/page memory usage (via GlobalMemoryStatus), renderer name (Software/DirectDraw/Glide/OpenGL/Direct3D/RAVE), and optionally COF memory, sprite cache, async file count, and CelData cache stats. Called each render frame from the game rendering path.
 // 1.14d mac: 0005e76a
-void __stdcall DRAW_UI_FPSStats() {
+void __stdcall DrawUIFPSStats() {
     // Static local variables (originally global data)
-    static unsigned int gdwFPSLastSecondTick; D2_STATIC_GUARD_BSS(gdwFPSLastSecondTick, "D2Client::GAME::Rendering::DRAW_UI_FPSStats::gdwFPSLastSecondTick");
-    static uint32_t gnFPSFrameCounter; D2_STATIC_GUARD_BSS(gnFPSFrameCounter, "D2Client::GAME::Rendering::DRAW_UI_FPSStats::gnFPSFrameCounter");
-    static int gnFPSFrameCounterAccum; D2_STATIC_GUARD_BSS(gnFPSFrameCounterAccum, "D2Client::GAME::Rendering::DRAW_UI_FPSStats::gnFPSFrameCounterAccum");
-    static uint32_t gdwFPSStatsStartTick; D2_STATIC_GUARD_BSS(gdwFPSStatsStartTick, "D2Client::GAME::Rendering::DRAW_UI_FPSStats::gdwFPSStatsStartTick");
+    static unsigned int gdwFPSLastSecondTick; D2_STATIC_GUARD_BSS(gdwFPSLastSecondTick, "D2Client::GAME::Rendering::DrawUIFPSStats::gdwFPSLastSecondTick");
+    static uint32_t gnFPSFrameCounter; D2_STATIC_GUARD_BSS(gnFPSFrameCounter, "D2Client::GAME::Rendering::DrawUIFPSStats::gnFPSFrameCounter");
+    static int gnFPSFrameCounterAccum; D2_STATIC_GUARD_BSS(gnFPSFrameCounterAccum, "D2Client::GAME::Rendering::DrawUIFPSStats::gnFPSFrameCounterAccum");
+    static uint32_t gdwFPSStatsStartTick; D2_STATIC_GUARD_BSS(gdwFPSStatsStartTick, "D2Client::GAME::Rendering::DrawUIFPSStats::gdwFPSStatsStartTick");
 
     int32_t nStatValue;
     eD2RendererMode eRendererMode_lcl;
@@ -210,10 +210,10 @@ void __stdcall DRAW_UI_FPSStats() {
       return;
     }
 
-    nMemory = Engine::Gfx::GFX_GetGfxMemory();
+    nMemory = Engine::Gfx::GetGfxMemory();
     D2gfx::D2GFX::DrawString(10, 0x78, "GFX Memory->%i", nMemory);
-    nMemory = Engine::Gfx::GFX_GetCofCacheMemLimit();
-    D2gfx::D2GFX::DrawString(10, 0x84, "COF Memory->%i of %i", Engine::Gfx::GFX_GetCofCacheMemUsage(), nMemory);
+    nMemory = Engine::Gfx::GetCofCacheMemLimit();
+    D2gfx::D2GFX::DrawString(10, 0x84, "COF Memory->%i of %i", Engine::Gfx::GetCofCacheMemUsage(), nMemory);
     dwSpriteCacheSize = D2CMP::SRC::SpriteCache::GetCacheSize();
     nCacheTotal = D2CMP::SRC::SpriteCache::GetMemUsage();
     D2gfx::D2GFX::DrawString(10, 0x90, "Sprite Cache Memory->%i of %i", nCacheTotal, dwSpriteCacheSize);
@@ -221,7 +221,7 @@ void __stdcall DRAW_UI_FPSStats() {
     D2gfx::D2GFX::DrawString(10, 0x9c, "Async Files->%i", nAsyncFiles);
     nCelCacheCurrent = D2CMP::SRC::SpriteCache::CelDataCacheGetMemLimit();
     D2gfx::D2GFX::DrawString(10, 0xa8, "CelData Cache Memory->%i of %i", D2CMP::SRC::SpriteCache::CelDataCacheGetMemUsage(), nCelCacheCurrent);
-    D2Client::Sound::SoundHdr::SOUNDHDR_Nop();
+    D2Client::Sound::SoundHdr::Unknown1();
     DrawRenderStats();
     return;
 }
@@ -249,7 +249,7 @@ void __stdcall ResetStats() {
 }
 
 // 1.14d mac: 0005f478
-void __stdcall STATLIST_ResetIfNotUpdating() {
+void __stdcall StatListResetIfNotUpdating() {
     if (gbHideExtendedFPSStats || !gbFPSStatsEnabled) {
       ResetStats();
     }

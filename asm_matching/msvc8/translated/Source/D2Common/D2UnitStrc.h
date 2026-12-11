@@ -37,9 +37,9 @@ typedef uint32_t eD2UnitType;
 #ifndef D2_DEFINED_D2GfxInfoStrc
 #define D2_DEFINED_D2GfxInfoStrc
 struct D2GfxInfoStrc {
-    /* 0x00 */ uint8_t nComponentFlags[40]; // Per-component flags/state, 20 entries x 2 bytes each. Stride-2 byte access via GFXUTIL_GetGfxInfoComponent(nParam) = [nParam*2]
+    /* 0x00 */ uint8_t nComponentFlags[40]; // Per-component flags/state, 20 entries x 2 bytes each. Stride-2 byte access via GetGfxInfoComponent(nParam) = [nParam*2]
     /* 0x28 */ struct D2GfxInfoUnkStrc * pGfxInfoUnk; // Head of linked list of COF/mode cache entries
-    /* 0x2C */ struct D2GfxUnknown_0xa8 * pOverlayList; // Head of overlay linked list (nodes freed via FreeClientMemory in GFX_RemoveOverlayFromUnit)
+    /* 0x2C */ struct D2GfxUnknown_0xa8 * pOverlayList; // Head of overlay linked list (nodes freed via FreeClientMemory in RemoveOverlayFromUnit)
     /* 0x30 */ struct D2ParticleStrc * pParticle; // Particle system attachment
     /* 0x34 */ uint32_t dwCofDataFlags; // COF data flags, initialized to 2 in AllocGfxInfo. Accessed via GFX_GetGfxInfoField34/GFX_SetGfxInfoField34
     /* 0x38 */ int nPalShiftIndex; // Palette shift/gamma index

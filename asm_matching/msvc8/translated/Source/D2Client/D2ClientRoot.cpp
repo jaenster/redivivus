@@ -97,7 +97,7 @@ static uint32_t gdwWarpFadeExpireTime = 0; D2_STATIC_GUARD(gdwWarpFadeExpireTime
 
 namespace D2Client {
 
-void __stdcall CMD_AutomapCenterOnPlayer_Unref_0040d530() {
+void __stdcall CmdAutomapCenterOnPlayer() {
     Fog::Debug::FreeSymbolsWithRefcount(1);
 }
 
@@ -105,50 +105,50 @@ void __stdcall CMD_AutomapCenterOnPlayer_Unref_0040d530() {
 void TriggerEndGameCongratsExit() {
     gShowEndGameCongrats = 1;
     gBetaScreenIndex = 0;
-    GAME::Msg::NET_D2GS_CLIENT_Send_0x69();
+    GAME::Msg::SendLeaveGame();
     D2CLIENT_ExitVar3 = 1;
 }
 
 // Sends the leave-game packet and raises the three exit flags: the four calls the trade
 // throttle and packet 0x17 paths below, and npcmenu, write out in place.
 void Unreferenced_004c0d00() {
-    GAME::Msg::NET_D2GS_CLIENT_Send_0x69();
-    ClientModeInGame::D2CLIENT_SetExitVar1(0);
-    GAME::Game::D2CLIENT_SetExitVar2(1);
-    GAME::Game::D2CLIENT_SetExitVar3ToTrue();
+    GAME::Msg::SendLeaveGame();
+    ClientModeInGame::SetExitVar1(0);
+    GAME::Game::SetExitVar2(1);
+    GAME::Game::SetExitVar3ToTrue();
 }
 
-// SelectProc=1 handler: target must be a selectable corpse (type 2). Thunk that pushes pTargetUnit and calls IsSelectableCorpse2. pUnit (ECX) is the caster and is not read; pTargetUnit (EDX) is the unit under the cursor, which SKILL_CheckActiveSkillSelectProc puts in EDX (00464335) and SKILL_ExecuteSelectProc passes through to the CALL at 004642f1.
+// SelectProc=1 handler: target must be a selectable corpse (type 2). Thunk that pushes pTargetUnit and calls IsSelectableCorpse2. pUnit (ECX) is the caster and is not read; pTargetUnit (EDX) is the unit under the cursor, which sSkillCheckActiveSkillSelectProc puts in EDX (00464335) and sSkillExecuteSelectProc passes through to the CALL at 004642f1.
 // 1.14d mac: 000fe88e
-int __fastcall SKILL_SelectProc_IsSelectableCorpse2(D2UnitStrc * pUnit, D2UnitStrc * pTargetUnit) {
+int __fastcall SkillSelectProcIsSelectableCorpse2(D2UnitStrc * pUnit, D2UnitStrc * pTargetUnit) {
     int bIsSelectableCorpse = D2Common::Skills::IsSelectableCorpse2(pTargetUnit);
     return bIsSelectableCorpse;
 }
 
 using ::D2Common::Units::GetTypeInline;
 
-// SelectProc=4 handler: target must be a corpse valid for revive (Necromancer Revive). Thunk forwarding to IsCorpseValidForRevive. pUnit (ECX) is the caster and is not read; pTargetUnit (EDX) is the unit under the cursor, which SKILL_CheckActiveSkillSelectProc puts in EDX (00464335) and SKILL_ExecuteSelectProc passes through to the CALL at 004642f1.
+// SelectProc=4 handler: target must be a corpse valid for revive (Necromancer Revive). Thunk forwarding to IsCorpseValidForRevive. pUnit (ECX) is the caster and is not read; pTargetUnit (EDX) is the unit under the cursor, which sSkillCheckActiveSkillSelectProc puts in EDX (00464335) and sSkillExecuteSelectProc passes through to the CALL at 004642f1.
 // 1.14d mac: 000fe952
-int __fastcall SKILL_SelectProc_IsCorpseValidForRevive(D2UnitStrc * pUnit, D2UnitStrc * pTargetUnit) {
+int __fastcall SkillSelectProcIsCorpseValidForRevive(D2UnitStrc * pUnit, D2UnitStrc * pTargetUnit) {
     uint32_t bValid = D2Common::Skills::IsCorpseValidForRevive(pTargetUnit);
     return bValid;
 }
 
-// SelectProc=6 handler: target must be a living monster that can be revived. Thunk forwarding to CanReviveMonster. pUnit (ECX) is the caster and is not read; pTargetUnit (EDX) is the unit under the cursor, which SKILL_CheckActiveSkillSelectProc puts in EDX (00464335) and SKILL_ExecuteSelectProc passes through to the CALL at 004642f1.
+// SelectProc=6 handler: target must be a living monster that can be revived. Thunk forwarding to CanReviveMonster. pUnit (ECX) is the caster and is not read; pTargetUnit (EDX) is the unit under the cursor, which sSkillCheckActiveSkillSelectProc puts in EDX (00464335) and sSkillExecuteSelectProc passes through to the CALL at 004642f1.
 // 1.14d mac: 000fe97e
-int __fastcall SKILL_SelectProc_CanReviveMonster(D2UnitStrc * pUnit, D2UnitStrc * pTargetUnit) {
+int __fastcall SkillSelectProcCanReviveMonster(D2UnitStrc * pUnit, D2UnitStrc * pTargetUnit) {
     uint32_t bCanRevive = D2Common::Skills::CanReviveMonster(pTargetUnit);
     return bCanRevive;
 }
 
-// SelectProc=5 handler: target must be a selectable corpse (primary type). Thunk forwarding to IsSelectableCorpse. pUnit (ECX) is the caster and is not read; pTargetUnit (EDX) is the unit under the cursor, which SKILL_CheckActiveSkillSelectProc puts in EDX (00464335) and SKILL_ExecuteSelectProc passes through to the CALL at 004642f1.
+// SelectProc=5 handler: target must be a selectable corpse (primary type). Thunk forwarding to IsSelectableCorpse. pUnit (ECX) is the caster and is not read; pTargetUnit (EDX) is the unit under the cursor, which sSkillCheckActiveSkillSelectProc puts in EDX (00464335) and sSkillExecuteSelectProc passes through to the CALL at 004642f1.
 // 1.14d mac: 000fe968
-int __fastcall SKILL_SelectProc_IsSelectableCorpse(D2UnitStrc * pUnit, D2UnitStrc * pTargetUnit) {
+int __fastcall SkillSelectProcIsSelectableCorpse(D2UnitStrc * pUnit, D2UnitStrc * pTargetUnit) {
     int bSelectable = D2Common::Skills::IsSelectableCorpse(pTargetUnit);
     return bSelectable;
 }
 
-BOOL __fastcall ITEM_IsQuestItem(D2UnitStrc * pItem, D2UnitFindArgStrc * pUnitFindArg) {
+BOOL __fastcall ItemIsQuestItem(D2UnitStrc * pItem, D2UnitFindArgStrc * pUnitFindArg) {
     if (pItem && UnitGetType(pItem) == UNIT_ITEM) {
       uint32_t bIsQuest;
       int nClassId = UnitGetClass(pItem);
@@ -163,18 +163,18 @@ BOOL __fastcall ITEM_IsQuestItem(D2UnitStrc * pItem, D2UnitFindArgStrc * pUnitFi
 
 // Key-command handler: toggles the character screen. Reached only through gaCmdBindings[].pfnHandler, whose funcdef is __stdcall, and every one of its 56 sibling handlers is __stdcall. Left as "unknown" it emitted as cdecl and was the single strict compile error in globals.cpp.
 // 1.14d mac: 000a0823
-void __stdcall CMD_ToggleCharScreen() {
+void __stdcall CmdToggleCharScreen() {
     UI::ui::SetUIFlag(UI_STATSCREEN, UI_TOGGLE, 1);
 }
 
 // 1.14d mac: 000a084a
-void __stdcall CMD_ToggleInventory() {
+void __stdcall CmdToggleInventory() {
     UI::ui::SetUIFlag(UI_INVENTORY, UI_TOGGLE, 1);
 }
 
 // 1.14d mac: 000a0871
-void __stdcall CMD_TogglePartyScreen() {
-    eD2GSGameType eGameType = GAME::Game::CLIENT_GetD2GSGameType();
+void __stdcall CmdTogglePartyScreen() {
+    eD2GSGameType eGameType = GAME::Game::GetD2GSGameType();
     if (eGameType == GAMETYPE_SINGLEPLAYER) {
       return;
     }
@@ -183,13 +183,13 @@ void __stdcall CMD_TogglePartyScreen() {
 }
 
 // 1.14d mac: 000a08a1
-void __stdcall CMD_ToggleMsgLog() {
+void __stdcall CmdToggleMsgLog() {
     UI::ui::SetUIFlag(UI_MSGLOG, UI_TOGGLE, 0);
 }
 
 // 1.14d mac: 000a08c8
-void __stdcall CMD_ToggleQuestLog() {
-    BOOL BVar1 = GAME::Game::GAMEDATA_GetExitFlag3();
+void __stdcall CmdToggleQuestLog() {
+    BOOL BVar1 = GAME::Game::GetExitFlag3();
     if (BVar1) {
       return;
     }
@@ -203,8 +203,8 @@ void __stdcall CMD_ToggleQuestLog() {
 }
 
 // 1.14d mac: 000a08f1
-void __stdcall CMD_ToggleChatBox() {
-    BOOL BVar1 = GAME::Game::GAMEDATA_GetExitFlag3();
+void __stdcall CmdToggleChatBox() {
+    BOOL BVar1 = GAME::Game::GetExitFlag3();
     if (BVar1) {
       return;
     }
@@ -217,7 +217,7 @@ namespace UI { namespace ui {
 // 1.14d mac: 000a0921
 void __stdcall ToggleHelpScreen() {
     int32_t nHelpMenuValue;
-    BOOL bExitFlag = GAME::Game::GAMEDATA_GetExitFlag3();
+    BOOL bExitFlag = GAME::Game::GetExitFlag3();
     if (bExitFlag) {
       return;
     }
@@ -240,7 +240,7 @@ void __stdcall ToggleHelpScreen() {
 }} // namespace UI::ui
 
 // 1.14d mac: 000a09b9
-void __stdcall CMD_ToggleAutomap() {
+void __stdcall CmdToggleAutomap() {
     UI::ui::SetUIFlag(UI_AUTOMAP, UI_TOGGLE, 0);
     BOOL BVar1 = UI::ui::GetUIFlag(UI_AUTOMAP);
     if (BVar1) {
@@ -251,45 +251,45 @@ void __stdcall CMD_ToggleAutomap() {
 }
 
 // 1.14d mac: 000a09fc
-void __stdcall CMD_AutomapCenterOnPlayer() {
+void __stdcall CmdAutomapCenterOnPlayer2() {
     UI::Automap::CenterOnPlayer(1);
 }
 
 // 1.14d mac: 000a0a13
-void __stdcall CMD_AutomapCycleFade() {
+void __stdcall CmdAutomapCycleFade() {
     int32_t nCurrentFade = UI::Automap::GetFade();
     uint32_t nAutomapFade = (int)(nCurrentFade + 1U) % 4;
     UI::Automap::SetFade(nAutomapFade);
 }
 
 // 1.14d mac: 000a0a41
-void __stdcall CMD_AutomapToggleParty() {
+void __stdcall CmdAutomapToggleParty() {
     BOOL BVar1 = UI::Automap::GetParty();
     BOOL bNotBVar1 = !BVar1;
     UI::Automap::SetParty(bNotBVar1);
 }
 
 // 1.14d mac: 000a0a61
-void __stdcall CMD_AutomapTogglePartyNames() {
+void __stdcall CmdAutomapTogglePartyNames() {
     int32_t bPartyNames = UI::Automap::GetPartyNames();
     BOOL bNotPartyNames = !bPartyNames;
     UI::Automap::SetPartyNames(bNotPartyNames);
 }
 
 // 1.14d mac: 000a0e5a
-void __stdcall CMD_AutomapToggleLeft() {
+void __stdcall CmdAutomapToggleLeft() {
     int32_t bLeft = UI::Automap::GetLeft();
     BOOL bNotLeft = !bLeft;
     UI::Automap::SetLeft(bNotLeft);
 }
 
 // 1.14d mac: 000a0a81
-void __stdcall CMD_ToggleSkillTree() {
+void __stdcall CmdToggleSkillTree() {
     UI::ui::SetUIFlag(UI_SKILLTREE, UI_TOGGLE, 1);
 }
 
 // 1.14d mac: 000a0aa8
-void __stdcall CMD_ToggleSkillSelect() {
+void __stdcall CmdToggleSkillSelect() {
     UI::ui::SetUIFlag(UI_SKILLSELECT, UI_TOGGLE, 0);
     UI::SpellSel::SetMouseHandFlag(0);
 }
@@ -297,8 +297,8 @@ void __stdcall CMD_ToggleSkillSelect() {
 // Skill hotkey slot nSlot (ESI): ignored while exiting or dead, and slots above 8 need the expansion. With the skill-select UI open it calls HandleSkillSelection, otherwise ActivateSkillSlot. The range assert (View.cpp line 252) tests nSlot < 0 && nSlot > 15 and can never fire.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 // 1.14d mac: 000a3180
-static void __stdcall CMD_SelectSkillHotkeySlot(int nSlot) {
-    BOOL BVar1 = GAME::Game::GAMEDATA_GetExitFlag3();
+static void __stdcall CmdSelectSkillHotkeySlot(int nSlot) {
+    BOOL BVar1 = GAME::Game::GetExitFlag3();
     if (BVar1) {
       return;
     }
@@ -308,7 +308,7 @@ static void __stdcall CMD_SelectSkillHotkeySlot(int nSlot) {
       return;
     }
     if (nSlot > 8) {
-      BVar1 = GAME::Game::CLIENT_CheckExpansion();
+      BVar1 = GAME::Game::CheckExpansion();
       if (!BVar1) {
         return;
       }
@@ -329,8 +329,8 @@ static void __stdcall CMD_SelectSkillHotkeySlot(int nSlot) {
 }
 
 // 1.14d mac: 000a0adb
-void __stdcall CMD_ActivateSkillSlot_F1() {
-    BOOL BVar1 = GAME::Game::GAMEDATA_GetExitFlag3();
+void __stdcall CmdActivateSkillSlotF1() {
+    BOOL BVar1 = GAME::Game::GetExitFlag3();
     if (BVar1) {
       return;
     }
@@ -350,8 +350,8 @@ void __stdcall CMD_ActivateSkillSlot_F1() {
 }
 
 // 1.14d mac: 000a0ae6
-void __stdcall CMD_ActivateSkillSlot_F2() {
-    BOOL BVar1 = GAME::Game::GAMEDATA_GetExitFlag3();
+void __stdcall CmdActivateSkillSlotF2() {
+    BOOL BVar1 = GAME::Game::GetExitFlag3();
     if (BVar1) {
       return;
     }
@@ -371,8 +371,8 @@ void __stdcall CMD_ActivateSkillSlot_F2() {
 }
 
 // 1.14d mac: 000a0af4
-void __stdcall CMD_ActivateSkillSlot_F3() {
-    BOOL BVar1 = GAME::Game::GAMEDATA_GetExitFlag3();
+void __stdcall CmdActivateSkillSlotF3() {
+    BOOL BVar1 = GAME::Game::GetExitFlag3();
     if (BVar1) {
       return;
     }
@@ -392,8 +392,8 @@ void __stdcall CMD_ActivateSkillSlot_F3() {
 }
 
 // 1.14d mac: 000a0b02
-void __stdcall CMD_ActivateSkillSlot_F4() {
-    BOOL BVar1 = GAME::Game::GAMEDATA_GetExitFlag3();
+void __stdcall CmdActivateSkillSlotF4() {
+    BOOL BVar1 = GAME::Game::GetExitFlag3();
     if (BVar1) {
       return;
     }
@@ -413,8 +413,8 @@ void __stdcall CMD_ActivateSkillSlot_F4() {
 }
 
 // 1.14d mac: 000a0b10
-void __stdcall CMD_ActivateSkillSlot_F5() {
-    BOOL BVar1 = GAME::Game::GAMEDATA_GetExitFlag3();
+void __stdcall CmdActivateSkillSlotF5() {
+    BOOL BVar1 = GAME::Game::GetExitFlag3();
     if (BVar1) {
       return;
     }
@@ -434,8 +434,8 @@ void __stdcall CMD_ActivateSkillSlot_F5() {
 }
 
 // 1.14d mac: 000a0b1e
-void __stdcall CMD_ActivateSkillSlot_F6() {
-    BOOL BVar1 = GAME::Game::GAMEDATA_GetExitFlag3();
+void __stdcall CmdActivateSkillSlotF6() {
+    BOOL BVar1 = GAME::Game::GetExitFlag3();
     if (BVar1) {
       return;
     }
@@ -455,8 +455,8 @@ void __stdcall CMD_ActivateSkillSlot_F6() {
 }
 
 // 1.14d mac: 000a0b2c
-void __stdcall CMD_ActivateSkillSlot_F7() {
-    BOOL BVar1 = GAME::Game::GAMEDATA_GetExitFlag3();
+void __stdcall CmdActivateSkillSlotF7() {
+    BOOL BVar1 = GAME::Game::GetExitFlag3();
     if (BVar1) {
       return;
     }
@@ -476,8 +476,8 @@ void __stdcall CMD_ActivateSkillSlot_F7() {
 }
 
 // 1.14d mac: 000a0b3a
-void __stdcall CMD_ActivateSkillSlot_F8() {
-    BOOL BVar1 = GAME::Game::GAMEDATA_GetExitFlag3();
+void __stdcall CmdActivateSkillSlotF8() {
+    BOOL BVar1 = GAME::Game::GetExitFlag3();
     if (BVar1) {
       return;
     }
@@ -497,8 +497,8 @@ void __stdcall CMD_ActivateSkillSlot_F8() {
 }
 
 // 1.14d mac: 000a0e7a
-void __stdcall CMD_ActivateSkillSlot_F9() {
-    BOOL BVar1 = GAME::Game::GAMEDATA_GetExitFlag3();
+void __stdcall CmdActivateSkillSlotF9() {
+    BOOL BVar1 = GAME::Game::GetExitFlag3();
     if (BVar1) {
       return;
     }
@@ -518,8 +518,8 @@ void __stdcall CMD_ActivateSkillSlot_F9() {
 }
 
 // 1.14d mac: 000a0e88
-void __stdcall CMD_ActivateSkillSlot_F10() {
-    BOOL BVar1 = GAME::Game::GAMEDATA_GetExitFlag3();
+void __stdcall CmdActivateSkillSlotF10() {
+    BOOL BVar1 = GAME::Game::GetExitFlag3();
     if (BVar1) {
       return;
     }
@@ -529,7 +529,7 @@ void __stdcall CMD_ActivateSkillSlot_F10() {
       return;
     }
 
-    BVar1 = GAME::Game::CLIENT_CheckExpansion();
+    BVar1 = GAME::Game::CheckExpansion();
     if (!BVar1) {
       return;
     }
@@ -544,8 +544,8 @@ void __stdcall CMD_ActivateSkillSlot_F10() {
 }
 
 // 1.14d mac: 000a0e96
-void __stdcall CMD_ActivateSkillSlot_F11() {
-    BOOL BVar1 = GAME::Game::GAMEDATA_GetExitFlag3();
+void __stdcall CmdActivateSkillSlotF11() {
+    BOOL BVar1 = GAME::Game::GetExitFlag3();
     if (BVar1) {
       return;
     }
@@ -555,7 +555,7 @@ void __stdcall CMD_ActivateSkillSlot_F11() {
       return;
     }
 
-    BVar1 = GAME::Game::CLIENT_CheckExpansion();
+    BVar1 = GAME::Game::CheckExpansion();
     if (!BVar1) {
       return;
     }
@@ -570,8 +570,8 @@ void __stdcall CMD_ActivateSkillSlot_F11() {
 }
 
 // 1.14d mac: 000a0ea4
-void __stdcall CMD_ActivateSkillSlot_F12() {
-    BOOL BVar1 = GAME::Game::GAMEDATA_GetExitFlag3();
+void __stdcall CmdActivateSkillSlotF12() {
+    BOOL BVar1 = GAME::Game::GetExitFlag3();
     if (BVar1) {
       return;
     }
@@ -581,7 +581,7 @@ void __stdcall CMD_ActivateSkillSlot_F12() {
       return;
     }
 
-    BVar1 = GAME::Game::CLIENT_CheckExpansion();
+    BVar1 = GAME::Game::CheckExpansion();
     if (!BVar1) {
       return;
     }
@@ -596,8 +596,8 @@ void __stdcall CMD_ActivateSkillSlot_F12() {
 }
 
 // 1.14d mac: 000a0eb2
-void __stdcall CMD_ActivateSkillSlot_F13() {
-    BOOL BVar1 = GAME::Game::GAMEDATA_GetExitFlag3();
+void __stdcall CmdActivateSkillSlotF13() {
+    BOOL BVar1 = GAME::Game::GetExitFlag3();
     if (BVar1) {
       return;
     }
@@ -607,7 +607,7 @@ void __stdcall CMD_ActivateSkillSlot_F13() {
       return;
     }
 
-    BVar1 = GAME::Game::CLIENT_CheckExpansion();
+    BVar1 = GAME::Game::CheckExpansion();
     if (!BVar1) {
       return;
     }
@@ -622,8 +622,8 @@ void __stdcall CMD_ActivateSkillSlot_F13() {
 }
 
 // 1.14d mac: 000a0ec0
-void __stdcall CMD_ActivateSkillSlot_F14() {
-    BOOL BVar1 = GAME::Game::GAMEDATA_GetExitFlag3();
+void __stdcall CmdActivateSkillSlotF14() {
+    BOOL BVar1 = GAME::Game::GetExitFlag3();
     if (BVar1) {
       return;
     }
@@ -633,7 +633,7 @@ void __stdcall CMD_ActivateSkillSlot_F14() {
       return;
     }
 
-    BVar1 = GAME::Game::CLIENT_CheckExpansion();
+    BVar1 = GAME::Game::CheckExpansion();
     if (!BVar1) {
       return;
     }
@@ -648,8 +648,8 @@ void __stdcall CMD_ActivateSkillSlot_F14() {
 }
 
 // 1.14d mac: 000a0ece
-void __stdcall CMD_ActivateSkillSlot_F15() {
-    BOOL BVar1 = GAME::Game::GAMEDATA_GetExitFlag3();
+void __stdcall CmdActivateSkillSlotF15() {
+    BOOL BVar1 = GAME::Game::GetExitFlag3();
     if (BVar1) {
       return;
     }
@@ -659,7 +659,7 @@ void __stdcall CMD_ActivateSkillSlot_F15() {
       return;
     }
 
-    BVar1 = GAME::Game::CLIENT_CheckExpansion();
+    BVar1 = GAME::Game::CheckExpansion();
     if (!BVar1) {
       return;
     }
@@ -674,8 +674,8 @@ void __stdcall CMD_ActivateSkillSlot_F15() {
 }
 
 // 1.14d mac: 000a0edc
-void __stdcall CMD_ActivateSkillSlot_F16() {
-    BOOL BVar1 = GAME::Game::GAMEDATA_GetExitFlag3();
+void __stdcall CmdActivateSkillSlotF16() {
+    BOOL BVar1 = GAME::Game::GetExitFlag3();
     if (BVar1) {
       return;
     }
@@ -685,7 +685,7 @@ void __stdcall CMD_ActivateSkillSlot_F16() {
       return;
     }
 
-    BVar1 = GAME::Game::CLIENT_CheckExpansion();
+    BVar1 = GAME::Game::CheckExpansion();
     if (!BVar1) {
       return;
     }
@@ -703,7 +703,7 @@ namespace UI { namespace ui {
 
 // 1.14d mac: 000a07c8
 void __stdcall ToggleBeltRows() {
-    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnit_UI();
+    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
     if (!pUnit) {
       return;
     }
@@ -724,51 +724,51 @@ void __stdcall ToggleBeltRows() {
 }} // namespace UI::ui
 
 // 1.14d mac: 000a0b6c
-void __stdcall thunk_NET_D2GS_CLIENT_Send_SHORT_Walk() {
-    GAME::Msg::NET_D2GS_CLIENT_Send_SHORT('?', 0x19);
+void __stdcall D2GSSendShortWalkThunk() {
+    GAME::Msg::D2GSSendShort('?', 0x19);
 }
 
 // 1.14d mac: 000a0baa
-void __stdcall thunk_NET_D2GS_CLIENT_Send_SHORT_WalkToEntity() {
-    GAME::Msg::NET_D2GS_CLIENT_Send_SHORT('?', 0x1b);
+void __stdcall D2GSSendShortWalkToEntityThunk() {
+    GAME::Msg::D2GSSendShort('?', 0x1b);
 }
 
 // 1.14d mac: 000a0bc9
-void __stdcall thunk_NET_D2GS_CLIENT_Send_SHORT_Run() {
-    GAME::Msg::NET_D2GS_CLIENT_Send_SHORT('?', 0x1c);
+void __stdcall D2GSSendShortRunThunk() {
+    GAME::Msg::D2GSSendShort('?', 0x1c);
 }
 
 // 1.14d mac: 000a0be8
-void __stdcall thunk_NET_D2GS_CLIENT_Send_SHORT_RunToEntity() {
-    GAME::Msg::NET_D2GS_CLIENT_Send_SHORT('?', 0x1d);
+void __stdcall D2GSSendShortRunToEntityThunk() {
+    GAME::Msg::D2GSSendShort('?', 0x1d);
 }
 
 // 1.14d mac: 000a0c07
-void __stdcall thunk_NET_D2GS_CLIENT_Send_SHORT_LeftSkillOnLoc() {
-    GAME::Msg::NET_D2GS_CLIENT_Send_SHORT('?', 0x1e);
+void __stdcall D2GSSendShortLeftSkillOnLocThunk() {
+    GAME::Msg::D2GSSendShort('?', 0x1e);
 }
 
 // 1.14d mac: 000a0c26
-void __stdcall thunk_NET_D2GS_CLIENT_Send_SHORT_LeftSkillOnEntity() {
-    GAME::Msg::NET_D2GS_CLIENT_Send_SHORT('?', 0x1f);
+void __stdcall D2GSSendShortLeftSkillOnEntityThunk() {
+    GAME::Msg::D2GSSendShort('?', 0x1f);
 }
 
 // 1.14d mac: 000a0f45
-void __stdcall thunk_NET_D2GS_CLIENT_Send_SHORT_LeftSkillOnLocEx() {
-    GAME::Msg::NET_D2GS_CLIENT_Send_SHORT('?', 0x20);
+void __stdcall D2GSSendShortLeftSkillOnLocExThunk() {
+    GAME::Msg::D2GSSendShort('?', 0x20);
 }
 
 // 1.14d mac: 000a0d60
-void __stdcall CMD_SetHoldAlt() {
+void __stdcall CmdSetHoldAlt() {
     UI::ui::SetUIFlag(UI_HOLDALT, UI_SET, 0);
 }
 
 // 1.14d mac: 000a0cbe
-void __stdcall CMD_StopRun() {
+void __stdcall CmdStopRun() {
     BOOL _bAlwaysRun;
     bool bAlwaysRun;
     GAME::Game::SetRunKeyDown(0);
-    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnit_UI();
+    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
     if (!pUnit) {
       return;
     }
@@ -778,29 +778,29 @@ void __stdcall CMD_StopRun() {
       return;
     }
 
-    UNIT::UnitMode::UNITMODE_SetAnimMode(pUnit, Walk);
-    GAME::Msg::NET_D2GS_CLIENT_Send_CMD(0x54);
+    UNIT::UnitMode::SetAnimMode(pUnit, Walk);
+    GAME::Msg::D2GSSendCmd(0x54);
 }
 
 // 1.14d mac: 000a0d49
-void __stdcall CMD_ClearClickModifier() {
-    GAME::Game::GAMEDATA_SetClickModifier(0);
+void __stdcall CmdClearClickModifier() {
+    GAME::Game::SetClickModifier(0);
 }
 
 // 1.14d mac: 000a0d87
-void __stdcall CMD_ReleaseHoldAltAndClearSelection() {
+void __stdcall CmdReleaseHoldAltAndClearSelection() {
     UI::ui::SetUIFlag(UI_HOLDALT, UI_RESET, 0);
     GAME::Select::ClearSelectedUnit();
 }
 
 // Update room light pulse using light map + sin table; reset when level changes or timer ends.
-void __stdcall ClientLight_UpdateRoomLightPulse() {
+void __stdcall UpdateRoomLightPulse() {
     uint32_t nAmbientArg = 0;
     uint8_t* pBlue = &gRoomLightPulse.nLightRoomBlue;
     uint8_t* pGreen = &gRoomLightPulse.nLightRoomGreen;
     uint8_t* pRed = &gRoomLightPulse.nLightRoomRed;
     uint32_t nAmbientColor = 0;
-    Draw::LightMap::ROOM_GetAmbientLightColor(UNIT::CUnit::GetCurrentRoom(), &nAmbientColor, (char*)pRed, (char*)pGreen, (char*)pBlue, nAmbientArg);
+    Draw::LightMap::RoomGetAmbientLightColor(UNIT::CUnit::GetCurrentRoom(), &nAmbientColor, (char*)pRed, (char*)pGreen, (char*)pBlue, nAmbientArg);
     if (gRoomLightPulse.nCurrentTick < gRoomLightPulse.nFadeInDuration) {
       gRoomLightPulse.nLightPulseIntensity = (int)(Fog::MathSinTableF32GetOffset(gRoomLightPulse.nSinOffset) * (float)nAmbientColor);
       gRoomLightPulse.nSinOffset = (gRoomLightPulse.nCurrentTick << 7) / gRoomLightPulse.nFadeInDuration;
@@ -827,7 +827,7 @@ void __stdcall ClientLight_UpdateRoomLightPulse() {
     }
 }
 
-int32_t __fastcall RNG_GetRandomInRangeWithMin(uint32_t * pSeed, int32_t nMin, int32_t nRange) {
+int32_t __fastcall RngGetRandomInRangeWithMin(uint32_t * pSeed, int32_t nMin, int32_t nRange) {
     int64_t nNextSeed = (uint64_t)*pSeed * 0x6ac690c5 + (uint64_t)pSeed[1];
     *(int64_t*)pSeed = nNextSeed;
     return (nRange - 1U & (uint32_t)nNextSeed) + nMin;
@@ -835,25 +835,25 @@ int32_t __fastcall RNG_GetRandomInRangeWithMin(uint32_t * pSeed, int32_t nMin, i
 
 // Returns 1 if the current arena level flag (bit 1 of CLIENT_ArenaFlags) is set, indicating the active level is designated as an arena level.
 // 1.14d mac: 0006c23a
-int32_t __stdcall CLIENT_IsArenaLevel() {
+int32_t __stdcall IsArenaLevel() {
     return (uint8_t)(uint8_t)CLIENT_ArenaFlags >> 1 & 1;
 }
 
 // Returns the global CLIENT_ArenaFlags bitmask controlling arena mode, arena level, and default-active state for the current game client context.
 // 1.14d mac: 0006c250
-eD2ArenaFlags __stdcall CLIENT_GetArenaFlags() {
+eD2ArenaFlags __stdcall GetArenaFlags() {
     return CLIENT_ArenaFlags;
 }
 
 // Overwrites the global CLIENT_ArenaFlags with the provided eArenaFlags value, setting the full arena mode/level bitmask for the client.
 // 1.14d mac: 0006c261
-void __fastcall CLIENT_SetArenaFlags(eD2ArenaFlags eArenaFlags) {
+void __fastcall SetArenaFlags(eD2ArenaFlags eArenaFlags) {
     CLIENT_ArenaFlags = eArenaFlags;
 }
 
 // Sets or clears the ARENAFLAG_DefaultActive bit in CLIENT_ArenaFlags. bSet!=0 clears the bit (marks client as not default-active); bSet==0 sets the bit.
 // 1.14d mac: 0006c275
-void __fastcall CLIENT_ToggleDefaultActiveFlag(int32_t bSet) {
+void __fastcall ToggleDefaultActiveFlag(int32_t bSet) {
     if (bSet) {
       CLIENT_ArenaFlags &= ~ARENAFLAG_DefaultActive;
       return;
@@ -862,45 +862,45 @@ void __fastcall CLIENT_ToggleDefaultActiveFlag(int32_t bSet) {
     CLIENT_ArenaFlags |= ARENAFLAG_DefaultActive;
 }
 
-uint32_t __stdcall ROSTER_GetArenaKillCountGlobal() {
+uint32_t __stdcall RosterGetArenaKillCountGlobal() {
     // Static local variables (originally global data)
-    static uint32_t gaChattablePlayers = 0x3; D2_STATIC_GUARD(gaChattablePlayers, "D2Client::ROSTER_GetArenaKillCountGlobal::gaChattablePlayers");
+    static uint32_t gaChattablePlayers = 0x3; D2_STATIC_GUARD(gaChattablePlayers, "D2Client::RosterGetArenaKillCountGlobal::gaChattablePlayers");
 
     return gaChattablePlayers;
 }
 
-int Unreferenced_0047a9e0() {
+int Unknown1() {
     return CLIENT_ArenaFlags & 0x40;
 }
 
-int Unreferenced_0047a9f0() {
+int Unknown2() {
     return CLIENT_ArenaFlags & 0x80;
 }
 
-int Unreferenced_0047aa00() {
+int Unknown3() {
     return CLIENT_ArenaFlags & 0x200;
 }
 
-// Stores the default player class id (global 0x00712f00) that CLIENT_GetDefaultCharClass returns.
-// Provenance: only writer of 0x00712f00, paired with the getter's only read; sole caller ClientInit_PlayerClassId.
+// Stores the default player class id (global 0x00712f00) that GetDefaultCharClass returns.
+// Provenance: only writer of 0x00712f00, paired with the getter's only read; sole caller PlayerClassId.
 // 1.14d mac: 0006c29b
-void __fastcall CLIENT_SetDefaultCharClass(eD2PlayerClassIDDWORD dwValue) {
+void __fastcall SetDefaultCharClass(eD2PlayerClassIDDWORD dwValue) {
     eD2PlayerClassIDDWORD_00712f00 = dwValue;
 }
 
 // Returns the default player class ID stored in global _eD2PlayerClassID_00712f00, used when creating a new character without an explicit class selection.
 // 1.14d mac: 0006c2af
-eD2PlayerClassIDDWORD __stdcall CLIENT_GetDefaultCharClass() {
+eD2PlayerClassIDDWORD __stdcall GetDefaultCharClass() {
     return eD2PlayerClassIDDWORD_00712f00;
 }
 
 // Returns 1 if arena mode is active (bit 8 of CLIENT_ArenaFlags is set), indicating the game session is running in arena/PvP mode.
 // 1.14d mac: 0006c2c0
-uint32_t __stdcall CLIENT_IsArenaMode() {
+uint32_t __stdcall IsArenaMode() {
     return CLIENT_ArenaFlags >> 8 & 1;
 }
 
-int __fastcall Unreferenced_0047aa40(uint16_t * pChar) {
+int __fastcall IsWhitespace(uint16_t * pChar) {
     if (*pChar < 0x100) {
       int iVar1;
       iVar1 = isspace((uint32_t)*pChar);
@@ -912,17 +912,17 @@ int __fastcall Unreferenced_0047aa40(uint16_t * pChar) {
 
 // Small callback/thunk that reads a party names field from ECX+0x124 and forwards it to SetPartyNames.
 // 1.14d mac: 000dc0d4
-void __fastcall AUTOMAP_UpdatePartyNamesCallback(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
+void __fastcall AutomapUpdatePartyNamesCallback(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
     UI::Automap::SetPartyNames(pItem->nImageIndex);
 }
 
 // 1.14d mac: 0011e7c0
-void __fastcall MONUNIQUE_Clt_SpawnPainWormDeathExplosion(D2UnitStrc * pUnit, int32_t nUMod, int32_t bIsChampion) {
-    UNIT::MonUnique::MONUNIQUE_PregnantCorpseBurst(pUnit);
+void __fastcall MonUniqueCltSpawnPainWormDeathExplosion(D2UnitStrc * pUnit, int32_t nUMod, int32_t bIsChampion) {
+    UNIT::MonUnique::PregnantCorpseBurst(pUnit);
 }
 
 // 1.14d mac: 000f47a4
-void __fastcall TRADE_HandleTradeComplete(int32_t nValue, char bIsGoldAmount) {
+void __fastcall TradeHandleTradeComplete(int32_t nValue, char bIsGoldAmount) {
     if (bIsGoldAmount != '\0') {
       gnTradePlayerGoldAmount = nValue;
       return;
@@ -932,36 +932,36 @@ void __fastcall TRADE_HandleTradeComplete(int32_t nValue, char bIsGoldAmount) {
 }
 
 // 1.14d mac: 000f47c6
-int __stdcall D2CLIENT_GetTradeAcceptedFlags() {
+int __stdcall GetTradeAcceptedFlags() {
     return gnTradeAcceptedFlags;
 }
 
 // 1.14d mac: 000f47d7
-int __stdcall D2CLIENT_GetTradePlayerGoldAmount() {
+int __stdcall GetTradePlayerGoldAmount() {
     return gnTradePlayerGoldAmount;
 }
 
 // 1.14d mac: 000f47e8
-void __fastcall TRADE_SendGoldToPartner(uint32_t nGoldAmount) {
+void __fastcall TradeSendGoldToPartner(uint32_t nGoldAmount) {
     if (UI::Trade::g_nTradeWindowState != 4 && UI::Trade::g_nTradeWindowState != 5 && UI::Trade::g_nTradeWindowState != 6) {
-      uint32_t nPlayerGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnit_UI(), UNITSTAT_gold, 0);
+      uint32_t nPlayerGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnitUI(), UNITSTAT_gold, 0);
       if (nGoldAmount >= nPlayerGold) {
         gnTradePlayerGoldAmount = nPlayerGold;
-        GAME::Msg::NET_D2GS_CLIENT_Send_SHORT_SHORT_SHORT(0x4f, 8, (int16_t)(nPlayerGold >> 0x10), (int16_t)nPlayerGold);
+        GAME::Msg::D2GSSendShortShortShort(0x4f, 8, (int16_t)(nPlayerGold >> 0x10), (int16_t)nPlayerGold);
         return;
       }
 
       gnTradePlayerGoldAmount = nGoldAmount;
-      GAME::Msg::NET_D2GS_CLIENT_Send_SHORT_SHORT_SHORT(0x4f, 8, (int16_t)(nGoldAmount >> 0x10), (int16_t)nGoldAmount);
+      GAME::Msg::D2GSSendShortShortShort(0x4f, 8, (int16_t)(nGoldAmount >> 0x10), (int16_t)nGoldAmount);
       return;
     }
 
-    GAME::Msg::NET_D2GS_CLIENT_Send_SHORT_SHORT_SHORT(0x4f, 7, 0, 0);
+    GAME::Msg::D2GSSendShortShortShort(0x4f, 7, 0, 0);
     UI::Trade::g_nTradeWindowState = 3;
 }
 
 // 1.14d mac: 000f489d
-int __stdcall TRADE_IsTradeThrottled() {
+int __stdcall TradeIsTradeThrottled() {
     if (UI::Trade::g_nTradeWindowState == 7) {
       DWORD dwTickCount;
       if (UI::Trade::gdwTradeThrottleTimestamp != -1) {
@@ -970,10 +970,10 @@ int __stdcall TRADE_IsTradeThrottled() {
           UI::Inv::ResetShopState();
           UI::Trade::g_nTradeWindowState = 0;
           UI::ui::CloseTradeWindow(0);
-          GAME::Msg::NET_D2GS_CLIENT_Send_0x69();
-          ClientModeInGame::D2CLIENT_SetExitVar1(0);
-          GAME::Game::D2CLIENT_SetExitVar2(1);
-          GAME::Game::D2CLIENT_SetExitVar3ToTrue();
+          GAME::Msg::SendLeaveGame();
+          ClientModeInGame::SetExitVar1(0);
+          GAME::Game::SetExitVar2(1);
+          GAME::Game::SetExitVar3ToTrue();
         }
       }
 
@@ -984,11 +984,11 @@ int __stdcall TRADE_IsTradeThrottled() {
 }
 
 // 1.14d mac: 000f3b11
-void __stdcall SHOP_CleanupAssets() {
+void __stdcall ShopFreeAssets() {
     UI::ui::CloseTradeWindow(0);
 }
 
-void __fastcall NET_D2GS_CLIENT_Handle0x50_QuestSpecial(D2GSPacketSrv0x50 * pPacket) {
+void __fastcall SCmdQuestSpecial(D2GSPacketSrv0x50 * pPacket) {
     switch (pPacket->nMessageType) {
       case 0x24:
         UI::QuestLog::SetZooSpawnFlag((uint32_t)pPacket->aPayload[0]);
@@ -1010,22 +1010,22 @@ void __fastcall NET_D2GS_CLIENT_Handle0x50_QuestSpecial(D2GSPacketSrv0x50 * pPac
         UI::Text::HandleScrollLinePacket(pPacket);
       return;
       case 0x17:
-        GAME::Msg::NET_D2GS_CLIENT_Send_0x69();
-      ClientModeInGame::D2CLIENT_SetExitVar1(0);
-      GAME::Game::D2CLIENT_SetExitVar2(1);
-      GAME::Game::D2CLIENT_SetExitVar3ToTrue();
+        GAME::Msg::SendLeaveGame();
+      ClientModeInGame::SetExitVar1(0);
+      GAME::Game::SetExitVar2(1);
+      GAME::Game::SetExitVar3ToTrue();
       return;
     }
 }
 
 // Handles GS→client packet 0x5E (quest availability update): copies 37 bytes (9 dwords + 1 byte) from packet payload into aQuestAvailabilityPacket global buffer, then sets bReceivedQuestAvailabilityPacket=1.
 // 1.14d mac: 0007ee6c
-void __fastcall NET_D2GS_CLIENT_Incoming0x5E_QUESTPICKS(char * pBytes) {
+void __fastcall SCmdQuestPickS(char * pBytes) {
     memcpy(aQuestAvailabilityPacket, pBytes + 1, sizeof(aQuestAvailabilityPacket));
     bReceivedQuestAvailabilityPacket = 1;
 }
 
-int __stdcall Unreferenced_004b92d0(int param_1) {
+int __stdcall HasReceivedQuestAvailability(int param_1) {
     return bReceivedQuestAvailabilityPacket;
 }
 
@@ -1044,18 +1044,18 @@ uint32_t __stdcall GetQuestAvailabilityByIndex(int32_t nUnused, int32_t nQuestIn
     }
 }
 
-void __fastcall thunk_ExitGamePlayCutScene(uint8_t * pPacket) {
+void __fastcall ExitGamePlayCutSceneThunk(uint8_t * pPacket) {
     ExitGamePlayCutScene((uint32_t)pPacket[1]);
 }
 
 // Handles GS→client packet 0x89: forwards byte pBytes[1] (subcommand/type) to Storm::Source::ClientEngine::HandleIncoming0x89 for game-state update processing.
-void __fastcall NET_D2GS_CLIENT_Incoming0x89_QUESTEVENTTRIGGER(char * pBytes) {
-    Source::ClientEngine::HandleIncoming0x89((uint32_t)(uint8_t)pBytes[1]);
+void __fastcall SCmdQuestEventTrigger(char * pBytes) {
+    Source::ClientEngine::DispatchQuestEvent((uint32_t)(uint8_t)pBytes[1]);
 }
 
 // The item on the local player's cursor, or NULL without a player. Unreferenced in 1.14d.
 D2UnitStrc * __stdcall Unreferenced_004bf990() {
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
+    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
     if (pPlayer) {
       return D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pPlayer->pInventory);
     }
@@ -1063,12 +1063,12 @@ D2UnitStrc * __stdcall Unreferenced_004bf990() {
     return nullptr;
 }
 
-int __stdcall TEXT_EmptyCallback() {
+int __stdcall TextEmptyCallback() {
     return 0;
 }
 
 // 1.14d mac: 000fa22c
-void __stdcall TEXT_InitializeTextSystem() {
+void __stdcall TextInitTextSystem() {
     UI::ui::gnPlayerCashDisplay = 0;
     UI::ui::gnNpcShopActiveTab = 0;
     gnNpcShopSecondActiveTab = 0;
@@ -1089,7 +1089,7 @@ void __stdcall TEXT_InitializeTextSystem() {
     } while (nCount);
 }
 
-void __stdcall TEXT_SetUnknownFlag(D2UIMouseMsgStrc * pMsg) {
+void __stdcall TextSetUnknownFlag(D2UIMouseMsgStrc * pMsg) {
     D2Win::Src::D2WinFont::TextTooltipSetAttributes(nullptr, -1, -1, 0, 0);
     UI::Panel::CalcBeltSlotIndex(pMsg);
     if (UI::ui::gnPlayerCashDisplay != 1) {
@@ -1099,12 +1099,12 @@ void __stdcall TEXT_SetUnknownFlag(D2UIMouseMsgStrc * pMsg) {
     UI::Inv::HandleInventoryMouseMove(pMsg);
 }
 
-int __stdcall TEXT_EmptyCallback_Unref_004c2530() {
+int __stdcall TextEmptyCallback2() {
     return 0;
 }
 
 // 1.14d mac: 001288b4
-void __stdcall SOUND_ClearGlobalState() {
+void __stdcall SoundClearGlobalState() {
     UNIT::UnitSnd::gnSoundLastInitTick = 0;
     UNIT::UnitSnd::gdwSoundChannelIndex = 0;
     UNIT::UnitSnd::gnSoundInitCooldown = 0x5a;
@@ -1114,7 +1114,7 @@ void __stdcall SOUND_ClearGlobalState() {
 }
 
 // 1.14d mac: 0006291c
-void __stdcall DRAW_WORLD_SetWarpFadeTimer() {
+void __stdcall DrawWorldSetWarpFadeTimer() {
     DWORD dwTickCount = GetTickCount();
     gdwWarpFadeExpireTime = dwTickCount + 500;
 }
@@ -1128,7 +1128,7 @@ void __stdcall DRAW_WORLD_SetWarpFadeTimer() {
 // @wasnamed DRAW_WORLD_FadeEffectJustWarped
 // Draws the post-warp black fade-out over the play area, ramping alpha down over 500 ms.
 // 1.14d mac: 0006293d
-void __stdcall dSceneTransitionDraw() {
+void __stdcall DSceneTransitionDraw() {
     if (!gdwWarpFadeExpireTime) {
       return;
     }
@@ -1156,12 +1156,12 @@ void __stdcall dSceneTransitionDraw() {
 }
 
 // 1.14d mac: 00062a07
-void __stdcall DRAW_WORLD_ClearWarpFadeTimer() {
+void __stdcall DrawWorldClearWarpFadeTimer() {
     gdwWarpFadeExpireTime = 0;
 }
 
 // 1.14d mac: 0012b5ca
-int __fastcall CUNITEVENT_DispatchCallbacks(int nClientEvent, D2UnitStrc * pOwnerUnit, D2UnitStrc * pMissile, uint32_t dwParam4) {
+int __fastcall CUnitEventDispatchCallbacks(int nClientEvent, D2UnitStrc * pOwnerUnit, D2UnitStrc * pMissile, uint32_t dwParam4) {
     if (!pOwnerUnit) {
       return 0;
     }
@@ -1179,7 +1179,7 @@ int __fastcall CUNITEVENT_DispatchCallbacks(int nClientEvent, D2UnitStrc * pOwne
 }
 
 // 1.14d mac: 0011ed04
-int32_t __fastcall UI_GetDialogLineCount(int16_t nDialogId) {
+int32_t __fastcall UIGetDialogLineCount(int16_t nDialogId) {
     // Static local variables (originally global data)
     static uint32_t gnUIDialogLineCountA[1730] = {
     0xda0,
@@ -2912,7 +2912,7 @@ int32_t __fastcall UI_GetDialogLineCount(int16_t nDialogId) {
     0x4ecf,
     0x0,
     0x0
-}; D2_STATIC_GUARD(gnUIDialogLineCountA, "D2Client::UI_GetDialogLineCount::gnUIDialogLineCountA");
+}; D2_STATIC_GUARD(gnUIDialogLineCountA, "D2Client::UIGetDialogLineCount::gnUIDialogLineCountA");
 
     if (!gnDialogDataInitialized) {
       return 0;
@@ -2933,7 +2933,7 @@ int32_t __fastcall UI_GetDialogLineCount(int16_t nDialogId) {
     return 0;
 }
 
-pfnWardenCreateInterface __fastcall WARDEN_DecryptBuffer(D2WardenModuleStrc * ppModule, int, int32_t nOrdinal) {
+pfnWardenCreateInterface __fastcall WardenDecryptBuffer(D2WardenModuleStrc * ppModule, int, int32_t nOrdinal) {
     uint8_t* pContext = (uint8_t*)ppModule->pLibrary;
     if (!pContext) {
       return nullptr;
@@ -2951,7 +2951,7 @@ pfnWardenCreateInterface __fastcall WARDEN_DecryptBuffer(D2WardenModuleStrc * pp
 // Windows-only: the Mac build loads no Warden module (no VirtualProtect, no x86 module image).
 #else
 // Decrypt Warden anti-cheat module data using RSA/crypto operations
-uint32_t __fastcall WARDEN_DecryptModule(D2WardenModuleStrc * pModule, int, uint32_t * pHeader, uint32_t nOutputSize) {
+uint32_t __fastcall WardenDecryptModule(D2WardenModuleStrc * pModule, int, uint32_t * pHeader, uint32_t nOutputSize) {
     // The module image's header (0x28 bytes), followed in the raw data by its section table.
     struct WardenImageHeader {
         uint32_t dwImageSize;
@@ -3086,7 +3086,7 @@ leave_try:;
     D2_SEH_END
 
     if (bFailed) {
-      Warden::WARDEN_FreeModuleLibraries(pModule);
+      Warden::FreeModuleLibraries(pModule);
     }
 
     return !bFailed;
@@ -3102,8 +3102,8 @@ static inline void WARDEN_SwapBytes(uint8_t * pA, uint8_t * pB) {
 }
 
 // RC4 key schedule: fills pRc4State's 256-byte S-box with 0..255, zeroes the i/j bytes at +0x100/+0x101, then swaps S[i] with S[j], j += S[i] + pKey[i % nKeyLength].
-// The only caller, WARDEN_DecryptAndLoadModule, passes a 0x10-byte key; 1.14d asm 004e09c0..004e0a1a.
-void __fastcall WARDEN_RC4Init(D2RC4StateStrc * pRc4State, int, uint8_t * pKey, uint32_t nKeyLength) {
+// The only caller, sDecryptAndLoadModule, passes a 0x10-byte key; 1.14d asm 004e09c0..004e0a1a.
+void __fastcall WardenRC4Init(D2RC4StateStrc * pRc4State, int, uint8_t * pKey, uint32_t nKeyLength) {
     uint8_t nKeyIdx = 0;
     uint32_t i;
     for (i = 0; i < 0x100; i++) {
@@ -3121,17 +3121,17 @@ void __fastcall WARDEN_RC4Init(D2RC4StateStrc * pRc4State, int, uint8_t * pKey, 
 }
 
 // 1.14d mac: 000923e4
-void __fastcall SKILLSSOR_StatExpireCallback_ClearState(D2UnitStrc * pUnit, eD2States eState, D2StatListExStrc * pStatListEx) {
+void __fastcall SkillsSorStatExpireCallbackClearState(D2UnitStrc * pUnit, eD2States eState, D2StatListExStrc * pStatListEx) {
     D2Common::DATATBLS::ItemStats::SetState(pUnit, eState, 0);
 }
 
 using ::D2Common::Units::GetClassIdInline;
 
 // 1.14d mac: 000861ed
-void __fastcall SKILLSASS_StatExpireCallback_ClearState(D2UnitStrc * pUnit, eD2States eState, D2StatListExStrc * nParam) {
+void __fastcall SkillsAssStatExpireCallbackClearState(D2UnitStrc * pUnit, eD2States eState, D2StatListExStrc * nParam) {
     D2Common::DATATBLS::ItemStats::SetState(pUnit, eState, 0);
 }
 
-static void * keep_00468b20 = (0 ? (CMD_SelectSkillHotkeySlot(*(int *)0), (void *)0) : (void *)0);
+static void * keep_00468b20 = (0 ? (CmdSelectSkillHotkeySlot(*(int *)0), (void *)0) : (void *)0);
 
 } // namespace D2Client

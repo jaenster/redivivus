@@ -765,9 +765,9 @@ struct D2DrlgTileDataStrc {
     /* 0x18 */ struct D2TileLibraryEntryStrc * pTileLibraryEntry; // Pointer to DT1 tile library entry
     /* 0x1C */ int nTileType; // Tile orientation/type (0=floor, 3=left wall, 4=right wall, 0xD=shadow, etc)
     /* 0x20 */ struct D2DrlgTileDataStrc * pNext; // Next tile in linked list (or next in array when no links)
-    /* 0x24 */ int nTransitionFlags; // Bit0 = wall currently faded for player occlusion (selects aIntensityTable_Mode1 in dWallPass), bit1 = fade in progress, bit2 = hide when the fade ends (WALL2_AddWallTile, dWallPass)
-    /* 0x28 */ uint8_t nCurrentAlpha; // Current wall alpha (0xFF opaque, 0 hidden); drawn via DrawTransWallTile when not 0xFF, interpolated nAlphaStart->nAlphaEnd while nTransitionFlags bit1 is set (dWallPass, WALL2_DrawWallTilesWithAlpha)
-    /* 0x29 */ uint8_t nAlphaStart; // Fade start alpha; WALL2_AddWallTile sets 0x80/0xFF when the wall starts fading, the room-tile initialisers 0xFF
+    /* 0x24 */ int nTransitionFlags; // Bit0 = wall currently faded for player occlusion (selects aIntensityTable_Mode1 in dWallPass), bit1 = fade in progress, bit2 = hide when the fade ends (sAddWallTile, dWallPass)
+    /* 0x28 */ uint8_t nCurrentAlpha; // Current wall alpha (0xFF opaque, 0 hidden); drawn via DrawTransWallTile when not 0xFF, interpolated nAlphaStart->nAlphaEnd while nTransitionFlags bit1 is set (dWallPass, Wall2DrawWallTilesWithAlpha)
+    /* 0x29 */ uint8_t nAlphaStart; // Fade start alpha; sAddWallTile sets 0x80/0xFF when the wall starts fading, the room-tile initialisers 0xFF
     /* 0x2A */ uint8_t nAlphaEnd; // Fade target alpha; copied to nCurrentAlpha when the fade deadline nFadeEndTime passes
     /* 0x2B */ uint8_t nIntensity; // No 1.14d reader or writer found among the tile functions (the initialisers write only +0x28..+0x2a); name unverified
     /* 0x2C */ int nFadeEndTime; // GetTickCount() timestamp when fade animation ends
@@ -1384,7 +1384,7 @@ struct D2DynamicPathStrc {
     /* 0x020 */ struct D2RoomStrc * pRoomNext; // Previous/next room during transitions
     /* 0x024 */ int nPathPointIndex; // Current index in PathPoints array
     /* 0x028 */ int dwPathPoints; // Number of path points (max 77)
-    /* 0x02C */ struct D2DynamicPathStrc * pServerPath; // Server-authoritative path copy synced by CLIENT_SyncPathFromServer
+    /* 0x02C */ struct D2DynamicPathStrc * pServerPath; // Server-authoritative path copy synced by SyncPathFromServer
     /* 0x030 */ struct D2UnitStrc * pOwner; // Unit that owns this path
     /* 0x034 */ int nFlags; // eD2DynamicPathFlags bitmask
     /* 0x038 */ int nSavedPathPoints; // Saved path point count, cleared during recalc
@@ -1481,9 +1481,9 @@ struct D2GambleTableStrc {
 #ifndef D2_DEFINED_D2GfxInfoStrc
 #define D2_DEFINED_D2GfxInfoStrc
 struct D2GfxInfoStrc {
-    /* 0x00 */ uint8_t nComponentFlags[40]; // Per-component flags/state, 20 entries x 2 bytes each. Stride-2 byte access via GFXUTIL_GetGfxInfoComponent(nParam) = [nParam*2]
+    /* 0x00 */ uint8_t nComponentFlags[40]; // Per-component flags/state, 20 entries x 2 bytes each. Stride-2 byte access via GetGfxInfoComponent(nParam) = [nParam*2]
     /* 0x28 */ struct D2GfxInfoUnkStrc * pGfxInfoUnk; // Head of linked list of COF/mode cache entries
-    /* 0x2C */ struct D2GfxUnknown_0xa8 * pOverlayList; // Head of overlay linked list (nodes freed via FreeClientMemory in GFX_RemoveOverlayFromUnit)
+    /* 0x2C */ struct D2GfxUnknown_0xa8 * pOverlayList; // Head of overlay linked list (nodes freed via FreeClientMemory in RemoveOverlayFromUnit)
     /* 0x30 */ struct D2ParticleStrc * pParticle; // Particle system attachment
     /* 0x34 */ uint32_t dwCofDataFlags; // COF data flags, initialized to 2 in AllocGfxInfo. Accessed via GFX_GetGfxInfoField34/GFX_SetGfxInfoField34
     /* 0x38 */ int nPalShiftIndex; // Palette shift/gamma index
@@ -6264,7 +6264,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2MissilesTxt {
     };
     /* 0x006 */ uint8_t field_0x6;
     /* 0x007 */ uint8_t field_0x7;
-    /* 0x008 */ short nCltDoFunc; // function index (MISSILE_ClientFrameUpdate reads it as an index)
+    /* 0x008 */ short nCltDoFunc; // function index (ClientFrameUpdate reads it as an index)
     /* 0x00A */ short nCltHitFunc; // function index
     /* 0x00C */ short nSrvDoFunc; // function index
     /* 0x00E */ short nSrvHitFunc; // function index
@@ -7863,7 +7863,7 @@ struct D2UnitDataClientSide {
     /* 0x18 */ uint32_t dwSfxTicks; // Tick count for general SFX timing
     /* 0x1C */ uint32_t dwSfxAsyncTicks; // Tick count for async SFX (neutral sounds etc)
     /* 0x20 */ uint32_t dwSfxStepTicks; // Tick count for footstep SFX timing
-    /* 0x24 */ BOOL bHasActiveSound; // True if unit currently has active sounds playing; dword-wide: UNITSND_HasActiveSound reads [unit+0x88] (004cac93), SetHasActiveSound writes it (004cacc9); was bool
+    /* 0x24 */ BOOL bHasActiveSound; // True if unit currently has active sounds playing; dword-wide: HasActiveSound reads [unit+0x88] (004cac93), SetHasActiveSound writes it (004cacc9); was bool
     /* 0x28 */ uint16_t nLastClickX; // Last click X coordinate
     /* 0x2A */ uint16_t nLastClickY; // Last click Y coordinate
     /* 0x2C */ struct D2CUnitEventStrc * pCUnitEventList; // Linked list of client unit events (state GFX callbacks)

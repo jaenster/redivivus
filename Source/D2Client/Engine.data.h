@@ -24,7 +24,7 @@ extern D2UIFlagInitStrc gsUIEngineFlagInit2[4];
 // @data IMG_popupok_DiscPrompt
 // @wasnamed IMG_popupok
 // @evidence Loaded at 004606b4 and drawn by DrawPopupOk(1) from
-// LOADER_DrawInsertDiscScreen / fpGameLoopFunction.
+// LoaderDrawInsertDiscScreen / fpGameLoopFunction.
 // @caveat both this and 007a5244 are loaded from the IDENTICAL path Data\Global\UI\Bigmenu\popupok
 // with identical flags (004606a8 and 004606b9, ECX=0x6d6a14 both times). They are two independent
 // handles to the same asset; only the consumer distinguishes them, and that is what these names
@@ -34,5 +34,5 @@ extern D2ArchiveStrc * IMG_okcancelbtn;
 // @data IMG_popupok_ConnLost
 // @wasnamed IMG_popupok
 // @evidence Loaded at 004606c5 and drawn by DrawPopupOk(0) from
-// LOADER_DrawConnectionLostScreen. See the caveat on 007a523c.
+// LoaderDrawConnectionLostScreen. See the caveat on 007a523c.
 extern D2ArchiveStrc * IMG_popupok_ConnLost;

@@ -23,11 +23,11 @@ namespace D2Client::Core::Archive {
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
 // @sourcefile .\CORE\ARCHIVE.CPP
-struct DC6 * __fastcall IMAGE_LoadDC6Ex(char * szFilename, BOOL bUseDccExtension);
+struct DC6 * __fastcall ImageLoadDC6Ex(char * szFilename, BOOL bUseDccExtension);
 // @sourcefile .\CORE\ARCHIVE.CPP
-struct DC6 * __fastcall IMAGE_LoadWeatherDC6ToPointer(char * szFilename, uint32_t * pnSize, BOOL bUseDccExtension);
+struct DC6 * __fastcall ImageLoadWeatherDC6ToPointer(char * szFilename, uint32_t * pnSize, BOOL bUseDccExtension);
 // @sourcefile .\CORE\ARCHIVE.CPP
-void __fastcall DC6_FreeAndDelete(struct DC6 * pDC6);
+void __fastcall DC6FreeAndDelete(struct DC6 * pDC6);
 #endif // D2_MODULE_D2Client
 
 } // namespace D2Client::Core::Archive

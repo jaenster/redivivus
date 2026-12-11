@@ -4,7 +4,7 @@
   "file": "Source/D2Client/Engine/Cursor.cpp",
   "functions": [
     {
-      "name": "CURSOR_IsAnimated",
+      "name": "IsAnimated",
       "address": "00467df0",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Client::Cursor",
       "calledFunctions": [
-        "CURSOR_IsAnimated",
+        "IsAnimated",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -28,7 +28,7 @@
       ]
     },
     {
-      "name": "UI_GetCursorFrameOffset",
+      "name": "sUIGetCursorFrameOffset",
       "address": "00467e40",
       "lines": [
         {
@@ -38,7 +38,7 @@
       ],
       "namespace": "D2Client::Cursor",
       "calledFunctions": [
-        "UI_GetCursorFrameOffset",
+        "sUIGetCursorFrameOffset",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -55,7 +55,7 @@
       ]
     },
     {
-      "name": "UI_GetCursorMaxFrames",
+      "name": "sUIGetCursorMaxFrames",
       "address": "00467e90",
       "lines": [
         {
@@ -65,7 +65,7 @@
       ],
       "namespace": "D2Client::Cursor",
       "calledFunctions": [
-        "UI_GetCursorMaxFrames",
+        "sUIGetCursorMaxFrames",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -96,7 +96,7 @@
       ]
     },
     {
-      "name": "UI_HandleCursorMouseDown",
+      "name": "UIHandleCursorMouseDown",
       "address": "00467ef0",
       "lines": [
         {
@@ -106,7 +106,7 @@
       ],
       "namespace": "D2Client::Cursor",
       "calledFunctions": [
-        "UI_HandleCursorMouseDown",
+        "UIHandleCursorMouseDown",
         "UpdateOSCursorVisibilty"
       ],
       "usedTypes": [
@@ -121,7 +121,7 @@
       ]
     },
     {
-      "name": "UI_HandleCursorMouseMove",
+      "name": "UIHandleCursorMouseMove",
       "address": "00467f20",
       "lines": [
         {
@@ -131,7 +131,7 @@
       ],
       "namespace": "D2Client::Cursor",
       "calledFunctions": [
-        "UI_HandleCursorMouseMove",
+        "UIHandleCursorMouseMove",
         "GetTickCount"
       ],
       "usedTypes": [
@@ -146,7 +146,7 @@
       ]
     },
     {
-      "name": "UI_HandleCursorMouseUp",
+      "name": "UIHandleCursorMouseUp",
       "address": "00467fa0",
       "lines": [
         {
@@ -156,7 +156,7 @@
       ],
       "namespace": "D2Client::Cursor",
       "calledFunctions": [
-        "UI_HandleCursorMouseUp",
+        "UIHandleCursorMouseUp",
         "GetTickCount"
       ],
       "usedTypes": [
@@ -171,7 +171,7 @@
       ]
     },
     {
-      "name": "CURSOR_SetCursorItem",
+      "name": "SetCursorItem",
       "address": "00468010",
       "lines": [
         {
@@ -181,7 +181,7 @@
       ],
       "namespace": "D2Client::Cursor",
       "calledFunctions": [
-        "CURSOR_SetCursorItem"
+        "SetCursorItem"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -200,7 +200,7 @@
       ]
     },
     {
-      "name": "CURSOR_GetAnimationFrame",
+      "name": "GetAnimationFrame",
       "address": "00468030",
       "lines": [
         {
@@ -210,7 +210,7 @@
       ],
       "namespace": "D2Client::Cursor",
       "calledFunctions": [
-        "CURSOR_GetAnimationFrame"
+        "GetAnimationFrame"
       ],
       "usedTypes": [
         "int32_t"
@@ -218,7 +218,7 @@
       "dh": "c44390ef"
     },
     {
-      "name": "UI_SetCursorToSpecialIcon",
+      "name": "UISetCursorToSpecialIcon",
       "address": "00468040",
       "lines": [
         {
@@ -228,7 +228,7 @@
       ],
       "namespace": "D2Client::Cursor",
       "calledFunctions": [
-        "UI_SetCursorToSpecialIcon"
+        "UISetCursorToSpecialIcon"
       ],
       "usedTypes": [
         "int32_t"
@@ -246,7 +246,7 @@
       ]
     },
     {
-      "name": "ITEM_SetItemOnHand",
+      "name": "ItemSetItemOnHand",
       "address": "00468070",
       "lines": [
         {
@@ -256,7 +256,7 @@
       ],
       "namespace": "D2Client::Cursor",
       "calledFunctions": [
-        "ITEM_SetItemOnHand"
+        "ItemSetItemOnHand"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -288,7 +288,7 @@
       "dh": "1389bd69"
     },
     {
-      "name": "UI_InitializeCursor",
+      "name": "UIInitCursor",
       "address": "004680b0",
       "lines": [
         {
@@ -298,10 +298,10 @@
       ],
       "namespace": "D2Client::Cursor",
       "calledFunctions": [
-        "UI_InitializeCursor",
+        "UIInitCursor",
         "GetHwnd",
-        "MESSAGE_RegisterEventHandlerBatch",
-        "IMAGE_LoadDC6Ex",
+        "RegisterEventHandlerBatch",
+        "ImageLoadDC6Ex",
         "GetTickCount"
       ],
       "usedTypes": [
@@ -319,7 +319,7 @@
       ]
     },
     {
-      "name": "UI_FreeCursor",
+      "name": "UIFreeCursor",
       "address": "00468170",
       "lines": [
         {
@@ -329,10 +329,10 @@
       ],
       "namespace": "D2Client::Cursor",
       "calledFunctions": [
-        "UI_FreeCursor",
+        "UIFreeCursor",
         "GetHwnd",
-        "MESSAGE_UnregisterEventHandlerBatch",
-        "DC6_FreeAndDelete"
+        "UnregisterEventHandlerBatch",
+        "DC6FreeAndDelete"
       ],
       "usedTypes": [
         "DC6 *",
@@ -341,7 +341,7 @@
       "dh": "076607a6"
     },
     {
-      "name": "UI_AnimateCursorForward",
+      "name": "UIAnimateCursorForward",
       "address": "004681c0",
       "lines": [
         {
@@ -351,10 +351,10 @@
       ],
       "namespace": "D2Client::Cursor",
       "calledFunctions": [
-        "UI_AnimateCursorForward",
-        "GetPlayerUnit_UI",
-        "UI_GetCursorMaxFrames",
-        "UI_GetCursorFrameOffset",
+        "UIAnimateCursorForward",
+        "GetPlayerUnitUI",
+        "sUIGetCursorMaxFrames",
+        "sUIGetCursorFrameOffset",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -367,7 +367,7 @@
       "dh": "d343f177"
     },
     {
-      "name": "UI_AnimateCursorBackward",
+      "name": "UIAnimateCursorBackward",
       "address": "004682c0",
       "lines": [
         {
@@ -377,9 +377,9 @@
       ],
       "namespace": "D2Client::Cursor",
       "calledFunctions": [
-        "UI_AnimateCursorBackward",
-        "UI_GetCursorFrameOffset",
-        "UI_GetCursorMaxFrames"
+        "UIAnimateCursorBackward",
+        "sUIGetCursorFrameOffset",
+        "sUIGetCursorMaxFrames"
       ],
       "usedTypes": [
         "int32_t"
@@ -387,7 +387,7 @@
       "dh": "1f495df8"
     },
     {
-      "name": "UI_UpdateCursorAnimation",
+      "name": "UIUpdateCursorAnimation",
       "address": "00468310",
       "lines": [
         {
@@ -397,10 +397,10 @@
       ],
       "namespace": "D2Client::Cursor",
       "calledFunctions": [
-        "UI_UpdateCursorAnimation",
+        "UIUpdateCursorAnimation",
         "GetTickCount",
-        "UI_AnimateCursorBackward",
-        "UI_AnimateCursorForward",
+        "UIAnimateCursorBackward",
+        "UIAnimateCursorForward",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -408,7 +408,7 @@
       "dh": "5b90e334"
     },
     {
-      "name": "MOUSE_DrawCursorSprite",
+      "name": "MouseDrawCursorSprite",
       "address": "004683c0",
       "lines": [
         {
@@ -418,10 +418,10 @@
       ],
       "namespace": "D2Client::Cursor",
       "calledFunctions": [
-        "MOUSE_DrawCursorSprite",
+        "MouseDrawCursorSprite",
         "memset",
         "DrawImage",
-        "UI_UpdateCursorAnimation"
+        "UIUpdateCursorAnimation"
       ],
       "usedTypes": [
         "D2GfxDataStrc",
@@ -430,7 +430,7 @@
       "dh": "27199ad6"
     },
     {
-      "name": "UI_DrawCursorIcon",
+      "name": "UIDrawCursorIcon",
       "address": "00468460",
       "lines": [
         {
@@ -440,7 +440,7 @@
       ],
       "namespace": "D2Client::Cursor",
       "calledFunctions": [
-        "UI_DrawCursorIcon",
+        "UIDrawCursorIcon",
         "memset",
         "DrawImage"
       ],
@@ -462,7 +462,7 @@
       "calledFunctions": [
         "DrawCursor",
         "memset",
-        "DC6_AssignParams",
+        "DC6AssignParams",
         "GetOrLoadSprite",
         "GetDC6Height",
         "GetDC6Width",
@@ -480,7 +480,7 @@
       "dh": "524c17a3"
     },
     {
-      "name": "UI_DrawCursorWithItem",
+      "name": "UIDrawCursorWithItem",
       "address": "004685c0",
       "lines": [
         {
@@ -490,11 +490,11 @@
       ],
       "namespace": "D2Client::Cursor",
       "calledFunctions": [
-        "UI_DrawCursorWithItem",
+        "UIDrawCursorWithItem",
         "memset",
         "DrawImage",
-        "UI_UpdateCursorAnimation",
-        "DC6_AssignParams",
+        "UIUpdateCursorAnimation",
+        "DC6AssignParams",
         "GetOrLoadSprite",
         "GetDC6Height",
         "GetDC6Width",
@@ -542,7 +542,7 @@
       "dh": "3b26dcb4"
     },
     {
-      "name": "UI_SetMousePosition",
+      "name": "UISetMousePosition",
       "address": "00468750",
       "lines": [
         {
@@ -552,7 +552,7 @@
       ],
       "namespace": "D2Client::Cursor",
       "calledFunctions": [
-        "UI_SetMousePosition"
+        "UISetMousePosition"
       ],
       "usedTypes": [
         "int32_t"
@@ -620,7 +620,7 @@
       "dh": "2b8e7ba1"
     },
     {
-      "name": "UI_HandleMousePositionUpdate",
+      "name": "UIHandleMousePositionUpdate",
       "address": "00468840",
       "lines": [
         {
@@ -630,12 +630,12 @@
       ],
       "namespace": "D2Client::Cursor",
       "calledFunctions": [
-        "UI_HandleMousePositionUpdate",
+        "UIHandleMousePositionUpdate",
         "IsWindowActive",
         "GetErrorState",
         "UpdateOSCursorVisibilty",
         "GetTickCount",
-        "UI_GetCursorMaxFrames"
+        "sUIGetCursorMaxFrames"
       ],
       "usedTypes": [
         "D2UIMouseMsgStrc",

@@ -71,7 +71,7 @@ namespace D2Client { namespace ClientModeInGame {
 
 fnAppModeRun * (__fastcall AppModeClientInit)(HMODULE hModule) {
     // Static local variables (originally global data)
-    static fnAppModeRun gpfnClientAppModeRun = &D2Client::ClientModeInGame::fAPPMODE_client_ReturnAppMode_Caller; D2_STATIC_GUARD(gpfnClientAppModeRun, "D2Client::ClientModeInGame::AppModeClientInit::gpfnClientAppModeRun");
+    static fnAppModeRun gpfnClientAppModeRun = &D2Client::ClientModeInGame::AppModeClientReturnAppModeCaller; D2_STATIC_GUARD(gpfnClientAppModeRun, "D2Client::ClientModeInGame::AppModeClientInit::gpfnClientAppModeRun");
 
     D2Common::Chat::Ignorelist::Init7();
     D2Game::GAME::Server::InitServer();
@@ -87,15 +87,15 @@ void __stdcall AppModeClientShutdown() {
 }
 
 // 1.14d mac: 0005d107
-int32_t __fastcall fAPPMODE_client_ReturnAppMode_Caller(D2IniConfigStrc * pD2IniConfig) {
-    int32_t eAppMode = fAPPMODE_client_ReturnAppMode(*(HMODULE*)((char*)&gMCPGameListBuffer + 28672), pD2IniConfig);
+int32_t __fastcall AppModeClientReturnAppModeCaller(D2IniConfigStrc * pD2IniConfig) {
+    int32_t eAppMode = AppModeClientReturnAppMode(*(HMODULE*)((char*)&gMCPGameListBuffer + 28672), pD2IniConfig);
     return eAppMode;
 }
 
 // 1.14d mac: 0005df4c
-void __fastcall CLIENT_SetScreenResolution(DWORD RequestedScreenModeMaybe) {
+void __fastcall SetScreenResolution(DWORD RequestedScreenModeMaybe) {
     // Static local variables (originally global data)
-    static int gbScreenResolutionChangeInitInProgress = 0x280; D2_STATIC_GUARD(gbScreenResolutionChangeInitInProgress, "D2Client::ClientModeInGame::CLIENT_SetScreenResolution::gbScreenResolutionChangeInitInProgress");
+    static int gbScreenResolutionChangeInitInProgress = 0x280; D2_STATIC_GUARD(gbScreenResolutionChangeInitInProgress, "D2Client::ClientModeInGame::SetScreenResolution::gbScreenResolutionChangeInitInProgress");
 
     DWORD dwScreenSize = D2gfx::D2GFX::GetResolutionMode();
     if (RequestedScreenModeMaybe == dwScreenSize) {
@@ -131,7 +131,7 @@ void __fastcall CLIENT_SetScreenResolution(DWORD RequestedScreenModeMaybe) {
 }
 
 // 1.14d mac: 00073968
-uint32_t __stdcall CLIENTMODE_WaitForQServerConnection(uint32_t dwUnused) {
+uint32_t __stdcall WaitForQServerConnection(uint32_t dwUnused) {
     int32_t nState;
     uint8_t packetBuffer[512];
     if (eD2GSGameType_007a0610 == GAMETYPE_SINGLEPLAYER || eD2GSGameType_007a0610 == GAMETYPE_SINGLEPLAYER_UNCAPPED) {
@@ -144,7 +144,7 @@ uint32_t __stdcall CLIENTMODE_WaitForQServerConnection(uint32_t dwUnused) {
     DWORD dwNowTick;
     dwNowTick = GetTickCount();
     if (dwNowTick - gdwQServerStartTime > 0x2710) {
-      GAME::Game::CLIENT_ConnectionRefused(6);
+      GAME::Game::ConnectionRefused(6);
       gnClientModeInitValue = 1;
       D2GS_Connected = 0;
     } else {
@@ -153,7 +153,7 @@ uint32_t __stdcall CLIENTMODE_WaitForQServerConnection(uint32_t dwUnused) {
       if (nState) {
         process_server_packets:
         nSize = D2Net::SRC::Client::ExtractPacketSizeFrom0xAE((char*)packetBuffer, 0x200);
-        GAME::SCmd::NET_D2GS_CLIENT_PacketHandle_from0xAF(packetBuffer, nSize);
+        GAME::SCmd::SCmdConnectionState(packetBuffer, nSize);
         return (uint32_t)(D2GS_Connected != 0);
       }
     }
@@ -161,7 +161,7 @@ uint32_t __stdcall CLIENTMODE_WaitForQServerConnection(uint32_t dwUnused) {
     return 1;
 }
 
-void Unreferenced_0044bb70() {
+void StartQServer() {
     gbQServerRunning = 1;
     D2Game::GAME::Server::QServerInitServerState();
 }
@@ -178,7 +178,7 @@ int __stdcall FreeQServer() {
 }
 
 // 1.14d mac: 00073a4e
-int __stdcall CLIENTMODE_InitializeCallback() {
+int __stdcall InitCallback() {
     return gnClientModeInitValue;
 }
 
@@ -187,7 +187,7 @@ BOOL __stdcall GameLoopFuncInitGame(uint32_t dwUnused) {
     if ((eD2GSGameType_007a0610 != GAMETYPE_SINGLEPLAYER && eD2GSGameType_007a0610 != GAMETYPE_SINGLEPLAYER_UNCAPPED) || !D2gfx::D2GFX::EndCutSceneReturnSceneState()) {
       int nInitResult = D2Net::Game::Server::CreateThreadClientSocketOrSingleplayer();
       if (!nInitResult) {
-        GAME::Game::CLIENT_ConnectionRefused(6);
+        GAME::Game::ConnectionRefused(6);
         gnClientModeInitValue = 1;
         D2GS_Connected = 0;
         return TRUE;
@@ -203,16 +203,16 @@ BOOL __stdcall GameLoopFuncInitGame(uint32_t dwUnused) {
 
 
 
-int __fastcall Unreferenced_0044bc10(int param_1, char * param_2) {
+int __fastcall ConnectAndRunGameLoop(int param_1, char * param_2) {
     D2Net::SRC::Client::ConnectToServer(param_1, param_2);
     _Message::MessageGameLoop((::fpGameLoopFunction)GameLoopFuncInitGame);
     return 1;
 }
 
 // pfModes_StartServer: create/init QServer, connect to server, run MessageGameLoop for required user action; sets player count and globals.
-eD2ClientAppMode __stdcall NET_QServer_StartServer() {
+eD2ClientAppMode __stdcall QServerStartServer() {
     // Static local variables (originally global data)
-    static int gInterfaceConfig1; D2_STATIC_GUARD_BSS(gInterfaceConfig1, "D2Client::ClientModeInGame::NET_QServer_StartServer::gInterfaceConfig1");
+    static int gInterfaceConfig1; D2_STATIC_GUARD_BSS(gInterfaceConfig1, "D2Client::ClientModeInGame::QServerStartServer::gInterfaceConfig1");
 
     D2GS_Connected = 0;
     if (eD2GSGameType_007a0610 == GAMETYPE_SINGLEPLAYER) {
@@ -250,13 +250,13 @@ eD2ClientAppMode __stdcall NET_QServer_StartServer() {
 
     gdwQServerStartTime = GetTickCount();
     gnClientModeInitValue = 0;
-    _Message::MessageGameLoop((::fpGameLoopFunction)CLIENTMODE_WaitForQServerConnection);
-    eD2ClientAppMode eAppMode = CLIENTMODE_GetCurrentAppMode();
+    _Message::MessageGameLoop((::fpGameLoopFunction)WaitForQServerConnection);
+    eD2ClientAppMode eAppMode = GetCurrentAppMode();
     return eAppMode;
 }
 
 // 1.14d mac: 00073c58
-uint32_t __stdcall CLIENTMODE_WaitForServerShutdown(uint32_t dwUnused) {
+uint32_t __stdcall WaitForServerShutdown(uint32_t dwUnused) {
     uint8_t packetBuffer[512];
     D2gfx::D2GFX::EndCutSceneReturnSceneState();
     if (eD2GSGameType_007a0610 == GAMETYPE_SINGLEPLAYER || eD2GSGameType_007a0610 == GAMETYPE_SINGLEPLAYER_UNCAPPED) {
@@ -264,7 +264,7 @@ uint32_t __stdcall CLIENTMODE_WaitForServerShutdown(uint32_t dwUnused) {
     }
 
     uint32_t nSize = D2Net::SRC::Client::ExtractPacketSizeFrom0xAE((char*)packetBuffer, 0x200);
-    GAME::SCmd::NET_D2GS_CLIENT_PacketHandle_from0xAF(packetBuffer, nSize);
+    GAME::SCmd::SCmdConnectionState(packetBuffer, nSize);
     DWORD dwNowTick = GetTickCount();
     if (dwNowTick - gdwLastPacketActivityTick > 10000) {
       return 1;
@@ -274,22 +274,22 @@ uint32_t __stdcall CLIENTMODE_WaitForServerShutdown(uint32_t dwUnused) {
 }
 
 // pfModes_ShutdownServer: run MessageGameLoop while shutting down, free QServer, send 0xB0 to clients.
-eD2ClientAppMode __stdcall NET_QServer_ShutdownServer() {
+eD2ClientAppMode __stdcall QServerShutdownServer() {
     gdwLastPacketActivityTick = GetTickCount();
-    _Message::MessageGameLoop((::fpGameLoopFunction)CLIENTMODE_WaitForServerShutdown);
+    _Message::MessageGameLoop((::fpGameLoopFunction)WaitForServerShutdown);
     D2Net::SRC::Client::ShutdownConnection();
     if (eD2GSGameType_007a0610 == GAMETYPE_SINGLEPLAYER || eD2GSGameType_007a0610 == GAMETYPE_SINGLEPLAYER_UNCAPPED || eD2GSGameType_007a0610 == GAMETYPE_OBNET_HOST || eD2GSGameType_007a0610 == GAMETYPE_LAN_HOST) {
       D2Net::Game::Server::QServerFreeAndSend0xB0ToEveryone();
     }
 
-    eD2ClientAppMode eAppMode = CLIENTMODE_GetCurrentAppMode();
+    eD2ClientAppMode eAppMode = GetCurrentAppMode();
     return eAppMode;
 }
 
-void StaticInit_gpszDiabloIICaptionCopy() {
+void StaticInitGpszDiabloIICaptionCopy() {
     // Static local variables (originally global data)
     // also labelled: gbCmdLineCaptionPadding
-static LPCSTR gpszDiabloIICaptionCopy; D2_STATIC_GUARD_BSS(gpszDiabloIICaptionCopy, "D2Client::ClientModeInGame::StaticInit_gpszDiabloIICaptionCopy::gpszDiabloIICaptionCopy");
+static LPCSTR gpszDiabloIICaptionCopy; D2_STATIC_GUARD_BSS(gpszDiabloIICaptionCopy, "D2Client::ClientModeInGame::StaticInitGpszDiabloIICaptionCopy::gpszDiabloIICaptionCopy");
 
     gpszDiabloIICaptionCopy = gpszDiabloIICaption;
 }

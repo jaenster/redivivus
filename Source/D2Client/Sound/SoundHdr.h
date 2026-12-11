@@ -25,44 +25,44 @@ namespace D2Client::Sound::SoundHdr {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
-eD2LevelId __stdcall SOUND_GetCurrentLevelId();
+eD2LevelId __stdcall GetCurrentLevelId();
 uint32_t __stdcall GetSoundEnv();
-int __stdcall SOUNDHDR_GetTxtSoundsSize();
-int __stdcall SOUNDHDR_GetTxtSoundEnvironSize();
-int __stdcall SOUNDHDR_GetGlobal0();
-int __stdcall SOUNDHDR_GetGlobal1();
-int * __stdcall SOUNDHDR_GetGlobal2();
-uint32_t __stdcall SOUNDHDR_GetGlobal3();
-void __stdcall Cleanup();
-void __fastcall SOUNDHDR_SetGlobal4(uint32_t nMaxBytes);
-void __stdcall SOUNDHDR_Nop();
-struct D2SoundsTxt * __fastcall TXT_sounds_GetLineBySoundId(int32_t nSoundId);
-int __fastcall SOUNDHDR_GetSoundField0x60(int32_t nSoundId);
-uint8_t __fastcall SOUNDHDR_GetSoundGroupSize(int32_t nSoundId);
-uint32_t __fastcall SOUNDHDR_GetSoundLoopFlag(int32_t nSoundId);
+int __stdcall GetTxtSoundsSize();
+int __stdcall GetTxtSoundEnvironSize();
+int __stdcall GetGlobal0();
+int __stdcall GetGlobal1();
+int * __stdcall GetGlobal2();
+uint32_t __stdcall GetGlobal3();
+void __stdcall Shutdown();
+void __fastcall SetGlobal4(uint32_t nMaxBytes);
+void __stdcall Unknown1();
+struct D2SoundsTxt * __fastcall SoundsGetLineBySoundId(int32_t nSoundId);
+int __fastcall GetSoundField0x60(int32_t nSoundId);
+uint8_t __fastcall GetSoundGroupSize(int32_t nSoundId);
+uint32_t __fastcall GetSoundLoopFlag(int32_t nSoundId);
 struct D2SoundEnvironTxt * __fastcall GetSoundEnvironLine(int32_t nSoundEnviron);
 // @sourcefile .\Sound\SoundHdr.cpp
-void __stdcall TXT_AllocTxt_sounds_soundenviron();
-void __fastcall SOUNDHDR_Init(BOOL bBackgroundActive);
-void __fastcall SOUNDHDR_AdjustReferenceCount(int32_t nSoundId, int32_t nDelta);
-void __fastcall SOUNDHDR_ClearReferenceCounts(eD2Sounds eSound);
+void __stdcall AllocTxtSoundsSoundenviron();
+void __fastcall Init(BOOL bBackgroundActive);
+void __fastcall AdjustReferenceCount(int32_t nSoundId, int32_t nDelta);
+void __fastcall ClearReferenceCounts(eD2Sounds eSound);
 // @sourcefile .\Sound\SoundHdr.cpp
-void __fastcall SOUNDHDR_FreeSoundBuffer(int32_t nSoundId);
-BOOL __stdcall SOUNDHDR_EvictLeastRecentlyUsed(int32_t nBytesNeeded, int32_t bMultiPass, int32_t bRespectRecency);
-float __fastcall SOUNDHDR_GetFalloffMin(int32_t nSoundId);
-float __fastcall SOUNDHDR_GetFalloffMax(int32_t nSoundId);
-int32_t __fastcall SOUNDHDR_RandomizeSoundFromGroup(int32_t nSoundId);
-void __fastcall SOUNDHDR_BuildSoundPath(int32_t nSoundId, char * pszOutPath);
-void __fastcall SOUNDHDR_UpdateLRUTimestamp(int32_t nSoundId);
+void __fastcall FreeSoundBuffer(int32_t nSoundId);
+BOOL __stdcall EvictLeastRecentlyUsed(int32_t nBytesNeeded, int32_t bMultiPass, int32_t bRespectRecency);
+float __fastcall GetFalloffMin(int32_t nSoundId);
+float __fastcall GetFalloffMax(int32_t nSoundId);
+int32_t __fastcall RandomizeSoundFromGroup(int32_t nSoundId);
+void __fastcall BuildSoundPath(int32_t nSoundId, char * pszOutPath);
+void __fastcall UpdateLRUTimestamp(int32_t nSoundId);
 // @sourcefile .\Sound\SoundHdr.cpp
-void __stdcall SOUNDHDR_Shutdown();
-void __stdcall SOUNDHDR_ShutdownCleanup();
+void __stdcall Shutdown2();
+void __stdcall ShutdownCleanup();
 // @sourcefile .\Sound\SoundHdr.cpp
-void __fastcall SOUNDHDR_LoadSoundFile(int32_t nSoundId, int32_t bForceSync, int32_t bRespectRecency);
-void __fastcall SOUNDHDR_ProcessAsyncLoads(int32_t dwTick);
-void __stdcall DRAW_AfterDraw();
-void __fastcall SOUNDHDR_UpdateRegistryVersion(int32_t nSoundHeaderIndex);
-void __stdcall Cleanup_Unref_00522c20();
+void __fastcall LoadSoundFile(int32_t nSoundId, int32_t bForceSync, int32_t bRespectRecency);
+void __fastcall ProcessAsyncLoads(int32_t dwTick);
+void __stdcall DrawAfterDraw();
+void __fastcall UpdateRegistryVersion(int32_t nSoundHeaderIndex);
+void __stdcall Shutdown3();
 #endif // D2_MODULE_D2Client
 // 1 internal function (defined in .cpp)
 

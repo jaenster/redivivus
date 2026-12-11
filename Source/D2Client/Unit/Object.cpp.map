@@ -4,7 +4,7 @@
   "file": "Source/D2Client/Unit/Object.cpp",
   "functions": [
     {
-      "name": "DIALOG_FreeNpcInteractionDialog",
+      "name": "DialogFreeNpcInteractionDialog",
       "address": "004b1d50",
       "lines": [
         {
@@ -14,13 +14,13 @@
       ],
       "namespace": "D2Client::UNIT::Object",
       "calledFunctions": [
-        "DIALOG_FreeNpcInteractionDialog",
+        "DialogFreeNpcInteractionDialog",
         "FreeDialogStrc"
       ],
       "dh": "1e8dad50"
     },
     {
-      "name": "OBJECT_SetLightRGB",
+      "name": "sSetLightRGB",
       "address": "004bc580",
       "lines": [
         {
@@ -30,7 +30,7 @@
       ],
       "namespace": "D2Client::UNIT::Object",
       "calledFunctions": [
-        "OBJECT_SetLightRGB",
+        "sSetLightRGB",
         "FreeLightMap",
         "AllocLightMap",
         "SetRadiusY"
@@ -66,7 +66,7 @@
       ]
     },
     {
-      "name": "OBJECT_CheckAutoLight",
+      "name": "CheckAutoLight",
       "address": "004bc5e0",
       "lines": [
         {
@@ -76,12 +76,12 @@
       ],
       "namespace": "D2Client::UNIT::Object",
       "calledFunctions": [
-        "OBJECT_CheckAutoLight",
+        "CheckAutoLight",
         "DrlgEnvGetPeriodOfDayFromAct",
-        "GFX_LoadUnitModeCof",
+        "LoadUnitModeCof",
         "InitAnimMode",
         "SetMonsterFlags",
-        "OBJECT_SetLightRGB",
+        "sSetLightRGB",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -128,8 +128,8 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "OBJECT_CheckAutoLight",
-        "OBJECT_SetLightRGB"
+        "CheckAutoLight",
+        "sSetLightRGB"
       ],
       "usedTypes": [
         "D2ObjectsTxt",
@@ -169,7 +169,7 @@
       ]
     },
     {
-      "name": "OBJECT_AddVisualOverlay",
+      "name": "AddVisualOverlay",
       "address": "004bc8d0",
       "lines": [
         {
@@ -179,8 +179,8 @@
       ],
       "namespace": "D2Client::UNIT::Object",
       "calledFunctions": [
-        "OBJECT_AddVisualOverlay",
-        "GFX_AddOverlayToUnit"
+        "AddVisualOverlay",
+        "AddOverlayToUnit"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -224,7 +224,7 @@
       ]
     },
     {
-      "name": "OBJECT_ToggleDoorState",
+      "name": "sToggleDoorState",
       "address": "004bca90",
       "lines": [
         {
@@ -234,12 +234,12 @@
       ],
       "namespace": "D2Client::UNIT::Object",
       "calledFunctions": [
-        "OBJECT_ToggleDoorState",
+        "sToggleDoorState",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "RemoveCollisionVector",
-        "GFX_LoadUnitModeCof",
+        "LoadUnitModeCof",
         "InitAnimMode"
       ],
       "usedTypes": [
@@ -256,7 +256,7 @@
       ]
     },
     {
-      "name": "OBJECT_AnimateDoorTransition",
+      "name": "sAnimateDoorTransition",
       "address": "004bcb20",
       "lines": [
         {
@@ -266,11 +266,11 @@
       ],
       "namespace": "D2Client::UNIT::Object",
       "calledFunctions": [
-        "OBJECT_AnimateDoorTransition",
+        "sAnimateDoorTransition",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "OBJECT_ToggleDoorState"
+        "sToggleDoorState"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -285,7 +285,7 @@
       ]
     },
     {
-      "name": "OBJECT_UpdateAnimation",
+      "name": "sUpdateAnimation",
       "address": "004bcbb0",
       "lines": [
         {
@@ -295,14 +295,14 @@
       ],
       "namespace": "D2Client::UNIT::Object",
       "calledFunctions": [
-        "OBJECT_UpdateAnimation",
-        "OBJECT_AnimateDoorTransition",
-        "GFX_LoadUnitModeCof",
+        "sUpdateAnimation",
+        "sAnimateDoorTransition",
+        "LoadUnitModeCof",
         "InitAnimMode",
-        "CLIENT_SpawnMonstersAroundUnit",
-        "GFX_RemoveOverlayById",
+        "SpawnMonstersAroundUnit",
+        "RemoveOverlayById",
         "SetMonsterFlags",
-        "OBJECT_SetLightRGB",
+        "sSetLightRGB",
         "RemoveCollisionVector"
       ],
       "usedTypes": [
@@ -321,7 +321,7 @@
       ]
     },
     {
-      "name": "OBJECT_HandlePortalOpen",
+      "name": "sHandlePortalOpen",
       "address": "004bcde0",
       "lines": [
         {
@@ -331,12 +331,12 @@
       ],
       "namespace": "D2Client::UNIT::Object",
       "calledFunctions": [
-        "OBJECT_HandlePortalOpen",
+        "sHandlePortalOpen",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "ChangeAnimMode",
-        "GFX_LoadUnitModeCof",
+        "LoadUnitModeCof",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
         "UnitGetRoom",
@@ -368,7 +368,7 @@
       ]
     },
     {
-      "name": "OBJECT_UpdateModeAndProperties",
+      "name": "sUpdateModeAndProperties",
       "address": "004bcf60",
       "lines": [
         {
@@ -378,13 +378,13 @@
       ],
       "namespace": "D2Client::UNIT::Object",
       "calledFunctions": [
-        "OBJECT_UpdateModeAndProperties",
+        "sUpdateModeAndProperties",
         "ChangeAnimMode",
-        "GFX_LoadUnitModeCof",
-        "GFX_AddOverlayToUnit",
+        "LoadUnitModeCof",
+        "AddOverlayToUnit",
         "RemoveCollisionVector",
-        "OBJECT_SetLightRGB",
-        "OBJECT_HandlePortalOpen",
+        "sSetLightRGB",
+        "sHandlePortalOpen",
         "UpdateUnitSfxOnModeChange",
         "InitAnimMode"
       ],
@@ -405,7 +405,7 @@
       ]
     },
     {
-      "name": "OBJECT_ShrineGloaming_ReversePlayerName",
+      "name": "ShrineGloamingReversePlayerName",
       "address": "004bd090",
       "lines": [
         {
@@ -415,7 +415,7 @@
       ],
       "namespace": "D2Client::UNIT::Object",
       "calledFunctions": [
-        "OBJECT_ShrineGloaming_ReversePlayerName",
+        "ShrineGloamingReversePlayerName",
         "GetPlayerData",
         "_strrev",
         "strncpy"
@@ -442,7 +442,7 @@
       ]
     },
     {
-      "name": "OBJECT_SpawnFireballGrid",
+      "name": "SpawnFireballGrid",
       "address": "004bd0c0",
       "lines": [
         {
@@ -452,12 +452,12 @@
       ],
       "namespace": "D2Client::UNIT::Object",
       "calledFunctions": [
-        "OBJECT_SpawnFireballGrid",
+        "SpawnFireballGrid",
         "memset",
         "GetXPos",
         "GetYPos",
         "StatsGetCurrentStat",
-        "MakeMissile"
+        "CreateMissile"
       ],
       "usedTypes": [
         "D2ShrinesTxt",
@@ -482,7 +482,7 @@
       ]
     },
     {
-      "name": "OBJECT_SpawnExplosivePotionGrid",
+      "name": "SpawnExplosivePotionGrid",
       "address": "004bd220",
       "lines": [
         {
@@ -492,12 +492,12 @@
       ],
       "namespace": "D2Client::UNIT::Object",
       "calledFunctions": [
-        "OBJECT_SpawnExplosivePotionGrid",
+        "SpawnExplosivePotionGrid",
         "memset",
         "GetXPos",
         "GetYPos",
         "StatsGetCurrentStat",
-        "MakeMissile"
+        "CreateMissile"
       ],
       "usedTypes": [
         "D2ShrinesTxt",
@@ -522,7 +522,7 @@
       ]
     },
     {
-      "name": "OBJECT_SpawnChokingGasGrid",
+      "name": "SpawnChokingGasGrid",
       "address": "004bd360",
       "lines": [
         {
@@ -532,12 +532,12 @@
       ],
       "namespace": "D2Client::UNIT::Object",
       "calledFunctions": [
-        "OBJECT_SpawnChokingGasGrid",
+        "SpawnChokingGasGrid",
         "memset",
         "GetXPos",
         "GetYPos",
         "StatsGetCurrentStat",
-        "MakeMissile"
+        "CreateMissile"
       ],
       "usedTypes": [
         "D2ShrinesTxt",
@@ -562,7 +562,7 @@
       ]
     },
     {
-      "name": "OBJECT_UpdateShrineOverlay",
+      "name": "UpdateShrineOverlay",
       "address": "004bd4a0",
       "lines": [
         {
@@ -572,12 +572,12 @@
       ],
       "namespace": "D2Client::UNIT::Object",
       "calledFunctions": [
-        "OBJECT_UpdateShrineOverlay",
+        "UpdateShrineOverlay",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "GFX_RemoveOverlayById",
-        "GFX_AddOverlayToUnit"
+        "RemoveOverlayById",
+        "AddOverlayToUnit"
       ],
       "usedTypes": [
         "D2ShrinesTxt",
@@ -598,7 +598,7 @@
       ]
     },
     {
-      "name": "OBJECT_PlayShrineSound",
+      "name": "sPlayShrineSound",
       "address": "004bd550",
       "lines": [
         {
@@ -608,9 +608,9 @@
       ],
       "namespace": "D2Client::UNIT::Object",
       "calledFunctions": [
-        "OBJECT_PlayShrineSound",
+        "sPlayShrineSound",
         "GetShrineTxtRecordFromObject",
-        "SOUND_PlaySound",
+        "SoundPlaySound",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -633,7 +633,7 @@
       ]
     },
     {
-      "name": "OBJECT_DispatchShrineServerActivate",
+      "name": "sDispatchShrineServerActivate",
       "address": "004bd5c0",
       "lines": [
         {
@@ -643,12 +643,12 @@
       ],
       "namespace": "D2Client::UNIT::Object",
       "calledFunctions": [
-        "OBJECT_DispatchShrineServerActivate",
+        "sDispatchShrineServerActivate",
         "IsShrine",
         "ObjectsGetLine",
         "GetShrineTxtRecordFromObject",
-        "UNITS_FindClientSideUnit",
-        "OBJECT_PlayShrineSound"
+        "UnitGetFromId",
+        "sPlayShrineSound"
       ],
       "usedTypes": [
         "D2ObjectsTxt",
@@ -670,7 +670,7 @@
       ]
     },
     {
-      "name": "OBJECT_DispatchShrineClientFunc",
+      "name": "sDispatchShrineClientFunc",
       "address": "004bd650",
       "lines": [
         {
@@ -680,7 +680,7 @@
       ],
       "namespace": "D2Client::UNIT::Object",
       "calledFunctions": [
-        "OBJECT_DispatchShrineClientFunc",
+        "sDispatchShrineClientFunc",
         "GetShrineTxtRecordFromObject",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -713,7 +713,7 @@
         "SetShrineTextInfo",
         "ShrinesGetLine",
         "SetShrineTxtRecordInObjectData",
-        "OBJECT_DispatchShrineClientFunc"
+        "sDispatchShrineClientFunc"
       ],
       "usedTypes": [
         "D2ShrinesTxt",
@@ -739,13 +739,13 @@
       "namespace": "D2Client::UNIT::Object",
       "calledFunctions": [
         "ObjectMessage",
-        "OBJECT_UpdateModeAndProperties",
+        "sUpdateModeAndProperties",
         "IsShrine",
-        "OBJECT_DispatchShrineClientFunc",
+        "sDispatchShrineClientFunc",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "OBJECT_DispatchShrineServerActivate"
+        "sDispatchShrineServerActivate"
       ],
       "usedTypes": [
         "D2ServerMessageHandleStrc",
@@ -769,7 +769,7 @@
       ]
     },
     {
-      "name": "OBJECT_ClientFn_PeriodicOperate",
+      "name": "ClientFuncPeriodicOperate",
       "address": "004bd730",
       "lines": [
         {
@@ -779,7 +779,7 @@
       ],
       "namespace": "D2Client::UNIT::Object",
       "calledFunctions": [
-        "OBJECT_ClientFn_PeriodicOperate",
+        "ClientFuncPeriodicOperate",
         "InitAnimMode"
       ],
       "usedTypes": [
@@ -794,7 +794,7 @@
       ]
     },
     {
-      "name": "OBJECT_ClientFn_PeriodicOperateWithSound",
+      "name": "ClientFuncPeriodicOperateWithSound",
       "address": "004bd7c0",
       "lines": [
         {
@@ -804,7 +804,7 @@
       ],
       "namespace": "D2Client::UNIT::Object",
       "calledFunctions": [
-        "OBJECT_ClientFn_PeriodicOperateWithSound",
+        "ClientFuncPeriodicOperateWithSound",
         "InitAnimMode",
         "UpdateUnitSfxOnModeChange"
       ],
@@ -820,7 +820,7 @@
       ]
     },
     {
-      "name": "OBJECT_ClientFn_TimedSpecial1_7to12s",
+      "name": "ClientFuncTimedSpecial1Every7To12s",
       "address": "004bd860",
       "lines": [
         {
@@ -830,11 +830,11 @@
       ],
       "namespace": "D2Client::UNIT::Object",
       "calledFunctions": [
-        "OBJECT_ClientFn_TimedSpecial1_7to12s",
+        "ClientFuncTimedSpecial1Every7To12s",
         "GetTickCount",
         "RollRange",
         "ChangeAnimMode",
-        "GFX_LoadUnitModeCof",
+        "LoadUnitModeCof",
         "UpdateUnitSfxOnModeChange"
       ],
       "usedTypes": [
@@ -850,7 +850,7 @@
       ]
     },
     {
-      "name": "OBJECT_ClientFn_TimedSpecial1Or2_23to33s",
+      "name": "ClientFuncTimedSpecial1Or2Every23To33s",
       "address": "004bd900",
       "lines": [
         {
@@ -860,11 +860,11 @@
       ],
       "namespace": "D2Client::UNIT::Object",
       "calledFunctions": [
-        "OBJECT_ClientFn_TimedSpecial1Or2_23to33s",
+        "ClientFuncTimedSpecial1Or2Every23To33s",
         "GetTickCount",
         "RollRange",
         "ChangeAnimMode",
-        "GFX_LoadUnitModeCof",
+        "LoadUnitModeCof",
         "UpdateUnitSfxOnModeChange"
       ],
       "usedTypes": [
@@ -880,7 +880,7 @@
       ]
     },
     {
-      "name": "OBJECT_ClientFn_TimedSpecial1_20to30s",
+      "name": "ClientFuncTimedSpecial1Every20To30s",
       "address": "004bd9c0",
       "lines": [
         {
@@ -890,11 +890,11 @@
       ],
       "namespace": "D2Client::UNIT::Object",
       "calledFunctions": [
-        "OBJECT_ClientFn_TimedSpecial1_20to30s",
+        "ClientFuncTimedSpecial1Every20To30s",
         "GetTickCount",
         "RollRange",
         "ChangeAnimMode",
-        "GFX_LoadUnitModeCof",
+        "LoadUnitModeCof",
         "UpdateUnitSfxOnModeChange"
       ],
       "usedTypes": [
@@ -910,7 +910,7 @@
       ]
     },
     {
-      "name": "OBJECT_ClientFn_OperateCycle_10s",
+      "name": "ClientFuncOperateCycle10s",
       "address": "004bda60",
       "lines": [
         {
@@ -920,10 +920,10 @@
       ],
       "namespace": "D2Client::UNIT::Object",
       "calledFunctions": [
-        "OBJECT_ClientFn_OperateCycle_10s",
+        "ClientFuncOperateCycle10s",
         "GetTickCount",
         "ChangeAnimMode",
-        "GFX_LoadUnitModeCof",
+        "LoadUnitModeCof",
         "RollRange"
       ],
       "usedTypes": [
@@ -939,7 +939,7 @@
       ]
     },
     {
-      "name": "OBJECT_ClientFn_Nop_0B",
+      "name": "ClientFuncNop0B",
       "address": "004bdaf0",
       "lines": [
         {
@@ -949,7 +949,7 @@
       ],
       "namespace": "D2Client::UNIT::Object",
       "calledFunctions": [
-        "OBJECT_ClientFn_Nop_0B"
+        "ClientFuncNop0B"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -963,7 +963,7 @@
       ]
     },
     {
-      "name": "OBJECT_ClientFn_OperateCycle_3s",
+      "name": "ClientFuncOperateCycle3s",
       "address": "004bdb00",
       "lines": [
         {
@@ -973,10 +973,10 @@
       ],
       "namespace": "D2Client::UNIT::Object",
       "calledFunctions": [
-        "OBJECT_ClientFn_OperateCycle_3s",
+        "ClientFuncOperateCycle3s",
         "GetTickCount",
         "ChangeAnimMode",
-        "GFX_LoadUnitModeCof",
+        "LoadUnitModeCof",
         "RollRange"
       ],
       "usedTypes": [
@@ -992,7 +992,7 @@
       ]
     },
     {
-      "name": "OBJECT_ClientFn_Nop_01",
+      "name": "ClientFuncNop01",
       "address": "004bdb90",
       "lines": [
         {
@@ -1002,7 +1002,7 @@
       ],
       "namespace": "D2Client::UNIT::Object",
       "calledFunctions": [
-        "OBJECT_ClientFn_Nop_01"
+        "ClientFuncNop01"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -1016,7 +1016,7 @@
       ]
     },
     {
-      "name": "OBJECT_ClientFn_RemoveWhenPlayerFar",
+      "name": "ClientFuncRemoveWhenPlayerFar",
       "address": "004bdba0",
       "lines": [
         {
@@ -1026,11 +1026,11 @@
       ],
       "namespace": "D2Client::UNIT::Object",
       "calledFunctions": [
-        "OBJECT_ClientFn_RemoveWhenPlayerFar",
+        "ClientFuncRemoveWhenPlayerFar",
         "GetTickCount",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "GetCollisionDistance",
-        "UNITS_RemoveFromClientHashTable"
+        "RemoveFromClientHashTable"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1045,7 +1045,7 @@
       ]
     },
     {
-      "name": "OBJECT_ClientFn_PlayActBossCinematic",
+      "name": "ClientFuncPlayActBossCinematic",
       "address": "004bdbf0",
       "lines": [
         {
@@ -1055,7 +1055,7 @@
       ],
       "namespace": "D2Client::UNIT::Object",
       "calledFunctions": [
-        "OBJECT_ClientFn_PlayActBossCinematic",
+        "ClientFuncPlayActBossCinematic",
         "PlayActBossCinematic"
       ],
       "usedTypes": [
@@ -1070,7 +1070,7 @@
       ]
     },
     {
-      "name": "OBJECT_ClientFn_RiteOfPassageAncients",
+      "name": "ClientFuncRiteOfPassageAncients",
       "address": "004bdc10",
       "lines": [
         {
@@ -1080,15 +1080,15 @@
       ],
       "namespace": "D2Client::UNIT::Object",
       "calledFunctions": [
-        "UNITMODE_ExecuteSkillAction",
-        "OBJECT_ClientFn_RiteOfPassageAncients",
-        "GetPlayerUnit_UI",
+        "ExecuteSkillAction",
+        "ClientFuncRiteOfPassageAncients",
+        "GetPlayerUnitUI",
         "GetQuestInfo",
         "GetQuestState",
         "GetCollisionDistance",
         "ZeroPathPointsSize",
         "ChangeAnimMode",
-        "GFX_LoadUnitModeCof"
+        "LoadUnitModeCof"
       ],
       "usedTypes": [
         "D2BitBufferStrc",
@@ -1106,7 +1106,7 @@
       ]
     },
     {
-      "name": "OBJECT_ClientFn_PlayLevelUpCinematic",
+      "name": "ClientFuncPlayLevelUpCinematic",
       "address": "004bdca0",
       "lines": [
         {
@@ -1116,7 +1116,7 @@
       ],
       "namespace": "D2Client::UNIT::Object",
       "calledFunctions": [
-        "OBJECT_ClientFn_PlayLevelUpCinematic",
+        "ClientFuncPlayLevelUpCinematic",
         "PlayLevelUpCinematic"
       ],
       "usedTypes": [
@@ -1131,7 +1131,7 @@
       ]
     },
     {
-      "name": "OBJECT_ClientFn_AutoLightPulse",
+      "name": "ClientFuncAutoLightPulse",
       "address": "004bdcc0",
       "lines": [
         {
@@ -1141,9 +1141,9 @@
       ],
       "namespace": "D2Client::UNIT::Object",
       "calledFunctions": [
-        "OBJECT_ClientFn_AutoLightPulse",
+        "ClientFuncAutoLightPulse",
         "GetTickCount",
-        "OBJECT_CheckAutoLight"
+        "CheckAutoLight"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -1157,7 +1157,7 @@
       ]
     },
     {
-      "name": "OBJECT_ClientFn_NeutralModeOverlay",
+      "name": "ClientFuncNeutralModeOverlay",
       "address": "004bdcf0",
       "lines": [
         {
@@ -1167,10 +1167,10 @@
       ],
       "namespace": "D2Client::UNIT::Object",
       "calledFunctions": [
-        "OBJECT_ClientFn_NeutralModeOverlay",
+        "ClientFuncNeutralModeOverlay",
         "GetTickCount",
-        "GFX_AddOverlayToUnit",
-        "GFX_RemoveOverlayById"
+        "AddOverlayToUnit",
+        "RemoveOverlayById"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -1184,7 +1184,7 @@
       ]
     },
     {
-      "name": "OBJECT_ClientFn_ZooKeeper",
+      "name": "ClientFuncZooKeeper",
       "address": "004bdd50",
       "lines": [
         {
@@ -1194,9 +1194,9 @@
       ],
       "namespace": "D2Client::UNIT::Object",
       "calledFunctions": [
-        "OBJECT_ClientFn_ZooKeeper",
+        "ClientFuncZooKeeper",
         "GetTickCount",
-        "SOUND_PlaySound"
+        "SoundPlaySound"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -1210,7 +1210,7 @@
       ]
     },
     {
-      "name": "OBJECT_ClientFn_OperateToOpened",
+      "name": "ClientFuncOperateToOpened",
       "address": "004bde00",
       "lines": [
         {
@@ -1220,8 +1220,8 @@
       ],
       "namespace": "D2Client::UNIT::Object",
       "calledFunctions": [
-        "OBJECT_ClientFn_OperateToOpened",
-        "GFX_LoadUnitModeCof",
+        "ClientFuncOperateToOpened",
+        "LoadUnitModeCof",
         "InitAnimMode"
       ],
       "usedTypes": [
@@ -1236,7 +1236,7 @@
       ]
     },
     {
-      "name": "OBJECT_ClientFn_Zoo",
+      "name": "ClientFuncZoo",
       "address": "004bde40",
       "lines": [
         {
@@ -1246,7 +1246,7 @@
       ],
       "namespace": "D2Client::UNIT::Object",
       "calledFunctions": [
-        "OBJECT_ClientFn_Zoo",
+        "ClientFuncZoo",
         "GetZooSpawnFlag",
         "FindZooDummyMonster",
         "GetYPos",
@@ -1267,7 +1267,7 @@
       ]
     },
     {
-      "name": "OBJECT_ExecuteClientFunction",
+      "name": "ExecuteClientFunc",
       "address": "004bdee0",
       "lines": [
         {
@@ -1277,7 +1277,7 @@
       ],
       "namespace": "D2Client::UNIT::Object",
       "calledFunctions": [
-        "OBJECT_ExecuteClientFunction",
+        "ExecuteClientFunc",
         "ObjectsGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -1298,7 +1298,7 @@
       ]
     },
     {
-      "name": "WAYPOINT_HandleActivation",
+      "name": "WaypointHandleActivation",
       "address": "004bdf30",
       "lines": [
         {
@@ -1308,8 +1308,8 @@
       ],
       "namespace": "D2Client::UNIT::Object",
       "calledFunctions": [
-        "WAYPOINT_HandleActivation",
-        "UNITS_FindClientSideUnit",
+        "WaypointHandleActivation",
+        "UnitGetFromId",
         "GetObjectPortalFlags",
         "SetObjectPortalFlags",
         "GetInstructionPointer",
@@ -1330,7 +1330,7 @@
       ]
     },
     {
-      "name": "OBJECT_GetOwnerName",
+      "name": "GetOwnerName",
       "address": "004bdfd0",
       "lines": [
         {
@@ -1340,7 +1340,7 @@
       ],
       "namespace": "D2Client::UNIT::Object",
       "calledFunctions": [
-        "OBJECT_GetOwnerName"
+        "GetOwnerName"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -1383,7 +1383,7 @@
       ]
     },
     {
-      "name": "OBJECT_UpdateAndExecuteClient",
+      "name": "UpdateAndExecuteClient",
       "address": "004bdff0",
       "lines": [
         {
@@ -1393,9 +1393,9 @@
       ],
       "namespace": "D2Client::UNIT::Object",
       "calledFunctions": [
-        "OBJECT_UpdateAndExecuteClient",
-        "OBJECT_UpdateAnimation",
-        "OBJECT_ExecuteClientFunction",
+        "UpdateAndExecuteClient",
+        "sUpdateAnimation",
+        "ExecuteClientFunc",
         "UpdateUnitSfxOnModeChange"
       ],
       "usedTypes": [
@@ -1410,7 +1410,7 @@
       ]
     },
     {
-      "name": "TEXT_InitializeMessageLog",
+      "name": "TextInitMessageLog",
       "address": "004be020",
       "lines": [
         {
@@ -1420,14 +1420,14 @@
       ],
       "namespace": "D2Client::UNIT::Object",
       "calledFunctions": [
-        "TEXT_InitializeMessageLog",
+        "TextInitMessageLog",
         "sprintf",
-        "IMAGE_LoadDC6Ex"
+        "ImageLoadDC6Ex"
       ],
       "dh": "e3b8ba77"
     },
     {
-      "name": "TEXT_CleanupMessageLog",
+      "name": "TextFreeMessageLog",
       "address": "004be060",
       "lines": [
         {
@@ -1437,8 +1437,8 @@
       ],
       "namespace": "D2Client::UNIT::Object",
       "calledFunctions": [
-        "TEXT_CleanupMessageLog",
-        "DC6_FreeAndDelete"
+        "TextFreeMessageLog",
+        "DC6FreeAndDelete"
       ],
       "dh": "e25c55b1"
     }

@@ -1,5 +1,5 @@
 // The CD-key hash's SHA-0 contexts: 00523ac0..005242b0 in 1.14d, after grid.cpp's last function
-// (SHA1Init and SHA0_Update, the run's uncalled copies, are still in D2Client/net_sid.cpp),
+// (SHA1Init and sSHA0Update, the run's uncalled copies, are still in D2Client/net_sid.cpp),
 // and on the Mac a unit apart from both grid.cpp and the IDEA cipher (XSHA1_*, 0005bdb9..), in the
 // other order. The callers in grid.cpp do not see these bodies: the original keeps the copied
 // block in DecodeCDKeyHash across GetSHAState, which VC8 forwards when the callee is in its TU.

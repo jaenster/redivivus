@@ -46,133 +46,133 @@ namespace D2Client {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
-void __stdcall CMD_AutomapCenterOnPlayer_Unref_0040d530();
+void __stdcall CmdAutomapCenterOnPlayer();
 // @sourcefile .\CORE\WINMAIN.CPP
-BOOL __stdcall WINMAIN_TestMemoryAccess(struct CMDPARAMS * pParams, char * szCmdLine);
+BOOL __stdcall WinMainTestMemoryAccess(struct CMDPARAMS * pParams, char * szCmdLine);
 // Triggers end-game congrats flow: set gShowEndGameCongrats, reset beta index, send exit packet, set ExitVar3.
 void TriggerEndGameCongratsExit();
-// SelectProc=1 handler: target must be a selectable corpse (type 2). Thunk that pushes pTargetUnit and calls IsSelectableCorpse2. pUnit (ECX) is the caster and is not read; pTargetUnit (EDX) is the unit under the cursor, which SKILL_CheckActiveSkillSelectProc puts in EDX (00464335) and SKILL_ExecuteSelectProc passes through to the CALL at 004642f1.
-int __fastcall SKILL_SelectProc_IsSelectableCorpse2(struct D2UnitStrc * pUnit, struct D2UnitStrc * pTargetUnit);
-// SelectProc=2 handler: target must be a consumable corpse (basic check). Forwards to D2CheckIfCorpseIsConsumable(pTargetUnit, bCheckDead=0). pUnit (ECX) is the caster and is not read; pTargetUnit (EDX) is the unit under the cursor, which SKILL_CheckActiveSkillSelectProc puts in EDX (00464335) and SKILL_ExecuteSelectProc passes through to the CALL at 004642f1.
-int __fastcall SKILL_SelectProc_IsCorpseConsumableBasic(struct D2UnitStrc * pUnit, struct D2UnitStrc * pTargetUnit);
-// SelectProc=3 handler: target must be a consumable corpse that can be converted and is not monsterId 0x4e (Bone Golem/special). Used for Raise Skeleton-type skills. pUnit (ECX) is the caster and is not read; pTargetUnit (EDX) is the unit under the cursor, which SKILL_CheckActiveSkillSelectProc puts in EDX (00464335) and SKILL_ExecuteSelectProc passes through to the CALL at 004642f1.
-int __fastcall SKILL_SelectProc_IsConvertibleCorpse(struct D2UnitStrc * pUnit, struct D2UnitStrc * pTargetUnit);
-// SelectProc=4 handler: target must be a corpse valid for revive (Necromancer Revive). Thunk forwarding to IsCorpseValidForRevive. pUnit (ECX) is the caster and is not read; pTargetUnit (EDX) is the unit under the cursor, which SKILL_CheckActiveSkillSelectProc puts in EDX (00464335) and SKILL_ExecuteSelectProc passes through to the CALL at 004642f1.
-int __fastcall SKILL_SelectProc_IsCorpseValidForRevive(struct D2UnitStrc * pUnit, struct D2UnitStrc * pTargetUnit);
-// SelectProc=6 handler: target must be a living monster that can be revived. Thunk forwarding to CanReviveMonster. pUnit (ECX) is the caster and is not read; pTargetUnit (EDX) is the unit under the cursor, which SKILL_CheckActiveSkillSelectProc puts in EDX (00464335) and SKILL_ExecuteSelectProc passes through to the CALL at 004642f1.
-int __fastcall SKILL_SelectProc_CanReviveMonster(struct D2UnitStrc * pUnit, struct D2UnitStrc * pTargetUnit);
-// SelectProc=5 handler: target must be a selectable corpse (primary type). Thunk forwarding to IsSelectableCorpse. pUnit (ECX) is the caster and is not read; pTargetUnit (EDX) is the unit under the cursor, which SKILL_CheckActiveSkillSelectProc puts in EDX (00464335) and SKILL_ExecuteSelectProc passes through to the CALL at 004642f1.
-int __fastcall SKILL_SelectProc_IsSelectableCorpse(struct D2UnitStrc * pUnit, struct D2UnitStrc * pTargetUnit);
-BOOL __fastcall ITEM_IsQuestItem(struct D2UnitStrc * pItem, struct D2UnitFindArgStrc * pUnitFindArg);
+// SelectProc=1 handler: target must be a selectable corpse (type 2). Thunk that pushes pTargetUnit and calls IsSelectableCorpse2. pUnit (ECX) is the caster and is not read; pTargetUnit (EDX) is the unit under the cursor, which sSkillCheckActiveSkillSelectProc puts in EDX (00464335) and sSkillExecuteSelectProc passes through to the CALL at 004642f1.
+int __fastcall SkillSelectProcIsSelectableCorpse2(struct D2UnitStrc * pUnit, struct D2UnitStrc * pTargetUnit);
+// SelectProc=2 handler: target must be a consumable corpse (basic check). Forwards to D2CheckIfCorpseIsConsumable(pTargetUnit, bCheckDead=0). pUnit (ECX) is the caster and is not read; pTargetUnit (EDX) is the unit under the cursor, which sSkillCheckActiveSkillSelectProc puts in EDX (00464335) and sSkillExecuteSelectProc passes through to the CALL at 004642f1.
+int __fastcall SkillSelectProcIsCorpseConsumableBasic(struct D2UnitStrc * pUnit, struct D2UnitStrc * pTargetUnit);
+// SelectProc=3 handler: target must be a consumable corpse that can be converted and is not monsterId 0x4e (Bone Golem/special). Used for Raise Skeleton-type skills. pUnit (ECX) is the caster and is not read; pTargetUnit (EDX) is the unit under the cursor, which sSkillCheckActiveSkillSelectProc puts in EDX (00464335) and sSkillExecuteSelectProc passes through to the CALL at 004642f1.
+int __fastcall SkillSelectProcIsConvertibleCorpse(struct D2UnitStrc * pUnit, struct D2UnitStrc * pTargetUnit);
+// SelectProc=4 handler: target must be a corpse valid for revive (Necromancer Revive). Thunk forwarding to IsCorpseValidForRevive. pUnit (ECX) is the caster and is not read; pTargetUnit (EDX) is the unit under the cursor, which sSkillCheckActiveSkillSelectProc puts in EDX (00464335) and sSkillExecuteSelectProc passes through to the CALL at 004642f1.
+int __fastcall SkillSelectProcIsCorpseValidForRevive(struct D2UnitStrc * pUnit, struct D2UnitStrc * pTargetUnit);
+// SelectProc=6 handler: target must be a living monster that can be revived. Thunk forwarding to CanReviveMonster. pUnit (ECX) is the caster and is not read; pTargetUnit (EDX) is the unit under the cursor, which sSkillCheckActiveSkillSelectProc puts in EDX (00464335) and sSkillExecuteSelectProc passes through to the CALL at 004642f1.
+int __fastcall SkillSelectProcCanReviveMonster(struct D2UnitStrc * pUnit, struct D2UnitStrc * pTargetUnit);
+// SelectProc=5 handler: target must be a selectable corpse (primary type). Thunk forwarding to IsSelectableCorpse. pUnit (ECX) is the caster and is not read; pTargetUnit (EDX) is the unit under the cursor, which sSkillCheckActiveSkillSelectProc puts in EDX (00464335) and sSkillExecuteSelectProc passes through to the CALL at 004642f1.
+int __fastcall SkillSelectProcIsSelectableCorpse(struct D2UnitStrc * pUnit, struct D2UnitStrc * pTargetUnit);
+BOOL __fastcall ItemIsQuestItem(struct D2UnitStrc * pItem, struct D2UnitFindArgStrc * pUnitFindArg);
 // Key-command handler: toggles the character screen. Reached only through gaCmdBindings[].pfnHandler, whose funcdef is __stdcall, and every one of its 56 sibling handlers is __stdcall. Left as "unknown" it emitted as cdecl and was the single strict compile error in globals.cpp.
-void __stdcall CMD_ToggleCharScreen();
-void __stdcall CMD_ToggleInventory();
-void __stdcall CMD_TogglePartyScreen();
-void __stdcall CMD_ToggleMsgLog();
-void __stdcall CMD_ToggleQuestLog();
-void __stdcall CMD_ToggleChatBox();
-void __stdcall CMD_ToggleAutomap();
-void __stdcall CMD_AutomapCenterOnPlayer();
-void __stdcall CMD_AutomapCycleFade();
-void __stdcall CMD_AutomapToggleParty();
-void __stdcall CMD_AutomapTogglePartyNames();
-void __stdcall CMD_AutomapToggleLeft();
-void __stdcall CMD_ToggleSkillTree();
-void __stdcall CMD_ToggleSkillSelect();
-void __stdcall CMD_ActivateSkillSlot_F1();
-void __stdcall CMD_ActivateSkillSlot_F2();
-void __stdcall CMD_ActivateSkillSlot_F3();
-void __stdcall CMD_ActivateSkillSlot_F4();
-void __stdcall CMD_ActivateSkillSlot_F5();
-void __stdcall CMD_ActivateSkillSlot_F6();
-void __stdcall CMD_ActivateSkillSlot_F7();
-void __stdcall CMD_ActivateSkillSlot_F8();
-void __stdcall CMD_ActivateSkillSlot_F9();
-void __stdcall CMD_ActivateSkillSlot_F10();
-void __stdcall CMD_ActivateSkillSlot_F11();
-void __stdcall CMD_ActivateSkillSlot_F12();
-void __stdcall CMD_ActivateSkillSlot_F13();
-void __stdcall CMD_ActivateSkillSlot_F14();
-void __stdcall CMD_ActivateSkillSlot_F15();
-void __stdcall CMD_ActivateSkillSlot_F16();
-void __stdcall thunk_NET_D2GS_CLIENT_Send_SHORT_Walk();
-void __stdcall thunk_NET_D2GS_CLIENT_Send_SHORT_WalkToEntity();
-void __stdcall thunk_NET_D2GS_CLIENT_Send_SHORT_Run();
-void __stdcall thunk_NET_D2GS_CLIENT_Send_SHORT_RunToEntity();
-void __stdcall thunk_NET_D2GS_CLIENT_Send_SHORT_LeftSkillOnLoc();
-void __stdcall thunk_NET_D2GS_CLIENT_Send_SHORT_LeftSkillOnEntity();
-void __stdcall thunk_NET_D2GS_CLIENT_Send_SHORT_LeftSkillOnLocEx();
-void __stdcall CMD_SetHoldAlt();
-void __stdcall CMD_StopRun();
-void __stdcall CMD_ClearClickModifier();
-void __stdcall CMD_ReleaseHoldAltAndClearSelection();
+void __stdcall CmdToggleCharScreen();
+void __stdcall CmdToggleInventory();
+void __stdcall CmdTogglePartyScreen();
+void __stdcall CmdToggleMsgLog();
+void __stdcall CmdToggleQuestLog();
+void __stdcall CmdToggleChatBox();
+void __stdcall CmdToggleAutomap();
+void __stdcall CmdAutomapCenterOnPlayer2();
+void __stdcall CmdAutomapCycleFade();
+void __stdcall CmdAutomapToggleParty();
+void __stdcall CmdAutomapTogglePartyNames();
+void __stdcall CmdAutomapToggleLeft();
+void __stdcall CmdToggleSkillTree();
+void __stdcall CmdToggleSkillSelect();
+void __stdcall CmdActivateSkillSlotF1();
+void __stdcall CmdActivateSkillSlotF2();
+void __stdcall CmdActivateSkillSlotF3();
+void __stdcall CmdActivateSkillSlotF4();
+void __stdcall CmdActivateSkillSlotF5();
+void __stdcall CmdActivateSkillSlotF6();
+void __stdcall CmdActivateSkillSlotF7();
+void __stdcall CmdActivateSkillSlotF8();
+void __stdcall CmdActivateSkillSlotF9();
+void __stdcall CmdActivateSkillSlotF10();
+void __stdcall CmdActivateSkillSlotF11();
+void __stdcall CmdActivateSkillSlotF12();
+void __stdcall CmdActivateSkillSlotF13();
+void __stdcall CmdActivateSkillSlotF14();
+void __stdcall CmdActivateSkillSlotF15();
+void __stdcall CmdActivateSkillSlotF16();
+void __stdcall D2GSSendShortWalkThunk();
+void __stdcall D2GSSendShortWalkToEntityThunk();
+void __stdcall D2GSSendShortRunThunk();
+void __stdcall D2GSSendShortRunToEntityThunk();
+void __stdcall D2GSSendShortLeftSkillOnLocThunk();
+void __stdcall D2GSSendShortLeftSkillOnEntityThunk();
+void __stdcall D2GSSendShortLeftSkillOnLocExThunk();
+void __stdcall CmdSetHoldAlt();
+void __stdcall CmdStopRun();
+void __stdcall CmdClearClickModifier();
+void __stdcall CmdReleaseHoldAltAndClearSelection();
 // Update room light pulse using light map + sin table; reset when level changes or timer ends.
-void __stdcall ClientLight_UpdateRoomLightPulse();
-int32_t __fastcall RNG_GetRandomInRangeWithMin(uint32_t * pSeed, int32_t nMin, int32_t nRange);
+void __stdcall UpdateRoomLightPulse();
+int32_t __fastcall RngGetRandomInRangeWithMin(uint32_t * pSeed, int32_t nMin, int32_t nRange);
 // Returns 1 if the current arena level flag (bit 1 of CLIENT_ArenaFlags) is set, indicating the active level is designated as an arena level.
-int32_t __stdcall CLIENT_IsArenaLevel();
+int32_t __stdcall IsArenaLevel();
 // Returns the global CLIENT_ArenaFlags bitmask controlling arena mode, arena level, and default-active state for the current game client context.
-eD2ArenaFlags __stdcall CLIENT_GetArenaFlags();
+eD2ArenaFlags __stdcall GetArenaFlags();
 // Overwrites the global CLIENT_ArenaFlags with the provided eArenaFlags value, setting the full arena mode/level bitmask for the client.
-void __fastcall CLIENT_SetArenaFlags(eD2ArenaFlags eArenaFlags);
+void __fastcall SetArenaFlags(eD2ArenaFlags eArenaFlags);
 // Sets or clears the ARENAFLAG_DefaultActive bit in CLIENT_ArenaFlags. bSet!=0 clears the bit (marks client as not default-active); bSet==0 sets the bit.
-void __fastcall CLIENT_ToggleDefaultActiveFlag(int32_t bSet);
-uint32_t __stdcall ROSTER_GetArenaKillCountGlobal();
-int Unreferenced_0047a9e0();
-int Unreferenced_0047a9f0();
-int Unreferenced_0047aa00();
-// Stores the default player class id (global 0x00712f00) that CLIENT_GetDefaultCharClass returns.
-// Provenance: only writer of 0x00712f00, paired with the getter's only read; sole caller ClientInit_PlayerClassId.
-void __fastcall CLIENT_SetDefaultCharClass(eD2PlayerClassIDDWORD dwValue);
+void __fastcall ToggleDefaultActiveFlag(int32_t bSet);
+uint32_t __stdcall RosterGetArenaKillCountGlobal();
+int Unknown1();
+int Unknown2();
+int Unknown3();
+// Stores the default player class id (global 0x00712f00) that GetDefaultCharClass returns.
+// Provenance: only writer of 0x00712f00, paired with the getter's only read; sole caller PlayerClassId.
+void __fastcall SetDefaultCharClass(eD2PlayerClassIDDWORD dwValue);
 // Returns the default player class ID stored in global _eD2PlayerClassID_00712f00, used when creating a new character without an explicit class selection.
-eD2PlayerClassIDDWORD __stdcall CLIENT_GetDefaultCharClass();
+eD2PlayerClassIDDWORD __stdcall GetDefaultCharClass();
 // Returns 1 if arena mode is active (bit 8 of CLIENT_ArenaFlags is set), indicating the game session is running in arena/PvP mode.
-uint32_t __stdcall CLIENT_IsArenaMode();
-int __fastcall Unreferenced_0047aa40(uint16_t * pChar);
-void __stdcall INPUT_HandleIMEComposition(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall INPUT_HandleIMEStartComposition(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall INPUT_HandleIMEEndComposition(struct D2UIMouseMsgStrc * pMsg);
+uint32_t __stdcall IsArenaMode();
+int __fastcall IsWhitespace(uint16_t * pChar);
+void __stdcall InputHandleIMEComposition(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall InputHandleIMEStartComposition(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall InputHandleIMEEndComposition(struct D2UIMouseMsgStrc * pMsg);
 // Small callback/thunk that reads a party names field from ECX+0x124 and forwards it to SetPartyNames.
-void __fastcall AUTOMAP_UpdatePartyNamesCallback(struct D2EscMenuItemStrc * pItem, struct D2UIMouseMsgStrc * pMsg);
+void __fastcall AutomapUpdatePartyNamesCallback(struct D2EscMenuItemStrc * pItem, struct D2UIMouseMsgStrc * pMsg);
 // The ECX slot that carries a function pointer was one variable holding three callees with two
-// different conventions - fpRequiredUserAction (BOOL __cdecl(void)), UI_ShowPopupDialog and
-// NET_D2GS_CLIENT_Send_0x6D_PING (void __stdcall(void)). Typing it void * split it into two register
+// different conventions - fpRequiredUserAction (BOOL __cdecl(void)), UIShowPopupDialog and
+// SendPing (void __stdcall(void)). Typing it void * split it into two register
 // variables with disjoint live ranges: pfnCallback, which reaches MPQLoadVideoMpqFiles, and pfFrame,
 // which reaches PlayCutScene and only ever holds PING or 0. void * is the honest type for both -
 // it is what PlayCutScene declares for the parameter - and no call is made through either slot
 // here.
-// Passes LOADER_RunInsertDiscPopup by address.
+// Passes LoaderRunInsertDiscPopup by address.
 void __fastcall ExitGamePlayCutScene(int32_t nCutsceneId);
-void __stdcall INV_SetItemDescFlag();
-void __stdcall INV_ResetItemDescFlags();
-void __stdcall INV_SetItemDescHighlight();
-uint8_t __stdcall INV_GetItemDescDirtyFlag();
-void __fastcall MONUNIQUE_Clt_ClearMonsterOverride(struct D2UnitStrc * pUnit, int32_t eModifier, int32_t bApply);
-void __fastcall MONUNIQUE_DispatchDeathEffect(struct D2UnitStrc * pUnit, int32_t nUMod, int32_t bIsChampion);
-void __fastcall MONUNIQUE_Clt_SpawnPainWormDeathExplosion(struct D2UnitStrc * pUnit, int32_t nUMod, int32_t bIsChampion);
-void __fastcall MONSTER_FreeMonsterPath(struct D2UnitStrc * pUnit);
-int __stdcall NPCMENU_GetCurrentMenuId();
-void __fastcall TRADE_HandleTradeComplete(int32_t nValue, char bIsGoldAmount);
-int __stdcall D2CLIENT_GetTradeAcceptedFlags();
-int __stdcall D2CLIENT_GetTradePlayerGoldAmount();
-void __fastcall TRADE_SendGoldToPartner(uint32_t nGoldAmount);
-int __stdcall TRADE_IsTradeThrottled();
-void __stdcall SHOP_CleanupAssets();
-void __fastcall NET_D2GS_CLIENT_Handle0x50_QuestSpecial(struct D2GSPacketSrv0x50 * pPacket);
+void __stdcall InvSetItemDescFlag();
+void __stdcall InvResetItemDescFlags();
+void __stdcall InvSetItemDescHighlight();
+uint8_t __stdcall InvGetItemDescDirtyFlag();
+void __fastcall MonUniqueCltClearMonsterOverride(struct D2UnitStrc * pUnit, int32_t eModifier, int32_t bApply);
+void __fastcall MonUniqueDispatchDeathEffect(struct D2UnitStrc * pUnit, int32_t nUMod, int32_t bIsChampion);
+void __fastcall MonUniqueCltSpawnPainWormDeathExplosion(struct D2UnitStrc * pUnit, int32_t nUMod, int32_t bIsChampion);
+void __fastcall MonsterFreeMonsterPath(struct D2UnitStrc * pUnit);
+int __stdcall NpcmenuGetCurrentMenuId();
+void __fastcall TradeHandleTradeComplete(int32_t nValue, char bIsGoldAmount);
+int __stdcall GetTradeAcceptedFlags();
+int __stdcall GetTradePlayerGoldAmount();
+void __fastcall TradeSendGoldToPartner(uint32_t nGoldAmount);
+int __stdcall TradeIsTradeThrottled();
+void __stdcall ShopFreeAssets();
+void __fastcall SCmdQuestSpecial(struct D2GSPacketSrv0x50 * pPacket);
 // Handles GS→client packet 0x5E (quest availability update): copies 37 bytes (9 dwords + 1 byte) from packet payload into aQuestAvailabilityPacket global buffer, then sets bReceivedQuestAvailabilityPacket=1.
-void __fastcall NET_D2GS_CLIENT_Incoming0x5E_QUESTPICKS(char * pBytes);
-int __stdcall Unreferenced_004b92d0(int param_1);
+void __fastcall SCmdQuestPickS(char * pBytes);
+int __stdcall HasReceivedQuestAvailability(int param_1);
 uint32_t __stdcall GetQuestAvailabilityByIndex(int32_t nUnused, int32_t nQuestIndex);
-void __fastcall thunk_ExitGamePlayCutScene(uint8_t * pPacket);
+void __fastcall ExitGamePlayCutSceneThunk(uint8_t * pPacket);
 // Handles GS→client packet 0x89: forwards byte pBytes[1] (subcommand/type) to Storm::Source::ClientEngine::HandleIncoming0x89 for game-state update processing.
-void __fastcall NET_D2GS_CLIENT_Incoming0x89_QUESTEVENTTRIGGER(char * pBytes);
-int __stdcall TEXT_EmptyCallback();
-void __stdcall TEXT_InitializeTextSystem();
-void __stdcall TEXT_SetUnknownFlag(struct D2UIMouseMsgStrc * pMsg);
-int __stdcall TEXT_EmptyCallback_Unref_004c2530();
-void __stdcall SOUND_ClearGlobalState();
-void __fastcall MISSILES_StatExpireCallback_ClearState(struct D2UnitStrc * pUnit, eD2States eState, struct D2StatListExStrc * nParam);
-void __stdcall DRAW_WORLD_SetWarpFadeTimer();
+void __fastcall SCmdQuestEventTrigger(char * pBytes);
+int __stdcall TextEmptyCallback();
+void __stdcall TextInitTextSystem();
+void __stdcall TextSetUnknownFlag(struct D2UIMouseMsgStrc * pMsg);
+int __stdcall TextEmptyCallback2();
+void __stdcall SoundClearGlobalState();
+void __fastcall MissilesStatExpireCallbackClearState(struct D2UnitStrc * pUnit, eD2States eState, struct D2StatListExStrc * nParam);
+void __stdcall DrawWorldSetWarpFadeTimer();
 // Guard on a non-zero global deadline; sample the
 // tick counter; clear the deadline once passed; otherwise compute remaining = deadline - now, height =
 // ScreenY - 0x2f, adjust the horizontal span by half the screen width on border type 1 versus 2, and
@@ -181,20 +181,20 @@ void __stdcall DRAW_WORLD_SetWarpFadeTimer();
 // confirms it: the final call of the pass.
 // @wasnamed DRAW_WORLD_FadeEffectJustWarped
 // Draws the post-warp black fade-out over the play area, ramping alpha down over 500 ms.
-void __stdcall dSceneTransitionDraw();
-void __stdcall DRAW_WORLD_ClearWarpFadeTimer();
-int __fastcall CUNITEVENT_DispatchCallbacks(int nClientEvent, struct D2UnitStrc * pOwnerUnit, struct D2UnitStrc * pMissile, uint32_t dwParam4);
-BOOL __stdcall DRAW_ShouldDrawEdges(int32_t nParam);
-int32_t __fastcall UI_GetDialogLineCount(int16_t nDialogId);
-pfnWardenCreateInterface __fastcall WARDEN_DecryptBuffer(struct D2WardenModuleStrc * ppModule, int, int32_t nOrdinal);
+void __stdcall DSceneTransitionDraw();
+void __stdcall DrawWorldClearWarpFadeTimer();
+int __fastcall CUnitEventDispatchCallbacks(int nClientEvent, struct D2UnitStrc * pOwnerUnit, struct D2UnitStrc * pMissile, uint32_t dwParam4);
+BOOL __stdcall DrawShouldDrawEdges(int32_t nParam);
+int32_t __fastcall UIGetDialogLineCount(int16_t nDialogId);
+pfnWardenCreateInterface __fastcall WardenDecryptBuffer(struct D2WardenModuleStrc * ppModule, int, int32_t nOrdinal);
 // Decrypt Warden anti-cheat module data using RSA/crypto operations
-uint32_t __fastcall WARDEN_DecryptModule(struct D2WardenModuleStrc * pModule, int, uint32_t * pHeader, uint32_t nOutputSize);
+uint32_t __fastcall WardenDecryptModule(struct D2WardenModuleStrc * pModule, int, uint32_t * pHeader, uint32_t nOutputSize);
 // RC4 key schedule: fills pRc4State's 256-byte S-box with 0..255, zeroes the i/j bytes at +0x100/+0x101, then swaps S[i] with S[j], j += S[i] + pKey[i % nKeyLength].
-// The only caller, WARDEN_DecryptAndLoadModule, passes a 0x10-byte key; 1.14d asm 004e09c0..004e0a1a.
-void __fastcall WARDEN_RC4Init(struct D2RC4StateStrc * pRc4State, int, uint8_t * pKey, uint32_t nKeyLength);
-void __fastcall SKILLSSOR_StatExpireCallback_ClearState(struct D2UnitStrc * pUnit, eD2States eState, struct D2StatListExStrc * pStatListEx);
-int __fastcall SKILLSCLT_CheckSkillIsValid(struct D2UnitStrc * pUnit, ::SGAMEDATA * pGame);
-void __fastcall SKILLSASS_StatExpireCallback_ClearState(struct D2UnitStrc * pUnit, eD2States eState, struct D2StatListExStrc * nParam);
+// The only caller, sDecryptAndLoadModule, passes a 0x10-byte key; 1.14d asm 004e09c0..004e0a1a.
+void __fastcall WardenRC4Init(struct D2RC4StateStrc * pRc4State, int, uint8_t * pKey, uint32_t nKeyLength);
+void __fastcall SkillsSorStatExpireCallbackClearState(struct D2UnitStrc * pUnit, eD2States eState, struct D2StatListExStrc * pStatListEx);
+int __fastcall SkillsCltCheckSkillIsValid(struct D2UnitStrc * pUnit, ::SGAMEDATA * pGame);
+void __fastcall SkillsAssStatExpireCallbackClearState(struct D2UnitStrc * pUnit, eD2States eState, struct D2StatListExStrc * nParam);
 #endif // D2_MODULE_D2Client
 // 3 internal functions (defined in .cpp)
 

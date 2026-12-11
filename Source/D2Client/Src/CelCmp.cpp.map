@@ -4,7 +4,7 @@
   "file": "Source/D2Client/Src/CelCmp.cpp",
   "functions": [
     {
-      "name": "GFX_Noop",
+      "name": "GfxNoop",
       "address": "0046f360",
       "lines": [
         {
@@ -14,12 +14,12 @@
       ],
       "namespace": "D2Client::SRC::CelCmp",
       "calledFunctions": [
-        "GFX_Noop"
+        "GfxNoop"
       ],
       "dh": "132d4b4b"
     },
     {
-      "name": "GFX_Noop_Unref_0046f9b0",
+      "name": "GfxNoop2",
       "address": "0046f9b0",
       "lines": [
         {
@@ -29,12 +29,12 @@
       ],
       "namespace": "D2Client::SRC::CelCmp",
       "calledFunctions": [
-        "GFX_Noop_Unref_0046f9b0"
+        "GfxNoop2"
       ],
       "dh": "32027826"
     },
     {
-      "name": "GFX_Noop_Unref_0046f9c0",
+      "name": "GfxNoop3",
       "address": "0046f9c0",
       "lines": [
         {
@@ -44,7 +44,7 @@
       ],
       "namespace": "D2Client::SRC::CelCmp",
       "calledFunctions": [
-        "GFX_Noop_Unref_0046f9c0"
+        "GfxNoop3"
       ],
       "dh": "f31745cb"
     }

@@ -176,7 +176,7 @@
       "dh": "80b0b1ff"
     },
     {
-      "name": "SOUND_StopMusic",
+      "name": "StopMusic",
       "address": "00514930",
       "lines": [
         {
@@ -186,7 +186,7 @@
       ],
       "namespace": "D2Sound::Src::D2SoundFast",
       "calledFunctions": [
-        "SOUND_StopMusic",
+        "StopMusic",
         "IsStreaming",
         "Stop"
       ],
@@ -196,7 +196,7 @@
       "dh": "186c5484"
     },
     {
-      "name": "SOUND_FadeOutMusic",
+      "name": "FadeOutMusic",
       "address": "00514960",
       "lines": [
         {
@@ -206,7 +206,7 @@
       ],
       "namespace": "D2Sound::Src::D2SoundFast",
       "calledFunctions": [
-        "SOUND_FadeOutMusic",
+        "FadeOutMusic",
         "IsStreaming",
         "StartFade"
       ],
@@ -284,7 +284,7 @@
       "dh": "129b555b"
     },
     {
-      "name": "SOUND_SetSoundMixer",
+      "name": "SetSoundMixer",
       "address": "00514ca0",
       "lines": [
         {
@@ -294,7 +294,7 @@
       ],
       "namespace": "D2Sound::Src::D2SoundFast",
       "calledFunctions": [
-        "SOUND_SetSoundMixer",
+        "SetSoundMixer",
         "SRegSaveValue"
       ],
       "usedTypes": [
@@ -324,7 +324,7 @@
       "dh": "0f354294"
     },
     {
-      "name": "SOUND_SetMasterVolume",
+      "name": "SetMasterVolume",
       "address": "00514cd0",
       "lines": [
         {
@@ -334,7 +334,7 @@
       ],
       "namespace": "D2Sound::Src::D2SoundFast",
       "calledFunctions": [
-        "SOUND_SetMasterVolume",
+        "SetMasterVolume",
         "SRegSaveValue"
       ],
       "usedTypes": [

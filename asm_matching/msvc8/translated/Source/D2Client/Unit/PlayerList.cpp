@@ -155,7 +155,7 @@ uint32_t __fastcall GetFlag(int32_t nUnitGUID, int32_t nRosterGUID, uint32_t nFl
     return pEntry->nFlags & nFlag;
 }
 
-uint16_t __fastcall Unreferenced_004dc480(int nUnitGUID, int nRosterGUID) {
+uint16_t __fastcall GetRosterFlags(int nUnitGUID, int nRosterGUID) {
     D2PlayerListSubStrc* pEntry = PLAYERLIST_FindEntry(nUnitGUID, nRosterGUID);
     if (!pEntry) {
       return 0;

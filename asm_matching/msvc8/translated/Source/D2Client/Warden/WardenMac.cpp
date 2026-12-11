@@ -14,20 +14,20 @@
 namespace D2Client { namespace Warden {
 
 // 1.14d mac: 0012b628
-void __fastcall WARDEN_Tick(uint32_t dwTickArg) {
+void __fastcall Update(uint32_t dwTickArg) {
 }
 
 // 1.14d mac: 0012b62d
-void __stdcall WARDEN_Cleanup() {
+void __stdcall Shutdown() {
 }
 
 // 1.14d mac: 0012b632
-BOOL __fastcall WARDEN_Initialize(uint32_t dwModuleParam) {
+BOOL __fastcall Init(uint32_t dwModuleParam) {
     return 1;
 }
 
 // 1.14d mac: 0012b63c
-void __fastcall WARDEN_HandleServerPacket(void * pPacket, uint32_t nPacketLen) {
+void __fastcall HandleServerPacket(void * pPacket, uint32_t nPacketLen) {
 }
 
 }} // namespace D2Client::Warden

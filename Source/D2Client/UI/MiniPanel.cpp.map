@@ -226,7 +226,7 @@
         "sHandleButtonClick",
         "GetUIFlag",
         "SetUIFlag",
-        "CLIENT_GetD2GSGameType",
+        "GetD2GSGameType",
         "ToggleQuestScreen",
         "CloseActivePanels",
         "ClearCursorAnimationState",
@@ -259,17 +259,17 @@
       "namespace": "D2Client::UI::MiniPanel",
       "calledFunctions": [
         "InputMiniPanelMouseUp",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "INVENTORYGetHandItem",
         "GetItemType",
-        "ITEM_SetItemOnHand",
+        "ItemSetItemOnHand",
         "GetBeltSlotHoverFlag",
         "CheckBeltUseBlocked",
         "GetType",
         "GetAnimMode",
         "sHandleButtonClick",
-        "UI_ResetInputState",
-        "GAMEDATA_ClearQueuedClicks",
+        "UIResetInputState",
+        "ClearQueuedClicks",
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
@@ -300,13 +300,13 @@
       "namespace": "D2Client::UI::MiniPanel",
       "calledFunctions": [
         "InputMiniPanelMouseDown",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "INVENTORYGetHandItem",
         "GetBeltSlotHoverFlag",
         "CheckBeltUseBlocked",
         "GetUIFlag",
-        "CLIENT_GetD2GSGameType",
-        "SOUND_PlaySound",
+        "GetD2GSGameType",
+        "SoundPlaySound",
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
@@ -336,7 +336,7 @@
       "namespace": "D2Client::UI::MiniPanel",
       "calledFunctions": [
         "Init",
-        "CLIENT_GetD2GSGameType",
+        "GetD2GSGameType",
         "ArchiveLoadOverlayImageUsedInGame"
       ],
       "usedTypes": [
@@ -358,7 +358,7 @@
       "calledFunctions": [
         "Shutdown",
         "SRegSaveValue",
-        "DC6_FreeAndDelete"
+        "DC6FreeAndDelete"
       ],
       "dh": "2e51ee40"
     },
@@ -403,7 +403,7 @@
       "calledFunctions": [
         "InitMiniPanel",
         "SRegLoadValue",
-        "CLIENT_SetScreenResolution"
+        "SetScreenResolution"
       ],
       "usedTypes": [
         "int32_t"

@@ -110,9 +110,9 @@ extern "C" __attribute__((constructor(200))) void D2RunCppStaticInitializers() {
     D2Trace("staticinit[18] 006ca980");
     D2Multi::ChatDlg::StaticInitGbChatLobbyInitialize();
     D2Trace("staticinit[19] 006ca9a0");
-    D2Client::ClientModeInGame::StaticInit_gpszCmdLineCaptionStr();
+    D2Client::ClientModeInGame::StaticInitGpszCmdLineCaptionStr();
     D2Trace("staticinit[20] 006ca9b0");
-    D2Client::ClientModeInGame::StaticInit_gpszDiabloIICaptionCopy();
+    D2Client::ClientModeInGame::StaticInitGpszDiabloIICaptionCopy();
     // [21] 006ca9c0 is the compiler's dynamic initializer of the game table gQServerGameState
     // (D2Client/ClientModeInGame.cpp): the object's own constructor, run with that TU's initializers.
     D2Trace("staticinit[22] 006caa10");
@@ -150,7 +150,7 @@ extern "C" __attribute__((constructor(200))) void D2RunCppStaticInitializers() {
     D2Trace("staticinit[38] 006cace0");
     D2Client::UI::ui::StaticInitGnUICtrlConfigScrollPosition();
     D2Trace("staticinit[39] 006cad00");
-    D2Client::UNIT::Monster::StaticInit_gnMonsterUniqueNameBuffer();
+    D2Client::UNIT::Monster::StaticInitGnMonsterUniqueNameBuffer();
     D2Trace("staticinit[40] 006cad10");
     D2Client::UI::npcmenu::StaticInitGNpcMenuConfirmDialogStrings();
     D2Trace("staticinit[41] 006cad80");

@@ -137,7 +137,7 @@ namespace D2Sound { namespace Sound {
 
 // The music buffer's setup and teardown sit in this file's address run in both builds
 // (00514780/005147b0 between sGetAmbientSoundEntry and the play step; the Mac's 002e9921 in
-// the same unit as SOUND_StopMusic), the only writers of the file-static stream buffer.
+// the same unit as StopMusic), the only writers of the file-static stream buffer.
 void __fastcall InitMusicBuffer(BOOL bSoundInBackground) {
     // Static local variables (originally global data)
     static uint32_t gnMusicBufferSize; D2_STATIC_GUARD_BSS(gnMusicBufferSize, "D2Sound::Sound::InitMusicBuffer::gnMusicBufferSize");
@@ -249,8 +249,8 @@ BOOL __stdcall GetMusicEnabled() {
     return gnMusicEnabled;
 }
 
-// 1.14d mac: 002e99e9 D2Sound::Src::D2SoundFast::SOUND_StopMusic
-void __stdcall SOUND_StopMusic() {
+// 1.14d mac: 002e99e9 D2Sound::Src::D2SoundFast::StopMusic
+void __stdcall StopMusic() {
     if (!gpMusicStreamBuffer) {
       return;
     }
@@ -265,7 +265,7 @@ void __stdcall SOUND_StopMusic() {
 }
 
 // 1.14d mac: 002e9a73
-void __stdcall SOUND_FadeOutMusic() {
+void __stdcall FadeOutMusic() {
     if (!gpMusicStreamBuffer) {
       return;
     }
@@ -459,8 +459,8 @@ int32_t __stdcall GetSoundMixer() {
     return g_nSoundMixerType;
 }
 
-// 1.14d mac: 002e82ad D2Sound::Src::D2SoundFast::SOUND_SetSoundMixer
-int32_t __fastcall SOUND_SetSoundMixer(int32_t nMixerType) {
+// 1.14d mac: 002e82ad D2Sound::Src::D2SoundFast::SetSoundMixer
+int32_t __fastcall SetSoundMixer(int32_t nMixerType) {
     Storm::Source::SReg::SRegSaveValue("Diablo II", "Sound Mixer", 0, nMixerType);
     g_nSoundMixerType = nMixerType;
     return nMixerType;
@@ -471,7 +471,7 @@ int __stdcall GetMasterVolume() {
     return g_nSoundMasterVolume;
 }
 
-int32_t __fastcall SOUND_SetMasterVolume(int32_t nVolume) {
+int32_t __fastcall SetMasterVolume(int32_t nVolume) {
     Storm::Source::SReg::SRegSaveValue("Diablo II", "Master Volume", 0, nVolume);
     g_nSoundMasterVolume = nVolume;
     return nVolume;

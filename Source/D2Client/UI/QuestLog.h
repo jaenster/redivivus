@@ -113,7 +113,7 @@ namespace D2Client::UI::QuestLog {
 void __stdcall ResetQuestSelections();
 void __stdcall SetActiveActFromPlayerRoom();
 void __stdcall ResetState();
-// Lazy-loads all quest log DC6 image assets on first call. Checks INV_GetItemDescDirtyFlag to avoid redundant loads, then conditionally loads 6 DC6 files via IMAGE_LoadDC6Ex: questbackground, questtabs (classic vs expansion variant), questsockets, questdone, invps, and questlast. All file paths are sprintf-formatted into a 260-byte buffer using format strings from gTxtCompilationMemPool.pOverflow with "DATA\\GLOBAL" directory prefix.
+// Lazy-loads all quest log DC6 image assets on first call. Checks InvGetItemDescDirtyFlag to avoid redundant loads, then conditionally loads 6 DC6 files via ImageLoadDC6Ex: questbackground, questtabs (classic vs expansion variant), questsockets, questdone, invps, and questlast. All file paths are sprintf-formatted into a 260-byte buffer using format strings from gTxtCompilationMemPool.pOverflow with "DATA\\GLOBAL" directory prefix.
 void __stdcall LoadQuestimages();
 void __stdcall FreeQuestImages();
 void __stdcall FreeQuestImagesThunk();

@@ -335,32 +335,32 @@ static int gaKeyBindingsDefault[285] = {
 }; D2_STATIC_GUARD(gaKeyBindingsDefault, "gaKeyBindingsDefault");
 D2CmdBindingStrc gaCmdBindings[57] = {
     {
-        /* .pfnHandler = */ &D2Client::CMD_ToggleCharScreen,
+        /* .pfnHandler = */ &D2Client::CmdToggleCharScreen,
         /* .pfnAltHandler = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
-        /* .pfnHandler = */ &D2Client::CMD_ToggleInventory,
+        /* .pfnHandler = */ &D2Client::CmdToggleInventory,
         /* .pfnAltHandler = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
-        /* .pfnHandler = */ &D2Client::CMD_TogglePartyScreen,
+        /* .pfnHandler = */ &D2Client::CmdTogglePartyScreen,
         /* .pfnAltHandler = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
-        /* .pfnHandler = */ &D2Client::CMD_ToggleMsgLog,
+        /* .pfnHandler = */ &D2Client::CmdToggleMsgLog,
         /* .pfnAltHandler = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
-        /* .pfnHandler = */ &D2Client::CMD_ToggleQuestLog,
+        /* .pfnHandler = */ &D2Client::CmdToggleQuestLog,
         /* .pfnAltHandler = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
-        /* .pfnHandler = */ &D2Client::CMD_ToggleChatBox,
+        /* .pfnHandler = */ &D2Client::CmdToggleChatBox,
         /* .pfnAltHandler = */ nullptr,
         /* .nHasParam = */ 0x1
     },
@@ -370,77 +370,77 @@ D2CmdBindingStrc gaCmdBindings[57] = {
         /* .nHasParam = */ 0x0
     },
     {
-        /* .pfnHandler = */ &D2Client::CMD_ToggleAutomap,
+        /* .pfnHandler = */ &D2Client::CmdToggleAutomap,
         /* .pfnAltHandler = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
-        /* .pfnHandler = */ &D2Client::CMD_AutomapCenterOnPlayer,
+        /* .pfnHandler = */ &D2Client::CmdAutomapCenterOnPlayer2,
         /* .pfnAltHandler = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
-        /* .pfnHandler = */ &D2Client::CMD_AutomapCycleFade,
+        /* .pfnHandler = */ &D2Client::CmdAutomapCycleFade,
         /* .pfnAltHandler = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
-        /* .pfnHandler = */ &D2Client::CMD_AutomapToggleParty,
+        /* .pfnHandler = */ &D2Client::CmdAutomapToggleParty,
         /* .pfnAltHandler = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
-        /* .pfnHandler = */ &D2Client::CMD_AutomapTogglePartyNames,
+        /* .pfnHandler = */ &D2Client::CmdAutomapTogglePartyNames,
         /* .pfnAltHandler = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
-        /* .pfnHandler = */ &D2Client::CMD_ToggleSkillTree,
+        /* .pfnHandler = */ &D2Client::CmdToggleSkillTree,
         /* .pfnAltHandler = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
-        /* .pfnHandler = */ &D2Client::CMD_ToggleSkillSelect,
+        /* .pfnHandler = */ &D2Client::CmdToggleSkillSelect,
         /* .pfnAltHandler = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
-        /* .pfnHandler = */ &D2Client::CMD_ActivateSkillSlot_F1,
+        /* .pfnHandler = */ &D2Client::CmdActivateSkillSlotF1,
         /* .pfnAltHandler = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
-        /* .pfnHandler = */ &D2Client::CMD_ActivateSkillSlot_F2,
+        /* .pfnHandler = */ &D2Client::CmdActivateSkillSlotF2,
         /* .pfnAltHandler = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
-        /* .pfnHandler = */ &D2Client::CMD_ActivateSkillSlot_F3,
+        /* .pfnHandler = */ &D2Client::CmdActivateSkillSlotF3,
         /* .pfnAltHandler = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
-        /* .pfnHandler = */ &D2Client::CMD_ActivateSkillSlot_F4,
+        /* .pfnHandler = */ &D2Client::CmdActivateSkillSlotF4,
         /* .pfnAltHandler = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
-        /* .pfnHandler = */ &D2Client::CMD_ActivateSkillSlot_F5,
+        /* .pfnHandler = */ &D2Client::CmdActivateSkillSlotF5,
         /* .pfnAltHandler = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
-        /* .pfnHandler = */ &D2Client::CMD_ActivateSkillSlot_F6,
+        /* .pfnHandler = */ &D2Client::CmdActivateSkillSlotF6,
         /* .pfnAltHandler = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
-        /* .pfnHandler = */ &D2Client::CMD_ActivateSkillSlot_F7,
+        /* .pfnHandler = */ &D2Client::CmdActivateSkillSlotF7,
         /* .pfnAltHandler = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
-        /* .pfnHandler = */ &D2Client::CMD_ActivateSkillSlot_F8,
+        /* .pfnHandler = */ &D2Client::CmdActivateSkillSlotF8,
         /* .pfnAltHandler = */ nullptr,
         /* .nHasParam = */ 0x0
     },
@@ -470,43 +470,43 @@ D2CmdBindingStrc gaCmdBindings[57] = {
         /* .nHasParam = */ 0x0
     },
     {
-        /* .pfnHandler = */ &D2Client::thunk_NET_D2GS_CLIENT_Send_SHORT_Walk,
+        /* .pfnHandler = */ &D2Client::D2GSSendShortWalkThunk,
         /* .pfnAltHandler = */ nullptr,
         /* .nHasParam = */ 0x1
     },
     {
-        /* .pfnHandler = */ &D2Client::GAME::Msg::NET_SendPacket0x3f_0x1a,
+        /* .pfnHandler = */ &D2Client::GAME::Msg::SendPacket0x3f0x1a,
         /* .pfnAltHandler = */ nullptr,
         /* .nHasParam = */ 0x1
     },
     {
-        /* .pfnHandler = */ &D2Client::thunk_NET_D2GS_CLIENT_Send_SHORT_WalkToEntity,
+        /* .pfnHandler = */ &D2Client::D2GSSendShortWalkToEntityThunk,
         /* .pfnAltHandler = */ nullptr,
         /* .nHasParam = */ 0x1
     },
     {
-        /* .pfnHandler = */ &D2Client::thunk_NET_D2GS_CLIENT_Send_SHORT_Run,
+        /* .pfnHandler = */ &D2Client::D2GSSendShortRunThunk,
         /* .pfnAltHandler = */ nullptr,
         /* .nHasParam = */ 0x1
     },
     {
-        /* .pfnHandler = */ &D2Client::thunk_NET_D2GS_CLIENT_Send_SHORT_RunToEntity,
+        /* .pfnHandler = */ &D2Client::D2GSSendShortRunToEntityThunk,
         /* .pfnAltHandler = */ nullptr,
         /* .nHasParam = */ 0x1
     },
     {
-        /* .pfnHandler = */ &D2Client::thunk_NET_D2GS_CLIENT_Send_SHORT_LeftSkillOnLoc,
+        /* .pfnHandler = */ &D2Client::D2GSSendShortLeftSkillOnLocThunk,
         /* .pfnAltHandler = */ nullptr,
         /* .nHasParam = */ 0x1
     },
     {
-        /* .pfnHandler = */ &D2Client::thunk_NET_D2GS_CLIENT_Send_SHORT_LeftSkillOnEntity,
+        /* .pfnHandler = */ &D2Client::D2GSSendShortLeftSkillOnEntityThunk,
         /* .pfnAltHandler = */ nullptr,
         /* .nHasParam = */ 0x1
     },
     {
         /* .pfnHandler = */ &D2Client::UI::CmdTbl::ToggleRunMode,
-        /* .pfnAltHandler = */ &D2Client::CMD_StopRun,
+        /* .pfnAltHandler = */ &D2Client::CmdStopRun,
         /* .nHasParam = */ 0x0
     },
     {
@@ -516,16 +516,16 @@ D2CmdBindingStrc gaCmdBindings[57] = {
     },
     {
         /* .pfnHandler = */ &D2Client::UI::CmdTbl::SetClickModifier,
-        /* .pfnAltHandler = */ &D2Client::CMD_ClearClickModifier,
+        /* .pfnAltHandler = */ &D2Client::CmdClearClickModifier,
         /* .nHasParam = */ 0x0
     },
     {
-        /* .pfnHandler = */ &D2Client::CMD_SetHoldAlt,
-        /* .pfnAltHandler = */ &D2Client::CMD_ReleaseHoldAltAndClearSelection,
+        /* .pfnHandler = */ &D2Client::CmdSetHoldAlt,
+        /* .pfnAltHandler = */ &D2Client::CmdReleaseHoldAltAndClearSelection,
         /* .nHasParam = */ 0x0
     },
     {
-        /* .pfnHandler = */ &D2Client::GAME::Game::thunk_GAMEDATA_CheckAutomapCenterOnLoad,
+        /* .pfnHandler = */ &D2Client::GAME::Game::CheckAutomapCenterOnLoadThunk,
         /* .pfnAltHandler = */ nullptr,
         /* .nHasParam = */ 0x0
     },
@@ -560,47 +560,47 @@ D2CmdBindingStrc gaCmdBindings[57] = {
         /* .nHasParam = */ 0x1
     },
     {
-        /* .pfnHandler = */ &D2Client::CMD_AutomapToggleLeft,
+        /* .pfnHandler = */ &D2Client::CmdAutomapToggleLeft,
         /* .pfnAltHandler = */ nullptr,
         /* .nHasParam = */ 0x1
     },
     {
-        /* .pfnHandler = */ &D2Client::CMD_ActivateSkillSlot_F9,
+        /* .pfnHandler = */ &D2Client::CmdActivateSkillSlotF9,
         /* .pfnAltHandler = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
-        /* .pfnHandler = */ &D2Client::CMD_ActivateSkillSlot_F10,
+        /* .pfnHandler = */ &D2Client::CmdActivateSkillSlotF10,
         /* .pfnAltHandler = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
-        /* .pfnHandler = */ &D2Client::CMD_ActivateSkillSlot_F11,
+        /* .pfnHandler = */ &D2Client::CmdActivateSkillSlotF11,
         /* .pfnAltHandler = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
-        /* .pfnHandler = */ &D2Client::CMD_ActivateSkillSlot_F12,
+        /* .pfnHandler = */ &D2Client::CmdActivateSkillSlotF12,
         /* .pfnAltHandler = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
-        /* .pfnHandler = */ &D2Client::CMD_ActivateSkillSlot_F13,
+        /* .pfnHandler = */ &D2Client::CmdActivateSkillSlotF13,
         /* .pfnAltHandler = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
-        /* .pfnHandler = */ &D2Client::CMD_ActivateSkillSlot_F14,
+        /* .pfnHandler = */ &D2Client::CmdActivateSkillSlotF14,
         /* .pfnAltHandler = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
-        /* .pfnHandler = */ &D2Client::CMD_ActivateSkillSlot_F15,
+        /* .pfnHandler = */ &D2Client::CmdActivateSkillSlotF15,
         /* .pfnAltHandler = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
-        /* .pfnHandler = */ &D2Client::CMD_ActivateSkillSlot_F16,
+        /* .pfnHandler = */ &D2Client::CmdActivateSkillSlotF16,
         /* .pfnAltHandler = */ nullptr,
         /* .nHasParam = */ 0x0
     },
@@ -610,7 +610,7 @@ D2CmdBindingStrc gaCmdBindings[57] = {
         /* .nHasParam = */ 0x0
     },
     {
-        /* .pfnHandler = */ &D2Client::thunk_NET_D2GS_CLIENT_Send_SHORT_LeftSkillOnLocEx,
+        /* .pfnHandler = */ &D2Client::D2GSSendShortLeftSkillOnLocExThunk,
         /* .pfnAltHandler = */ nullptr,
         /* .nHasParam = */ 0x1
     },
@@ -664,12 +664,12 @@ namespace D2Client::UI::CmdTbl {
 // 1.14d mac: 000a0c45
 void __stdcall ToggleRunMode() {
     GAME::Game::SetRunKeyDown(1);
-    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnit_UI();
+    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
     if (!pUnit) {
       return;
     }
 
-    BOOL bExitFlag = GAME::Game::GAMEDATA_GetExitFlag3();
+    BOOL bExitFlag = GAME::Game::GetExitFlag3();
     if (bExitFlag) {
       return;
     }
@@ -684,8 +684,8 @@ void __stdcall ToggleRunMode() {
       return;
     }
 
-    UNIT::UnitMode::UNITMODE_SetAnimMode(pUnit, eD2PlayerAnimMode_ns::Run);
-    GAME::Msg::NET_D2GS_CLIENT_Send_CMD(0x53);
+    UNIT::UnitMode::SetAnimMode(pUnit, eD2PlayerAnimMode_ns::Run);
+    GAME::Msg::D2GSSendCmd(0x53);
 }
 
 // 1.14d mac: 000a0d12
@@ -697,7 +697,7 @@ void __stdcall ToggleAlwaysRun() {
 
 // 1.14d mac: 000a0d32
 void __stdcall SetClickModifier() {
-    GAME::Game::GAMEDATA_SetClickModifier(1);
+    GAME::Game::SetClickModifier(1);
 }
 
 // 1.14d mac: 000a0f64
@@ -728,7 +728,7 @@ void __stdcall ShowEscMenu() {
 
 // 1.14d mac: 000a0dbb
 void __stdcall CyclePrevSkill() {
-    BOOL bExitFlag = GAME::Game::GAMEDATA_GetExitFlag3();
+    BOOL bExitFlag = GAME::Game::GetExitFlag3();
     if (bExitFlag) {
       return;
     }
@@ -743,7 +743,7 @@ void __stdcall CyclePrevSkill() {
 
 // 1.14d mac: 000a0de4
 void __stdcall CycleNextSkill() {
-    BOOL bExitFlag = GAME::Game::GAMEDATA_GetExitFlag3();
+    BOOL bExitFlag = GAME::Game::GetExitFlag3();
     if (bExitFlag) {
       return;
     }
@@ -778,12 +778,12 @@ void __stdcall SwapWeaponSet() {
 
 // 1.14d mac: 000a0eea
 void __stdcall ToggleMercInventory() {
-    BOOL bIsExpansion = GAME::Game::CLIENT_CheckExpansion();
+    BOOL bIsExpansion = GAME::Game::CheckExpansion();
     if (!bIsExpansion) {
       return;
     }
 
-    int32_t nMercGUID = GAME::RosterPets::GetRosterPetGUID(UNIT::Player::GetPlayerUnit_UI(), 7, 0);
+    int32_t nMercGUID = GAME::RosterPets::GetRosterPetGUID(UNIT::Player::GetPlayerUnitUI(), 7, 0);
     if (nMercGUID == -1) {
       return;
     }
@@ -2004,11 +2004,11 @@ void __fastcall ToggleKeyConfigMode(int32_t nEnable, int32_t bUpdateUIHandlers) 
       if (!gbKeyConfigModeActive) {
         gbKeyConfigModeActive = 1;
         if (bUpdateUIHandlers && gbNormalUIHandlersRegistered) {
-          _Message::MESSAGE_UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gUIFlagCmdTableInit, 2);
+          _Message::UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gUIFlagCmdTableInit, 2);
           gbNormalUIHandlersRegistered = 0;
         }
 
-        _Message::MESSAGE_RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsUICmdTblFlagInit, 4);
+        _Message::RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsUICmdTblFlagInit, 4);
         return;
       }
     } else {
@@ -2016,9 +2016,9 @@ void __fastcall ToggleKeyConfigMode(int32_t nEnable, int32_t bUpdateUIHandlers) 
       if (gbKeyConfigModeActive == 1) {
         nHandlerCount = 4;
         gbKeyConfigModeActive = 0;
-        _Message::MESSAGE_UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsUICmdTblFlagInit, nHandlerCount);
+        _Message::UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsUICmdTblFlagInit, nHandlerCount);
         if (bUpdateUIHandlers && !gbNormalUIHandlersRegistered) {
-          _Message::MESSAGE_RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gUIFlagCmdTableInit, 2);
+          _Message::RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gUIFlagCmdTableInit, 2);
           gbNormalUIHandlersRegistered = 1;
         }
       }
@@ -2125,7 +2125,7 @@ void __stdcall InitKeyBindings() {
 
     int32_t nHandlerCount = 4;
     gbKeyConfigModeActive = 1;
-    _Message::MESSAGE_RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsUICmdTblFlagInit, nHandlerCount);
+    _Message::RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsUICmdTblFlagInit, nHandlerCount);
 }
 
 void __stdcall ExitKeyConfigMode() {
@@ -2136,7 +2136,7 @@ void __stdcall ExitKeyConfigMode() {
 
     int32_t nHandlerCount = 4;
     gbKeyConfigModeActive = 0;
-    _Message::MESSAGE_UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsUICmdTblFlagInit, nHandlerCount);
+    _Message::UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsUICmdTblFlagInit, nHandlerCount);
 }
 
 // 1.14d mac: 0007ef4b

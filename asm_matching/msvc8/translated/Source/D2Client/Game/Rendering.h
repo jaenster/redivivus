@@ -20,20 +20,20 @@ namespace D2Client { namespace GAME { namespace Rendering {
 void __stdcall ResetStats();
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
-void __fastcall SetupGamma(DWORD dwGamma);
+void __fastcall InitGamma(DWORD dwGamma);
 void __stdcall SetCurrentEngineToOne();
-void __stdcall RENDERER_Set3DFX();
-void __stdcall RENDERER_SetOpenGL();
-void __stdcall RENDERER_SetMode6();
-void __stdcall RENDERER_SetMode7();
+void __stdcall RendererSet3DFX();
+void __stdcall RendererSetOpenGL();
+void __stdcall RendererSetMode6();
+void __stdcall RendererSetMode7();
 int __stdcall GetCurrentEngine();
-int __stdcall RENDERING_GetCurrentEngineIndex();
+int __stdcall GetCurrentEngineIndex();
 uint32_t __stdcall IsWindowMode();
 // Debug overlay that queries sprite-cache and floor/subtile/sprite-cache render statistics and prints them as formatted strings to the screen via DrawString. Displays tile cache KB size, miss rate, and percent utilization; floor cache, subtile cache, and three sprite cache tiers if their sizes are nonzero.
 void __stdcall DrawRenderStats();
 // Renders the in-game FPS and diagnostic stats overlay (toggled by gbFPSStatsEnabled). Maintains a per-second frame counter (fps global) and a cumulative frame accumulator. When enabled, draws: FPS + skip count, ping, physical/page memory usage (via GlobalMemoryStatus), renderer name (Software/DirectDraw/Glide/OpenGL/Direct3D/RAVE), and optionally COF memory, sprite cache, async file count, and CelData cache stats. Called each render frame from the game rendering path.
-void __stdcall DRAW_UI_FPSStats();
-void __stdcall STATLIST_ResetIfNotUpdating();
+void __stdcall DrawUIFPSStats();
+void __stdcall StatListResetIfNotUpdating();
 #endif // D2_MODULE_D2Client
 
 }}} // namespace D2Client::GAME::Rendering

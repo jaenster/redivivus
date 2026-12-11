@@ -58,7 +58,7 @@ void __stdcall FreeParticle(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 0006bba3
-int32_t __stdcall PARTICLE_GetX(D2UnitStrc * pUnit) {
+int32_t __stdcall GetX(D2UnitStrc * pUnit) {
     D2ParticleStrc* pParticle = Gfx::GetParticleFromUnit(pUnit);
     if (pParticle) {
       return pParticle->nX;
@@ -68,7 +68,7 @@ int32_t __stdcall PARTICLE_GetX(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 0006bbc4
-int32_t __stdcall PARTICLE_GetY(D2UnitStrc * pUnit) {
+int32_t __stdcall GetY(D2UnitStrc * pUnit) {
     D2ParticleStrc* pParticle = Gfx::GetParticleFromUnit(pUnit);
     if (pParticle) {
       return pParticle->nY;
@@ -78,7 +78,7 @@ int32_t __stdcall PARTICLE_GetY(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 0006bbe5
-int32_t __stdcall PARTICLE_GetScreenZ(D2UnitStrc * pUnit) {
+int32_t __stdcall GetScreenZ(D2UnitStrc * pUnit) {
     D2ParticleStrc* pParticle = Gfx::GetParticleFromUnit(pUnit);
     if (pParticle) {
       return pParticle->nScreenOffsetZ;
@@ -87,7 +87,7 @@ int32_t __stdcall PARTICLE_GetScreenZ(D2UnitStrc * pUnit) {
     return 0;
 }
 
-int32_t __stdcall PARTICLE_GetPosXShifted(D2UnitStrc * pUnit) {
+int32_t __stdcall GetPosXShifted(D2UnitStrc * pUnit) {
     D2ParticleStrc* pParticle = Gfx::GetParticleFromUnit(pUnit);
     if (pParticle) {
       return pParticle->nPosX >> 0xb;
@@ -96,7 +96,7 @@ int32_t __stdcall PARTICLE_GetPosXShifted(D2UnitStrc * pUnit) {
     return 0;
 }
 
-int32_t __stdcall PARTICLE_GetPosYShifted(D2UnitStrc * pUnit) {
+int32_t __stdcall GetPosYShifted(D2UnitStrc * pUnit) {
     D2ParticleStrc* pParticle = Gfx::GetParticleFromUnit(pUnit);
     if (pParticle) {
       return pParticle->nPosY >> 0xb;
@@ -106,7 +106,7 @@ int32_t __stdcall PARTICLE_GetPosYShifted(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 0006bc4e
-int32_t __stdcall PARTICLE_GetPosZShifted(D2UnitStrc * pUnit) {
+int32_t __stdcall GetPosZShifted(D2UnitStrc * pUnit) {
     D2ParticleStrc* pParticle = Gfx::GetParticleFromUnit(pUnit);
     if (pParticle) {
       return pParticle->nPosZ >> 0xb;
@@ -115,7 +115,7 @@ int32_t __stdcall PARTICLE_GetPosZShifted(D2UnitStrc * pUnit) {
     return 0;
 }
 
-int32_t __stdcall PARTICLE_GetPosXRaw(D2UnitStrc * pUnit) {
+int32_t __stdcall GetPosXRaw(D2UnitStrc * pUnit) {
     D2ParticleStrc* pParticle = Gfx::GetParticleFromUnit(pUnit);
     if (pParticle) {
       return pParticle->nPosX;
@@ -124,7 +124,7 @@ int32_t __stdcall PARTICLE_GetPosXRaw(D2UnitStrc * pUnit) {
     return 0;
 }
 
-int32_t __stdcall PARTICLE_GetPosYRaw(D2UnitStrc * pUnit) {
+int32_t __stdcall GetPosYRaw(D2UnitStrc * pUnit) {
     D2ParticleStrc* pParticle = Gfx::GetParticleFromUnit(pUnit);
     if (pParticle) {
       return pParticle->nPosY;
@@ -133,7 +133,7 @@ int32_t __stdcall PARTICLE_GetPosYRaw(D2UnitStrc * pUnit) {
     return 0;
 }
 
-int32_t __stdcall PARTICLE_GetPosZRaw(D2UnitStrc * pUnit) {
+int32_t __stdcall GetPosZRaw(D2UnitStrc * pUnit) {
     D2ParticleStrc* pParticle = Gfx::GetParticleFromUnit(pUnit);
     if (pParticle) {
       return pParticle->nPosZ;
@@ -173,7 +173,7 @@ void __stdcall SetOffsetVector(D2UnitStrc * pUnit, int32_t nOffsetX, int32_t nOf
 }
 
 // 1.14d mac: 0006bd10
-void __stdcall PARTICLE_SetVelocityOffset(D2UnitStrc * pUnit, int32_t nVelX, int32_t nVelY, int32_t nVelZ, int32_t bShifted) {
+void __stdcall SetVelocityOffset(D2UnitStrc * pUnit, int32_t nVelX, int32_t nVelY, int32_t nVelZ, int32_t bShifted) {
     D2ParticleStrc* pParticle = Gfx::GetParticleFromUnit(pUnit);
     if (!pParticle) {
       return;
@@ -191,7 +191,7 @@ void __stdcall PARTICLE_SetVelocityOffset(D2UnitStrc * pUnit, int32_t nVelX, int
 }
 
 // 1.14d mac: 0006bd58
-void __stdcall PARTICLE_SetBoundsOffset(D2UnitStrc * pUnit, int32_t nBoundX, int32_t nBoundY, int32_t nBoundZ, int32_t bShifted) {
+void __stdcall SetBoundsOffset(D2UnitStrc * pUnit, int32_t nBoundX, int32_t nBoundY, int32_t nBoundZ, int32_t bShifted) {
     D2ParticleStrc* pParticle = Gfx::GetParticleFromUnit(pUnit);
     if (!pParticle) {
       return;
@@ -209,7 +209,7 @@ void __stdcall PARTICLE_SetBoundsOffset(D2UnitStrc * pUnit, int32_t nBoundX, int
 }
 
 // 1.14d mac: 0006bda0
-void __stdcall PARTICLE_SetBounceParams(D2UnitStrc * pUnit, int32_t nDurationFrames, int32_t nZAnimScale) {
+void __stdcall SetBounceParams(D2UnitStrc * pUnit, int32_t nDurationFrames, int32_t nZAnimScale) {
     D2ParticleStrc* pParticle = Gfx::GetParticleFromUnit(pUnit);
     if (!pParticle) {
       return;
@@ -221,7 +221,7 @@ void __stdcall PARTICLE_SetBounceParams(D2UnitStrc * pUnit, int32_t nDurationFra
 }
 
 // 1.14d mac: 0006bdc9
-int32_t __stdcall PARTICLE_GetBounceCount(D2UnitStrc * pUnit) {
+int32_t __stdcall GetBounceCount(D2UnitStrc * pUnit) {
     D2ParticleStrc* pParticle = Gfx::GetParticleFromUnit(pUnit);
     if (pParticle) {
       return pParticle->nDurationFrames;
@@ -231,7 +231,7 @@ int32_t __stdcall PARTICLE_GetBounceCount(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 0006bdea
-void __fastcall PARTICLE_ClearLifetimeFlag(D2UnitStrc * pUnit) {
+void __fastcall ClearLifetimeFlag(D2UnitStrc * pUnit) {
     D2ParticleStrc* pParticle = Gfx::GetParticleFromUnit(pUnit);
     if (!pParticle) {
       return;
@@ -241,7 +241,7 @@ void __fastcall PARTICLE_ClearLifetimeFlag(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 0006be07
-void __stdcall PARTICLE_UpdatePosition(D2UnitStrc * pUnit) {
+void __stdcall UpdatePosition(D2UnitStrc * pUnit) {
     D2ParticleStrc* pParticle = Gfx::GetParticleFromUnit(pUnit);
     if (!pParticle || pParticle->nFlags & 1) {
       return;
@@ -276,7 +276,7 @@ void __stdcall PARTICLE_UpdatePosition(D2UnitStrc * pUnit) {
         }
       }
     } else if (nFlags & 0x10) {
-      D2UnitStrc* pOwner = UNIT::CUnit::MISSILE_GetOwnerUnit(pUnit);
+      D2UnitStrc* pOwner = UNIT::CUnit::MissileGetOwnerUnit(pUnit);
       if (pOwner) {
         int32_t nSpriteOffsetX = 0;
         int32_t nSpriteOffsetY = 0;
@@ -295,14 +295,14 @@ void __stdcall PARTICLE_UpdatePosition(D2UnitStrc * pUnit) {
             break;
         }
 
-        Gfx::GFX_GetUnitSpriteOffset(pOwner, nSpriteLayer, &nSpriteOffsetX, &nSpriteOffsetY);
+        Gfx::GetUnitSpriteOffset(pOwner, nSpriteLayer, &nSpriteOffsetX, &nSpriteOffsetY);
         pParticle->nX = nSpriteOffsetX;
         pParticle->nScreenOffsetZ = nSpriteOffsetY;
         if (pUnit && UnitGetType(pUnit) == UNIT_MISSILE) {
           pParticle->nScreenOffsetZ += 10;
         }
-        pParticle->nX += PARTICLE_GetX(pOwner);
-        pParticle->nScreenOffsetZ += PARTICLE_GetScreenZ(pOwner);
+        pParticle->nX += GetX(pOwner);
+        pParticle->nScreenOffsetZ += GetScreenZ(pOwner);
         pParticle->nPosX = pParticle->nX;
         pParticle->nPosY = pParticle->nY;
         D2Common::Drlg::Transform::ScreenToWorldShift5(&pParticle->nPosX, &pParticle->nPosY);
@@ -329,7 +329,7 @@ void __stdcall PARTICLE_UpdatePosition(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 0006c0f0
-void __fastcall PARTICLE_InitProjectile(D2UnitStrc * pUnit, int32_t nInitialHeight, int32_t nBounceCount) {
+void __fastcall InitProjectile(D2UnitStrc * pUnit, int32_t nInitialHeight, int32_t nBounceCount) {
     int nClampedBounceCount;
     D2ParticleStrc* pParticle = Gfx::GetParticleFromUnit(pUnit);
     if (!pParticle) {
@@ -356,7 +356,7 @@ void __fastcall PARTICLE_InitProjectile(D2UnitStrc * pUnit, int32_t nInitialHeig
 }
 
 // 1.14d mac: 0006c174
-void __fastcall PARTICLE_SetAttachedToOwner(D2UnitStrc * pUnit, BOOL bReset) {
+void __fastcall SetAttachedToOwner(D2UnitStrc * pUnit, BOOL bReset) {
     D2ParticleStrc* pParticle = Gfx::GetParticleFromUnit(pUnit);
     if (!pParticle) {
       return;
@@ -370,7 +370,7 @@ void __fastcall PARTICLE_SetAttachedToOwner(D2UnitStrc * pUnit, BOOL bReset) {
 }
 
 // 1.14d mac: 0006c1a1
-void __stdcall PARTICLE_SetStopped(D2UnitStrc * pUnit) {
+void __stdcall SetStopped(D2UnitStrc * pUnit) {
     D2ParticleStrc* pParticle = Gfx::GetParticleFromUnit(pUnit);
     if (!pParticle) {
       return;
@@ -379,7 +379,7 @@ void __stdcall PARTICLE_SetStopped(D2UnitStrc * pUnit) {
     pParticle->nFlags |= 1;
 }
 
-BOOL __stdcall PARTICLE_IsStopped(D2UnitStrc * pUnit) {
+BOOL __stdcall IsStopped(D2UnitStrc * pUnit) {
     D2ParticleStrc* pParticle = Gfx::GetParticleFromUnit(pUnit);
     if (pParticle && pParticle->nFlags & 1) {
       return 1;
@@ -389,7 +389,7 @@ BOOL __stdcall PARTICLE_IsStopped(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 0006c1be
-void __stdcall PARTICLE_SetStoppedWithFade(D2UnitStrc * pUnit) {
+void __stdcall SetStoppedWithFade(D2UnitStrc * pUnit) {
     D2ParticleStrc* pParticle = Gfx::GetParticleFromUnit(pUnit);
     if (!pParticle) {
       return;
@@ -399,7 +399,7 @@ void __stdcall PARTICLE_SetStoppedWithFade(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 0006c1e2
-BOOL __stdcall PARTICLE_IsStoppedOrFading(D2UnitStrc * pUnit) {
+BOOL __stdcall IsStoppedOrFading(D2UnitStrc * pUnit) {
     D2ParticleStrc* pParticle = Gfx::GetParticleFromUnit(pUnit);
     if (pParticle && pParticle->nFlags & 1U && !(pParticle->nFlags & 8U)) {
       return 0;
@@ -409,7 +409,7 @@ BOOL __stdcall PARTICLE_IsStoppedOrFading(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 0006c20d
-void __fastcall PARTICLE_SetReverseDirection(D2UnitStrc * pUnit, BOOL bReset) {
+void __fastcall SetReverseDirection(D2UnitStrc * pUnit, BOOL bReset) {
     D2ParticleStrc* pParticle = Gfx::GetParticleFromUnit(pUnit);
     if (!pParticle) {
       return;
@@ -422,7 +422,7 @@ void __fastcall PARTICLE_SetReverseDirection(D2UnitStrc * pUnit, BOOL bReset) {
     pParticle->nFlags &= -33;
 }
 
-// Reads back the reverse-direction flag (0x20) PARTICLE_SetReverseDirection sets; 0 when the
+// Reads back the reverse-direction flag (0x20) SetReverseDirection sets; 0 when the
 // unit has no particle.
 BOOL __fastcall Unreferenced_004da700(D2UnitStrc * pUnit) {
     D2ParticleStrc* pParticle = Gfx::GetParticleFromUnit(pUnit);

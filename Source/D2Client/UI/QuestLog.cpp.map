@@ -155,7 +155,7 @@
       "namespace": "D2Client::UI::QuestLog",
       "calledFunctions": [
         "SetActiveActFromPlayerRoom",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
@@ -195,11 +195,11 @@
       "namespace": "D2Client::UI::QuestLog",
       "calledFunctions": [
         "LoadQuestimages",
-        "INV_GetItemDescDirtyFlag",
+        "InvGetItemDescDirtyFlag",
         "sprintf",
-        "IMAGE_LoadDC6Ex",
+        "ImageLoadDC6Ex",
         "D2CheckExpansionGame",
-        "CLIENT_CheckExpansion"
+        "CheckExpansion"
       ],
       "usedTypes": [
         "uint8_t"
@@ -218,7 +218,7 @@
       "namespace": "D2Client::UI::QuestLog",
       "calledFunctions": [
         "FreeQuestImages",
-        "DC6_FreeAndDelete"
+        "DC6FreeAndDelete"
       ],
       "usedTypes": [
         "DC6 *"
@@ -357,7 +357,7 @@
       "calledFunctions": [
         "sHitTestActTab",
         "D2CheckExpansionGame",
-        "CLIENT_CheckExpansion"
+        "CheckExpansion"
       ],
       "usedTypes": [
         "int32_t",
@@ -389,7 +389,7 @@
         "AcknowledgeNewQuests",
         "GetQuestInfo",
         "SetQuestState",
-        "NET_D2GS_CLIENT_Send_SHORT"
+        "D2GSSendShort"
       ],
       "usedTypes": [
         "D2BitBufferStrc",
@@ -604,7 +604,7 @@
       "calledFunctions": [
         "OnQuestLogMouseDown",
         "IsPointInQuestLog",
-        "SOUND_PlaySound",
+        "SoundPlaySound",
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
@@ -739,23 +739,23 @@
         "HandleQuestStatePacket",
         "GetLocaleString",
         "PrintGameString",
-        "CUNIT_IterateMissilesWithCallback",
-        "GAMEDATA_InitializeEclipseEnvironment",
-        "GFX_PrecacheMonsterAllModes",
-        "D2CLIENT_SetExitVar3ToTrue",
-        "SOUND_PlaySound",
+        "IterateMissilesWithCallback",
+        "InitEclipseEnvironment",
+        "PrecacheMonsterAllModes",
+        "SetExitVar3ToTrue",
+        "SoundPlaySound",
         "SetPendingExitCutsceneId",
         "GetQuestInfo",
         "GetQuestState",
-        "CLIENT_SetQuestGameEndTimer",
+        "SetQuestGameEndTimer",
         "FindQuestIndexById",
         "SetUIFlag",
         "SelectQuestByIndex",
         "GetUIFlag",
-        "CLIENT_CheckExpansion",
-        "INV_SetItemDescHighlight",
-        "GAMEDATA_ShowEndGameCutscene",
-        "INV_SetItemDescFlag"
+        "CheckExpansion",
+        "InvSetItemDescHighlight",
+        "ShowEndGameCutscene",
+        "InvSetItemDescFlag"
       ],
       "usedTypes": [
         "D2BitBufferStrc",
@@ -848,7 +848,7 @@
       "namespace": "D2Client::UI::QuestLog",
       "calledFunctions": [
         "PlayLevelUpCinematic",
-        "GFX_PrecacheMonsterAllModes"
+        "PrecacheMonsterAllModes"
       ],
       "dh": "6beb0c09"
     },
@@ -864,7 +864,7 @@
       "namespace": "D2Client::UI::QuestLog",
       "calledFunctions": [
         "PlayActBossCinematic",
-        "GFX_PrecacheMonsterAllModes"
+        "PrecacheMonsterAllModes"
       ],
       "dh": "feec1fd0"
     },
@@ -922,7 +922,7 @@
       "namespace": "D2Client::UI::QuestLog",
       "calledFunctions": [
         "FindZooDummyMonster",
-        "UNITS_FindServerSideUnit"
+        "FindServerSideUnit"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -941,7 +941,7 @@
       "namespace": "D2Client::UI::QuestLog",
       "calledFunctions": [
         "SpawnZooDummyMonsters",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "CreateMissileOrMonster"
       ],
       "usedTypes": [
@@ -999,9 +999,9 @@
       "calledFunctions": [
         "LoadQuestIconsForAct",
         "D2CheckExpansionGame",
-        "CLIENT_CheckExpansion",
+        "CheckExpansion",
         "sprintf",
-        "IMAGE_LoadDC6Ex",
+        "ImageLoadDC6Ex",
         "sPopulateQuestEntry"
       ],
       "usedTypes": [
@@ -1057,20 +1057,20 @@
         "FreeQuestImages",
         "SetUIFlag",
         "GetUIFlag",
-        "INV_GetItemDescDirtyFlag",
+        "InvGetItemDescDirtyFlag",
         "CloseQuestLogWeird",
         "LoadQuestimages",
         "LoadQuestIconsForAct",
         "DrawImage",
         "D2CheckExpansionGame",
-        "CLIENT_CheckExpansion",
+        "CheckExpansion",
         "GetQuestInfo",
         "GetQuestState",
         "sPopulateQuestEntry",
         "SetQuestState",
-        "NET_D2GS_CLIENT_Send_SHORT",
+        "D2GSSendShort",
         "GetTickCount",
-        "SOUND_PlaySound",
+        "SoundPlaySound",
         "SetAndReturnLastFont",
         "GetLocaleString",
         "DrawText0",
@@ -1107,15 +1107,15 @@
       "namespace": "D2Client::UI::QuestLog",
       "calledFunctions": [
         "OnMouseDown",
-        "INV_GetItemDescDirtyFlag",
+        "InvGetItemDescDirtyFlag",
         "GetResolutionMode",
         "sHitTestActTab",
         "sHitTestQuestIcon",
         "sHitTestOpenButton",
         "sHitTestCloseButton",
-        "SOUND_PlaySound",
+        "SoundPlaySound",
         "D2CheckExpansionGame",
-        "CLIENT_CheckExpansion",
+        "CheckExpansion",
         "AcknowledgeNewQuests",
         "sSetActiveAct",
         "LoadQuestIconsForAct",
@@ -1150,12 +1150,12 @@
         "ToggleQuestScreen",
         "GetTickCount",
         "IsPlayerDead",
-        "INV_GetItemDescDirtyFlag",
+        "InvGetItemDescDirtyFlag",
         "SetUIFlag",
         "LoadQuestimages",
         "SetActiveActFromPlayerRoom",
         "LoadQuestIconsForAct",
-        "NET_D2GS_CLIENT_Send_CMD",
+        "D2GSSendCmd",
         "CloseQuestLogWeird",
         "HandleEscapeKeyThunk"
       ],
@@ -1183,7 +1183,7 @@
       "namespace": "D2Client::UI::QuestLog",
       "calledFunctions": [
         "SCmdQuestStatus",
-        "INV_GetItemDescDirtyFlag",
+        "InvGetItemDescDirtyFlag",
         "LoadQuestimages",
         "LoadQuestIconsForAct"
       ],
@@ -1277,7 +1277,7 @@
         "sHitTestQuestIcon",
         "ToggleQuestScreen",
         "GetResolutionMode",
-        "GAMEDATA_ClearQueuedClicks",
+        "ClearQueuedClicks",
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [

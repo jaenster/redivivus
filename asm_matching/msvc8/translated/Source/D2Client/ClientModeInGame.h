@@ -45,53 +45,53 @@ fnAppModeRun * (__fastcall AppModeClientInit)(HMODULE hModule);
 void __stdcall AppModeClientShutdown();
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
-int32_t __fastcall fAPPMODE_client_ReturnAppMode_Caller(struct D2IniConfigStrc * pD2IniConfig);
+int32_t __fastcall AppModeClientReturnAppModeCaller(struct D2IniConfigStrc * pD2IniConfig);
 void __fastcall ClientAppModeQueue(eD2ClientAppMode eAppMode);
-eD2ClientAppMode __stdcall CLIENTMODE_GetCurrentAppMode();
+eD2ClientAppMode __stdcall GetCurrentAppMode();
 // If first time and user != "rseis", show MessageBox with available command-line options text.
-BOOL __stdcall CmdLine_ShowHelpIfNotDeveloper(struct CMDPARAMS * pParams, char * szCmdLine);
+BOOL __stdcall CmdLineShowHelpIfNotDeveloper(struct CMDPARAMS * pParams, char * szCmdLine);
 // Callback for the "-r" ARGLIST entry (gaClientCmdLineArgs[6]): calls StopRecordingSetFlags and returns TRUE.
 // Provenance: 1.14d table entry 006d5c54 -> 0044b5a0: CALL 004519a0 / MOV EAX,1 / RET 8.
-BOOL __stdcall CmdLine_StopRecordingSetFlags(struct CMDPARAMS * pParams, char * szCmdLine);
+BOOL __stdcall CmdLineStopRecordingSetFlags(struct CMDPARAMS * pParams, char * szCmdLine);
 // Cmdline option handler to enable game recording (calls Game::Record::SetupRecording).
-BOOL __stdcall CmdLine_EnableRecording(struct CMDPARAMS * pParams, char * szCmdLine);
+BOOL __stdcall CmdLineEnableRecording(struct CMDPARAMS * pParams, char * szCmdLine);
 // Callback wrapper to show command-line help message box.
-int __stdcall CmdLine_ShowHelpCallback(uint32_t dwArg1);
-void __stdcall CLIENTMODEIN_CmdLineCallback_ShowHelp(uint32_t * pnErrorCode);
+int __stdcall CmdLineShowHelpCallback(uint32_t dwArg1);
+void __stdcall CmdLineCallbackShowHelp(uint32_t * pnErrorCode);
 // "-set" command-line callback: saves the option's string value with SRegSaveString("Diablo II", "Default Command Line") and returns its result.
-// @provenance 1.14d asm 0044b5e0; the help text in CmdLine_SetAppMode lists -set as "Set new default command line string".
-BOOL __stdcall CmdLine_SaveDefaultCommandLine(struct CMDPARAMS * pParams, char * szCmdLine);
+// @provenance 1.14d asm 0044b5e0; the help text in CmdLineSetAppMode lists -set as "Set new default command line string".
+BOOL __stdcall CmdLineSaveDefaultCommandLine(struct CMDPARAMS * pParams, char * szCmdLine);
 // App-mode command-line callback: matches the option's string value case-insensitively against gaClientModeHandlerTable and sets gdwAppMode on a hit (returns TRUE). Otherwise, once, shows the command-line help box (skipped for user name "rseis") and returns FALSE.
 // @provenance 1.14d asm 0044b600.
-BOOL __stdcall CmdLine_SetAppMode(struct CMDPARAMS * pParams, char * szCmdLine);
+BOOL __stdcall CmdLineSetAppMode(struct CMDPARAMS * pParams, char * szCmdLine);
 // LoadDataForGameAndSetupServer: registers cmdline options, loads core data, parses default command line from registry, ensures Save::szSaveCharacterName (username or "noname").
-BOOL __stdcall LoadDataForGameAndSetupServer(struct D2IniConfigStrc * D2IniData);
-void Unreferenced_0044b780();
-struct D2IniConfigStrc * __stdcall D2IniData_Getter();
-struct D2BNetClientCallbacksStrc * __stdcall CLIENT_GetBNetClientCallbacks();
-char * __stdcall CLIENTMODE_GetGamePasswordPart1();
-char * __stdcall CLIENTMODE_GetGamePasswordPart2();
-char * __stdcall CLIENTMODE_GetGamePasswordPart3();
-uint32_t __stdcall CLIENTMODE_IsHardcoreCharacter();
-void __stdcall CLIENTMODE_SetCharacterDied();
-void __fastcall D2CLIENT_SetExitVar1(BOOL bResult);
-BOOL __stdcall GAME_GetQuitGame();
+BOOL __stdcall LoadDataForGameAndInitServer(struct D2IniConfigStrc * D2IniData);
+void ReactivateGameWindow();
+struct D2IniConfigStrc * __stdcall D2IniDataGetter();
+struct D2BNetClientCallbacksStrc * __stdcall GetBNetClientCallbacks();
+char * __stdcall GetGamePasswordPart1();
+char * __stdcall GetGamePasswordPart2();
+char * __stdcall GetGamePasswordPart3();
+uint32_t __stdcall IsHardcoreCharacter();
+void __stdcall SetCharacterDied();
+void __fastcall SetExitVar1(BOOL bResult);
+BOOL __stdcall GetQuitGame();
 // Client app-mode entry. Init memory/UI, load language + string tables, init TXT tables, then run pfModes[] loop. Returns to launcher based on quit/game type.
-int32_t __stdcall fAPPMODE_client_ReturnAppMode(HMODULE hModule, struct D2IniConfigStrc * pIniData);
-void __fastcall CLIENT_SetScreenResolution(DWORD RequestedScreenModeMaybe);
-uint32_t __stdcall CLIENTMODE_WaitForQServerConnection(uint32_t dwUnused);
-void Unreferenced_0044bb70();
+int32_t __stdcall AppModeClientReturnAppMode(HMODULE hModule, struct D2IniConfigStrc * pIniData);
+void __fastcall SetScreenResolution(DWORD RequestedScreenModeMaybe);
+uint32_t __stdcall WaitForQServerConnection(uint32_t dwUnused);
+void StartQServer();
 int __stdcall FreeQServer();
-int __stdcall CLIENTMODE_InitializeCallback();
+int __stdcall InitCallback();
 BOOL __stdcall GameLoopFuncInitGame(uint32_t dwUnused);
-int __fastcall Unreferenced_0044bc10(int param_1, char * param_2);
+int __fastcall ConnectAndRunGameLoop(int param_1, char * param_2);
 // pfModes_StartServer: create/init QServer, connect to server, run MessageGameLoop for required user action; sets player count and globals.
-eD2ClientAppMode __stdcall NET_QServer_StartServer();
-uint32_t __stdcall CLIENTMODE_WaitForServerShutdown(uint32_t dwUnused);
+eD2ClientAppMode __stdcall QServerStartServer();
+uint32_t __stdcall WaitForServerShutdown(uint32_t dwUnused);
 // pfModes_ShutdownServer: run MessageGameLoop while shutting down, free QServer, send 0xB0 to clients.
-eD2ClientAppMode __stdcall NET_QServer_ShutdownServer();
-void StaticInit_gpszCmdLineCaptionStr();
-void StaticInit_gpszDiabloIICaptionCopy();
+eD2ClientAppMode __stdcall QServerShutdownServer();
+void StaticInitGpszCmdLineCaptionStr();
+void StaticInitGpszDiabloIICaptionCopy();
 #endif // D2_MODULE_D2Client
 
 }} // namespace D2Client::ClientModeInGame

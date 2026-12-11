@@ -31,7 +31,7 @@
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
         "FreeLevelUpPanelImages",
-        "DC6_FreeAndDelete"
+        "DC6FreeAndDelete"
       ],
       "dh": "d1a3be8f"
     },
@@ -48,7 +48,7 @@
       "calledFunctions": [
         "UpdateNewStatSkillIcons",
         "GetUIFlag",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "GetUnitStat",
         "SetUIFlag"
       ],
@@ -174,8 +174,8 @@
         "DrawGetTypeOfBorder",
         "GetNewStatPointsCount",
         "IsMouseOnStatButton",
-        "SOUND_PlaySound",
-        "UI_HandleCursorMouseMove",
+        "SoundPlaySound",
+        "UIHandleCursorMouseMove",
         "IsNpcMenuStateActive",
         "SMsgBreakHandlerChain"
       ],
@@ -209,8 +209,8 @@
         "DrawGetTypeOfBorder",
         "GetNewSkillPointsCount",
         "IsMouseOnSkillButton",
-        "SOUND_PlaySound",
-        "UI_HandleCursorMouseMove",
+        "SoundPlaySound",
+        "UIHandleCursorMouseMove",
         "IsNpcMenuStateActive",
         "SMsgBreakHandlerChain"
       ],
@@ -241,7 +241,7 @@
         "InputStatScreenButtonUp",
         "GetResolutionMode",
         "GetUIFlag",
-        "UI_HandleCursorMouseUp",
+        "UIHandleCursorMouseUp",
         "GetNewStatPointsCount",
         "SetUIFlag",
         "SMsgBreakHandlerChain",
@@ -274,7 +274,7 @@
         "InputSkillTreeButtonUp",
         "GetResolutionMode",
         "GetUIFlag",
-        "UI_HandleCursorMouseUp",
+        "UIHandleCursorMouseUp",
         "GetNewSkillPointsCount",
         "SetUIFlag",
         "SMsgBreakHandlerChain",

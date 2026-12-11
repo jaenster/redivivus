@@ -273,7 +273,7 @@
       "calledFunctions": [
         "SrvDoFuncWarCry",
         "GetChargeUpMissile",
-        "SKILLS_CreateMissileRing",
+        "CreateMissileRing",
         "ApplyWarCryBuff"
       ],
       "usedTypes": [

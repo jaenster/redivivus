@@ -344,7 +344,7 @@ int __fastcall OnUpArrow(::ListBoxImplementation * pThis, int, D2UIMouseMsgStrc 
     }
     if (pThis->nSelectedIndex > 0) {
       pThis->nSelectedIndex--;
-      Sound::SOUND_PlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
+      Sound::SoundPlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
       int nSelIdx = pThis->nSelectedIndex;
       if (nSelIdx < pThis->nFirstVisibleIndex) {
         pThis->nFirstVisibleIndex = nSelIdx;
@@ -372,7 +372,7 @@ int __fastcall OnDownArrow(::ListBoxImplementation * pThis, int, D2UIMouseMsgStr
     }
     if (pThis->nSelectedIndex < (int)(pThis->nItemCount - 1)) {
       pThis->nSelectedIndex++;
-      Sound::SOUND_PlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
+      Sound::SoundPlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
       int* pFirst = &pThis->nFirstVisibleIndex;
       if (pThis->nSelectedIndex < (*pFirst)) {
         (*pFirst) = pThis->nSelectedIndex;
@@ -623,7 +623,7 @@ int __fastcall HandleScrollTrackClick(::ListBoxImplementation * pThis, int, D2UI
         }
 
         pThis->nFirstVisibleIndex = pThis->nSelectedIndex;
-        Sound::SOUND_PlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
+        Sound::SoundPlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
         vc8_thiscall(EnsureSelectionVisible)(pThis);
         return 1;
       }

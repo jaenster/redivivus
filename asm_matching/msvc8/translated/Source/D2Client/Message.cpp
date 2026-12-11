@@ -22,12 +22,12 @@ static D2UIFlagInitStrc gaUIFlagInitMessageHandlers[4] = {
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x2,
-        /* .pfHandler = */ &D2Client::_Message::MESSAGE_OnQuitMessage
+        /* .pfHandler = */ &D2Client::_Message::OnQuitMessage
     },
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x1c,
-        /* .pfHandler = */ &D2Client::_Message::MESSAGE_OnActivate
+        /* .pfHandler = */ &D2Client::_Message::OnActivate
     },
     {
         /* .eEventType = */ 0x0,
@@ -37,19 +37,19 @@ static D2UIFlagInitStrc gaUIFlagInitMessageHandlers[4] = {
     {
         /* .eEventType = */ 0x1,
         /* .nMessageOrKeyCode = */ 0x9ca4,
-        /* .pfHandler = */ &D2Client::_Message::MESSAGE_OnClose
+        /* .pfHandler = */ &D2Client::_Message::OnClose
     }
 }; D2_STATIC_GUARD(gaUIFlagInitMessageHandlers, "gaUIFlagInitMessageHandlers");
 
 namespace D2Client { namespace _Message {
 
-void __stdcall MESSAGE_OnQuitMessage(D2UIMouseMsgStrc * pMsg) {
+void __stdcall OnQuitMessage(D2UIMouseMsgStrc * pMsg) {
     /* int nExitCode for PostQuitMessage */ PostQuitMessage(0);
     pMsg->bHandled = 1;
     pMsg->dwResult = 0;
 }
 
-void __stdcall MESSAGE_OnActivate(D2UIMouseMsgStrc * pMsg) {
+void __stdcall OnActivate(D2UIMouseMsgStrc * pMsg) {
     gnLastMouseButtonEventType = (uint32_t)(pMsg->nWParam != 0);
     pMsg->bHandled = 0;
 }
@@ -60,7 +60,7 @@ void __stdcall WndProcD(D2UIMouseMsgStrc * phWnd) {
     phWnd->dwResult = lResult;
 }
 
-void __stdcall MESSAGE_OnClose(D2UIMouseMsgStrc * pMsg) {
+void __stdcall OnClose(D2UIMouseMsgStrc * pMsg) {
     SendMessageA(pMsg->hWnd, WM_CLOSE, 0, 0); // steer-ok: windows.h WM_CLOSE
     pMsg->bHandled = 1;
     pMsg->dwResult = 0;
@@ -140,7 +140,7 @@ int32_t __fastcall MessageGameLoop(::fpGameLoopFunction nfpGameLoopFunction) {
 
 // Registers a Windows event handler (message/command/keyup/keydown) based on eEventType. Filters out WM_COMMAND (0x111) from generic message handlers.
 // 1.14d mac: 0005e3d9
-void __fastcall MESSAGE_RegisterEventHandler(HWND hWnd, int32_t eEventType, int32_t nMessageOrKeyCode, pfnSEvtHandler pfnHandler) {
+void __fastcall RegisterEventHandler(HWND hWnd, int32_t eEventType, int32_t nMessageOrKeyCode, pfnSEvtHandler pfnHandler) {
     if (!hWnd) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x110);
       exit(-1);
@@ -177,7 +177,7 @@ void __fastcall MESSAGE_RegisterEventHandler(HWND hWnd, int32_t eEventType, int3
 
 // Unregisters a Windows event handler (message/command/keyup/keydown) based on eEventType. Filters out WM_COMMAND (0x111) from generic message handlers.
 // 1.14d mac: 0005e4b8
-void __fastcall MESSAGE_UnregisterEventHandler(HWND hWnd, int32_t eEventType, int32_t nMessageOrKeyCode, pfnSEvtHandler pfnHandler) {
+void __fastcall UnregisterEventHandler(HWND hWnd, int32_t eEventType, int32_t nMessageOrKeyCode, pfnSEvtHandler pfnHandler) {
     if (!hWnd) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x131);
       exit(-1);
@@ -212,22 +212,22 @@ void __fastcall MESSAGE_UnregisterEventHandler(HWND hWnd, int32_t eEventType, in
     exit(-1);
 }
 
-// Iterates D2UIFlagInitStrc array and registers nCount event handlers via MESSAGE_RegisterEventHandler. Used during UI state initialization.
+// Iterates D2UIFlagInitStrc array and registers nCount event handlers via RegisterEventHandler. Used during UI state initialization.
 // 1.14d mac: 0005e598
-void __fastcall MESSAGE_RegisterEventHandlerBatch(HWND hWnd, D2UIFlagInitStrc * pEventHandlers, int32_t nCount) {
+void __fastcall RegisterEventHandlerBatch(HWND hWnd, D2UIFlagInitStrc * pEventHandlers, int32_t nCount) {
     if (!hWnd) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x153);
       exit(-1);
     }
 
     for (uint32_t i = 0; i < (uint32_t)nCount; i++) {
-      MESSAGE_RegisterEventHandler(hWnd, pEventHandlers[i].eEventType, pEventHandlers[i].nMessageOrKeyCode, (pfnSEvtHandler)pEventHandlers[i].pfHandler);
+      RegisterEventHandler(hWnd, pEventHandlers[i].eEventType, pEventHandlers[i].nMessageOrKeyCode, (pfnSEvtHandler)pEventHandlers[i].pfHandler);
     }
 }
 
-// Iterates D2UIFlagInitStrc array and unregisters nCount event handlers via MESSAGE_UnregisterEventHandler. Used during UI state cleanup.
+// Iterates D2UIFlagInitStrc array and unregisters nCount event handlers via UnregisterEventHandler. Used during UI state cleanup.
 // 1.14d mac: 0005e604
-void __fastcall MESSAGE_UnregisterEventHandlerBatch(HWND hWnd, D2UIFlagInitStrc * pEventHandlers, int32_t nCount) {
+void __fastcall UnregisterEventHandlerBatch(HWND hWnd, D2UIFlagInitStrc * pEventHandlers, int32_t nCount) {
     if (!hWnd) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x166);
       exit(-1);
@@ -241,7 +241,7 @@ void __fastcall MESSAGE_UnregisterEventHandlerBatch(HWND hWnd, D2UIFlagInitStrc 
 
       pEntry = pEventHandlers;
       while (nCount != 0) {
-        MESSAGE_UnregisterEventHandler(hWnd, pEntry->eEventType, pEntry->nMessageOrKeyCode, (pfnSEvtHandler)pEntry->pfHandler);
+        UnregisterEventHandler(hWnd, pEntry->eEventType, pEntry->nMessageOrKeyCode, (pfnSEvtHandler)pEntry->pfHandler);
         pEntry++;
         nCount--;
       }
@@ -250,18 +250,18 @@ void __fastcall MESSAGE_UnregisterEventHandlerBatch(HWND hWnd, D2UIFlagInitStrc 
     }
 }
 
-BOOL __fastcall MESSAGE_RegisterWindowMessageHandlers(HWND hWnd) {
+BOOL __fastcall RegisterWindowMessageHandlers(HWND hWnd) {
     if (!hWnd) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x178);
       exit(-1);
     }
 
-    MESSAGE_RegisterEventHandlerBatch(hWnd, gaUIFlagInitMessageHandlers, 4);
+    RegisterEventHandlerBatch(hWnd, gaUIFlagInitMessageHandlers, 4);
     Storm::WindowHandle::SMsgPushRegisterState(hWnd);
     return 1;
 }
 
-void __fastcall MESSAGE_UnregisterWindowMessageHandlers(HWND hWnd) {
+void __fastcall UnregisterWindowMessageHandlers(HWND hWnd) {
     if (!hWnd) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x166);
       exit(-1);
@@ -269,7 +269,7 @@ void __fastcall MESSAGE_UnregisterWindowMessageHandlers(HWND hWnd) {
 
     uint32_t nByteOffset = 0;
     do {
-      MESSAGE_UnregisterEventHandler(hWnd, gaUIFlagInitMessageHandlers[nByteOffset].eEventType, gaUIFlagInitMessageHandlers[nByteOffset].nMessageOrKeyCode, (pfnSEvtHandler)gaUIFlagInitMessageHandlers[nByteOffset].pfHandler);
+      UnregisterEventHandler(hWnd, gaUIFlagInitMessageHandlers[nByteOffset].eEventType, gaUIFlagInitMessageHandlers[nByteOffset].nMessageOrKeyCode, (pfnSEvtHandler)gaUIFlagInitMessageHandlers[nByteOffset].pfHandler);
       nByteOffset++;
     } while (nByteOffset < 4);
 
@@ -278,13 +278,13 @@ void __fastcall MESSAGE_UnregisterWindowMessageHandlers(HWND hWnd) {
 
 // Gets the current HWND and snapshots all registered event handlers. Used for save/restore state during modal dialogs.
 // 1.14d mac: 0005e670
-void __stdcall MESSAGE_SnapshotEventHandlers() {
+void __stdcall SnapshotEventHandlers() {
     HWND hWnd = D2gfx::D2GFX::GetHwnd();
     Storm::WindowHandle::SMsgPushRegisterState(hWnd);
 }
 
 // Gets the current HWND and undoes the last batch of event registrations. Restores previous snapshot state.
-void __stdcall MESSAGE_UndoLastEventRegistrations() {
+void __stdcall UndoLastEventRegistrations() {
     HWND hWnd = D2gfx::D2GFX::GetHwnd();
     Storm::WindowHandle::SMsgPopRegisterState(hWnd);
 }

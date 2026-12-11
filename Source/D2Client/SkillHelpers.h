@@ -19,8 +19,8 @@ namespace D2Client::_SkillHelpers {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
-uint16_t * __fastcall INV_SkipColorCodeSuffix(uint16_t * wszText);
-void __fastcall INV_SubstituteFormatToken(uint16_t * wszText, int32_t nTokenIndex, uint16_t * wszReplacement);
+uint16_t * __fastcall InvSkipColorCodeSuffix(uint16_t * wszText);
+void __fastcall InvSubstituteFormatToken(uint16_t * wszText, int32_t nTokenIndex, uint16_t * wszReplacement);
 #endif // D2_MODULE_D2Client
 
 } // namespace D2Client::_SkillHelpers

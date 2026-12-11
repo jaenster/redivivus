@@ -87,7 +87,7 @@
       "calledFunctions": [
         "SliderApplyMasterVolumeFromSlider",
         "sSliderGetPositionFromValue",
-        "SOUND_SetMasterVolume"
+        "SetMasterVolume"
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
@@ -212,7 +212,7 @@
       "namespace": "D2Client::UI::EscMenu",
       "calledFunctions": [
         "Init3DSoundItem",
-        "SOUND_Is3DMixerActive"
+        "Is3DMixerActive"
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
@@ -305,7 +305,7 @@
       "namespace": "D2Client::UI::EscMenu",
       "calledFunctions": [
         "InitEaxSoundItem",
-        "SOUND_IsEaxMixerActive"
+        "IsEaxMixerActive"
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
@@ -337,7 +337,7 @@
       "calledFunctions": [
         "SliderApplyNpcSpeech",
         "SetNpcSpeech",
-        "WARDEN_SetGlobalFlag",
+        "SetGlobalFlag",
         "SetTextDisplayMode"
       ],
       "usedTypes": [
@@ -369,7 +369,7 @@
       "calledFunctions": [
         "SliderLoadAndApplyNpcSpeech",
         "GetNpcSpeech",
-        "SOUND_IsInitializedDup",
+        "IsInitializedDup",
         "SliderApplyNpcSpeech"
       ],
       "usedTypes": [
@@ -402,7 +402,7 @@
         "SliderApplyLightQuality",
         "SRegSaveValue",
         "SetLowQuality",
-        "LIGHTMAP_SetQualityLevel"
+        "LightMapSetQualityLevel"
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
@@ -434,7 +434,7 @@
         "SliderInitLightQuality",
         "SRegLoadValue",
         "SetLowQuality",
-        "LIGHTMAP_SetQualityLevel"
+        "LightMapSetQualityLevel"
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
@@ -527,7 +527,7 @@
       "calledFunctions": [
         "SliderApplyResolution",
         "SRegSaveValue",
-        "CLIENT_SetScreenResolution"
+        "SetScreenResolution"
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
@@ -558,7 +558,7 @@
       "calledFunctions": [
         "SliderLoadAndApplyResolution",
         "SRegLoadValue",
-        "CLIENT_SetScreenResolution"
+        "SetScreenResolution"
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
@@ -656,7 +656,7 @@
         "StoreGamma",
         "sSliderGetPositionFromValue",
         "SRegSaveValue",
-        "SetupGamma"
+        "InitGamma"
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
@@ -692,7 +692,7 @@
         "CheckGamma",
         "sSliderGetPositionFromValue",
         "SRegSaveValue",
-        "SetupGamma"
+        "InitGamma"
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
@@ -1129,7 +1129,7 @@
       "namespace": "D2Client::UI::EscMenu",
       "calledFunctions": [
         "ClickMenuItem",
-        "SOUND_PlaySound"
+        "SoundPlaySound"
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
@@ -1156,7 +1156,7 @@
       "calledFunctions": [
         "sHandleSliderDrag",
         "sGetItemIndexFromMouseY",
-        "SOUND_PlaySound"
+        "SoundPlaySound"
       ],
       "usedTypes": [
         "int32_t",
@@ -1217,7 +1217,7 @@
         "InputEscMenuMouseUp",
         "sGetItemIndexFromMouseY",
         "ClickMenuItem",
-        "UI_ResetInputState",
+        "UIResetInputState",
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
@@ -1244,7 +1244,7 @@
       "namespace": "D2Client::UI::EscMenu",
       "calledFunctions": [
         "InputEscMenuNavigateNext",
-        "SOUND_PlaySound",
+        "SoundPlaySound",
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
@@ -1271,7 +1271,7 @@
       "namespace": "D2Client::UI::EscMenu",
       "calledFunctions": [
         "InputEscMenuNavigatePrev",
-        "SOUND_PlaySound",
+        "SoundPlaySound",
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
@@ -1298,7 +1298,7 @@
       "namespace": "D2Client::UI::EscMenu",
       "calledFunctions": [
         "InputEscMenuOptionDecrease",
-        "SOUND_PlaySound",
+        "SoundPlaySound",
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
@@ -1326,7 +1326,7 @@
       "namespace": "D2Client::UI::EscMenu",
       "calledFunctions": [
         "InputEscMenuOptionIncrease",
-        "SOUND_PlaySound",
+        "SoundPlaySound",
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
@@ -1387,7 +1387,7 @@
         "TablesGetLangAbbreviation",
         "D2CheckExpansionGame",
         "sprintf",
-        "IMAGE_LoadDC6Ex",
+        "ImageLoadDC6Ex",
         "ESCMENU_LoadLocalizedImages_HaltTail"
       ],
       "usedTypes": [
@@ -1447,7 +1447,7 @@
         "D2CheckExpansionGame",
         "memset",
         "sprintf",
-        "IMAGE_LoadDC6Ex",
+        "ImageLoadDC6Ex",
         "GetCursorIconIndex",
         "ImageGetFramesCount",
         "CELCMP_GetDC6BlockFromGfxData",
@@ -1478,7 +1478,7 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "DC6_FreeAndDelete",
+        "DC6FreeAndDelete",
         "ESCMENU_FreeLoadedImages_HaltTail"
       ],
       "usedTypes": [
@@ -1536,7 +1536,7 @@
         "Shutdown",
         "FreeLoadedImages",
         "D2CheckExpansionGame",
-        "DC6_FreeAndDelete"
+        "DC6FreeAndDelete"
       ],
       "usedTypes": [
         "D2EscMenuHeaderStrc",
@@ -1617,7 +1617,7 @@
       "namespace": "D2Client::UI::EscMenu",
       "calledFunctions": [
         "DrawProgressBar",
-        "D2GFX_DrawSolidRectExBySize",
+        "DrawSolidRectExBySize",
         "ImageDrawDC6ImageOnScreen",
         "memset",
         "DrawImage"
@@ -1728,8 +1728,8 @@
       "namespace": "D2Client::UI::EscMenu",
       "calledFunctions": [
         "CloseWindowAndRestoreUI",
-        "D2CLIENT_SetExitVar1",
-        "D2CLIENT_SetExitVar2",
+        "SetExitVar1",
+        "SetExitVar2",
         "RestoreUIState"
       ],
       "usedTypes": [

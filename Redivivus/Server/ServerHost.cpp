@@ -6,9 +6,9 @@
 // passes it runs the host's work (rd_server_post, the character deliveries) and the host's
 // on_tick. Signals, consoles and command-line options are the host's business (d2host).
 //
-// The bring-up is NET_QServer_StartServer's host branch (0044bc30) minus the local
+// The bring-up is QServerStartServer's host branch (0044bc30) minus the local
 // player's connection, with SetupAsBnetServer (0052c0e0) ahead of it - the same order the
-// d2gs host uses. The pass is QSERVER_CooperativeThreadMain's (0044cf20).
+// d2gs host uses. The pass is QServerCooperativeThreadMain's (0044cf20).
 #if defined(_WIN32)
 #include <windows.h>
 #include <mmsystem.h>  // timeBeginPeriod, timeEndPeriod (winmm)

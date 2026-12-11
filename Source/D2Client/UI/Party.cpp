@@ -144,10 +144,10 @@ static inline void PARTY_InitButton(D2UiPartyBoxStrc * pButton, int bIsPartyButt
 static void sInitPartyButtons(D2RosterStrc * pRoster, D2UiPartyStrc * pUiParty, int32_t nPositionY) {
     pUiParty->nScreenY = nPositionY + 0xd;
     PARTY_InitButton(&pUiParty->pPartyButtons[0], 1, 0xbe, nPositionY, pMenu_partybuttons, 0, 0, GAME::Roster::GetRosterInPartyBool(pRoster));
-    PARTY_InitButton(&pUiParty->pPartyButtons[1], 0, 0xe, nPositionY + 7, pMenu_partyboxes, GAME::Roster::ROSTER_GetHostileFlag(pRoster) ? 6 : 4, 1, 0);
-    PARTY_InitButton(&pUiParty->pPartyButtons[2], 0, 0xf5, nPositionY, pMenu_partyboxes, GAME::Roster::ROSTER_GetLootFlag(pRoster) ? 0xe : 0xc, 2, 0);
-    PARTY_InitButton(&pUiParty->pPartyButtons[3], 0, 0x10a, nPositionY, pMenu_partyboxes, GAME::Roster::ROSTER_GetListenFlag(pRoster) ? 2 : 0, 3, 0);
-    PARTY_InitButton(&pUiParty->pPartyButtons[4], 0, 0x11f, nPositionY, pMenu_partyboxes, GAME::Roster::ROSTER_GetMuteFlag(pRoster) ? 0xa : 8, 4, 0);
+    PARTY_InitButton(&pUiParty->pPartyButtons[1], 0, 0xe, nPositionY + 7, pMenu_partyboxes, GAME::Roster::GetHostileFlag(pRoster) ? 6 : 4, 1, 0);
+    PARTY_InitButton(&pUiParty->pPartyButtons[2], 0, 0xf5, nPositionY, pMenu_partyboxes, GAME::Roster::GetLootFlag(pRoster) ? 0xe : 0xc, 2, 0);
+    PARTY_InitButton(&pUiParty->pPartyButtons[3], 0, 0x10a, nPositionY, pMenu_partyboxes, GAME::Roster::GetListenFlag(pRoster) ? 2 : 0, 3, 0);
+    PARTY_InitButton(&pUiParty->pPartyButtons[4], 0, 0x11f, nPositionY, pMenu_partyboxes, GAME::Roster::GetMuteFlag(pRoster) ? 0xa : 8, 4, 0);
     pUiParty->nRosterGUID = GAME::Roster::GetRosterGUID(pRoster);
 }
 
@@ -331,7 +331,7 @@ void __stdcall DrawPartyLeaveButton() {
 
 void __stdcall DrawPlayerNameInParty() {
     char cChar;
-    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnit_UI();
+    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
     if (!pUnit) {
       return;
     }
@@ -376,7 +376,7 @@ void __stdcall ResetPartyUi() {
 }
 
 void __stdcall DrawPartyButtons(D2UiPartyStrc * pUiParty) {
-    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnit_UI();
+    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
     D2GfxDataStrc sGfxData;
     memset(&sGfxData, 0, sizeof(sGfxData));
     sGfxData.nDirection = 0;
@@ -398,7 +398,7 @@ void __stdcall DrawPartyButtons(D2UiPartyStrc * pUiParty) {
               sGfxData.nFrameNumber = 0xc;
             }
 
-            if (ClientModeInGame::CLIENTMODE_IsHardcoreCharacter()) {
+            if (ClientModeInGame::IsHardcoreCharacter()) {
               D2gfx::D2GFX::DrawImage(&sGfxData, pUiParty->pPartyButtons[i].nX + Inv::gnPanelOffsetX, pUiParty->pPartyButtons[i].nY - Inv::gnPanelOffsetY, -1, DRAW_SOLID, nullptr);
             }
             break;
@@ -434,7 +434,7 @@ void __stdcall DrawPartyButtons(D2UiPartyStrc * pUiParty) {
         }
 
         if ((int)GAME::Roster::GetRosterLevel(GAME::Roster::GetNextRosterPlayer(nullptr)) < 9 || bShowRedBox) {
-          Engine::Gfx::D2GFX_DrawSolidRectExBySize(pUiParty->pPartyButtons[i].nX + Inv::gnPanelOffsetX, pUiParty->pPartyButtons[i].nY - Inv::gnPanelOffsetY - 0x13, 0x14, 0x14, cRed = D2Win::Src::D2WinPalette::GetColorFromCurrentPallete(0xff, 0, 0), DRAW_TRANSPARENT);
+          Engine::Gfx::DrawSolidRectExBySize(pUiParty->pPartyButtons[i].nX + Inv::gnPanelOffsetX, pUiParty->pPartyButtons[i].nY - Inv::gnPanelOffsetY - 0x13, 0x14, 0x14, cRed = D2Win::Src::D2WinPalette::GetColorFromCurrentPallete(0xff, 0, 0), DRAW_TRANSPARENT);
         }
       }
     }
@@ -573,9 +573,9 @@ static void __stdcall sShowToolTipOnPartyButtons(int16_t nLocaleIdLine1, int16_t
       nSizeY = 0xf;
     }
     if (nWidth1 > nWidth2) {
-      Engine::Gfx::D2GFX_DrawSolidRectExBySize(Inv::gnPanelOffsetX - nWidth1 / 2 - 5 + nOffsetX, nBoxY - Inv::gnPanelOffsetY, nWidth1 + 10, nSizeY, (uint32_t)cRed, DRAW_LESSTRANSPARENT);
+      Engine::Gfx::DrawSolidRectExBySize(Inv::gnPanelOffsetX - nWidth1 / 2 - 5 + nOffsetX, nBoxY - Inv::gnPanelOffsetY, nWidth1 + 10, nSizeY, (uint32_t)cRed, DRAW_LESSTRANSPARENT);
     } else {
-      Engine::Gfx::D2GFX_DrawSolidRectExBySize(Inv::gnPanelOffsetX - nWidth2 / 2 - 5 + nOffsetX, nBoxY - Inv::gnPanelOffsetY, nWidth2 + 10, nSizeY, (uint32_t)cRed, DRAW_LESSTRANSPARENT);
+      Engine::Gfx::DrawSolidRectExBySize(Inv::gnPanelOffsetX - nWidth2 / 2 - 5 + nOffsetX, nBoxY - Inv::gnPanelOffsetY, nWidth2 + 10, nSizeY, (uint32_t)cRed, DRAW_LESSTRANSPARENT);
     }
 }
 
@@ -693,10 +693,10 @@ static void sRosterDrawPlayerTooltip(D2RosterStrc * pRoster) {
     }
 
     D2Lang::toUnicode(wszName, pszName, 0x80);
-    BOOL BVar1 = GAME::Roster::ROSTER_HasOutgoingHostile(pRoster);
-    BOOL bOutLoot = GAME::Roster::ROSTER_HasOutgoingLoot(pRoster);
-    BOOL bInHostile = GAME::Roster::ROSTER_HasIncomingHostile(pRoster);
-    BOOL bInLoot = GAME::Roster::ROSTER_HasIncomingLoot(pRoster);
+    BOOL BVar1 = GAME::Roster::HasOutgoingHostile(pRoster);
+    BOOL bOutLoot = GAME::Roster::HasOutgoingLoot(pRoster);
+    BOOL bInHostile = GAME::Roster::HasIncomingHostile(pRoster);
+    BOOL bInLoot = GAME::Roster::HasIncomingLoot(pRoster);
     BOOL bIsFemale = GAME::Roster::RosterIsFemale(pRoster);
     if (BVar1 == bInHostile) {
       if (bIsFemale) {
@@ -714,7 +714,7 @@ static void sRosterDrawPlayerTooltip(D2RosterStrc * pRoster) {
       }
     }
 
-    uint32_t nUiFlags = ClientModeInGame::CLIENTMODE_IsHardcoreCharacter();
+    uint32_t nUiFlags = ClientModeInGame::IsHardcoreCharacter();
     if (nUiFlags) {
       nBoxHeight = 0x1e;
       if (bOutLoot == bInLoot) {
@@ -755,7 +755,7 @@ static void sRosterDrawPlayerTooltip(D2RosterStrc * pRoster) {
       nBoxWidth = nPixelWidth1;
     }
 
-    Engine::Gfx::D2GFX_DrawSolidRectExBySize(Inv::gnPanelOffsetX + 0x24, 0x23 - Inv::gnPanelOffsetY, nBoxWidth, nBoxHeight, (uint32_t)cRed, DRAW_LESSTRANSPARENT);
+    Engine::Gfx::DrawSolidRectExBySize(Inv::gnPanelOffsetX + 0x24, 0x23 - Inv::gnPanelOffsetY, nBoxWidth, nBoxHeight, (uint32_t)cRed, DRAW_LESSTRANSPARENT);
     D2Win::Src::D2WinFont::D2WinFontDrawText(wszLine1, Inv::gnPanelOffsetX + 0x29, 0x32 - Inv::gnPanelOffsetY, nColorLine1, 0);
     D2Win::Src::D2WinFont::D2WinFontDrawText(wszLine2, Inv::gnPanelOffsetX + 0x29, 0x41 - Inv::gnPanelOffsetY, nColorLine2, 0);
 }
@@ -763,7 +763,7 @@ static void sRosterDrawPlayerTooltip(D2RosterStrc * pRoster) {
 void __stdcall HandlePartyButtonTooltips() {
     D2UiPartyStrc* pRow = pUiParty;
     D2RosterStrc* pFirstPlayer = GAME::Roster::GetNextRosterPlayer(nullptr);
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(UNIT::Player::GetPlayerUnit_UI());
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(UNIT::Player::GetPlayerUnitUI());
     BOOL bInTown = 0;
     D2RosterStrc* pRosterPlayer = GAME::Roster::GetNextRosterPlayer(pFirstPlayer);
     cRed = D2Win::Src::D2WinPalette::GetColorFromCurrentPallete(0, 0, 0);
@@ -795,7 +795,7 @@ void __stdcall HandlePartyButtonTooltips() {
                     }
                     return;
                   }
-                  if (GAME::Roster::ROSTER_GetHostileFlag(pRosterPlayer)) {
+                  if (GAME::Roster::GetHostileFlag(pRosterPlayer)) {
                     sDrawPartyButtonTextWithTooltip(0x100c, 0x100d, 0, 0x41, 0, 0x6e, 0x32);
                   } else {
                     sDrawPartyButtonTextWithTooltip(0x100a, 0x100b, 0, 0x41, 0, 0x6e, 0x32);
@@ -838,8 +838,8 @@ void __stdcall HandlePartyButtonTooltips() {
               }
               return;
             } else if (pRow->pPartyButtons[nButton].nButtonType == 2) {
-              if (ClientModeInGame::CLIENTMODE_IsHardcoreCharacter()) {
-                if (GAME::Roster::ROSTER_GetLootFlag(pRosterPlayer)) {
+              if (ClientModeInGame::IsHardcoreCharacter()) {
+                if (GAME::Roster::GetLootFlag(pRosterPlayer)) {
                   sShowToolTipOnPartyButtons(0x1010, 0x1011, 0xff, 1);
                   {
                     int nTextX = CalcCenteredTextXPosition(0x1010, 0xff);
@@ -864,7 +864,7 @@ void __stdcall HandlePartyButtonTooltips() {
                 return;
               }
             } else if (pRow->pPartyButtons[nButton].nButtonType == 3) {
-              if (GAME::Roster::ROSTER_GetListenFlag(pRosterPlayer)) {
+              if (GAME::Roster::GetListenFlag(pRosterPlayer)) {
                 sShowToolTipOnPartyButtons(0x1012, 0x1013, 0x114, 1);
                 {
                   int nTextX = CalcCenteredTextXPosition(0x1012, 0x114);
@@ -888,7 +888,7 @@ void __stdcall HandlePartyButtonTooltips() {
               }
               return;
             } else if (pRow->pPartyButtons[nButton].nButtonType == 4) {
-              if (GAME::Roster::ROSTER_GetMuteFlag(pRosterPlayer)) {
+              if (GAME::Roster::GetMuteFlag(pRosterPlayer)) {
                 sShowToolTipOnPartyButtons(0x1017, 0, 0x128, 0);
                 {
                   int nTextX = CalcCenteredTextXPosition(0x1017, 0x128);
@@ -919,25 +919,25 @@ static uint32_t sClickPartyII(D2RosterStrc * pRoster, int32_t eButtonType) {
     uint32_t nResultFlag = 0;
     switch (eButtonType) {
       case 1:
-        GAME::Roster::ROSTER_ToggleHostileAndSend(pRoster);
-        nResultFlag = GAME::Roster::ROSTER_GetHostileFlag(pRoster);
+        GAME::Roster::ToggleHostileAndSend(pRoster);
+        nResultFlag = GAME::Roster::GetHostileFlag(pRoster);
         break;
       case 2:
-        if (!ClientModeInGame::CLIENTMODE_IsHardcoreCharacter()) {
+        if (!ClientModeInGame::IsHardcoreCharacter()) {
           break;
         }
 
-        GAME::Roster::ROSTER_ToggleLootAndSend(pRoster);
-        nResultFlag = GAME::Roster::ROSTER_GetLootFlag(pRoster);
+        GAME::Roster::ToggleLootAndSend(pRoster);
+        nResultFlag = GAME::Roster::GetLootFlag(pRoster);
         break;
       case 3:
-        GAME::Roster::ROSTER_ToggleListenAndSend(pRoster);
-        nResultFlag = GAME::Roster::ROSTER_GetListenFlag(pRoster);
+        GAME::Roster::ToggleListenAndSend(pRoster);
+        nResultFlag = GAME::Roster::GetListenFlag(pRoster);
         break;
       case 4: {
-        GAME::Roster::ROSTER_ToggleMuteAndSend(pRoster);
-        nResultFlag = GAME::Roster::ROSTER_GetMuteFlag(pRoster);
-        D2BNetClientCallbacksStrc* pCallbacks = ClientModeInGame::CLIENT_GetBNetClientCallbacks();
+        GAME::Roster::ToggleMuteAndSend(pRoster);
+        nResultFlag = GAME::Roster::GetMuteFlag(pRoster);
+        D2BNetClientCallbacksStrc* pCallbacks = ClientModeInGame::GetBNetClientCallbacks();
         if (pCallbacks) {
           char szCommand[512];
           if (nResultFlag) {
@@ -962,7 +962,7 @@ static void sHandlePartyButtonClick(D2UiPartyStrc * pUiParty, int32_t nButtonIdx
     }
 
     int nRosterGUID = pUiParty->nRosterGUID;
-    GAME::Roster::ClickParty_i(pRoster);
+    GAME::Roster::ClickPartyI(pRoster);
     BOOL bIsInParty = GAME::Roster::GetRosterInPartyBool(pRoster);
     D2UiPartyStrc* pUiPartyIter = Party::pUiParty;
     while (true) {
@@ -993,7 +993,7 @@ void __stdcall InputPartyScreenLeftClick(D2UIMouseMsgStrc * pMsg) {
     D2RosterStrc* pRosterIter = GAME::Roster::GetNextRosterPlayer(nullptr);
     pRosterIter = GAME::Roster::GetNextRosterPlayer(pRosterIter);
     D2UiPartyStrc* pRow = pUiParty;
-    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnit_UI();
+    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
     int nCursorX = Cursor::GetMouseX();
     int nCursorY = Cursor::GetMouseY();
     if (nCursorX >= Inv::gnPanelOffsetX + 0x116 && nCursorX <= Inv::gnPanelOffsetX + 0x136 && nCursorY >= 0x185 - Inv::gnPanelOffsetY && nCursorY <= 0x1a5 - Inv::gnPanelOffsetY) {
@@ -1081,13 +1081,13 @@ void __stdcall InputPartyScreenMouseUp(D2UIMouseMsgStrc * pMsg) {
     D2RosterStrc* pRosterPlayer = GAME::Roster::GetNextRosterPlayer(nullptr);
     D2UiPartyStrc* pUiParty = Party::pUiParty;
     gpPartyAcceptButton = 0;
-    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnit_UI();
+    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
     if (nMouseX < ui::ScreenSizeX / 2) {
       nMouseX = Cursor::GetMouseX();
       int nMouseY = Cursor::GetMouseY();
       if (nMouseX >= Inv::gnPanelOffsetX + 0x116 && nMouseX <= Inv::gnPanelOffsetX + 0x136 && nMouseY >= 0x185 - Inv::gnPanelOffsetY && nMouseY <= 0x1a5 - Inv::gnPanelOffsetY) {
         ui::SetUIFlag(UI_PARTYSCREEN, UI_RESET, 0);
-        GAME::Game::GAMEDATA_ClearQueuedClicks();
+        GAME::Game::ClearQueuedClicks();
         pMsg->bHandled = 1;
         pMsg->dwResult = 0;
         Storm::SMsgBreakHandlerChain(pMsg);
@@ -1164,7 +1164,7 @@ void __stdcall InputPartyScreenMouseUp(D2UIMouseMsgStrc * pMsg) {
       }
 
     consume:
-      GAME::Game::GAMEDATA_ClearQueuedClicks();
+      GAME::Game::ClearQueuedClicks();
       pMsg->bHandled = 1;
     reply:
       pMsg->dwResult = 0;
@@ -1186,26 +1186,26 @@ void __stdcall LoadPartyDC6() {
 
 void __stdcall FreePartyDC6() {
     if (pMenu_party) {
-      Core::Archive::DC6_FreeAndDelete(pMenu_party);
+      Core::Archive::DC6FreeAndDelete(pMenu_party);
       pMenu_party = 0;
     }
     if (pMenu_partybuttons) {
-      Core::Archive::DC6_FreeAndDelete(pMenu_partybuttons);
+      Core::Archive::DC6FreeAndDelete(pMenu_partybuttons);
       pMenu_partybuttons = 0;
     }
     if (pMenu_partyboxes) {
-      Core::Archive::DC6_FreeAndDelete(pMenu_partyboxes);
+      Core::Archive::DC6FreeAndDelete(pMenu_partyboxes);
       pMenu_partyboxes = 0;
     }
     if (pPanel_inv_goldbtn) {
-      Core::Archive::DC6_FreeAndDelete(pPanel_inv_goldbtn);
+      Core::Archive::DC6FreeAndDelete(pPanel_inv_goldbtn);
       pPanel_inv_goldbtn = 0;
     }
     if (!pMenu_partybar) {
       return;
     }
 
-    Core::Archive::DC6_FreeAndDelete(pMenu_partybar);
+    Core::Archive::DC6FreeAndDelete(pMenu_partybar);
     pMenu_partybar = 0;
 }
 
@@ -1268,7 +1268,7 @@ void __stdcall DrawPartyMembers() {
         }
       }
 
-      bHasHostile = GAME::Roster::ROSTER_HasIncomingHostile(pRoster);
+      bHasHostile = GAME::Roster::HasIncomingHostile(pRoster);
       if (bHasHostile) {
         dwColor = 1;
       }

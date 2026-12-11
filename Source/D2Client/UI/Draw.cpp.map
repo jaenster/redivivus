@@ -20,10 +20,10 @@
         "UnrecoverableInternalErrorHalt",
         "exit",
         "LOGFILE_WriteStringToFile",
-        "SOUNDHDR_SetGlobal4",
+        "SetGlobal4",
         "GfxInitLRUCache",
         "GfxInitCelDataCache",
-        "GFX_InitCofSystem"
+        "InitCofSystem"
       ],
       "usedTypes": [
         "D2PoolManagerStrc",
@@ -57,7 +57,7 @@
         "GfxShutdownSpriteCacheAndCofSystem",
         "Init",
         "Shutdown",
-        "GFX_ShutdownCofSystem"
+        "ShutdownCofSystem"
       ],
       "usedTypes": [
         "int32_t"

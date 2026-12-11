@@ -371,7 +371,7 @@ static void sHandleButtonClick(int32_t nButtonId) {
       }
       return;
       case 3:
-        eGameType = GAME::Game::CLIENT_GetD2GSGameType();
+        eGameType = GAME::Game::GetD2GSGameType();
       if (eGameType != GAMETYPE_SINGLEPLAYER) {
         _bFlagActive = ui::GetUIFlag(UI_PARTYSCREEN);
         eUI = UI_PARTYSCREEN;
@@ -426,7 +426,7 @@ void __stdcall InputMiniPanelMouseUp(D2UIMouseMsgStrc * pMsg) {
     int32_t nMouseX;
     int nButtonFrame;
     int32_t nMouseY;
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
+    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
     if (!gnMiniPanelHoverState) {
       return;
     }
@@ -443,7 +443,7 @@ void __stdcall InputMiniPanelMouseUp(D2UIMouseMsgStrc * pMsg) {
 
     int nCenterX = Cursor::GetItemType();
     if (nCenterX != 7) {
-      Cursor::ITEM_SetItemOnHand(nullptr);
+      Cursor::ItemSetItemOnHand(nullptr);
     }
 
     int nButtonCount = 8;
@@ -452,7 +452,7 @@ void __stdcall InputMiniPanelMouseUp(D2UIMouseMsgStrc * pMsg) {
     }
     if (!gnMiniPanelMouseOverButton) {
       uint32_t nButtonId;
-      pPlayer = UNIT::Player::GetPlayerUnit_UI();
+      pPlayer = UNIT::Player::GetPlayerUnitUI();
       nMouseX = (int32_t)pMsg->uLParam.sMousePos.nMouseX;
       nMouseY = (int32_t)pMsg->uLParam.sMousePos.nMouseY;
       nCenterX = 0;
@@ -486,8 +486,8 @@ void __stdcall InputMiniPanelMouseUp(D2UIMouseMsgStrc * pMsg) {
           }
         }
 
-        GAME::Game::UI_ResetInputState();
-        GAME::Game::GAMEDATA_ClearQueuedClicks();
+        GAME::Game::UIResetInputState();
+        GAME::Game::ClearQueuedClicks();
         pMsg->bHandled = 1;
         pMsg->dwResult = 0;
         Storm::SMsgBreakHandlerChain(pMsg);
@@ -511,7 +511,7 @@ void __stdcall InputMiniPanelMouseDown(D2UIMouseMsgStrc * pMsg) {
     }
 
     D2UnitStrc* pPlayer;
-    pPlayer = UNIT::Player::GetPlayerUnit_UI();
+    pPlayer = UNIT::Player::GetPlayerUnitUI();
     if (!pPlayer) {
       return;
     }
@@ -527,7 +527,7 @@ void __stdcall InputMiniPanelMouseDown(D2UIMouseMsgStrc * pMsg) {
       return;
     }
 
-    pPlayer = UNIT::Player::GetPlayerUnit_UI();
+    pPlayer = UNIT::Player::GetPlayerUnitUI();
     if (!pPlayer) {
       return;
     }
@@ -587,7 +587,7 @@ void __stdcall InputMiniPanelMouseDown(D2UIMouseMsgStrc * pMsg) {
 
       bEscMenuOpen = ui::GetUIFlag(UI_ESCMENU);
       if (bEscMenuOpen) {
-        eGameType = GAME::Game::CLIENT_GetD2GSGameType();
+        eGameType = GAME::Game::GetD2GSGameType();
         if (eGameType == GAMETYPE_SINGLEPLAYER) {
           if (nButtonIndex < 4) {
             goto consume_click;
@@ -600,7 +600,7 @@ void __stdcall InputMiniPanelMouseDown(D2UIMouseMsgStrc * pMsg) {
 
     gnMiniPanelButtonState[nButtonIndex] = 1;
     consume_click:
-    Sound::SOUND_PlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
+    Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
     gnMiniPanelHoverState = 1;
     pMsg->bHandled = 1;
     pMsg->dwResult = 0;
@@ -610,7 +610,7 @@ void __stdcall InputMiniPanelMouseDown(D2UIMouseMsgStrc * pMsg) {
 // 1.14d mac: 000dba87
 void __stdcall Init() {
     int nButtonCount;
-    if (GAME::Game::CLIENT_GetD2GSGameType() != GAMETYPE_SINGLEPLAYER) {
+    if (GAME::Game::GetD2GSGameType() != GAMETYPE_SINGLEPLAYER) {
       gpMiniPanelBackgroundDC6 = ui::ArchiveLoadOverlayImageUsedInGame("Panel\\minipanel");
       gbMiniPanelSinglePlayer = 0;
     } else {
@@ -638,14 +638,14 @@ void __stdcall Shutdown() {
 
     Storm::Source::SReg::SRegSaveValue("Diablo II", "Mini Panel", 1, bRegValue);
     if (gpMiniPanelBackgroundDC6) {
-      Core::Archive::DC6_FreeAndDelete(gpMiniPanelBackgroundDC6);
+      Core::Archive::DC6FreeAndDelete(gpMiniPanelBackgroundDC6);
       gpMiniPanelBackgroundDC6 = 0;
     }
     if (!gpMiniPanelButtonsDC6) {
       return;
     }
 
-    Core::Archive::DC6_FreeAndDelete(gpMiniPanelButtonsDC6);
+    Core::Archive::DC6FreeAndDelete(gpMiniPanelButtonsDC6);
     gpMiniPanelButtonsDC6 = 0;
 }
 
@@ -671,7 +671,7 @@ void __stdcall InitMiniPanel() {
       nScreenMode_lcl = 0;
     }
 
-    ClientModeInGame::CLIENT_SetScreenResolution(nScreenMode_lcl);
+    ClientModeInGame::SetScreenResolution(nScreenMode_lcl);
 }
 
 BOOL __stdcall WaypointIsMouseInMiniPanel() {

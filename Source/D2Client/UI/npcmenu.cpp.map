@@ -63,7 +63,7 @@
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
         "GetInteractedUnit",
-        "UNITS_FindClientSideUnit"
+        "UnitGetFromId"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -124,7 +124,7 @@
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
         "SelectRandomDialogOption",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "GetQuestState"
       ],
       "usedTypes": [
@@ -258,7 +258,7 @@
       "calledFunctions": [
         "ScrollCompleteShowNextMessage",
         "FindNextUnhandledMessage",
-        "UNITS_FindClientSideUnit",
+        "UnitGetFromId",
         "ShowNpcDialog",
         "SetScrollCompleteCallback",
         "ReopenTalkDialog"
@@ -394,7 +394,7 @@
       "calledFunctions": [
         "ShowSelectedDialogOption",
         "GetSelectedIndex",
-        "UNITS_FindClientSideUnit",
+        "UnitGetFromId",
         "GetOverheadGlobalPointer",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -423,7 +423,7 @@
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
         "ShowGossipDialog",
-        "UNITS_FindClientSideUnit",
+        "UnitGetFromId",
         "ShowNpcDialog",
         "SetScrollCompleteCallback",
         "FreeDialogStrc"
@@ -445,7 +445,7 @@
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
         "ShowIntroduceDialog",
-        "UNITS_FindClientSideUnit",
+        "UnitGetFromId",
         "ShowNpcDialog",
         "SetScrollCompleteCallback",
         "FreeDialogStrc"
@@ -467,9 +467,9 @@
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
         "sCalcDialogPosition",
-        "UNITS_FindClientSideUnit",
+        "UnitGetFromId",
         "GetScreenCoords",
-        "VIEW_GetViewRect",
+        "GetViewRect",
         "GetCenterXY"
       ],
       "usedTypes": [
@@ -513,7 +513,7 @@
       "calledFunctions": [
         "RequestMercResurrect",
         "FreeDialogStrc",
-        "NET_D2GS_CLIENT_Send_INT",
+        "D2GSSendInt",
         "sCalcDialogPosition",
         "AllocDialogStrc",
         "GetTickCount",
@@ -542,7 +542,7 @@
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
         "HireMerc",
-        "NET_D2GS_CLIENT_Send_INT_INT",
+        "D2GSSendIntInt",
         "FreeDialogStrc",
         "sCalcDialogPosition",
         "AllocDialogStrc",
@@ -657,7 +657,7 @@
         "SetHighlightStyle",
         "GetLocaleString",
         "AddStringData",
-        "NET_D2GS_CLIENT_Send_INT"
+        "D2GSSendInt"
       ],
       "usedTypes": [
         "POINT",
@@ -795,7 +795,7 @@
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
         "SubmitItem",
-        "NET_D2GS_CLIENT_Send_INT_INT_INT"
+        "D2GSSendIntIntInt"
       ],
       "dh": "a4103aeb",
       "paramStorage": [
@@ -817,7 +817,7 @@
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
         "CheckNpcForShop",
-        "GFX_RemoveOverlayById"
+        "RemoveOverlayById"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -846,7 +846,7 @@
         "memset",
         "CreateBitBuffer",
         "sprintf",
-        "IMAGE_LoadDC6Ex"
+        "ImageLoadDC6Ex"
       ],
       "dh": "d6f7249b"
     },
@@ -863,7 +863,7 @@
       "calledFunctions": [
         "Shutdown",
         "FreeQuestRecordPool",
-        "DC6_FreeAndDelete",
+        "DC6FreeAndDelete",
         "FreeDialogStrc"
       ],
       "dh": "28371393"
@@ -883,7 +883,7 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "UNITS_FindClientSideUnit"
+        "UnitGetFromId"
       ],
       "usedTypes": [
         "D2GSPacketSrv0x50",
@@ -945,17 +945,17 @@
       "calledFunctions": [
         "ExecuteShopTransaction",
         "ReturnToShopFromRepair",
-        "SOUND_PlaySound",
+        "SoundPlaySound",
         "GetGambleFlag",
-        "UNITS_FindClientSideUnit",
+        "UnitGetFromId",
         "HandleGambleMessage",
         "GetTickCount",
         "INVENTORYGetHandItem",
         "SetRepairMode",
         "TrySetRepairMode",
         "ItemsGetLine",
-        "NET_D2GS_CLIENT_Send_INT_INT_INT_INT",
-        "SOUND_GetIdFromUnit",
+        "D2GSSendIntIntIntInt",
+        "SoundGetIdFromUnit",
         "StatsGetCurrentStat",
         "sCalcDialogPosition",
         "AllocDialogStrc",
@@ -1021,7 +1021,7 @@
       "calledFunctions": [
         "HandleTransactionComplete",
         "GetTickCount",
-        "CLIENT_GetD2GSGameType",
+        "GetD2GSGameType",
         "FreeDialogStrc",
         "SelectDefaultNpcButton",
         "HandleShopReturnAction",
@@ -1171,7 +1171,7 @@
       "calledFunctions": [
         "OnItemInShop",
         "GetSelectedUnit",
-        "UNITS_FindClientSideUnit",
+        "UnitGetFromId",
         "ClearSelectedUnit",
         "ResetHoverAndContextState"
       ],
@@ -1200,9 +1200,9 @@
       "calledFunctions": [
         "CalcItemTransactionCost",
         "GetItemDataType",
-        "UNITS_FindClientSideUnit",
+        "UnitGetFromId",
         "GetDificulity",
-        "GetPlayerUnit_Net",
+        "UnitGetControlUnit",
         "CalcTransactionCostThunk",
         "GetInteractedUnit",
         "ItemsGetLine",
@@ -1358,7 +1358,7 @@
         "SetHighlightStyle",
         "GetLocaleString",
         "AddStringData",
-        "UNITS_FindClientSideUnit",
+        "UnitGetFromId",
         "CONTAINER_InitializeBuffer",
         "GetItemName",
         "strlen",
@@ -1448,7 +1448,7 @@
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
         "IsNpcMenuStateActive",
-        "UNITS_FindClientSideUnit"
+        "UnitGetFromId"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -1612,9 +1612,9 @@
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
         "ClearHireListAndStopNpcSound",
-        "UNITS_FindClientSideUnit",
+        "UnitGetFromId",
         "ClearHireInventory",
-        "SOUND_StopById"
+        "StopById"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1640,23 +1640,23 @@
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
         "ShopAction",
-        "UNITS_FindClientSideUnit",
+        "UnitGetFromId",
         "GetGambleFlag",
         "GetDificulity",
         "CalcRepairAllCost",
-        "SELECT_UpdateUnitSelection",
+        "UpdateUnitSelection",
         "ExecuteShopTransaction",
         "GetItemDataType",
         "GetTickCount",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "INVENTORYGetHandItem",
-        "GetPlayerUnit_Net",
+        "UnitGetControlUnit",
         "CalcTransactionCostThunk",
         "IsRepairMode",
         "sCanItemBeRepaired",
         "CheckItemFlag",
         "CheckItemDataD2ItemFlagMonster",
-        "SOUND_PlaySound",
+        "SoundPlaySound",
         "ShowTransactionConfirmDialog"
       ],
       "usedTypes": [
@@ -1740,14 +1740,14 @@
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
         "CloseNpcInteraction",
-        "GetPlayerUnit_UI",
-        "UNITS_FindClientSideUnit",
+        "GetPlayerUnitUI",
+        "UnitGetFromId",
         "ClearHireInventory",
-        "SOUND_StopById",
-        "NET_D2GS_CLIENT_Send_INT_INT",
+        "StopById",
+        "D2GSSendIntInt",
         "CloseNpcDialog",
         "SetUIFlag",
-        "UNITMODE_SetAnimMode"
+        "SetAnimMode"
       ],
       "usedTypes": [
         "D2AiGeneralStrc *",
@@ -1775,7 +1775,7 @@
       "calledFunctions": [
         "CloseScrollAndInteraction",
         "CloseNpcInteraction",
-        "UNITS_FindClientSideUnit"
+        "UnitGetFromId"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1802,10 +1802,10 @@
       "calledFunctions": [
         "OpenNpcShop",
         "FreeDialogStrc",
-        "UNITS_FindClientSideUnit",
+        "UnitGetFromId",
         "SetUIFlag",
-        "NET_D2GS_CLIENT_Send_INT_INT_INT",
-        "GetPlayerUnit_UI",
+        "D2GSSendIntIntInt",
+        "GetPlayerUnitUI",
         "CloseNpcInteraction"
       ],
       "usedTypes": [
@@ -1843,12 +1843,12 @@
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
         "HandlePlayerInteractionEnd",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "SelectRandomDialogOption",
-        "UNITS_FindClientSideUnit",
+        "UnitGetFromId",
         "ResetHoverAndContextState",
         "CloseNpcInteraction",
         "SetUIFlag"
@@ -1992,7 +1992,7 @@
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
         "sSendCainIdentifyItems",
-        "UNITS_FindClientSideUnit",
+        "UnitGetFromId",
         "SetScrollCompleteCallback",
         "FreeDialogStrc",
         "RandomizeAllNpcDialogs",
@@ -2045,8 +2045,8 @@
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
         "CainIdentifyCallback",
-        "GetPlayerUnit_UI",
-        "UNITS_FindClientSideUnit",
+        "GetPlayerUnitUI",
+        "UnitGetFromId",
         "sSendCainIdentifyItems"
       ],
       "usedTypes": [
@@ -2067,7 +2067,7 @@
       "calledFunctions": [
         "ConfirmDialogOkCallback",
         "CloseConfirmDialogAndInteraction",
-        "NET_D2GS_CLIENT_Send_INT_INT_INT"
+        "D2GSSendIntIntInt"
       ],
       "dh": "0657ddcb"
     },
@@ -2083,12 +2083,12 @@
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
         "TradeOptionCallback",
-        "SOUND_StopById",
+        "StopById",
         "FreeDialogStrc",
-        "UNITS_FindClientSideUnit",
+        "UnitGetFromId",
         "SetUIFlag",
-        "NET_D2GS_CLIENT_Send_INT_INT_INT",
-        "GetPlayerUnit_UI",
+        "D2GSSendIntIntInt",
+        "GetPlayerUnitUI",
         "ResetHoverAndContextState",
         "CloseNpcInteraction"
       ],
@@ -2110,13 +2110,13 @@
       "calledFunctions": [
         "DrawInteraction",
         "IsPlayerDead",
-        "UNITS_FindClientSideUnit",
+        "UnitGetFromId",
         "CloseAllDialogs",
         "ResetHoverAndContextState",
         "CloseNpcInteraction",
         "SetUIFlag",
         "DrawBackground",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "INVENTORYGetHandItem",
         "GetCursorItem",
         "HandleGambleMessage",
@@ -2124,14 +2124,14 @@
         "FreeDialogStrc",
         "GetInteractedUnit",
         "RandomRandomNumberSelector",
-        "SOUND_PlaySound",
-        "CLIENT_GetD2GSGameType",
+        "SoundPlaySound",
+        "GetD2GSGameType",
         "CancelShopTransaction",
-        "NET_D2GS_CLIENT_Send_0x69",
-        "D2CLIENT_SetExitVar1",
-        "D2CLIENT_SetExitVar2",
-        "D2CLIENT_SetExitVar3ToTrue",
-        "UI_ResetInputState"
+        "SendLeaveGame",
+        "SetExitVar1",
+        "SetExitVar2",
+        "SetExitVar3ToTrue",
+        "UIResetInputState"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -2191,7 +2191,7 @@
       "calledFunctions": [
         "RepairDrawCallback",
         "FreeDialogStrc",
-        "NET_D2GS_CLIENT_Send_INT_INT",
+        "D2GSSendIntInt",
         "ResetHoverAndContextState",
         "CloseNpcInteraction",
         "SetUIFlag"
@@ -2211,7 +2211,7 @@
       "calledFunctions": [
         "RepairMouseCallback",
         "FreeDialogStrc",
-        "NET_D2GS_CLIENT_Send_INT_INT",
+        "D2GSSendIntInt",
         "ResetHoverAndContextState",
         "CloseNpcInteraction",
         "SetUIFlag"
@@ -2231,10 +2231,10 @@
       "calledFunctions": [
         "TradeDrawCallback",
         "FreeDialogStrc",
-        "UNITS_FindClientSideUnit",
+        "UnitGetFromId",
         "ShowNpcDialog",
         "SetScrollCompleteCallback",
-        "NET_D2GS_CLIENT_Send_INT_INT",
+        "D2GSSendIntInt",
         "ResetHoverAndContextState",
         "CloseNpcInteraction",
         "SetUIFlag"
@@ -2259,12 +2259,12 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "UNITS_FindClientSideUnit",
+        "UnitGetFromId",
         "ResetHoverAndContextState",
         "CloseNpcInteraction",
         "SetUIFlag",
-        "GetPlayerUnit_UI",
-        "NET_D2GS_CLIENT_Send_INT_INT_INT",
+        "GetPlayerUnitUI",
+        "D2GSSendIntIntInt",
         "sCalcDialogPosition",
         "AllocDialogStrc",
         "SetHighlightStyle",
@@ -2299,7 +2299,7 @@
       "dh": "57dbf7b8"
     },
     {
-      "name": "NPCMENU_GetCurrentMenuId",
+      "name": "NpcmenuGetCurrentMenuId",
       "address": "004b4cf0",
       "lines": [
         {
@@ -2309,9 +2309,9 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "NPCMENU_GetCurrentMenuId",
+        "NpcmenuGetCurrentMenuId",
         "ClearSelectedUnit",
-        "SOUND_PlaySound",
+        "SoundPlaySound",
         "FreeDialogStrc",
         "ExitIdentifyMode",
         "GetInstructionPointer",
@@ -2335,7 +2335,7 @@
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
         "ShowMainMenuDialog",
-        "UNITS_FindClientSideUnit",
+        "UnitGetFromId",
         "sCalcDialogPosition",
         "AllocDialogStrc",
         "SetHighlightStyle",
@@ -2343,7 +2343,7 @@
         "strcpy",
         "strlen",
         "AddStringData",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "GetLocaleString",
         "SetSelectedLine",
         "GetInstructionPointer",
@@ -2377,12 +2377,12 @@
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
         "OpenInteraction",
-        "UI_ResetInputState",
+        "UIResetInputState",
         "ResetHoverAndContextState",
         "CloseNpcInteraction",
         "SetUIFlag",
-        "UNITS_FindClientSideUnit",
-        "GetPlayerUnit_UI",
+        "UnitGetFromId",
+        "GetPlayerUnitUI",
         "StatsGetCurrentStat",
         "CloseActivePanels",
         "GetInstructionPointer",
@@ -2393,9 +2393,9 @@
         "ShowMainMenuDialog",
         "CheckSpeachVersusInteractedUnit",
         "GetInteractedUnit",
-        "SOUND_SelectNpcGreetingSound",
-        "UNITSND_StopAllSkillSounds",
-        "SOUND_PlaySound"
+        "SelectNpcGreetingSound",
+        "StopAllSkillSounds",
+        "SoundPlaySound"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -2428,7 +2428,7 @@
         "ResetHoverAndContextState",
         "CloseNpcInteraction",
         "SetUIFlag",
-        "NET_D2GS_CLIENT_Send_INT_INT_INT"
+        "D2GSSendIntIntInt"
       ],
       "dh": "876712ee"
     },
@@ -2448,7 +2448,7 @@
         "ResetHoverAndContextState",
         "CloseNpcInteraction",
         "SetUIFlag",
-        "NET_D2GS_CLIENT_Send_INT_INT_INT"
+        "D2GSSendIntIntInt"
       ],
       "dh": "00608d46"
     },
@@ -2468,7 +2468,7 @@
         "ResetHoverAndContextState",
         "CloseNpcInteraction",
         "SetUIFlag",
-        "NET_D2GS_CLIENT_Send_INT_INT_INT"
+        "D2GSSendIntIntInt"
       ],
       "dh": "c171ab6a"
     },
@@ -2488,7 +2488,7 @@
         "ResetHoverAndContextState",
         "CloseNpcInteraction",
         "SetUIFlag",
-        "NET_D2GS_CLIENT_Send_INT_INT_INT"
+        "D2GSSendIntIntInt"
       ],
       "dh": "cbd6bf87"
     },
@@ -2508,7 +2508,7 @@
         "ResetHoverAndContextState",
         "CloseNpcInteraction",
         "SetUIFlag",
-        "NET_D2GS_CLIENT_Send_INT_INT_INT"
+        "D2GSSendIntIntInt"
       ],
       "dh": "425e87a1"
     },
@@ -2524,7 +2524,7 @@
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
         "HandleQuestItemPacket",
-        "UNITS_FindClientSideUnit",
+        "UnitGetFromId",
         "CloseActivePanels",
         "CloseShopUI",
         "ResetShopState",
@@ -2561,9 +2561,9 @@
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
         "HandleTradeAccepted",
-        "GetPlayerUnit_UI",
-        "SOUND_PlaySound",
-        "UNITS_FindClientSideUnit",
+        "GetPlayerUnitUI",
+        "SoundPlaySound",
+        "UnitGetFromId",
         "InitHirelingIconsUI",
         "FreeDialogStrc",
         "ClearSelectedUnit",
@@ -2572,7 +2572,7 @@
         "SetIdentifyMode",
         "INVENTORYGetHandItem",
         "GetCursorItem",
-        "ITEM_SetItemOnHand",
+        "ItemSetItemOnHand",
         "GetMouseY",
         "GetMouseX",
         "AllocDialogStrc",
@@ -2617,7 +2617,7 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "UNITS_FindClientSideUnit",
+        "UnitGetFromId",
         "OpenInteractionDialog"
       ],
       "usedTypes": [
@@ -2643,7 +2643,7 @@
       "calledFunctions": [
         "MercDrawCallback1",
         "FreeDialogStrc",
-        "SOUND_PlaySound",
+        "SoundPlaySound",
         "OpenInteractionDialog"
       ],
       "dh": "413bb81b"
@@ -2661,7 +2661,7 @@
       "calledFunctions": [
         "ConfirmDialogCancelCallback",
         "FreeDialogStrc",
-        "SOUND_PlaySound",
+        "SoundPlaySound",
         "OpenInteractionDialog"
       ],
       "dh": "416e6222"
@@ -2690,7 +2690,7 @@
         "CountMessagesOfType2",
         "GetMessageByIndex",
         "FindSoundStringIndex",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "GetFirstItem",
         "GetNextItem",
         "GetCarriedItem",
@@ -2822,7 +2822,7 @@
         "OpenInteractionDialog",
         "AllocDialogStrc",
         "SetHighlightStyle",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "StatsGetCurrentStat",
         "GetLocaleString",
         "sprintf",
@@ -2831,7 +2831,7 @@
         "Constructor",
         "MercListDrawCallback",
         "AllocDialogSub",
-        "CLIENT_CheckExpansion",
+        "CheckExpansion",
         "GetMercAct",
         "GetDificulity",
         "RollMercStats",
@@ -2872,11 +2872,11 @@
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
         "HandleTradePacket",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "StatsGetCurrentStat",
         "HandleTradeAccepted",
         "HandleTradeRejected",
-        "SOUND_PlaySound"
+        "SoundPlaySound"
       ],
       "usedTypes": [
         "D2GSPacketSrv0x2A",
@@ -2921,7 +2921,7 @@
       "calledFunctions": [
         "sConfigureMenuOption",
         "D2CheckExpansionGame",
-        "CLIENT_CheckExpansion"
+        "CheckExpansion"
       ],
       "usedTypes": [
         "D2NpcMenuOptionFunc *",
@@ -2996,7 +2996,7 @@
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
         "EnableTyraelTravelToHarrogathOption",
-        "CLIENT_CheckExpansion"
+        "CheckExpansion"
       ],
       "dh": "c52018e7"
     },
@@ -3012,26 +3012,26 @@
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
         "sHandleMenuSelection",
-        "UI_ResetInputState",
+        "UIResetInputState",
         "ResetHoverAndContextState",
         "CloseNpcInteraction",
         "SetUIFlag",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "StatsGetCurrentStat",
         "CloseActivePanels",
-        "UNITS_FindClientSideUnit",
+        "UnitGetFromId",
         "CloseAndResetAll",
         "sCheckQuestDependentCallbacks",
-        "SOUND_StopById",
+        "StopById",
         "EnableKashyaHireOption",
         "sConfigureMenuOption",
-        "NET_D2GS_CLIENT_Send_INT_INT",
+        "D2GSSendIntInt",
         "ClearHireListAndStopNpcSound",
         "OpenInteractionDialog",
-        "SOUND_SelectNpcGreetingSound",
-        "UNITSND_StopAllSkillSounds",
-        "SOUND_PlaySound",
-        "NET_D2GS_CLIENT_Send_SHORT"
+        "SelectNpcGreetingSound",
+        "StopAllSkillSounds",
+        "SoundPlaySound",
+        "D2GSSendShort"
       ],
       "usedTypes": [
         "D2NPCSpeechStrc",
@@ -3114,11 +3114,11 @@
       "calledFunctions": [
         "OnScrollComplete",
         "FindNextUnhandledMessage",
-        "SOUND_PlaySound",
-        "UNITS_FindClientSideUnit",
+        "SoundPlaySound",
+        "UnitGetFromId",
         "ShowNpcDialog",
         "SetScrollCompleteCallback",
-        "NET_D2GS_CLIENT_Send_INT_INT",
+        "D2GSSendIntInt",
         "sFindMenuIndexByNpcId",
         "sInlineNPCIsInteractableSideNpc",
         "GetInteractedUnit",
@@ -3162,7 +3162,7 @@
       "calledFunctions": [
         "ShowTalkDialog",
         "TalkOptionCallback",
-        "UNITS_FindClientSideUnit",
+        "UnitGetFromId",
         "FreeDialogStrc",
         "CheckSpeachVersusInteractedUnit",
         "ResetHoverAndContextState",
@@ -3187,7 +3187,7 @@
       "calledFunctions": [
         "ShowNpcActionConfirmDialog",
         "AkaraRespecOptionCallback",
-        "UNITS_FindClientSideUnit",
+        "UnitGetFromId",
         "FreeDialogStrc",
         "CheckSpeachVersusInteractedUnit",
         "ResetHoverAndContextState",
@@ -3227,13 +3227,13 @@
       "calledFunctions": [
         "HandleNpcInteractionPacket",
         "ReadQuestRecordFromBuffer",
-        "UNITS_FindClientSideUnit",
-        "GetPlayerUnit_UI",
-        "NET_D2GS_CLIENT_Send_INT_INT",
+        "UnitGetFromId",
+        "GetPlayerUnitUI",
+        "D2GSSendIntInt",
         "ClearHireListAndStopNpcSound",
-        "CUNIT_IterateMissilesWithCallback",
+        "IterateMissilesWithCallback",
         "InitMenuOptions",
-        "UI_ResetInputState",
+        "UIResetInputState",
         "sSetInteractedUnitInfo",
         "GetOverheadGlobalPointer",
         "GetInstructionPointer",
@@ -3251,7 +3251,7 @@
         "FindNextUnhandledMessage",
         "SetScrollCompleteCallback",
         "OverheadGetMessageType1",
-        "CLIENT_TurnPlayerToFaceUnit",
+        "TurnPlayerToFaceUnit",
         "ZeroPathPointsSize",
         "ResetHoverAndContextState",
         "OpenInteraction",

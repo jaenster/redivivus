@@ -30,7 +30,7 @@
       "calledFunctions": [
         "sGetActIndexFromMouse",
         "D2CheckExpansionGame",
-        "CLIENT_CheckExpansion"
+        "CheckExpansion"
       ],
       "usedTypes": [
         "int32_t"
@@ -105,9 +105,9 @@
       "calledFunctions": [
         "DrawWaypointGFXLoad",
         "sprintf",
-        "IMAGE_LoadDC6Ex",
+        "ImageLoadDC6Ex",
         "D2CheckExpansionGame",
-        "CLIENT_CheckExpansion"
+        "CheckExpansion"
       ],
       "dh": "ba1ccc0d"
     },
@@ -123,7 +123,7 @@
       "namespace": "D2Client::UI::Waypoint",
       "calledFunctions": [
         "FreeUiImages",
-        "DC6_FreeAndDelete"
+        "DC6FreeAndDelete"
       ],
       "dh": "9c1a8198"
     },
@@ -155,9 +155,9 @@
       "namespace": "D2Client::UI::Waypoint",
       "calledFunctions": [
         "SendClosePacket",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "UnitGetRoom",
-        "NET_D2GS_CLIENT_Send_INT_INT"
+        "D2GSSendIntInt"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -177,9 +177,9 @@
       "namespace": "D2Client::UI::Waypoint",
       "calledFunctions": [
         "Shutdown",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "UnitGetRoom",
-        "NET_D2GS_CLIENT_Send_INT_INT",
+        "D2GSSendIntInt",
         "Free",
         "FreeUiImages"
       ],
@@ -230,7 +230,7 @@
       "namespace": "D2Client::UI::Waypoint",
       "calledFunctions": [
         "PopulateList",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
         "FindWaypointIdByLevelId",
@@ -259,7 +259,7 @@
       "namespace": "D2Client::UI::Waypoint",
       "calledFunctions": [
         "SetWaypointAreaToPlayerAct",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
@@ -283,16 +283,16 @@
         "DrawWaypointGFXLoad",
         "IsPlayerDead",
         "SetUIFlag",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "UnitGetRoom",
-        "NET_D2GS_CLIENT_Send_INT_INT",
+        "D2GSSendIntInt",
         "SetAndReturnLastFont",
         "memset",
         "DrawImage",
         "GetMouseX",
         "GetMouseY",
         "D2CheckExpansionGame",
-        "CLIENT_CheckExpansion",
+        "CheckExpansion",
         "GetQuestInfo",
         "GetQuestState",
         "GetBuySellBtnDC6",
@@ -330,9 +330,9 @@
       "namespace": "D2Client::UI::Waypoint",
       "calledFunctions": [
         "InputWaypointTravel",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "UnitGetRoom",
-        "NET_D2GS_CLIENT_Send_INT_INT",
+        "D2GSSendIntInt",
         "SetUIFlag",
         "SMsgBreakHandlerChain"
       ],
@@ -361,9 +361,9 @@
       "namespace": "D2Client::UI::Waypoint",
       "calledFunctions": [
         "SendOpenPacket",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "UnitGetRoom",
-        "NET_D2GS_CLIENT_Send_INT_INT"
+        "D2GSSendIntInt"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -384,8 +384,8 @@
       "calledFunctions": [
         "Init",
         "SetUIFlag",
-        "UI_ResetInputState",
-        "GetPlayerUnit_UI",
+        "UIResetInputState",
+        "GetPlayerUnitUI",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
@@ -423,10 +423,10 @@
         "WaypointIsMouseInMiniPanel",
         "sGetWaypointIndexFromMouse",
         "SMsgBreakHandlerChain",
-        "NET_D2GS_CLIENT_Send_INT_INT",
+        "D2GSSendIntInt",
         "SendClosePacket",
         "SetUIFlag",
-        "SOUND_PlaySound"
+        "SoundPlaySound"
       ],
       "usedTypes": [
         "D2UIMouseMsgStrc",
@@ -454,12 +454,12 @@
       "calledFunctions": [
         "InputWaypointMouseDown",
         "WaypointIsMouseInMiniPanel",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "UnitGetRoom",
-        "NET_D2GS_CLIENT_Send_INT_INT",
+        "D2GSSendIntInt",
         "SetUIFlag",
         "sGetActIndexFromMouse",
-        "SOUND_PlaySound",
+        "SoundPlaySound",
         "sSetWaypointArea",
         "PopulateList",
         "SMsgBreakHandlerChain",

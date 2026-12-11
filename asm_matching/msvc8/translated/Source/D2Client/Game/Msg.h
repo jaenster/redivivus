@@ -165,37 +165,37 @@ namespace D2Client { namespace GAME { namespace Msg {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
-void __stdcall NET_SendPacket0x3f_0x1a();
-int __stdcall RENDERING_GetEngineMode();
+void __stdcall SendPacket0x3f0x1a();
+int __stdcall RenderingGetEngineMode();
 // Client-side sender for opcode 0x67 (game join/create handshake). Fills D2GSPacketClt0x67 with game name, game type (SP/open-bnet/LAN/open), char class (or arena default), language code, arena flags (initialising to ClientUpdate|Expansion if zero), difficulty, and saved character name, then dispatches via SendPacketAfterChecks.
-void __fastcall NET_D2GS_CLIENT_Send_0x67(char * szGameName, uint32_t nArenaFlags);
-void __stdcall NET_D2GS_CLIENT_Send_0x6B();
+void __fastcall SendCreateGame(char * szGameName, uint32_t nArenaFlags);
+void __stdcall SendEnterGameEnvironment();
 // Client-side keep-alive ping sender. Throttled to once per 5 seconds (gdwLastPingSentTick). Computes an anti-cheat/Warden checksum by reading 2 bytes each from two offsets in a named module via ReadProcessMemory; sends packet 0x6D containing the current tick, the computed checksum (obfuscated), and half the game data delay. Updates gnPacketSendCount_0x69 and _gbNetworkPacketSyncFlag after send.
-void __stdcall NET_D2GS_CLIENT_Send_0x6D_PING();
+void __stdcall SendPing();
 // Takes no parameter. Sends one byte, the constant 0x69 (00477eec MOV byte ptr [EBP-1],0x69).
 // The prologue's PUSH ECX only reserves the 4-byte frame slot; ECX is not an argument.
-void __stdcall NET_D2GS_CLIENT_Send_0x69();
-void __fastcall NET_D2GS_CLIENT_Send_0x68(int16_t nGameToken, int32_t nGameHash);
-void __stdcall NET_D2GS_CLIENT_Send_0x6A();
-void __fastcall LOADING_SetProgressRatio(int32_t nProgress, int32_t nTotal);
-int __stdcall LOADING_GetProgressRatio();
-void __fastcall LOADING_AnimateProgressBar(int32_t nCurrentChunk, int32_t nTotalChunks);
-// Sends the player's save file to the game server as a stream of 0x6C (ASCII 'l') packets. Reads the entire save buffer via MSG_ReadSaveFileToBuffer, then sends it in 255-byte chunks followed by a final tail packet. Optionally animates a loading progress bar (bAnimate != 0). Updates gnPacketSendCount_0x69 and the network sync flag after each chunk.
+void __stdcall SendLeaveGame();
+void __fastcall SendGameLogon(int16_t nGameToken, int32_t nGameHash);
+void __stdcall SendUnknown1();
+void __fastcall LoadingSetProgressRatio(int32_t nProgress, int32_t nTotal);
+int __stdcall LoadingGetProgressRatio();
+void __fastcall LoadingAnimateProgressBar(int32_t nCurrentChunk, int32_t nTotalChunks);
+// Sends the player's save file to the game server as a stream of 0x6C (ASCII 'l') packets. Reads the entire save buffer via sReadSaveFileToBuffer, then sends it in 255-byte chunks followed by a final tail packet. Optionally animates a loading progress bar (bAnimate != 0). Updates gnPacketSendCount_0x69 and the network sync flag after each chunk.
 // @sourcefile .\GAME\Msg.cpp
-void __fastcall NET_D2GS_CLIENT_Send_0x6C(int32_t bAnimate);
-void __fastcall NET_D2GS_CLIENT_Send_CMD(uint8_t nOpcode);
-void __fastcall NET_D2GS_CLIENT_Send_SHORT(uint8_t nPacketId, uint16_t nArg1);
-void __fastcall NET_D2GS_CLIENT_Send_SHORT_SHORT(uint8_t nPacketId, int16_t nTargetX, int16_t nTargetY);
-void __fastcall NET_D2GS_CLIENT_Send_SHORT_SHORT_SHORT(uint8_t nPacketId, int16_t nButtonId, int16_t nGoldHi, int16_t nGoldLow);
-void __fastcall NET_D2GS_CLIENT_Send_SHORT_SHORT_SHORT_SHORT(uint8_t nPacketId, int16_t nArg1, int16_t nArg2, int16_t nArg3, int16_t nArg4);
-void __fastcall NET_D2GS_CLIENT_Send_INT(uint8_t nId, int32_t nArg1);
-void __fastcall NET_D2GS_CLIENT_Send_INT_INT(uint8_t nPacketId, int32_t nArg1, int32_t nArg2);
-void __fastcall NET_D2GS_CLIENT_Send_INT_INT_INT(uint8_t nPacketId, int32_t nArg1, int32_t nArg2, int32_t nArg3);
-void __fastcall NET_D2GS_CLIENT_Send_INT_INT_INT_INT(uint8_t nPacketId, int32_t nUnitType, int32_t nUnitGUID, int32_t nTargetX, int32_t nTargetY);
-void __fastcall NET_D2GS_CLIENT_Send_0x5D(int nActionType, uint32_t nPlayerGUID, int32_t bToggle);
-void __fastcall NET_D2GS_CLIENT_Send_0x5E(int nActionType, int32_t nPlayerGUID);
-void __fastcall NET_D2GS_CLIENT_Send_Chat(struct D2ChatPacketBuildStrc * pChatPacket);
-void __fastcall NET_D2GS_CLIENT_Send_0x66(void * pData, uint32_t nLen);
+void __fastcall SendSaveFile(int32_t bAnimate);
+void __fastcall D2GSSendCmd(uint8_t nOpcode);
+void __fastcall D2GSSendShort(uint8_t nPacketId, uint16_t nArg1);
+void __fastcall D2GSSendShortShort(uint8_t nPacketId, int16_t nTargetX, int16_t nTargetY);
+void __fastcall D2GSSendShortShortShort(uint8_t nPacketId, int16_t nButtonId, int16_t nGoldHi, int16_t nGoldLow);
+void __fastcall D2GSSendShortShortShortShort(uint8_t nPacketId, int16_t nArg1, int16_t nArg2, int16_t nArg3, int16_t nArg4);
+void __fastcall D2GSSendInt(uint8_t nId, int32_t nArg1);
+void __fastcall D2GSSendIntInt(uint8_t nPacketId, int32_t nArg1, int32_t nArg2);
+void __fastcall D2GSSendIntIntInt(uint8_t nPacketId, int32_t nArg1, int32_t nArg2, int32_t nArg3);
+void __fastcall D2GSSendIntIntIntInt(uint8_t nPacketId, int32_t nUnitType, int32_t nUnitGUID, int32_t nTargetX, int32_t nTargetY);
+void __fastcall SendPlayerRelation(int nActionType, uint32_t nPlayerGUID, int32_t bToggle);
+void __fastcall SendPartyAction(int nActionType, int32_t nPlayerGUID);
+void __fastcall D2GSSendChat(struct D2ChatPacketBuildStrc * pChatPacket);
+void __fastcall SendWardenResponse(void * pData, uint32_t nLen);
 void __stdcall NET_D2GS_CLIENT_Send_0x66_HaltTail(int nLine);
 #endif // D2_MODULE_D2Client
 // 2 internal functions (defined in .cpp)

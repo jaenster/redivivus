@@ -40,37 +40,37 @@ namespace D2Client::Sound {
 
 // JMP thunk
 // 1.14d mac: 000dca2a
-BOOL __stdcall SOUND_IsDirectSoundAvailable_For3DSoundItem() {
-    return ::D2Client::Sound::SOUND_IsDirectSoundAvailable();
+BOOL __stdcall IsDirectSoundAvailableFor3DSoundItem() {
+    return ::D2Client::Sound::IsDirectSoundAvailable();
 }
 
 // JMP thunk: the 3D sound item's click callback. 0047ce40 is referenced only by the item's entry
 // in the escape menu table.
 void __fastcall SOUND_ToggleSoundMixerBinary_For3DSoundItem(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
-    SOUND_ToggleSoundMixerBinary();
+    ToggleSoundMixerBinary();
 }
 
 // JMP thunk
 // 1.14d mac: 000dca55
-BOOL __stdcall SOUND_IsEaxAvailable_ForEaxItem() {
-    return ::D2Client::Sound::SOUND_IsEaxAvailable();
+BOOL __stdcall IsEaxAvailableForEaxItem() {
+    return ::D2Client::Sound::IsEaxAvailable();
 }
 
 // JMP thunk: the EAX item's click callback. 0047cec0 is referenced only by the item's entry in
 // the escape menu table.
 void __fastcall SOUND_CycleSoundMixerMode_ForEaxItem(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
-    SOUND_CycleSoundMixerMode();
+    CycleSoundMixerMode();
 }
 
-float __stdcall SOUND_CalculateAngle1(float fParam1, float fParam2) {
+float __stdcall CalcAngle1(float fParam1, float fParam2) {
     return fParam1 > fParam2 ? fParam1 : fParam2;
 }
 
-float __stdcall SOUND_CalculateAngle2(float fParam1, float fParam2) {
+float __stdcall CalcAngle2(float fParam1, float fParam2) {
     return fParam1 < fParam2 ? fParam1 : fParam2;
 }
 
-float __stdcall SOUND_CalculatePanning(float fParam1, float fParam2, float fParam3) {
+float __stdcall CalcPanning(float fParam1, float fParam2, float fParam3) {
     float fLow = max(fParam1, fParam2); // steer-ok: windef.h min/max macros
     return min(fLow, fParam3); // steer-ok: windef.h min/max macros
 }
@@ -82,11 +82,11 @@ void __stdcall SoundChaosDebug() {
       return;
     }
 
-    SOUND_DebugPrintChannels();
+    DebugPrintChannels();
 }
 
 // 1.14d mac: 00094630
-int32_t __fastcall SOUND_ToggleSoundMixerBinary() {
+int32_t __fastcall ToggleSoundMixerBinary() {
     if (!GAME::Sound::pAudioMixerInterface || lpAddend_007c8a74) {
       return 0;
     }
@@ -100,9 +100,9 @@ int32_t __fastcall SOUND_ToggleSoundMixerBinary() {
       nNewMixer = 0;
     }
     D2Sound::Src::D2SoundSmp::FreeSoundBuffer(0xb4);
-    BOOL bResult = GAME::Sound::SOUND_SetSoundMixer(nNewMixer);
+    BOOL bResult = GAME::Sound::SetSoundMixer(nNewMixer);
     if (!bResult) {
-      GAME::Sound::SOUND_SetSoundMixer(nMixer);
+      GAME::Sound::SetSoundMixer(nMixer);
     }
 
     D2Sound::Src::D2SoundSmp::SetGlobalVolume(0xff);
@@ -111,7 +111,7 @@ int32_t __fastcall SOUND_ToggleSoundMixerBinary() {
 }
 
 // 1.14d mac: 000946b8
-int32_t __fastcall SOUND_CycleSoundMixerMode() {
+int32_t __fastcall CycleSoundMixerMode() {
     if (!GAME::Sound::pAudioMixerInterface || lpAddend_007c8a74) {
       return 0;
     }
@@ -125,9 +125,9 @@ int32_t __fastcall SOUND_CycleSoundMixerMode() {
       nNewMixer = 2;
     }
     D2Sound::Src::D2SoundSmp::FreeSoundBuffer(0xb4);
-    BOOL bResult = GAME::Sound::SOUND_SetSoundMixer(nNewMixer);
+    BOOL bResult = GAME::Sound::SetSoundMixer(nNewMixer);
     if (!bResult) {
-      GAME::Sound::SOUND_SetSoundMixer(nMixer);
+      GAME::Sound::SetSoundMixer(nMixer);
     }
 
     D2Sound::Src::D2SoundSmp::SetGlobalVolume(0xff);
@@ -136,7 +136,7 @@ int32_t __fastcall SOUND_CycleSoundMixerMode() {
 }
 
 // 1.14d mac: 00097898
-int32_t __fastcall SOUND_PlayFootstepSound(uint32_t nFrame, uint32_t nFootstepFrame, int nModulus) {
+int32_t __fastcall PlayFootstepSound(uint32_t nFrame, uint32_t nFootstepFrame, int nModulus) {
     uint32_t nMod1;
     uint32_t nMod2 = nModulus - 1;
     if (!(nModulus & nMod2)) {
@@ -156,70 +156,70 @@ int32_t __fastcall SOUND_PlayFootstepSound(uint32_t nFrame, uint32_t nFootstepFr
     return min(min(nForwardDist, nBackDist), nWrapDist);
 }
 
-int Unreferenced_004e41e0() {
+int Unknown1() {
     int32_t iVar1 = D2Common::Environment::DrlgEnvGetCycleIndexFromAct(GAME::Game::sgpDrlgAct);
     return (uint32_t)(iVar1 < 1 || iVar1 > 3);
 }
 
 // 1.14d mac: 00094c52
-float __stdcall Unreferenced_004e4200() {
-    uint32_t uVar1 = Draw::Weather::WEATHER_CanHaveRain();
+float __stdcall GetRainIntensity() {
+    uint32_t uVar1 = Draw::Weather::CanHaveRain();
     if (!uVar1) {
       return 0.0;
     }
 
-    float fVar2 = Draw::Weather::WEATHER_FloatPassthrough();
+    float fVar2 = Draw::Weather::FloatPassthrough();
     return fVar2;
 }
 
-void __stdcall Unreferenced_004e4220() {
+void __stdcall ClearSoundReferenceCounts() {
     eD2Sounds eSound = SOUND_ALKOR_ACT3_Q5_EARLY_VA;
     do {
-      SoundHdr::SOUNDHDR_ClearReferenceCounts(eSound);
+      SoundHdr::ClearReferenceCounts(eSound);
       eSound += SOUND_CURSOR_BUTTON_CLICK;
     } while ((int)eSound < 0xb3d);
 }
 
 // 1.14d mac: 00094c78
-static void SOUND_SetVolumeForChannel(int32_t nChannelIndex) {
+static void sSetVolumeForChannel(int32_t nChannelIndex) {
     int nSoundHdrOffset = nChannelIndex * 4 + 0xa9c;
     int nCount = 3;
     do {
-      SoundHdr::SOUNDHDR_AdjustReferenceCount(nSoundHdrOffset, 1);
-      SoundHdr::SOUNDHDR_AdjustReferenceCount(nSoundHdrOffset + 0x18, 1);
+      SoundHdr::AdjustReferenceCount(nSoundHdrOffset, 1);
+      SoundHdr::AdjustReferenceCount(nSoundHdrOffset + 0x18, 1);
       nSoundHdrOffset += 0x30;
       nCount--;
     } while (nCount);
 }
 
-void __stdcall SOUND_TogglePauseAll() {
+void __stdcall TogglePauseAll() {
     int32_t_007c8c7c = 0;
     int32_t_007c8c90 = 0;
     UINT_007c8c94 = 0;
     int32_t_007c8c98 = 0;
     if (gnActiveSoundChannelCount) {
-      SOUND_StopById(gnActiveSoundChannelCount);
+      StopById(gnActiveSoundChannelCount);
       gnActiveSoundChannelCount = 0;
     }
 
     gnSoundChannelIndex = 0;
     if (pAudioDeviceContext) {
-      SOUND_StopById(pAudioDeviceContext);
+      StopById(pAudioDeviceContext);
       pAudioDeviceContext = 0;
     }
 
     gnSoundChannelPlaybackState = 0;
 }
 
-// @wasnamed SOUND_UpdateAllChannels - one name on two different functions.
+// @wasnamed UpdateAllChannels - one name on two different functions.
 // @evidence Calls GetSoundEnvironLine, Day_/Night_Ambience and _Event,
-// WEATHER_CanHaveRain, SOUND_SetEaxEnvironment, Material_1/2. It touches no channel list at all.
-void __fastcall SOUND_UpdateEnvironmentAmbience(int32_t nTick) {
-    if (!GAME::Sound::SOUND_IsInitialized()) {
+// CanHaveRain, SetEaxEnvironment, Material_1/2. It touches no channel list at all.
+void __fastcall UpdateEnvironmentAmbience(int32_t nTick) {
+    if (!GAME::Sound::IsInitialized()) {
       return;
     }
 
-    eD2LevelId eLevelId = SoundHdr::SOUND_GetCurrentLevelId();
+    eD2LevelId eLevelId = SoundHdr::GetCurrentLevelId();
     if (eLevelId == LEVEL_None) {
       return;
     }
@@ -251,9 +251,9 @@ void __fastcall SOUND_UpdateEnvironmentAmbience(int32_t nTick) {
       }
     }
 
-    uint32_t nRainState = Draw::Weather::WEATHER_CanHaveRain() ? 0x40 : 0;
-    if ((Draw::Weather::WEATHER_CanHaveRain() ? Draw::Weather::WEATHER_FloatPassthrough() : 0.0f) != 0.0f) {
-      float fRain = !Draw::Weather::WEATHER_CanHaveRain() ? 0.0f : Draw::Weather::WEATHER_FloatPassthrough();
+    uint32_t nRainState = Draw::Weather::CanHaveRain() ? 0x40 : 0;
+    if ((Draw::Weather::CanHaveRain() ? Draw::Weather::FloatPassthrough() : 0.0f) != 0.0f) {
+      float fRain = !Draw::Weather::CanHaveRain() ? 0.0f : Draw::Weather::FloatPassthrough();
       nRainVolume = (int)(fRain * 255.0);
     }
 
@@ -267,18 +267,18 @@ void __fastcall SOUND_UpdateEnvironmentAmbience(int32_t nTick) {
       }
 
       if (bCrossFade) {
-        SOUND_StopChannelGracefully(gnActiveSoundChannelCount, 0, 0, 0xfa);
+        StopChannelGracefully(gnActiveSoundChannelCount, 0, 0, 0xfa);
       } else {
-        SOUND_SetLeftVolume(eAmbience, nRainState);
-        SOUND_SetRightVolume(nEventSoundId, 0);
+        SetLeftVolume(eAmbience, nRainState);
+        SetRightVolume(nEventSoundId, 0);
       }
 
       if (eAmbience != gnSoundChannelIndex) {
         if (eAmbience) {
-          gnActiveSoundChannelCount = SOUND_PlaySound(eAmbience, nullptr, 0, 0, 0);
+          gnActiveSoundChannelCount = SoundPlaySound(eAmbience, nullptr, 0, 0, 0);
           if (bCrossFade) {
-            SOUND_SetChannelPriority(gnActiveSoundChannelCount, 0);
-            SOUND_StopChannelGracefully(gnActiveSoundChannelCount, 0xff, 0, 0xfa);
+            SetChannelPriority(gnActiveSoundChannelCount, 0);
+            StopChannelGracefully(gnActiveSoundChannelCount, 0xff, 0, 0xfa);
           }
           gnSoundChannelIndex = eAmbience;
         } else {
@@ -290,14 +290,14 @@ void __fastcall SOUND_UpdateEnvironmentAmbience(int32_t nTick) {
 
     if (nRainState) {
       if (nRainVolume && !pAudioDeviceContext) {
-        pAudioDeviceContext = SOUND_PlaySound(gnSoundChannelPlaybackState, nullptr, 0, 0, 0);
+        pAudioDeviceContext = SoundPlaySound(gnSoundChannelPlaybackState, nullptr, 0, 0, 0);
         if (pAudioDeviceContext) {
-          SOUND_SetChannelPriority(pAudioDeviceContext, nRainVolume);
+          SetChannelPriority(pAudioDeviceContext, nRainVolume);
         }
       }
 
       if (pAudioDeviceContext) {
-        int nCurrentVolume = Sound::SOUND_SetMasterVolume(pAudioDeviceContext);
+        int nCurrentVolume = Sound::SetMasterVolume(pAudioDeviceContext);
         int nNextVolume;
         if (nRainVolume > nCurrentVolume) {
           nNextVolume = nRainVolume < nCurrentVolume + 6 ? nRainVolume : nCurrentVolume + 6;
@@ -306,21 +306,21 @@ void __fastcall SOUND_UpdateEnvironmentAmbience(int32_t nTick) {
         }
 
         if (nNextVolume) {
-          SOUND_SetChannelPriority(pAudioDeviceContext, nNextVolume);
+          SetChannelPriority(pAudioDeviceContext, nNextVolume);
         } else {
-          SOUND_StopById(pAudioDeviceContext);
+          StopById(pAudioDeviceContext);
           pAudioDeviceContext = 0;
         }
       }
 
       gnSoundChannelPlaybackState = nRainState;
     } else {
-      SOUND_StopById(pAudioDeviceContext);
+      StopById(pAudioDeviceContext);
       pAudioDeviceContext = 0;
       gnSoundChannelPlaybackState = 0;
     }
 
-    GAME::Sound::SOUND_SetEaxEnvironment(nSoundEnvIndex);
+    GAME::Sound::SetEaxEnvironment(nSoundEnvIndex);
     if (nEventSoundId) {
       if (nEventSoundId != int32_t_007c8c90) {
         UINT_007c8c94 = _Utils::RollRandomNumberTimesTwo((uint32_t)pSoundEnvLine->Event_Delay / 3) + pSoundEnvLine->Event_Delay;
@@ -329,12 +329,12 @@ void __fastcall SOUND_UpdateEnvironmentAmbience(int32_t nTick) {
       }
 
       if ((uint32_t)(nTick - int32_t_007c8c98) >= UINT_007c8c94) {
-        int nSoundHandle = SOUND_PlaySound(int32_t_007c8c90, nullptr, 0, 0, 0);
+        int nSoundHandle = SoundPlaySound(int32_t_007c8c90, nullptr, 0, 0, 0);
         if (nSoundHandle) {
           int nSign = _Utils::RollRandomNumerUpToArgument(2) ? 1 : -1;
           int nPanX = _Utils::RollRandomNumber(0x1c2, 0x2ee) * nSign;
           int nPanY = _Utils::RollRandomNumberTimesTwo(100);
-          SOUND_PlayEnvironmentSound(nSoundHandle, nPanX, nPanY, 0);
+          PlayEnvironmentSound(nSoundHandle, nPanX, nPanY, 0);
           int32_t_007c8c98 = nTick;
           UINT_007c8c94 = _Utils::RollRandomNumberTimesTwo((uint32_t)pSoundEnvLine->Event_Delay / 3) + pSoundEnvLine->Event_Delay;
         }
@@ -345,15 +345,15 @@ void __fastcall SOUND_UpdateEnvironmentAmbience(int32_t nTick) {
       int nMaterial1 = pSoundEnvLine->Material_1;
       int nMaterial2 = pSoundEnvLine->Material_2;
       for (int nSound = SOUND_ALKOR_ACT3_Q5_EARLY_VA; nSound < 0xb3d; nSound += 4) {
-        SoundHdr::SOUNDHDR_ClearReferenceCounts(nSound);
+        SoundHdr::ClearReferenceCounts(nSound);
       }
 
       if (nMaterial1) {
-        SOUND_SetVolumeForChannel(nMaterial1);
+        sSetVolumeForChannel(nMaterial1);
       }
 
       if (nMaterial2) {
-        SOUND_SetVolumeForChannel(nMaterial2);
+        sSetVolumeForChannel(nMaterial2);
       }
 
       int32_t_007c8c7c = eLevelId;

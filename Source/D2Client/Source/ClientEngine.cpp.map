@@ -4,7 +4,7 @@
   "file": "Source/D2Client/Source/ClientEngine.cpp",
   "functions": [
     {
-      "name": "CLIENT_QuestEvent_CairnStonesPortal",
+      "name": "QuestEventCairnStonesPortal",
       "address": "0046aee0",
       "lines": [
         {
@@ -14,8 +14,8 @@
       ],
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
-        "CLIENT_QuestEvent_CairnStonesPortal",
-        "GetPlayerUnit_Net",
+        "QuestEventCairnStonesPortal",
+        "UnitGetControlUnit",
         "UnitGetRoom",
         "FindUnitInNeighboredRooms",
         "GetXPosFromDynamicPathUnit",
@@ -40,11 +40,11 @@
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
         "DenOfEvilSpecific",
-        "GetPlayerUnit_Net",
+        "UnitGetControlUnit",
         "memset",
         "DrlgRoomGetRoomCoordinates",
         "CheckCollisionBlockPlayerMissile",
-        "MakeMissile"
+        "CreateMissile"
       ],
       "usedTypes": [
         "D2DrlgRoomCoordsStrc",
@@ -65,7 +65,7 @@
       ]
     },
     {
-      "name": "CLIENT_QuestEvent_DenOfEvilLightReset",
+      "name": "QuestEventDenOfEvilLightReset",
       "address": "0046b0c0",
       "lines": [
         {
@@ -75,12 +75,12 @@
       ],
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
-        "CLIENT_QuestEvent_DenOfEvilLightReset"
+        "QuestEventDenOfEvilLightReset"
       ],
       "dh": "593d9e45"
     },
     {
-      "name": "ClientLight_ApplyDenOfEvilLighting",
+      "name": "ApplyDenOfEvilLighting",
       "address": "0046b0d0",
       "lines": [
         {
@@ -90,7 +90,7 @@
       ],
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
-        "ClientLight_ApplyDenOfEvilLighting",
+        "ApplyDenOfEvilLighting",
         "DrlgRoomGetRoomFromAct",
         "DrlgRoomGetLevelIdFromRoom",
         "DenOfEvilSpecific"
@@ -102,7 +102,7 @@
       "dh": "3808f30c"
     },
     {
-      "name": "CLIENT_QuestEvent_PlaceHoradricStaff",
+      "name": "QuestEventPlaceHoradricStaff",
       "address": "0046b100",
       "lines": [
         {
@@ -112,20 +112,20 @@
       ],
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
-        "CLIENT_QuestEvent_PlaceHoradricStaff",
-        "GetPlayerUnit_Net",
+        "QuestEventPlaceHoradricStaff",
+        "UnitGetControlUnit",
         "UnitGetRoom",
         "FindUnitInNeighboredRooms",
-        "WALL2_ScheduleSoundSequence",
+        "ScheduleSoundSequence",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
         "CastAttack",
         "SetPosVectorShifted",
         "SetOffsetVector",
-        "PARTICLE_SetBoundsOffset",
-        "PARTICLE_SetReverseDirection",
-        "GFX_AddOverlayToUnit",
-        "GFX_PrecacheMonsterAllModes"
+        "SetBoundsOffset",
+        "SetReverseDirection",
+        "AddOverlayToUnit",
+        "PrecacheMonsterAllModes"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -135,7 +135,7 @@
       "dh": "05d0b62e"
     },
     {
-      "name": "CLIENT_QuestEvent_RestoreTaintedSun",
+      "name": "QuestEventRestoreTaintedSun",
       "address": "0046b1e0",
       "lines": [
         {
@@ -145,8 +145,8 @@
       ],
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
-        "CLIENT_QuestEvent_RestoreTaintedSun",
-        "GetPlayerUnit_UI",
+        "QuestEventRestoreTaintedSun",
+        "GetPlayerUnitUI",
         "UnitGetRoom",
         "FindUnitInNeighboredRooms",
         "GetYPos",
@@ -162,7 +162,7 @@
       "dh": "402c0db7"
     },
     {
-      "name": "CLIENT_QuestEvent_DiabloSpawnInChaosSanctuary",
+      "name": "QuestEventDiabloSpawnInChaosSanctuary",
       "address": "0046b290",
       "lines": [
         {
@@ -172,14 +172,14 @@
       ],
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
-        "CLIENT_QuestEvent_DiabloSpawnInChaosSanctuary",
-        "GetPlayerUnit_UI",
+        "QuestEventDiabloSpawnInChaosSanctuary",
+        "GetPlayerUnitUI",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
         "CastAttack",
-        "GFX_PrecacheMonsterAllModes"
+        "PrecacheMonsterAllModes"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -190,7 +190,7 @@
       "dh": "beb7a601"
     },
     {
-      "name": "CLIENT_QuestEvent_HoradricForge",
+      "name": "QuestEventHoradricForge",
       "address": "0046b300",
       "lines": [
         {
@@ -200,12 +200,12 @@
       ],
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
-        "CLIENT_QuestEvent_HoradricForge",
-        "GetPlayerUnit_Net",
+        "QuestEventHoradricForge",
+        "UnitGetControlUnit",
         "UnitGetRoom",
         "FindUnitInNeighboredRooms",
-        "WALL2_ScheduleSoundSequence",
-        "SOUND_PlaySound",
+        "ScheduleSoundSequence",
+        "SoundPlaySound",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
         "CastAttack",
@@ -220,7 +220,7 @@
       "dh": "8f635dfa"
     },
     {
-      "name": "CLIENT_QuestEvent_StartGameEndCountdown",
+      "name": "QuestEventStartGameEndCountdown",
       "address": "0046b3a0",
       "lines": [
         {
@@ -230,7 +230,7 @@
       ],
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
-        "CLIENT_QuestEvent_StartGameEndCountdown",
+        "QuestEventStartGameEndCountdown",
         "LogMgrGetHighResolutionTime"
       ],
       "usedTypes": [
@@ -239,7 +239,7 @@
       "dh": "46839382"
     },
     {
-      "name": "CLIENT_SpawnOverseerControlMissile",
+      "name": "SpawnOverseerControlMissile",
       "address": "0046b3c0",
       "lines": [
         {
@@ -249,7 +249,7 @@
       ],
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
-        "CLIENT_SpawnOverseerControlMissile",
+        "SpawnOverseerControlMissile",
         "GetYPos",
         "GetXPos",
         "CastAttack",
@@ -269,7 +269,7 @@
       ]
     },
     {
-      "name": "CLIENT_QuestEvent_FreeAnyaFromIce",
+      "name": "QuestEventFreeAnyaFromIce",
       "address": "0046b440",
       "lines": [
         {
@@ -279,8 +279,8 @@
       ],
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
-        "CLIENT_QuestEvent_FreeAnyaFromIce",
-        "GetPlayerUnit_Net",
+        "QuestEventFreeAnyaFromIce",
+        "UnitGetControlUnit",
         "UnitGetRoom",
         "FindUnitInNeighboredRooms",
         "GetYPosFromDynamicPathUnit",
@@ -297,7 +297,7 @@
       "dh": "dbad215c"
     },
     {
-      "name": "CLIENT_QuestEvent_NihlathakTransformation",
+      "name": "QuestEventNihlathakTransformation",
       "address": "0046b4a0",
       "lines": [
         {
@@ -307,8 +307,8 @@
       ],
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
-        "CLIENT_QuestEvent_NihlathakTransformation",
-        "GetPlayerUnit_UI",
+        "QuestEventNihlathakTransformation",
+        "GetPlayerUnitUI",
         "UnitGetRoom",
         "FindUnitInNeighboredRooms",
         "GetXPosFromDynamicPathUnit",
@@ -323,7 +323,7 @@
       "dh": "eb4bb039"
     },
     {
-      "name": "CLIENT_QuestEvent_WorldstoneShake",
+      "name": "QuestEventWorldstoneShake",
       "address": "0046b520",
       "lines": [
         {
@@ -333,12 +333,12 @@
       ],
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
-        "CLIENT_QuestEvent_WorldstoneShake"
+        "QuestEventWorldstoneShake"
       ],
       "dh": "03c0cd0e"
     },
     {
-      "name": "CLIENT_SpawnAncientDeathMissile",
+      "name": "SpawnAncientDeathMissile",
       "address": "0046b530",
       "lines": [
         {
@@ -348,13 +348,13 @@
       ],
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
-        "CLIENT_SpawnAncientDeathMissile",
+        "SpawnAncientDeathMissile",
         "UnitGetRoom",
         "FindUnitInNeighboredRooms",
         "memset",
         "GetXPos",
         "GetYPos",
-        "MakeMissile",
+        "CreateMissile",
         "SetTargetX"
       ],
       "usedTypes": [
@@ -373,7 +373,7 @@
       ]
     },
     {
-      "name": "HandleIncoming0x89",
+      "name": "DispatchQuestEvent",
       "address": "0046b630",
       "lines": [
         {
@@ -383,7 +383,7 @@
       ],
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
-        "HandleIncoming0x89",
+        "DispatchQuestEvent",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -400,7 +400,7 @@
       ]
     },
     {
-      "name": "CLIENT_BossDeath_BloodRaven",
+      "name": "BossDeathBloodRaven",
       "address": "0046b680",
       "lines": [
         {
@@ -410,9 +410,9 @@
       ],
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
-        "CLIENT_BossDeath_BloodRaven",
+        "BossDeathBloodRaven",
         "memset",
-        "MakeMissile",
+        "CreateMissile",
         "SetTargetX"
       ],
       "usedTypes": [
@@ -428,7 +428,7 @@
       ]
     },
     {
-      "name": "CLIENT_SpawnTowerMistEffect",
+      "name": "SpawnTowerMistEffect",
       "address": "0046b710",
       "lines": [
         {
@@ -438,13 +438,13 @@
       ],
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
-        "CLIENT_SpawnTowerMistEffect",
+        "SpawnTowerMistEffect",
         "UnitGetRoom",
         "FindUnitInNeighboredRooms",
         "GetXPos",
         "GetYPos",
         "memset",
-        "MakeMissile",
+        "CreateMissile",
         "CastAttack",
         "SetTargetY"
       ],
@@ -464,7 +464,7 @@
       ]
     },
     {
-      "name": "CLIENT_SpawnOrbMistEffect",
+      "name": "SpawnOrbMistEffect",
       "address": "0046b850",
       "lines": [
         {
@@ -474,14 +474,14 @@
       ],
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
-        "CLIENT_SpawnOrbMistEffect",
+        "SpawnOrbMistEffect",
         "UnitGetRoom",
         "FindUnitInNeighboredRooms",
         "GetXPos",
         "GetYPos",
-        "WALL2_ScheduleSoundSequence",
+        "ScheduleSoundSequence",
         "memset",
-        "MakeMissile",
+        "CreateMissile",
         "SetTargetX"
       ],
       "usedTypes": [
@@ -500,7 +500,7 @@
       ]
     },
     {
-      "name": "CLIENT_BossDeath_Mephisto",
+      "name": "BossDeathMephisto",
       "address": "0046b9a0",
       "lines": [
         {
@@ -510,9 +510,9 @@
       ],
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
-        "CLIENT_BossDeath_Mephisto",
+        "BossDeathMephisto",
         "memset",
-        "MakeMissile",
+        "CreateMissile",
         "SetTargetX",
         "SetTargetY"
       ],
@@ -529,7 +529,7 @@
       ]
     },
     {
-      "name": "CLIENT_BossDeath_Andariel",
+      "name": "BossDeathAndariel",
       "address": "0046ba50",
       "lines": [
         {
@@ -539,9 +539,9 @@
       ],
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
-        "CLIENT_BossDeath_Andariel",
+        "BossDeathAndariel",
         "memset",
-        "MakeMissile"
+        "CreateMissile"
       ],
       "usedTypes": [
         "D2SkillArgStrc",
@@ -556,7 +556,7 @@
       ]
     },
     {
-      "name": "CLIENT_BossDeath_Radament",
+      "name": "BossDeathRadament",
       "address": "0046ba90",
       "lines": [
         {
@@ -566,8 +566,8 @@
       ],
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
-        "CLIENT_BossDeath_Radament",
-        "GetPlayerUnit_Net",
+        "BossDeathRadament",
+        "UnitGetControlUnit",
         "GetYPos",
         "GetXPos",
         "CastAttack"
@@ -586,7 +586,7 @@
       ]
     },
     {
-      "name": "CLIENT_BossDeath_SandMaggotQueen",
+      "name": "BossDeathSandMaggotQueen",
       "address": "0046bb10",
       "lines": [
         {
@@ -596,8 +596,8 @@
       ],
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
-        "CLIENT_BossDeath_SandMaggotQueen",
-        "GetPlayerUnit_Net",
+        "BossDeathSandMaggotQueen",
+        "UnitGetControlUnit",
         "GetYPos",
         "GetXPos",
         "CastAttack"
@@ -616,7 +616,7 @@
       ]
     },
     {
-      "name": "CLIENT_BossDeath_Duriel",
+      "name": "BossDeathDuriel",
       "address": "0046bb90",
       "lines": [
         {
@@ -626,8 +626,8 @@
       ],
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
-        "CLIENT_BossDeath_Duriel",
-        "GetPlayerUnit_Net",
+        "BossDeathDuriel",
+        "UnitGetControlUnit",
         "GetYPos",
         "GetXPos",
         "CastAttack"
@@ -646,7 +646,7 @@
       ]
     },
     {
-      "name": "CLIENT_BossDeath_Izual",
+      "name": "BossDeathIzual",
       "address": "0046bc10",
       "lines": [
         {
@@ -656,10 +656,10 @@
       ],
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
-        "CLIENT_BossDeath_Izual",
-        "WALL2_ScheduleSoundSequence",
+        "BossDeathIzual",
+        "ScheduleSoundSequence",
         "memset",
-        "MakeMissile"
+        "CreateMissile"
       ],
       "usedTypes": [
         "D2SkillArgStrc",
@@ -674,7 +674,7 @@
       ]
     },
     {
-      "name": "CLIENT_StoreUnitGuidForQuestTracking",
+      "name": "StoreUnitGuidForQuestTracking",
       "address": "0046bc70",
       "lines": [
         {
@@ -684,7 +684,7 @@
       ],
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
-        "CLIENT_StoreUnitGuidForQuestTracking"
+        "StoreUnitGuidForQuestTracking"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -698,7 +698,7 @@
       ]
     },
     {
-      "name": "CLIENT_BossDeath_Baal",
+      "name": "BossDeathBaal",
       "address": "0046bc90",
       "lines": [
         {
@@ -708,8 +708,8 @@
       ],
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
-        "CLIENT_BossDeath_Baal",
-        "GetPlayerUnit_Net",
+        "BossDeathBaal",
+        "UnitGetControlUnit",
         "UnitGetRoom",
         "FindUnitInNeighboredRooms",
         "GetYPos",
@@ -739,7 +739,7 @@
       ]
     },
     {
-      "name": "CLIENT_GetDenOfEvilLightIntensity",
+      "name": "GetDenOfEvilLightIntensity",
       "address": "0046bd50",
       "lines": [
         {
@@ -749,7 +749,7 @@
       ],
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
-        "CLIENT_GetDenOfEvilLightIntensity",
+        "GetDenOfEvilLightIntensity",
         "GetQuestAvailabilityByIndex",
         "MathSinTableF32GetOffset"
       ],
@@ -774,7 +774,7 @@
       ]
     },
     {
-      "name": "ROOM_GetLevelLightColor",
+      "name": "RoomGetLevelLightColor",
       "address": "0046bdd0",
       "lines": [
         {
@@ -784,9 +784,9 @@
       ],
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
-        "ROOM_GetLevelLightColor",
+        "RoomGetLevelLightColor",
         "DrlgRoomGetLevelIdFromRoom",
-        "CLIENT_GetDenOfEvilLightIntensity"
+        "GetDenOfEvilLightIntensity"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -844,7 +844,7 @@
       ]
     },
     {
-      "name": "ClientLight_UpdateLightTimers",
+      "name": "UpdateLightTimers",
       "address": "0046beb0",
       "lines": [
         {
@@ -854,14 +854,14 @@
       ],
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
-        "ClientLight_UpdateLightTimers",
-        "ClientLight_UpdateRoomLightPulse",
-        "ClientLight_ApplyDenOfEvilLighting"
+        "UpdateLightTimers",
+        "UpdateRoomLightPulse",
+        "ApplyDenOfEvilLighting"
       ],
       "dh": "0896a175"
     },
     {
-      "name": "CLIENT_CheckWorldstoneShake",
+      "name": "CheckWorldstoneShake",
       "address": "0046bf30",
       "lines": [
         {
@@ -871,10 +871,10 @@
       ],
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
-        "CLIENT_CheckWorldstoneShake",
+        "CheckWorldstoneShake",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetPlayerUnit_Net",
-        "MakeMissileAtSkillTarget"
+        "UnitGetControlUnit",
+        "CreateMissileAtSkillTarget"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -890,7 +890,7 @@
       ]
     },
     {
-      "name": "CLIENT_InitializeQuestStateGlobals",
+      "name": "InitQuestStateGlobals",
       "address": "0046bf90",
       "lines": [
         {
@@ -900,13 +900,13 @@
       ],
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
-        "CLIENT_InitializeQuestStateGlobals",
+        "InitQuestStateGlobals",
         "memset"
       ],
       "dh": "725b308f"
     },
     {
-      "name": "CLIENT_SetQuestGameEndTimer",
+      "name": "SetQuestGameEndTimer",
       "address": "0046bfd0",
       "lines": [
         {
@@ -916,7 +916,7 @@
       ],
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
-        "CLIENT_SetQuestGameEndTimer",
+        "SetQuestGameEndTimer",
         "LogMgrGetHighResolutionTime"
       ],
       "usedTypes": [
@@ -932,7 +932,7 @@
       ]
     },
     {
-      "name": "CLIENT_SpawnWorldstoneShakeParticle",
+      "name": "SpawnWorldstoneShakeParticle",
       "address": "0046bff0",
       "lines": [
         {
@@ -942,17 +942,17 @@
       ],
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
-        "CLIENT_SpawnWorldstoneShakeParticle",
+        "SpawnWorldstoneShakeParticle",
         "UnitGetRoom",
         "FindUnitInNeighboredRooms",
         "AllocParticle",
         "SetPosVectorShifted",
         "SetOffsetVector",
-        "PARTICLE_SetBoundsOffset",
-        "PARTICLE_SetReverseDirection",
+        "SetBoundsOffset",
+        "SetReverseDirection",
         "SetTargetY",
         "GetCurrentRoom",
-        "CLIENT_CheckWorldstoneShake"
+        "CheckWorldstoneShake"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -969,7 +969,7 @@
       ]
     },
     {
-      "name": "DRAW_Overlay_SecondsLeftToGame",
+      "name": "DrawOverlaySecondsLeftToGame",
       "address": "0046c060",
       "lines": [
         {
@@ -979,9 +979,9 @@
       ],
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
-        "DRAW_Overlay_SecondsLeftToGame",
+        "DrawOverlaySecondsLeftToGame",
         "LogMgrGetHighResolutionTime",
-        "UNITS_FindClientSideUnit",
+        "UnitGetFromId",
         "GetLocaleString",
         "sprintf",
         "SetAndReturnLastFont",
@@ -996,16 +996,16 @@
       "dh": "9ca60b9a"
     },
     {
-      "name": "thunk_DRAW_Overlay_SecondsLeftToGame",
+      "name": "DrawOverlaySecondsLeftToGameThunk",
       "address": "0046c130",
       "lines": [],
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
-        "DRAW_Overlay_SecondsLeftToGame"
+        "DrawOverlaySecondsLeftToGame"
       ]
     },
     {
-      "name": "ROOM_FindSpawnPositionForMonster",
+      "name": "sRoomFindSpawnPositionForMonster",
       "address": "0046c1a0",
       "lines": [
         {
@@ -1015,7 +1015,7 @@
       ],
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
-        "ROOM_FindSpawnPositionForMonster",
+        "sRoomFindSpawnPositionForMonster",
         "DrlgRoomGetRoomCoordinates",
         "CheckCollisionBlockAllWidth",
         "CreateMissileOrMonster"
@@ -1046,7 +1046,7 @@
       ]
     },
     {
-      "name": "CLIENT_SpawnMonstersAroundUnit",
+      "name": "SpawnMonstersAroundUnit",
       "address": "0046c320",
       "lines": [
         {
@@ -1056,7 +1056,7 @@
       ],
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
-        "CLIENT_SpawnMonstersAroundUnit",
+        "SpawnMonstersAroundUnit",
         "UnitGetRoom",
         "GetCoords",
         "DungeonFindRoomGame",
@@ -1089,7 +1089,7 @@
       ]
     },
     {
-      "name": "DRLGROOM_SpawnRandomMonsters",
+      "name": "DrlgRoomSpawnRandomMonsters",
       "address": "0046c460",
       "lines": [
         {
@@ -1099,11 +1099,11 @@
       ],
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
-        "DRLGROOM_SpawnRandomMonsters",
+        "DrlgRoomSpawnRandomMonsters",
         "DrlgRoomGetLevelIdFromRoom",
         "LevelsGetLine",
         "RandomRandomNumberSelector",
-        "ROOM_FindSpawnPositionForMonster"
+        "sRoomFindSpawnPositionForMonster"
       ],
       "usedTypes": [
         "D2LevelsTxt",
@@ -1122,7 +1122,7 @@
       ]
     },
     {
-      "name": "CLIENT_ForEachUnitInAdjacentRooms",
+      "name": "ForEachUnitInAdjacentRooms",
       "address": "0046c570",
       "lines": [
         {
@@ -1132,7 +1132,7 @@
       ],
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
-        "CLIENT_ForEachUnitInAdjacentRooms",
+        "ForEachUnitInAdjacentRooms",
         "UnitGetRoom",
         "DrlgRoomGetAdjacentRoomsList"
       ],
@@ -1166,7 +1166,7 @@
       ]
     },
     {
-      "name": "CLIENT_FindClosestDeadUnitCallback",
+      "name": "FindClosestDeadUnitCallback",
       "address": "0046c600",
       "lines": [
         {
@@ -1176,7 +1176,7 @@
       ],
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
-        "CLIENT_FindClosestDeadUnitCallback",
+        "FindClosestDeadUnitCallback",
         "IsActive",
         "GetCollisionDistance"
       ],
@@ -1206,7 +1206,7 @@
       ]
     },
     {
-      "name": "CLIENT_FindNearbyCorpseCallback",
+      "name": "FindNearbyCorpseCallback",
       "address": "0046c660",
       "lines": [
         {
@@ -1216,9 +1216,9 @@
       ],
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
-        "CLIENT_FindNearbyCorpseCallback",
+        "FindNearbyCorpseCallback",
         "GetCollisionDistance",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "UnitGetModuloFromSeed"
       ],
       "usedTypes": [
@@ -1250,7 +1250,7 @@
       ]
     },
     {
-      "name": "CLIENT_RegisterActiveUnitInSlot",
+      "name": "RegisterActiveUnitInSlot",
       "address": "0046c6e0",
       "lines": [
         {
@@ -1260,7 +1260,7 @@
       ],
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
-        "CLIENT_RegisterActiveUnitInSlot"
+        "RegisterActiveUnitInSlot"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1275,7 +1275,7 @@
       ]
     },
     {
-      "name": "CLIENT_UnregisterActiveUnitFromSlot",
+      "name": "UnregisterActiveUnitFromSlot",
       "address": "0046c700",
       "lines": [
         {
@@ -1285,7 +1285,7 @@
       ],
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
-        "CLIENT_UnregisterActiveUnitFromSlot"
+        "UnregisterActiveUnitFromSlot"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1300,7 +1300,7 @@
       ]
     },
     {
-      "name": "CLIENT_FindClosestTrackedUnit",
+      "name": "sFindClosestTrackedUnit",
       "address": "0046c720",
       "lines": [
         {
@@ -1310,7 +1310,7 @@
       ],
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
-        "CLIENT_FindClosestTrackedUnit",
+        "sFindClosestTrackedUnit",
         "GetCollisionDistance"
       ],
       "usedTypes": [
@@ -1331,7 +1331,7 @@
       ]
     },
     {
-      "name": "CLIENT_SendMonsterMoveToUnitMessage",
+      "name": "sSendMonsterMoveToUnitMessage",
       "address": "0046c770",
       "lines": [
         {
@@ -1341,7 +1341,7 @@
       ],
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
-        "CLIENT_SendMonsterMoveToUnitMessage",
+        "sSendMonsterMoveToUnitMessage",
         "GetPathType",
         "GetMaxDistance",
         "MonsterMessage"
@@ -1374,7 +1374,7 @@
       ]
     },
     {
-      "name": "MONSTER_TryMoveTowardTarget",
+      "name": "sMonsterTryMoveTowardTarget",
       "address": "0046c7d0",
       "lines": [
         {
@@ -1384,7 +1384,7 @@
       ],
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
-        "MONSTER_TryMoveTowardTarget",
+        "sMonsterTryMoveTowardTarget",
         "GetXPos",
         "GetYPos",
         "GetCollisionType",
@@ -1430,7 +1430,7 @@
       ]
     },
     {
-      "name": "CLIENT_SendMonsterMoveToRandomNearbyPosMessage",
+      "name": "sSendMonsterMoveToRandomNearbyPosMessage",
       "address": "0046c960",
       "lines": [
         {
@@ -1440,7 +1440,7 @@
       ],
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
-        "CLIENT_SendMonsterMoveToRandomNearbyPosMessage",
+        "sSendMonsterMoveToRandomNearbyPosMessage",
         "GetXPos",
         "GetYPos",
         "GetPathType",
@@ -1478,7 +1478,7 @@
       ]
     },
     {
-      "name": "CLIENT_SendMonsterMoveToTargetMessage",
+      "name": "sSendMonsterMoveToTargetMessage",
       "address": "0046ca60",
       "lines": [
         {
@@ -1488,7 +1488,7 @@
       ],
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
-        "CLIENT_SendMonsterMoveToTargetMessage",
+        "sSendMonsterMoveToTargetMessage",
         "GetPathType",
         "GetMaxDistance",
         "MonsterMessage"
@@ -1525,7 +1525,7 @@
       ]
     },
     {
-      "name": "CLIENT_SendMonsterAttackMessage",
+      "name": "sSendMonsterAttackMessage",
       "address": "0046cab0",
       "lines": [
         {
@@ -1535,7 +1535,7 @@
       ],
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
-        "CLIENT_SendMonsterAttackMessage",
+        "sSendMonsterAttackMessage",
         "GetXPos",
         "GetYPos",
         "MonsterMessage"
@@ -1554,7 +1554,7 @@
       ]
     },
     {
-      "name": "CLIENT_SendMonsterWanderMessage",
+      "name": "sSendMonsterWanderMessage",
       "address": "0046cb40",
       "lines": [
         {
@@ -1564,7 +1564,7 @@
       ],
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
-        "CLIENT_SendMonsterWanderMessage",
+        "sSendMonsterWanderMessage",
         "GetXPos",
         "GetYPos",
         "MonsterMessage"
@@ -1583,7 +1583,7 @@
       ]
     },
     {
-      "name": "CLIENT_SetMonsterAiTimer",
+      "name": "sSetMonsterAiTimer",
       "address": "0046cbd0",
       "lines": [
         {
@@ -1593,7 +1593,7 @@
       ],
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
-        "CLIENT_SetMonsterAiTimer",
+        "sSetMonsterAiTimer",
         "GetMonsterAi"
       ],
       "usedTypes": [
@@ -1613,7 +1613,7 @@
       ]
     },
     {
-      "name": "CLIENT_CheckIfUnitPositionsMatch",
+      "name": "sCheckIfUnitPositionsMatch",
       "address": "0046cbf0",
       "lines": [
         {
@@ -1623,7 +1623,7 @@
       ],
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
-        "CLIENT_CheckIfUnitPositionsMatch",
+        "sCheckIfUnitPositionsMatch",
         "GetXPos",
         "GetYPos"
       ],
@@ -1645,7 +1645,7 @@
       ]
     },
     {
-      "name": "MONSTER_FindAndChaseNearestEnemy",
+      "name": "sMonsterFindAndChaseNearestEnemy",
       "address": "0046ccd0",
       "lines": [
         {
@@ -1655,11 +1655,11 @@
       ],
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
-        "MONSTER_FindAndChaseNearestEnemy",
-        "CLIENT_ForEachUnitInAdjacentRooms",
+        "sMonsterFindAndChaseNearestEnemy",
+        "ForEachUnitInAdjacentRooms",
         "ChangeCollisionType",
-        "MONSTER_TryMoveTowardTarget",
-        "CLIENT_SendMonsterMoveToRandomNearbyPosMessage",
+        "sMonsterTryMoveTowardTarget",
+        "sSendMonsterMoveToRandomNearbyPosMessage",
         "GetMonsterAi"
       ],
       "usedTypes": [
@@ -1678,7 +1678,7 @@
       ]
     },
     {
-      "name": "CLIENT_MonsterAi_IdleWanderBehavior",
+      "name": "sMonsterAiIdleWanderBehavior",
       "address": "0046cdc0",
       "lines": [
         {
@@ -1688,9 +1688,9 @@
       ],
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
-        "CLIENT_MonsterAi_IdleWanderBehavior",
-        "MONSTER_TryMoveTowardTarget",
-        "CLIENT_SendMonsterMoveToRandomNearbyPosMessage"
+        "sMonsterAiIdleWanderBehavior",
+        "sMonsterTryMoveTowardTarget",
+        "sSendMonsterMoveToRandomNearbyPosMessage"
       ],
       "usedTypes": [
         "D2SeedStrc",
@@ -1714,7 +1714,7 @@
       ]
     },
     {
-      "name": "CLIENT_MonsterIdleApproach",
+      "name": "sMonsterIdleApproach",
       "address": "0046ce40",
       "lines": [
         {
@@ -1724,15 +1724,15 @@
       ],
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
-        "CLIENT_MonsterIdleApproach",
-        "MONSTER_GetAiDataPtr",
-        "GetPlayerUnit_UI",
+        "sMonsterIdleApproach",
+        "GetAiDataPtr",
+        "GetPlayerUnitUI",
         "GetCollisionDistance",
-        "UNITS_RemoveFromClientHashTable",
+        "RemoveFromClientHashTable",
         "GetXPos",
         "GetYPos",
         "OverwriteDistanceAndMaxDistance",
-        "CLIENT_SendMonsterMoveToTargetMessage"
+        "sSendMonsterMoveToTargetMessage"
       ],
       "usedTypes": [
         "D2SeedStrc",
@@ -1749,7 +1749,7 @@
       ]
     },
     {
-      "name": "CLIENT_MonsterThinkBehavior",
+      "name": "sMonsterThinkBehavior",
       "address": "0046d070",
       "lines": [
         {
@@ -1759,13 +1759,13 @@
       ],
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
-        "CLIENT_MonsterThinkBehavior",
+        "sMonsterThinkBehavior",
         "CheckIfMonsterIsDead",
-        "CLIENT_CheckIfUnitPositionsMatch",
-        "CLIENT_SendMonsterAttackMessage",
+        "sCheckIfUnitPositionsMatch",
+        "sSendMonsterAttackMessage",
         "GetMonsterAi",
-        "CLIENT_SendMonsterWanderMessage",
-        "CLIENT_SendMonsterMoveToRandomNearbyPosMessage"
+        "sSendMonsterWanderMessage",
+        "sSendMonsterMoveToRandomNearbyPosMessage"
       ],
       "usedTypes": [
         "D2SeedStrc",
@@ -1786,7 +1786,7 @@
       ]
     },
     {
-      "name": "CLIENT_MonsterAi_CorpseSeekerBehavior",
+      "name": "sMonsterAiCorpseSeekerBehavior",
       "address": "0046d110",
       "lines": [
         {
@@ -1796,17 +1796,17 @@
       ],
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
-        "CLIENT_MonsterAi_CorpseSeekerBehavior",
-        "CLIENT_CheckIfUnitPositionsMatch",
-        "CLIENT_SendMonsterAttackMessage",
-        "MONSTER_TryMoveTowardTarget",
-        "CLIENT_ForEachUnitInAdjacentRooms",
-        "MONSTER_GetAiDataPtr",
+        "sMonsterAiCorpseSeekerBehavior",
+        "sCheckIfUnitPositionsMatch",
+        "sSendMonsterAttackMessage",
+        "sMonsterTryMoveTowardTarget",
+        "ForEachUnitInAdjacentRooms",
+        "GetAiDataPtr",
         "UnitGetModuloFromSeed",
-        "CLIENT_SendMonsterMoveToRandomNearbyPosMessage",
+        "sSendMonsterMoveToRandomNearbyPosMessage",
         "GetMonsterAi",
-        "CLIENT_SendMonsterWanderMessage",
-        "CLIENT_SendMonsterMoveToUnitMessage"
+        "sSendMonsterWanderMessage",
+        "sSendMonsterMoveToUnitMessage"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1831,7 +1831,7 @@
       ]
     },
     {
-      "name": "CLIENT_MonsterAi_BasicChaseBehavior",
+      "name": "sMonsterAiBasicChaseBehavior",
       "address": "0046d280",
       "lines": [
         {
@@ -1841,15 +1841,15 @@
       ],
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
-        "CLIENT_MonsterAi_BasicChaseBehavior",
+        "sMonsterAiBasicChaseBehavior",
         "CheckIfMonsterIsDead",
-        "CLIENT_CheckIfUnitPositionsMatch",
-        "CLIENT_SendMonsterAttackMessage",
-        "MONSTER_TryMoveTowardTarget",
+        "sCheckIfUnitPositionsMatch",
+        "sSendMonsterAttackMessage",
+        "sMonsterTryMoveTowardTarget",
         "UnitGetModuloFromSeed",
         "GetMonsterAi",
-        "CLIENT_SendMonsterWanderMessage",
-        "CLIENT_SendMonsterMoveToRandomNearbyPosMessage"
+        "sSendMonsterWanderMessage",
+        "sSendMonsterMoveToRandomNearbyPosMessage"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1873,7 +1873,7 @@
       ]
     },
     {
-      "name": "CLIENT_MonsterSeekCorpse",
+      "name": "sMonsterSeekCorpse",
       "address": "0046d310",
       "lines": [
         {
@@ -1883,16 +1883,16 @@
       ],
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
-        "CLIENT_MonsterSeekCorpse",
+        "sMonsterSeekCorpse",
         "GetYPos",
         "GetXPos",
         "UnitGetRoom",
         "CheckCollisionBlockPlayerMissile",
-        "CLIENT_SendMonsterAttackMessage",
-        "CLIENT_ForEachUnitInAdjacentRooms",
+        "sSendMonsterAttackMessage",
+        "ForEachUnitInAdjacentRooms",
         "ChangeCollisionType",
-        "MONSTER_TryMoveTowardTarget",
-        "CLIENT_SendMonsterMoveToRandomNearbyPosMessage",
+        "sMonsterTryMoveTowardTarget",
+        "sSendMonsterMoveToRandomNearbyPosMessage",
         "UnitGetModuloFromSeed",
         "GetMonsterAi"
       ],
@@ -1914,7 +1914,7 @@
       ]
     },
     {
-      "name": "CLIENT_SpawnWorldstoneChipDebris",
+      "name": "sSpawnWorldstoneChipDebris",
       "address": "0046d450",
       "lines": [
         {
@@ -1924,17 +1924,17 @@
       ],
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
-        "CLIENT_SpawnWorldstoneChipDebris",
-        "GetPlayerUnit_Net",
+        "sSpawnWorldstoneChipDebris",
+        "UnitGetControlUnit",
         "GetMonsterAi",
         "GetXPos",
         "GetYPos",
         "CastAttack",
         "SetPosVectorShifted",
         "SetOffsetVector",
-        "PARTICLE_SetBoundsOffset",
-        "PARTICLE_SetReverseDirection",
-        "PARTICLE_UpdatePosition",
+        "SetBoundsOffset",
+        "SetReverseDirection",
+        "UpdatePosition",
         "SetTotalFrames",
         "SetCurrentFrame",
         "SetTargetX",
@@ -1955,7 +1955,7 @@
       ]
     },
     {
-      "name": "MONSTER_ProcessPathCallback",
+      "name": "sMonsterProcessPathCallback",
       "address": "0046d660",
       "lines": [
         {
@@ -1965,14 +1965,14 @@
       ],
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
-        "MONSTER_ProcessPathCallback",
+        "sMonsterProcessPathCallback",
         "CheckIfMonsterIsDead",
         "GetSomeMonsterStatFlag",
         "GetMonsterAi",
-        "CLIENT_SendMonsterWanderMessage",
-        "CLIENT_SendMonsterMoveToUnitMessage",
-        "MONSTER_TryMoveTowardTarget",
-        "CLIENT_SendMonsterMoveToRandomNearbyPosMessage"
+        "sSendMonsterWanderMessage",
+        "sSendMonsterMoveToUnitMessage",
+        "sMonsterTryMoveTowardTarget",
+        "sSendMonsterMoveToRandomNearbyPosMessage"
       ],
       "usedTypes": [
         "D2SeedStrc",
@@ -1994,7 +1994,7 @@
       ]
     },
     {
-      "name": "CLIENT_ClearActiveUnitSlotArray",
+      "name": "ClearActiveUnitSlotArray",
       "address": "0046d750",
       "lines": [
         {
@@ -2004,12 +2004,12 @@
       ],
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
-        "CLIENT_ClearActiveUnitSlotArray"
+        "ClearActiveUnitSlotArray"
       ],
       "dh": "76727c0f"
     },
     {
-      "name": "CLIENT_DispatchMonsterAiBehavior",
+      "name": "DispatchMonsterAiBehavior",
       "address": "0046d780",
       "lines": [
         {
@@ -2019,22 +2019,22 @@
       ],
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
-        "CLIENT_DispatchMonsterAiBehavior",
+        "DispatchMonsterAiBehavior",
         "GetMonsterAi",
-        "CLIENT_FindClosestTrackedUnit",
-        "GetPlayerUnit_UI",
-        "CLIENT_SendMonsterWanderMessage",
-        "CLIENT_SetMonsterAiTimer",
+        "sFindClosestTrackedUnit",
+        "GetPlayerUnitUI",
+        "sSendMonsterWanderMessage",
+        "sSetMonsterAiTimer",
         "MonStatsGetFlagsByBitOffset",
-        "MONSTER_ProcessPathCallback",
-        "CLIENT_MonsterSeekCorpse",
-        "MONSTER_FindAndChaseNearestEnemy",
-        "CLIENT_MonsterAi_CorpseSeekerBehavior",
-        "CLIENT_MonsterIdleApproach",
-        "CLIENT_MonsterAi_IdleWanderBehavior",
-        "CLIENT_MonsterThinkBehavior",
-        "CLIENT_MonsterAi_BasicChaseBehavior",
-        "CLIENT_SpawnWorldstoneChipDebris"
+        "sMonsterProcessPathCallback",
+        "sMonsterSeekCorpse",
+        "sMonsterFindAndChaseNearestEnemy",
+        "sMonsterAiCorpseSeekerBehavior",
+        "sMonsterIdleApproach",
+        "sMonsterAiIdleWanderBehavior",
+        "sMonsterThinkBehavior",
+        "sMonsterAiBasicChaseBehavior",
+        "sSpawnWorldstoneChipDebris"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -2049,7 +2049,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0046d9c0",
+      "name": "OverlayGetLine",
       "address": "0046d9c0",
       "lines": [
         {
@@ -2059,7 +2059,7 @@
       ],
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
-        "Unreferenced_0046d9c0"
+        "OverlayGetLine"
       ],
       "usedTypes": [
         "D2OverlayTxt"
@@ -2073,7 +2073,7 @@
       ]
     },
     {
-      "name": "CLIENT_GetEffectiveUnitType",
+      "name": "GetEffectiveUnitType",
       "address": "0046d9f0",
       "lines": [
         {
@@ -2083,7 +2083,7 @@
       ],
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
-        "CLIENT_GetEffectiveUnitType",
+        "GetEffectiveUnitType",
         "GetAnimOrSeqMode",
         "GetStateTransformGfx"
       ],
@@ -2101,7 +2101,7 @@
       ]
     },
     {
-      "name": "CLIENT_GetEffectiveAnimMode",
+      "name": "GetEffectiveAnimMode",
       "address": "0046da60",
       "lines": [
         {
@@ -2111,7 +2111,7 @@
       ],
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
-        "CLIENT_GetEffectiveAnimMode",
+        "GetEffectiveAnimMode",
         "GetAnimOrSeqMode",
         "GetStateTransformGfx"
       ],
@@ -2129,7 +2129,7 @@
       ]
     },
     {
-      "name": "CLIENT_GetEffectiveClassId",
+      "name": "GetEffectiveClassId",
       "address": "0046dac0",
       "lines": [
         {
@@ -2139,7 +2139,7 @@
       ],
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
-        "CLIENT_GetEffectiveClassId",
+        "GetEffectiveClassId",
         "GetAnimOrSeqMode",
         "GetStateTransformGfx"
       ],
@@ -2157,7 +2157,7 @@
       ]
     },
     {
-      "name": "RENDERING_TogglePerspective_Thunk",
+      "name": "RenderingTogglePerspectiveThunk",
       "address": "00477690",
       "lines": [
         {
@@ -2167,13 +2167,13 @@
       ],
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
-        "RENDERING_TogglePerspective_Thunk",
+        "RenderingTogglePerspectiveThunk",
         "RendererTogglePerspective"
       ],
       "dh": "597104a9"
     },
     {
-      "name": "RENDERING_ToggleBlendedShadows_Thunk",
+      "name": "RenderingToggleBlendedShadowsThunk",
       "address": "004776a0",
       "lines": [
         {
@@ -2183,13 +2183,13 @@
       ],
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
-        "RENDERING_ToggleBlendedShadows_Thunk",
+        "RenderingToggleBlendedShadowsThunk",
         "RendererToggleBlendedShadows"
       ],
       "dh": "45a155c1"
     },
     {
-      "name": "RENDERING_ToggleLowQuality_Thunk",
+      "name": "RenderingToggleLowQualityThunk",
       "address": "004776b0",
       "lines": [
         {
@@ -2199,13 +2199,13 @@
       ],
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
-        "RENDERING_ToggleLowQuality_Thunk",
+        "RenderingToggleLowQualityThunk",
         "ToggleLowQuality"
       ],
       "dh": "459c0913"
     },
     {
-      "name": "WARDEN_FreeModuleLibraries_Thunk_Unref_0047f940",
+      "name": "WardenFreeModuleLibrariesThunk",
       "address": "0047f940",
       "lines": [
         {
@@ -2215,8 +2215,8 @@
       ],
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
-        "WARDEN_FreeModuleLibraries_Thunk_Unref_0047f940",
-        "WARDEN_FreeModuleLibraries"
+        "WardenFreeModuleLibrariesThunk",
+        "FreeModuleLibraries"
       ],
       "dh": "caa99ae8",
       "paramStorage": [
@@ -2227,7 +2227,7 @@
       ]
     },
     {
-      "name": "WARDEN_FreeModuleLibraries_Thunk_Unref_0047fbe0",
+      "name": "WardenFreeModuleLibrariesThunk2",
       "address": "0047fbe0",
       "lines": [
         {
@@ -2237,8 +2237,8 @@
       ],
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
-        "WARDEN_FreeModuleLibraries_Thunk_Unref_0047fbe0",
-        "WARDEN_FreeModuleLibraries"
+        "WardenFreeModuleLibrariesThunk2",
+        "FreeModuleLibraries"
       ],
       "dh": "727d2889",
       "paramStorage": [

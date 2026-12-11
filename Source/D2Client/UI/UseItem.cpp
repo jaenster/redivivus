@@ -81,34 +81,34 @@ static uint32_t nHoradricCubeUIState = 0; D2_STATIC_GUARD(nHoradricCubeUIState, 
 static void sItemToggleHandState(D2UnitStrc * pUnit) {
     if (ui::gnPlayerCashDisplay == 1) {
       ui::gnPlayerCashDisplay = 2;
-      Cursor::ITEM_SetItemOnHand(nullptr);
+      Cursor::ItemSetItemOnHand(nullptr);
       if (pUnit) {
         gnCursorItemUnitId = UnitGetId(pUnit);
-        Sound::SOUND_PlaySound(UNIT::SOUND_GetIdFromUnit(pUnit), nullptr, 0, 0, 0);
+        Sound::SoundPlaySound(UNIT::SoundGetIdFromUnit(pUnit), nullptr, 0, 0, 0);
         return;
       }
     } else if (ui::gnPlayerCashDisplay == 2) {
       ui::gnPlayerCashDisplay = 1;
       gnCursorItemUnitId = 0;
       if (pUnit) {
-        Cursor::ITEM_SetItemOnHand(pUnit);
+        Cursor::ItemSetItemOnHand(pUnit);
       }
 
-      Sound::SOUND_PlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
+      Sound::SoundPlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
     }
 }
 
 BOOL __stdcall TextHandleMouseMove() {
     if (ui::gnPlayerCashDisplay == 2) {
-    Sound::SOUND_PlaySound(SOUND_CURSOR_SELECT, nullptr, 0, 0, 0);
-    Dialog::gpHoradricCubeDialog = Dialog::AllocDialogStrc(0x96, 0x82, TEXT_EmptyCallback, nullptr, 1, 0, 1, 0, 0, 0, 1);
+    Sound::SoundPlaySound(SOUND_CURSOR_SELECT, nullptr, 0, 0, 0);
+    Dialog::gpHoradricCubeDialog = Dialog::AllocDialogStrc(0x96, 0x82, TextEmptyCallback, nullptr, 1, 0, 1, 0, 0, 0, 1);
     Dialog::SetHighlightStyle(Dialog::gpHoradricCubeDialog, 0);
     Dialog::AddStringData(Dialog::gpHoradricCubeDialog, D2Lang::StrTable::strtable::GetLocaleString(0xd19), 0xf, 0, 0, 1, 0, 0);
     ui::gnPlayerCashDisplay = 3;
     if (!nHoradricCubeUIState) {
-      D2UnitStrc* pPlayerUnit = UNIT::Player::GetPlayerUnit_UI();
+      D2UnitStrc* pPlayerUnit = UNIT::Player::GetPlayerUnitUI();
       int nPlayerGUID = !pPlayerUnit ? -1 : UnitGetId(pPlayerUnit);
-      GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT_INT_INT(0x44, nPlayerGUID, ui::gnNpcShopActiveTab, gnCursorItemUnitId, 3);
+      GAME::Msg::D2GSSendIntIntIntInt(0x44, nPlayerGUID, ui::gnNpcShopActiveTab, gnCursorItemUnitId, 3);
     } else {
       npcmenu::SubmitItem(gnCursorItemUnitId);
     }
@@ -128,7 +128,7 @@ void __fastcall TextHandleItemUse(int32_t nMouseX, int32_t nMouseY) {
 
     for (i = 0; i < nCashDisplayItemCount; i++) {
       if (nMouseX >= gaNpcCashTabs[i].nHitBoxX1 && nMouseX <= gaNpcCashTabs[i].nHitBoxX2 && nMouseY >= gaNpcCashTabs[i].nHitBoxY1 && nMouseY <= gaNpcCashTabs[i].nHitBoxY2) {
-        Sound::SOUND_PlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
+        Sound::SoundPlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
         gaNpcCashTabs[i].bVisible = 1;
         gaNpcCashTabs[i].nHitTestState = 1;
       }
@@ -167,7 +167,7 @@ void __stdcall InputUseItemClick(D2UIMouseMsgStrc * pMsg) {
       TextHandleItemUse(nMouseX, uMouseY);
     }
 
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
+    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
     if (!pPlayer) {
       return;
     }
@@ -189,7 +189,7 @@ void __stdcall InputUseItemClick(D2UIMouseMsgStrc * pMsg) {
               || (npcmenu::GetInteractedUnitClassId() == 0x1ff && D2Common::ITEMS::Items::CheckIfItemCanHaveSockets(pItem))
               || (npcmenu::GetInteractedUnitClassId() == 0x200 && D2Common::ITEMS::Items::CheckIfItemCanBeNamed(pItem))
             : !nHoradricCubeUIState && pItemTxtRow->dwCode == 0x20747368))) {
-      Sound::SOUND_PlaySound(SOUND_CURSOR_ERROR, nullptr, 0, 0, 0);
+      Sound::SoundPlaySound(SOUND_CURSOR_ERROR, nullptr, 0, 0, 0);
       return;
     }
 
@@ -250,7 +250,7 @@ void __stdcall TextDrawCashDisplay() {
 
             uint16_t* pwszTooltip = D2Lang::StrTable::strtable::GetLocaleString(nStringId);
             int nTextWidth = D2Win::Src::D2WinFont::DrawText0(pwszTooltip);
-            Engine::Gfx::D2GFX_DrawSolidRectExBySize(pTab->nTooltipX - nTextWidth / 2 + 10, pTab->nTooltipY - D2Win::Src::D2WinFont::GetCurrentFontHeight() - 0x2a, nTextWidth + 0xc, D2Win::Src::D2WinFont::GetCurrentFontHeight() + 6, 0, DRAW_LESSTRANSPARENT);
+            Engine::Gfx::DrawSolidRectExBySize(pTab->nTooltipX - nTextWidth / 2 + 10, pTab->nTooltipY - D2Win::Src::D2WinFont::GetCurrentFontHeight() - 0x2a, nTextWidth + 0xc, D2Win::Src::D2WinFont::GetCurrentFontHeight() + 6, 0, DRAW_LESSTRANSPARENT);
             D2Win::Src::D2WinFont::D2WinFontDrawText(pwszTooltip, pTab->nTooltipX - nTextWidth / 2 + 0x10, pTab->nTooltipY - 0x26, 0, 0);
           }
         }
@@ -304,7 +304,7 @@ namespace D2Client::UI::UseItem {
 // 1.14d mac: 000fa2fe
 void __stdcall CloseHoradricCubeWindow() {
     ui::gnPlayerCashDisplay = 0;
-    D2UnitStrc* pCursorItem_lcl = UNIT::Player::GetPlayerUnit_UI();
+    D2UnitStrc* pCursorItem_lcl = UNIT::Player::GetPlayerUnitUI();
     if (pCursorItem_lcl) {
       pCursorItem_lcl = D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pCursorItem_lcl->pInventory);
     } else {
@@ -312,14 +312,14 @@ void __stdcall CloseHoradricCubeWindow() {
     }
 
     sItemToggleHandState(pCursorItem_lcl);
-    _Message::MESSAGE_UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gUIFlagMapInit, 8);
+    _Message::UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gUIFlagMapInit, 8);
     if (Dialog::gpHoradricCubeDialog) {
       Dialog::FreeDialogStrc(Dialog::gpHoradricCubeDialog);
       Dialog::gpHoradricCubeDialog = 0;
     }
 
     ui::SetUIFlag(UI_ANVIL, UI_RESET, 0);
-    GAME::Select::SELECT_SetExclusionRect(nullptr);
+    GAME::Select::SetExclusionRect(nullptr);
 }
 
 } // namespace D2Client::UI::UseItem
@@ -332,14 +332,14 @@ void __stdcall FreeHoradricCubeAssets() {
       UseItem::CloseHoradricCubeWindow();
     }
     if (gpUpgradeMenuDC6) {
-      Core::Archive::DC6_FreeAndDelete(gpUpgradeMenuDC6);
+      Core::Archive::DC6FreeAndDelete(gpUpgradeMenuDC6);
       gpUpgradeMenuDC6 = 0;
     }
     if (!gpHoradricBackgroundDC6) {
       return;
     }
 
-    Core::Archive::DC6_FreeAndDelete(gpHoradricBackgroundDC6);
+    Core::Archive::DC6FreeAndDelete(gpHoradricBackgroundDC6);
     gpHoradricBackgroundDC6 = 0;
 }
 
@@ -354,16 +354,16 @@ void __stdcall PacketSendUnitInteraction0x44(D2UIMouseMsgStrc * pMsg) {
         return;
       }
 
-      D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
+      D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
       D2InventoryStrc* pInventory = pPlayer ? pPlayer->pInventory : nullptr;
-      Cursor::ITEM_SetItemOnHand(pPlayer ? D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pInventory) : nullptr);
+      Cursor::ItemSetItemOnHand(pPlayer ? D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pInventory) : nullptr);
     }
 
     if (!UseItem::nHoradricCubeUIState) {
-      D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
+      D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
       const int nUnitGUID = !pPlayer ? -1 : UnitGetId(pPlayer);
       const int nTab = gnNpcShopActiveTab;
-      GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT_INT_INT(0x44, nUnitGUID, nTab, 0, 2);
+      GAME::Msg::D2GSSendIntIntIntInt(0x44, nUnitGUID, nTab, 0, 2);
       UseItem::CloseHoradricCubeWindow();
     } else {
       npcmenu::CloseStashUI();
@@ -393,13 +393,13 @@ void __stdcall DrawCash() {
         return;
       }
 
-      pUnit = UNIT::CUnit::UNITS_FindClientSideUnit(UseItem::gnCursorItemUnitId, UNIT_ITEM);
+      pUnit = UNIT::CUnit::UnitGetFromId(UseItem::gnCursorItemUnitId, UNIT_ITEM);
       if (!pUnit) {
         return;
       }
 
       memset(&sGfxData, 0, sizeof(sGfxData));
-      bDC6Loaded = Engine::GfxUtil::DC6_AssignParams(&sGfxData, pUnit, nullptr, 0, 0, &nDC6Handle, '\x01', -1);
+      bDC6Loaded = Engine::GfxUtil::DC6AssignParams(&sGfxData, pUnit, nullptr, 0, 0, &nDC6Handle, '\x01', -1);
       if (!bDC6Loaded) {
         return;
       }
@@ -409,7 +409,7 @@ void __stdcall DrawCash() {
         return;
       }
 
-      Engine::GfxUtil::GFXUTIL_GetOverlayDimensions(pUnit, 0, 0, &nItemWidth, &nItemHeightPx);
+      Engine::GfxUtil::GetOverlayDimensions(pUnit, 0, 0, &nItemWidth, &nItemHeightPx);
       D2Common::Units::ChangeAnimMode(pUnit, 0);
       nYOffset = 0;
       if (nItemHeightPx < 0x70) {
@@ -432,7 +432,7 @@ BOOL __stdcall NPCShopIsRepairTabActive() {
       return 0;
     }
     if (gnPlayerCashDisplay == 2) {
-      pDVar1 = UNIT::Player::GetPlayerUnit_UI();
+      pDVar1 = UNIT::Player::GetPlayerUnitUI();
       if (pDVar1) {
         D2InventoryStrc* t2_c0 = pDVar1->pInventory;
         pDVar1 = D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(t2_c0);
@@ -440,20 +440,20 @@ BOOL __stdcall NPCShopIsRepairTabActive() {
         pDVar1 = 0;
       }
 
-      Cursor::ITEM_SetItemOnHand(pDVar1);
+      Cursor::ItemSetItemOnHand(pDVar1);
     }
 
-    Sound::SOUND_PlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
+    Sound::SoundPlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
     if (!UseItem::nHoradricCubeUIState) {
       int nUnitType;
-      pDVar1 = UNIT::Player::GetPlayerUnit_UI();
+      pDVar1 = UNIT::Player::GetPlayerUnitUI();
       if (!pDVar1) {
         nUnitType = -1;
       } else {
         nUnitType = UnitGetId(pDVar1);
       }
 
-      GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT_INT_INT(0x44, nUnitType, gnNpcShopActiveTab, 0, 2);
+      GAME::Msg::D2GSSendIntIntIntInt(0x44, nUnitType, gnNpcShopActiveTab, 0, 2);
     } else {
       npcmenu::CloseStashUI();
     }
@@ -468,20 +468,20 @@ void __stdcall ShowHoradricCubeTransmuteDialog() {
     CloseActivePanels(0, 0);
     gnPlayerCashDisplay = 1;
     UseItem::gnTextSystemInitFlag = GetTickCount();
-    _Message::MESSAGE_RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), UseItem::gUIFlagMapInit, 8);
+    _Message::RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), UseItem::gUIFlagMapInit, 8);
     Inv::SetMercInventoryMode();
     DWORD bUIAlreadyOpen = SetUIFlag(UI_ANVIL, UI_SET, 0);
     if (!bUIAlreadyOpen) {
       if (!UseItem::nHoradricCubeUIState) {
         D2UnitStrc* pPlayerUnit_lcl;
-        pPlayerUnit_lcl = UNIT::Player::GetPlayerUnit_UI();
+        pPlayerUnit_lcl = UNIT::Player::GetPlayerUnitUI();
         if (!pPlayerUnit_lcl) {
           nUnitType = -1;
         } else {
           nUnitType = UnitGetId(pPlayerUnit_lcl);
         }
 
-        GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT_INT_INT(0x44, nUnitType, gnNpcShopActiveTab, 0, 2);
+        GAME::Msg::D2GSSendIntIntIntInt(0x44, nUnitType, gnNpcShopActiveTab, 0, 2);
         UseItem::CloseHoradricCubeWindow();
         return;
       }
@@ -491,12 +491,12 @@ void __stdcall ShowHoradricCubeTransmuteDialog() {
       return;
     }
 
-    GAME::Game::UI_ResetInputState();
+    GAME::Game::UIResetInputState();
     nExcludeLeft.top = 0x5b;
     nExcludeLeft.left = 0x6b;
     nExcludeLeft.bottom = 0x116;
     nExcludeLeft.right = 0xde;
-    GAME::Select::SELECT_SetExclusionRect(&nExcludeLeft);
+    GAME::Select::SetExclusionRect(&nExcludeLeft);
     return;
 }
 
@@ -513,7 +513,7 @@ static BOOL sNPCShopGetActiveTabIndex(int32_t nMouseX, int32_t nMouseY) {
     // codegen-chosen: the count is re-read through a volatile lvalue each pass
     for (int nTabIdx = 0; nTabIdx < (nCount = *(volatile int*)&UseItem::nCashDisplayItemCount); nTabIdx++) {
       if (gaNpcCashTabs[nTabIdx].bVisible && nMouseX >= gaNpcCashTabs[nTabIdx].nHitBoxX1 && nMouseX <= gaNpcCashTabs[nTabIdx].nHitBoxX2 && nMouseY >= gaNpcCashTabs[nTabIdx].nHitBoxY1 && nMouseY <= gaNpcCashTabs[nTabIdx].nHitBoxY2) {
-        Sound::SOUND_PlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
+        Sound::SoundPlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
         if (!nTabIdx) {
           UseItem::TextHandleMouseMove();
         } else {
@@ -577,12 +577,12 @@ void __fastcall HandleHoradricCubePacket(uint8_t * pPacket) {
         return;
 
       case 5: {
-        D2InventoryStrc* pInventory = UNIT::Player::GetPlayerUnit_UI()->pInventory;
+        D2InventoryStrc* pInventory = UNIT::Player::GetPlayerUnitUI()->pInventory;
         D2Common::INVENTORY::Inventory::SetCursorItem(pInventory, nullptr);
         if (pPacket[6]) {
-          Sound::SOUND_PlaySound(SOUND_CURSOR_POINT_DROP, nullptr, 0, 0, 0);
+          Sound::SoundPlaySound(SOUND_CURSOR_POINT_DROP, nullptr, 0, 0, 0);
         } else {
-          Sound::SOUND_PlaySound(SOUND_CURSOR_ERROR, nullptr, 0, 0, 0);
+          Sound::SoundPlaySound(SOUND_CURSOR_ERROR, nullptr, 0, 0, 0);
         }
         UseItem::CloseHoradricCubeWindow();
         return;

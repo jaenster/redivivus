@@ -156,7 +156,7 @@
       "dh": "1a815e18"
     },
     {
-      "name": "GAME_ReplayRecordedWindowMessage",
+      "name": "ReplayRecordedWindowMessage",
       "address": "00451880",
       "lines": [
         {
@@ -166,7 +166,7 @@
       ],
       "namespace": "D2Client::GAME::Record",
       "calledFunctions": [
-        "GAME_ReplayRecordedWindowMessage",
+        "ReplayRecordedWindowMessage",
         "GetEntryIndex",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -188,7 +188,7 @@
       ]
     },
     {
-      "name": "SetupRecording",
+      "name": "InitRecording",
       "address": "004518e0",
       "lines": [
         {
@@ -198,7 +198,7 @@
       ],
       "namespace": "D2Client::GAME::Record",
       "calledFunctions": [
-        "SetupRecording",
+        "InitRecording",
         "LoadGameRecordFromFile",
         "SetForcedGameSeed"
       ],
@@ -220,7 +220,7 @@
       "dh": "a7b262a5"
     },
     {
-      "name": "CallCloseRecordingFunction",
+      "name": "CallCloseRecordingFunc",
       "address": "00451920",
       "lines": [
         {
@@ -230,7 +230,7 @@
       ],
       "namespace": "D2Client::GAME::Record",
       "calledFunctions": [
-        "CallCloseRecordingFunction",
+        "CallCloseRecordingFunc",
         "SaveGameRecordToFile"
       ],
       "dh": "95d37204",
@@ -250,7 +250,7 @@
       ]
     },
     {
-      "name": "SetCleanupFunction",
+      "name": "SetCleanupFunc",
       "address": "00451940",
       "lines": [
         {
@@ -260,13 +260,13 @@
       ],
       "namespace": "D2Client::GAME::Record",
       "calledFunctions": [
-        "SetCleanupFunction",
+        "SetCleanupFunc",
         "RegisterExitFunction"
       ],
       "dh": "38d208f3"
     },
     {
-      "name": "RECORD_GetSettedUp",
+      "name": "GetSettedUp",
       "address": "00451960",
       "lines": [
         {
@@ -276,12 +276,12 @@
       ],
       "namespace": "D2Client::GAME::Record",
       "calledFunctions": [
-        "RECORD_GetSettedUp"
+        "GetSettedUp"
       ],
       "dh": "73ce1dcd"
     },
     {
-      "name": "RECORD_SetPlaybackActive",
+      "name": "SetPlaybackActive",
       "address": "00451970",
       "lines": [
         {
@@ -291,7 +291,7 @@
       ],
       "namespace": "D2Client::GAME::Record",
       "calledFunctions": [
-        "RECORD_SetPlaybackActive"
+        "SetPlaybackActive"
       ],
       "dh": "b7d3517b"
     },
@@ -356,7 +356,7 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "GAME_ReplayRecordedWindowMessage"
+        "ReplayRecordedWindowMessage"
       ],
       "usedTypes": [
         "D2GameRecordEntryStrc",

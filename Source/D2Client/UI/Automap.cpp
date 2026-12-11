@@ -1443,7 +1443,7 @@ void __stdcall AutoMapUpdate() {
       return;
     }
 
-    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnit_UI();
+    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x696);
       exit(-1);
@@ -1740,7 +1740,7 @@ void __fastcall DrawCellTree(D2AutomapCellStrc * pCell, D2AutomapDrawCtxStrc * a
           nDrawMode = 1;
           break;
         case 3:
-          switch (UNIT::Player::GetPlayerUnit_UI()->nAct) {
+          switch (UNIT::Player::GetPlayerUnitUI()->nAct) {
             case ACT_I:
             case ACT_III:
               switch (MiniMapType) {
@@ -1981,12 +1981,12 @@ static uint32_t sGetUnitColor(D2UnitStrc * pUnit, uint8_t * pbColorOut) {
             *pbColorOut = nAutoMapColorCorpse;
             return 1;
           }
-          if (pUnit == UNIT::Player::GetPlayerUnit_UI()) {
+          if (pUnit == UNIT::Player::GetPlayerUnitUI()) {
             *pbColorOut = nAutoMapColorSelf;
             return 1;
           }
 
-          uint16_t nMyPartyId = UNIT::CUnit::GetPlayerUnitPartyId(UNIT::Player::GetPlayerUnit_UI());
+          uint16_t nMyPartyId = UNIT::CUnit::GetPlayerUnitPartyId(UNIT::Player::GetPlayerUnitUI());
           if (nMyPartyId != 0xffff && nMyPartyId == (uint16_t)UNIT::CUnit::GetPlayerUnitPartyId(pUnit)) {
             *pbColorOut = nAutoMapColorParty;
             return 1;
@@ -2022,8 +2022,8 @@ static uint32_t sGetUnitColor(D2UnitStrc * pUnit, uint8_t * pbColorOut) {
           int nTransformClassId = D2Common::Units::GetClassIdInline(pUnit);
           int nTransformMode = D2Common::Units::GetAnimModeInline(pUnit);
           D2Common::Skills::GetStateTransformGfx(pUnit, &eTransformType, &nTransformClassId, &nTransformMode, ".\\UI\\automap.cpp", 0x92d);
-          if (eTransformType == UNIT_PLAYER && D2Common::DATATBLS::ItemStats::CheckUnitHasStateFlagIndex(pUnit, 0x25) && UNIT::CUnit::MISSILE_GetOwnerUnit(pUnit)) {
-            uint16_t nMyPartyId = UNIT::CUnit::GetPlayerUnitPartyId(UNIT::Player::GetPlayerUnit_UI());
+          if (eTransformType == UNIT_PLAYER && D2Common::DATATBLS::ItemStats::CheckUnitHasStateFlagIndex(pUnit, 0x25) && UNIT::CUnit::MissileGetOwnerUnit(pUnit)) {
+            uint16_t nMyPartyId = UNIT::CUnit::GetPlayerUnitPartyId(UNIT::Player::GetPlayerUnitUI());
             if (nMyPartyId != 0xffff && nMyPartyId == (uint16_t)UNIT::CUnit::GetPlayerUnitPartyId(pUnit)) {
               *pbColorOut = nAutoMapColorMerc;
               return 1;
@@ -2033,7 +2033,7 @@ static uint32_t sGetUnitColor(D2UnitStrc * pUnit, uint8_t * pbColorOut) {
             return 1;
           }
 
-          switch (GAME::RosterPets::ROSTER_GetPetOwnershipRelation(D2Common::Units::GetGUIDInline(pUnit))) {
+          switch (GAME::RosterPets::GetPetOwnershipRelation(D2Common::Units::GetGUIDInline(pUnit))) {
             case 0:
             case 3:
               return 0;
@@ -2097,8 +2097,8 @@ void __stdcall DrawGamePassword() {
       wszPasswordLine[nY] = L'\0';
     }
 
-    char* szPassPart1 = ClientModeInGame::CLIENTMODE_GetGamePasswordPart1();
-    char* szPassPart3 = ClientModeInGame::CLIENTMODE_GetGamePasswordPart3();
+    char* szPassPart1 = ClientModeInGame::GetGamePasswordPart1();
+    char* szPassPart3 = ClientModeInGame::GetGamePasswordPart3();
     if (!szPassPart1) {
       if (!szPassPart3) {
         return;
@@ -2115,7 +2115,7 @@ void __stdcall DrawGamePassword() {
       AUTOMAP_TextHeightOffset += 0x10;
     }
 
-    szPassPart1 = ClientModeInGame::CLIENTMODE_GetGamePasswordPart2();
+    szPassPart1 = ClientModeInGame::GetGamePasswordPart2();
     if (!szPassPart1) {
       return;
     }
@@ -2239,7 +2239,7 @@ void FreeDC6Sprites() {
     DC6** ppDVar1 = pAutoMapDC6;
     do {
       if (*ppDVar1) {
-        Core::Archive::DC6_FreeAndDelete(*ppDVar1);
+        Core::Archive::DC6FreeAndDelete(*ppDVar1);
       }
 
       *ppDVar1 = 0;
@@ -2256,7 +2256,7 @@ void __stdcall LoadDC6Sprites() {
     DC6** ppDC6 = pAutoMapDC6;
     do {
       if (*ppDC6) {
-        Core::Archive::DC6_FreeAndDelete(*ppDC6);
+        Core::Archive::DC6FreeAndDelete(*ppDC6);
       }
 
       *ppDC6 = 0;
@@ -2267,34 +2267,34 @@ void __stdcall LoadDC6Sprites() {
       case 1:
         {
           sprintf(szPath, "%s\\UI\\AutoMap\\MaxiMapS", "DATA\\GLOBAL");
-          pAutoMapDC6[0] = Core::Archive::IMAGE_LoadDC6Ex(szPath, 0);
+          pAutoMapDC6[0] = Core::Archive::ImageLoadDC6Ex(szPath, 0);
           nAutoMapDC6FrameCount[0] = D2CMP::SRC::CelCmp::ImageGetFramesCount(pAutoMapDC6[0]);
           sprintf(szPath, "%s\\UI\\AutoMap\\Act2MapS", "DATA\\GLOBAL");
-          pAutoMapDC6[1] = Core::Archive::IMAGE_LoadDC6Ex(szPath, 0);
+          pAutoMapDC6[1] = Core::Archive::ImageLoadDC6Ex(szPath, 0);
           nAutoMapDC6FrameCount[1] = D2CMP::SRC::CelCmp::ImageGetFramesCount(pAutoMapDC6[1]);
           sprintf(szPath, "%s\\UI\\AutoMap\\Act4MapS", "DATA\\GLOBAL");
-          pAutoMapDC6[2] = Core::Archive::IMAGE_LoadDC6Ex(szPath, 0);
+          pAutoMapDC6[2] = Core::Archive::ImageLoadDC6Ex(szPath, 0);
           nAutoMapDC6FrameCount[2] = D2CMP::SRC::CelCmp::ImageGetFramesCount(pAutoMapDC6[2]);
           sprintf(szPath, "%s\\UI\\AutoMap\\ExTnMapS", "DATA\\GLOBAL");
-          pAutoMapDC6[3] = Core::Archive::IMAGE_LoadDC6Ex(szPath, 0);
+          pAutoMapDC6[3] = Core::Archive::ImageLoadDC6Ex(szPath, 0);
           nAutoMapDC6FrameCount[3] = D2CMP::SRC::CelCmp::ImageGetFramesCount(pAutoMapDC6[3]);
           break;
         }
       default:
         {
           sprintf(szPath, "%s\\UI\\AutoMap\\MaxiMap", "DATA\\GLOBAL");
-          pAutoMapDC6[0] = Core::Archive::IMAGE_LoadDC6Ex(szPath, 0);
+          pAutoMapDC6[0] = Core::Archive::ImageLoadDC6Ex(szPath, 0);
           nAutoMapDC6FrameCount[0] = D2CMP::SRC::CelCmp::ImageGetFramesCount(pAutoMapDC6[0]);
           sprintf(szPath, "%s\\UI\\AutoMap\\Act2Map", "DATA\\GLOBAL");
-          pAutoMapDC6[1] = Core::Archive::IMAGE_LoadDC6Ex(szPath, 0);
+          pAutoMapDC6[1] = Core::Archive::ImageLoadDC6Ex(szPath, 0);
           nAutoMapDC6FrameCount[1] = D2CMP::SRC::CelCmp::ImageGetFramesCount(pAutoMapDC6[1]);
           sprintf(szPath, "%s\\UI\\AutoMap\\Act4Map", "DATA\\GLOBAL");
-          pAutoMapDC6[2] = Core::Archive::IMAGE_LoadDC6Ex(szPath, 0);
+          pAutoMapDC6[2] = Core::Archive::ImageLoadDC6Ex(szPath, 0);
           nAutoMapDC6FrameCount[2] = D2CMP::SRC::CelCmp::ImageGetFramesCount(pAutoMapDC6[2]);
           bIsExpansion = Fog::D2CheckExpansionGame();
           if (bIsExpansion) {
             sprintf(szPath, "%s\\UI\\AutoMap\\ExTnMap", "DATA\\GLOBAL");
-            pAutoMapDC6[3] = Core::Archive::IMAGE_LoadDC6Ex(szPath, 0);
+            pAutoMapDC6[3] = Core::Archive::ImageLoadDC6Ex(szPath, 0);
             nAutoMapDC6FrameCount[3] = D2CMP::SRC::CelCmp::ImageGetFramesCount(pAutoMapDC6[3]);
           } else {
             pAutoMapDC6[3] = 0;
@@ -2466,7 +2466,7 @@ void __stdcall Free() {
     DC6** ppDC6 = pAutoMapDC6;
     do {
       if (*ppDC6) {
-        Core::Archive::DC6_FreeAndDelete(*ppDC6);
+        Core::Archive::DC6FreeAndDelete(*ppDC6);
       }
 
       *ppDC6 = 0;
@@ -2605,7 +2605,7 @@ static void sDrawUnitMarker(D2UnitStrc * pUnit) {
           sDrawXMarker(nX, nColor, nY);
         }
 
-        if (AutoMapPartyNames && nAutoMapParty && pUnit != UNIT::Player::GetPlayerUnit_UI()) {
+        if (AutoMapPartyNames && nAutoMapParty && pUnit != UNIT::Player::GetPlayerUnitUI()) {
           if (nColor == nAutoMapColorParty) {
             if (nAutoMapParty) {
               sDrawTextCentered(2, D2Common::Units::GetPlayerData(pUnit)->szCharName, nX, nY);
@@ -2638,12 +2638,12 @@ static void sDrawUnitMarker(D2UnitStrc * pUnit) {
             break;
           }
 
-          D2UnitStrc* pOwner = UNIT::CUnit::MISSILE_GetOwnerUnit(pUnit);
+          D2UnitStrc* pOwner = UNIT::CUnit::MissileGetOwnerUnit(pUnit);
           if (!pOwner || UnitGetType(pOwner) != UNIT_PLAYER) {
             break;
           }
 
-          uint16_t nMyPartyId = UNIT::CUnit::GetPlayerUnitPartyId(UNIT::Player::GetPlayerUnit_UI());
+          uint16_t nMyPartyId = UNIT::CUnit::GetPlayerUnitPartyId(UNIT::Player::GetPlayerUnitUI());
           if (nMyPartyId != 0xffff && nMyPartyId == (uint16_t)UNIT::CUnit::GetPlayerUnitPartyId(pUnit)) {
             break;
           }
@@ -2669,7 +2669,7 @@ static void sDrawUnitMarker(D2UnitStrc * pUnit) {
 static void sDrawPartyMember(D2RosterStrc * pRoster) {
     int nScreenX = 0;
     int nScreenY = 0;
-    D2UnitStrc* pMyPlayer = UNIT::Player::GetPlayerUnit_UI();
+    D2UnitStrc* pMyPlayer = UNIT::Player::GetPlayerUnitUI();
     D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pMyPlayer);
     eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     eD2LevelId eRosterLevel = GAME::Roster::GetRosterArea(pRoster);
@@ -2705,7 +2705,7 @@ static void sDrawPartyMember(D2RosterStrc * pRoster) {
 void __stdcall DrawPlayersAndParty() {
     uint16_t nMemberPartyId;
     D2RosterStrc* pRoster = GAME::Roster::GetNextRosterPlayer(nullptr);
-    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnit_UI();
+    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
     int i = 0;
     D2RoomStrc** pRoomList = 0;
     int nRoomCount = 0;
@@ -2729,7 +2729,7 @@ void __stdcall DrawPlayersAndParty() {
     for (pRoster = GAME::Roster::GetNextRosterPlayer(pRoster); pRoster; pRoster = GAME::Roster::GetNextRosterPlayer(pRoster)) {
       int32_t nMemberGUID;
       nMemberGUID = GAME::Roster::GetRosterGUID(pRoster);
-      pUnit = UNIT::CUnit::UNITS_FindClientSideUnit(nMemberGUID, UNIT_PLAYER);
+      pUnit = UNIT::CUnit::UnitGetFromId(nMemberGUID, UNIT_PLAYER);
       if (!pUnit) {
         nMemberPartyId = GAME::Roster::GetRosterPartyId(pRoster);
         if (nMyPartyId == nMemberPartyId) {
@@ -2751,12 +2751,12 @@ void __stdcall Draw() {
       return;
     }
 
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_Net();
+    D2UnitStrc* pPlayer = UNIT::Player::UnitGetControlUnit();
     if (!pPlayer) {
       return;
     }
 
-    pPlayer = UNIT::Player::GetPlayerUnit_Net();
+    pPlayer = UNIT::Player::UnitGetControlUnit();
     D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pPlayer);
     if (!pRoom) {
       return;
@@ -2766,7 +2766,7 @@ void __stdcall Draw() {
     DrawMap();
     DrawPlayersAndParty();
     AUTOMAP_TextHeightOffset = 0x18;
-    eD2GSGameType eGameType = GAME::Game::CLIENT_GetD2GSGameType();
+    eD2GSGameType eGameType = GAME::Game::GetD2GSGameType();
     int32_t nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(1);
     DrawGamePassword();
     DrawLevelName();
@@ -2776,7 +2776,7 @@ void __stdcall Draw() {
       DrawServerIP();
     }
 
-    BOOL bIsExpansion = GAME::Game::CLIENT_CheckExpansion();
+    BOOL bIsExpansion = GAME::Game::CheckExpansion();
     if (bIsExpansion) {
       DrawExpansionTag();
     }

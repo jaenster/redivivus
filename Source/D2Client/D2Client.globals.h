@@ -185,7 +185,7 @@ extern uint32_t gnWeatherOverlayActId;
 extern D2GameViewStrc * D2GameView;
 extern uint32_t gnAlwaysRun;
 // NAME IS WRONG - this is the accelerator table, not a "loaded" flag. It was typed `bool` while all
-// three of its accesses are dword: CLIENT_LoadLNG stores LoadAcceleratorsA(ghLngLibrary,0x64) here,
+// three of its accesses are dword: LoadLNG stores LoadAcceleratorsA(ghLngLibrary,0x64) here,
 // FreeLanguage clears it, and MessageGameLoop passes it to TranslateAcceleratorA. Retyped HACCEL on
 // the operand width.
 extern HACCEL ghAccelTable;

@@ -79,23 +79,23 @@ namespace D2Client { namespace Draw { namespace LightMap {
 
 // Function declarations
 // Client-side light-map activation callback. Iterates the gpLightMap linked list looking for dynamic (nLightType==2) entries. For each, resolves the owning unit (client- or server-side lookup via bUnknown flag) and checks whether the light radius edge (±nRadiusX>>3 cells in X and Y) touches pRoom via DungeonFindRoomGame. If the light bleeds into pRoom, marks bPixelMapReady=0 so the renderer will rebuild the pixel map for that room on the next frame.
-void __fastcall ACTCALLBACKFN(struct D2RoomStrc * pRoom);
+void __fastcall ActCallbackFunc(struct D2RoomStrc * pRoom);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
-void __stdcall LIGHTMAP_ToggleColorEnabled();
+void __stdcall ToggleColorEnabled();
 struct D2LightMapStrc * __fastcall AllocLightMap(struct D2UnitStrc * pUnit, int32_t nLightType, int32_t nDiameter, uint8_t nGamma, uint8_t nRed, uint8_t nGreen, uint8_t nBlue);
 void __fastcall SetRadiusY(struct D2LightMapStrc * pLightMap, int32_t nValue);
-void __fastcall LIGHTMAP_SetRadius(struct D2LightMapStrc * pLightMap, int32_t nDiameter);
+void __fastcall SetRadius(struct D2LightMapStrc * pLightMap, int32_t nDiameter);
 int32_t __fastcall GetRadiusX(struct D2LightMapStrc * pLightMap);
-int Unreferenced_00474380();
+int Unknown1();
 void __fastcall SetRGB(struct D2LightMapStrc * pLightMap, uint8_t nRed, uint8_t nGreen, uint8_t nBlue);
 void __fastcall FreeLightMap(struct D2LightMapStrc * pLightMap);
-void __fastcall LIGHTMAP_ValidateAndReset(struct D2LightMapStrc * pLightMap);
-void __fastcall ROOM_GetAmbientLightColor(struct D2RoomStrc * pRoom, uint32_t * pIntensity, char * pRed, char * pGreen, char * pBlue, uint32_t bUseLevel);
-void __stdcall LIGHTMAP_InitFromPlayerAndRooms(uint32_t bForceBlack);
-void __stdcall LIGHTMAP_ClearToBlack();
-void __stdcall LIGHTMAP_BuildCollisionFlags();
-int __stdcall LIGHTMAP_GetQualityLevel();
+void __fastcall CheckAndReset(struct D2LightMapStrc * pLightMap);
+void __fastcall RoomGetAmbientLightColor(struct D2RoomStrc * pRoom, uint32_t * pIntensity, char * pRed, char * pGreen, char * pBlue, uint32_t bUseLevel);
+void __stdcall InitFromPlayerAndRooms(uint32_t bForceBlack);
+void __stdcall ClearToBlack();
+void __stdcall BuildCollisionFlags();
+int __stdcall GetQualityLevel();
 // Reads the UI player's X/Y through the same
 // static/dynamic path selector, writes the four-value bounding box (x-0x18, y-0x18, x+0x18, y+0x18)
 // into module state, calls the lightmap init with literal argument 0, then the collision-flag builder,
@@ -106,7 +106,7 @@ int __stdcall LIGHTMAP_GetQualityLevel();
 // @wasnamed LIGHTMAP_UpdatePlayerArea
 // Rebuilds the lightmap for the box +/-0x18 around the UI player, then updates every live light.
 void __stdcall dLightMapUpdate();
-void __stdcall LIGHTMAP_FreeAll();
+void __stdcall FreeAll();
 #endif // D2_MODULE_D2Client
 // 11 internal functions (defined in .cpp)
 

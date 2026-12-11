@@ -4,7 +4,7 @@
   "file": "Source/D2Client/Skills/SkillsDru.cpp",
   "functions": [
     {
-      "name": "Skills_CltStFunc_AddAuraToggleOverlay",
+      "name": "CltStFuncAddAuraToggleOverlay",
       "address": "004f1640",
       "lines": [
         {
@@ -14,9 +14,9 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsDru",
       "calledFunctions": [
-        "Skills_CltStFunc_AddAuraToggleOverlay",
+        "CltStFuncAddAuraToggleOverlay",
         "StatsGetState",
-        "GFX_AddOverlayToUnit"
+        "AddOverlayToUnit"
       ],
       "usedTypes": [
         "D2SkillsTxt",
@@ -43,7 +43,7 @@
       ]
     },
     {
-      "name": "SKILLSDRU_CltCreateElementalMissiles",
+      "name": "CltCreateElementalMissiles",
       "address": "004f16f0",
       "lines": [
         {
@@ -53,15 +53,15 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsDru",
       "calledFunctions": [
-        "SKILLSDRU_CltCreateElementalMissiles",
+        "CltCreateElementalMissiles",
         "GetCooordinates",
-        "MakeMissileAtSkillTarget",
+        "CreateMissileAtSkillTarget",
         "SetUnsetFlags0x40",
         "SetAnimationSpeed",
         "memset",
         "GetXPos",
         "GetYPos",
-        "MakeMissile"
+        "CreateMissile"
       ],
       "usedTypes": [
         "D2SkillArgStrc",
@@ -108,7 +108,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_Dru_Firestorm",
+      "name": "CltDoFuncDruFirestorm",
       "address": "004f1850",
       "lines": [
         {
@@ -118,10 +118,10 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsDru",
       "calledFunctions": [
-        "Skills_CltDoFunc_Dru_Firestorm",
-        "SKILLSASS_GetCltMissileByAuraLevel",
+        "CltDoFuncDruFirestorm",
+        "GetCltMissileByAuraLevel",
         "D2GetSkillCalc",
-        "SKILLSDRU_CltCreateElementalMissiles"
+        "CltCreateElementalMissiles"
       ],
       "usedTypes": [
         "D2SkillsTxt",
@@ -147,7 +147,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_Dru_Twister",
+      "name": "CltDoFuncDruTwister",
       "address": "004f18f0",
       "lines": [
         {
@@ -157,10 +157,10 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsDru",
       "calledFunctions": [
-        "Skills_CltDoFunc_Dru_Twister",
-        "SKILLSASS_GetCltMissileByAuraLevel",
+        "CltDoFuncDruTwister",
+        "GetCltMissileByAuraLevel",
         "D2GetSkillCalc",
-        "SKILLSDRU_CltCreateElementalMissiles"
+        "CltCreateElementalMissiles"
       ],
       "usedTypes": [
         "D2SkillsTxt",
@@ -186,7 +186,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_Dru_Tornado",
+      "name": "CltDoFuncDruTornado",
       "address": "004f1990",
       "lines": [
         {
@@ -196,10 +196,10 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsDru",
       "calledFunctions": [
-        "Skills_CltDoFunc_Dru_Tornado",
-        "SKILLSASS_GetCltMissileByAuraLevel",
+        "CltDoFuncDruTornado",
+        "GetCltMissileByAuraLevel",
         "D2GetSkillCalc",
-        "SKILLSDRU_CltCreateElementalMissiles"
+        "CltCreateElementalMissiles"
       ],
       "usedTypes": [
         "D2SkillsTxt",

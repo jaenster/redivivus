@@ -143,30 +143,30 @@ static int gnActTransitionFadeFrames = 0x1; D2_STATIC_GUARD(gnActTransitionFadeF
 static D2UIFlagInitStrc g_UIFlagInitGameDataPanel1 = {
     /* .eEventType = */ 0x0,
     /* .nMessageOrKeyCode = */ 0x20a,
-    /* .pfHandler = */ &D2Client::GAME::Game::INPUT_HandleMouseWheel
+    /* .pfHandler = */ &D2Client::GAME::Game::InputHandleMouseWheel
 }; D2_STATIC_GUARD(g_UIFlagInitGameDataPanel1, "g_UIFlagInitGameDataPanel1");
 static D2UIFlagInitStrc g_UIFlagInitGameDataPanel2[2] = {
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x208,
-        /* .pfHandler = */ &D2Client::GAME::Game::INPUT_HandleScrollDown
+        /* .pfHandler = */ &D2Client::GAME::Game::InputHandleScrollDown
     },
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x207,
-        /* .pfHandler = */ &D2Client::GAME::Game::INPUT_HandleScrollUp
+        /* .pfHandler = */ &D2Client::GAME::Game::InputHandleScrollUp
     }
 }; D2_STATIC_GUARD(g_UIFlagInitGameDataPanel2, "g_UIFlagInitGameDataPanel2");
 static D2UIFlagInitStrc g_UIFlagInitGameDataPanel3[2] = {
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x20b,
-        /* .pfHandler = */ &D2Client::GAME::Game::INPUT_HandlePageUpDown
+        /* .pfHandler = */ &D2Client::GAME::Game::InputHandlePageUpDown
     },
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x20c,
-        /* .pfHandler = */ &D2Client::GAME::Game::INPUT_HandleScrollToEnd
+        /* .pfHandler = */ &D2Client::GAME::Game::InputHandleScrollToEnd
     }
 }; D2_STATIC_GUARD(g_UIFlagInitGameDataPanel3, "g_UIFlagInitGameDataPanel3");
 char RealmName[32] = {0}; D2_GLOBAL_GUARD(RealmName, "RealmName");
@@ -219,74 +219,74 @@ static D2ClientTimerStrc gLoadTimerDurationMs = {0}; D2_STATIC_GUARD(gLoadTimerD
 
 namespace D2Client { namespace GAME { namespace Game {
 
-uint32_t __stdcall GAME_HasQueuedPrimaryClick_Unref_00402a80() {
+uint32_t __stdcall HasQueuedPrimaryClick() {
     return (uint32_t)(Fog::Debug::hDbgHelpDll != (HMODULE)0x0);
 }
 
-void __fastcall TSIntrusiveList_Clear_Unref_0040f860(StormLinkedListStrc * pListHead) {
+void __fastcall TSIntrusiveListClear(StormLinkedListStrc * pListHead) {
     StormLinkStrc* pSVar1 = &pListHead->head;
     pSVar1->pPrevLink = pSVar1;
     pListHead->nLinkOffset = 0;
     pListHead->head.pNext = ~(uintptr_t)pSVar1;
 }
 
-void __fastcall TSIntrusiveList_Clear_Unref_004179f0(StormLinkedListStrc * pListHead) {
+void __fastcall TSIntrusiveListClear2(StormLinkedListStrc * pListHead) {
     StormLinkStrc* pSVar1 = &pListHead->head;
     pSVar1->pPrevLink = pSVar1;
     pListHead->nLinkOffset = 0;
     pListHead->head.pNext = ~(uintptr_t)pSVar1;
 }
 
-void __fastcall TSIntrusiveList_Clear_Unref_00417a30(StormLinkedListStrc * pListHead) {
+void __fastcall TSIntrusiveListClear3(StormLinkedListStrc * pListHead) {
     StormLinkStrc* pSVar1 = &pListHead->head;
     pSVar1->pPrevLink = pSVar1;
     pListHead->nLinkOffset = 0;
     pListHead->head.pNext = ~(uintptr_t)pSVar1;
 }
 
-void __fastcall TSIntrusiveList_Clear_Unref_00417c30(StormLinkedListStrc * pListHead) {
+void __fastcall TSIntrusiveListClear4(StormLinkedListStrc * pListHead) {
     StormLinkStrc* pSVar1 = &pListHead->head;
     pSVar1->pPrevLink = pSVar1;
     pListHead->nLinkOffset = 0;
     pListHead->head.pNext = ~(uintptr_t)pSVar1;
 }
 
-void __fastcall TSIntrusiveList_Clear_Unref_0041c540(StormLinkedListStrc * pListHead) {
+void __fastcall TSIntrusiveListClear5(StormLinkedListStrc * pListHead) {
     StormLinkStrc* pSVar1 = &pListHead->head;
     pSVar1->pPrevLink = pSVar1;
     pListHead->nLinkOffset = 0;
     pListHead->head.pNext = ~(uintptr_t)pSVar1;
 }
 
-void __fastcall TSIntrusiveList_Clear_Unref_0041eb20(StormLinkedListStrc * pListHead) {
+void __fastcall TSIntrusiveListClear6(StormLinkedListStrc * pListHead) {
     StormLinkStrc* pSVar1 = &pListHead->head;
     pSVar1->pPrevLink = pSVar1;
     pListHead->nLinkOffset = 0;
     pListHead->head.pNext = ~(uintptr_t)pSVar1;
 }
 
-void __fastcall TSIntrusiveList_Clear_Unref_00426ac0(StormLinkedListStrc * pListHead) {
+void __fastcall TSIntrusiveListClear7(StormLinkedListStrc * pListHead) {
     StormLinkStrc* pSVar1 = &pListHead->head;
     pSVar1->pPrevLink = pSVar1;
     pListHead->nLinkOffset = 0;
     pListHead->head.pNext = ~(uintptr_t)pSVar1;
 }
 
-void __stdcall GAME_SetAppModeContinue() {
+void __stdcall SetAppModeContinue() {
     ClientModeInGame::gdwAppMode = APPMODE_CONTINUE;
 }
 
-void __fastcall GAMEDATA_TimerInitWithTickCount(uint32_t * pTimerStruct, int, uint32_t dwDurationMs) {
+void __fastcall TimerInitWithTickCount(uint32_t * pTimerStruct, int, uint32_t dwDurationMs) {
     DWORD dwNowTick = GetTickCount();
     *pTimerStruct = dwNowTick;
     pTimerStruct[1] = dwDurationMs;
 }
 
-int __fastcall Unreferenced_0044be10(int * pPair) {
+int __fastcall Unknown1(int * pPair) {
     return pPair[1] + *pPair;
 }
 
-uint16_t __fastcall GAMEDATA_SetByteInUshort(uint16_t * pWord, uint16_t byteValue) {
+uint16_t __fastcall SetByteInUshort(uint16_t * pWord, uint16_t byteValue) {
     *pWord = *pWord & 0xe0ff | byteValue << 8;
     return *pWord;
 }
@@ -297,7 +297,7 @@ void __fastcall SetRunKeyDown(BOOL bRunKeyDown) {
     gRunKeyDown = bRunKeyDown;
 }
 
-BOOL __stdcall GAME_GetRunKeyDown() {
+BOOL __stdcall GetRunKeyDown() {
     return gRunKeyDown;
 }
 
@@ -312,11 +312,11 @@ BOOL __stdcall GetGlobalAlwaysRun() {
 }
 
 // 1.14d mac: 0006e559
-void __fastcall GAMEDATA_SetClickModifier(int32_t bModifierDown) {
+void __fastcall SetClickModifier(int32_t bModifierDown) {
     gClickModifierDown = bModifierDown;
 }
 
-BOOL __stdcall GAME_GetClickModifierDown() {
+BOOL __stdcall GetClickModifierDown() {
     return gClickModifierDown;
 }
 
@@ -337,32 +337,32 @@ uint16_t __stdcall GetMouseClickFlags() {
     return flags;
 }
 
-void __stdcall GAME_SetMouseButtonEventPending() {
+void __stdcall SetMouseButtonEventPending() {
     gbMouseButtonEventPending = 1;
 }
 
 // 1.14d mac: 0006e5c5
-uint32_t __stdcall GAME_GetPrimaryClickState() {
+uint32_t __stdcall GetPrimaryClickState() {
     return gnPrimaryClickState;
 }
 
 // 1.14d mac: 0006e5d6
-int __stdcall GAME_GetMouseButtonEventState() {
+int __stdcall GetMouseButtonEventState() {
     return gnMouseButtonEventState;
 }
 
-int __stdcall GAME_GetQueuedSecondaryClick() {
+int __stdcall GetQueuedSecondaryClick() {
     return gQueuedSecondaryClick;
 }
 
 // 1.14d mac: 0006e5e7
-int __stdcall GAMEDATA_GetQueuedPrimaryClick() {
+int __stdcall GetQueuedPrimaryClick() {
     return gQueuedPrimaryClick;
 }
 
 // Handle under-mouse primary click: set queued click, build flags, call ClickMap(0,...).
 // 1.14d mac: 00071f91
-void __stdcall UnderMouse_PrimaryClick(D2UIMouseMsgStrc * pMsg) {
+void __stdcall UnderMousePrimaryClick(D2UIMouseMsgStrc * pMsg) {
     gnPrimaryClickState = 4;
     gbMouseButtonEventPending = 0;
     Select::SetCanBeSelectedToFalse();
@@ -371,7 +371,7 @@ void __stdcall UnderMouse_PrimaryClick(D2UIMouseMsgStrc * pMsg) {
     }
 
     gQueuedPrimaryClick = 1;
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
+    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
     uint16_t mouseEventFlags = 0;
     if (gRunKeyDown) {
       mouseEventFlags = 8;
@@ -392,16 +392,16 @@ void __stdcall UnderMouse_PrimaryClick(D2UIMouseMsgStrc * pMsg) {
 }
 
 // 1.14d mac: 0006e5f8
-uint32_t __stdcall GAME_HasQueuedPrimaryClick() {
+uint32_t __stdcall HasQueuedPrimaryClick2() {
     return (uint32_t)(gnQueuedPrimaryClickX != 0);
 }
 
-uint32_t __stdcall GAME_HasQueuedSecondaryClickX() {
+uint32_t __stdcall HasQueuedSecondaryClickX() {
     return (uint32_t)(gnQueuedSecondaryClickX != 0);
 }
 
 // Process queued primary click: build flags and call ClickMap(1,x,y,flags).
-// The player pointer stays in ECX across the call to GetMouseClickFlags (MOV ECX,EAX after GetPlayerUnit_UI, CALL GetMouseClickFlags, TEST ECX,ECX): GetMouseClickFlags (0044bec0) writes only EAX.
+// The player pointer stays in ECX across the call to GetMouseClickFlags (MOV ECX,EAX after GetPlayerUnitUI, CALL GetMouseClickFlags, TEST ECX,ECX): GetMouseClickFlags (0044bec0) writes only EAX.
 void __stdcall ProcessQueuedPrimaryClick() {
     gnPrimaryClickState = 8;
     if (!(ServerLoadingComplete && gQueuedPrimaryClick && !gbMouseButtonEventPending)) {
@@ -409,7 +409,7 @@ void __stdcall ProcessQueuedPrimaryClick() {
     }
 
     gnQueuedPrimaryClickX = 1;
-    D2UnitStrc* pDVar1 = UNIT::Player::GetPlayerUnit_UI();
+    D2UnitStrc* pDVar1 = UNIT::Player::GetPlayerUnitUI();
     uint32_t dwClickFlags = GetMouseClickFlags();
     uint16_t mouseEventFlags = (uint16_t)dwClickFlags;
     if (!(pDVar1 && UnitGetType(pDVar1) == UNIT_PLAYER)) {
@@ -430,7 +430,7 @@ void __stdcall ProcessPrimaryClickImmediate() {
       return;
     }
 
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
+    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
     if (!(pPlayer && UnitGetType(pPlayer) == UNIT_PLAYER)) {
       return;
     }
@@ -451,7 +451,7 @@ void __stdcall ProcessPrimaryClickImmediate() {
 
 // WM_LBUTTONUP handler: forwards to ProcessPrimaryClickImmediate.
 // 1.14d mac: 00072064
-void __stdcall INPUT_HandlePrimaryClickUp(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputHandlePrimaryClickUp(D2UIMouseMsgStrc * pMsg) {
     ProcessPrimaryClickImmediate();
 }
 
@@ -475,8 +475,8 @@ static inline BOOL INPUT_IsPointInRightPanel(int32_t nX, int32_t nY) {
     return bInPanel;
 }
 
-// The player pointer stays in ECX across the call to GetMouseClickFlags (MOV ECX,EAX after GetPlayerUnit_UI, CALL GetMouseClickFlags, TEST ECX,ECX): GetMouseClickFlags (0044bec0) writes only EAX.
-void __stdcall INPUT_HandleRightClick(D2UIMouseMsgStrc * pMsg) {
+// The player pointer stays in ECX across the call to GetMouseClickFlags (MOV ECX,EAX after GetPlayerUnitUI, CALL GetMouseClickFlags, TEST ECX,ECX): GetMouseClickFlags (0044bec0) writes only EAX.
+void __stdcall InputHandleRightClick(D2UIMouseMsgStrc * pMsg) {
     gnMouseButtonEventState = 4;
     gbMouseButtonEventPending = 0;
     Select::SetCanBeSelectedToFalse();
@@ -496,7 +496,7 @@ void __stdcall INPUT_HandleRightClick(D2UIMouseMsgStrc * pMsg) {
     }
 
     gQueuedSecondaryClick = 1;
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
+    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
     int32_t nFlags = GetMouseClickFlags();
     if (pPlayer && UnitGetType(pPlayer) == UNIT_PLAYER) {
       gQueuedSecondaryClick = UNIT::Player::ClickMap(3, (uint32_t)pMsg->uLParam.sMousePos.nMouseX, (uint32_t)pMsg->uLParam.sMousePos.nMouseY, (uint16_t)nFlags);
@@ -515,7 +515,7 @@ void __stdcall ProcessQueuedSecondaryClick() {
     }
 
     gnQueuedSecondaryClickX = 1;
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
+    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
     uint16_t mouseEventFlags = 0;
     if (gRunKeyDown) {
       mouseEventFlags = 8;
@@ -533,7 +533,7 @@ void __stdcall ProcessQueuedSecondaryClick() {
     UNIT::Player::ClickMap(4, Cursor::GetMouseX(), Cursor::GetMouseY(), mouseEventFlags);
 }
 
-void Unreferenced_0044c340() {
+void ResetMouseClickState() {
     gnMouseButtonEventState = 0x10;
     gQueuedSecondaryClick = 0;
     gnQueuedSecondaryClickX = 1;
@@ -542,7 +542,7 @@ void Unreferenced_0044c340() {
 }
 
 // 1.14d mac: 0007229f
-void __stdcall INPUT_HandleSecondaryClick(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputHandleSecondaryClick(D2UIMouseMsgStrc * pMsg) {
     gnMouseButtonEventState = 0x10;
     gQueuedSecondaryClick = 0;
     gnQueuedSecondaryClickX = 1;
@@ -552,7 +552,7 @@ void __stdcall INPUT_HandleSecondaryClick(D2UIMouseMsgStrc * pMsg) {
       return;
     }
 
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
+    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
     if (pPlayer && UnitGetType(pPlayer) == UNIT_PLAYER) {
       gQueuedSecondaryClick = UNIT::Player::ClickMap(5, (uint32_t)pMsg->uLParam.sMousePos.nMouseX, (uint32_t)pMsg->uLParam.sMousePos.nMouseY, (uint16_t)pMsg->nWParam);
     }
@@ -563,9 +563,9 @@ void __stdcall INPUT_HandleSecondaryClick(D2UIMouseMsgStrc * pMsg) {
 }
 
 // 1.14d mac: 00071822
-void __stdcall INPUT_HandleMouseWheel(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputHandleMouseWheel(D2UIMouseMsgStrc * pMsg) {
     // Static local variables (originally global data)
-    static int gnMouseWheelScrollAccumulator; D2_STATIC_GUARD_BSS(gnMouseWheelScrollAccumulator, "D2Client::GAME::Game::INPUT_HandleMouseWheel::gnMouseWheelScrollAccumulator");
+    static int gnMouseWheelScrollAccumulator; D2_STATIC_GUARD_BSS(gnMouseWheelScrollAccumulator, "D2Client::GAME::Game::InputHandleMouseWheel::gnMouseWheelScrollAccumulator");
 
     if (!ServerLoadingComplete) {
       return;
@@ -584,7 +584,7 @@ void __stdcall INPUT_HandleMouseWheel(D2UIMouseMsgStrc * pMsg) {
 }
 
 // 1.14d mac: 000717a8
-void __stdcall INPUT_HandleScrollDown(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputHandleScrollDown(D2UIMouseMsgStrc * pMsg) {
     if (!ServerLoadingComplete) {
       return;
     }
@@ -596,7 +596,7 @@ void __stdcall INPUT_HandleScrollDown(D2UIMouseMsgStrc * pMsg) {
 }
 
 // 1.14d mac: 000717e5
-void __stdcall INPUT_HandleScrollUp(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputHandleScrollUp(D2UIMouseMsgStrc * pMsg) {
     if (!ServerLoadingComplete) {
       return;
     }
@@ -608,7 +608,7 @@ void __stdcall INPUT_HandleScrollUp(D2UIMouseMsgStrc * pMsg) {
 }
 
 // 1.14d mac: 00071700
-void __stdcall INPUT_HandlePageUpDown(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputHandlePageUpDown(D2UIMouseMsgStrc * pMsg) {
     if (!ServerLoadingComplete) {
       return;
     }
@@ -626,7 +626,7 @@ void __stdcall INPUT_HandlePageUpDown(D2UIMouseMsgStrc * pMsg) {
 }
 
 // 1.14d mac: 00071754
-void __stdcall INPUT_HandleScrollToEnd(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputHandleScrollToEnd(D2UIMouseMsgStrc * pMsg) {
     if (!ServerLoadingComplete) {
       return;
     }
@@ -644,7 +644,7 @@ void __stdcall INPUT_HandleScrollToEnd(D2UIMouseMsgStrc * pMsg) {
 }
 
 // 1.14d mac: 0007233e
-void __stdcall INPUT_HandleSysCommand(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputHandleSysCommand(D2UIMouseMsgStrc * pMsg) {
     uint16_t wSysCommand = (uint16_t)pMsg->nWParam & 0xfff0;
     if (wSysCommand != 0xf130 && wSysCommand != 0xf100) {
       uint32_t bIsFullscreen;
@@ -664,7 +664,7 @@ void __stdcall INPUT_HandleSysCommand(D2UIMouseMsgStrc * pMsg) {
 }
 
 // 1.14d mac: 00071ee5
-void __stdcall INPUT_HandlePassthrough(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputHandlePassthrough(D2UIMouseMsgStrc * pMsg) {
     pMsg->bHandled = 1;
     pMsg->dwResult = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
@@ -703,12 +703,12 @@ void __stdcall HandleMouseButtonEvent(D2UIMouseMsgStrc * pMouseEvent) {
     pMouseEvent->bHandled = 0;
 }
 
-void __fastcall ClientInit_Noop04_Unref_0044c6a0(D2IniConfigStrc * pIni) {
+void __fastcall Unknown2(D2IniConfigStrc * pIni) {
 
 }
 
 // 1.14d mac: 0006e60a
-void __stdcall GAMEDATA_CheckAutomapCenterOnLoad() {
+void __stdcall CheckAutomapCenterOnLoad() {
     if (!ServerLoadingComplete) {
       return;
     }
@@ -722,18 +722,18 @@ void __stdcall GAMEDATA_CheckAutomapCenterOnLoad() {
     UI::ui::CloseActivePanels(1, 0);
 }
 
-void __stdcall NET_D2GS_CLIENT_HandleAllNonVariableSizePackets() {
+void __stdcall D2GSHandleAllNonVariableSizePackets() {
     uint32_t iSize;
     uint8_t pBytes[512];
     do {
       iSize = D2Net::SRC::Client::ExtractPacketSizeFrom0xAE((char*)pBytes, 0x200);
-      SCmd::NET_D2GS_CLIENT_PacketHandle_from0xAF(pBytes, iSize);
+      SCmd::SCmdConnectionState(pBytes, iSize);
       /* DWORD dwMilliseconds for Sleep */ Sleep(0);
     } while (iSize != -1);
 
     do {
       iSize = D2Net::SRC::Client::ExtractPacketSizeTo0xAE((char*)pBytes, 0x200);
-      SCmd::NET_D2GS_CLIENT_PacketHandle_to0xAF((char*)pBytes, iSize);
+      SCmd::D2GSPacketHandleTo0xAF((char*)pBytes, iSize);
       /* DWORD dwMilliseconds for Sleep */ Sleep(0);
     } while (iSize != -1);
 }
@@ -743,7 +743,7 @@ void __stdcall GameLoop() {
     D2RoomStrc* pRoom;
     for (pRoom = D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomFromAct(sgpDrlgAct); pRoom; pRoom = pRoom->pDrlgRoomNext) {
       if (!(pRoom->eFlags & 1)) {
-        Source::ClientEngine::DRLGROOM_SpawnRandomMonsters(pRoom);
+        Source::ClientEngine::DrlgRoomSpawnRandomMonsters(pRoom);
         UNIT::CUnit::CreateUnitsForMissiles(pRoom);
         Source::ClientEngine::DenOfEvilLight(pRoom);
         pRoom->eFlags |= 1;
@@ -752,17 +752,17 @@ void __stdcall GameLoop() {
 }
 
 // Client-side world update. Runs at 25 FPS (same cadence as server loop).
-// Per-frame: GameLoop -> UpdateGfxState -> AnimateTiles -> UpdateLights -> Gfx_UpdateNearbyUnitGfx.
+// Per-frame: GameLoop -> UpdateGfxState -> AnimateTiles -> UpdateLights -> sUpdateNearbyUnitGfx.
 // Also: day/night cycle, room activation, automap, periodic FreeDungeons (13th frame).
 // 1.14d mac: 0006fc2a
 void __stdcall ClientSideGameLoop() {
     gClientGameData.uGlobalTickCountA = GetTickCount();
     GameLoop();
-    UNIT::CUnit::CLIENT_UpdateUnitGfxState();
+    UNIT::CUnit::UpdateUnitGfxState();
     D2RoomStrc* pRoom = UNIT::CUnit::GetCurrentRoom();
     D2Common::DUNGEON::Dungeon::AnimateTiles(pRoom);
-    Source::ClientEngine::ClientLight_UpdateLightTimers();
-    Engine::Gfx::GFXProcessGameGfxLists(1);
+    Source::ClientEngine::UpdateLightTimers();
+    Engine::Gfx::GfxProcessGameGfxLists(1);
     pRoom = UNIT::CUnit::GetCurrentRoom();
     BOOL periodChanged = D2Common::Environment::DrlgEnvUpdatePeriodOfDay(sgpDrlgAct, pRoom);
     if (periodChanged) {
@@ -781,7 +781,7 @@ void __stdcall ClientSideGameLoop() {
 }
 
 // 1.14d mac: 0006e65f
-void __stdcall GAMEDATA_InitializeEclipseEnvironment() {
+void __stdcall InitEclipseEnvironment() {
     if (sgpDrlgAct) {
       D2Common::Environment::DrlgEnvInitEnvironment(sgpDrlgAct, UNIT::CUnit::GetCurrentRoom(), 5, 0, 1);
       return;
@@ -791,32 +791,32 @@ void __stdcall GAMEDATA_InitializeEclipseEnvironment() {
 }
 
 // 1.14d mac: 0006e8de
-void __stdcall ExitFunction(uint32_t dwArg1, uint32_t dwArg2, uint32_t dwArg3) {
+void __stdcall ExitFunc(uint32_t dwArg1, uint32_t dwArg2, uint32_t dwArg3) {
     D2gfx::D2GFX::D2GfxDestroyWindow();
     D2gfx::D2GFX::Release();
 }
 
 // 1.14d mac: 0006e8f2
-void __fastcall D2CLIENT_SetExitVar2(BOOL bResult) {
+void __fastcall SetExitVar2(BOOL bResult) {
     D2CLIENT_ExitVar2 = bResult;
 }
 
 // 1.14d mac: 0006e906
-BOOL __stdcall GAMEDATA_GetExitFlag2() {
+BOOL __stdcall GetExitFlag2() {
     return D2CLIENT_ExitVar2;
 }
 
 // JMP thunk
 // 1.14d mac: 0006ef28
-void __stdcall thunk_WEATHER_FreeDC6Graphics() {
-    ::D2Client::Draw::Weather::WEATHER_FreeDC6Graphics();
+void __stdcall WeatherFreeDC6GraphicsThunk() {
+    ::D2Client::Draw::Weather::FreeDC6Graphics();
 }
 
-// GAME_FreeClientSideStructures - Client-side cleanup: frees game structures, UI elements, memory pools.
+// FreeClientSideStructures - Client-side cleanup: frees game structures, UI elements, memory pools.
 // @sourcefile .\GAME\Game.cpp
 // 1.14d mac: 0006ef31
-void __stdcall GAME_FreeClientSideStructures() {
-    D2Client::Draw::Weather::WEATHER_FreeDC6Graphics();
+void __stdcall FreeClientSideStructures() {
+    D2Client::Draw::Weather::FreeDC6Graphics();
     PalShift::FreeGamePalShift();
     UNIT::CUnit::FreeAllUnits();
     if (sgpDrlgAct) {
@@ -830,8 +830,8 @@ void __stdcall GAME_FreeClientSideStructures() {
     View::FreeGameView(D2GameView);
     D2GameView = 0;
     UI::Draw::FreeDraw();
-    D2Client::Draw::Weather::ENV_FreeClientSide_NoOp();
-    D2Client::Draw::LightMap::LIGHTMAP_FreeAll();
+    D2Client::Draw::Weather::EnvFreeClientSideNoOp();
+    D2Client::Draw::LightMap::FreeAll();
     D2Client::Draw::Weather::Free();
     Fog::Memory::FreeMemoryPool(gClientGameData.gpClientPoolManager);
     memset(&gClientGameData, 0, sizeof(gClientGameData));
@@ -839,9 +839,9 @@ void __stdcall GAME_FreeClientSideStructures() {
 }
 
 // 1.14d mac: 0006f127
-void __fastcall GAMEDATA_SetDrawFunction(int32_t nDrawMode) {
+void __fastcall SetDrawFunc(int32_t nDrawMode) {
     // Static local variables (originally global data)
-    static fnClientDrawProc gapfnClientDrawProcs[3] = { &D2Client::GAME::Game::InGameDraw, &D2Client::Engine::LOADER_DrawInsertDiscScreen, &D2Client::Engine::LOADER_DrawConnectionLostScreen }; D2_STATIC_GUARD(gapfnClientDrawProcs, "D2Client::GAME::Game::GAMEDATA_SetDrawFunction::gapfnClientDrawProcs");
+    static fnClientDrawProc gapfnClientDrawProcs[3] = { &D2Client::GAME::Game::InGameDraw, &D2Client::Engine::LoaderDrawInsertDiscScreen, &D2Client::Engine::LoaderDrawConnectionLostScreen }; D2_STATIC_GUARD(gapfnClientDrawProcs, "D2Client::GAME::Game::SetDrawFunc::gapfnClientDrawProcs");
 
     gClientGameData.nZeroHead = nDrawMode;
     gClientGameData.CurrentDrawFunction = gapfnClientDrawProcs[nDrawMode];
@@ -864,7 +864,7 @@ static inline int ROOM_GetLevelBlankScreen(D2RoomStrc * pRoom) {
     return pLevelTxt->BlankScreen;
 }
 
-int __stdcall GAMEDATA_GetCurrentLevelBlankScreen() {
+int __stdcall GetCurrentLevelBlankScreen() {
     D2RoomStrc* pRoom = UNIT::CUnit::GetCurrentRoom();
     if (!pRoom) {
       return 0;
@@ -880,7 +880,7 @@ int __stdcall GAMEDATA_GetCurrentLevelBlankScreen() {
     return pDVar1->BlankScreen;
 }
 
-// Main render entry point. Called per-frame from CLIENT_GameLoopFrame.
+// Main render entry point. Called per-frame from GameLoopFrame.
 // Flow: BeginScene -> Draw world (floor/units/roofs) -> Draw UI -> EndScene -> Present.
 // Viewport centered on player, supports shake, perspective, isometric transform.
 void __fastcall InGameDraw(int32_t bSkipCursor) {
@@ -893,19 +893,19 @@ void __fastcall InGameDraw(int32_t bSkipCursor) {
       return;
     }
 
-    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnit_UI();
+    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
     struct {
       int nLeft;
       int nTop;
       int nRight;
       int nBottom;
     } tViewRect;
-    View::VIEW_GetViewRect(D2GameView, &tViewRect.nLeft, &tViewRect.nTop, &tViewRect.nRight, &tViewRect.nBottom);
+    View::GetViewRect(D2GameView, &tViewRect.nLeft, &tViewRect.nTop, &tViewRect.nRight, &tViewRect.nBottom);
     uint32_t myCenterY;
     uint32_t myCenterX;
     myCenterX = D2Common::Units::GetScreenX(pUnit) - (tViewRect.nRight - tViewRect.nLeft) / 2;
     myCenterY = D2Common::Units::GetScreenY(pUnit) - (tViewRect.nBottom - tViewRect.nTop) / 2;
-    View::SHAKE_AdjustCenterByShake(&myCenterX, &myCenterY);
+    View::ShakeAdjustCenterByShake(&myCenterX, &myCenterY);
     if (gnLastCameraWorldX != -1 || gnLastCameraWorldY != -1) {
       gnCameraWorldDeltaX = myCenterX - gnLastCameraWorldX;
       gnCameraWorldDeltaY = myCenterY - gnLastCameraWorldY;
@@ -914,7 +914,7 @@ void __fastcall InGameDraw(int32_t bSkipCursor) {
     gnLastCameraWorldX = myCenterX;
     gnLastCameraWorldY = myCenterY;
     View::SetCenterXY(D2GameView, myCenterX, myCenterY);
-    View::GAMEVIEW_PrepareScene(D2GameView, 0);
+    View::PrepareScene(D2GameView, 0);
     D2Client::Draw::Weather::WeatherEffects();
     uint8_t nRed;
     uint8_t nGreen;
@@ -940,7 +940,7 @@ void __fastcall InGameDraw(int32_t bSkipCursor) {
       Cursor::DrawCursor();
     }
 
-    Rendering::DRAW_UI_FPSStats();
+    Rendering::DrawUIFPSStats();
     if (gnActTransitionFadeFrames) {
       D2gfx::D2GFX::ClearScreen(0);
       gnActTransitionFadeFrames--;
@@ -1047,7 +1047,7 @@ void __stdcall DrawLoadingMessage() {
 }
 
 // Compute frame-skip level based on elapsed ticks and fps_drawn.
-uint32_t __fastcall ComputeFrameSkipLevel(int32_t nElapsedTicks, int, int32_t nFpsDrawn) {
+uint32_t __fastcall CalcFrameSkipLevel(int32_t nElapsedTicks, int, int32_t nFpsDrawn) {
     uint32_t nSkipLevel = 0;
     if (nFpsDrawn < 7) {
       nSkipLevel = 1;
@@ -1080,7 +1080,7 @@ void __stdcall UpdateFrameStats() {
     gClientGameData.framesSkipped = 0;
 }
 
-int Unreferenced_0044cd40() {
+int ResetFrameStats() {
     gClientGameData.gdwLastFrameSyncTick = gClientGameData.uGlobalTickCountA;
     gClientGameData.fps_drawn = 0x19;
     gClientGameData.fps_skip = 0;
@@ -1090,13 +1090,13 @@ int Unreferenced_0044cd40() {
 }
 
 // 1.14d mac: 0006f3e9
-void __stdcall GAMEDATA_SendPeriodicPing() {
+void __stdcall SendPeriodicPing() {
     DWORD dwCurrentTick = GetTickCount();
     if (gClientGameData.TickToSendPingToServer >= dwCurrentTick) {
       return;
     }
 
-    Msg::NET_D2GS_CLIENT_Send_0x6D_PING();
+    Msg::SendPing();
     gClientGameData.dwGlobalTickCountD = dwCurrentTick;
     if (ClientModeInGame::D2IniData_client->eCTEMP_eD2PlayerStatus & 4) {
       gClientGameData.TickToSendPingToServer = dwCurrentTick + 5000;
@@ -1106,7 +1106,7 @@ void __stdcall GAMEDATA_SendPeriodicPing() {
 }
 
 // 1.14d mac: 0006f41e
-void __fastcall NET_D2GS_CLIENT_Incoming0x8F_HEARTBEAT_PING(char * pBytes) {
+void __fastcall SCmdHeartbeatPing(char * pBytes) {
     gClientGameData.gdwWardenResponseTickPart4 = *(uint32_t*)(pBytes + 1);
     gClientGameData.gdwWardenResponseTickPart3 = *(uint32_t*)(pBytes + 5);
     gClientGameData.gdwWardenResponseTickPart2 = *(uint32_t*)(pBytes + 9);
@@ -1127,12 +1127,12 @@ void __fastcall NET_D2GS_CLIENT_Incoming0x8F_HEARTBEAT_PING(char * pBytes) {
 }
 
 // 1.14d mac: 0006ef14
-void __fastcall GAME_SetSkillDelayEndFrame(int32_t nValue) {
+void __fastcall SetSkillDelayEndFrame(int32_t nValue) {
     gClientGameData.gnGameDataValue04fc = nValue;
 }
 
 // 1.14d mac: 0006f48c
-uint32_t __stdcall GAME_GetSkillDelayEndFrame() {
+uint32_t __stdcall GetSkillDelayEndFrame() {
     return gClientGameData.gnGameDataValue04fc;
 }
 
@@ -1141,11 +1141,11 @@ uint32_t __stdcall GetPing() {
 }
 
 // 1.14d mac: 0006f4ae
-uint32_t __stdcall GAME_GetAveragePing() {
+uint32_t __stdcall GetAveragePing() {
     return gClientGameData.gnAveragePing;
 }
 
-char * GAME_GetWardenResponseTickPart4Ptr() {
+char * GetWardenResponseTickPart4Ptr() {
     return (char*)&gClientGameData.gdwWardenResponseTickPart4;
 }
 
@@ -1180,10 +1180,10 @@ void __stdcall UpdateMouseModifierKeyState() {
     gClickModifierDown = 0;
 }
 
-// pfModes_Save: if hosting, queue EnterGame; otherwise return current client app mode.
-eD2ClientAppMode __stdcall pfModes_Save() {
+// PfModesSave: if hosting, queue EnterGame; otherwise return current client app mode.
+eD2ClientAppMode __stdcall PfModesSave() {
     // Static local variables (originally global data)
-    static eD2ClientAppMode eD2ClientAppMode_0070ef18 = APPMODE_HOST; D2_STATIC_GUARD(eD2ClientAppMode_0070ef18, "D2Client::GAME::Game::pfModes_Save::eD2ClientAppMode_0070ef18");
+    static eD2ClientAppMode eD2ClientAppMode_0070ef18 = APPMODE_HOST; D2_STATIC_GUARD(eD2ClientAppMode_0070ef18, "D2Client::GAME::Game::PfModesSave::eD2ClientAppMode_0070ef18");
 
     if (eD2ClientAppMode_0070ef18 == APPMODE_HOST) {
       ClientModeInGame::ClientAppModeQueue(APPMODE_ENTERGAME);
@@ -1194,7 +1194,7 @@ eD2ClientAppMode __stdcall pfModes_Save() {
 
 // Advance beta screen slideshow to next page.
 // 1.14d mac: 00071f3f
-void __stdcall BetaScreen_NextPage(D2UIMouseMsgStrc * pMsg) {
+void __stdcall BetaScreenNextPage(D2UIMouseMsgStrc * pMsg) {
     gBetaScreenIndex++;
     pMsg->bHandled = 1;
     pMsg->dwResult = 0;
@@ -1203,7 +1203,7 @@ void __stdcall BetaScreen_NextPage(D2UIMouseMsgStrc * pMsg) {
 
 // Advance beta screen slideshow if not blocked by input flag.
 // 1.14d mac: 00071f65
-void __stdcall BetaScreen_NextPageIfVisible(D2UIMouseMsgStrc * pMsg) {
+void __stdcall BetaScreenNextPageIfVisible(D2UIMouseMsgStrc * pMsg) {
     if (!(pMsg->uLParam.nLParam & 0x40000000U)) {
       gBetaScreenIndex++;
     }
@@ -1298,7 +1298,7 @@ uint32_t __stdcall DrawBetaScreen(uint32_t dwUnused) {
         /* `DrawBetaScreen` caches the DC6 at `gD2QServer.congratsBgImage` when nullptr.
                           */ if (!gBetaScreenEntries[nScreenIndex].cachedImage) {
           /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szImagePath, "%s\\ui\\betascreens\\%s", "DATA\\GLOBAL", gBetaScreenEntries[nScreenIndex].fileName);
-          pLoadedImage = Core::Archive::IMAGE_LoadDC6Ex(szImagePath, 0);
+          pLoadedImage = Core::Archive::ImageLoadDC6Ex(szImagePath, 0);
           gBetaScreenEntries[gBetaScreenIndex].cachedImage = pLoadedImage;
           gBetaScreenEntries[gBetaScreenIndex].lastLoadTick = GetTickCount();
           D2Win::Src::D2WinPalette::LoadActPalette(gBetaScreenEntries[gBetaScreenIndex].paletteIndex);
@@ -1341,7 +1341,7 @@ uint32_t __stdcall DrawBetaScreen(uint32_t dwUnused) {
       nScreenCount = gnBetaScreenCount;
       do {
         if (ppCachedImage->cachedImage) {
-          Core::Archive::DC6_FreeAndDelete(ppCachedImage->cachedImage);
+          Core::Archive::DC6FreeAndDelete(ppCachedImage->cachedImage);
           nScreenCount = gnBetaScreenCount;
           ppCachedImage->cachedImage = 0;
           ppCachedImage->lastLoadTick = 0;
@@ -1352,12 +1352,12 @@ uint32_t __stdcall DrawBetaScreen(uint32_t dwUnused) {
       } while (iScreen < nScreenCount);
     }
 
-    ClientModeInGame::D2CLIENT_SetExitVar1(0);
+    ClientModeInGame::SetExitVar1(0);
     return 1;
 }
 
 // 1.14d mac: 00071eff
-static inline BOOL __stdcall GAMEDATA_IsMouseInRect(int32_t leftX, int32_t bottomY, int32_t width, int32_t height) {
+static inline BOOL __stdcall sIsMouseInRect(int32_t leftX, int32_t bottomY, int32_t width, int32_t height) {
     int nMouseX = Cursor::GetMouseX();
     int nMouseY = Cursor::GetMouseY();
     if (nMouseX >= leftX && nMouseX <= leftX + width && nMouseY >= bottomY - height && nMouseY <= bottomY) {
@@ -1369,7 +1369,7 @@ static inline BOOL __stdcall GAMEDATA_IsMouseInRect(int32_t leftX, int32_t botto
 
 // Set gCongratzOkClicked when congratz screen is clicked.
 // 1.14d mac: 00071e51
-void __stdcall Congratz_SetOkClicked(D2UIMouseMsgStrc * pMsg) {
+void __stdcall CongratzSetOkClicked(D2UIMouseMsgStrc * pMsg) {
     if (!(pMsg->uLParam.nLParam & 0x40000000U)) {
       gCongratzOkClicked = 1;
     }
@@ -1380,7 +1380,7 @@ void __stdcall Congratz_SetOkClicked(D2UIMouseMsgStrc * pMsg) {
 }
 
 // 1.14d mac: 0007021d
-int32_t __fastcall GAMEDATA_GetCenteredTextX(uint16_t nStringId, int32_t nCenterX) {
+int32_t __fastcall GetCenteredTextX(uint16_t nStringId, int32_t nCenterX) {
     int iClear;
     uint16_t wszText[100];
     for (iClear = 0; iClear < (int)_countof(wszText); iClear++) {
@@ -1393,7 +1393,7 @@ int32_t __fastcall GAMEDATA_GetCenteredTextX(uint16_t nStringId, int32_t nCenter
     return nCenterX - nTextWidth;
 }
 
-void __stdcall GAMEDATA_DrawLoadingScreenText() {
+void __stdcall DrawLoadingScreenText() {
     int iLoop;
     uint16_t wszText[100];
     int nCenterX = UI::ui::ScreenSizeX / 2;
@@ -1412,7 +1412,7 @@ void __stdcall GAMEDATA_DrawLoadingScreenText() {
 
     D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x13ea), nTextX, nTextY, 4, 0);
     if (!gClientGameData.CLIENT_bExpansion) {
-      nTextWidth = GAMEDATA_GetCenteredTextX(0x13eb, UI::ui::ScreenSizeX / 2);
+      nTextWidth = GetCenteredTextX(0x13eb, UI::ui::ScreenSizeX / 2);
       D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x13eb), nTextWidth, 0x6b, 4, 0);
     }
 
@@ -1439,7 +1439,7 @@ void __stdcall SetExitCutscenePlayed() {
 }
 
 // 1.14d mac: 00070e01
-void __stdcall D2CLIENT_SetExitVar3ToTrue() {
+void __stdcall SetExitVar3ToTrue() {
     D2CLIENT_ExitVar3 = 1;
 }
 
@@ -1449,24 +1449,24 @@ void __fastcall SetPendingExitCutsceneId(int32_t nCutsceneId) {
 }
 
 // 1.14d mac: 00070e7e
-D2BNetClientCallbacksStrc * __stdcall GAME_GetBNetClientCallbacks() {
+D2BNetClientCallbacksStrc * __stdcall GetBNetClientCallbacks() {
     return gpBNetClientCallbacks;
 }
 
-// pfModes_ExitGame: cleanup view/UI/record/rosters, then return APPMODE_CONTINUE.
-eD2ClientAppMode __stdcall pfModes_ExitGame() {
-    View::VIEW_FreeLookupTables();
-    Cursor::UI_FreeCursor();
+// PfModesExitGame: cleanup view/UI/record/rosters, then return APPMODE_CONTINUE.
+eD2ClientAppMode __stdcall PfModesExitGame() {
+    View::FreeLookupTables();
+    Cursor::UIFreeCursor();
     Record::FreeGameRecord();
     Roster::ClearBothRosterLists();
     RosterPets::FreeRosterPet();
-    _Message::MESSAGE_UndoLastEventRegistrations();
+    _Message::UndoLastEventRegistrations();
     return APPMODE_CONTINUE;
 }
 
 // Apply no-save option (disables saving).
 // 1.14d mac: 00071c7b
-void __fastcall ClientInit_NoSaveFlag(D2IniConfigStrc * pIniConfig) {
+void __fastcall NoSaveFlag(D2IniConfigStrc * pIniConfig) {
     if (!pIniConfig->bNOSAVE) {
       return;
     }
@@ -1476,7 +1476,7 @@ void __fastcall ClientInit_NoSaveFlag(D2IniConfigStrc * pIniConfig) {
 
 // Set starting act from config; validates and halts on invalid values.
 // 1.14d mac: 00071bd5
-void __fastcall ClientInit_StartingAct(D2IniConfigStrc * pIniConfig) {
+void __fastcall StartingAct(D2IniConfigStrc * pIniConfig) {
     int nAct = pIniConfig->nACT;
     if (!nAct) {
       return;
@@ -1496,7 +1496,7 @@ void __fastcall ClientInit_StartingAct(D2IniConfigStrc * pIniConfig) {
 
 // Apply TCP/IP game server address from config.
 // 1.14d mac: 00071957
-void __fastcall ClientInit_JoinTcpIpServer(D2IniConfigStrc * pIniConfig) {
+void __fastcall JoinTcpIpServer(D2IniConfigStrc * pIniConfig) {
     bool bCharsEqual = !strcmp(pIniConfig->szSERVERIP, "0");
     if (!bCharsEqual) {
       Storm::Source::SSTR::SStrCopy(string_IpAddressTcpIp, pIniConfig->szSERVERIP, 0x7fffffff);
@@ -1510,7 +1510,7 @@ void __fastcall ClientInit_JoinTcpIpServer(D2IniConfigStrc * pIniConfig) {
 
 // Apply Battle.net server address from config.
 // 1.14d mac: 000719e1
-void __fastcall ClientInit_JoinBNetServer(D2IniConfigStrc * pIniConfig) {
+void __fastcall JoinBNetServer(D2IniConfigStrc * pIniConfig) {
     bool bBnetIpIsZero = !strcmp(pIniConfig->szBATTLENETIP, "0");
     if (bBnetIpIsZero) {
       return;
@@ -1521,7 +1521,7 @@ void __fastcall ClientInit_JoinBNetServer(D2IniConfigStrc * pIniConfig) {
 
 // Apply MCP server address from config.
 // 1.14d mac: 00071a2f
-void __fastcall ClientInit_JoinMcpServer(D2IniConfigStrc * pIniConfig) {
+void __fastcall JoinMcpServer(D2IniConfigStrc * pIniConfig) {
     bool bMcpIpIsZero = !strcmp(pIniConfig->szMCPIP, "0");
     if (bMcpIpIsZero) {
       return;
@@ -1532,7 +1532,7 @@ void __fastcall ClientInit_JoinMcpServer(D2IniConfigStrc * pIniConfig) {
 
 // Apply player class selection from config (string).
 // 1.14d mac: 00071a7a
-void __fastcall ClientInit_PlayerClass(D2IniConfigStrc * pIniConfig) {
+void __fastcall PlayerClass(D2IniConfigStrc * pIniConfig) {
     if (pIniConfig->bAMAZON) {
       nD2PlayerClassID = CLASS_AMAZON;
     }
@@ -1559,17 +1559,17 @@ void __fastcall ClientInit_PlayerClass(D2IniConfigStrc * pIniConfig) {
 }
 
 // 1.14d mac: 00071bbc
-void __fastcall ClientInit_Noop04(D2IniConfigStrc * pIni) {
+void __fastcall Unknown3(D2IniConfigStrc * pIni) {
 
 }
 
 // 1.14d mac: 00071bc1
-void __fastcall ClientInit_Noop05(D2IniConfigStrc * pIni) {
+void __fastcall Unknown4(D2IniConfigStrc * pIni) {
 
 }
 
 // 1.14d mac: 00071af8
-void __fastcall ClientInit_Noop03(D2IniConfigStrc * pIni) {
+void __fastcall InitInvincible(D2IniConfigStrc * pIni) {
 
 }
 
@@ -1577,7 +1577,7 @@ void __fastcall ClientInit_Noop03(D2IniConfigStrc * pIni) {
 // Body continues at 0044d76b, the JZ target of 0044d764 - a branch, not a call. Ghidra had a CALL_RETURN flow override there and a separate function named 'GAMEDATA_Noop1'; that made EBP look like a parameter and turned this frame's locals into wild pointers.
 // Retired notes from 'GAMEDATA_Noop1':
 // 1.14d mac: 000718a4
-void __fastcall ClientInit_Fullscreen(D2IniConfigStrc * pIni) {
+void __fastcall Fullscreen(D2IniConfigStrc * pIni) {
     if (!pIni->bWINDOW) {
       return;
     }
@@ -1587,7 +1587,7 @@ void __fastcall ClientInit_Fullscreen(D2IniConfigStrc * pIni) {
 
 // Adjust fixed aspect ratio setting based on config.
 // 1.14d mac: 000718b8
-void __fastcall ClientInit_AspectRatio(D2IniConfigStrc * pIniConfig) {
+void __fastcall AspectRatio(D2IniConfigStrc * pIniConfig) {
     if (!pIniConfig->bASPECT) {
       return;
     }
@@ -1597,64 +1597,64 @@ void __fastcall ClientInit_AspectRatio(D2IniConfigStrc * pIniConfig) {
 
 // Select 3DFX renderer.
 // 1.14d mac: 000718cc
-void __fastcall ClientInit_Renderer_3DFX(D2IniConfigStrc * pIniConfig) {
+void __fastcall Renderer3DFX(D2IniConfigStrc * pIniConfig) {
     if (!pIniConfig->b3DFX) {
       return;
     }
 
-    Rendering::RENDERER_Set3DFX();
+    Rendering::RendererSet3DFX();
 }
 
 // Select OpenGL renderer.
 // 1.14d mac: 000718e0
-void __fastcall ClientInit_Renderer_OpenGL(D2IniConfigStrc * pIniConfig) {
+void __fastcall RendererOpenGL(D2IniConfigStrc * pIniConfig) {
     if (!pIniConfig->bOPENGL) {
       return;
     }
 
-    Rendering::RENDERER_SetOpenGL();
+    Rendering::RendererSetOpenGL();
 }
 
 // Select Direct3D renderer.
 // 1.14d mac: 000718f4
-void __fastcall ClientInit_Renderer_D3D(D2IniConfigStrc * pIniConfig) {
+void __fastcall RendererD3D(D2IniConfigStrc * pIniConfig) {
     if (!pIniConfig->bD3D) {
       return;
     }
 
-    Rendering::RENDERER_SetMode6();
+    Rendering::RendererSetMode6();
 }
 
 // Select Rave renderer.
 // 1.14d mac: 00071908
-void __fastcall ClientInit_Renderer_Rave(D2IniConfigStrc * pIniConfig) {
+void __fastcall RendererRave(D2IniConfigStrc * pIniConfig) {
     if (!pIniConfig->bRAVE) {
       return;
     }
 
-    Rendering::RENDERER_SetMode7();
+    Rendering::RendererSetMode7();
 }
 
 // 1.14d mac: 0007191c
-void __fastcall ClientInit_Noop01(D2IniConfigStrc * pIni) {
+void __fastcall Unknown5(D2IniConfigStrc * pIni) {
 
 }
 
 // Apply gamma setting from config.
 // 1.14d mac: 00071921
-void __fastcall ClientInit_Gamma(D2IniConfigStrc * pIniConfig) {
+void __fastcall Gamma(D2IniConfigStrc * pIniConfig) {
     if (!pIniConfig->nGAMMA) {
       return;
     }
 
-    Rendering::SetupGamma(pIniConfig->nGAMMA);
+    Rendering::InitGamma(pIniConfig->nGAMMA);
 }
 
 // Apply vsync setting from config.
 // Body continues at 0044d7eb, the JZ target of 0044d7e4 - a branch, not a call. Ghidra had a CALL_RETURN flow override there and a separate function named 'GAMEDATA_Noop2'; that made EBP look like a parameter and turned this frame's locals into wild pointers.
 // Retired notes from 'GAMEDATA_Noop2':
 // 1.14d mac: 0007193e
-void __fastcall ClientInit_Vsync(D2IniConfigStrc * pIniConfig) {
+void __fastcall Vsync(D2IniConfigStrc * pIniConfig) {
     if (!pIniConfig->bVSYNC) {
       return;
     }
@@ -1663,33 +1663,33 @@ void __fastcall ClientInit_Vsync(D2IniConfigStrc * pIniConfig) {
 }
 
 // 1.14d mac: 00071bc6
-void __fastcall ClientInit_Noop06(D2IniConfigStrc * pIni) {
+void __fastcall Unknown7(D2IniConfigStrc * pIni) {
 
 }
 
 // 1.14d mac: 00071cdf
-void __fastcall ClientInit_Noop12(D2IniConfigStrc * pIni) {
+void __fastcall InitNoSound(D2IniConfigStrc * pIni) {
 
 }
 
 // 1.14d mac: 00071952
-void __fastcall ClientInit_Noop02(D2IniConfigStrc * pIni) {
+void __fastcall InitFrameRate(D2IniConfigStrc * pIni) {
 
 }
 
 // 1.14d mac: 00071bcb
-void __fastcall ClientInit_Noop07(D2IniConfigStrc * pIni) {
+void __fastcall Unknown6(D2IniConfigStrc * pIni) {
 
 }
 
 // 1.14d mac: 00071bd0
-void __fastcall ClientInit_Noop08(D2IniConfigStrc * pIni) {
+void __fastcall Unknown9(D2IniConfigStrc * pIni) {
 
 }
 
 // Enable/init logging from config.
 // 1.14d mac: 00071c53
-void __fastcall ClientInit_Log(D2IniConfigStrc * pIniConfig) {
+void __fastcall Log(D2IniConfigStrc * pIniConfig) {
     if (!pIniConfig->bLOG) {
       return;
     }
@@ -1699,7 +1699,7 @@ void __fastcall ClientInit_Log(D2IniConfigStrc * pIniConfig) {
 
 // Apply forced game seed from config.
 // 1.14d mac: 00071c9e
-void __fastcall ClientInit_CustomSeed(D2IniConfigStrc * pIniConfig) {
+void __fastcall CustomSeed(D2IniConfigStrc * pIniConfig) {
     if (!pIniConfig->nSEED) {
       return;
     }
@@ -1708,13 +1708,13 @@ void __fastcall ClientInit_CustomSeed(D2IniConfigStrc * pIniConfig) {
 }
 
 // 1.14d mac: 00071c76
-void __fastcall ClientInit_Noop09(D2IniConfigStrc * pIni) {
+void __fastcall Unknown8(D2IniConfigStrc * pIni) {
 
 }
 
 // Apply character name from config.
 // 1.14d mac: 00071afd
-void __fastcall ClientInit_CharName(D2IniConfigStrc * pIniConfig) {
+void __fastcall CharName(D2IniConfigStrc * pIniConfig) {
     char* szName = pIniConfig->szNAME;
     if (!strcmp(szName, "0")) {
       return;
@@ -1732,39 +1732,39 @@ void __fastcall ClientInit_CharName(D2IniConfigStrc * pIniConfig) {
 
 // Apply realm selection from config.
 // 1.14d mac: 00071b6c
-void __fastcall ClientInit_Realm(D2IniConfigStrc * pIniConfig) {
+void __fastcall GameRealm(D2IniConfigStrc * pIniConfig) {
     Storm::Source::SSTR::SStrCopy(RealmName, pIniConfig->szREALM, 0x20);
 }
 
 // Set arena flags from config.
 // 1.14d mac: 00071cbe
-void __fastcall ClientInit_ArenaFlags(D2IniConfigStrc * pIni) {
-    CLIENT_ToggleDefaultActiveFlag(0);
+void __fastcall ArenaFlags(D2IniConfigStrc * pIni) {
+    ToggleDefaultActiveFlag(0);
 }
 
 // 1.14d mac: 00071cd5
-void __fastcall ClientInit_Noop10(D2IniConfigStrc * pIni) {
+void __fastcall InitCheats(D2IniConfigStrc * pIni) {
 
 }
 
 // 1.14d mac: 00071cda
-void __fastcall ClientInit_Noop11(D2IniConfigStrc * pIni) {
+void __fastcall InitTeen(D2IniConfigStrc * pIni) {
 
 }
 
 // 1.14d mac: 00071cee
-void __fastcall ClientInit_Noop15(D2IniConfigStrc * pIni) {
+void __fastcall InitQuestAll(D2IniConfigStrc * pIni) {
 
 }
 
 // Apply player class selection by id.
 // 1.14d mac: 00071b9f
-void __fastcall ClientInit_PlayerClassId(D2IniConfigStrc * pIniConfig) {
-    CLIENT_SetDefaultCharClass((eD2PlayerClassIDDWORD)(uint8_t)pIniConfig->nCTEMP_MaybePlayerClass);
+void __fastcall PlayerClassId(D2IniConfigStrc * pIniConfig) {
+    SetDefaultCharClass((eD2PlayerClassIDDWORD)(uint8_t)pIniConfig->nCTEMP_MaybePlayerClass);
 }
 
 // 1.14d mac: 00071cf3
-void __fastcall GLOBAL_SetGameVersionInfo(D2IniConfigStrc * pIniConfig) {
+void __fastcall GlobalSetGameVersionInfo(D2IniConfigStrc * pIniConfig) {
     if (!pIniConfig->pBNetClientCallbacks) {
       return;
     }
@@ -1773,18 +1773,18 @@ void __fastcall GLOBAL_SetGameVersionInfo(D2IniConfigStrc * pIniConfig) {
 }
 
 // 1.14d mac: 00071ce4
-void __fastcall ClientInit_Noop13(D2IniConfigStrc * pIni) {
+void __fastcall InitNoPreload(D2IniConfigStrc * pIni) {
 
 }
 
 // 1.14d mac: 00071ce9
-void __fastcall ClientInit_Noop14(D2IniConfigStrc * pIni) {
+void __fastcall InitLowEnd(D2IniConfigStrc * pIni) {
 
 }
 
 // Disable data compression and persist setting to registry.
 // 1.14d mac: 00071d11
-void __fastcall ClientInit_NoCompression(D2IniConfigStrc * pIniConfig) {
+void __fastcall NoCompression(D2IniConfigStrc * pIniConfig) {
     if (!pIniConfig->bNOCOMPRESS) {
       return;
     }
@@ -1794,12 +1794,12 @@ void __fastcall ClientInit_NoCompression(D2IniConfigStrc * pIniConfig) {
 
 // Enable use of TXT data tables (modding/dev override).
 // 1.14d mac: 00071d32
-void __fastcall ClientInit_UseTxt(D2IniConfigStrc * pIniConfig) {
+void __fastcall UseTxt(D2IniConfigStrc * pIniConfig) {
     D2Common::DATATBLS::DataTbls::SgtDataTableSetupIfUseTxt((uint32_t)!pIniConfig->bTXT);
 }
 
 // 1.14d mac: 00071d55
-void __fastcall ClientInit_Noop16(D2IniConfigStrc * pIni) {
+void __fastcall InitBuild(D2IniConfigStrc * pIni) {
 
 }
 
@@ -1809,58 +1809,58 @@ BOOL __fastcall LoadDataForGame(D2IniConfigStrc * pIni) {
     // Static local variables (originally global data)
     static uint32_t gClientInitOk = 0x1; D2_STATIC_GUARD(gClientInitOk, "D2Client::GAME::Game::LoadDataForGame::gClientInitOk");
     static fpServerInitFunctions ClientInitFunctions[52] = {
-    &D2Client::GAME::Game::ClientInit_Fullscreen,
-    &D2Client::GAME::Game::ClientInit_Fullscreen,
-    &D2Client::GAME::Game::ClientInit_Fullscreen,
-    &D2Client::GAME::Game::ClientInit_AspectRatio,
-    &D2Client::GAME::Game::ClientInit_Renderer_3DFX,
-    &D2Client::GAME::Game::ClientInit_Renderer_OpenGL,
-    &D2Client::GAME::Game::ClientInit_Renderer_D3D,
-    &D2Client::GAME::Game::ClientInit_Renderer_Rave,
-    &D2Client::GAME::Game::ClientInit_Noop01,
-    &D2Client::GAME::Game::ClientInit_Gamma,
-    &D2Client::GAME::Game::ClientInit_Vsync,
-    &D2Client::GAME::Game::ClientInit_Noop02,
-    &D2Client::GAME::Game::ClientInit_JoinTcpIpServer,
-    &D2Client::GAME::Game::ClientInit_JoinTcpIpServer,
-    &D2Client::GAME::Game::ClientInit_JoinTcpIpServer,
-    &D2Client::GAME::Game::ClientInit_JoinTcpIpServer,
-    &D2Client::GAME::Game::ClientInit_JoinTcpIpServer,
-    &D2Client::GAME::Game::ClientInit_JoinBNetServer,
-    &D2Client::GAME::Game::ClientInit_JoinMcpServer,
-    &D2Client::GAME::Game::ClientInit_PlayerClass,
-    &D2Client::GAME::Game::ClientInit_PlayerClass,
-    &D2Client::GAME::Game::ClientInit_PlayerClass,
-    &D2Client::GAME::Game::ClientInit_PlayerClass,
-    &D2Client::GAME::Game::ClientInit_PlayerClass,
-    &D2Client::GAME::Game::ClientInit_Noop03,
-    &D2Client::GAME::Game::ClientInit_CharName,
-    &D2Client::GAME::Game::ClientInit_Realm,
-    &D2Client::GAME::Game::ClientInit_PlayerClassId,
-    &D2Client::GAME::Game::ClientInit_Noop04,
-    &D2Client::GAME::Game::ClientInit_Noop05,
-    &D2Client::GAME::Game::ClientInit_Noop06,
-    &D2Client::GAME::Game::ClientInit_Noop07,
-    &D2Client::GAME::Game::ClientInit_Noop08,
-    &D2Client::GAME::Game::ClientInit_StartingAct,
-    &D2Client::GAME::Game::ClientInit_Log,
-    &D2Client::GAME::Game::ClientInit_Noop09,
-    &D2Client::GAME::Game::ClientInit_NoSaveFlag,
-    &D2Client::GAME::Game::ClientInit_CustomSeed,
-    &D2Client::GAME::Game::ClientInit_ArenaFlags,
-    &D2Client::GAME::Game::ClientInit_Noop10,
-    &D2Client::GAME::Game::ClientInit_Noop11,
-    &D2Client::GAME::Game::ClientInit_Noop12,
-    &D2Client::GAME::Game::ClientInit_Noop13,
+    &D2Client::GAME::Game::Fullscreen,
+    &D2Client::GAME::Game::Fullscreen,
+    &D2Client::GAME::Game::Fullscreen,
+    &D2Client::GAME::Game::AspectRatio,
+    &D2Client::GAME::Game::Renderer3DFX,
+    &D2Client::GAME::Game::RendererOpenGL,
+    &D2Client::GAME::Game::RendererD3D,
+    &D2Client::GAME::Game::RendererRave,
+    &D2Client::GAME::Game::Unknown5,
+    &D2Client::GAME::Game::Gamma,
+    &D2Client::GAME::Game::Vsync,
+    &D2Client::GAME::Game::InitFrameRate,
+    &D2Client::GAME::Game::JoinTcpIpServer,
+    &D2Client::GAME::Game::JoinTcpIpServer,
+    &D2Client::GAME::Game::JoinTcpIpServer,
+    &D2Client::GAME::Game::JoinTcpIpServer,
+    &D2Client::GAME::Game::JoinTcpIpServer,
+    &D2Client::GAME::Game::JoinBNetServer,
+    &D2Client::GAME::Game::JoinMcpServer,
+    &D2Client::GAME::Game::PlayerClass,
+    &D2Client::GAME::Game::PlayerClass,
+    &D2Client::GAME::Game::PlayerClass,
+    &D2Client::GAME::Game::PlayerClass,
+    &D2Client::GAME::Game::PlayerClass,
+    &D2Client::GAME::Game::InitInvincible,
+    &D2Client::GAME::Game::CharName,
+    &D2Client::GAME::Game::GameRealm,
+    &D2Client::GAME::Game::PlayerClassId,
+    &D2Client::GAME::Game::Unknown3,
+    &D2Client::GAME::Game::Unknown4,
+    &D2Client::GAME::Game::Unknown7,
+    &D2Client::GAME::Game::Unknown6,
+    &D2Client::GAME::Game::Unknown9,
+    &D2Client::GAME::Game::StartingAct,
+    &D2Client::GAME::Game::Log,
+    &D2Client::GAME::Game::Unknown8,
+    &D2Client::GAME::Game::NoSaveFlag,
+    &D2Client::GAME::Game::CustomSeed,
+    &D2Client::GAME::Game::ArenaFlags,
+    &D2Client::GAME::Game::InitCheats,
+    &D2Client::GAME::Game::InitTeen,
+    &D2Client::GAME::Game::InitNoSound,
+    &D2Client::GAME::Game::InitNoPreload,
     nullptr,
-    &D2Client::GAME::Game::ClientInit_Noop14,
-    &D2Client::GAME::Game::ClientInit_Noop15,
-    &D2Client::GAME::Game::GLOBAL_SetGameVersionInfo,
-    &D2Client::GAME::Game::ClientInit_JoinTcpIpServer,
+    &D2Client::GAME::Game::InitLowEnd,
+    &D2Client::GAME::Game::InitQuestAll,
+    &D2Client::GAME::Game::GlobalSetGameVersionInfo,
+    &D2Client::GAME::Game::JoinTcpIpServer,
     nullptr,
-    &D2Client::GAME::Game::ClientInit_NoCompression,
-    &D2Client::GAME::Game::ClientInit_UseTxt,
-    &D2Client::GAME::Game::ClientInit_Noop16
+    &D2Client::GAME::Game::NoCompression,
+    &D2Client::GAME::Game::UseTxt,
+    &D2Client::GAME::Game::InitBuild
 }; D2_STATIC_GUARD(ClientInitFunctions, "D2Client::GAME::Game::LoadDataForGame::ClientInitFunctions");
 
     gClientInitOk = 1;
@@ -1878,12 +1878,12 @@ BOOL __fastcall LoadDataForGame(D2IniConfigStrc * pIni) {
 }
 
 // 1.14d mac: 00071529
-BOOL __stdcall GAMEDATA_GetExitFlag3() {
+BOOL __stdcall GetExitFlag3() {
     return D2CLIENT_ExitVar3;
 }
 
 // 1.14d mac: 0007153a
-void __stdcall UI_ResetInputState() {
+void __stdcall UIResetInputState() {
     gnMouseButtonEventState = 0x10;
     gnPrimaryClickState = 0x10;
     gQueuedPrimaryClick = 0;
@@ -1894,7 +1894,7 @@ void __stdcall UI_ResetInputState() {
 }
 
 // 1.14d mac: 0007157f
-void __stdcall GAMEDATA_ClearQueuedClicks() {
+void __stdcall ClearQueuedClicks() {
     gQueuedPrimaryClick = 0;
     gQueuedSecondaryClick = 0;
     gnQueuedPrimaryClickX = 0;
@@ -1907,26 +1907,26 @@ int32_t __stdcall GetEntryIndex() {
 }
 
 // 1.14d mac: 000715bd
-uint32_t __stdcall GAMEDATA_GetGlobalTickCount() {
+uint32_t __stdcall GetGlobalTickCount() {
     return gClientGameData.uGlobalTickCountA;
 }
 
-uint32_t __stdcall GAMEDATA_GetGlobalTickCount_Unref_0044dab0() {
+uint32_t __stdcall GetGlobalTickCount2() {
     return gClientGameData.gnFramesDrawnCounter;
 }
 
 // 1.14d mac: 000715ce
-uint32_t __stdcall GAME_GetSyncTickCount() {
+uint32_t __stdcall GetSyncTickCount() {
     return gClientGameData.gdwSyncTickCount;
 }
 
 // 1.14d mac: 000715df
-void __fastcall GAME_SetSyncTickCount(uint32_t dwTickCount) {
+void __fastcall SetSyncTickCount(uint32_t dwTickCount) {
     gClientGameData.gdwSyncTickCount = dwTickCount;
 }
 
 // 1.14d mac: 000715f3
-uint32_t __stdcall GAMEDATA_GetFpsDrawn() {
+uint32_t __stdcall GetFpsDrawn() {
     return gClientGameData.fps_drawn;
 }
 
@@ -1936,7 +1936,7 @@ uint32_t __stdcall GetFPSSkip() {
 }
 
 // 1.14d mac: 00071615
-int32_t __stdcall gnRecordingIndex() {
+int32_t __stdcall GnRecordingIndex() {
     return gClientGameData.gnRecordEntryIndex;
 }
 
@@ -1945,17 +1945,17 @@ uint32_t __stdcall GetStepsOfMissileMovement() {
     return gClientGameData.gdwSyncTickCountPrev;
 }
 
-D2PoolManagerStrc * __stdcall GAME_GetClientPoolManager() {
+D2PoolManagerStrc * __stdcall GetClientPoolManager() {
     return gClientGameData.gpClientPoolManager;
 }
 
 // 1.14d mac: 00071637
-eD2GSGameType __stdcall CLIENT_GetD2GSGameType() {
+eD2GSGameType __stdcall GetD2GSGameType() {
     return eD2GSGameType_007a0610;
 }
 
 // 1.14d mac: 0006e8b7
-void __fastcall GAMEDATA_ExtendTimeout(int32_t nDelayMs) {
+void __fastcall ExtendTimeout(int32_t nDelayMs) {
     DWORD dwCurrentTick = GetTickCount();
     if (!(dwCurrentTick + nDelayMs > (uint32_t)gClientGameData.gdwCatchupTimeoutTick)) {
       return;
@@ -1964,7 +1964,7 @@ void __fastcall GAMEDATA_ExtendTimeout(int32_t nDelayMs) {
     gClientGameData.gdwCatchupTimeoutTick = dwCurrentTick + nDelayMs;
 }
 
-void __stdcall GAMEDATA_LoadActTiles(uint8_t nAct) {
+void __stdcall LoadActTiles(uint8_t nAct) {
     char szFilename[60];
     D2TileLibraryHashStrc* pTileLibrary;
     nAct++;
@@ -1985,7 +1985,7 @@ void __stdcall GAMEDATA_LoadActTiles(uint8_t nAct) {
 
 // ESI is not an argument: the body never reads it.
 // 1.14d mac: 0006ec3b
-void GAMEDATA_CheckColorTxtOverride() {
+void CheckColorTxtOverride() {
     D2MPQFileStrc* pFileHandle;
     char byColorByte;
     if (gbBloodFlag) {
@@ -2006,32 +2006,32 @@ void GAMEDATA_CheckColorTxtOverride() {
     gbBloodFlag = 1;
 }
 
-void __stdcall GAME_ToggleBloodFlag() {
+void __stdcall ToggleBloodFlag() {
     gbBloodFlag = (uint32_t)!gbBloodFlag;
 }
 
 // 1.14d mac: 00071648
-BOOL __stdcall GAMEDATA_GetBloodFlag() {
+BOOL __stdcall GetBloodFlag() {
     return gbBloodFlag;
 }
 
 // 1.14d mac: 00071659
-void __fastcall CLIENT_SetDifficulty(char nDifficulty) {
+void __fastcall SetDifficulty(char nDifficulty) {
     CLIENT_nDifficulty = nDifficulty;
 }
 
 // 1.14d mac: 0007166d
-void __fastcall CLIENT_SetExpansion(uint8_t bExpansion) {
+void __fastcall SetExpansion(uint8_t bExpansion) {
     gClientGameData.CLIENT_bExpansion = (uint32_t)bExpansion;
 }
 
 // 1.14d mac: 00071682
-void __fastcall CLIENT_SetLadder(BOOL bLadder) {
+void __fastcall SetLadder(BOOL bLadder) {
     gClientGameData.CLIENT_bLadder = bLadder;
 }
 
 // 1.14d mac: 00071696
-uint32_t __stdcall GAMEDATA_GetLadderOrGameType() {
+uint32_t __stdcall GetLadderOrGameType() {
     uint32_t bResult = gClientGameData.CLIENT_bLadder;
     if (!((uint32_t)(eD2GSGameType_007a0610 - GAMETYPE_BNET_BETA) > 1)) {
       return bResult;
@@ -2042,7 +2042,7 @@ uint32_t __stdcall GAMEDATA_GetLadderOrGameType() {
 }
 
 // 1.14d mac: 000716b9
-BOOL __stdcall CLIENT_CheckExpansion() {
+BOOL __stdcall CheckExpansion() {
     return gClientGameData.CLIENT_bExpansion;
 }
 
@@ -2054,28 +2054,28 @@ uint8_t __stdcall GetDificulity() {
 // Clear in-game UI flags for several UI elements (data_0070f2c4/348/360).
 // 1.14d mac: 0007144c
 void __stdcall ClearInGameUIFlags() {
-    _Message::MESSAGE_UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), &g_UIFlagInitGameDataPanel1, 1);
-    _Message::MESSAGE_UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), g_UIFlagInitGameDataPanel2, 2);
-    _Message::MESSAGE_UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), g_UIFlagInitGameDataPanel3, 2);
+    _Message::UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), &g_UIFlagInitGameDataPanel1, 1);
+    _Message::UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), g_UIFlagInitGameDataPanel2, 2);
+    _Message::UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), g_UIFlagInitGameDataPanel3, 2);
 }
 
 // 1.14d mac: 000713dc
-void __stdcall GAMEDATA_RegisterEventHandlers() {
-    _Message::MESSAGE_RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), &g_UIFlagInitGameDataPanel1, 1);
-    _Message::MESSAGE_RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), g_UIFlagInitGameDataPanel2, 2);
-    _Message::MESSAGE_RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), g_UIFlagInitGameDataPanel3, 2);
+void __stdcall RegisterEventHandlers() {
+    _Message::RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), &g_UIFlagInitGameDataPanel1, 1);
+    _Message::RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), g_UIFlagInitGameDataPanel2, 2);
+    _Message::RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), g_UIFlagInitGameDataPanel3, 2);
 }
 
 // 1.14d mac: 000716ca
-void __fastcall D2CLIENT_ExitGame(int32_t nParam) {
+void __fastcall ExitGame(int32_t nParam) {
     int nMsgArg;
-    ClientModeInGame::D2CLIENT_SetExitVar1(0);
+    ClientModeInGame::SetExitVar1(0);
     D2CLIENT_ExitVar2 = 1;
-    Msg::NET_D2GS_CLIENT_Send_0x69();
+    Msg::SendLeaveGame();
     D2CLIENT_ExitVar3 = 1;
 }
 
-int32_t __fastcall GAMEDATA_TimerGetRemaining(int32_t * pTimerStruct) {
+int32_t __fastcall TimerGetRemaining(int32_t * pTimerStruct) {
     DWORD dwNow = GetTickCount();
     if (dwNow >= (uint32_t)(*pTimerStruct + pTimerStruct[1])) {
       *pTimerStruct = 0;
@@ -2105,13 +2105,13 @@ static inline uint32_t TIMER_IsExpired(D2ClientTimerStrc * pTimer) {
     return 1;
 }
 
-uint32_t __fastcall GAMEDATA_CheckTimerExpired(D2ClientTimerStrc * pTimer) {
+uint32_t __fastcall CheckTimerExpired(D2ClientTimerStrc * pTimer) {
     return TIMER_IsExpired(pTimer);
 }
 
 // Timer helper: checks [start,duration] pair, clears when expired, returns active status.
 // 1.14d mac: 00072db4
-uint32_t __fastcall Timer_IsActiveAndUpdate(D2ClientTimerStrc * pTimer) {
+uint32_t __fastcall TimerIsActiveAndUpdate(D2ClientTimerStrc * pTimer) {
     return !TIMER_IsExpired(pTimer);
 }
 
@@ -2120,20 +2120,20 @@ void __stdcall SendExitGameRequest(D2UIMouseMsgStrc * pMsg) {
     gRunKeyDown = 0;
     if (D2CLIENT_ExitVar3) {
       UI::ui::FreeAllPanelAssets();
-      Select::SELECT_InitConstants();
+      Select::InitConstants();
       pMsg->bHandled = 0;
       return;
     }
 
-    Msg::NET_D2GS_CLIENT_Send_0x69();
+    Msg::SendLeaveGame();
     D2CLIENT_ExitVar2 = 1;
     pMsg->bHandled = 1;
     pMsg->dwResult = 0;
 }
 
 // 1.14d mac: 0006e6ae
-void __fastcall CLIENT_AllocAct(uint8_t nActNo, int32_t nMapSeed, int32_t nAutomap, eD2LevelId eLevel) {
-    GAMEDATA_LoadActTiles(nActNo);
+void __fastcall AllocAct(uint8_t nActNo, int32_t nMapSeed, int32_t nAutomap, eD2LevelId eLevel) {
+    LoadActTiles(nActNo);
     if (sgpDrlgAct) {
       D2Common::DUNGEON::Dungeon::FreeAct(sgpDrlgAct);
     }
@@ -2150,11 +2150,11 @@ void __fastcall CLIENT_AllocAct(uint8_t nActNo, int32_t nMapSeed, int32_t nAutom
     D2GameGame0x546->nInitSeed = nMapSeed;
     D2GameGame0x546->nAutomap = nAutomap;
     UI::Automap::InitPaletteColors();
-    View::VIEW_Init();
+    View::Init();
     UI::ui::InitGlobalsWithColors();
     gnWeatherOverlayActId = eLevel;
-    Engine::Gfx::GFX_FreeMonsterCofCache();
-    Engine::Gfx::GFX_LoadMonsterCofArchive(nActNo);
+    Engine::Gfx::FreeMonsterCofCache();
+    Engine::Gfx::LoadMonsterCofArchive(nActNo);
     gnActTransitionFadeFrames = 1;
     DWORD dwNow = GetTickCount();
     if (!(dwNow + 10000 > (uint32_t)gClientGameData.gdwCatchupTimeoutTick)) {
@@ -2164,10 +2164,10 @@ void __fastcall CLIENT_AllocAct(uint8_t nActNo, int32_t nMapSeed, int32_t nAutom
     gClientGameData.gdwCatchupTimeoutTick = dwNow + 10000;
 }
 
-// GAME_InitClientSide: reset globals, init client pool, view/UI, loading screen, send join packet for network games, init palette/weather/lighting/chat; set CurrentDrawFunction and flags.
+// InitClientSide: reset globals, init client pool, view/UI, loading screen, send join packet for network games, init palette/weather/lighting/chat; set CurrentDrawFunction and flags.
 // @sourcefile .\GAME\Game.cpp
 // 1.14d mac: 0006e917
-void __stdcall GAME_InitClientSide() {
+void __stdcall InitClientSide() {
     gLoadTimerDurationMs.dwStartTick = 0;
     gLoadTimerDurationMs.dwDurationMs = 0;
     gExitCutsceneState.cutscenePlayed = 0;
@@ -2177,8 +2177,8 @@ void __stdcall GAME_InitClientSide() {
     gClickModifierDown = 0;
     memset(&gClientGameData, 0, sizeof(gClientGameData));
     Fog::Memory::InitPoolSystem(&gClientGameData.gpClientPoolManager, "Client Pool System", 0x40000, 0x1000);
-    UNIT::Player::HANDSHAKE_SetClientPlayerUnit(nullptr);
-    GAMEDATA_CheckColorTxtOverride();
+    UNIT::Player::HandshakeSetClientPlayerUnit(nullptr);
+    CheckColorTxtOverride();
     if (!D2GameView) {
       D2GameView = View::AllocGameView();
     }
@@ -2187,14 +2187,14 @@ void __stdcall GAME_InitClientSide() {
     UI::Draw::LoadingsScreen();
     UI::Draw::UILoadGame(1);
     if (eD2GSGameType_007a0610 == GAMETYPE_OBNET_JOIN || eD2GSGameType_007a0610 == GAMETYPE_LAN_JOIN || eD2GSGameType_007a0610 == GAMETYPE_OBNET_HOST || eD2GSGameType_007a0610 == GAMETYPE_LAN_HOST) {
-      Msg::NET_D2GS_CLIENT_Send_0x6C(1);
+      Msg::SendSaveFile(1);
     }
 
-    D2Hell::RegisterExitFunction((pfnFaultError)ExitFunction);
+    D2Hell::RegisterExitFunction((pfnFaultError)ExitFunc);
     PalShift::InitPal();
     D2CMP::Pallete::PaletteInitItemPalettes();
     UI::Draw::AdjustMemoryBudget(gClientGameData.gpClientPoolManager, 1);
-    int initOk = ClientModeInGame::CLIENTMODE_InitializeCallback();
+    int initOk = ClientModeInGame::InitCallback();
     D2CLIENT_ExitVar3 = (BOOL)(initOk != 0);
     gConnectLongTimeoutStartTick = GetTickCount();
     gConnectShortTimeoutStartTick = GetTickCount();
@@ -2204,21 +2204,21 @@ void __stdcall GAME_InitClientSide() {
     View::SetCenterXY(D2GameView, 0, 0);
     UI::Path::TypeOfUiOverlayOverWorld(0);
     gClientGameData.gnGameDataValue04fc = 0;
-    Source::ClientEngine::CLIENT_ClearActiveUnitSlotArray();
-    D2Client::Draw::Weather::ENV_InitClientSide_NoOp();
-    Source::ClientEngine::CLIENT_InitializeQuestStateGlobals();
+    Source::ClientEngine::ClearActiveUnitSlotArray();
+    D2Client::Draw::Weather::EnvInitClientSideNoOp2();
+    Source::ClientEngine::InitQuestStateGlobals();
     D2GameGame0x546 = D2_NEW_AT(D2Game_Line0x546, ".\\GAME\\Game.cpp", 0x546);
-    UNIT::Player::CLIENT_ClearServerAndClientUnitLists();
-    D2Client::Draw::LightMap::LIGHTMAP_ClearToBlack();
-    D2Client::Draw::Weather::WEATHER_Init();
+    UNIT::Player::ClearServerAndClientUnitLists();
+    D2Client::Draw::LightMap::ClearToBlack();
+    D2Client::Draw::Weather::Init();
     UI::Chat::InitHistoryIndices();
     D2CLIENT_ExitVar2 = 0;
     ServerLoadingComplete = 0;
 }
 
 // 1.14d mac: 0006f148
-void __fastcall CLIENT_ConnectionRefused(int32_t nReason) {
-    uint32_t bLoadTimerActive = Timer_IsActiveAndUpdate(&gLoadTimerDurationMs);
+void __fastcall ConnectionRefused(int32_t nReason) {
+    uint32_t bLoadTimerActive = TimerIsActiveAndUpdate(&gLoadTimerDurationMs);
     if (!(!bLoadTimerActive && !gShowEndGameCutscene && !gExitCutsceneState.cutscenePlayed)) {
       return;
     }
@@ -2234,12 +2234,12 @@ void __fastcall CLIENT_ConnectionRefused(int32_t nReason) {
     D2CLIENT_ExitVar3 = 1;
     ServerLoadingComplete = 0;
     D2GS_Connected = 0;
-    ClientModeInGame::D2CLIENT_SetExitVar1(0);
+    ClientModeInGame::SetExitVar1(0);
 }
 
 // While load timer active, draw loading message; otherwise cleanup after loading act.
 // 1.14d mac: 0006f1fa
-uint32_t __stdcall LoadingScreen_TickOrCleanup(uint32_t dwArg1) {
+uint32_t __stdcall LoadingScreenUpdateOrCleanup(uint32_t dwArg1) {
     uint32_t bExpired = 0;
     if (TIMER_IsExpired(&gLoadTimerDurationMs)) {
       UI::ui::CleanupAfterLoadingAct();
@@ -2251,7 +2251,7 @@ uint32_t __stdcall LoadingScreen_TickOrCleanup(uint32_t dwArg1) {
     return bExpired;
 }
 
-void __stdcall INPUT_HandleMinimapClick(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputHandleMinimapClick(D2UIMouseMsgStrc * pMsg) {
     int nBottomY = UI::Inv::ScreenSizeY - 0x50;
     int nLeftX = UI::ui::ScreenSizeX / 2 - 0x30;
     int nMouseX = Cursor::GetMouseX();
@@ -2278,9 +2278,9 @@ void __stdcall INPUT_HandleMinimapClick(D2UIMouseMsgStrc * pMsg) {
 }
 
 // Handle congratz OK button hit-test; sets gCongratzOkClicked or clears click queues.
-void __stdcall Congratz_HandleOkButton(D2UIMouseMsgStrc * pMsg) {
+void __stdcall CongratzHandleOkButton(D2UIMouseMsgStrc * pMsg) {
     gbMinimapClickValid = 0;
-    if (GAMEDATA_IsMouseInRect(UI::ui::ScreenSizeX / 2 - 0x30, UI::Inv::ScreenSizeY - 0x50, 0x60, 0x20)) {
+    if (sIsMouseInRect(UI::ui::ScreenSizeX / 2 - 0x30, UI::Inv::ScreenSizeY - 0x50, 0x60, 0x20)) {
       gCongratzOkClicked = 1;
       pMsg->bHandled = 1;
       pMsg->dwResult = 0;
@@ -2297,12 +2297,12 @@ void __stdcall Congratz_HandleOkButton(D2UIMouseMsgStrc * pMsg) {
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
-void __stdcall GAMEDATA_DrawCharacterPortrait() {
+void __stdcall DrawCharacterPortrait() {
     int nTitleIndex;
     uint16_t awcTitle[100];
     uint16_t awcName[100];
     D2CharPortraitTextStrc sText;
-    D2IniConfigStrc* pIniData = ClientModeInGame::D2IniData_Getter();
+    D2IniConfigStrc* pIniData = ClientModeInGame::D2IniDataGetter();
     for (nTitleIndex = 0; nTitleIndex < (int)_countof(awcName); nTitleIndex++) {
       awcName[nTitleIndex] = L'\0';
     }
@@ -2366,10 +2366,10 @@ void __stdcall GAMEDATA_DrawCharacterPortrait() {
 
 // End-game congrats screen; caches images in `gD2QServer.congratsBgImage`/`congratsOkButton` and uses `gD2QServer.frameSkipLevel` to decide whether to skip frames.
 // 1.14d mac: 000702d6
-uint32_t __stdcall DRAW_Congratz(uint32_t dwUnused) {
+uint32_t __stdcall DrawCongratz(uint32_t dwUnused) {
     // Static local variables (originally global data)
-    static DC6 * gpCongratzOkButtonDC6; D2_STATIC_GUARD_BSS(gpCongratzOkButtonDC6, "D2Client::GAME::Game::DRAW_Congratz::gpCongratzOkButtonDC6");
-    static DC6 * gpCongratsBgDC6; D2_STATIC_GUARD_BSS(gpCongratsBgDC6, "D2Client::GAME::Game::DRAW_Congratz::gpCongratsBgDC6");
+    static DC6 * gpCongratzOkButtonDC6; D2_STATIC_GUARD_BSS(gpCongratzOkButtonDC6, "D2Client::GAME::Game::DrawCongratz::gpCongratzOkButtonDC6");
+    static DC6 * gpCongratsBgDC6; D2_STATIC_GUARD_BSS(gpCongratsBgDC6, "D2Client::GAME::Game::DrawCongratz::gpCongratsBgDC6");
 
     int nFrameOffset;
     char szPalettePath[260];
@@ -2391,14 +2391,14 @@ uint32_t __stdcall DRAW_Congratz(uint32_t dwUnused) {
           strcpy(szBaseName, "endgame2");
         }
         sprintf(szPathBg, "%s\\ui\\menu\\%s", "DATA\\GLOBAL", szBaseName);
-        gpCongratsBgDC6 = Core::Archive::IMAGE_LoadDC6Ex(szPathBg, 0);
+        gpCongratsBgDC6 = Core::Archive::ImageLoadDC6Ex(szPathBg, 0);
         sprintf(szPathPal, "%s\\Palette\\%s\\pal.dat", "DATA\\GLOBAL", szBaseName);
         sprintf(szPalettePath, "%s\\Palette\\%s\\pal.pl2", "DATA\\GLOBAL", szBaseName);
         D2Win::Src::D2WinPalette::LoadPalette(szPathPal, szPalettePath);
       }
       if (!gpCongratzOkButtonDC6) {
         sprintf(szPathPal, "%s\\ui\\menu\\endgameok", "DATA\\GLOBAL");
-        gpCongratzOkButtonDC6 = Core::Archive::IMAGE_LoadDC6Ex(szPathPal, 0);
+        gpCongratzOkButtonDC6 = Core::Archive::ImageLoadDC6Ex(szPathPal, 0);
       }
 
       memset(&sGfxData, 0, sizeof(sGfxData));
@@ -2449,15 +2449,15 @@ uint32_t __stdcall DRAW_Congratz(uint32_t dwUnused) {
       }
 
       D2Win::Src::D2WinFont::SetAndReturnLastFont(3);
-      GAMEDATA_DrawLoadingScreenText();
-      GAMEDATA_DrawCharacterPortrait();
+      DrawLoadingScreenText();
+      DrawCharacterPortrait();
       D2Win::Src::D2WinFont::SetAndReturnLastFont(1);
       memset(&sGfxData, 0, sizeof(sGfxData));
       sGfxData.pDC6 = gpCongratzOkButtonDC6;
       sGfxData.nDirection = 0;
       sGfxData.nFrameNumber = (int)(gbMinimapClickValid != 0);
       D2gfx::D2GFX::DrawImage(&sGfxData, UI::ui::ScreenSizeX / 2 - 0x30, UI::Inv::ScreenSizeY - 0x50, -1, DRAW_SOLID, nullptr);
-      nQueryResult = GAMEDATA_GetCenteredTextX(0x13ee, UI::ui::ScreenSizeX / 2);
+      nQueryResult = GetCenteredTextX(0x13ee, UI::ui::ScreenSizeX / 2);
       nFrameOffset = 0;
       if (gbMinimapClickValid) {
         nFrameOffset = 2;
@@ -2469,42 +2469,42 @@ uint32_t __stdcall DRAW_Congratz(uint32_t dwUnused) {
     }
     if (gCongratzOkClicked) {
       if (gpCongratsBgDC6) {
-        Core::Archive::DC6_FreeAndDelete(gpCongratsBgDC6);
+        Core::Archive::DC6FreeAndDelete(gpCongratsBgDC6);
         gpCongratsBgDC6 = 0;
       }
       if (gpCongratzOkButtonDC6) {
-        Core::Archive::DC6_FreeAndDelete(gpCongratzOkButtonDC6);
+        Core::Archive::DC6FreeAndDelete(gpCongratzOkButtonDC6);
         gpCongratzOkButtonDC6 = 0;
       }
 
-      ClientModeInGame::D2CLIENT_SetExitVar1(0);
+      ClientModeInGame::SetExitVar1(0);
       return 1;
     }
     return 0;
 }
 
 // 1.14d mac: 00070e16
-void __stdcall GAMEDATA_ShowEndGameCutscene() {
+void __stdcall ShowEndGameCutscene() {
     gShowEndGameCutscene = 1;
     ClientModeInGame::D2IniData_client->eCTEMP_eD2PlayerStatus = CLIENT_nDifficulty + 1 << 0xa | ClientModeInGame::D2IniData_client->eCTEMP_eD2PlayerStatus & 0xe0ff;
 }
 
-void __fastcall TSIntrusiveList_Clear(StormLinkedListStrc * pListHead) {
+void __fastcall TSIntrusiveListClear8(StormLinkedListStrc * pListHead) {
     StormLinkStrc* pSVar1 = &pListHead->head;
     pSVar1->pPrevLink = pSVar1;
     pListHead->nLinkOffset = 0;
     pListHead->head.pNext = ~(uintptr_t)pSVar1;
 }
 
-void __fastcall TSIntrusiveList_Clear_Unreferenced(StormLinkedListStrc * pListHead) {
+void __fastcall TSIntrusiveListClear9(StormLinkedListStrc * pListHead) {
     StormLinkStrc* pSVar1 = &pListHead->head;
     pSVar1->pPrevLink = pSVar1;
     pListHead->nLinkOffset = 0;
     pListHead->head.pNext = ~(uintptr_t)pSVar1;
 }
 
-// Client network timeout checks; triggers CLIENT_ConnectionRefused on long waits or failed connects.
-void __stdcall Client_CheckConnectionTimeouts() {
+// Client network timeout checks; triggers ConnectionRefused on long waits or failed connects.
+void __stdcall CheckConnectionTimeouts() {
     if (!(eD2GSGameType_007a0610 != GAMETYPE_SINGLEPLAYER && eD2GSGameType_007a0610 != GAMETYPE_SINGLEPLAYER_UNCAPPED)) {
       return;
     }
@@ -2512,19 +2512,19 @@ void __stdcall Client_CheckConnectionTimeouts() {
     DWORD nowTick = GetTickCount();
     int32_t connectOk = D2Net::SRC::Client::IsConnected();
     if (!connectOk && !D2CLIENT_ExitVar3 && ServerLoadingComplete) {
-      CLIENT_ConnectionRefused(7);
+      ConnectionRefused(7);
     }
     if (gLevelLoadInProgress && nowTick - gConnectLongTimeoutStartTick > 300000) {
-      CLIENT_ConnectionRefused(7);
+      ConnectionRefused(7);
     }
     if (nowTick - gConnectShortTimeoutStartTick > 30000 && !ServerLoadingComplete && !D2CLIENT_ExitVar3 && !gLevelLoadInProgress) {
-      CLIENT_ConnectionRefused(6);
+      ConnectionRefused(6);
     }
     if (!(!D2GS_Connected && !ServerLoadingComplete && !D2CLIENT_ExitVar3 && !gLevelLoadInProgress && (eD2GSGameType_007a0610 == GAMETYPE_LAN_JOIN || eD2GSGameType_007a0610 == GAMETYPE_OBNET_JOIN))) {
       return;
     }
 
-    CLIENT_ConnectionRefused(6);
+    ConnectionRefused(6);
 }
 
 // Main game loop tick. Runs at ~25 FPS.
@@ -2532,14 +2532,14 @@ void __stdcall Client_CheckConnectionTimeouts() {
 // MP: Receive packets + ClientSideGameLoop + render
 // Frame skip logic prevents runaway when overloaded. Exits when D2CLIENT_ExitVar3 set.
 // 1.14d mac: 0006f4bf
-uint32_t __stdcall CLIENT_GameLoopFrame(uint32_t dwUnused) {
+uint32_t __stdcall GameLoopFrame(uint32_t dwUnused) {
     // Static local variables (originally global data)
-    static uint32_t uGlobalTickCountB = 0x28; D2_STATIC_GUARD(uGlobalTickCountB, "D2Client::GAME::Game::CLIENT_GameLoopFrame::uGlobalTickCountB");
-    static int gnFrameSkipCounter; D2_STATIC_GUARD_BSS(gnFrameSkipCounter, "D2Client::GAME::Game::CLIENT_GameLoopFrame::gnFrameSkipCounter");
+    static uint32_t uGlobalTickCountB = 0x28; D2_STATIC_GUARD(uGlobalTickCountB, "D2Client::GAME::Game::GameLoopFrame::uGlobalTickCountB");
+    static int gnFrameSkipCounter; D2_STATIC_GUARD_BSS(gnFrameSkipCounter, "D2Client::GAME::Game::GameLoopFrame::gnFrameSkipCounter");
 
     int32_t didTick = 0;
     int32_t didClientLoop = 0;
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
+    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
     if (eD2GSGameType_007a0610 == GAMETYPE_SINGLEPLAYER || eD2GSGameType_007a0610 == GAMETYPE_SINGLEPLAYER_UNCAPPED) {
       if (D2gfx::D2GFX::EndCutSceneReturnSceneState()) {
         gClientGameData.uGlobalElapsed = GetTickCount();
@@ -2550,7 +2550,7 @@ uint32_t __stdcall CLIENT_GameLoopFrame(uint32_t dwUnused) {
       if ((UI::ui::GetFlag(UI_ESCMENU) || UI::ui::GetFlag(UI_CONFIG)) && pPlayer && UNIT::CUnit::GetCurrentRoom()) {
         gClientGameData.uGlobalElapsed = GetTickCount();
         gClientGameData.CurrentDrawFunction(0);
-        D2Client::Sound::SoundHdr::DRAW_AfterDraw();
+        D2Client::Sound::SoundHdr::DrawAfterDraw();
         return 0;
       }
     }
@@ -2568,7 +2568,7 @@ uint32_t __stdcall CLIENT_GameLoopFrame(uint32_t dwUnused) {
     // Send a ping to the server.
     DWORD nowTick = GetTickCount();
     if (gClientGameData.TickToSendPingToServer < nowTick) {
-      Msg::NET_D2GS_CLIENT_Send_0x6D_PING();
+      Msg::SendPing();
       gClientGameData.dwGlobalTickCountD = nowTick;
       if (ClientModeInGame::D2IniData_client->eCTEMP_eD2PlayerStatus & 4) {
         gClientGameData.TickToSendPingToServer = nowTick + 5000;
@@ -2582,7 +2582,7 @@ uint32_t __stdcall CLIENT_GameLoopFrame(uint32_t dwUnused) {
       gClientGameData.uGlobalElapsed = gClientGameData.uGlobalTickCountA - uGlobalTickCountB;
     }
 
-    Warden::WARDEN_Tick(gClientGameData.uGlobalElapsed - gClientGameData.uGlobalTickCountA);
+    Warden::Update(gClientGameData.uGlobalElapsed - gClientGameData.uGlobalTickCountA);
     UpdateFrameStats();
     uint32_t frameElapsed = gClientGameData.uGlobalTickCountA - gClientGameData.uGlobalElapsed;
     if (frameElapsed >= uGlobalTickCountB) {
@@ -2606,7 +2606,7 @@ uint32_t __stdcall CLIENT_GameLoopFrame(uint32_t dwUnused) {
       }
 
       if (ServerLoadingComplete) {
-        UNIT::UnitMode::UNITMODE_ExecuteDeferredAction(pPlayer);
+        UNIT::UnitMode::ExecuteDeferredAction(pPlayer);
       }
     }
 
@@ -2626,10 +2626,10 @@ uint32_t __stdcall CLIENT_GameLoopFrame(uint32_t dwUnused) {
     }
 
     // Client side packet receiving and processing.
-    NET_D2GS_CLIENT_HandleAllNonVariableSizePackets();
+    D2GSHandleAllNonVariableSizePackets();
     UI::Chat::ProcessBattleNetMessage();
     D2MCPClient::McpConnect::ReadAndParsePacket();
-    Client_CheckConnectionTimeouts();
+    CheckConnectionTimeouts();
     if (ServerLoadingComplete) {
       if (eD2GSGameType_007a0610 != GAMETYPE_SINGLEPLAYER && eD2GSGameType_007a0610 != GAMETYPE_SINGLEPLAYER_UNCAPPED) {
         if (didTick) {
@@ -2637,7 +2637,7 @@ uint32_t __stdcall CLIENT_GameLoopFrame(uint32_t dwUnused) {
           gClientGameData.uGlobalElapsed += uGlobalTickCountB - frameElapsed;
           didClientLoop = 1;
           int nFpsDrawn = gClientGameData.fps_drawn;
-          int nFrameSkipLevel = vc8_thiscall(ComputeFrameSkipLevel)(frameElapsed / uGlobalTickCountB, nFpsDrawn);
+          int nFrameSkipLevel = vc8_thiscall(CalcFrameSkipLevel)(frameElapsed / uGlobalTickCountB, nFpsDrawn);
           if (nFpsDrawn > 0x1c) {
             nFrameSkipLevel = 0;
           }
@@ -2664,11 +2664,11 @@ uint32_t __stdcall CLIENT_GameLoopFrame(uint32_t dwUnused) {
     }
 
     if (ServerLoadingComplete) {
-      UNIT::Player::PLAYER_ClearRecursionClick();
-      Select::SELECT_UpdateSelectedUnit();
+      UNIT::Player::ClearRecursionClick();
+      Select::UpdateSelectedUnit();
       if (D2Sound::Src::D2SoundFast::IsAmbientStreaming()) {
         D2Sound::Src::D2SoundSmp::FreeSoundBuffer(0xb4);
-        D2Sound::Src::D2SoundFast::SOUND_StopMusic();
+        D2Sound::Src::D2SoundFast::StopMusic();
         D2Sound::Src::D2SoundSmp::SetGlobalVolume(0xff);
       }
 
@@ -2683,7 +2683,7 @@ uint32_t __stdcall CLIENT_GameLoopFrame(uint32_t dwUnused) {
       }
 
       if (didClientLoop) {
-        D2Client::Sound::SoundHdr::DRAW_AfterDraw();
+        D2Client::Sound::SoundHdr::DrawAfterDraw();
       }
 
       gnFrameSkipCounter++;
@@ -2695,7 +2695,7 @@ uint32_t __stdcall CLIENT_GameLoopFrame(uint32_t dwUnused) {
       return 0;
     }
 
-    Warden::WARDEN_Cleanup();
+    Warden::Shutdown();
     D2Win::Src::D2WinPalette::LoadActPalette(0);
     UI::ui::CloseActivePanels(1, 0);
     if (eD2GSGameType_007a0610 == GAMETYPE_SINGLEPLAYER || eD2GSGameType_007a0610 == GAMETYPE_SINGLEPLAYER_UNCAPPED) {
@@ -2715,48 +2715,48 @@ uint32_t __stdcall CLIENT_GameLoopFrame(uint32_t dwUnused) {
 
 // EnterGame mode. Setup UI flags, start host thread if hosting, init client-side game + sound, then run _Message::MessageGameLoop with DRAW_LowLevelDrawing (main in-game loop). Handles end-of-game cutscenes/cleanup.
 // 1.14d mac: 00070e8f
-eD2ClientAppMode __stdcall pfModes_EnterGame() {
+eD2ClientAppMode __stdcall PfModesEnterGame() {
     // Static local variables (originally global data)
     static D2UIFlagInitStrc gsGameDataFlagInit[10] = {
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x201,
-        /* .pfHandler = */ &D2Client::GAME::Game::UnderMouse_PrimaryClick
+        /* .pfHandler = */ &D2Client::GAME::Game::UnderMousePrimaryClick
     },
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x202,
-        /* .pfHandler = */ &D2Client::GAME::Game::INPUT_HandlePrimaryClickUp
+        /* .pfHandler = */ &D2Client::GAME::Game::InputHandlePrimaryClickUp
     },
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x204,
-        /* .pfHandler = */ &D2Client::GAME::Game::INPUT_HandleRightClick
+        /* .pfHandler = */ &D2Client::GAME::Game::InputHandleRightClick
     },
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x205,
-        /* .pfHandler = */ &D2Client::GAME::Game::INPUT_HandleSecondaryClick
+        /* .pfHandler = */ &D2Client::GAME::Game::InputHandleSecondaryClick
     },
     {
         /* .eEventType = */ 0x3,
         /* .nMessageOrKeyCode = */ 0x5b,
-        /* .pfHandler = */ &D2Client::GAME::Game::INPUT_HandlePassthrough
+        /* .pfHandler = */ &D2Client::GAME::Game::InputHandlePassthrough
     },
     {
         /* .eEventType = */ 0x3,
         /* .nMessageOrKeyCode = */ 0x5c,
-        /* .pfHandler = */ &D2Client::GAME::Game::INPUT_HandlePassthrough
+        /* .pfHandler = */ &D2Client::GAME::Game::InputHandlePassthrough
     },
     {
         /* .eEventType = */ 0x3,
         /* .nMessageOrKeyCode = */ 0x5d,
-        /* .pfHandler = */ &D2Client::GAME::Game::INPUT_HandlePassthrough
+        /* .pfHandler = */ &D2Client::GAME::Game::InputHandlePassthrough
     },
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x112,
-        /* .pfHandler = */ &D2Client::GAME::Game::INPUT_HandleSysCommand
+        /* .pfHandler = */ &D2Client::GAME::Game::InputHandleSysCommand
     },
     {
         /* .eEventType = */ 0x0,
@@ -2768,22 +2768,22 @@ eD2ClientAppMode __stdcall pfModes_EnterGame() {
         /* .nMessageOrKeyCode = */ 0x1c,
         /* .pfHandler = */ &D2Client::GAME::Game::HandleMouseButtonEvent
     }
-}; D2_STATIC_GUARD(gsGameDataFlagInit, "D2Client::GAME::Game::pfModes_EnterGame::gsGameDataFlagInit");
+}; D2_STATIC_GUARD(gsGameDataFlagInit, "D2Client::GAME::Game::PfModesEnterGame::gsGameDataFlagInit");
     static D2UIFlagInitStrc gsGameDataUIFlagInit[7] = {
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x201,
-        /* .pfHandler = */ &D2Client::GAME::Game::BetaScreen_NextPage
+        /* .pfHandler = */ &D2Client::GAME::Game::BetaScreenNextPage
     },
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x204,
-        /* .pfHandler = */ &D2Client::GAME::Game::BetaScreen_NextPage
+        /* .pfHandler = */ &D2Client::GAME::Game::BetaScreenNextPage
     },
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x100,
-        /* .pfHandler = */ &D2Client::GAME::Game::BetaScreen_NextPageIfVisible
+        /* .pfHandler = */ &D2Client::GAME::Game::BetaScreenNextPageIfVisible
     },
     {
         /* .eEventType = */ 0x0,
@@ -2793,44 +2793,44 @@ eD2ClientAppMode __stdcall pfModes_EnterGame() {
     {
         /* .eEventType = */ 0x3,
         /* .nMessageOrKeyCode = */ 0x5b,
-        /* .pfHandler = */ &D2Client::GAME::Game::INPUT_HandlePassthrough
+        /* .pfHandler = */ &D2Client::GAME::Game::InputHandlePassthrough
     },
     {
         /* .eEventType = */ 0x3,
         /* .nMessageOrKeyCode = */ 0x5c,
-        /* .pfHandler = */ &D2Client::GAME::Game::INPUT_HandlePassthrough
+        /* .pfHandler = */ &D2Client::GAME::Game::InputHandlePassthrough
     },
     {
         /* .eEventType = */ 0x3,
         /* .nMessageOrKeyCode = */ 0x5d,
-        /* .pfHandler = */ &D2Client::GAME::Game::INPUT_HandlePassthrough
+        /* .pfHandler = */ &D2Client::GAME::Game::InputHandlePassthrough
     }
-}; D2_STATIC_GUARD(gsGameDataUIFlagInit, "D2Client::GAME::Game::pfModes_EnterGame::gsGameDataUIFlagInit");
+}; D2_STATIC_GUARD(gsGameDataUIFlagInit, "D2Client::GAME::Game::PfModesEnterGame::gsGameDataUIFlagInit");
     static D2UIFlagInitStrc g_UIFlagInitGameDataPanel4[9] = {
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x201,
-        /* .pfHandler = */ &D2Client::GAME::Game::INPUT_HandleMinimapClick
+        /* .pfHandler = */ &D2Client::GAME::Game::InputHandleMinimapClick
     },
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x204,
-        /* .pfHandler = */ &D2Client::GAME::Game::INPUT_HandleMinimapClick
+        /* .pfHandler = */ &D2Client::GAME::Game::InputHandleMinimapClick
     },
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x202,
-        /* .pfHandler = */ &D2Client::GAME::Game::Congratz_HandleOkButton
+        /* .pfHandler = */ &D2Client::GAME::Game::CongratzHandleOkButton
     },
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x205,
-        /* .pfHandler = */ &D2Client::GAME::Game::Congratz_HandleOkButton
+        /* .pfHandler = */ &D2Client::GAME::Game::CongratzHandleOkButton
     },
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x100,
-        /* .pfHandler = */ &D2Client::GAME::Game::Congratz_SetOkClicked
+        /* .pfHandler = */ &D2Client::GAME::Game::CongratzSetOkClicked
     },
     {
         /* .eEventType = */ 0x0,
@@ -2840,31 +2840,31 @@ eD2ClientAppMode __stdcall pfModes_EnterGame() {
     {
         /* .eEventType = */ 0x3,
         /* .nMessageOrKeyCode = */ 0x5b,
-        /* .pfHandler = */ &D2Client::GAME::Game::INPUT_HandlePassthrough
+        /* .pfHandler = */ &D2Client::GAME::Game::InputHandlePassthrough
     },
     {
         /* .eEventType = */ 0x3,
         /* .nMessageOrKeyCode = */ 0x5c,
-        /* .pfHandler = */ &D2Client::GAME::Game::INPUT_HandlePassthrough
+        /* .pfHandler = */ &D2Client::GAME::Game::InputHandlePassthrough
     },
     {
         /* .eEventType = */ 0x3,
         /* .nMessageOrKeyCode = */ 0x5d,
-        /* .pfHandler = */ &D2Client::GAME::Game::INPUT_HandlePassthrough
+        /* .pfHandler = */ &D2Client::GAME::Game::InputHandlePassthrough
     }
-}; D2_STATIC_GUARD(g_UIFlagInitGameDataPanel4, "D2Client::GAME::Game::pfModes_EnterGame::g_UIFlagInitGameDataPanel4");
+}; D2_STATIC_GUARD(g_UIFlagInitGameDataPanel4, "D2Client::GAME::Game::PfModesEnterGame::g_UIFlagInitGameDataPanel4");
 #if !defined(_WIN32)
     // The Mac build never asks for the OS version (00070e8f).
 #else
-    static _OSVERSIONINFOA lpVersionInformation_007a0528 = {0}; D2_STATIC_GUARD(lpVersionInformation_007a0528, "D2Client::GAME::Game::pfModes_EnterGame::lpVersionInformation_007a0528");
+    static _OSVERSIONINFOA lpVersionInformation_007a0528 = {0}; D2_STATIC_GUARD(lpVersionInformation_007a0528, "D2Client::GAME::Game::PfModesEnterGame::lpVersionInformation_007a0528");
 #endif
     // also labelled: lpThreadId_QserverLoopThread, lpThreadId_007a05f0
-static uint32_t gdwHostGameThreadId; D2_STATIC_GUARD_BSS(gdwHostGameThreadId, "D2Client::GAME::Game::pfModes_EnterGame::gdwHostGameThreadId");
-    static BOOL gbExitingGamePadding; D2_STATIC_GUARD_BSS(gbExitingGamePadding, "D2Client::GAME::Game::pfModes_EnterGame::gbExitingGamePadding");
+static uint32_t gdwHostGameThreadId; D2_STATIC_GUARD_BSS(gdwHostGameThreadId, "D2Client::GAME::Game::PfModesEnterGame::gdwHostGameThreadId");
+    static BOOL gbExitingGamePadding; D2_STATIC_GUARD_BSS(gbExitingGamePadding, "D2Client::GAME::Game::PfModesEnterGame::gbExitingGamePadding");
 
     tagMSG sMsg;
     if (TIMER_IsExpired(&gLoadTimerDurationMs)) {
-      ClientModeInGame::D2CLIENT_SetExitVar1(1);
+      ClientModeInGame::SetExitVar1(1);
     }
 
     GetTickCount();
@@ -2878,35 +2878,35 @@ static uint32_t gdwHostGameThreadId; D2_STATIC_GUARD_BSS(gdwHostGameThreadId, "D
     }
 #endif
 
-    View::VIEW_InitLookupTables();
-    INV_ResetItemDescFlags();
-    _Message::MESSAGE_SnapshotEventHandlers();
-    Cursor::UI_InitializeCursor(0);
-    _Message::MESSAGE_RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsGameDataFlagInit, 10);
-    _Message::MESSAGE_RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), &g_UIFlagInitGameDataPanel1, 1);
-    _Message::MESSAGE_RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), g_UIFlagInitGameDataPanel2, 2);
-    _Message::MESSAGE_RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), g_UIFlagInitGameDataPanel3, 2);
+    View::InitLookupTables();
+    InvResetItemDescFlags();
+    _Message::SnapshotEventHandlers();
+    Cursor::UIInitCursor(0);
+    _Message::RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsGameDataFlagInit, 10);
+    _Message::RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), &g_UIFlagInitGameDataPanel1, 1);
+    _Message::RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), g_UIFlagInitGameDataPanel2, 2);
+    _Message::RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), g_UIFlagInitGameDataPanel3, 2);
     if (eD2GSGameType_007a0610 == GAMETYPE_BNET || eD2GSGameType_007a0610 == GAMETYPE_OBNET_JOIN || eD2GSGameType_007a0610 == GAMETYPE_LAN_JOIN) {
-      Msg::NET_D2GS_CLIENT_Send_0x68((int16_t)gnTcpIpJoinId, gnTcpIpComInt);
+      Msg::SendGameLogon((int16_t)gnTcpIpJoinId, gnTcpIpComInt);
       if (eD2GSGameType_007a0610 == GAMETYPE_BNET_BETA || eD2GSGameType_007a0610 == GAMETYPE_BNET) {
-        Warden::WARDEN_Initialize(gnTcpIpComInt);
+        Warden::Init(gnTcpIpComInt);
       }
     } else {
-      Msg::NET_D2GS_CLIENT_Send_0x67(CLIENT_GameName, CLIENT_GetArenaFlags());
+      Msg::SendCreateGame(CLIENT_GameName, GetArenaFlags());
       if (eD2GSGameType_007a0610 == GAMETYPE_OBNET_HOST || eD2GSGameType_007a0610 == GAMETYPE_LAN_HOST) {
         /* LPCRITICAL_SECTION lpCriticalSection for InitializeCriticalSection */ ExitingGame = 0;
         EnteringGame = 0;
         InitializeCriticalSection(&gHostGameStateCs);
 #if !defined(_WIN32) && D2_MAC_CARBON
-        HostGameThread = CreateThread((LPSECURITY_ATTRIBUTES)0x0, 0x20000, (LPTHREAD_START_ROUTINE)Server::QSERVER_CooperativeThreadMain, (LPVOID)0x0, 0, (LPDWORD)&gdwHostGameThreadId, "OpenServerThread");
+        HostGameThread = CreateThread((LPSECURITY_ATTRIBUTES)0x0, 0x20000, (LPTHREAD_START_ROUTINE)Server::QServerCooperativeThreadMain, (LPVOID)0x0, 0, (LPDWORD)&gdwHostGameThreadId, "OpenServerThread");
 #else
-        /* LPDWORD lpThreadId for CreateThread */ /* DWORD dwCreationFlags for CreateThread */ /* LPVOID lpParameter for CreateThread */ /* LPTHREAD_START_ROUTINE lpStartAddress for CreateThread */ /* SIZE_T dwStackSize for CreateThread */ /* LPSECURITY_ATTRIBUTES lpThreadAttributes for CreateThread */ HostGameThread = CreateThread((LPSECURITY_ATTRIBUTES)0x0, 0, (LPTHREAD_START_ROUTINE)Server::QSERVER_CooperativeThreadMain, (LPVOID)0x0, 0, (LPDWORD)&gdwHostGameThreadId);
+        /* LPDWORD lpThreadId for CreateThread */ /* DWORD dwCreationFlags for CreateThread */ /* LPVOID lpParameter for CreateThread */ /* LPTHREAD_START_ROUTINE lpStartAddress for CreateThread */ /* SIZE_T dwStackSize for CreateThread */ /* LPSECURITY_ATTRIBUTES lpThreadAttributes for CreateThread */ HostGameThread = CreateThread((LPSECURITY_ATTRIBUTES)0x0, 0, (LPTHREAD_START_ROUTINE)Server::QServerCooperativeThreadMain, (LPVOID)0x0, 0, (LPDWORD)&gdwHostGameThreadId);
 #endif
       }
     }
 
-    D2Client::Sound::SoundHdr::SOUNDHDR_Init((uint32_t)ClientModeInGame::D2IniData_client->bSOUNDBKG);
-    GAME_InitClientSide();
+    D2Client::Sound::SoundHdr::Init((uint32_t)ClientModeInGame::D2IniData_client->bSOUNDBKG);
+    InitClientSide();
     bResult = Record::IsNotRecording();
     if (bResult || (bResult = Record::IsRecording() , bResult != 0)) {
 #if !defined(_WIN32) && D2_MAC_CARBON
@@ -2918,11 +2918,11 @@ static uint32_t gdwHostGameThreadId; D2_STATIC_GUARD_BSS(gdwHostGameThreadId, "D
 
       bResult = Record::IsRecording();
       if (bResult) {
-        Record::RECORD_SetPlaybackActive();
+        Record::SetPlaybackActive();
       } else {
         bResult = Record::IsNotRecording();
         if (bResult) {
-          Record::SetCleanupFunction();
+          Record::SetCleanupFunc();
         }
       }
     }
@@ -2934,13 +2934,13 @@ static uint32_t gdwHostGameThreadId; D2_STATIC_GUARD_BSS(gdwHostGameThreadId, "D
       LeaveCriticalSection(&gHostGameStateCs);
     }
 
-    _Message::MessageGameLoop((::fpGameLoopFunction)CLIENT_GameLoopFrame);
+    _Message::MessageGameLoop((::fpGameLoopFunction)GameLoopFrame);
     GetTickCount();
     D2Sound::Src::D2SoundSmp::FreeSoundBuffer(0xb4);
-    D2Client::Sound::SoundHdr::Cleanup();
-    uint32_t bLoadTimerActive = Timer_IsActiveAndUpdate(&gLoadTimerDurationMs);
+    D2Client::Sound::SoundHdr::Shutdown();
+    uint32_t bLoadTimerActive = TimerIsActiveAndUpdate(&gLoadTimerDurationMs);
     if (bLoadTimerActive && !gShowEndGameCutscene && !gExitCutsceneState.cutscenePlayed) {
-      _Message::MessageGameLoop((::fpGameLoopFunction)LoadingScreen_TickOrCleanup);
+      _Message::MessageGameLoop((::fpGameLoopFunction)LoadingScreenUpdateOrCleanup);
     }
 
     bResult = Record::IsNotRecording();
@@ -2948,20 +2948,20 @@ static uint32_t gdwHostGameThreadId; D2_STATIC_GUARD_BSS(gdwHostGameThreadId, "D
       Record::SaveGameRecordToFile();
     }
     if (gShowEndGameCongrats) {
-      _Message::MESSAGE_UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsGameDataFlagInit, 10);
-      _Message::MESSAGE_UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), &g_UIFlagInitGameDataPanel1, 1);
-      _Message::MESSAGE_UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), g_UIFlagInitGameDataPanel2, 2);
-      _Message::MESSAGE_UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), g_UIFlagInitGameDataPanel3, 2);
-      _Message::MESSAGE_RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsGameDataUIFlagInit, 7);
+      _Message::UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsGameDataFlagInit, 10);
+      _Message::UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), &g_UIFlagInitGameDataPanel1, 1);
+      _Message::UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), g_UIFlagInitGameDataPanel2, 2);
+      _Message::UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), g_UIFlagInitGameDataPanel3, 2);
+      _Message::RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsGameDataUIFlagInit, 7);
       _Message::MessageGameLoop((::fpGameLoopFunction)DrawBetaScreen);
     } else {
       if (gShowEndGameCutscene) {
         ExitGamePlayCutScene(5);
-        _Message::MESSAGE_UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsGameDataFlagInit, 10);
+        _Message::UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsGameDataFlagInit, 10);
         ClearInGameUIFlags();
-        ClientModeInGame::CLIENT_SetScreenResolution(0);
-        _Message::MESSAGE_RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), g_UIFlagInitGameDataPanel4, 9);
-        _Message::MessageGameLoop((::fpGameLoopFunction)DRAW_Congratz);
+        ClientModeInGame::SetScreenResolution(0);
+        _Message::RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), g_UIFlagInitGameDataPanel4, 9);
+        _Message::MessageGameLoop((::fpGameLoopFunction)DrawCongratz);
       } else {
         if (gExitCutsceneState.pendingCutsceneId) {
           ExitGamePlayCutScene(7);
@@ -2992,20 +2992,20 @@ static uint32_t gdwHostGameThreadId; D2_STATIC_GUARD_BSS(gdwHostGameThreadId, "D
 
       pIniData->eCTEMP_eD2PlayerStatus = ((nDifficulty << 0xa) + 0x500) | pIniData->eCTEMP_eD2PlayerStatus & 0xe0ff;
       if (bPlayCongrats) {
-        _Message::MESSAGE_UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsGameDataFlagInit, 10);
+        _Message::UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsGameDataFlagInit, 10);
         ClearInGameUIFlags();
-        ClientModeInGame::CLIENT_SetScreenResolution(2);
-        _Message::MESSAGE_RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), g_UIFlagInitGameDataPanel4, 9);
-        _Message::MessageGameLoop((::fpGameLoopFunction)DRAW_Congratz);
+        ClientModeInGame::SetScreenResolution(2);
+        _Message::RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), g_UIFlagInitGameDataPanel4, 9);
+        _Message::MessageGameLoop((::fpGameLoopFunction)DrawCongratz);
       }
     }
 
-    GAME_FreeClientSideStructures();
-    D2Client::Sound::SoundHdr::SOUNDHDR_ShutdownCleanup();
-    View::VIEW_FreeLookupTables();
-    Cursor::UI_FreeCursor();
+    FreeClientSideStructures();
+    D2Client::Sound::SoundHdr::ShutdownCleanup();
+    View::FreeLookupTables();
+    Cursor::UIFreeCursor();
 #if !defined(_WIN32)
-    // The Mac build goes from UI_FreeCursor straight to ClientAppModeQueue (000712db-000712e7):
+    // The Mac build goes from UIFreeCursor straight to ClientAppModeQueue (000712db-000712e7):
     // it never clears the renderer caches here. D2OpenGL's ClearCaches deletes its texture
     // manager, which only OGL_OpenOpenGLWindow makes again, and the menus' 1<->2 resolution
     // change does not reopen the window, so the next menu image drew through a NULL manager.
@@ -3014,18 +3014,18 @@ static uint32_t gdwHostGameThreadId; D2_STATIC_GUARD_BSS(gdwHostGameThreadId, "D
 #endif
     ClientModeInGame::ClientAppModeQueue(APPMODE_EXITGAME);
     if (gShowEndGameCongrats) {
-      _Message::MESSAGE_UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsGameDataUIFlagInit, 7);
+      _Message::UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsGameDataUIFlagInit, 7);
       gShowEndGameCongrats = 0;
     } else {
       if (gShowEndGameCutscene) {
-        _Message::MESSAGE_UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), g_UIFlagInitGameDataPanel4, 9);
+        _Message::UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), g_UIFlagInitGameDataPanel4, 9);
         gShowEndGameCutscene = 0;
       } else {
         if (bPlayCongrats && gExitCutsceneState.cutscenePlayed) {
-          _Message::MESSAGE_UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), g_UIFlagInitGameDataPanel4, 9);
+          _Message::UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), g_UIFlagInitGameDataPanel4, 9);
           gExitCutsceneState.cutscenePlayed = 0;
         } else {
-          _Message::MESSAGE_UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsGameDataFlagInit, 10);
+          _Message::UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsGameDataFlagInit, 10);
           ClearInGameUIFlags();
         }
       }
@@ -3037,7 +3037,7 @@ static uint32_t gdwHostGameThreadId; D2_STATIC_GUARD_BSS(gdwHostGameThreadId, "D
     return APPMODE_RENDER;
 }
 
-void __fastcall GAME_TryCopyFrom(::SGAMEDATA * pGame, ::SGAMEDATA * pGame2) {
+void __fastcall TryCopyFrom(::SGAMEDATA * pGame, ::SGAMEDATA * pGame2) {
     if (!pGame) {
       return;
     }
@@ -3060,11 +3060,11 @@ void __stdcall FreeLanguage() {
     Lng::ghLngLibrary = (HMODULE)0x0;
 }
 
-void __fastcall ClientInit_Noop16_Unref_00452160(D2IniConfigStrc * pIni) {
+void __fastcall Unknown10(D2IniConfigStrc * pIni) {
 
 }
 
-void __fastcall TSIntrusiveList_Clear_Unreferenced_Unref_0045bb10(StormLinkedListStrc * pListHead) {
+void __fastcall TSIntrusiveListClear10(StormLinkedListStrc * pListHead) {
     StormLinkStrc* pSVar1 = &pListHead->head;
     pSVar1->pPrevLink = pSVar1;
     pListHead->nLinkOffset = 0;
@@ -3073,32 +3073,32 @@ void __fastcall TSIntrusiveList_Clear_Unreferenced_Unref_0045bb10(StormLinkedLis
 
 // JMP thunk
 // 1.14d mac: 000a0db2
-void __stdcall thunk_GAMEDATA_CheckAutomapCenterOnLoad() {
-    ::D2Client::GAME::Game::GAMEDATA_CheckAutomapCenterOnLoad();
+void __stdcall CheckAutomapCenterOnLoadThunk() {
+    ::D2Client::GAME::Game::CheckAutomapCenterOnLoad();
 }
 
-void __fastcall TSIntrusiveList_Clear_Unreferenced_Unref_00602370(StormLinkedListStrc * pListHead) {
+void __fastcall TSIntrusiveListClear11(StormLinkedListStrc * pListHead) {
     StormLinkStrc* pSVar1 = &pListHead->head;
     pSVar1->pPrevLink = pSVar1;
     pListHead->nLinkOffset = 0;
     pListHead->head.pNext = ~(uintptr_t)pSVar1;
 }
 
-void __fastcall TSIntrusiveList_Clear_Unreferenced_Unref_00602390(StormLinkedListStrc * pListHead) {
+void __fastcall TSIntrusiveListClear12(StormLinkedListStrc * pListHead) {
     StormLinkStrc* pSVar1 = &pListHead->head;
     pSVar1->pPrevLink = pSVar1;
     pListHead->nLinkOffset = 0;
     pListHead->head.pNext = ~(uintptr_t)pSVar1;
 }
 
-void __fastcall TSIntrusiveList_Clear_Unreferenced_Unref_00603510(StormLinkedListStrc * pListHead) {
+void __fastcall TSIntrusiveListClear13(StormLinkedListStrc * pListHead) {
     StormLinkStrc* pSVar1 = &pListHead->head;
     pSVar1->pPrevLink = pSVar1;
     pListHead->nLinkOffset = 0;
     pListHead->head.pNext = ~(uintptr_t)pSVar1;
 }
 
-::CELLIST * __fastcall Unreferenced_00603570(::CELLIST * pCellList) {
+::CELLIST * __fastcall ConstructCelList(::CELLIST * pCellList) {
     pCellList->m_linktoslot.m_prevlink = 0;
     pCellList->m_linktoslot.m_next = 0;
     pCellList->m_linktofull.m_prevlink = 0;
@@ -3112,14 +3112,14 @@ void __fastcall TSIntrusiveList_Clear_Unreferenced_Unref_00603510(StormLinkedLis
     return pCellList;
 }
 
-void __fastcall TSIntrusiveList_Clear_Unreferenced_Unref_0060e610(StormLinkedListStrc * pListHead) {
+void __fastcall TSIntrusiveListClear14(StormLinkedListStrc * pListHead) {
     StormLinkStrc* pSVar1 = &pListHead->head;
     pSVar1->pPrevLink = pSVar1;
     pListHead->nLinkOffset = 0;
     pListHead->head.pNext = ~(uintptr_t)pSVar1;
 }
 
-void __fastcall TSIntrusiveList_Clear_Unreferenced_Unref_006c4140(StormLinkedListStrc * pListHead) {
+void __fastcall TSIntrusiveListClear15(StormLinkedListStrc * pListHead) {
     StormLinkStrc* pSVar1 = &pListHead->head;
     pSVar1->pPrevLink = pSVar1;
     pListHead->nLinkOffset = 0;
@@ -3128,7 +3128,7 @@ void __fastcall TSIntrusiveList_Clear_Unreferenced_Unref_006c4140(StormLinkedLis
 
 static void * keep_0044c100 = (0 ? (INPUT_IsPointInLeftPanel(*(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_0044c140 = (0 ? (INPUT_IsPointInRightPanel(*(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
-static void * keep_0044d320 = (0 ? (GAMEDATA_IsMouseInRect(*(int32_t *)0, *(int32_t *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
+static void * keep_0044d320 = (0 ? (sIsMouseInRect(*(int32_t *)0, *(int32_t *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Client::GAME::Game
 

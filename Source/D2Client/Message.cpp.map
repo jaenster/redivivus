@@ -4,7 +4,7 @@
   "file": "Source/D2Client/Message.cpp",
   "functions": [
     {
-      "name": "MESSAGE_OnQuitMessage",
+      "name": "OnQuitMessage",
       "address": "00451a90",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Client::_Message",
       "calledFunctions": [
-        "MESSAGE_OnQuitMessage"
+        "OnQuitMessage"
       ],
       "usedTypes": [
         "D2UIMouseMsgStrc"
@@ -28,7 +28,7 @@
       ]
     },
     {
-      "name": "MESSAGE_OnActivate",
+      "name": "OnActivate",
       "address": "00451ab0",
       "lines": [
         {
@@ -38,7 +38,7 @@
       ],
       "namespace": "D2Client::_Message",
       "calledFunctions": [
-        "MESSAGE_OnActivate"
+        "OnActivate"
       ],
       "usedTypes": [
         "D2UIMouseMsgStrc"
@@ -77,7 +77,7 @@
       ]
     },
     {
-      "name": "MESSAGE_OnClose",
+      "name": "OnClose",
       "address": "00451b00",
       "lines": [
         {
@@ -87,7 +87,7 @@
       ],
       "namespace": "D2Client::_Message",
       "calledFunctions": [
-        "MESSAGE_OnClose"
+        "OnClose"
       ],
       "dh": "fd1fdc24",
       "paramStorage": [
@@ -166,7 +166,7 @@
       ]
     },
     {
-      "name": "MESSAGE_RegisterEventHandler",
+      "name": "RegisterEventHandler",
       "address": "00451c70",
       "lines": [
         {
@@ -176,7 +176,7 @@
       ],
       "namespace": "D2Client::_Message",
       "calledFunctions": [
-        "MESSAGE_RegisterEventHandler",
+        "RegisterEventHandler",
         "SMsgRegisterCommand",
         "SMsgRegisterKeyUp",
         "SMsgRegisterKeyDown",
@@ -209,7 +209,7 @@
       ]
     },
     {
-      "name": "MESSAGE_UnregisterEventHandler",
+      "name": "UnregisterEventHandler",
       "address": "00451d10",
       "lines": [
         {
@@ -219,7 +219,7 @@
       ],
       "namespace": "D2Client::_Message",
       "calledFunctions": [
-        "MESSAGE_UnregisterEventHandler",
+        "UnregisterEventHandler",
         "SMsgUnregisterCommand",
         "SMsgUnregisterKeyUp",
         "SMsgUnregisterKeyDown",
@@ -252,7 +252,7 @@
       ]
     },
     {
-      "name": "MESSAGE_RegisterEventHandlerBatch",
+      "name": "RegisterEventHandlerBatch",
       "address": "00451db0",
       "lines": [
         {
@@ -262,8 +262,8 @@
       ],
       "namespace": "D2Client::_Message",
       "calledFunctions": [
-        "MESSAGE_RegisterEventHandlerBatch",
-        "MESSAGE_RegisterEventHandler",
+        "RegisterEventHandlerBatch",
+        "RegisterEventHandler",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -289,7 +289,7 @@
       ]
     },
     {
-      "name": "MESSAGE_UnregisterEventHandlerBatch",
+      "name": "UnregisterEventHandlerBatch",
       "address": "00451e10",
       "lines": [
         {
@@ -299,8 +299,8 @@
       ],
       "namespace": "D2Client::_Message",
       "calledFunctions": [
-        "MESSAGE_UnregisterEventHandlerBatch",
-        "MESSAGE_UnregisterEventHandler",
+        "UnregisterEventHandlerBatch",
+        "UnregisterEventHandler",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -326,7 +326,7 @@
       ]
     },
     {
-      "name": "MESSAGE_RegisterWindowMessageHandlers",
+      "name": "RegisterWindowMessageHandlers",
       "address": "00451e70",
       "lines": [
         {
@@ -336,11 +336,11 @@
       ],
       "namespace": "D2Client::_Message",
       "calledFunctions": [
-        "MESSAGE_RegisterWindowMessageHandlers",
+        "RegisterWindowMessageHandlers",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "MESSAGE_RegisterEventHandlerBatch",
+        "RegisterEventHandlerBatch",
         "SMsgPushRegisterState"
       ],
       "usedTypes": [
@@ -355,7 +355,7 @@
       ]
     },
     {
-      "name": "MESSAGE_UnregisterWindowMessageHandlers",
+      "name": "UnregisterWindowMessageHandlers",
       "address": "00451eb0",
       "lines": [
         {
@@ -365,11 +365,11 @@
       ],
       "namespace": "D2Client::_Message",
       "calledFunctions": [
-        "MESSAGE_UnregisterWindowMessageHandlers",
+        "UnregisterWindowMessageHandlers",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "MESSAGE_UnregisterEventHandler",
+        "UnregisterEventHandler",
         "SMsgPopRegisterState"
       ],
       "usedTypes": [
@@ -385,7 +385,7 @@
       ]
     },
     {
-      "name": "MESSAGE_SnapshotEventHandlers",
+      "name": "SnapshotEventHandlers",
       "address": "00451f10",
       "lines": [
         {
@@ -395,14 +395,14 @@
       ],
       "namespace": "D2Client::_Message",
       "calledFunctions": [
-        "MESSAGE_SnapshotEventHandlers",
+        "SnapshotEventHandlers",
         "GetHwnd",
         "SMsgPushRegisterState"
       ],
       "dh": "a55bc0b0"
     },
     {
-      "name": "MESSAGE_UndoLastEventRegistrations",
+      "name": "UndoLastEventRegistrations",
       "address": "00451f20",
       "lines": [
         {
@@ -412,7 +412,7 @@
       ],
       "namespace": "D2Client::_Message",
       "calledFunctions": [
-        "MESSAGE_UndoLastEventRegistrations",
+        "UndoLastEventRegistrations",
         "GetHwnd",
         "SMsgPopRegisterState"
       ],

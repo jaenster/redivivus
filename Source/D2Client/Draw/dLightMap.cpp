@@ -187,7 +187,7 @@ D2LightMapCellStrc gLightmapCellDataBlue[2304] = {}; D2_GLOBAL_GUARD(gLightmapCe
 namespace D2Client::Draw::LightMap {
 
 // Approximate 2D distance used by the weather and lightmap code. Non-standard convention: the X delta arrives in EAX and the Y delta on the stack, and the callee cleans up (RET 4). Declaring only the stack argument left the EAX delta looking like an unassigned local inside the abs() at the top.
-static uint32_t __stdcall WEATHER_ApproximateDistanceCustomCC(uint32_t nDeltaX, uint32_t nDeltaY) {
+static uint32_t __stdcall WeatherApproximateDistanceCustomCC(uint32_t nDeltaX, uint32_t nDeltaY) {
     int nAbsX = (uint32_t)abs((int)nDeltaX);
     int nAbsY = (uint32_t)abs((int)nDeltaY);
     if (nAbsX >= nAbsY) {
@@ -197,8 +197,8 @@ static uint32_t __stdcall WEATHER_ApproximateDistanceCustomCC(uint32_t nDeltaX, 
     return (uint32_t)(nAbsY * 0x3d7 + nAbsX * 0x197) >> 10;
 }
 
-// The same approximation as an inline helper. LIGHTMAP_ApplyStaticLightWithShadow has this body expanded in place
-// (abs, abs, compare, the two weighted sums), while LIGHTMAP_ApplyPointLight calls the out-of-line copy above.
+// The same approximation as an inline helper. sApplyStaticLightWithShadow has this body expanded in place
+// (abs, abs, compare, the two weighted sums), while sApplyPointLight calls the out-of-line copy above.
 // One inline function would have VC8 expand it in both.
 static D2_INLINE uint32_t LIGHTMAP_ApproximateDistance(uint32_t nDeltaX, uint32_t nDeltaY) {
     int nAbsX = (uint32_t)abs((int)nDeltaX);
@@ -217,10 +217,10 @@ static inline D2UnitStrc* LIGHTMAP_GetLightUnit(D2LightMapStrc * pLightMap) {
       return nullptr;
     }
 
-    return pLightMap->bServerSideUnit ? UNIT::CUnit::UNITS_FindServerSideUnit(pLightMap->nUnitGUID, eUnitType) : UNIT::CUnit::UNITS_FindClientSideUnit(pLightMap->nUnitGUID, eUnitType);
+    return pLightMap->bServerSideUnit ? UNIT::CUnit::FindServerSideUnit(pLightMap->nUnitGUID, eUnitType) : UNIT::CUnit::UnitGetFromId(pLightMap->nUnitGUID, eUnitType);
 }
 
-void __stdcall LIGHTMAP_ToggleColorEnabled() {
+void __stdcall ToggleColorEnabled() {
     gbLightmapColorEnabled = (uint32_t)!gbLightmapColorEnabled;
 }
 
@@ -310,7 +310,7 @@ void __fastcall SetRadiusY(D2LightMapStrc * pLightMap, int32_t nValue) {
 }
 
 // 1.14d mac: 000609eb
-void __fastcall LIGHTMAP_SetRadius(D2LightMapStrc * pLightMap, int32_t nDiameter) {
+void __fastcall SetRadius(D2LightMapStrc * pLightMap, int32_t nDiameter) {
     if (nDiameter <= 0) {
       return;
     }
@@ -349,7 +349,7 @@ int32_t __fastcall GetRadiusX(D2LightMapStrc * pLightMap) {
     return pLightMap->nRadiusX >> 3;
 }
 
-int Unreferenced_00474380() {
+int Unknown1() {
     return 0x20;
 }
 
@@ -407,7 +407,7 @@ void __fastcall FreeLightMap(D2LightMapStrc * pLightMap) {
 }
 
 // 1.14d mac: 00060be0
-void __fastcall LIGHTMAP_ValidateAndReset(D2LightMapStrc * pLightMap) {
+void __fastcall CheckAndReset(D2LightMapStrc * pLightMap) {
     if (!pLightMap) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x18d);
       exit(-1);
@@ -423,7 +423,7 @@ void __fastcall LIGHTMAP_ValidateAndReset(D2LightMapStrc * pLightMap) {
     }
 }
 
-static void __stdcall LIGHTMAP_FillGridRect(int nXStart, int nYStart, int nXEnd, uint32_t nColorARGB, int nYEnd) {
+static void __stdcall sFillGridRect(int nXStart, int nYStart, int nXEnd, uint32_t nColorARGB, int nYEnd) {
     for (int nY = nYStart; nY <= nYEnd; ++nY) {
       D2LightMapCellStrc* pCell = &gaLightMapCells[nY * 0x30 + nXStart];
       for (int nX = nXStart; nX <= nXEnd; ++nX) {
@@ -438,14 +438,14 @@ static void __stdcall LIGHTMAP_FillGridRect(int nXStart, int nYStart, int nXEnd,
 }
 
 // 1.14d mac: 00060c4e
-void __fastcall ROOM_GetAmbientLightColor(D2RoomStrc * pRoom, uint32_t * pIntensity, char * pRed, char * pGreen, char * pBlue, uint32_t bUseLevel) {
+void __fastcall RoomGetAmbientLightColor(D2RoomStrc * pRoom, uint32_t * pIntensity, char * pRed, char * pGreen, char * pBlue, uint32_t bUseLevel) {
     uint32_t nIntensity;
     uint8_t nLevelIntensity;
     char nRed = '\0';
     char nGreen = '\0';
     char nBlue = '\0';
     if (bUseLevel) {
-      nIntensity = Source::ClientEngine::ROOM_GetLevelLightColor(pRoom, &nRed, &nGreen, &nBlue);
+      nIntensity = Source::ClientEngine::RoomGetLevelLightColor(pRoom, &nRed, &nGreen, &nBlue);
       if (nRed != '\0' || nGreen != '\0' || nBlue != '\0') {
         goto store_color;
       }
@@ -466,11 +466,11 @@ void __fastcall ROOM_GetAmbientLightColor(D2RoomStrc * pRoom, uint32_t * pIntens
 }
 
 // 1.14d mac: 00060d43
-void __stdcall LIGHTMAP_InitFromPlayerAndRooms(uint32_t bForceBlack) {
-    D2UnitStrc* pPlayerUnit = UNIT::Player::GetPlayerUnit_UI();
+void __stdcall InitFromPlayerAndRooms(uint32_t bForceBlack) {
+    D2UnitStrc* pPlayerUnit = UNIT::Player::GetPlayerUnitUI();
     D2RoomStrc* pRoom;
     if (!pPlayerUnit || !(pRoom = D2Common::Units::UnitGetRoom(pPlayerUnit)) || bForceBlack) {
-      LIGHTMAP_FillGridRect(0, 0, 0x2f, 0, 0x2f);
+      sFillGridRect(0, 0, 0x2f, 0, 0x2f);
       return;
     }
 
@@ -481,14 +481,14 @@ void __stdcall LIGHTMAP_InitFromPlayerAndRooms(uint32_t bForceBlack) {
     char nGreen = 0;
     char nBlue = 0;
     uint32_t nIntensity = 0;
-    ROOM_GetAmbientLightColor(pRoom, &nIntensity, &nRed, &nGreen, &nBlue, 1);
-    LIGHTMAP_FillGridRect(0, 0, 0x2f, nIntensity | ((uint8_t)nRed << 8) | ((uint8_t)nGreen << 0x10) | ((uint8_t)nBlue << 0x18), 0x2f);
+    RoomGetAmbientLightColor(pRoom, &nIntensity, &nRed, &nGreen, &nBlue, 1);
+    sFillGridRect(0, 0, 0x2f, nIntensity | ((uint8_t)nRed << 8) | ((uint8_t)nGreen << 0x10) | ((uint8_t)nBlue << 0x18), 0x2f);
     for (int i = 0; i < nNumRooms; ++i) {
       if (ppRoomList[i] == pRoom) {
         continue;
       }
 
-      ROOM_GetAmbientLightColor(ppRoomList[i], &nIntensity, &nRed, &nGreen, &nBlue, 1);
+      RoomGetAmbientLightColor(ppRoomList[i], &nIntensity, &nRed, &nGreen, &nBlue, 1);
       uint32_t nColorARGB = nIntensity | ((uint8_t)nRed << 8) | ((uint8_t)nGreen << 0x10) | ((uint8_t)nBlue << 0x18);
       D2DrlgRoomCoordsStrc roomCoords;
       D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(ppRoomList[i], &roomCoords);
@@ -517,22 +517,22 @@ void __stdcall LIGHTMAP_InitFromPlayerAndRooms(uint32_t bForceBlack) {
         nYEnd = 0x2f;
       }
 
-      LIGHTMAP_FillGridRect(nXStart, nYStart, nXEnd, nColorARGB, nYEnd);
+      sFillGridRect(nXStart, nYStart, nXEnd, nColorARGB, nYEnd);
     }
 }
 
 // 1.14d mac: 00060d35
-void __stdcall LIGHTMAP_ClearToBlack() {
-    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnit_UI();
+void __stdcall ClearToBlack() {
+    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
     if (pUnit) {
       D2Common::Units::UnitGetRoom(pUnit);
     }
 
-    LIGHTMAP_FillGridRect(0, 0, 0x2f, 0, 0x2f);
+    sFillGridRect(0, 0, 0x2f, 0, 0x2f);
 }
 
 // 1.14d mac: 000625ad
-static void __stdcall LIGHTMAP_AddLightToCell(int nIntensity, uint8_t nRed, uint8_t nGreen, uint8_t nBlue, int nY, int nX) {
+static void __stdcall sAddLightToCell(int nIntensity, uint8_t nRed, uint8_t nGreen, uint8_t nBlue, int nY, int nX) {
     const int nGridX = (nX >> 3) - gnLightmapWorldRefreshFlag;
     if ((uint32_t)nGridX > 0x2f) {
       return;
@@ -576,7 +576,7 @@ static void __stdcall LIGHTMAP_AddLightToCell(int nIntensity, uint8_t nRed, uint
     }
 }
 
-static void __stdcall LIGHTMAP_ApplyPointLight(int nQuality, D2LightMapStrc * pLightMap) {
+static void __stdcall sApplyPointLight(int nQuality, D2LightMapStrc * pLightMap) {
     int nLightRadius = pLightMap->nRadiusX;
     if ((uint32_t)(nLightRadius - 1) > 0xfe) {
       return;
@@ -585,7 +585,7 @@ static void __stdcall LIGHTMAP_ApplyPointLight(int nQuality, D2LightMapStrc * pL
     if (!nQuality) {
       switch (pLightMap->eUnitType) {
         case UNIT_PLAYER: {
-          D2UnitStrc* pPlayerUnit = UNIT::Player::GetPlayerUnit_Net();
+          D2UnitStrc* pPlayerUnit = UNIT::Player::UnitGetControlUnit();
           if (pLightMap->nUnitGUID != D2Common::Units::GetGUIDInline(pPlayerUnit) && nLightRadius >= 0x10) {
             nLightRadius = 0x10;
           }
@@ -615,9 +615,9 @@ static void __stdcall LIGHTMAP_ApplyPointLight(int nQuality, D2LightMapStrc * pL
       for (int nColumn = 0; nColumn <= nCellSpan; ++nColumn) {
         int nDiffX = pLightMap->nGridX - nCurX;
         int nDistX = nDiffX < 0 ? -nDiffX : nDiffX;
-        int nIntensity = (int)(nLightRadius - WEATHER_ApproximateDistanceCustomCC(nDistX, nDistY)) * nScale >> 0x10;
+        int nIntensity = (int)(nLightRadius - WeatherApproximateDistanceCustomCC(nDistX, nDistY)) * nScale >> 0x10;
         if (nIntensity > 0) {
-          LIGHTMAP_AddLightToCell(nIntensity, pLightMap->nRed, pLightMap->nGreen, pLightMap->nBlue, nCurY, nCurX);
+          sAddLightToCell(nIntensity, pLightMap->nRed, pLightMap->nGreen, pLightMap->nBlue, nCurY, nCurX);
         }
         nCurX += 8;
       }
@@ -645,7 +645,7 @@ static inline uint8_t LIGHTMAP_GetCellCollision(int nX, int nY) {
     return gaLightMapCells[nCellY * 0x30 + nCellX].nCollisionGrid;
 }
 
-static void __fastcall LIGHTMAP_SampleGridToBuffer(D2LightMapStrc * pLightMap) {
+static void __fastcall SampleGridToBuffer(D2LightMapStrc * pLightMap) {
     int nStartX = pLightMap->nGridX - (pLightMap->nGridX & 7) - pLightMap->nRadiusX;
     int nStartY = pLightMap->nGridY - (pLightMap->nGridY & 7) - pLightMap->nRadiusX;
     int nOffset = 0x20 - (pLightMap->nRadiusX >> 3);
@@ -662,7 +662,7 @@ static void __fastcall LIGHTMAP_SampleGridToBuffer(D2LightMapStrc * pLightMap) {
 }
 
 // 1.14d mac: 000626ca
-static void __stdcall LIGHTMAP_ComputeInterpolationDir(int nSrcX, int nSrcY, D2LightMapStrc * pLightMap) {
+static void __stdcall sCalcInterpolationDir(int nSrcX, int nSrcY, D2LightMapStrc * pLightMap) {
     int nDeltaX;
     nDeltaX = pLightMap->nGridX - nSrcX;
     uint32_t nDeltaY;
@@ -705,7 +705,7 @@ static void __stdcall LIGHTMAP_ComputeInterpolationDir(int nSrcX, int nSrcY, D2L
 }
 
 // 1.14d mac: 0006278b
-static void LIGHTMAP_InterpolateCell(int nBufferX, int nBufferY) {
+static void sInterpolateCell(int nBufferX, int nBufferY) {
     int nSample1;
     int nSample2;
     switch (gnLightmapInterpolationState[0]) {
@@ -750,7 +750,7 @@ static void LIGHTMAP_InterpolateCell(int nBufferX, int nBufferY) {
     }
 }
 
-static void LIGHTMAP_ApplyStaticLightWithShadow(D2LightMapStrc * pLightMap) {
+static void sApplyStaticLightWithShadow(D2LightMapStrc * pLightMap) {
     if (pLightMap->nRadiusX <= 0 || pLightMap->nRadiusX >= 0x100) {
       return;
     }
@@ -772,7 +772,7 @@ static void LIGHTMAP_ApplyStaticLightWithShadow(D2LightMapStrc * pLightMap) {
     int nRadiusCells = pLightMap->nRadiusX >> 3;
     int nGridCellX = pLightMap->nGridX >> 3;
     int nGridCellY = pLightMap->nGridY >> 3;
-    LIGHTMAP_SampleGridToBuffer(pLightMap);
+    SampleGridToBuffer(pLightMap);
 
     int nHi = 0x20 + 2;
     for (int nRing = 2; nRing <= nRadiusCells; nRing++, nHi++) {
@@ -786,22 +786,22 @@ static void LIGHTMAP_ApplyStaticLightWithShadow(D2LightMapStrc * pLightMap) {
         int nUpY = (nGridCellY + nStep) * 8 + 4;
         int nDnX = (nGridCellX - nStep) * 8 + 4;
         int nDnY = (nGridCellY - nStep) * 8 + 4;
-        LIGHTMAP_ComputeInterpolationDir(nDnX, nBotY, pLightMap);
-        LIGHTMAP_InterpolateCell(0x20 - nStep, nLo);
-        LIGHTMAP_ComputeInterpolationDir(nUpX, nBotY, pLightMap);
-        LIGHTMAP_InterpolateCell(0x20 + nStep, nLo);
-        LIGHTMAP_ComputeInterpolationDir(nDnX, nTopY, pLightMap);
-        LIGHTMAP_InterpolateCell(0x20 - nStep, nHi);
-        LIGHTMAP_ComputeInterpolationDir(nUpX, nTopY, pLightMap);
-        LIGHTMAP_InterpolateCell(0x20 + nStep, nHi);
-        LIGHTMAP_ComputeInterpolationDir(nTopX, nDnY, pLightMap);
-        LIGHTMAP_InterpolateCell(nHi, 0x20 - nStep);
-        LIGHTMAP_ComputeInterpolationDir(nTopX, nUpY, pLightMap);
-        LIGHTMAP_InterpolateCell(nHi, 0x20 + nStep);
-        LIGHTMAP_ComputeInterpolationDir(nBotX, nDnY, pLightMap);
-        LIGHTMAP_InterpolateCell(nLo, 0x20 - nStep);
-        LIGHTMAP_ComputeInterpolationDir(nBotX, nUpY, pLightMap);
-        LIGHTMAP_InterpolateCell(nLo, 0x20 + nStep);
+        sCalcInterpolationDir(nDnX, nBotY, pLightMap);
+        sInterpolateCell(0x20 - nStep, nLo);
+        sCalcInterpolationDir(nUpX, nBotY, pLightMap);
+        sInterpolateCell(0x20 + nStep, nLo);
+        sCalcInterpolationDir(nDnX, nTopY, pLightMap);
+        sInterpolateCell(0x20 - nStep, nHi);
+        sCalcInterpolationDir(nUpX, nTopY, pLightMap);
+        sInterpolateCell(0x20 + nStep, nHi);
+        sCalcInterpolationDir(nTopX, nDnY, pLightMap);
+        sInterpolateCell(nHi, 0x20 - nStep);
+        sCalcInterpolationDir(nTopX, nUpY, pLightMap);
+        sInterpolateCell(nHi, 0x20 + nStep);
+        sCalcInterpolationDir(nBotX, nDnY, pLightMap);
+        sInterpolateCell(nLo, 0x20 - nStep);
+        sCalcInterpolationDir(nBotX, nUpY, pLightMap);
+        sInterpolateCell(nLo, 0x20 + nStep);
       }
     }
 
@@ -820,7 +820,7 @@ static void LIGHTMAP_ApplyStaticLightWithShadow(D2LightMapStrc * pLightMap) {
           int nIntensity = (int)(pLightMap->nRadiusX - LIGHTMAP_ApproximateDistance(nDistX, nDistY)) * nScale >> 0x10;
           nIntensity = nIntensity * (8 - (nMask >> 1)) >> 3;
           if (nIntensity > 0) {
-            LIGHTMAP_AddLightToCell(nIntensity, pLightMap->nRed, pLightMap->nGreen, pLightMap->nBlue, nCurY, nCurX);
+            sAddLightToCell(nIntensity, pLightMap->nRed, pLightMap->nGreen, pLightMap->nBlue, nCurY, nCurX);
           }
         }
         nCurX += 8;
@@ -829,7 +829,7 @@ static void LIGHTMAP_ApplyStaticLightWithShadow(D2LightMapStrc * pLightMap) {
 }
 
 // 1.14d mac: 000624b1
-static void LIGHTMAP_ApplyCollisionOccludedLight(D2LightMapStrc * pLightMap) {
+static void sApplyCollisionOccludedLight(D2LightMapStrc * pLightMap) {
     if (pLightMap->nRadiusX <= 0 || pLightMap->nRadiusX >= 0x100) {
       return;
     }
@@ -845,9 +845,9 @@ static void LIGHTMAP_ApplyCollisionOccludedLight(D2LightMapStrc * pLightMap) {
 
     D2UnitStrc* pUnit;
     if (pLightMap->bServerSideUnit) {
-      pUnit = UNIT::CUnit::UNITS_FindServerSideUnit(pLightMap->nUnitGUID, pLightMap->eUnitType);
+      pUnit = UNIT::CUnit::FindServerSideUnit(pLightMap->nUnitGUID, pLightMap->eUnitType);
     } else {
-      pUnit = UNIT::CUnit::UNITS_FindClientSideUnit(pLightMap->nUnitGUID, pLightMap->eUnitType);
+      pUnit = UNIT::CUnit::UnitGetFromId(pLightMap->nUnitGUID, pLightMap->eUnitType);
     }
     if (!pUnit) {
       return;
@@ -879,22 +879,22 @@ static void LIGHTMAP_ApplyCollisionOccludedLight(D2LightMapStrc * pLightMap) {
         int nUpY = (nGridCellY + nStep) * 8 + 4;
         int nDnX = (nGridCellX - nStep) * 8 + 4;
         int nDnY = (nGridCellY - nStep) * 8 + 4;
-        LIGHTMAP_ComputeInterpolationDir(nDnX, nBotY, pLightMap);
-        LIGHTMAP_InterpolateCell(0x20 - nStep, nLo);
-        LIGHTMAP_ComputeInterpolationDir(nUpX, nBotY, pLightMap);
-        LIGHTMAP_InterpolateCell(0x20 + nStep, nLo);
-        LIGHTMAP_ComputeInterpolationDir(nDnX, nTopY, pLightMap);
-        LIGHTMAP_InterpolateCell(0x20 - nStep, nHi);
-        LIGHTMAP_ComputeInterpolationDir(nUpX, nTopY, pLightMap);
-        LIGHTMAP_InterpolateCell(0x20 + nStep, nHi);
-        LIGHTMAP_ComputeInterpolationDir(nTopX, nDnY, pLightMap);
-        LIGHTMAP_InterpolateCell(nHi, 0x20 - nStep);
-        LIGHTMAP_ComputeInterpolationDir(nTopX, nUpY, pLightMap);
-        LIGHTMAP_InterpolateCell(nHi, 0x20 + nStep);
-        LIGHTMAP_ComputeInterpolationDir(nBotX, nDnY, pLightMap);
-        LIGHTMAP_InterpolateCell(nLo, 0x20 - nStep);
-        LIGHTMAP_ComputeInterpolationDir(nBotX, nUpY, pLightMap);
-        LIGHTMAP_InterpolateCell(nLo, 0x20 + nStep);
+        sCalcInterpolationDir(nDnX, nBotY, pLightMap);
+        sInterpolateCell(0x20 - nStep, nLo);
+        sCalcInterpolationDir(nUpX, nBotY, pLightMap);
+        sInterpolateCell(0x20 + nStep, nLo);
+        sCalcInterpolationDir(nDnX, nTopY, pLightMap);
+        sInterpolateCell(0x20 - nStep, nHi);
+        sCalcInterpolationDir(nUpX, nTopY, pLightMap);
+        sInterpolateCell(0x20 + nStep, nHi);
+        sCalcInterpolationDir(nTopX, nDnY, pLightMap);
+        sInterpolateCell(nHi, 0x20 - nStep);
+        sCalcInterpolationDir(nTopX, nUpY, pLightMap);
+        sInterpolateCell(nHi, 0x20 + nStep);
+        sCalcInterpolationDir(nBotX, nDnY, pLightMap);
+        sInterpolateCell(nLo, 0x20 - nStep);
+        sCalcInterpolationDir(nBotX, nUpY, pLightMap);
+        sInterpolateCell(nLo, 0x20 + nStep);
       }
     }
 
@@ -918,7 +918,7 @@ static void LIGHTMAP_ApplyCollisionOccludedLight(D2LightMapStrc * pLightMap) {
     pLightMap->bPixelMapReady = 1;
 }
 
-static void LIGHTMAP_ApplyLightWithPixelMap(D2LightMapStrc * pLightMap) {
+static void sApplyLightWithPixelMap(D2LightMapStrc * pLightMap) {
     if (pLightMap->nRadiusX <= 0 || pLightMap->nRadiusX >= 0x100) {
       return;
     }
@@ -958,10 +958,10 @@ static void LIGHTMAP_ApplyLightWithPixelMap(D2LightMapStrc * pLightMap) {
         if (nOcclusion < 0x10) {
           int nDeltaX = pLightMap->nGridX - nX;
           int nDistX = nDeltaX >= 0 ? nDeltaX : -nDeltaX;
-          int nIntensity = (int)(pLightMap->nRadiusX - Weather::WEATHER_ApproximateDistance(nDistX, nDistY)) * nScale >> 0x10;
+          int nIntensity = (int)(pLightMap->nRadiusX - Weather::ApproximateDistance(nDistX, nDistY)) * nScale >> 0x10;
           nIntensity = nIntensity * (8 - (nOcclusion >> 1)) >> 3;
           if (nIntensity > 0) {
-            LIGHTMAP_AddLightToCell(nIntensity, pLightMap->nRed, pLightMap->nGreen, pLightMap->nBlue, nY, nX);
+            sAddLightToCell(nIntensity, pLightMap->nRed, pLightMap->nGreen, pLightMap->nBlue, nY, nX);
           }
         }
 
@@ -970,7 +970,7 @@ static void LIGHTMAP_ApplyLightWithPixelMap(D2LightMapStrc * pLightMap) {
     }
 }
 
-static void __stdcall LIGHTMAP_UpdateSingleLight(int nQuality, D2LightMapStrc * pLightMap) {
+static void __stdcall sUpdateSingleLight(int nQuality, D2LightMapStrc * pLightMap) {
     int32_t nPrecisionX;
     int32_t nPrecisionY;
     int nRadius;
@@ -981,9 +981,9 @@ static void __stdcall LIGHTMAP_UpdateSingleLight(int nQuality, D2LightMapStrc * 
       eUnitType = pLightMap->eUnitType;
       if (eUnitType != UNIT_COUNT) {
         if (pLightMap->bServerSideUnit != '\0') {
-          pUnit = UNIT::CUnit::UNITS_FindServerSideUnit(pLightMap->nUnitGUID, eUnitType);
+          pUnit = UNIT::CUnit::FindServerSideUnit(pLightMap->nUnitGUID, eUnitType);
         } else {
-          pUnit = UNIT::CUnit::UNITS_FindClientSideUnit(pLightMap->nUnitGUID, eUnitType);
+          pUnit = UNIT::CUnit::UnitGetFromId(pLightMap->nUnitGUID, eUnitType);
         }
         if (pUnit) {
           nPrecisionX = D2Common::Units::GetPrecisionX(pUnit);
@@ -1017,7 +1017,7 @@ static void __stdcall LIGHTMAP_UpdateSingleLight(int nQuality, D2LightMapStrc * 
       return;
     }
     if (!pLightMap->nLightType && nQuality > 1) {
-      LIGHTMAP_ApplyStaticLightWithShadow(pLightMap);
+      sApplyStaticLightWithShadow(pLightMap);
       return;
     }
     if (pLightMap->nLightType == 2) {
@@ -1028,19 +1028,19 @@ static void __stdcall LIGHTMAP_UpdateSingleLight(int nQuality, D2LightMapStrc * 
           pLightMap->pPixelMap = pPixelMap;
         }
 
-        LIGHTMAP_ApplyCollisionOccludedLight(pLightMap);
+        sApplyCollisionOccludedLight(pLightMap);
       }
 
-      LIGHTMAP_ApplyLightWithPixelMap(pLightMap);
+      sApplyLightWithPixelMap(pLightMap);
       return;
     }
 
-    LIGHTMAP_ApplyPointLight(nQuality, pLightMap);
+    sApplyPointLight(nQuality, pLightMap);
     return;
 }
 
-void __stdcall LIGHTMAP_BuildCollisionFlags() {
-    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnit_UI();
+void __stdcall BuildCollisionFlags() {
+    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
     if (!pUnit) {
       return;
     }
@@ -1063,15 +1063,15 @@ void __stdcall LIGHTMAP_BuildCollisionFlags() {
     }
 }
 
-// 1.14d mac: 0006140f D2Client::Draw::LightMap::LIGHTMAP_GetQualityLevel
-int __stdcall LIGHTMAP_GetQualityLevel() {
+// 1.14d mac: 0006140f D2Client::Draw::LightMap::GetQualityLevel
+int __stdcall GetQualityLevel() {
     // Static local variables (originally global data)
-    static unsigned int gdwLightmapQualityLastCheck; D2_STATIC_GUARD_BSS(gdwLightmapQualityLastCheck, "D2Client::Draw::LightMap::LIGHTMAP_GetQualityLevel::gdwLightmapQualityLastCheck");
-    static int gnLightmapQualityLevel; D2_STATIC_GUARD_BSS(gnLightmapQualityLevel, "D2Client::Draw::LightMap::LIGHTMAP_GetQualityLevel::gnLightmapQualityLevel");
+    static unsigned int gdwLightmapQualityLastCheck; D2_STATIC_GUARD_BSS(gdwLightmapQualityLastCheck, "D2Client::Draw::LightMap::GetQualityLevel::gdwLightmapQualityLastCheck");
+    static int gnLightmapQualityLevel; D2_STATIC_GUARD_BSS(gnLightmapQualityLevel, "D2Client::Draw::LightMap::GetQualityLevel::gnLightmapQualityLevel");
 
     int nQualityLevel = 2;
     if (D2gfx::D2GFX::GetLowQuality()) {
-      if (UNIT::Missile::LIGHTMAP_GetQualityLevel()) {
+      if (UNIT::Missile::GetQualityLevel()) {
         nQualityLevel = 1;
       } else {
         nQualityLevel = 0;
@@ -1079,7 +1079,7 @@ int __stdcall LIGHTMAP_GetQualityLevel() {
     }
 
     if (nQualityLevel) {
-      int nFps = GAME::Game::GAMEDATA_GetFpsDrawn();
+      int nFps = GAME::Game::GetFpsDrawn();
       if (nFps <= 9) {
         nQualityLevel = 0;
       } else if (nFps <= 0xc) {
@@ -1122,7 +1122,7 @@ void __stdcall dLightMapUpdate() {
 
     int nPlayerX;
     int nQualityLevel;
-    D2UnitStrc* pPlayerUnit_lcl = UNIT::Player::GetPlayerUnit_UI();
+    D2UnitStrc* pPlayerUnit_lcl = UNIT::Player::GetPlayerUnitUI();
     eD2UnitType eUnitType = UnitGetType(pPlayerUnit_lcl);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nPlayerX = pPlayerUnit_lcl->pPath.pStaticPath->nPosX;
@@ -1145,22 +1145,22 @@ void __stdcall dLightMapUpdate() {
     gnLightmapBufferState = nQualityLevel - 0x18;
     gnLightmapWorldMaxX = gnLightmapWorldRefreshFlag + 0x30;
     gnLightmapWorldMaxY = gnLightmapBufferState + 0x30;
-    LIGHTMAP_InitFromPlayerAndRooms(0);
-    LIGHTMAP_BuildCollisionFlags();
-    nPlayerX = LightMap::LIGHTMAP_GetQualityLevel();
+    InitFromPlayerAndRooms(0);
+    BuildCollisionFlags();
+    nPlayerX = LightMap::GetQualityLevel();
     gnActiveLightMapCount = 0;
     D2LightMapStrc* pLightMap = gpLightMap;
     while (pLightMap) {
       D2LightMapStrc* pNextLight;
       gnActiveLightMapCount++;
       pNextLight = pLightMap->pPrev;
-      LIGHTMAP_UpdateSingleLight(nPlayerX, pLightMap);
+      sUpdateSingleLight(nPlayerX, pLightMap);
       pLightMap = pNextLight;
     }
 }
 
 // 1.14d mac: 0006242f
-void __stdcall LIGHTMAP_FreeAll() {
+void __stdcall FreeAll() {
     D2LightMapStrc* pMemoryToFree = gpLightMap;
     while (pMemoryToFree) {
       D2LightMapStrc* pNextNode;
@@ -1178,13 +1178,13 @@ void __stdcall LIGHTMAP_FreeAll() {
 
 // Client-side light-map activation callback. Iterates the gpLightMap linked list looking for dynamic (nLightType==2) entries. For each, resolves the owning unit (client- or server-side lookup via bUnknown flag) and checks whether the light radius edge (±nRadiusX>>3 cells in X and Y) touches pRoom via DungeonFindRoomGame. If the light bleeds into pRoom, marks bPixelMapReady=0 so the renderer will rebuild the pixel map for that room on the next frame.
 // 1.14d mac: 00061073
-void __fastcall ACTCALLBACKFN(D2RoomStrc * pRoom) {
+void __fastcall ActCallbackFunc(D2RoomStrc * pRoom) {
     for (D2LightMapStrc* pLightMap = gpLightMap; pLightMap; pLightMap = pLightMap->pPrev) {
       if (pLightMap->nLightType == 2) {
         D2UnitStrc* pUnit = nullptr;
         if (pLightMap->eUnitType != UNIT_COUNT) {
           int32_t nUnitGUID = pLightMap->nUnitGUID;
-          pUnit = pLightMap->bServerSideUnit ? UNIT::CUnit::UNITS_FindServerSideUnit(nUnitGUID, pLightMap->eUnitType) : UNIT::CUnit::UNITS_FindClientSideUnit(nUnitGUID, pLightMap->eUnitType);
+          pUnit = pLightMap->bServerSideUnit ? UNIT::CUnit::FindServerSideUnit(nUnitGUID, pLightMap->eUnitType) : UNIT::CUnit::UnitGetFromId(nUnitGUID, pLightMap->eUnitType);
         }
         if (!pUnit) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x591);

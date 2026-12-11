@@ -4,7 +4,7 @@
   "file": "Source/D2Client/Skills/SkillsMon.cpp",
   "functions": [
     {
-      "name": "Skills_CltDoFunc_Mon_ResetAnimSpeed",
+      "name": "CltDoFuncMonResetAnimSpeed",
       "address": "004e0a30",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsMon",
       "calledFunctions": [
-        "Skills_CltDoFunc_Mon_ResetAnimSpeed"
+        "CltDoFuncMonResetAnimSpeed"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -38,7 +38,7 @@
       ]
     },
     {
-      "name": "Skills_CltStFunc_MonInitAndSpawnCltMissile",
+      "name": "CltStFuncMonInitAndSpawnCltMissile",
       "address": "004e0a40",
       "lines": [
         {
@@ -48,14 +48,14 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsMon",
       "calledFunctions": [
-        "Skills_CltStFunc_MonInitAndSpawnCltMissile",
+        "CltStFuncMonInitAndSpawnCltMissile",
         "InitAnimMode",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
-        "MakeMissileAtXY",
+        "CreateMissileAtXY",
         "GetXPos",
         "GetYPos",
         "GetUnitSizeX",
@@ -93,7 +93,7 @@
       ]
     },
     {
-      "name": "Skills_CltStFunc_ClearTargetableAndCollision",
+      "name": "CltStFuncClearTargetableAndCollision",
       "address": "004e0bd0",
       "lines": [
         {
@@ -103,7 +103,7 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsMon",
       "calledFunctions": [
-        "Skills_CltStFunc_ClearTargetableAndCollision",
+        "CltStFuncClearTargetableAndCollision",
         "GetYPos",
         "GetXPos",
         "UnitGetRoom",
@@ -134,7 +134,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_Mon_AdvanceFrameMetrics",
+      "name": "CltDoFuncMonAdvanceFrameMetrics",
       "address": "004e0c60",
       "lines": [
         {
@@ -144,7 +144,7 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsMon",
       "calledFunctions": [
-        "Skills_CltDoFunc_Mon_AdvanceFrameMetrics",
+        "CltDoFuncMonAdvanceFrameMetrics",
         "GetShiftedFrameMetrics"
       ],
       "usedTypes": [
@@ -169,7 +169,7 @@
       ]
     },
     {
-      "name": "Skills_CltStFunc_SetParamsFromTargetPosition",
+      "name": "CltStFuncSetParamsFromTargetPosition",
       "address": "004e0c90",
       "lines": [
         {
@@ -179,7 +179,7 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsMon",
       "calledFunctions": [
-        "Skills_CltStFunc_SetParamsFromTargetPosition",
+        "CltStFuncSetParamsFromTargetPosition",
         "GetConfirmedTargetUnit",
         "GetCurrentSkill",
         "GetXPos",
@@ -211,7 +211,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_Mon_CompositeDirMissile",
+      "name": "CltDoFuncMonCompositeDirMissile",
       "address": "004e0d40",
       "lines": [
         {
@@ -221,7 +221,7 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsMon",
       "calledFunctions": [
-        "Skills_CltDoFunc_Mon_CompositeDirMissile",
+        "CltDoFuncMonCompositeDirMissile",
         "GetCurrentSkill",
         "GetParam1",
         "GetParam2",
@@ -232,7 +232,7 @@
         "GetYPosFromDynamicPathUnit",
         "GetCompositeDimensions",
         "GetShiftedFrameMetrics",
-        "MakeMissileAtXY"
+        "CreateMissileAtXY"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -260,7 +260,7 @@
       ]
     },
     {
-      "name": "Skills_CltStFunc_CalcPathToTargetSetFlag",
+      "name": "CltStFuncCalcPathToTargetSetFlag",
       "address": "004e0eb0",
       "lines": [
         {
@@ -270,7 +270,7 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsMon",
       "calledFunctions": [
-        "Skills_CltStFunc_CalcPathToTargetSetFlag",
+        "CltStFuncCalcPathToTargetSetFlag",
         "GetConfirmedTargetUnit",
         "GetCurrentSkill",
         "OverwriteDistanceAndMaxDistance",
@@ -303,7 +303,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_Mon_SetSequenceFromCalc",
+      "name": "CltDoFuncMonSetSequenceFromCalc",
       "address": "004e0f40",
       "lines": [
         {
@@ -313,7 +313,7 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsMon",
       "calledFunctions": [
-        "Skills_CltDoFunc_Mon_SetSequenceFromCalc",
+        "CltDoFuncMonSetSequenceFromCalc",
         "GetCurrentSkill",
         "GetFlags",
         "SetFlags",
@@ -345,7 +345,7 @@
       ]
     },
     {
-      "name": "Skills_CltStFunc_MonSummonSpawnSetCollision",
+      "name": "CltStFuncMonSummonSpawnSetCollision",
       "address": "004e0fd0",
       "lines": [
         {
@@ -355,7 +355,7 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsMon",
       "calledFunctions": [
-        "Skills_CltStFunc_MonSummonSpawnSetCollision",
+        "CltStFuncMonSummonSpawnSetCollision",
         "GetCurrentSkill",
         "SummonOrSpawnMode",
         "SetParam2",
@@ -388,7 +388,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_Mon_RemoveCollisionAtParam",
+      "name": "CltDoFuncMonRemoveCollisionAtParam",
       "address": "004e1090",
       "lines": [
         {
@@ -398,7 +398,7 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsMon",
       "calledFunctions": [
-        "Skills_CltDoFunc_Mon_RemoveCollisionAtParam",
+        "CltDoFuncMonRemoveCollisionAtParam",
         "GetCurrentSkill",
         "GetParam2",
         "GetParam3",
@@ -432,7 +432,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_Mon_JumpMissileTowardTarget",
+      "name": "CltDoFuncMonJumpMissileTowardTarget",
       "address": "004e1120",
       "lines": [
         {
@@ -442,14 +442,14 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsMon",
       "calledFunctions": [
-        "Skills_CltDoFunc_Mon_JumpMissileTowardTarget",
+        "CltDoFuncMonJumpMissileTowardTarget",
         "GetConfirmedTargetUnit",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
         "memset",
         "GetDirectionToCoords",
         "SetDirectionAndNewDirection",
-        "MakeMissile"
+        "CreateMissile"
       ],
       "usedTypes": [
         "D2SkillArgStrc",
@@ -476,7 +476,7 @@
       ]
     },
     {
-      "name": "Skills_CltStFunc_ClearTargetableFlags",
+      "name": "CltStFuncClearTargetableFlags",
       "address": "004e12d0",
       "lines": [
         {
@@ -486,7 +486,7 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsMon",
       "calledFunctions": [
-        "Skills_CltStFunc_ClearTargetableFlags"
+        "CltStFuncClearTargetableFlags"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -510,7 +510,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_Mon_AdvanceFrameMetrics2",
+      "name": "CltDoFuncMonAdvanceFrameMetrics2",
       "address": "004e12f0",
       "lines": [
         {
@@ -520,7 +520,7 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsMon",
       "calledFunctions": [
-        "Skills_CltDoFunc_Mon_AdvanceFrameMetrics2",
+        "CltDoFuncMonAdvanceFrameMetrics2",
         "GetShiftedFrameMetrics"
       ],
       "usedTypes": [
@@ -545,7 +545,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_Mon_SpawnMissilesInArea",
+      "name": "CltDoFuncMonSpawnMissilesInArea",
       "address": "004e1320",
       "lines": [
         {
@@ -555,10 +555,10 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsMon",
       "calledFunctions": [
-        "Skills_CltDoFunc_Mon_SpawnMissilesInArea",
+        "CltDoFuncMonSpawnMissilesInArea",
         "GetCooordinates",
         "D2GetSkillCalc",
-        "MISSILE_SpawnMissilesInArea"
+        "SpawnMissilesInArea"
       ],
       "usedTypes": [
         "D2SkillsTxt",
@@ -584,7 +584,7 @@
       ]
     },
     {
-      "name": "SKILLSMON_SetMissileFrameAndSpeed",
+      "name": "sSetMissileFrameAndSpeed",
       "address": "004e1400",
       "lines": [
         {
@@ -594,7 +594,7 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsMon",
       "calledFunctions": [
-        "SKILLSMON_SetMissileFrameAndSpeed",
+        "sSetMissileFrameAndSpeed",
         "D2GetSkillCalc",
         "OverwriteDistanceAndMaxDistance",
         "SetAnimationSpeed",
@@ -628,7 +628,7 @@
       ]
     },
     {
-      "name": "SKILLSMON_CreateMissileWithSeed",
+      "name": "sCreateMissileWithSeed",
       "address": "004e14d0",
       "lines": [
         {
@@ -638,12 +638,12 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsMon",
       "calledFunctions": [
-        "SKILLSMON_CreateMissileWithSeed",
+        "sCreateMissileWithSeed",
         "memset",
         "GetXPos",
         "GetYPos",
-        "MakeMissile",
-        "SKILLSMON_SetMissileFrameAndSpeed"
+        "CreateMissile",
+        "sSetMissileFrameAndSpeed"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -687,7 +687,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_Mon_RandomDualMissile",
+      "name": "CltDoFuncMonRandomDualMissile",
       "address": "004e1620",
       "lines": [
         {
@@ -697,10 +697,10 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsMon",
       "calledFunctions": [
-        "Skills_CltDoFunc_Mon_RandomDualMissile",
+        "CltDoFuncMonRandomDualMissile",
         "GetCooordinates",
         "SetDirectionToTarget",
-        "SKILLSMON_CreateMissileWithSeed"
+        "sCreateMissileWithSeed"
       ],
       "usedTypes": [
         "D2SeedStrc",
@@ -726,7 +726,7 @@
       ]
     },
     {
-      "name": "Skills_CltStFunc_SetTargetableFlags",
+      "name": "CltStFuncSetTargetableFlags",
       "address": "004e1720",
       "lines": [
         {
@@ -736,7 +736,7 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsMon",
       "calledFunctions": [
-        "Skills_CltStFunc_SetTargetableFlags"
+        "CltStFuncSetTargetableFlags"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -760,7 +760,7 @@
       ]
     },
     {
-      "name": "Skills_CltStFunc_CheckTargetClearNodrawFlag",
+      "name": "CltStFuncCheckTargetClearNodrawFlag",
       "address": "004e1740",
       "lines": [
         {
@@ -770,7 +770,7 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsMon",
       "calledFunctions": [
-        "Skills_CltStFunc_CheckTargetClearNodrawFlag",
+        "CltStFuncCheckTargetClearNodrawFlag",
         "GetConfirmedTargetUnit"
       ],
       "usedTypes": [
@@ -795,7 +795,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_Mon_RingMissileSpray",
+      "name": "CltDoFuncMonRingMissileSpray",
       "address": "004e1770",
       "lines": [
         {
@@ -805,12 +805,12 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsMon",
       "calledFunctions": [
-        "Skills_CltDoFunc_Mon_RingMissileSpray",
+        "CltDoFuncMonRingMissileSpray",
         "memset",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
         "D2GetSkillCalc",
-        "MakeMissile"
+        "CreateMissile"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -838,7 +838,7 @@
       ]
     },
     {
-      "name": "Skills_CltStFunc_SetParam1FromCltCalc",
+      "name": "CltStFuncSetParam1FromCltCalc",
       "address": "004e18f0",
       "lines": [
         {
@@ -848,7 +848,7 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsMon",
       "calledFunctions": [
-        "Skills_CltStFunc_SetParam1FromCltCalc",
+        "CltStFuncSetParam1FromCltCalc",
         "GetCurrentSkill",
         "D2GetSkillCalc",
         "SetParam1"
@@ -877,7 +877,7 @@
       ]
     },
     {
-      "name": "SKILLSMON_SetMonsterDeathFrame",
+      "name": "SetMonsterDeathFrame",
       "address": "004e1970",
       "lines": [
         {
@@ -887,7 +887,7 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsMon",
       "calledFunctions": [
-        "SKILLSMON_SetMonsterDeathFrame",
+        "SetMonsterDeathFrame",
         "SetSequenceFrame"
       ],
       "usedTypes": [
@@ -908,7 +908,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_Mon_PeriodicMissile",
+      "name": "CltDoFuncMonPeriodicMissile",
       "address": "004e1a20",
       "lines": [
         {
@@ -918,15 +918,15 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsMon",
       "calledFunctions": [
-        "SKILLSMON_CreateMissileWithSeed",
-        "Skills_CltDoFunc_Mon_PeriodicMissile",
+        "sCreateMissileWithSeed",
+        "CltDoFuncMonPeriodicMissile",
         "GetCurrentSkill",
         "D2GetSkillCalc",
         "GetParam1",
         "SetParam1",
         "GetCooordinates",
         "SetDirectionToTarget",
-        "SKILLSMON_SetMonsterDeathFrame"
+        "SetMonsterDeathFrame"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -952,7 +952,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_Mon_DirectionalBeam",
+      "name": "CltDoFuncMonDirectionalBeam",
       "address": "004e1b10",
       "lines": [
         {
@@ -962,7 +962,7 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsMon",
       "calledFunctions": [
-        "Skills_CltDoFunc_Mon_DirectionalBeam",
+        "CltDoFuncMonDirectionalBeam",
         "memset",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
@@ -971,7 +971,7 @@
         "GetXSP1",
         "GetYSP1",
         "SetDirectionToTarget",
-        "MakeMissile",
+        "CreateMissile",
         "SetTargetX"
       ],
       "usedTypes": [
@@ -1000,7 +1000,7 @@
       ]
     },
     {
-      "name": "SKILLSMON_SetMissilePathRandom",
+      "name": "SetMissilePathRandom",
       "address": "004e1c80",
       "lines": [
         {
@@ -1010,7 +1010,7 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsMon",
       "calledFunctions": [
-        "SKILLSMON_SetMissilePathRandom",
+        "SetMissilePathRandom",
         "GetTotalFrames",
         "SetTotalFrames",
         "SetCurrentFrame",
@@ -1041,7 +1041,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_Mon_RandomScatterMissiles",
+      "name": "CltDoFuncMonRandomScatterMissiles",
       "address": "004e1d30",
       "lines": [
         {
@@ -1051,13 +1051,13 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsMon",
       "calledFunctions": [
-        "Skills_CltDoFunc_Mon_RandomScatterMissiles",
+        "CltDoFuncMonRandomScatterMissiles",
         "D2GetSkillCalc",
         "memset",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
         "GetCooordinates",
-        "MakeMissile"
+        "CreateMissile"
       ],
       "usedTypes": [
         "D2SkillArgStrc",
@@ -1084,7 +1084,7 @@
       ]
     },
     {
-      "name": "Skills_CltStFunc_ClearSkillFlags",
+      "name": "CltStFuncClearSkillFlags",
       "address": "004e1e30",
       "lines": [
         {
@@ -1094,7 +1094,7 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsMon",
       "calledFunctions": [
-        "Skills_CltStFunc_ClearSkillFlags",
+        "CltStFuncClearSkillFlags",
         "GetCurrentSkill",
         "SetFlags"
       ],
@@ -1121,7 +1121,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_Mon_ChargeAnim",
+      "name": "CltDoFuncMonChargeAnim",
       "address": "004e1e50",
       "lines": [
         {
@@ -1131,7 +1131,7 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsMon",
       "calledFunctions": [
-        "Skills_CltDoFunc_Mon_ChargeAnim",
+        "CltDoFuncMonChargeAnim",
         "GetCurrentSkill",
         "GetShiftedFrameMetrics",
         "GetTargetUnit",
@@ -1172,7 +1172,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_Mon_LineMissileSpread",
+      "name": "CltDoFuncMonLineMissileSpread",
       "address": "004e1ff0",
       "lines": [
         {
@@ -1182,13 +1182,13 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsMon",
       "calledFunctions": [
-        "Skills_CltDoFunc_Mon_LineMissileSpread",
+        "CltDoFuncMonLineMissileSpread",
         "GetCooordinates",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
         "D2GetSkillCalc",
         "memset",
-        "MakeMissile"
+        "CreateMissile"
       ],
       "usedTypes": [
         "D2SkillArgStrc",
@@ -1215,7 +1215,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_Mon_RadialMissileExplosion",
+      "name": "CltDoFuncMonRadialMissileExplosion",
       "address": "004e21d0",
       "lines": [
         {
@@ -1225,17 +1225,17 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsMon",
       "calledFunctions": [
-        "Skills_CltDoFunc_Mon_RadialMissileExplosion",
+        "CltDoFuncMonRadialMissileExplosion",
         "GetConfirmedTargetUnit",
         "CalcVelocity",
         "memset",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
-        "MakeMissile",
-        "PARTICLE_SetStoppedWithFade",
-        "PARTICLE_SetReverseDirection",
+        "CreateMissile",
+        "SetStoppedWithFade",
+        "SetReverseDirection",
         "SetOffsetVector",
-        "PARTICLE_SetBoundsOffset",
+        "SetBoundsOffset",
         "SetPosVectorShifted"
       ],
       "usedTypes": [
@@ -1262,7 +1262,7 @@
       ]
     },
     {
-      "name": "Skills_CltStFunc_SetRandomParamFromCalcRange",
+      "name": "CltStFuncSetRandomParamFromCalcRange",
       "address": "004e2320",
       "lines": [
         {
@@ -1272,7 +1272,7 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsMon",
       "calledFunctions": [
-        "Skills_CltStFunc_SetRandomParamFromCalcRange",
+        "CltStFuncSetRandomParamFromCalcRange",
         "GetCurrentSkill",
         "GetConfirmedTargetUnit",
         "InitDefault",
@@ -1309,7 +1309,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_Mon_MeleeRepeat",
+      "name": "CltDoFuncMonMeleeRepeat",
       "address": "004e2410",
       "lines": [
         {
@@ -1319,11 +1319,11 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsMon",
       "calledFunctions": [
-        "Skills_CltDoFunc_Mon_MeleeRepeat",
+        "CltDoFuncMonMeleeRepeat",
         "GetCurrentSkill",
         "GetParam3",
         "GetParam2",
-        "UNITS_FindClientSideUnit",
+        "UnitGetFromId",
         "SetParam1",
         "IsInMeleeRange",
         "GetParam1",
@@ -1354,7 +1354,7 @@
       ]
     },
     {
-      "name": "Skills_CltStFunc_SpawnCltMissileA",
+      "name": "CltStFuncSpawnCltMissileA",
       "address": "004e24d0",
       "lines": [
         {
@@ -1364,8 +1364,8 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsMon",
       "calledFunctions": [
-        "Skills_CltStFunc_SpawnCltMissileA",
-        "MakeMissileAtSkillTarget"
+        "CltStFuncSpawnCltMissileA",
+        "CreateMissileAtSkillTarget"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1390,7 +1390,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_Mon_ScatterDoubleMissile",
+      "name": "CltDoFuncMonScatterDoubleMissile",
       "address": "004e2530",
       "lines": [
         {
@@ -1400,11 +1400,11 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsMon",
       "calledFunctions": [
-        "Skills_CltDoFunc_Mon_ScatterDoubleMissile",
+        "CltDoFuncMonScatterDoubleMissile",
         "memset",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
-        "SKILLS_CreateMissileScatter"
+        "CreateMissileScatter"
       ],
       "usedTypes": [
         "D2SkillArgStrc",
@@ -1431,7 +1431,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_Mon_QueenDeath",
+      "name": "CltDoFuncMonQueenDeath",
       "address": "004e2630",
       "lines": [
         {
@@ -1441,12 +1441,12 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsMon",
       "calledFunctions": [
-        "Skills_CltDoFunc_Mon_QueenDeath",
+        "CltDoFuncMonQueenDeath",
         "GetSkillByEnum",
         "GetParam1",
         "SetSequenceFrame",
         "SetParam1",
-        "UNITMODE_SetAnimMode",
+        "SetAnimMode",
         "SetDeadFlag"
       ],
       "usedTypes": [
@@ -1472,7 +1472,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_Mon_CurseCenter_StreamRange",
+      "name": "CltDoFuncMonCurseCenterStreamRange",
       "address": "004e26c0",
       "lines": [
         {
@@ -1482,11 +1482,11 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsMon",
       "calledFunctions": [
-        "Skills_CltDoFunc_Mon_CurseCenter_StreamRange",
+        "CltDoFuncMonCurseCenterStreamRange",
         "GetCooordinates",
         "D2GetSkillCalc",
         "memset",
-        "MakeMissile",
+        "CreateMissile",
         "SetStreamMissile",
         "SetStreamRange"
       ],
@@ -1514,7 +1514,7 @@
       ]
     },
     {
-      "name": "Skills_CltStFunc_CastHellMeteorMissiles",
+      "name": "CltStFuncCastHellMeteorMissiles",
       "address": "004e27c0",
       "lines": [
         {
@@ -1524,7 +1524,7 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsMon",
       "calledFunctions": [
-        "Skills_CltStFunc_CastHellMeteorMissiles",
+        "CltStFuncCastHellMeteorMissiles",
         "CastAttackWithDistanceCheck",
         "GetYPos",
         "GetXPos",
@@ -1556,7 +1556,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_Mon_ComponentOffset_Missile_A",
+      "name": "CltDoFuncMonComponentOffsetMissileA",
       "address": "004e2a40",
       "lines": [
         {
@@ -1566,10 +1566,10 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsMon",
       "calledFunctions": [
-        "Skills_CltDoFunc_Mon_ComponentOffset_Missile_A",
+        "CltDoFuncMonComponentOffsetMissileA",
         "GetMissleById",
-        "MISSILE_CreateFromUnitWithOffset",
-        "MakeMissileAtSkillTarget"
+        "CreateFromUnitWithOffset",
+        "CreateMissileAtSkillTarget"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -1597,7 +1597,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_Mon_ComponentOffset_Missile_B",
+      "name": "CltDoFuncMonComponentOffsetMissileB",
       "address": "004e2b30",
       "lines": [
         {
@@ -1607,10 +1607,10 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsMon",
       "calledFunctions": [
-        "Skills_CltDoFunc_Mon_ComponentOffset_Missile_B",
+        "CltDoFuncMonComponentOffsetMissileB",
         "GetMissleById",
-        "MISSILE_CreateFromUnitWithOffset",
-        "MakeMissileAtSkillTarget"
+        "CreateFromUnitWithOffset",
+        "CreateMissileAtSkillTarget"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -1638,7 +1638,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_Mon_ArrowModifier_MakeMissile",
+      "name": "CltDoFuncMonArrowModifierCreateMissile",
       "address": "004e2c20",
       "lines": [
         {
@@ -1648,11 +1648,11 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsMon",
       "calledFunctions": [
-        "Skills_CltDoFunc_Mon_ArrowModifier_MakeMissile",
+        "CltDoFuncMonArrowModifierCreateMissile",
         "GetArrowModifierSkill",
         "GetMissleById",
-        "MISSILE_CreateFromUnitWithOffset",
-        "MakeMissileAtSkillTarget"
+        "CreateFromUnitWithOffset",
+        "CreateMissileAtSkillTarget"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -1679,7 +1679,7 @@
       ]
     },
     {
-      "name": "SKILLSMON_CltCreateSpiderLay",
+      "name": "CltCreateSpiderLay",
       "address": "004e2d40",
       "lines": [
         {
@@ -1689,7 +1689,7 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsMon",
       "calledFunctions": [
-        "SKILLSMON_CltCreateSpiderLay",
+        "CltCreateSpiderLay",
         "Get8FlagsFromDynamicPath",
         "GetSkillByEnum",
         "GetSkillLevel",
@@ -1702,8 +1702,8 @@
         "DungeonFindRoomGame",
         "DrlgRoomIsRoomInTown",
         "memset",
-        "MakeMissile",
-        "SOUND_PlaySound"
+        "CreateMissile",
+        "SoundPlaySound"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -1724,7 +1724,7 @@
       ]
     },
     {
-      "name": "SKILLSMON_SetMissilePathLinear",
+      "name": "SetMissilePathLinear",
       "address": "004e2ed0",
       "lines": [
         {
@@ -1734,7 +1734,7 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsMon",
       "calledFunctions": [
-        "SKILLSMON_SetMissilePathLinear",
+        "SetMissilePathLinear",
         "GetTotalFrames",
         "SetTotalFrames",
         "SetCurrentFrame",

@@ -4,7 +4,7 @@
   "file": "Source/D2Client/ComCallback.cpp",
   "functions": [
     {
-      "name": "COMCALLBACK_UpdateUserFlags",
+      "name": "UpdateUserFlags",
       "address": "004497f0",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Client::ComCallback",
       "calledFunctions": [
-        "COMCALLBACK_UpdateUserFlags",
+        "UpdateUserFlags",
         "toupper"
       ],
       "usedTypes": [

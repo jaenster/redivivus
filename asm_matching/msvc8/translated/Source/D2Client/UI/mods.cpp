@@ -969,7 +969,7 @@ static int32_t __stdcall sCalcStatGroupValue(int32_t nStatValue, D2ItemStatCostT
         return 0;
       }
 
-      nStatValue = (D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnit_UI(), eBaseStat, 0) >> D2_SHIFT_COUNT(pBaseStatTxt->valshift)) * nStatValue >> D2_SHIFT_COUNT(pItemStatCostTxt->opParam);
+      nStatValue = (D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnitUI(), eBaseStat, 0) >> D2_SHIFT_COUNT(pBaseStatTxt->valshift)) * nStatValue >> D2_SHIFT_COUNT(pItemStatCostTxt->opParam);
     }
 
     nStatValue >>= D2_SHIFT_COUNT(pItemStatCostTxt->valshift);
@@ -1494,7 +1494,7 @@ static BOOL __stdcall sItemStatCostDescFuncDGrpFunc(D2UnitStrc * pUnit, D2StatLi
 
         D2UnitStrc* pPlayer = pUnit;
         if (!pPlayer || UnitGetType(pPlayer) != UNIT_PLAYER) {
-          pPlayer = UNIT::Player::GetPlayerUnit_UI();
+          pPlayer = UNIT::Player::GetPlayerUnitUI();
         }
 
         const int nPlayerClass = !pPlayer ? -1 : UnitGetClass(pPlayer);

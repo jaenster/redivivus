@@ -57,7 +57,7 @@
       "calledFunctions": [
         "LoadBorder",
         "GetResolutionMode",
-        "DC6_FreeAndDelete",
+        "DC6FreeAndDelete",
         "ArchiveLoadOverlayImageUsedInGame"
       ],
       "dh": "82c90ed7"
@@ -115,7 +115,7 @@
       "calledFunctions": [
         "DrawDarkOverlayB",
         "SetRedToBlack",
-        "D2GFX_DrawSolidRectExBySize"
+        "DrawSolidRectExBySize"
       ],
       "dh": "0b468ca8"
     },
@@ -216,7 +216,7 @@
       "calledFunctions": [
         "DrawDarkOverlay",
         "SetRedToBlack",
-        "D2GFX_DrawSolidRectExBySize"
+        "DrawSolidRectExBySize"
       ],
       "dh": "53e8d21b"
     },
@@ -232,7 +232,7 @@
       "namespace": "D2Client::UI::Help",
       "calledFunctions": [
         "FreeHelpBorder",
-        "DC6_FreeAndDelete"
+        "DC6FreeAndDelete"
       ],
       "dh": "1f499ed6"
     },
@@ -250,7 +250,7 @@
         "InputHelpCloseButtonDown",
         "GetResolutionMode",
         "SMsgBreakHandlerChain",
-        "GAMEDATA_ClearQueuedClicks"
+        "ClearQueuedClicks"
       ],
       "usedTypes": [
         "D2UIMouseMsgStrc",
@@ -578,7 +578,7 @@
         "GetResolutionMode",
         "SetUIFlag",
         "HideMiniPanel",
-        "GAMEDATA_ClearQueuedClicks",
+        "ClearQueuedClicks",
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [

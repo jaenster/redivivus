@@ -137,7 +137,7 @@ void __fastcall LoadLocalizedImages(int * pMenuHeader, struct D2EscMenuItemStrc 
 void __stdcall ESCMENU_LoadLocalizedImages_HaltTail(int nLine);
 // Initializes escape menu system. Loads all DC6 images for 5 menu tables (main, options, help, and two save/exit variants for classic vs expansion). Loads widget decorations (OptBar progress bar, OptBarC colored bar, OptSkull slider marker). Measures rotating star cursor icon to determine maximum frame width for centering calculations. Sets gpEscMenuItemCount and gpEscMenuCurrentTable to main menu.
 void __stdcall Init();
-// Frees all DC6 images loaded for an escape menu table. Iterates through menu items and calls DC6_FreeAndDelete on main image and all sub-images, zeroing the pointers after freeing.
+// Frees all DC6 images loaded for an escape menu table. Iterates through menu items and calls DC6FreeAndDelete on main image and all sub-images, zeroing the pointers after freeing.
 void __fastcall FreeLoadedImages(int * pnItemCount, struct D2EscMenuItemStrc * pMenuTable);
 // Shared fatal tail of FreeLoadedImages: every failing check pushes its source line and enters here; reports UnrecoverableInternalErrorHalt("", ip, nLine) and exits.
 // Provenance: 1.14d asm 0047df15 (entered by fall-through from the first check and by JMP from 0047df38,0047dfc2).

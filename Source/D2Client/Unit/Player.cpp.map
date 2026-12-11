@@ -4,7 +4,7 @@
   "file": "Source/D2Client/Unit/Player.cpp",
   "functions": [
     {
-      "name": "CLIENT_SetAnimModeAndMoveToCurrentPos",
+      "name": "sSetAnimModeAndMoveToCurrentPos",
       "address": "00460830",
       "lines": [
         {
@@ -14,12 +14,12 @@
       ],
       "namespace": "D2Client::UNIT::Player",
       "calledFunctions": [
-        "CLIENT_SetAnimModeAndMoveToCurrentPos",
-        "UNITMODE_SetAnimMode",
-        "GetPlayerUnit_Net",
+        "sSetAnimModeAndMoveToCurrentPos",
+        "SetAnimMode",
+        "UnitGetControlUnit",
         "GetXPos",
         "GetYPos",
-        "PATH_MoveUnitToPoint"
+        "MoveUnitToPoint"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -43,7 +43,7 @@
       ]
     },
     {
-      "name": "CLIENT_OnStatChanged",
+      "name": "OnStatChanged",
       "address": "004609f0",
       "lines": [
         {
@@ -53,9 +53,9 @@
       ],
       "namespace": "D2Client::UNIT::Player",
       "calledFunctions": [
-        "CLIENT_OnStatChanged",
-        "CLIENT_UpdateUnitLightRadius",
-        "CLIENT_SetUnitLightColor",
+        "OnStatChanged",
+        "UpdateUnitLightRadius",
+        "SetUnitLightColor",
         "GetSkillByIdAndOwner",
         "GetSkillLevel",
         "RemoveSkillCallback",
@@ -114,7 +114,7 @@
       "namespace": "D2Client::UNIT::Player",
       "calledFunctions": [
         "JoinRoomSetup",
-        "CLIENT_RegisterActiveUnitInSlot",
+        "RegisterActiveUnitInSlot",
         "AllocDynamicPath",
         "CreatePlayerInventory",
         "CreateSkillsList",
@@ -126,14 +126,14 @@
         "RemoveUnitCollision",
         "SetUnitCollisionPattern",
         "ChangeCollisionType",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "Return0",
         "AllocLightMap",
         "GetRadiusX",
         "SetLightRadius",
         "AllocPlayerData",
         "SetDirectionAndNewDirection",
-        "CLIENT_PreloadMonsterCofsInAdjacentRooms"
+        "PreloadMonsterCofsInAdjacentRooms"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -165,7 +165,7 @@
       ]
     },
     {
-      "name": "CLIENT_FreePlayerUnit",
+      "name": "FreePlayerUnit",
       "address": "00460d50",
       "lines": [
         {
@@ -175,20 +175,20 @@
       ],
       "namespace": "D2Client::UNIT::Player",
       "calledFunctions": [
-        "CLIENT_FreePlayerUnit",
-        "CLIENT_UnregisterActiveUnitFromSlot",
+        "FreePlayerUnit",
+        "UnregisterActiveUnitFromSlot",
         "FreeGfxInfo",
         "RemoveCollision",
         "RemoveUnitFromRoom",
         "FreePath",
-        "CleanupInventory",
+        "FreeInventory",
         "FreeInventory",
         "SwapLightMap",
         "FreeLightMap",
-        "GetPlayerUnit_UI",
-        "HANDSHAKE_SetClientPlayerUnit",
+        "GetPlayerUnitUI",
+        "HandshakeSetClientPlayerUnit",
         "FreePlayerData",
-        "CLIENT_PreloadMonsterCofsInAdjacentRooms"
+        "PreloadMonsterCofsInAdjacentRooms"
       ],
       "usedTypes": [
         "D2LightMapStrc",
@@ -203,7 +203,7 @@
       ]
     },
     {
-      "name": "CLIENT_UpdateUnitRoomPops",
+      "name": "sUpdateUnitRoomPops",
       "address": "00460de0",
       "lines": [
         {
@@ -213,7 +213,7 @@
       ],
       "namespace": "D2Client::UNIT::Player",
       "calledFunctions": [
-        "CLIENT_UpdateUnitRoomPops",
+        "sUpdateUnitRoomPops",
         "GetXPos",
         "GetYPos",
         "UnitGetRoom",
@@ -236,7 +236,7 @@
       ]
     },
     {
-      "name": "CLIENT_OnPlayerEnterRoom",
+      "name": "sOnPlayerEnterRoom",
       "address": "00460e70",
       "lines": [
         {
@@ -246,7 +246,7 @@
       ],
       "namespace": "D2Client::UNIT::Player",
       "calledFunctions": [
-        "CLIENT_OnPlayerEnterRoom",
+        "sOnPlayerEnterRoom",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
         "GetPlayerPortalFlags",
@@ -257,8 +257,8 @@
         "DrlgRoomIsRoomInTown",
         "HandlePlayerInteractionEnd",
         "DrlgRoomCheckLOSDraw",
-        "WEATHER_SetGlobalFlag",
-        "CLIENT_CheckWorldstoneShake"
+        "SetGlobalFlag",
+        "CheckWorldstoneShake"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -275,7 +275,7 @@
       ]
     },
     {
-      "name": "CLIENT_ResolvePlayerCollision",
+      "name": "sResolvePlayerCollision",
       "address": "00460f10",
       "lines": [
         {
@@ -285,7 +285,7 @@
       ],
       "namespace": "D2Client::UNIT::Player",
       "calledFunctions": [
-        "CLIENT_ResolvePlayerCollision",
+        "sResolvePlayerCollision",
         "GetXPos",
         "GetYPos",
         "UnitGetRoom",
@@ -293,7 +293,7 @@
         "CheckCollisionBlockAllType",
         "GetUnitSizeX",
         "GetFreeCoordinatesWithNeighboorRooms",
-        "CLIENT_TeleportUnitToPosition"
+        "TeleportUnitToPosition"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -327,7 +327,7 @@
       ]
     },
     {
-      "name": "CLIENT_HandlePlayerDeath",
+      "name": "sHandlePlayerDeath",
       "address": "00461010",
       "lines": [
         {
@@ -337,13 +337,13 @@
       ],
       "namespace": "D2Client::UNIT::Player",
       "calledFunctions": [
-        "CLIENT_HandlePlayerDeath",
-        "ITEM_ResetWeaponHandClassIds",
+        "sHandlePlayerDeath",
+        "ItemResetWeaponHandClassIds",
         "SetCorpseCollision",
         "SetDeadFlag",
         "StatsGetState",
-        "GFX_FreeNonBaseGfxInfoEntries",
-        "GFX_SetAllGfxInfoFlags",
+        "FreeNonBaseGfxInfoEntries",
+        "SetAllGfxInfoFlags",
         "SetUnitStat"
       ],
       "usedTypes": [
@@ -358,7 +358,7 @@
       ]
     },
     {
-      "name": "CLIENT_PlayIndexedUnitSound",
+      "name": "sPlayIndexedUnitSound",
       "address": "00461070",
       "lines": [
         {
@@ -368,11 +368,11 @@
       ],
       "namespace": "D2Client::UNIT::Player",
       "calledFunctions": [
-        "CLIENT_PlayIndexedUnitSound",
+        "sPlayIndexedUnitSound",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "UNITSND_PlayPlayerSound"
+        "PlayPlayerSound"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -391,7 +391,7 @@
       ]
     },
     {
-      "name": "PLAYER_CheckSkillUsability",
+      "name": "sCheckSkillUsability",
       "address": "004610c0",
       "lines": [
         {
@@ -401,12 +401,12 @@
       ],
       "namespace": "D2Client::UNIT::Player",
       "calledFunctions": [
-        "PLAYER_CheckSkillUsability",
-        "GetPlayerUnit_UI",
-        "PLRSKILLS_CanUseSkillCheck",
+        "sCheckSkillUsability",
+        "GetPlayerUnitUI",
+        "CanUseSkillCheck",
         "GetSkillsTxt",
         "GetSkillByEnum",
-        "CLIENT_PlayIndexedUnitSound"
+        "sPlayIndexedUnitSound"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -433,7 +433,7 @@
       ]
     },
     {
-      "name": "PLAYER_ValidateSkillMessage",
+      "name": "sCheckSkillMessage",
       "address": "00461180",
       "lines": [
         {
@@ -443,9 +443,9 @@
       ],
       "namespace": "D2Client::UNIT::Player",
       "calledFunctions": [
-        "PLAYER_ValidateSkillMessage",
+        "sCheckSkillMessage",
         "GetSkillByIdAndOwner",
-        "PLAYER_CheckSkillUsability",
+        "sCheckSkillUsability",
         "GetSkillId"
       ],
       "usedTypes": [
@@ -472,7 +472,7 @@
       ]
     },
     {
-      "name": "PLAYER_ApplyCurrentSkillFlags",
+      "name": "sApplyCurrentSkillFlags",
       "address": "004611f0",
       "lines": [
         {
@@ -482,11 +482,11 @@
       ],
       "namespace": "D2Client::UNIT::Player",
       "calledFunctions": [
-        "PLAYER_ApplyCurrentSkillFlags",
+        "sApplyCurrentSkillFlags",
         "GetCurrentSkill",
         "GetFlags",
         "SetFlags",
-        "SKILLS_CltSetSkillFromCurrent"
+        "CltSetSkillFromCurrent"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -520,8 +520,8 @@
         "PlayerMessage",
         "SwapLightMap",
         "FreeLightMap",
-        "GetPlayerUnit_UI",
-        "PLAYER_ApplyCurrentSkillFlags",
+        "GetPlayerUnitUI",
+        "sApplyCurrentSkillFlags",
         "SetCurrentSkill",
         "SnapPositionToTile",
         "RestoreVelocityAndPathType",
@@ -530,36 +530,36 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "PATH_SetTargetUnitAndCalculate",
-        "PATH_SetTargetAndCalculate",
-        "INTERACT_AnyObject",
-        "UNITMODE_SetAnimMode",
-        "PATH_MoveUnitToPoint",
+        "SetTargetUnitAndCalc",
+        "SetTargetAndCalc",
+        "InteractAnyObject",
+        "SetAnimMode",
+        "MoveUnitToPoint",
         "IsActive",
-        "CUNIT_ClearDeadSetAttackable",
-        "UNITMODE_SendWalkToPosition",
+        "ClearDeadSetAttackable",
+        "SendWalkToPosition",
         "CloseActivePanels",
         "GetSelectedUnit",
-        "GAME_GetPrimaryClickState",
-        "GAME_GetMouseButtonEventState",
+        "GetPrimaryClickState",
+        "GetMouseButtonEventState",
         "ClearSelectedUnit",
-        "UI_ResetInputState",
-        "SELECT_UpdateUnitSelection",
-        "CLIENT_HandlePlayerDeath",
-        "SCMD_ClearPlayerTradeFields",
+        "UIResetInputState",
+        "UpdateUnitSelection",
+        "sHandlePlayerDeath",
+        "ClearPlayerTradeFields",
         "GetEquippedShield",
         "GetWeaponClassWithTransform",
-        "UNITMODE_ShowElementalHitOverlay",
+        "ShowElementalHitOverlay",
         "UnitsIsShapeshifted",
-        "UNITSND_DispatchModeChangeSound",
+        "DispatchModeChangeSound",
         "SetPathType",
         "SetDistance",
         "SetSP1",
         "CalcPath",
-        "PLAYER_ValidateSkillMessage",
-        "SKILL_ProcessCastFromPacket",
-        "SKILLS_CltStartSkillCast",
-        "CLIENT_SetAnimModeAndMoveToCurrentPos"
+        "sCheckSkillMessage",
+        "ProcessCastFromPacket",
+        "CltStartSkillCast",
+        "sSetAnimModeAndMoveToCurrentPos"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -592,7 +592,7 @@
       ]
     },
     {
-      "name": "PLAYER_ExecuteModeBasedAction",
+      "name": "sExecuteModeBasedAction",
       "address": "00461700",
       "lines": [
         {
@@ -602,10 +602,10 @@
       ],
       "namespace": "D2Client::UNIT::Player",
       "calledFunctions": [
-        "PLAYER_ExecuteModeBasedAction",
+        "sExecuteModeBasedAction",
         "GetMouseY",
         "DrawGetBottomPanelY",
-        "UNITMODE_ExecuteSkillAction"
+        "ExecuteSkillAction"
       ],
       "usedTypes": [
         "D2UnderMouseStrc",
@@ -627,7 +627,7 @@
       ]
     },
     {
-      "name": "CLIENT_MovePlayerToPosition",
+      "name": "sMovePlayerToPosition",
       "address": "00461840",
       "lines": [
         {
@@ -637,12 +637,12 @@
       ],
       "namespace": "D2Client::UNIT::Player",
       "calledFunctions": [
-        "CLIENT_MovePlayerToPosition",
+        "sMovePlayerToPosition",
         "SetSP1",
         "CalcPath",
         "GetLastPathPointX",
         "GetLastPathPointY",
-        "UNITMODE_ExecuteSkillAction"
+        "ExecuteSkillAction"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -672,7 +672,7 @@
       ]
     },
     {
-      "name": "PLAYER_InteractWithObject",
+      "name": "sInteractWithObject",
       "address": "00461890",
       "lines": [
         {
@@ -682,20 +682,20 @@
       ],
       "namespace": "D2Client::UNIT::Player",
       "calledFunctions": [
-        "PLAYER_InteractWithObject",
-        "UNITS_FindClientSideUnit",
+        "sInteractWithObject",
+        "UnitGetFromId",
         "ObjectsGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "StatsGetState",
         "IsObjectInInteractRange",
         "TestCollisionBetweenInteractingUnits",
-        "UNITMODE_ExecuteSkillAction",
+        "ExecuteSkillAction",
         "GetYPos",
         "GetXPos",
-        "CLIENT_MovePlayerToPosition",
+        "sMovePlayerToPosition",
         "StoreLastSkillHit"
       ],
       "usedTypes": [
@@ -720,7 +720,7 @@
       ]
     },
     {
-      "name": "PLAYER_InteractWithUnit",
+      "name": "sInteractWithUnit",
       "address": "004619e0",
       "lines": [
         {
@@ -730,10 +730,10 @@
       ],
       "namespace": "D2Client::UNIT::Player",
       "calledFunctions": [
-        "PLAYER_InteractWithUnit",
+        "sInteractWithUnit",
         "GetDistanceBetweenUnits",
         "TestCollisionBetweenInteractingUnits",
-        "UNITMODE_ExecuteSkillAction"
+        "ExecuteSkillAction"
       ],
       "usedTypes": [
         "D2UnderMouseStrc",
@@ -753,7 +753,7 @@
       ]
     },
     {
-      "name": "PLAYER_InteractAtTarget",
+      "name": "InteractAtTarget",
       "address": "00461a70",
       "lines": [
         {
@@ -763,9 +763,9 @@
       ],
       "namespace": "D2Client::UNIT::Player",
       "calledFunctions": [
-        "PLAYER_InteractAtTarget",
-        "GetPlayerUnit_UI",
-        "PLAYER_InteractWithUnit"
+        "InteractAtTarget",
+        "GetPlayerUnitUI",
+        "sInteractWithUnit"
       ],
       "usedTypes": [
         "D2UnderMouseStrc",
@@ -780,7 +780,7 @@
       ]
     },
     {
-      "name": "SKILL_CheckAuraRange",
+      "name": "SkillCheckAuraRange",
       "address": "00461ac0",
       "lines": [
         {
@@ -790,8 +790,8 @@
       ],
       "namespace": "D2Client::UNIT::Player",
       "calledFunctions": [
-        "SKILL_CheckAuraRange",
-        "GetPlayerUnit_UI",
+        "SkillCheckAuraRange",
+        "GetPlayerUnitUI",
         "GetSkillsTxt",
         "GetSkillLevel",
         "D2GetSkillCalc",
@@ -825,7 +825,7 @@
       ]
     },
     {
-      "name": "PLAYER_ExecuteSkillWithAura",
+      "name": "sExecuteSkillWithAura",
       "address": "00461b40",
       "lines": [
         {
@@ -835,13 +835,13 @@
       ],
       "namespace": "D2Client::UNIT::Player",
       "calledFunctions": [
-        "PLAYER_ExecuteSkillWithAura",
-        "SKILL_CheckAuraRange",
+        "sExecuteSkillWithAura",
+        "SkillCheckAuraRange",
         "StoreLastSkillHit",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
-        "CLIENT_MovePlayerToPosition",
-        "PLAYER_ExecuteModeBasedAction",
+        "sMovePlayerToPosition",
+        "sExecuteModeBasedAction",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -869,7 +869,7 @@
       ]
     },
     {
-      "name": "PLAYER_ExecuteSkillAtUnit",
+      "name": "sExecuteSkillAtUnit",
       "address": "00461c70",
       "lines": [
         {
@@ -879,17 +879,17 @@
       ],
       "namespace": "D2Client::UNIT::Player",
       "calledFunctions": [
-        "PLAYER_ExecuteSkillAtUnit",
-        "PLAYER_CheckSkillUsability",
+        "sExecuteSkillAtUnit",
+        "sCheckSkillUsability",
         "GetSkillWeaponClass",
-        "UNITS_FindClientSideUnit",
+        "UnitGetFromId",
         "IsInMovingModeEx",
         "IsInMeleeRange",
         "GetSkillsTxt",
-        "PLAYER_ExecuteSkillWithAura",
-        "UNITMODE_ExecuteSkillAction",
+        "sExecuteSkillWithAura",
+        "ExecuteSkillAction",
         "StoreLastSkillHit",
-        "PLAYER_ExecuteModeBasedAction"
+        "sExecuteModeBasedAction"
       ],
       "usedTypes": [
         "D2SkillStrc *",
@@ -917,7 +917,7 @@
       ]
     },
     {
-      "name": "PLAYER_CheckPendingInteraction",
+      "name": "CheckPendingInteraction",
       "address": "00461d60",
       "lines": [
         {
@@ -927,8 +927,8 @@
       ],
       "namespace": "D2Client::UNIT::Player",
       "calledFunctions": [
-        "PLAYER_CheckPendingInteraction",
-        "GetPlayerUnit_UI"
+        "CheckPendingInteraction",
+        "GetPlayerUnitUI"
       ],
       "usedTypes": [
         "D2UnitDataPlayerStrc",
@@ -948,7 +948,7 @@
       ]
     },
     {
-      "name": "PLAYER_InteractWithUnitByType",
+      "name": "sInteractWithUnitByType",
       "address": "00461dc0",
       "lines": [
         {
@@ -958,27 +958,27 @@
       ],
       "namespace": "D2Client::UNIT::Player",
       "calledFunctions": [
-        "PLAYER_InteractWithUnitByType",
-        "GetPlayerUnit_UI",
+        "sInteractWithUnitByType",
+        "GetPlayerUnitUI",
         "ZeroPathPointsSize",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
-        "NET_D2GS_CLIENT_Send_INT_INT_INT_INT",
-        "UNITMODE_SetAnimMode",
+        "D2GSSendIntIntIntInt",
+        "SetAnimMode",
         "GetDistanceBetweenUnits",
-        "UNITMODE_ExecuteSkillAction",
+        "ExecuteSkillAction",
         "TestCollisionBetweenInteractingUnits",
         "StoreLastSkillHit",
         "MonStatsGetLine",
         "ObjectsGetLine",
         "StatsGetState",
         "IsObjectInInteractRange",
-        "PLAYER_CheckPendingInteraction",
-        "CLIENT_MovePlayerToPosition",
-        "GAME_SetMouseButtonEventPending",
-        "GAMEDATA_GetGlobalTickCount",
-        "GAME_GetSyncTickCount",
-        "GAME_SetSyncTickCount"
+        "CheckPendingInteraction",
+        "sMovePlayerToPosition",
+        "SetMouseButtonEventPending",
+        "GetGlobalTickCount",
+        "GetSyncTickCount",
+        "SetSyncTickCount"
       ],
       "usedTypes": [
         "D2MonStatsTxt",
@@ -1006,7 +1006,7 @@
       ]
     },
     {
-      "name": "INPUT_ValidateSkillAction",
+      "name": "sInputCheckSkillAction",
       "address": "004621d0",
       "lines": [
         {
@@ -1016,17 +1016,17 @@
       ],
       "namespace": "D2Client::UNIT::Player",
       "calledFunctions": [
-        "INPUT_ValidateSkillAction",
+        "sInputCheckSkillAction",
         "GetSkillWeaponClass",
         "GetSkillsTxt",
         "UnitGetRoom",
         "DrlgRoomIsRoomInTown",
-        "UNITSND_PlayPlayerSound",
-        "UNITS_FindClientSideUnit",
-        "SCMD_ClearPlayerTradeFields",
-        "SKILL_ValidateTarget",
+        "PlayPlayerSound",
+        "UnitGetFromId",
+        "ClearPlayerTradeFields",
+        "CheckTarget",
         "GetItemType",
-        "NET_D2GS_CLIENT_Send_INT",
+        "D2GSSendInt",
         "DropCursorItemOnGround"
       ],
       "usedTypes": [
@@ -1047,7 +1047,7 @@
       ]
     },
     {
-      "name": "INPUT_ContinuePlayerMovement",
+      "name": "sInputContinuePlayerMovement",
       "address": "00462370",
       "lines": [
         {
@@ -1057,9 +1057,9 @@
       ],
       "namespace": "D2Client::UNIT::Player",
       "calledFunctions": [
-        "INPUT_ContinuePlayerMovement",
+        "sInputContinuePlayerMovement",
         "GetConfirmedTargetUnit",
-        "CLIENT_MovePlayerToPosition"
+        "sMovePlayerToPosition"
       ],
       "usedTypes": [
         "D2UnderMouseStrc",
@@ -1075,7 +1075,7 @@
       ]
     },
     {
-      "name": "PLAYER_CalculateMovementTarget",
+      "name": "sCalcMovementTarget",
       "address": "004623c0",
       "lines": [
         {
@@ -1085,10 +1085,10 @@
       ],
       "namespace": "D2Client::UNIT::Player",
       "calledFunctions": [
-        "PLAYER_CalculateMovementTarget",
+        "sCalcMovementTarget",
         "GetXPos",
         "GetYPos",
-        "WEATHER_ApproximateDistance",
+        "ApproximateDistance",
         "GetEntryIndex"
       ],
       "usedTypes": [
@@ -1112,7 +1112,7 @@
       ]
     },
     {
-      "name": "SKILL_IsPassiveSkill",
+      "name": "sSkillIsPassiveSkill",
       "address": "00462560",
       "lines": [
         {
@@ -1122,7 +1122,7 @@
       ],
       "namespace": "D2Client::UNIT::Player",
       "calledFunctions": [
-        "SKILL_IsPassiveSkill",
+        "sSkillIsPassiveSkill",
         "GetSkillId"
       ],
       "usedTypes": [
@@ -1140,7 +1140,7 @@
       ]
     },
     {
-      "name": "INPUT_ExecuteSkillCommand",
+      "name": "sInputExecuteSkillCommand",
       "address": "004625b0",
       "lines": [
         {
@@ -1150,28 +1150,28 @@
       ],
       "namespace": "D2Client::UNIT::Player",
       "calledFunctions": [
-        "INPUT_ExecuteSkillCommand",
-        "INPUT_ValidateSkillAction",
+        "sInputExecuteSkillCommand",
+        "sInputCheckSkillAction",
         "GetSkillWeaponClass",
         "GetSkillsTxt",
         "GetSkillMode",
-        "PLAYER_CheckSkillUsability",
-        "PLAYER_ExecuteModeBasedAction",
+        "sCheckSkillUsability",
+        "sExecuteModeBasedAction",
         "CanInteractWith",
-        "PLAYER_InteractWithObject",
+        "sInteractWithObject",
         "UnitGetRoom",
         "DrlgRoomIsRoomInTown",
-        "PLAYER_InteractWithUnit",
-        "PLAYER_ExecuteSkillAtUnit",
-        "SKILL_IsPassiveSkill",
-        "PLAYER_InteractWithUnitByType",
+        "sInteractWithUnit",
+        "sExecuteSkillAtUnit",
+        "sSkillIsPassiveSkill",
+        "sInteractWithUnitByType",
         "MonStatsGetLine",
-        "UNITMODE_ExecuteSkillAction",
+        "ExecuteSkillAction",
         "IsActive",
         "GetSkillId",
-        "SELECT_UpdateUnitSelection",
-        "PLAYER_CalculateMovementTarget",
-        "CLIENT_MovePlayerToPosition"
+        "UpdateUnitSelection",
+        "sCalcMovementTarget",
+        "sMovePlayerToPosition"
       ],
       "usedTypes": [
         "D2MonStatsTxt",
@@ -1192,7 +1192,7 @@
       ]
     },
     {
-      "name": "PLAYER_ClearRecursionClick",
+      "name": "ClearRecursionClick",
       "address": "00462920",
       "lines": [
         {
@@ -1202,7 +1202,7 @@
       ],
       "namespace": "D2Client::UNIT::Player",
       "calledFunctions": [
-        "PLAYER_ClearRecursionClick"
+        "ClearRecursionClick"
       ],
       "dh": "aaa8da13"
     },
@@ -1234,7 +1234,7 @@
       ]
     },
     {
-      "name": "INPUT_HandleLeftClickRepeat",
+      "name": "sInputHandleLeftClickRepeat",
       "address": "004629a0",
       "lines": [
         {
@@ -1244,15 +1244,15 @@
       ],
       "namespace": "D2Client::UNIT::Player",
       "calledFunctions": [
-        "INPUT_HandleLeftClickRepeat",
+        "sInputHandleLeftClickRepeat",
         "IsUnitNotMoving",
         "GetLeftSkill",
         "PlayerCanBeInterrupted",
         "GetItemType",
         "DropCursorItemOnGround",
-        "NET_D2GS_CLIENT_Send_INT",
+        "D2GSSendInt",
         "INVENTORYGetHandItem",
-        "INPUT_ExecuteSkillCommand"
+        "sInputExecuteSkillCommand"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -1268,7 +1268,7 @@
       ]
     },
     {
-      "name": "WalkToCoordOrUnit",
+      "name": "sWalkToCoordOrUnit",
       "address": "00462a20",
       "lines": [
         {
@@ -1278,7 +1278,7 @@
       ],
       "namespace": "D2Client::UNIT::Player",
       "calledFunctions": [
-        "WalkToCoordOrUnit",
+        "sWalkToCoordOrUnit",
         "IsUnitNotMoving",
         "GetLeftSkill",
         "PlayerCanBeInterrupted",
@@ -1287,7 +1287,7 @@
         "GetVelocity",
         "GetConfirmedTargetUnit",
         "SetTarget",
-        "INPUT_ExecuteSkillCommand"
+        "sInputExecuteSkillCommand"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -1306,7 +1306,7 @@
       ]
     },
     {
-      "name": "INPUT_HandleLeftClickWithPet",
+      "name": "sInputHandleLeftClickWithPet",
       "address": "00462b40",
       "lines": [
         {
@@ -1316,13 +1316,13 @@
       ],
       "namespace": "D2Client::UNIT::Player",
       "calledFunctions": [
-        "INPUT_HandleLeftClickWithPet",
+        "sInputHandleLeftClickWithPet",
         "IsUnitNotMoving",
         "GetRosterPetGUID",
-        "UNITS_FindClientSideUnit",
+        "UnitGetFromId",
         "GetSeed",
-        "SELECT_SetPetSeedTimestamp",
-        "INPUT_ContinuePlayerMovement"
+        "SetPetSeedTimestamp",
+        "sInputContinuePlayerMovement"
       ],
       "usedTypes": [
         "D2RosterPetSeedStrc",
@@ -1339,7 +1339,7 @@
       ]
     },
     {
-      "name": "ClickMapRightSkill",
+      "name": "sClickMapRightSkill",
       "address": "00462ba0",
       "lines": [
         {
@@ -1349,12 +1349,12 @@
       ],
       "namespace": "D2Client::UNIT::Player",
       "calledFunctions": [
-        "ClickMapRightSkill",
+        "sClickMapRightSkill",
         "IsUnitNotMoving",
         "GetRightSkill",
         "PlayerCanBeInterrupted",
         "GetSkillId",
-        "INPUT_ExecuteSkillCommand"
+        "sInputExecuteSkillCommand"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -1371,7 +1371,7 @@
       ]
     },
     {
-      "name": "INPUT_HandleRightClickRepeat",
+      "name": "sInputHandleRightClickRepeat",
       "address": "00462c20",
       "lines": [
         {
@@ -1381,12 +1381,12 @@
       ],
       "namespace": "D2Client::UNIT::Player",
       "calledFunctions": [
-        "INPUT_HandleRightClickRepeat",
+        "sInputHandleRightClickRepeat",
         "IsUnitNotMoving",
         "GetRightSkill",
         "PlayerCanBeInterrupted",
         "GetSkillId",
-        "INPUT_ExecuteSkillCommand"
+        "sInputExecuteSkillCommand"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -1403,7 +1403,7 @@
       ]
     },
     {
-      "name": "INPUT_HandleRightClickWithPet",
+      "name": "sInputHandleRightClickWithPet",
       "address": "00462ca0",
       "lines": [
         {
@@ -1413,12 +1413,12 @@
       ],
       "namespace": "D2Client::UNIT::Player",
       "calledFunctions": [
-        "INPUT_HandleRightClickWithPet",
+        "sInputHandleRightClickWithPet",
         "IsUnitNotMoving",
         "GetRosterPetGUID",
-        "UNITS_FindClientSideUnit",
+        "UnitGetFromId",
         "GetSeed",
-        "SELECT_SetPetSeedTimestamp"
+        "SetPetSeedTimestamp"
       ],
       "usedTypes": [
         "D2RosterPetSeedStrc",
@@ -1448,19 +1448,19 @@
         "ClickMap",
         "GetUIFlag",
         "ConvertCoordToPerspectiveView",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "GetSelectedUnit",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
         "StatsGetCurrentStat",
-        "WalkToCoordOrUnit",
+        "sWalkToCoordOrUnit",
         "ClearSelectedUnit",
-        "INPUT_HandleLeftClickWithPet",
-        "ClickMapRightSkill",
-        "SELECT_UpdateUnitSelection",
-        "INPUT_HandleRightClickRepeat",
-        "INPUT_HandleRightClickWithPet",
-        "INPUT_HandleLeftClickRepeat"
+        "sInputHandleLeftClickWithPet",
+        "sClickMapRightSkill",
+        "UpdateUnitSelection",
+        "sInputHandleRightClickRepeat",
+        "sInputHandleRightClickWithPet",
+        "sInputHandleLeftClickRepeat"
       ],
       "usedTypes": [
         "D2UnderMouseStrc",
@@ -1489,7 +1489,7 @@
       ]
     },
     {
-      "name": "PLAYER_GetWeaponTypeForAnimation",
+      "name": "GetWeaponTypeForAnimation",
       "address": "00462ee0",
       "lines": [
         {
@@ -1499,7 +1499,7 @@
       ],
       "namespace": "D2Client::UNIT::Player",
       "calledFunctions": [
-        "PLAYER_GetWeaponTypeForAnimation",
+        "GetWeaponTypeForAnimation",
         "GetBodyLocation",
         "GetItemByGridOffset",
         "IsTwoHanded",
@@ -1525,7 +1525,7 @@
       ]
     },
     {
-      "name": "PLAYER_HandlePlayerDeath",
+      "name": "HandlePlayerDeath",
       "address": "00462f60",
       "lines": [
         {
@@ -1535,11 +1535,11 @@
       ],
       "namespace": "D2Client::UNIT::Player",
       "calledFunctions": [
-        "PLAYER_HandlePlayerDeath",
-        "UNITS_FindClientSideUnit",
+        "HandlePlayerDeath",
+        "UnitGetFromId",
         "IsActive",
-        "UNITMODE_SetAnimMode",
-        "GetPlayerUnit_UI",
+        "SetAnimMode",
+        "GetPlayerUnitUI",
         "SetMoveTestCollisionMask",
         "SetUnitCollisionPattern",
         "GetYPosFromDynamicPathUnit",
@@ -1556,13 +1556,13 @@
         "ItemGetItemDataD2InventoryGridType",
         "GetCarriedItem",
         "SwapPrimaryWeaponOnRemoval",
-        "PLAYER_GetWeaponTypeForAnimation",
-        "GFX_ClearAllModeFlags",
+        "GetWeaponTypeForAnimation",
+        "ClearAllModeFlags",
         "RemoveItem",
-        "ITEM_RemoveItemStatsFromOwner",
+        "ItemRemoveItemStatsFromOwner",
         "GetBodyLocation",
         "Unknown5",
-        "GFX_LoadUnitModeCof",
+        "LoadUnitModeCof",
         "RemoveObjectFromServerObjectTable"
       ],
       "usedTypes": [
@@ -1587,7 +1587,7 @@
       ]
     },
     {
-      "name": "PLAYER_GetAppearanceBytes",
+      "name": "GetAppearanceBytes",
       "address": "004630e0",
       "lines": [
         {
@@ -1597,8 +1597,8 @@
       ],
       "namespace": "D2Client::UNIT::Player",
       "calledFunctions": [
-        "PLAYER_GetAppearanceBytes",
-        "GetPlayerUnit_UI",
+        "GetAppearanceBytes",
+        "GetPlayerUnitUI",
         "SaveCharAppearance"
       ],
       "usedTypes": [
@@ -1618,7 +1618,7 @@
       ]
     },
     {
-      "name": "PLAYER_GetMercAppearanceBytes",
+      "name": "GetMercAppearanceBytes",
       "address": "00463130",
       "lines": [
         {
@@ -1628,8 +1628,8 @@
       ],
       "namespace": "D2Client::UNIT::Player",
       "calledFunctions": [
-        "PLAYER_GetMercAppearanceBytes",
-        "GetPlayerUnit_UI",
+        "GetMercAppearanceBytes",
+        "GetPlayerUnitUI",
         "SaveCharAppearance"
       ],
       "usedTypes": [
@@ -1649,7 +1649,7 @@
       ]
     },
     {
-      "name": "CLIENT_WarpPlayerAndContinueMove",
+      "name": "WarpPlayerAndContinueMove",
       "address": "00463180",
       "lines": [
         {
@@ -1659,7 +1659,7 @@
       ],
       "namespace": "D2Client::UNIT::Player",
       "calledFunctions": [
-        "CLIENT_WarpPlayerAndContinueMove",
+        "WarpPlayerAndContinueMove",
         "GetConfirmedTargetUnit",
         "GetCooordinates",
         "MoveUnitToRoomPosition",
@@ -1695,7 +1695,7 @@
       ]
     },
     {
-      "name": "CLIENT_CancelRunAndWalk",
+      "name": "sCancelRunAndWalk",
       "address": "00463260",
       "lines": [
         {
@@ -1705,8 +1705,8 @@
       ],
       "namespace": "D2Client::UNIT::Player",
       "calledFunctions": [
-        "CLIENT_CancelRunAndWalk",
-        "GetPlayerUnit_Net",
+        "sCancelRunAndWalk",
+        "UnitGetControlUnit",
         "StatsGetCurrentStat",
         "GetConfirmedTargetUnit",
         "GetTargetUnit",
@@ -1715,15 +1715,15 @@
         "GetYSP1",
         "SwapLightMap",
         "FreeLightMap",
-        "GetPlayerUnit_UI",
-        "PLAYER_ApplyCurrentSkillFlags",
+        "GetPlayerUnitUI",
+        "sApplyCurrentSkillFlags",
         "SetCurrentSkill",
         "RestoreVelocityAndPathType",
         "UnitGetRoom",
         "DrlgRoomIsRoomInTown",
-        "PATH_SetTargetAndCalculate",
-        "UNITMODE_SetAnimMode",
-        "CLIENT_SetAnimModeAndMoveToCurrentPos"
+        "SetTargetAndCalc",
+        "SetAnimMode",
+        "sSetAnimModeAndMoveToCurrentPos"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -1743,7 +1743,7 @@
       ]
     },
     {
-      "name": "PLAYER_ProcessPlayerModeSimulation",
+      "name": "UnitProcessPlayerModeSimulation",
       "address": "00463390",
       "lines": [
         {
@@ -1753,40 +1753,40 @@
       ],
       "namespace": "D2Client::UNIT::Player",
       "calledFunctions": [
-        "PLAYER_ProcessPlayerModeSimulation",
-        "PATH_StepAndCreateTrailEffects",
-        "GetPlayerUnit_UI",
-        "CLIENT_UpdateUnitRoomPops",
+        "UnitProcessPlayerModeSimulation",
+        "StepAndCreateTrailEffects",
+        "GetPlayerUnitUI",
+        "sUpdateUnitRoomPops",
         "PlayUnitFootstepSound",
         "GetCurrentSkill",
         "GetFlags",
         "SetFlags",
-        "SKILLS_CltSetSkillFromCurrent",
+        "CltSetSkillFromCurrent",
         "IsAtEndOfFrameCycle",
         "AdvanceAnimFrame",
-        "GFX_LoadUnitModeCof",
+        "LoadUnitModeCof",
         "GetXPos",
         "GetYPos",
         "SnapPositionToTile",
         "RestoreVelocityAndPathType",
         "SwapLightMap",
         "FreeLightMap",
-        "PLAYER_ApplyCurrentSkillFlags",
+        "sApplyCurrentSkillFlags",
         "SetCurrentSkill",
         "UnitGetRoom",
         "DrlgRoomIsRoomInTown",
-        "UNITMODE_SetAnimMode",
-        "PATH_MoveUnitToPoint",
+        "SetAnimMode",
+        "MoveUnitToPoint",
         "IsActive",
-        "CUNIT_ClearDeadSetAttackable",
+        "ClearDeadSetAttackable",
         "NeedsRoomUpdate",
         "SetCurrentRoomInvalid",
-        "CLIENT_OnPlayerEnterRoom",
+        "sOnPlayerEnterRoom",
         "InterpolateDirection",
-        "CLIENT_CancelRunAndWalk",
+        "sCancelRunAndWalk",
         "StatesHasActiveFlagState",
-        "SKILL_ProcessActiveStateEffects",
-        "CLIENT_ResolvePlayerCollision"
+        "ProcessActiveStateEffects",
+        "sResolvePlayerCollision"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",

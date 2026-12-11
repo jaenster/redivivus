@@ -4,7 +4,7 @@
   "file": "Source/D2Client/Core/Lng.cpp",
   "functions": [
     {
-      "name": "LNG_FormatErrorMessageWithFallback",
+      "name": "FormatErrorMessageWithFallback",
       "address": "004512c0",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Client::Lng",
       "calledFunctions": [
-        "LNG_FormatErrorMessageWithFallback",
+        "FormatErrorMessageWithFallback",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -42,7 +42,7 @@
       ]
     },
     {
-      "name": "CLIENT_LoadLNG",
+      "name": "LoadLNG",
       "address": "00451330",
       "lines": [
         {
@@ -52,7 +52,7 @@
       ],
       "namespace": "D2Client::Lng",
       "calledFunctions": [
-        "CLIENT_LoadLNG",
+        "LoadLNG",
         "SRegSaveString",
         "SRegLoadString",
         "FAULT_ShowErrorMessageBox",

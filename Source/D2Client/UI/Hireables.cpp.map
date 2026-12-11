@@ -71,7 +71,7 @@
       "namespace": "D2Client::UI::Hireables",
       "calledFunctions": [
         "FreeHireablesList",
-        "DC6_FreeAndDelete",
+        "DC6FreeAndDelete",
         "FreeServerMemory"
       ],
       "usedTypes": [
@@ -342,13 +342,13 @@
       "namespace": "D2Client::UI::Hireables",
       "calledFunctions": [
         "DrawOverlayPetsAndPartyMembers",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "CheckIfUnitHasRosterPet",
         "CheckIfUnitHasPartiedRosters",
         "GetUIFlag",
         "SetUIFlag",
         "GetRosterPetGUID",
-        "UNITS_FindClientSideUnit",
+        "UnitGetFromId",
         "IsActive"
       ],
       "usedTypes": [
@@ -370,10 +370,10 @@
       "calledFunctions": [
         "InputHireableInteract",
         "SMsgBreakHandlerChain",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "GetRosterPetGUID",
-        "UNITS_FindClientSideUnit",
-        "SELECT_SetPetSeedTimestamp"
+        "UnitGetFromId",
+        "SetPetSeedTimestamp"
       ],
       "usedTypes": [
         "D2UIMouseMsgStrc",
@@ -400,7 +400,7 @@
       "namespace": "D2Client::UI::Hireables",
       "calledFunctions": [
         "GetPlayerCursorItem",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "INVENTORYGetHandItem"
       ],
       "usedTypes": [
@@ -420,14 +420,14 @@
       "namespace": "D2Client::UI::Hireables",
       "calledFunctions": [
         "CheckItemCanEquipToHireling",
-        "CLIENT_CheckExpansion",
-        "GetPlayerUnit_UI",
+        "CheckExpansion",
+        "GetPlayerUnitUI",
         "INVENTORYGetHandItem",
         "GetRosterPetGUID",
         "CheckItemFlag",
-        "UNITSND_PlaySoundForMercenary",
+        "PlaySoundForMercenary",
         "ITEMSIsA",
-        "UNITS_FindClientSideUnit",
+        "UnitGetFromId",
         "GetRosterClass",
         "IsTwoHanded",
         "CheckEquipRequirements"
@@ -458,9 +458,9 @@
       "namespace": "D2Client::UI::Hireables",
       "calledFunctions": [
         "InputHireableHireClick",
-        "CLIENT_CheckExpansion",
+        "CheckExpansion",
         "CheckItemCanEquipToHireling",
-        "NET_D2GS_CLIENT_Send_SHORT",
+        "D2GSSendShort",
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
@@ -489,9 +489,9 @@
       "namespace": "D2Client::UI::Hireables",
       "calledFunctions": [
         "HandleHirelingTooltipHoverTimer",
-        "CLIENT_CheckExpansion",
+        "CheckExpansion",
         "GetTickCount",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "INVENTORYGetHandItem",
         "GetRosterPetGUID",
         "CheckItemCanEquipToHireling"
@@ -523,7 +523,7 @@
       "namespace": "D2Client::UI::Hireables",
       "calledFunctions": [
         "ToggleHirelingIconsVisibility",
-        "CLIENT_GetD2GSGameType",
+        "GetD2GSGameType",
         "SetUIFlag"
       ],
       "usedTypes": [
@@ -543,11 +543,11 @@
       "namespace": "D2Client::UI::Hireables",
       "calledFunctions": [
         "InputHireableLongPress",
-        "CLIENT_CheckExpansion",
+        "CheckExpansion",
         "GetTickCount",
         "SMsgBreakHandlerChain",
         "GetUIFlag",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "GetRosterPetGUID",
         "SetUIFlag"
       ],
@@ -729,7 +729,7 @@
         "memset",
         "GetRosterIcon",
         "sDrawHealthBar",
-        "UNITS_FindClientSideUnit",
+        "UnitGetFromId",
         "sDrawHirelingNameFromUnit",
         "GetTickCount",
         "DrawImage"
@@ -915,10 +915,10 @@
       "namespace": "D2Client::UI::Hireables",
       "calledFunctions": [
         "DrawHireableIcons",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "DrawGetTypeOfBorder",
         "GetUIFlag",
-        "CLIENT_CheckExpansion",
+        "CheckExpansion",
         "GetRosterPetGUID",
         "SetUIFlag",
         "sDrawPartyMembersHirelingIcons",

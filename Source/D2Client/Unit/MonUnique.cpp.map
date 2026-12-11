@@ -49,7 +49,7 @@
       ]
     },
     {
-      "name": "Unreferenced_004ac760",
+      "name": "GetNameSeed",
       "address": "004ac760",
       "lines": [
         {
@@ -59,7 +59,7 @@
       ],
       "namespace": "D2Client::UNIT::MonUnique",
       "calledFunctions": [
-        "Unreferenced_004ac760"
+        "GetNameSeed"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -220,7 +220,7 @@
       ]
     },
     {
-      "name": "MONSTER_SetUniqueMonsterFlag0x100",
+      "name": "MonsterSetUniqueMonsterFlag0x100",
       "address": "004ac840",
       "lines": [
         {
@@ -230,7 +230,7 @@
       ],
       "namespace": "D2Client::UNIT::MonUnique",
       "calledFunctions": [
-        "MONSTER_SetUniqueMonsterFlag0x100"
+        "MonsterSetUniqueMonsterFlag0x100"
       ],
       "usedTypes": [
         "D2UnitDataUnion",
@@ -300,7 +300,7 @@
       ]
     },
     {
-      "name": "MONUNIQUE_ApplyModifierBishbosh",
+      "name": "ApplyModifierBishbosh",
       "address": "004acc70",
       "lines": [
         {
@@ -310,7 +310,7 @@
       ],
       "namespace": "D2Client::UNIT::MonUnique",
       "calledFunctions": [
-        "MONUNIQUE_ApplyModifierBishbosh",
+        "ApplyModifierBishbosh",
         "FreeLightMap",
         "AllocLightMap",
         "MonStatsGetMonStats2",
@@ -342,7 +342,7 @@
       ]
     },
     {
-      "name": "MONUNIQUE_Clt_ClearMonsterOverride",
+      "name": "MonUniqueCltClearMonsterOverride",
       "address": "004acd50",
       "lines": [
         {
@@ -352,7 +352,7 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "MONUNIQUE_Clt_ClearMonsterOverride"
+        "MonUniqueCltClearMonsterOverride"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -375,7 +375,7 @@
       ]
     },
     {
-      "name": "MONUNIQUE_ApplyModifierBloodRaven",
+      "name": "ApplyModifierBloodRaven",
       "address": "004acd70",
       "lines": [
         {
@@ -385,7 +385,7 @@
       ],
       "namespace": "D2Client::UNIT::MonUnique",
       "calledFunctions": [
-        "MONUNIQUE_ApplyModifierBloodRaven",
+        "ApplyModifierBloodRaven",
         "AddSkill",
         "GetSkillByEnum",
         "SetSkillMode"
@@ -447,7 +447,7 @@
       ]
     },
     {
-      "name": "MONUNIQUE_ApplyModifierEffects",
+      "name": "ApplyModifierEffects",
       "address": "004ad020",
       "lines": [
         {
@@ -457,7 +457,7 @@
       ],
       "namespace": "D2Client::UNIT::MonUnique",
       "calledFunctions": [
-        "MONUNIQUE_ApplyModifierEffects"
+        "ApplyModifierEffects"
       ],
       "usedTypes": [
         "D2UnitDataMonsterStrc",
@@ -488,7 +488,7 @@
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
         "CastAttack",
-        "SOUND_PlaySound"
+        "SoundPlaySound"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -526,7 +526,7 @@
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
         "CastAttack",
-        "SOUND_PlaySound"
+        "SoundPlaySound"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -549,7 +549,7 @@
       ]
     },
     {
-      "name": "MONUNIQUE_DispatchDeathEffect",
+      "name": "MonUniqueDispatchDeathEffect",
       "address": "004ad2f0",
       "lines": [
         {
@@ -559,20 +559,20 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "MONUNIQUE_DispatchDeathEffect",
-        "CLIENT_BossDeath_Izual",
-        "CLIENT_SpawnTowerMistEffect",
-        "CLIENT_BossDeath_Andariel",
-        "CLIENT_BossDeath_Duriel",
-        "CLIENT_BossDeath_Radament",
-        "CLIENT_BossDeath_Mephisto",
-        "CLIENT_StoreUnitGuidForQuestTracking",
-        "CLIENT_SpawnOverseerControlMissile",
-        "CLIENT_BossDeath_BloodRaven",
-        "CLIENT_BossDeath_SandMaggotQueen",
-        "CLIENT_SpawnOrbMistEffect",
-        "CLIENT_SpawnAncientDeathMissile",
-        "CLIENT_BossDeath_Baal"
+        "MonUniqueDispatchDeathEffect",
+        "BossDeathIzual",
+        "SpawnTowerMistEffect",
+        "BossDeathAndariel",
+        "BossDeathDuriel",
+        "BossDeathRadament",
+        "BossDeathMephisto",
+        "StoreUnitGuidForQuestTracking",
+        "SpawnOverseerControlMissile",
+        "BossDeathBloodRaven",
+        "BossDeathSandMaggotQueen",
+        "SpawnOrbMistEffect",
+        "SpawnAncientDeathMissile",
+        "BossDeathBaal"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -596,7 +596,7 @@
       ]
     },
     {
-      "name": "MONUNIQUE_SpawnDeathMissile",
+      "name": "SpawnDeathMissile",
       "address": "004ad510",
       "lines": [
         {
@@ -606,14 +606,14 @@
       ],
       "namespace": "D2Client::UNIT::MonUnique",
       "calledFunctions": [
-        "MONUNIQUE_SpawnDeathMissile",
+        "SpawnDeathMissile",
         "CalcVelocity",
         "StatsGetCurrentStat",
-        "SKILL_SpawnMissilesAtTarget",
+        "SpawnMissilesAtTarget",
         "GetShiftedFrameMetrics",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
-        "MakeMissileAtXY"
+        "CreateMissileAtXY"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -637,7 +637,7 @@
       ]
     },
     {
-      "name": "MONUNIQUE_DurielDeathAndSpawn",
+      "name": "DurielDeathAndSpawn",
       "address": "004ad5f0",
       "lines": [
         {
@@ -647,13 +647,13 @@
       ],
       "namespace": "D2Client::UNIT::MonUnique",
       "calledFunctions": [
-        "MONUNIQUE_DurielDeathAndSpawn",
+        "DurielDeathAndSpawn",
         "GetShiftedFrameMetrics",
-        "GFX_RemoveAllOverlays",
-        "GFX_AddOverlayToUnit",
+        "RemoveAllOverlays",
+        "AddOverlayToUnit",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
-        "CLIENT_SpawnMonstersAroundUnit"
+        "SpawnMonstersAroundUnit"
       ],
       "usedTypes": [
         "D2SeedStrc",
@@ -678,7 +678,7 @@
       ]
     },
     {
-      "name": "MONUNIQUE_SpawnDirectionalMissiles",
+      "name": "sSpawnDirectionalMissiles",
       "address": "004ad6e0",
       "lines": [
         {
@@ -688,11 +688,11 @@
       ],
       "namespace": "D2Client::UNIT::MonUnique",
       "calledFunctions": [
-        "MONUNIQUE_SpawnDirectionalMissiles",
+        "sSpawnDirectionalMissiles",
         "memset",
         "GetXPos",
         "GetYPos",
-        "MakeMissile"
+        "CreateMissile"
       ],
       "usedTypes": [
         "D2SkillArgStrc",
@@ -718,7 +718,7 @@
       ]
     },
     {
-      "name": "MONUNIQUE_ApplyModifierGriswold",
+      "name": "ApplyModifierGriswold",
       "address": "004ad890",
       "lines": [
         {
@@ -728,10 +728,10 @@
       ],
       "namespace": "D2Client::UNIT::MonUnique",
       "calledFunctions": [
-        "MONUNIQUE_ApplyModifierGriswold",
+        "ApplyModifierGriswold",
         "GetShiftedFrameMetrics",
         "StatsGetCurrentStat",
-        "MONUNIQUE_SpawnDirectionalMissiles"
+        "sSpawnDirectionalMissiles"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -754,7 +754,7 @@
       ]
     },
     {
-      "name": "MONUNIQUE_ApplyModifierTheSmith",
+      "name": "ApplyModifierTheSmith",
       "address": "004ad8e0",
       "lines": [
         {
@@ -764,9 +764,9 @@
       ],
       "namespace": "D2Client::UNIT::MonUnique",
       "calledFunctions": [
-        "MONUNIQUE_ApplyModifierTheSmith",
+        "ApplyModifierTheSmith",
         "StatsGetCurrentStat",
-        "MONUNIQUE_SpawnDirectionalMissiles"
+        "sSpawnDirectionalMissiles"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -789,7 +789,7 @@
       ]
     },
     {
-      "name": "MONUNIQUE_SpawnBugLightning",
+      "name": "SpawnBugLightning",
       "address": "004ad920",
       "lines": [
         {
@@ -799,10 +799,10 @@
       ],
       "namespace": "D2Client::UNIT::MonUnique",
       "calledFunctions": [
-        "MONUNIQUE_SpawnBugLightning",
+        "SpawnBugLightning",
         "GetShiftedFrameMetrics",
         "StatsGetCurrentStat",
-        "MONUNIQUE_SpawnDirectionalMissiles"
+        "sSpawnDirectionalMissiles"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -825,7 +825,7 @@
       ]
     },
     {
-      "name": "MONUNIQUE_ApplyModifierNihlathak",
+      "name": "ApplyModifierNihlathak",
       "address": "004ad970",
       "lines": [
         {
@@ -835,8 +835,8 @@
       ],
       "namespace": "D2Client::UNIT::MonUnique",
       "calledFunctions": [
-        "MONUNIQUE_ApplyModifierNihlathak",
-        "MISSILE_GetOwnerUnit",
+        "ApplyModifierNihlathak",
+        "MissileGetOwnerUnit",
         "CheckMonTypeForMonster",
         "GetConfirmedTargetUnit",
         "GetXSP1",
@@ -847,7 +847,7 @@
         "InitSeedParam666",
         "GetLevel",
         "GetSkillId",
-        "MakeMissileAtXY"
+        "CreateMissileAtXY"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -876,7 +876,7 @@
       ]
     },
     {
-      "name": "MONUNIQUE_SpawnExplodingArrowDeath",
+      "name": "SpawnExplodingArrowDeath",
       "address": "004adb20",
       "lines": [
         {
@@ -886,11 +886,11 @@
       ],
       "namespace": "D2Client::UNIT::MonUnique",
       "calledFunctions": [
-        "MONUNIQUE_SpawnExplodingArrowDeath",
+        "SpawnExplodingArrowDeath",
         "GetShiftedFrameMetrics",
         "GetYPos",
         "GetXPos",
-        "MakeMissileAtXY"
+        "CreateMissileAtXY"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -915,7 +915,7 @@
       ]
     },
     {
-      "name": "MONUNIQUE_SpawnSuicideExplosion",
+      "name": "SpawnSuicideExplosion",
       "address": "004adbc0",
       "lines": [
         {
@@ -925,12 +925,12 @@
       ],
       "namespace": "D2Client::UNIT::MonUnique",
       "calledFunctions": [
-        "MONUNIQUE_SpawnSuicideExplosion",
+        "SpawnSuicideExplosion",
         "GetDificulity",
         "GetShiftedFrameMetrics",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
-        "MakeMissileAtXY",
+        "CreateMissileAtXY",
         "GetYPos",
         "GetXPos"
       ],
@@ -960,7 +960,7 @@
       ]
     },
     {
-      "name": "MONUNIQUE_PregnantCorpseBurst",
+      "name": "PregnantCorpseBurst",
       "address": "004adce0",
       "lines": [
         {
@@ -970,11 +970,11 @@
       ],
       "namespace": "D2Client::UNIT::MonUnique",
       "calledFunctions": [
-        "MONUNIQUE_PregnantCorpseBurst",
+        "PregnantCorpseBurst",
         "GetXPos",
         "GetYPos",
         "CastAttack",
-        "SOUND_PlaySound"
+        "SoundPlaySound"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -989,7 +989,7 @@
       ]
     },
     {
-      "name": "MONUNIQUE_DispatchModifierByIndex",
+      "name": "MonUniqueDispatchModifierByIndex",
       "address": "004add90",
       "lines": [
         {
@@ -999,7 +999,7 @@
       ],
       "namespace": "D2Client::UNIT::Monster",
       "calledFunctions": [
-        "MONUNIQUE_DispatchModifierByIndex"
+        "MonUniqueDispatchModifierByIndex"
       ],
       "usedTypes": [
         "D2UnitDataMonsterStrc",
@@ -1025,7 +1025,7 @@
       ]
     },
     {
-      "name": "MONUNIQUE_DispatchModIdle",
+      "name": "MonUniqueDispatchModIdle",
       "address": "004ade40",
       "lines": [
         {
@@ -1035,8 +1035,8 @@
       ],
       "namespace": "D2Client::UNIT::Monster",
       "calledFunctions": [
-        "MONUNIQUE_DispatchModIdle",
-        "MONUNIQUE_DispatchModifierByIndex"
+        "MonUniqueDispatchModIdle",
+        "MonUniqueDispatchModifierByIndex"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -1050,7 +1050,7 @@
       ]
     },
     {
-      "name": "MONUNIQUE_DispatchModWalk",
+      "name": "MonUniqueDispatchModWalk",
       "address": "004ade50",
       "lines": [
         {
@@ -1060,8 +1060,8 @@
       ],
       "namespace": "D2Client::UNIT::Monster",
       "calledFunctions": [
-        "MONUNIQUE_DispatchModWalk",
-        "MONUNIQUE_DispatchModifierByIndex"
+        "MonUniqueDispatchModWalk",
+        "MonUniqueDispatchModifierByIndex"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -1075,7 +1075,7 @@
       ]
     },
     {
-      "name": "MONUNIQUE_DispatchModGetHit",
+      "name": "MonUniqueDispatchModGetHit",
       "address": "004ade60",
       "lines": [
         {
@@ -1085,8 +1085,8 @@
       ],
       "namespace": "D2Client::UNIT::Monster",
       "calledFunctions": [
-        "MONUNIQUE_DispatchModGetHit",
-        "MONUNIQUE_DispatchModifierByIndex"
+        "MonUniqueDispatchModGetHit",
+        "MonUniqueDispatchModifierByIndex"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -1100,7 +1100,7 @@
       ]
     },
     {
-      "name": "MONUNIQUE_DispatchModDeath",
+      "name": "MonUniqueDispatchModDeath",
       "address": "004ade70",
       "lines": [
         {
@@ -1110,8 +1110,8 @@
       ],
       "namespace": "D2Client::UNIT::Monster",
       "calledFunctions": [
-        "MONUNIQUE_DispatchModDeath",
-        "MONUNIQUE_DispatchModifierByIndex"
+        "MonUniqueDispatchModDeath",
+        "MonUniqueDispatchModifierByIndex"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -1125,7 +1125,7 @@
       ]
     },
     {
-      "name": "MONUNIQUE_DispatchModAttack",
+      "name": "MonUniqueDispatchModAttack",
       "address": "004ade80",
       "lines": [
         {
@@ -1135,8 +1135,8 @@
       ],
       "namespace": "D2Client::UNIT::Monster",
       "calledFunctions": [
-        "MONUNIQUE_DispatchModAttack",
-        "MONUNIQUE_DispatchModifierByIndex"
+        "MonUniqueDispatchModAttack",
+        "MonUniqueDispatchModifierByIndex"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -1154,7 +1154,7 @@
       ]
     },
     {
-      "name": "MONSTER_BuildUniqueName",
+      "name": "BuildUniqueName",
       "address": "004adea0",
       "lines": [
         {
@@ -1164,7 +1164,7 @@
       ],
       "namespace": "D2Client::UNIT::Monster",
       "calledFunctions": [
-        "MONSTER_BuildUniqueName",
+        "BuildUniqueName",
         "IsMonsterMinion",
         "GetLocaleString",
         "strcpy",
@@ -1202,7 +1202,7 @@
       ]
     },
     {
-      "name": "SetNameSeed_Unref_005a0160",
+      "name": "SetNameSeed2",
       "address": "005a0160",
       "lines": [
         {
@@ -1212,7 +1212,7 @@
       ],
       "namespace": "D2Client::UNIT::MonUnique",
       "calledFunctions": [
-        "SetNameSeed_Unref_005a0160"
+        "SetNameSeed2"
       ],
       "usedTypes": [
         "D2UnitStrc",

@@ -19,7 +19,7 @@ namespace D2Client { namespace ComCallback {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
-void __fastcall COMCALLBACK_UpdateUserFlags(uint8_t * pbHexChar, int byKeyByte, uint32_t * pdwShiftReg);
+void __fastcall UpdateUserFlags(uint8_t * pbHexChar, int byKeyByte, uint32_t * pdwShiftReg);
 #endif // D2_MODULE_D2Client
 
 }} // namespace D2Client::ComCallback

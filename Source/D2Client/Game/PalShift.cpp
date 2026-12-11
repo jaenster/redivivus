@@ -45,7 +45,7 @@ D2GamePalShiftGreenBloodStrc * PalShift_GreenBlood = 0; D2_GLOBAL_GUARD(PalShift
 namespace D2Client::GAME::PalShift {
 
 // @sourcefile .\GAME\PalShift.cpp
-void __stdcall AllocPalShift_GreenBlood() {
+void __stdcall AllocPalShiftGreenBlood() {
     BOOL _bFileExists;
     bool bFileExists;
     D2MPQFileStrc* pFileHandle;
@@ -117,7 +117,7 @@ void __stdcall FreeGamePalShift() {
     PalShift_GreenBlood = 0;
 }
 
-D2PalShiftEntryStrc * __fastcall PALSHIFT_FindPalShiftByToken(int32_t nToken) {
+D2PalShiftEntryStrc * __fastcall FindPalShiftByToken(int32_t nToken) {
     D2PalShiftEntryStrc* pEntry;
     D2PalShiftEntryStrc* pDVar1 = gpPalShiftEntryListHead;
     while (true) {
@@ -135,7 +135,7 @@ D2PalShiftEntryStrc * __fastcall PALSHIFT_FindPalShiftByToken(int32_t nToken) {
 }
 
 // Remaps the blood-color entries in a monster's palette table to green if the monster uses local blood (MonStats2.byLocalBlood == 2). Copies the base 512-byte palette block to an offset within pPaletteData, then applies the PalShift_GreenBlood lookup table across 8 rows of 256 entries, replacing non-zero mapped indices. No-ops for monsters outside the valid MonStats/MonStatsEx range or without local blood.
-static void PALSHIFT_ApplyGreenBloodPalette(int32_t nMonsterId, uint8_t * pPaletteData) {
+static void sApplyGreenBloodPalette(int32_t nMonsterId, uint8_t * pPaletteData) {
     D2MonStats2Txt* pMonStats2Txt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2Inline(nMonsterId);
     if (!pMonStats2Txt || pMonStats2Txt->byLocalBlood != 2) {
       return;
@@ -163,7 +163,7 @@ D2_VC8_OPTIMIZE("", off)
 // Loads a monster's palshift.dat color-remapping table on demand. Looks up MonStats for nMonsterId, returns early if missing or if a palshift entry already exists. Builds the path Data\\Global\\Monsters\\<2-char monster code>\\Cof\\palshift.dat, opens it if present, allocates a 0x1008-byte client-memory entry, reads the file into it, applies the green-blood palette transform, links it into the global palshift list, and registers it in gpMonsterPalShiftList by monster index. Side effects: client-memory alloc, MPQ file read, mutates global palshift list/array.
 // @sourcefile .\GAME\PalShift.cpp
 // 1.14d mac: 00073f83
-void __fastcall PALSHIFT_LoadMonsterPalShift(int32_t nMonsterId) {
+void __fastcall LoadMonsterPalShift(int32_t nMonsterId) {
     D2PalShiftEntryStrc* pPalShiftEntry;
     D2MPQFileStrc* pFileHandle;
     {
@@ -176,7 +176,7 @@ void __fastcall PALSHIFT_LoadMonsterPalShift(int32_t nMonsterId) {
     if (!pMonStatsTxt) {
       return;
     }
-    if (PALSHIFT_FindPalShiftByToken(nMonsterId)) {
+    if (FindPalShiftByToken(nMonsterId)) {
       return;
     }
     szMonsterCode[0] = pMonStatsTxt->Code[0] != ' ' ? pMonStatsTxt->Code[0] : 0;
@@ -194,7 +194,7 @@ void __fastcall PALSHIFT_LoadMonsterPalShift(int32_t nMonsterId) {
     memset(pPalShiftEntry, 0, sizeof(*pPalShiftEntry));
     D2Hell::D2FILE_ReadFile(nullptr, pFileHandle, pPalShiftEntry->aPalShifts, 0x800);
     D2Hell::D2FILE_CloseFile(nullptr, pFileHandle);
-    PALSHIFT_ApplyGreenBloodPalette(nMonsterId, (uint8_t*)pPalShiftEntry);
+    sApplyGreenBloodPalette(nMonsterId, (uint8_t*)pPalShiftEntry);
     pPalShiftEntry->nMonsterId = nMonsterId;
     pPalShiftEntry->pNext = gpPalShiftEntryListHead;
     gpPalShiftEntryListHead = pPalShiftEntry;
@@ -209,7 +209,7 @@ void __fastcall PALSHIFT_LoadMonsterPalShift(int32_t nMonsterId) {
 D2_VC8_OPTIMIZE_END
 
 // @sourcefile .\GAME\PalShift.cpp
-void __stdcall PALSHIFT_InitPalShiftTable() {
+void __stdcall InitPalShiftTable() {
     int i;
     while (gpPalShiftEntryListHead) {
       D2PalShiftEntryStrc* pDVar1;
@@ -230,15 +230,15 @@ void __stdcall PALSHIFT_InitPalShiftTable() {
       pPalShiftList[i].nMonsterId = i;
     }
 
-    PALSHIFT_LoadMonsterPalShift(0x16b);
-    PALSHIFT_LoadMonsterPalShift(0x16c);
-    PALSHIFT_LoadMonsterPalShift(0x1a4);
-    PALSHIFT_LoadMonsterPalShift(0x1a5);
+    LoadMonsterPalShift(0x16b);
+    LoadMonsterPalShift(0x16c);
+    LoadMonsterPalShift(0x1a4);
+    LoadMonsterPalShift(0x1a5);
 }
 
 // Returns a pointer into the monster's palette-shift transform table for the given unit's current pal-shift index. Returns null for non-monster units or those without a palette-shift entry. For random transforms (index 8-37) uses PalShift_RandTransform; for blood-palette indices (2-7) returns the green-blood sub-table offset if blood is enabled and the monster uses local blood; otherwise returns the base palette-shift offset. Halts if the random index is out of the 30-entry range.
 // 1.14d mac: 0007428f
-D2GamePalShiftRandTransformStrc * * __fastcall PALSHIFT_GetMonsterTransform(D2UnitStrc * pUnit) {
+D2GamePalShiftRandTransformStrc * * __fastcall GetMonsterTransform(D2UnitStrc * pUnit) {
     if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) == UNIT_MONSTER) {
       D2PalShiftEntryStrc* pPalShiftEntry = gpMonsterPalShiftList[UnitGetClass(pUnit)].pPalShift;
       if (!pPalShiftEntry) {
@@ -275,7 +275,7 @@ D2GamePalShiftRandTransformStrc * * __fastcall PALSHIFT_GetMonsterTransform(D2Un
           break;
       }
 
-      if (Game::GAMEDATA_GetBloodFlag()) {
+      if (Game::GetBloodFlag()) {
         D2MonStats2Txt* pMonStats2 = D2Common::DATATBLS::MonsterTbls::MonStatsGetMonStats2(UnitGetClass(pUnit));
         if (pMonStats2 && pMonStats2->byLocalBlood == 2) {
           return (D2GamePalShiftRandTransformStrc**)&pPalShiftEntry->aPalShifts[nPalShiftIndex * 0x100 + 0x800];
@@ -291,7 +291,7 @@ D2GamePalShiftRandTransformStrc * * __fastcall PALSHIFT_GetMonsterTransform(D2Un
 using ::D2Common::Units::GetClassIdInline;
 
 // 1.14d mac: 000743c6
-int32_t __fastcall PALSHIFT_GenerateShiftDuration(D2UnitStrc * pUnitSeedBase, uint16_t nSeedInput) {
+int32_t __fastcall GenerateShiftDuration(D2UnitStrc * pUnitSeedBase, uint16_t nSeedInput) {
     if (!pUnitSeedBase) {
       return 9;
     }
@@ -303,7 +303,7 @@ int32_t __fastcall PALSHIFT_GenerateShiftDuration(D2UnitStrc * pUnitSeedBase, ui
 }
 
 // 1.14d mac: 00074425
-D2GamePalShiftGreenBloodStrc * __stdcall PALSHIFT_GetGreenBloodTable() {
+D2GamePalShiftGreenBloodStrc * __stdcall GetGreenBloodTable() {
     return PalShift_GreenBlood;
 }
 

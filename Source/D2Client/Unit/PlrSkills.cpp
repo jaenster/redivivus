@@ -33,7 +33,7 @@
 
 namespace D2Client::UNIT::PlrSkills {
 
-static BOOL STATES_IsUnitTransformable(D2UnitStrc * pUnit) {
+static BOOL sStatesIsUnitTransformable(D2UnitStrc * pUnit) {
     eD2UnitType eUnitType = UNIT_COUNT;
     if (pUnit) {
       eUnitType = UnitGetType(pUnit);
@@ -51,7 +51,7 @@ static BOOL STATES_IsUnitTransformable(D2UnitStrc * pUnit) {
 
 // @sourcefile .\UNIT\PlrSkills.cpp
 // 1.14d mac: 0012480a
-void __fastcall PLRSKILLS_CheckSkillWhipAndLeap(D2UnitStrc * pUnit, uint32_t nGamma) {
+void __fastcall CheckSkillWhipAndLeap(D2UnitStrc * pUnit, uint32_t nGamma) {
     BOOL _bIsTransformable;
     bool bIsTransformable;
     D2SkillStrc* pSkill = D2Common::Units::GetCurrentSkill(pUnit);
@@ -59,7 +59,7 @@ void __fastcall PLRSKILLS_CheckSkillWhipAndLeap(D2UnitStrc * pUnit, uint32_t nGa
       return;
     }
 
-    _bIsTransformable = STATES_IsUnitTransformable(pUnit);
+    _bIsTransformable = sStatesIsUnitTransformable(pUnit);
     if (!_bIsTransformable) {
       return;
     }
@@ -73,27 +73,27 @@ void __fastcall PLRSKILLS_CheckSkillWhipAndLeap(D2UnitStrc * pUnit, uint32_t nGa
     int32_t sSrvDoFunc = pSkillsTxt->srvdofunc;
     if (sSrvDoFunc != 0x43) {
       if (sSrvDoFunc == 0x4c) {
-        SKILLS::SkillsBar::SKILL_DrawUnitAtRotatedAngle(pUnit, nGamma, 1);
+        SKILLS::SkillsBar::DrawUnitAtRotatedAngle(pUnit, nGamma, 1);
         return;
       }
     } else {
       uint32_t nSkillFlags;
       nSkillFlags = D2Common::Skills::GetFlags(pSkill);
       if (nSkillFlags & 1) {
-        SKILLS::SkillsPal::SKILL_DrawChargeTrail(pUnit, nGamma, 1);
+        SKILLS::SkillsPal::DrawChargeTrail(pUnit, nGamma, 1);
       }
     }
 }
 
 // JMP thunk
 // 1.14d mac: 001248ee
-void __fastcall PLRSKILLS_DrawChargeTrailIfPrimary(D2UnitStrc * pUnit, uint32_t nGamma) {
-    ::D2Client::UNIT::PlrSkills::PLRSKILLS_CheckSkillWhipAndLeap(pUnit, nGamma);
+void __fastcall DrawChargeTrailIfPrimary(D2UnitStrc * pUnit, uint32_t nGamma) {
+    ::D2Client::UNIT::PlrSkills::CheckSkillWhipAndLeap(pUnit, nGamma);
 }
 
 // @sourcefile .\UNIT\PlrSkills.cpp
 // 1.14d mac: 001248f7
-void __fastcall PLRSKILLS_DrawSkillTrail_Secondary(D2UnitStrc * pUnit, uint32_t nGamma) {
+void __fastcall DrawSkillTrailSecondary(D2UnitStrc * pUnit, uint32_t nGamma) {
     BOOL _bIsTransformable;
     bool bIsTransformable;
     D2SkillStrc* pSkill = D2Common::Units::GetCurrentSkill(pUnit);
@@ -101,7 +101,7 @@ void __fastcall PLRSKILLS_DrawSkillTrail_Secondary(D2UnitStrc * pUnit, uint32_t 
       return;
     }
 
-    _bIsTransformable = STATES_IsUnitTransformable(pUnit);
+    _bIsTransformable = sStatesIsUnitTransformable(pUnit);
     if (!_bIsTransformable) {
       return;
     }
@@ -115,26 +115,26 @@ void __fastcall PLRSKILLS_DrawSkillTrail_Secondary(D2UnitStrc * pUnit, uint32_t 
     int32_t sSrvDoFunc = pSkillsTxt->srvdofunc;
     if (sSrvDoFunc != 0x43) {
       if (sSrvDoFunc == 0x4c) {
-        SKILLS::SkillsBar::SKILL_DrawUnitAtRotatedAngle(pUnit, nGamma, 0);
+        SKILLS::SkillsBar::DrawUnitAtRotatedAngle(pUnit, nGamma, 0);
         return;
       }
     } else {
       uint32_t nSkillFlags;
       nSkillFlags = D2Common::Skills::GetFlags(pSkill);
       if (nSkillFlags & 1) {
-        SKILLS::SkillsPal::SKILL_DrawChargeTrail(pUnit, nGamma, 0);
+        SKILLS::SkillsPal::DrawChargeTrail(pUnit, nGamma, 0);
       }
     }
 }
 
 // JMP thunk
 // 1.14d mac: 001249db
-void __fastcall PLRSKILLS_DrawChargeTrailIfSecondary(D2UnitStrc * pUnit, uint32_t nGamma) {
-    ::D2Client::UNIT::PlrSkills::PLRSKILLS_DrawSkillTrail_Secondary(pUnit, nGamma);
+void __fastcall DrawChargeTrailIfSecondary(D2UnitStrc * pUnit, uint32_t nGamma) {
+    ::D2Client::UNIT::PlrSkills::DrawSkillTrailSecondary(pUnit, nGamma);
 }
 
 // 1.14d mac: 00124de9
-static void __stdcall STATES_RemoveOverlayById(D2UnitStrc * pUnit, int32_t nOverlayId) {
+static void __stdcall sStatesRemoveOverlayById(D2UnitStrc * pUnit, int32_t nOverlayId) {
     int i;
     if (nOverlayId == -1) {
       return;
@@ -142,12 +142,12 @@ static void __stdcall STATES_RemoveOverlayById(D2UnitStrc * pUnit, int32_t nOver
 
     int32_t nOverlayCount = D2Common::DATATBLS::OverlayTbls::Get1ofN(nOverlayId);
     for (i = 0; i < nOverlayCount; i++) {
-      Engine::Gfx::GFX_RemoveOverlayById(pUnit, 0, i + nOverlayId);
+      Engine::Gfx::RemoveOverlayById(pUnit, 0, i + nOverlayId);
     }
 }
 
 // 1.14d mac: 00125f1b
-void __fastcall PLRSKILLS_StateSetFn01_ProgressiveCharge(D2UnitStrc * pUnit, eD2States eState) {
+void __fastcall SetFuncProgressiveCharge(D2UnitStrc * pUnit, eD2States eState) {
     D2StatesTxt* pDVar1 = (int)eState >= 0 && (int)eState < D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtStates + eState : nullptr;
     if (!(pDVar1 && pDVar1->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[4] && pDVar1->pgsvoverlay > 0 && (int)pDVar1->pgsvoverlay < D2Common::ITEMS::Items::sgptDataTable->nTxtOverlaySize && pDVar1->stat >= 0 && (int)pDVar1->stat <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize)) {
       return;
@@ -155,7 +155,7 @@ void __fastcall PLRSKILLS_StateSetFn01_ProgressiveCharge(D2UnitStrc * pUnit, eD2
 
     int i = 0;
     do {
-      Engine::Gfx::GFX_RemoveOverlayById(pUnit, 0, pDVar1->pgsvoverlay + i);
+      Engine::Gfx::RemoveOverlayById(pUnit, 0, pDVar1->pgsvoverlay + i);
       i++;
     } while (i < 3);
 
@@ -164,11 +164,11 @@ void __fastcall PLRSKILLS_StateSetFn01_ProgressiveCharge(D2UnitStrc * pUnit, eD2
       return;
     }
 
-    Engine::Gfx::GFX_AddOverlayToUnit(pUnit, pDVar1->pgsvoverlay - 1 + nStatValue, 3, 0, 0, 0, 0, 0);
+    Engine::Gfx::AddOverlayToUnit(pUnit, pDVar1->pgsvoverlay - 1 + nStatValue, 3, 0, 0, 0, 0, 0);
 }
 
 // 1.14d mac: 0012614d
-void __fastcall PLRSKILLS_StateRemFn01_ProgressiveCharge(D2UnitStrc * pUnit, eD2States eState) {
+void __fastcall RemFuncProgressiveCharge(D2UnitStrc * pUnit, eD2States eState) {
     D2StatesTxt* pDVar1 = (int)eState >= 0 && (int)eState < D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtStates + eState : nullptr;
     if (!(pDVar1 && pDVar1->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[4] && pDVar1->pgsvoverlay > 0 && (int)pDVar1->pgsvoverlay < D2Common::ITEMS::Items::sgptDataTable->nTxtOverlaySize && pDVar1->stat >= 0 && (int)pDVar1->stat <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize)) {
       return;
@@ -176,13 +176,13 @@ void __fastcall PLRSKILLS_StateRemFn01_ProgressiveCharge(D2UnitStrc * pUnit, eD2
 
     int nOverlayIdx = 0;
     do {
-      Engine::Gfx::GFX_RemoveOverlayById(pUnit, 0, pDVar1->pgsvoverlay + nOverlayIdx);
+      Engine::Gfx::RemoveOverlayById(pUnit, 0, pDVar1->pgsvoverlay + nOverlayIdx);
       nOverlayIdx++;
     } while (nOverlayIdx < 3);
 }
 
 // 1.14d mac: 0012603f
-void __fastcall PLRSKILLS_StateSetFn02_CloakOfShadows(D2UnitStrc * pUnit, eD2States eState) {
+void __fastcall SetFuncCloakOfShadows(D2UnitStrc * pUnit, eD2States eState) {
     D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return;
@@ -207,9 +207,9 @@ void __fastcall PLRSKILLS_StateSetFn02_CloakOfShadows(D2UnitStrc * pUnit, eD2Sta
 
 // @sourcefile .\UNIT\PlrSkills.cpp
 // 1.14d mac: 001249e4
-void __fastcall PLRSKILLS_StateSetFn03_Blaze(D2UnitStrc * pUnit, eD2States eState) {
+void __fastcall SetFuncBlaze(D2UnitStrc * pUnit, eD2States eState) {
     int nCurSkillLvl;
-    D2UnitStrc* pPlayerUnit_lcl = Player::GetPlayerUnit_UI();
+    D2UnitStrc* pPlayerUnit_lcl = Player::GetPlayerUnitUI();
     if (pUnit == pPlayerUnit_lcl) {
       return;
     }
@@ -242,7 +242,7 @@ void __fastcall PLRSKILLS_StateSetFn03_Blaze(D2UnitStrc * pUnit, eD2States eStat
 }
 
 // 1.14d mac: 00124b43
-void __fastcall PLRSKILLS_StateSetFn04_SourceUnit(D2UnitStrc * pUnit, eD2States eState) {
+void __fastcall SetFuncSourceUnit(D2UnitStrc * pUnit, eD2States eState) {
     D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, eState);
     if (!pStatList) {
       return;
@@ -258,12 +258,12 @@ void __fastcall PLRSKILLS_StateSetFn04_SourceUnit(D2UnitStrc * pUnit, eD2States 
 }
 
 // 1.14d mac: 00124bb3
-void __fastcall PLRSKILLS_StateRemFn02_SourceUnit(D2UnitStrc * pUnit, eD2States eState) {
+void __fastcall RemFuncSourceUnit(D2UnitStrc * pUnit, eD2States eState) {
     D2Common::Units::StoreOwner(pUnit, nullptr);
 }
 
 // 1.14d mac: 00124bd1
-void __fastcall PLRSKILLS_StateSetFn05_ChangeClass(D2UnitStrc * pUnit, eD2States eState) {
+void __fastcall SetFuncChangeClass(D2UnitStrc * pUnit, eD2States eState) {
     if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) != UNIT_MONSTER) {
       return;
     }
@@ -275,11 +275,11 @@ void __fastcall PLRSKILLS_StateSetFn05_ChangeClass(D2UnitStrc * pUnit, eD2States
 
     int nMonClassId = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_shortparam1, 0);
     eD2PlayerAnimMode ePrevAnimMode = pUnit->eAnimMode.ePlayerMode;
-    Monster::MONSTER_TransformToClassId(pUnit, nMonClassId);
+    Monster::TransformToClassId(pUnit, nMonClassId);
     if (ePrevAnimMode == eD2PlayerAnimMode_ns::Attack2) {
-      UnitMode::UNITMODE_SetAnimMode(pUnit, eD2PlayerAnimMode_ns::Attack2);
+      UnitMode::SetAnimMode(pUnit, eD2PlayerAnimMode_ns::Attack2);
     } else {
-      UnitMode::UNITMODE_SetAnimMode(pUnit, eD2PlayerAnimMode_ns::Neutral);
+      UnitMode::SetAnimMode(pUnit, eD2PlayerAnimMode_ns::Neutral);
     }
     if (nMonClassId == 0x21f) {
       D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
@@ -287,7 +287,7 @@ void __fastcall PLRSKILLS_StateSetFn05_ChangeClass(D2UnitStrc * pUnit, eD2States
     }
 }
 
-static int32_t __stdcall STATES_CalcDamageSeverityTier(int32_t nMax, int32_t nValue) {
+static int32_t __stdcall sStatesCalcDamageSeverityTier(int32_t nMax, int32_t nValue) {
     const int32_t nOneThird = nMax / 3;
     const int32_t nTwoThirds = nOneThird * 2; // steer-ok: the two tier boundaries are named side by side; VC8 computes both before the first compare
     int32_t nTier = 3;
@@ -301,9 +301,9 @@ static int32_t __stdcall STATES_CalcDamageSeverityTier(int32_t nMax, int32_t nVa
     return nTier;
 }
 
-// State removal callback (index 03) invoked when a buff/state expires on a unit. Reads the castoverlay and all four overlay IDs from the D2StatesTxt entry for eState, then calls STATES_RemoveOverlayById three times each for castoverlay, overlay[0], overlay[1] (triple removal, likely for multi-layer overlays), and once each for overlay[2] and overlay[3]. Skips any overlay with a negative (invalid) ID.
+// State removal callback (index 03) invoked when a buff/state expires on a unit. Reads the castoverlay and all four overlay IDs from the D2StatesTxt entry for eState, then calls sStatesRemoveOverlayById three times each for castoverlay, overlay[0], overlay[1] (triple removal, likely for multi-layer overlays), and once each for overlay[2] and overlay[3]. Skips any overlay with a negative (invalid) ID.
 // 1.14d mac: 00124cce
-void __fastcall PLRSKILLS_StateRemFn03_BoneArmor(D2UnitStrc * pUnit, eD2States eState) {
+void __fastcall RemFuncBoneArmor(D2UnitStrc * pUnit, eD2States eState) {
     int32_t nCastOverlay;
     int nOverlay2;
     int nOverlay3;
@@ -339,33 +339,33 @@ void __fastcall PLRSKILLS_StateRemFn03_BoneArmor(D2UnitStrc * pUnit, eD2States e
       nOverlay3 = -1;
     }
     if (nCastOverlay != -1) {
-      STATES_RemoveOverlayById(pUnit, nCastOverlay);
-      STATES_RemoveOverlayById(pUnit, nCastOverlay);
-      STATES_RemoveOverlayById(pUnit, nCastOverlay);
+      sStatesRemoveOverlayById(pUnit, nCastOverlay);
+      sStatesRemoveOverlayById(pUnit, nCastOverlay);
+      sStatesRemoveOverlayById(pUnit, nCastOverlay);
     }
     if (nOverlay1 != -1) {
-      STATES_RemoveOverlayById(pUnit, nOverlay1);
-      STATES_RemoveOverlayById(pUnit, nOverlay1);
-      STATES_RemoveOverlayById(pUnit, nOverlay1);
+      sStatesRemoveOverlayById(pUnit, nOverlay1);
+      sStatesRemoveOverlayById(pUnit, nOverlay1);
+      sStatesRemoveOverlayById(pUnit, nOverlay1);
     }
     if (nOverlay2 != -1) {
-      STATES_RemoveOverlayById(pUnit, nOverlay2);
-      STATES_RemoveOverlayById(pUnit, nOverlay2);
-      STATES_RemoveOverlayById(pUnit, nOverlay2);
+      sStatesRemoveOverlayById(pUnit, nOverlay2);
+      sStatesRemoveOverlayById(pUnit, nOverlay2);
+      sStatesRemoveOverlayById(pUnit, nOverlay2);
     }
     if (nOverlay4 != -1) {
-      STATES_RemoveOverlayById(pUnit, nOverlay4);
+      sStatesRemoveOverlayById(pUnit, nOverlay4);
     }
     if (nOverlay3 == -1) {
       return;
     }
 
-    STATES_RemoveOverlayById(pUnit, nOverlay3);
+    sStatesRemoveOverlayById(pUnit, nOverlay3);
 }
 
-// Bone Armor state update callback. Computes a 3-tier armor tier from current vs. max bone armor values (UNITSTAT_bonearmor/bonearmormax), stores the new tier in shortparam1, then adds or removes tier-keyed overlays via GFX_AddOverlayToUnit / STATES_RemoveOverlayById. Called each tick while Bone Armor state is active.
+// Bone Armor state update callback. Computes a 3-tier armor tier from current vs. max bone armor values (UNITSTAT_bonearmor/bonearmormax), stores the new tier in shortparam1, then adds or removes tier-keyed overlays via AddOverlayToUnit / sStatesRemoveOverlayById. Called each tick while Bone Armor state is active.
 // 1.14d mac: 00124e29
-void __fastcall PLRSKILLS_StateSetFn06_BoneArmor(D2UnitStrc * pUnit, eD2States eState) {
+void __fastcall SetFuncBoneArmor(D2UnitStrc * pUnit, eD2States eState) {
     D2StatesTxt* pStatesTxt = (int)eState >= 0 && (int)eState < D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtStates + eState : nullptr;
     if (!pStatesTxt) {
       return;
@@ -385,7 +385,7 @@ void __fastcall PLRSKILLS_StateSetFn06_BoneArmor(D2UnitStrc * pUnit, eD2States e
     int nOverlay4 = pStatesTxt->overlay[3] >= 0 ? pStatesTxt->overlay[3] : -1;
     int nPrevTier = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_shortparam1, 0);
     int nOneThird = nBoneArmorMax / 3;
-    int nTwoThirds = nOneThird * 2; // steer-ok: the original computes both tier boundaries before the first compare, as in STATES_CalcDamageSeverityTier
+    int nTwoThirds = nOneThird * 2; // steer-ok: the original computes both tier boundaries before the first compare, as in sStatesCalcDamageSeverityTier
     int nNewTier = 3;
     if (nBoneArmor < nOneThird) {
       nNewTier = 2;
@@ -396,27 +396,27 @@ void __fastcall PLRSKILLS_StateSetFn06_BoneArmor(D2UnitStrc * pUnit, eD2States e
 
     D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, UNITSTAT_shortparam1, nNewTier, 0);
     if (nNewTier > nPrevTier) {
-      PLRSKILLS_StateRemFn03_BoneArmor(pUnit, eState);
+      RemFuncBoneArmor(pUnit, eState);
       if (nOverlay3 != -1 && nNewTier >= 3) {
-        Engine::Gfx::GFX_AddOverlayToUnit(pUnit, nOverlay3, 7, 0, 0, 0, 0, 0);
+        Engine::Gfx::AddOverlayToUnit(pUnit, nOverlay3, 7, 0, 0, 0, 0, 0);
       }
       if (nOverlay4 != -1 && nNewTier >= 2) {
-        Engine::Gfx::GFX_AddOverlayToUnit(pUnit, nOverlay4, 7, 0, 0, 0, 0, 0);
+        Engine::Gfx::AddOverlayToUnit(pUnit, nOverlay4, 7, 0, 0, 0, 0, 0);
       }
       if (nCastOverlay != -1 && nOverlay1 != -1 && nOverlay2 != -1) {
-        Engine::Gfx::GFX_AddOverlayToUnit(pUnit, nCastOverlay, 4, 0, nOverlay1, nOverlay2, 0, 0);
+        Engine::Gfx::AddOverlayToUnit(pUnit, nCastOverlay, 4, 0, nOverlay1, nOverlay2, 0, 0);
       }
     } else if (nNewTier < nPrevTier) {
       int nTierDrop = nPrevTier - nNewTier;
       do {
-        STATES_RemoveOverlayById(pUnit, nOverlay1);
-        STATES_RemoveOverlayById(pUnit, nOverlay2);
+        sStatesRemoveOverlayById(pUnit, nOverlay1);
+        sStatesRemoveOverlayById(pUnit, nOverlay2);
         nTierDrop--;
       } while (nTierDrop);
     }
 }
 
-static int32_t __stdcall PLRSKILLS_CalcDamageSeverityTier_Unreferenced(int32_t nMaxValue, int32_t nValue) {
+static int32_t __stdcall sCalcDamageSeverityTier(int32_t nMaxValue, int32_t nValue) {
     const int32_t nOneThird = nMaxValue / 3;
     const int32_t nTwoThirds = nOneThird * 2; // steer-ok: the two tier boundaries are named side by side; VC8 computes both before the first compare
     int32_t nTier = 3;
@@ -430,9 +430,9 @@ static int32_t __stdcall PLRSKILLS_CalcDamageSeverityTier_Unreferenced(int32_t n
     return nTier;
 }
 
-// State-removal overlay cleanup: reads overlay[0..2] from the states.txt row for eState and removes each valid overlay (and overlay+1) from pUnit via STATES_RemoveOverlayById. Called as part of the state removal pipeline (RemFunc slot 5).
+// State-removal overlay cleanup: reads overlay[0..2] from the states.txt row for eState and removes each valid overlay (and overlay+1) from pUnit via sStatesRemoveOverlayById. Called as part of the state removal pipeline (RemFunc slot 5).
 // 1.14d mac: 001250c1
-void __fastcall PLRSKILLS_StateRemFn05_CycloneArmor(D2UnitStrc * pUnit, eD2States eState) {
+void __fastcall RemFuncCycloneArmor(D2UnitStrc * pUnit, eD2States eState) {
     int32_t nOverlay1;
     int nOverlay3;
     int nOverlay2;
@@ -456,24 +456,24 @@ void __fastcall PLRSKILLS_StateRemFn05_CycloneArmor(D2UnitStrc * pUnit, eD2State
       nOverlay3 = -1;
     }
     if (nOverlay1 != -1) {
-      STATES_RemoveOverlayById(pUnit, nOverlay1);
-      STATES_RemoveOverlayById(pUnit, nOverlay1 + 1);
+      sStatesRemoveOverlayById(pUnit, nOverlay1);
+      sStatesRemoveOverlayById(pUnit, nOverlay1 + 1);
     }
     if (nOverlay2 != -1) {
-      STATES_RemoveOverlayById(pUnit, nOverlay2);
-      STATES_RemoveOverlayById(pUnit, nOverlay2 + 1);
+      sStatesRemoveOverlayById(pUnit, nOverlay2);
+      sStatesRemoveOverlayById(pUnit, nOverlay2 + 1);
     }
     if (nOverlay3 == -1) {
       return;
     }
 
-    STATES_RemoveOverlayById(pUnit, nOverlay3);
-    STATES_RemoveOverlayById(pUnit, nOverlay3 + 1);
+    sStatesRemoveOverlayById(pUnit, nOverlay3);
+    sStatesRemoveOverlayById(pUnit, nOverlay3 + 1);
 }
 
-// State set-callback for Bone Armor (and similar tiered-overlay states). Reads current bonearmor and bonearmormax stats from the state's stat list to compute a tier (1–3) based on remaining fraction. Compares to the previously stored tier (shortparam1). If tier increased, calls States_RemFunc05 then adds the appropriate overlay+lightning-overlay pairs via GFX_AddOverlayToUnit. If tier decreased, removes the no-longer-applicable overlays via STATES_RemoveOverlayById. Up to three overlay slots (pDVar1->overlay[0..2]) are supported.
+// State set-callback for Bone Armor (and similar tiered-overlay states). Reads current bonearmor and bonearmormax stats from the state's stat list to compute a tier (1–3) based on remaining fraction. Compares to the previously stored tier (shortparam1). If tier increased, calls States_RemFunc05 then adds the appropriate overlay+lightning-overlay pairs via AddOverlayToUnit. If tier decreased, removes the no-longer-applicable overlays via sStatesRemoveOverlayById. Up to three overlay slots (pDVar1->overlay[0..2]) are supported.
 // 1.14d mac: 00125182
-void __fastcall PLRSKILLS_StateSetFn08_CycloneArmor(D2UnitStrc * pUnit, eD2States eState) {
+void __fastcall SetFuncCycloneArmor(D2UnitStrc * pUnit, eD2States eState) {
     D2StatesTxt* pStatesTxt = (int)eState >= 0 && (int)eState < D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtStates + eState : nullptr;
     if (!pStatesTxt) {
       return;
@@ -491,7 +491,7 @@ void __fastcall PLRSKILLS_StateSetFn08_CycloneArmor(D2UnitStrc * pUnit, eD2State
     int nOverlay3 = pStatesTxt->overlay[2] >= 0 ? pStatesTxt->overlay[2] : -1;
     int nPrevTier = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_shortparam1, 0);
     int nOneThird = nBoneArmorMax / 3;
-    int nTwoThirds = nOneThird * 2; // steer-ok: the original computes both tier boundaries before the first compare, as in STATES_CalcDamageSeverityTier
+    int nTwoThirds = nOneThird * 2; // steer-ok: the original computes both tier boundaries before the first compare, as in sStatesCalcDamageSeverityTier
     int nNewTier = 3;
     if (nBoneArmor < nOneThird) {
       nNewTier = 2;
@@ -502,37 +502,37 @@ void __fastcall PLRSKILLS_StateSetFn08_CycloneArmor(D2UnitStrc * pUnit, eD2State
 
     D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, UNITSTAT_shortparam1, nNewTier, 0);
     if (nNewTier > nPrevTier) {
-      PLRSKILLS_StateRemFn05_CycloneArmor(pUnit, eState);
+      RemFuncCycloneArmor(pUnit, eState);
       if (nOverlay3 != -1 && nNewTier >= 3) {
-        Engine::Gfx::GFX_AddOverlayToUnit(pUnit, nOverlay3, 3, 0, 0, 0, 0, 0);
-        Engine::Gfx::GFX_AddOverlayToUnit(pUnit, nOverlay3 + 1, 3, 0, 0, 0, 0, 0);
+        Engine::Gfx::AddOverlayToUnit(pUnit, nOverlay3, 3, 0, 0, 0, 0, 0);
+        Engine::Gfx::AddOverlayToUnit(pUnit, nOverlay3 + 1, 3, 0, 0, 0, 0, 0);
       }
       if (nOverlay2 != -1 && nNewTier >= 2) {
-        Engine::Gfx::GFX_AddOverlayToUnit(pUnit, nOverlay2, 3, 0, 0, 0, 0, 0);
-        Engine::Gfx::GFX_AddOverlayToUnit(pUnit, nOverlay2 + 1, 3, 0, 0, 0, 0, 0);
+        Engine::Gfx::AddOverlayToUnit(pUnit, nOverlay2, 3, 0, 0, 0, 0, 0);
+        Engine::Gfx::AddOverlayToUnit(pUnit, nOverlay2 + 1, 3, 0, 0, 0, 0, 0);
       }
       if (nOverlay1 != -1 && nNewTier >= 1) {
-        Engine::Gfx::GFX_AddOverlayToUnit(pUnit, nOverlay1, 3, 0, 0, 0, 0, 0);
-        Engine::Gfx::GFX_AddOverlayToUnit(pUnit, nOverlay1 + 1, 3, 0, 0, 0, 0, 0);
+        Engine::Gfx::AddOverlayToUnit(pUnit, nOverlay1, 3, 0, 0, 0, 0, 0);
+        Engine::Gfx::AddOverlayToUnit(pUnit, nOverlay1 + 1, 3, 0, 0, 0, 0, 0);
       }
     } else {
       if (nOverlay3 && nNewTier <= 2) {
-        STATES_RemoveOverlayById(pUnit, nOverlay3);
-        STATES_RemoveOverlayById(pUnit, nOverlay3 + 1);
+        sStatesRemoveOverlayById(pUnit, nOverlay3);
+        sStatesRemoveOverlayById(pUnit, nOverlay3 + 1);
       }
       if (nOverlay2 && nNewTier <= 1) {
-        STATES_RemoveOverlayById(pUnit, nOverlay2);
-        STATES_RemoveOverlayById(pUnit, nOverlay2 + 1);
+        sStatesRemoveOverlayById(pUnit, nOverlay2);
+        sStatesRemoveOverlayById(pUnit, nOverlay2 + 1);
       }
       if (nOverlay1 && nOverlay1 <= 1) {
-        STATES_RemoveOverlayById(pUnit, nOverlay1);
-        STATES_RemoveOverlayById(pUnit, nOverlay1 + 1);
+        sStatesRemoveOverlayById(pUnit, nOverlay1);
+        sStatesRemoveOverlayById(pUnit, nOverlay1 + 1);
       }
     }
 }
 
 // 1.14d mac: 001254d0
-void __fastcall PLRSKILLS_StateSetFn07_Hurricane(D2UnitStrc * pUnit, eD2States eState) {
+void __fastcall SetFuncHurricane(D2UnitStrc * pUnit, eD2States eState) {
     D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, eState);
     if (!pStatList) {
       return;
@@ -549,11 +549,11 @@ void __fastcall PLRSKILLS_StateSetFn07_Hurricane(D2UnitStrc * pUnit, eD2States e
       return;
     }
 
-    Sound::SOUND_PlaySound((int)sPrgSound, pUnit, 0, 0, 0);
+    Sound::SoundPlaySound((int)sPrgSound, pUnit, 0, 0, 0);
 }
 
 // 1.14d mac: 00125569
-void __fastcall PLRSKILLS_StateRemFn04_Hurricane(D2UnitStrc * pUnit, eD2States eState) {
+void __fastcall RemFuncHurricane(D2UnitStrc * pUnit, eD2States eState) {
     D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, eState);
     if (!pStatList) {
       return;
@@ -570,26 +570,26 @@ void __fastcall PLRSKILLS_StateRemFn04_Hurricane(D2UnitStrc * pUnit, eD2States e
       return;
     }
 
-    int32_t nSoundHandle = UnitSnd::UNITSND_GetMissileSound(pUnit, (int)sPrgSound);
+    int32_t nSoundHandle = UnitSnd::GetMissileSound(pUnit, (int)sPrgSound);
     if (!nSoundHandle) {
       return;
     }
 
-    Sound::SOUND_StopUnitSoundByIndex(nSoundHandle, pUnit, 1);
+    Sound::StopUnitSoundByIndex(nSoundHandle, pUnit, 1);
 }
 
 // 1.14d mac: 00125602
-void __fastcall PLRSKILLS_StateSetFn09_ShrineSkill(D2UnitStrc * pUnit, eD2States eState) {
+void __fastcall SetFuncShrineSkill(D2UnitStrc * pUnit, eD2States eState) {
     D2Common::Skills::UpdateAllPassiveSkills(pUnit);
 }
 
 // 1.14d mac: 0012560b
-void __fastcall PLRSKILLS_StateRemFn06_ShrineSkill(D2UnitStrc * pUnit, eD2States eState) {
+void __fastcall RemFuncShrineSkill(D2UnitStrc * pUnit, eD2States eState) {
     D2Common::Skills::UpdateAllPassiveSkills(pUnit);
 }
 
 // 1.14d mac: 00125614
-void __fastcall PLRSKILLS_StateSetFn10_Redeemed(D2UnitStrc * pUnit, eD2States eState) {
+void __fastcall SetFuncRedeemed(D2UnitStrc * pUnit, eD2States eState) {
     D2SkillArgStrc sSkillArg;
     D2StatesTxt* pDVar1 = (int)eState >= 0 && (int)eState < D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtStates + eState : nullptr;
     if (!(pDVar1 && pDVar1->skill >= 0)) {
@@ -608,7 +608,7 @@ void __fastcall PLRSKILLS_StateSetFn10_Redeemed(D2UnitStrc * pUnit, eD2States eS
     sSkillArg.nMissileTxtNo = (eMissilesId)pSkillTxt->cltmissile[1];
     sSkillArg.eSkillNo = (eD2Skills)pDVar1->skill;
     sSkillArg.nSkillLevel = 1;
-    Missile::MakeMissile(&sSkillArg);
+    Missile::CreateMissile(&sSkillArg);
     if (!pUnit) {
       return;
     }
@@ -619,7 +619,7 @@ void __fastcall PLRSKILLS_StateSetFn10_Redeemed(D2UnitStrc * pUnit, eD2States eS
 
 // @sourcefile .\UNIT\PlrSkills.cpp
 // 1.14d mac: 001256f6
-void __fastcall PLRSKILLS_StateRemFn07_Uninterruptable(D2UnitStrc * pUnit, eD2States eState) {
+void __fastcall RemFuncUninterruptable(D2UnitStrc * pUnit, eD2States eState) {
     if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) != UNIT_MONSTER) {
       return;
     }
@@ -652,7 +652,7 @@ void __fastcall PLRSKILLS_StateRemFn07_Uninterruptable(D2UnitStrc * pUnit, eD2St
 }
 
 // 1.14d mac: 001258e5
-void __fastcall PLRSKILLS_StateSetFn11_VineBeast(D2UnitStrc * pUnit, eD2States eState) {
+void __fastcall SetFuncVineBeast(D2UnitStrc * pUnit, eD2States eState) {
     if (!pUnit) {
       return;
     }
@@ -661,7 +661,7 @@ void __fastcall PLRSKILLS_StateSetFn11_VineBeast(D2UnitStrc * pUnit, eD2States e
 }
 
 // 1.14d mac: 001258f8
-void __fastcall PLRSKILLS_StateSetFn12_Invis(D2UnitStrc * pUnit, eD2States eState) {
+void __fastcall SetFuncInvis(D2UnitStrc * pUnit, eD2States eState) {
     if (!pUnit) {
       return;
     }
@@ -671,7 +671,7 @@ void __fastcall PLRSKILLS_StateSetFn12_Invis(D2UnitStrc * pUnit, eD2States eStat
 }
 
 // 1.14d mac: 00125912
-void __fastcall PLRSKILLS_StateRemFn08_Invis(D2UnitStrc * pUnit, eD2States eState) {
+void __fastcall RemFuncInvis(D2UnitStrc * pUnit, eD2States eState) {
     if (!pUnit) {
       return;
     }
@@ -681,25 +681,25 @@ void __fastcall PLRSKILLS_StateRemFn08_Invis(D2UnitStrc * pUnit, eD2States eStat
 }
 
 // 1.14d mac: 0012592c
-void __fastcall PLRSKILLS_StateSetFn13_Attached(D2UnitStrc * pUnit, eD2States eState) {
+void __fastcall SetFuncAttached(D2UnitStrc * pUnit, eD2States eState) {
     Engine::Particle::AllocParticle(pUnit);
-    Engine::Particle::PARTICLE_SetAttachedToOwner(pUnit, 1);
+    Engine::Particle::SetAttachedToOwner(pUnit, 1);
 }
 
 // 1.14d mac: 00125954
-void __fastcall PLRSKILLS_StateRemFn09_Attached(D2UnitStrc * pUnit, eD2States eState) {
-    Engine::Particle::PARTICLE_SetAttachedToOwner(pUnit, 0);
+void __fastcall RemFuncAttached(D2UnitStrc * pUnit, eD2States eState) {
+    Engine::Particle::SetAttachedToOwner(pUnit, 0);
     Engine::Particle::SetPosVectorShifted(pUnit, 0, 0, 0);
 }
 
 // JMP thunk
 // 1.14d mac: 00125994
-void __fastcall PLRSKILLS_StateRemFn10_Pregnant(D2UnitStrc * pUnit) {
-    ::D2Client::UNIT::MonUnique::MONUNIQUE_PregnantCorpseBurst(pUnit);
+void __fastcall RemFuncPregnant(D2UnitStrc * pUnit) {
+    ::D2Client::UNIT::MonUnique::PregnantCorpseBurst(pUnit);
 }
 
 // 1.14d mac: 0012599d
-void __fastcall PLRSKILLS_StateSetFn14_Shapeshift(D2UnitStrc * pUnit, eD2States eState) {
+void __fastcall SetFuncShapeshift(D2UnitStrc * pUnit, eD2States eState) {
     D2ServerMessageHandleStrc sMsg;
     memset(&sMsg, 0, sizeof(sMsg));
     sMsg.nSkillId = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
@@ -709,8 +709,8 @@ void __fastcall PLRSKILLS_StateSetFn14_Shapeshift(D2UnitStrc * pUnit, eD2States 
 }
 
 // 1.14d mac: 00125a52
-void __fastcall PLRSKILLS_StateSetFn15_Revive(D2UnitStrc * pUnit, eD2States eState) {
-    UnitMode::UNITMODE_SetAnimMode(pUnit, eD2PlayerAnimMode_ns::Neutral);
+void __fastcall SetFuncRevive(D2UnitStrc * pUnit, eD2States eState) {
+    UnitMode::SetAnimMode(pUnit, eD2PlayerAnimMode_ns::Neutral);
     if (pUnit) {
       pUnit->eUnitFlags |= UNITFLAG_ISREVIVE;
     }
@@ -720,7 +720,7 @@ void __fastcall PLRSKILLS_StateSetFn15_Revive(D2UnitStrc * pUnit, eD2States eSta
 
 // State overlay update function for Frenzy (state func 16). Reads the Frenzy stack count (UNITSTAT_skill_frenzy) and calculates the maximum overlay count from the skill's calc[1] expression. Iterates overlay ranges from pTxtStates->overlay[0..1] and overlay[2..3], adding the correct overlay for the current stack tier and removing all others, so the visual effect steps proportionally with Frenzy stacks.
 // 1.14d mac: 00125a81
-void __fastcall PLRSKILLS_StateSetFn16_StackOverlay(D2UnitStrc * pUnit, eD2States eState) {
+void __fastcall SetFuncStackOverlay(D2UnitStrc * pUnit, eD2States eState) {
     D2StatesTxt* pStatesTxt = (int)eState >= 0 && (int)eState < D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtStates + eState : nullptr;
     if (!pStatesTxt) {
       return;
@@ -756,9 +756,9 @@ void __fastcall PLRSKILLS_StateSetFn16_StackOverlay(D2UnitStrc * pUnit, eD2State
       int nShown = (nStackCount - 1) * (nEnd - nStart + 1) / nMaxOverlays;
       for (int i = 0; i < nEnd - nStart + 1; ++i) {
         if (i != nShown) {
-          Engine::Gfx::GFX_RemoveOverlayById(pUnit, 0, (eOverlayId)(nStart + i));
-        } else if (!Engine::Gfx::GFX_HasOverlayOfType(pUnit, (eOverlayId)(nStart + i))) {
-          Engine::Gfx::GFX_AddOverlayToUnit(pUnit, (eOverlayId)(nStart + i), 3, 0, 0, 0, 0, 0);
+          Engine::Gfx::RemoveOverlayById(pUnit, 0, (eOverlayId)(nStart + i));
+        } else if (!Engine::Gfx::HasOverlayOfType(pUnit, (eOverlayId)(nStart + i))) {
+          Engine::Gfx::AddOverlayToUnit(pUnit, (eOverlayId)(nStart + i), 3, 0, 0, 0, 0, 0);
         }
       }
     }
@@ -770,16 +770,16 @@ void __fastcall PLRSKILLS_StateSetFn16_StackOverlay(D2UnitStrc * pUnit, eD2State
       int nShown = (nStackCount - 1) * nRange / nMaxOverlays;
       for (int i = 0; i < nRange; ++i, ++nModStart) {
         if (i != nShown) {
-          Engine::Gfx::GFX_RemoveOverlayById(pUnit, 0, (eOverlayId)nModStart);
-        } else if (!Engine::Gfx::GFX_HasOverlayOfType(pUnit, (eOverlayId)nModStart)) {
-          Engine::Gfx::GFX_AddOverlayToUnit(pUnit, (eOverlayId)nModStart, 3, 0, 0, 0, 0, 0);
+          Engine::Gfx::RemoveOverlayById(pUnit, 0, (eOverlayId)nModStart);
+        } else if (!Engine::Gfx::HasOverlayOfType(pUnit, (eOverlayId)nModStart)) {
+          Engine::Gfx::AddOverlayToUnit(pUnit, (eOverlayId)nModStart, 3, 0, 0, 0, 0, 0);
         }
       }
     }
 }
 
 // 1.14d mac: 00125d05
-void __fastcall PLRSKILLS_StateRemFn11_StackOverlay(D2UnitStrc * pUnit, eD2States eState) {
+void __fastcall RemFuncStackOverlay(D2UnitStrc * pUnit, eD2States eState) {
     D2StatesTxt* pDVar1 = (int)eState >= 0 && (int)eState < D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtStates + eState : nullptr;
     if (!pDVar1) {
       return;
@@ -789,7 +789,7 @@ void __fastcall PLRSKILLS_StateRemFn11_StackOverlay(D2UnitStrc * pUnit, eD2State
     int nOverlayIdx = (int)pDVar1->overlay[0];
     if (nOverlayIdx >= 0) {
       for (; nOverlayIdx <= nOverlayMax; nOverlayIdx++) {
-        Engine::Gfx::GFX_RemoveOverlayById(pUnit, 0, nOverlayIdx);
+        Engine::Gfx::RemoveOverlayById(pUnit, 0, nOverlayIdx);
       }
     }
 
@@ -800,12 +800,12 @@ void __fastcall PLRSKILLS_StateRemFn11_StackOverlay(D2UnitStrc * pUnit, eD2State
     }
 
     for (; nOverlayId <= nOverlayMax; nOverlayId++) {
-      Engine::Gfx::GFX_RemoveOverlayById(pUnit, 0, nOverlayId);
+      Engine::Gfx::RemoveOverlayById(pUnit, 0, nOverlayId);
     }
 }
 
 // 1.14d mac: 00125dbf
-void __fastcall PLRSKILLS_StateSetFn17_RestInPeace(D2UnitStrc * pUnit, eD2States eState) {
+void __fastcall SetFuncRestInPeace(D2UnitStrc * pUnit, eD2States eState) {
     D2SkillArgStrc sSkillArg;
     D2StatesTxt* pDVar1 = (int)eState >= 0 && (int)eState < D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtStates + eState : nullptr;
     if (!(pDVar1 && pDVar1->missile >= 0 && (int)pDVar1->missile < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize)) {
@@ -823,13 +823,13 @@ void __fastcall PLRSKILLS_StateSetFn17_RestInPeace(D2UnitStrc * pUnit, eD2States
     }
 
     sSkillArg.nSkillLevel = 1;
-    Missile::MakeMissile(&sSkillArg);
+    Missile::CreateMissile(&sSkillArg);
 }
 
 // 1.14d mac: 00125e54
-void __fastcall PLRSKILLS_StateSetFn18_CorpseExp(D2UnitStrc * pUnit, eD2States eState) {
+void __fastcall SetFuncCorpseExp(D2UnitStrc * pUnit, eD2States eState) {
     D2SkillArgStrc sSkillArg;
-    Monster::MONSTER_SpawnBloodParticles(pUnit, 5, 0);
+    Monster::SpawnBloodParticles(pUnit, 5, 0);
     D2StatesTxt* pDVar1 = (int)eState >= 0 && (int)eState < D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtStates + eState : nullptr;
     if (!(pDVar1 && pDVar1->missile >= 0 && (int)pDVar1->missile < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize)) {
       return;
@@ -845,16 +845,16 @@ void __fastcall PLRSKILLS_StateSetFn18_CorpseExp(D2UnitStrc * pUnit, eD2States e
       sSkillArg.eSkillNo = SKILL_Attack;
     }
     sSkillArg.nSkillLevel = 1;
-    Missile::MakeMissile(&sSkillArg);
+    Missile::CreateMissile(&sSkillArg);
 }
 
 // 1.14d mac: 00125f04
-void __fastcall PLRSKILLS_StateSetFn19RemFn12_SkillDelay(D2UnitStrc * pUnit, eD2States eState) {
-    GAME::Game::GAME_SetSkillDelayEndFrame(0);
+void __fastcall SetAndRemFuncSkillDelay(D2UnitStrc * pUnit, eD2States eState) {
+    GAME::Game::SetSkillDelayEndFrame(0);
 }
 
 // Scans all active states on pUnit to find the highest-priority one with a non-zero colorshift overlay, then applies its color palette index to pUnit->uSideData.pClientSide.nPaletteIndex (skipping colorshift 'h' in windowed mode for the local player). If pUnit is the local player and has a light map, also calls SetRGB from the winning state's light_r/g/b fields. Resets palette to 0 and light to full white (0xFF,0xFF,0xFF) if no qualifying state is found.
-void __stdcall STATES_UpdateColorShiftAndLight(D2UnitStrc * pUnit) {
+void __stdcall StatesUpdateColorShiftAndLight(D2UnitStrc * pUnit) {
     int nBestState = -1;
     uint8_t nBestPriority = 0;
     for (int i = 0; i < D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize; i++) {
@@ -870,12 +870,12 @@ void __stdcall STATES_UpdateColorShiftAndLight(D2UnitStrc * pUnit) {
       if (!pStatesTxt) {
         return;
       }
-      if (pStatesTxt->colorshift == 'h' && pUnit == Player::GetPlayerUnit_UI() && D2gfx::D2GFX::IsWindowMode()) {
+      if (pStatesTxt->colorshift == 'h' && pUnit == Player::GetPlayerUnitUI() && D2gfx::D2GFX::IsWindowMode()) {
         pUnit->uSideData.pClientSide.nPaletteIndex = 0;
       } else {
         pUnit->uSideData.pClientSide.nPaletteIndex = (uint8_t)pStatesTxt->colorshift;
       }
-      if (pUnit != Player::GetPlayerUnit_UI()) {
+      if (pUnit != Player::GetPlayerUnitUI()) {
         return;
       }
 
@@ -889,7 +889,7 @@ void __stdcall STATES_UpdateColorShiftAndLight(D2UnitStrc * pUnit) {
     }
 
     pUnit->uSideData.pClientSide.nPaletteIndex = 0;
-    if (pUnit != Player::GetPlayerUnit_UI()) {
+    if (pUnit != Player::GetPlayerUnitUI()) {
       return;
     }
 
@@ -901,8 +901,8 @@ void __stdcall STATES_UpdateColorShiftAndLight(D2UnitStrc * pUnit) {
     Draw::LightMap::SetRGB(pLight, 0xff, 0xff, 0xff);
 }
 
-// Attaches visual overlay effects to a unit when a state is applied. Reads the States.txt row for eState, resolves cast/overlay/overlay2 IDs (randomly selecting from 1-of-N groups via the unit seed), and calls GFX_AddOverlayToUnit with the appropriate mode (3=normal, 4=cast, 8/9=linked-state). Skips if nooverlays is set or eState is out of range. For linked states, temporarily sets/clears the state flag to determine whether the cast overlay should be suppressed by a hide-state.
-void __fastcall STATES_AddStateOverlays(D2UnitStrc * pUnit, eD2States eState) {
+// Attaches visual overlay effects to a unit when a state is applied. Reads the States.txt row for eState, resolves cast/overlay/overlay2 IDs (randomly selecting from 1-of-N groups via the unit seed), and calls AddOverlayToUnit with the appropriate mode (3=normal, 4=cast, 8/9=linked-state). Skips if nooverlays is set or eState is out of range. For linked states, temporarily sets/clears the state flag to determine whether the cast overlay should be suppressed by a hide-state.
+void __fastcall StatesAddStateOverlays(D2UnitStrc * pUnit, eD2States eState) {
     int bHideState;
     eOverlayId eOverlay;
     eOverlayId eCastOverlay;
@@ -935,34 +935,34 @@ void __fastcall STATES_AddStateOverlays(D2UnitStrc * pUnit, eD2States eState) {
     }
     if (eCastOverlay != ~OVERLAY_null) {
       if (bIsLinkedState) {
-        Engine::Gfx::GFX_AddOverlayToUnit(pUnit, eCastOverlay, 9, 0, eOverlay, eOverlay2, eState, 0);
+        Engine::Gfx::AddOverlayToUnit(pUnit, eCastOverlay, 9, 0, eOverlay, eOverlay2, eState, 0);
         return;
       }
 
-      Engine::Gfx::GFX_AddOverlayToUnit(pUnit, eCastOverlay, 4, 0, eOverlay, eOverlay2, 0, 0);
+      Engine::Gfx::AddOverlayToUnit(pUnit, eCastOverlay, 4, 0, eOverlay, eOverlay2, 0, 0);
       return;
     }
     if (eOverlay != ~OVERLAY_null) {
       if (bIsLinkedState) {
-        Engine::Gfx::GFX_AddOverlayToUnit(pUnit, eOverlay, 8, 0, eState, 0, 0, 0);
+        Engine::Gfx::AddOverlayToUnit(pUnit, eOverlay, 8, 0, eState, 0, 0, 0);
       } else {
-        Engine::Gfx::GFX_AddOverlayToUnit(pUnit, eOverlay, 3, 0, 0, 0, 0, 0);
+        Engine::Gfx::AddOverlayToUnit(pUnit, eOverlay, 3, 0, 0, 0, 0, 0);
       }
     }
     if (eOverlay2 == ~OVERLAY_null) {
       return;
     }
     if (bIsLinkedState) {
-      Engine::Gfx::GFX_AddOverlayToUnit(pUnit, eOverlay2, 8, 0, eState, 0, 0, 0);
+      Engine::Gfx::AddOverlayToUnit(pUnit, eOverlay2, 8, 0, eState, 0, 0, 0);
       return;
     }
 
-    Engine::Gfx::GFX_AddOverlayToUnit(pUnit, eOverlay2, 3, 0, 0, 0, 0, 0);
+    Engine::Gfx::AddOverlayToUnit(pUnit, eOverlay2, 3, 0, 0, 0, 0, 0);
 }
 
 // 1.14d mac: 00126814
-static void STATES_ResetUnitGfxAndMode(D2UnitStrc * pUnit) {
-    Engine::Gfx::GFX_FreeAllModesGfxInfo(pUnit);
+static void sStatesResetUnitGfxAndMode(D2UnitStrc * pUnit) {
+    Engine::Gfx::FreeAllModesGfxInfo(pUnit);
     if (pUnit) {
       if (UnitGetType(pUnit) == UNIT_PLAYER) {
         if (pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Sequence) {
@@ -972,18 +972,18 @@ static void STATES_ResetUnitGfxAndMode(D2UnitStrc * pUnit) {
         goto reload_anim_state;
       }
 
-      UnitMode::UNITMODE_SetAnimMode(pUnit, eD2PlayerAnimMode_ns::Neutral);
+      UnitMode::SetAnimMode(pUnit, eD2PlayerAnimMode_ns::Neutral);
     }
 
     reload_anim_state:
-    Engine::Gfx::GFX_LoadUnitModeCof(pUnit, 1);
+    Engine::Gfx::LoadUnitModeCof(pUnit, 1);
     D2Common::Units::InitAnimMode(pUnit);
     pUnit->nGfxCurrentFrame = 0;
     D2Common::Units::SetCurrentSkill(pUnit, nullptr);
 }
 
 // Applies eState to pUnit: validates bounds, skips dead units if notondead is set, plays onsound, clears/reuses existing stat-list if noclear=0, sets the state bit, updates color-shift/light, adds overlays, and if the unit is active with a light-state sets NODRAW+DRAWSHADOW flags. If transform!=0, resets gfx/anim mode.
-void __fastcall STATES_SetStateOnUnit(D2UnitStrc * pUnit, eD2States eState) {
+void __fastcall StatesSetStateOnUnit(D2UnitStrc * pUnit, eD2States eState) {
     int bActive;
     D2StatesTxt* pDVar1 = pUnit && (int)eState >= 0 && (int)eState < D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtStates + eState : nullptr;
     if (!pDVar1) {
@@ -1003,16 +1003,16 @@ void __fastcall STATES_SetStateOnUnit(D2UnitStrc * pUnit, eD2States eState) {
       }
     } else {
       if (pDVar1->onsound >= 0) {
-        Sound::SOUND_PlaySound((int)pDVar1->onsound, pUnit, 0, 0, 0);
+        Sound::SoundPlaySound((int)pDVar1->onsound, pUnit, 0, 0, 0);
       }
     }
 
     D2Common::DATATBLS::ItemStats::SetState(pUnit, eState, 1);
     if (pDVar1->colorshift != '\0') {
-      STATES_UpdateColorShiftAndLight(pUnit);
+      StatesUpdateColorShiftAndLight(pUnit);
     }
 
-    STATES_AddStateOverlays(pUnit, eState);
+    StatesAddStateOverlays(pUnit, eState);
     int bIsActive = CUnit::IsActive(pUnit);
     if (bIsActive) {
       bActive = D2Common::DATATBLS::ItemStats::StatesHasHideFlagState(pUnit);
@@ -1025,13 +1025,13 @@ void __fastcall STATES_SetStateOnUnit(D2UnitStrc * pUnit, eD2States eState) {
       return;
     }
 
-    STATES_ResetUnitGfxAndMode(pUnit);
+    sStatesResetUnitGfxAndMode(pUnit);
 }
 
 // Removes eState from pUnit: if a matching stat-list exists, removes and recalculates stats then frees it, plays offsound, clears the state bit, updates color-shift, adds the removerlay overlay (random 1-of-N selection), removes overlay[0..1], and if transform!=0 resets gfx/anim mode. Calls UpdateAnimSpeed at the end.
 // @sourcefile .\UNIT\PlrSkills.cpp
 // 1.14d mac: 0012687f
-void __fastcall PLRSKILLS_RemoveStateFromUnit(D2UnitStrc * pUnit, eD2States eState) {
+void __fastcall RemoveStateFromUnit(D2UnitStrc * pUnit, eD2States eState) {
     eD2States eFoundState;
     uint32_t nRandom1ofN;
     uint32_t nRand1ofN;
@@ -1053,13 +1053,13 @@ void __fastcall PLRSKILLS_RemoveStateFromUnit(D2UnitStrc * pUnit, eD2States eSta
         }
       }
       if (pDVar1->offsound >= 0) {
-        Sound::SOUND_PlaySound((int)pDVar1->offsound, pUnit, 0, 0, 0);
+        Sound::SoundPlaySound((int)pDVar1->offsound, pUnit, 0, 0, 0);
       }
     }
 
     D2Common::DATATBLS::ItemStats::SetState(pUnit, eState, 0);
     if (pDVar1->colorshift != '\0') {
-      STATES_UpdateColorShiftAndLight(pUnit);
+      StatesUpdateColorShiftAndLight(pUnit);
     }
     if (pDVar1->removerlay >= 0) {
       eOverlay = (eOverlayId)pDVar1->removerlay;
@@ -1069,16 +1069,16 @@ void __fastcall PLRSKILLS_RemoveStateFromUnit(D2UnitStrc * pUnit, eD2States eSta
         eOverlay += nRand1ofN;
       }
 
-      Engine::Gfx::GFX_AddOverlayToUnit(pUnit, eOverlay, 4, 0, -1, -1, 0, 0);
+      Engine::Gfx::AddOverlayToUnit(pUnit, eOverlay, 4, 0, -1, -1, 0, 0);
     }
     if (pDVar1->overlay[0] >= 0) {
-      STATES_RemoveOverlayById(pUnit, (int)pDVar1->overlay[0]);
+      sStatesRemoveOverlayById(pUnit, (int)pDVar1->overlay[0]);
     }
     if (pDVar1->overlay[1] >= 0) {
-      STATES_RemoveOverlayById(pUnit, (int)pDVar1->overlay[1]);
+      sStatesRemoveOverlayById(pUnit, (int)pDVar1->overlay[1]);
     }
     if (pDVar1->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[3]) {
-      STATES_ResetUnitGfxAndMode(pUnit);
+      sStatesResetUnitGfxAndMode(pUnit);
     }
 
     D2Common::Units::UpdateAnimSpeed(pUnit, ".\\UNIT\\PlrSkills.cpp", 0x59c);
@@ -1088,7 +1088,7 @@ using ::D2Common::Units::GetTypeInline;
 using ::D2Common::Units::GetGUIDInline;
 // @sourcefile .\UNIT\PlrSkills.cpp
 // 1.14d mac: 00126a61
-D2StatListExStrc * __fastcall NET_D2GS_CLIENT_HandleAddSTatUnit(D2UnitStrc * pUnit, D2StatListExStrc * pStatList, eD2States eState, eD2UnitStat eUnitStat, eD2Skills eSkill, uint32_t nLayer) {
+D2StatListExStrc * __fastcall D2GSHandleAddSTatUnit(D2UnitStrc * pUnit, D2StatListExStrc * pStatList, eD2States eState, eD2UnitStat eUnitStat, eD2Skills eSkill, uint32_t nLayer) {
     if (!pUnit) {
       return nullptr;
     }
@@ -1112,7 +1112,7 @@ D2StatListExStrc * __fastcall NET_D2GS_CLIENT_HandleAddSTatUnit(D2UnitStrc * pUn
 
     D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, eUnitStat, eSkill, nLayer);
     if (eUnitStat == UNITSTAT_alignment) {
-      Player::CLIENT_UpdateMonsterAllegiance(pUnit, (uint8_t)byOldAlignment, (uint8_t)eSkill);
+      Player::UpdateMonsterAllegiance(pUnit, (uint8_t)byOldAlignment, (uint8_t)eSkill);
     }
 
     D2ItemStatCostTxt* pItemStatCostTxt;
@@ -1124,29 +1124,29 @@ D2StatListExStrc * __fastcall NET_D2GS_CLIENT_HandleAddSTatUnit(D2UnitStrc * pUn
 }
 
 // Invokes the state's setfunc dispatch table entry (STATESSETFUNC[]) and attaches a client state event handler with modifier skill/level stats. Guards: pUnit non-null, eState in bounds, notondead check vs unit type/mode.
-void __fastcall STATES_DispatchSetFunc(D2UnitStrc * pUnit, eD2States eState) {
+void __fastcall StatesDispatchSetFunc(D2UnitStrc * pUnit, eD2States eState) {
     // Static local variables (originally global data)
     static D2StatesSetFunc STATESSETFUNC[32] = {
     nullptr,
-    &D2Client::UNIT::PlrSkills::PLRSKILLS_StateSetFn01_ProgressiveCharge,
-    &D2Client::UNIT::PlrSkills::PLRSKILLS_StateSetFn02_CloakOfShadows,
-    &D2Client::UNIT::PlrSkills::PLRSKILLS_StateSetFn03_Blaze,
-    &D2Client::UNIT::PlrSkills::PLRSKILLS_StateSetFn04_SourceUnit,
-    &D2Client::UNIT::PlrSkills::PLRSKILLS_StateSetFn05_ChangeClass,
-    &D2Client::UNIT::PlrSkills::PLRSKILLS_StateSetFn06_BoneArmor,
-    &D2Client::UNIT::PlrSkills::PLRSKILLS_StateSetFn07_Hurricane,
-    &D2Client::UNIT::PlrSkills::PLRSKILLS_StateSetFn08_CycloneArmor,
-    &D2Client::UNIT::PlrSkills::PLRSKILLS_StateSetFn09_ShrineSkill,
-    &D2Client::UNIT::PlrSkills::PLRSKILLS_StateSetFn10_Redeemed,
-    &D2Client::UNIT::PlrSkills::PLRSKILLS_StateSetFn11_VineBeast,
-    &D2Client::UNIT::PlrSkills::PLRSKILLS_StateSetFn12_Invis,
-    &D2Client::UNIT::PlrSkills::PLRSKILLS_StateSetFn13_Attached,
-    &D2Client::UNIT::PlrSkills::PLRSKILLS_StateSetFn14_Shapeshift,
-    &D2Client::UNIT::PlrSkills::PLRSKILLS_StateSetFn15_Revive,
-    &D2Client::UNIT::PlrSkills::PLRSKILLS_StateSetFn16_StackOverlay,
-    &D2Client::UNIT::PlrSkills::PLRSKILLS_StateSetFn17_RestInPeace,
-    &D2Client::UNIT::PlrSkills::PLRSKILLS_StateSetFn18_CorpseExp,
-    &D2Client::UNIT::PlrSkills::PLRSKILLS_StateSetFn19RemFn12_SkillDelay,
+    &D2Client::UNIT::PlrSkills::SetFuncProgressiveCharge,
+    &D2Client::UNIT::PlrSkills::SetFuncCloakOfShadows,
+    &D2Client::UNIT::PlrSkills::SetFuncBlaze,
+    &D2Client::UNIT::PlrSkills::SetFuncSourceUnit,
+    &D2Client::UNIT::PlrSkills::SetFuncChangeClass,
+    &D2Client::UNIT::PlrSkills::SetFuncBoneArmor,
+    &D2Client::UNIT::PlrSkills::SetFuncHurricane,
+    &D2Client::UNIT::PlrSkills::SetFuncCycloneArmor,
+    &D2Client::UNIT::PlrSkills::SetFuncShrineSkill,
+    &D2Client::UNIT::PlrSkills::SetFuncRedeemed,
+    &D2Client::UNIT::PlrSkills::SetFuncVineBeast,
+    &D2Client::UNIT::PlrSkills::SetFuncInvis,
+    &D2Client::UNIT::PlrSkills::SetFuncAttached,
+    &D2Client::UNIT::PlrSkills::SetFuncShapeshift,
+    &D2Client::UNIT::PlrSkills::SetFuncRevive,
+    &D2Client::UNIT::PlrSkills::SetFuncStackOverlay,
+    &D2Client::UNIT::PlrSkills::SetFuncRestInPeace,
+    &D2Client::UNIT::PlrSkills::SetFuncCorpseExp,
+    &D2Client::UNIT::PlrSkills::SetAndRemFuncSkillDelay,
     nullptr,
     nullptr,
     nullptr,
@@ -1159,7 +1159,7 @@ void __fastcall STATES_DispatchSetFunc(D2UnitStrc * pUnit, eD2States eState) {
     nullptr,
     nullptr,
     nullptr
-}; D2_STATIC_GUARD(STATESSETFUNC, "D2Client::UNIT::PlrSkills::STATES_DispatchSetFunc::STATESSETFUNC");
+}; D2_STATIC_GUARD(STATESSETFUNC, "D2Client::UNIT::PlrSkills::StatesDispatchSetFunc::STATESSETFUNC");
 
     D2StatesTxt* pDVar1 = pUnit && (int)eState >= 0 && (int)eState < D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtStates + eState : nullptr;
     if (!(pDVar1 && (!(pDVar1->aFlagBytes[4] & (uint8_t)Fog::BitBuffer::gadwBitMasks[7]) || (UnitGetType(pUnit) != UNIT_MONSTER || pUnit->eAnimMode.ePlayerMode != Kick) && (UnitGetType(pUnit) != UNIT_PLAYER || pUnit->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::Dead)))) {
@@ -1184,22 +1184,22 @@ void __fastcall STATES_DispatchSetFunc(D2UnitStrc * pUnit, eD2States eState) {
 
 // Dispatches the removal function for a state being stripped from pUnit. Looks up the state's remfunc index in D2StatesTxt, bounds-checks against STATESREMFUNC table (max 0x1e entries), calls the matching removal callback if non-null, then removes any unit-event of type 1 tied to the state if a matching stat-list exists. Validates pUnit non-null and eState in-range before any action.
 // 1.14d mac: 00126d1a
-void __fastcall STATES_DispatchRemFunc(D2UnitStrc * pUnit, eD2States eState) {
+void __fastcall StatesDispatchRemFunc(D2UnitStrc * pUnit, eD2States eState) {
     // Static local variables (originally global data)
     static D2StatesRemFunc STATESREMFUNC[30] = {
     nullptr,
-    &D2Client::UNIT::PlrSkills::PLRSKILLS_StateRemFn01_ProgressiveCharge,
-    &D2Client::UNIT::PlrSkills::PLRSKILLS_StateRemFn02_SourceUnit,
-    &D2Client::UNIT::PlrSkills::PLRSKILLS_StateRemFn03_BoneArmor,
-    &D2Client::UNIT::PlrSkills::PLRSKILLS_StateRemFn04_Hurricane,
-    &D2Client::UNIT::PlrSkills::PLRSKILLS_StateRemFn05_CycloneArmor,
-    &D2Client::UNIT::PlrSkills::PLRSKILLS_StateRemFn06_ShrineSkill,
-    &D2Client::UNIT::PlrSkills::PLRSKILLS_StateRemFn07_Uninterruptable,
-    &D2Client::UNIT::PlrSkills::PLRSKILLS_StateRemFn08_Invis,
-    &D2Client::UNIT::PlrSkills::PLRSKILLS_StateRemFn09_Attached,
-    (D2StatesRemFunc)&D2Client::UNIT::PlrSkills::PLRSKILLS_StateRemFn10_Pregnant,
-    &D2Client::UNIT::PlrSkills::PLRSKILLS_StateRemFn11_StackOverlay,
-    &D2Client::UNIT::PlrSkills::PLRSKILLS_StateSetFn19RemFn12_SkillDelay,
+    &D2Client::UNIT::PlrSkills::RemFuncProgressiveCharge,
+    &D2Client::UNIT::PlrSkills::RemFuncSourceUnit,
+    &D2Client::UNIT::PlrSkills::RemFuncBoneArmor,
+    &D2Client::UNIT::PlrSkills::RemFuncHurricane,
+    &D2Client::UNIT::PlrSkills::RemFuncCycloneArmor,
+    &D2Client::UNIT::PlrSkills::RemFuncShrineSkill,
+    &D2Client::UNIT::PlrSkills::RemFuncUninterruptable,
+    &D2Client::UNIT::PlrSkills::RemFuncInvis,
+    &D2Client::UNIT::PlrSkills::RemFuncAttached,
+    (D2StatesRemFunc)&D2Client::UNIT::PlrSkills::RemFuncPregnant,
+    &D2Client::UNIT::PlrSkills::RemFuncStackOverlay,
+    &D2Client::UNIT::PlrSkills::SetAndRemFuncSkillDelay,
     nullptr,
     nullptr,
     nullptr,
@@ -1217,7 +1217,7 @@ void __fastcall STATES_DispatchRemFunc(D2UnitStrc * pUnit, eD2States eState) {
     nullptr,
     nullptr,
     nullptr
-}; D2_STATIC_GUARD(STATESREMFUNC, "D2Client::UNIT::PlrSkills::STATES_DispatchRemFunc::STATESREMFUNC");
+}; D2_STATIC_GUARD(STATESREMFUNC, "D2Client::UNIT::PlrSkills::StatesDispatchRemFunc::STATESREMFUNC");
 
     D2StatesTxt* pDVar1 = pUnit && (int)eState >= 0 && (int)eState < D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtStates + eState : nullptr;
     if (!pDVar1) {
@@ -1235,22 +1235,22 @@ void __fastcall STATES_DispatchRemFunc(D2UnitStrc * pUnit, eD2States eState) {
       return;
     }
 
-    CUnitEvent::CUNITEVENT_RemoveByTypeAndState(pUnit, 1, eState);
+    CUnitEvent::RemoveByTypeAndState(pUnit, 1, eState);
 }
 
 // 1.14d mac: 00126db2
-int32_t __fastcall PLRSKILLS_CanUseSkillCheck(D2UnitStrc * pUnit, D2SkillStrc * pSkill) {
+int32_t __fastcall CanUseSkillCheck(D2UnitStrc * pUnit, D2SkillStrc * pSkill) {
     uint32_t nMaxEntries;
     int32_t nCanUse = D2Common::Skills::CanUseSkill(pUnit, pSkill);
     if (nCanUse) {
       return nCanUse;
     }
 
-    D2UnitStrc* pPlayerUnit_lcl = Player::GetPlayerUnit_Net();
+    D2UnitStrc* pPlayerUnit_lcl = Player::UnitGetControlUnit();
     if (pUnit == pPlayerUnit_lcl) {
       uint32_t nEntryIdx;
       nEntryIdx = GAME::Game::GetEntryIndex();
-      nMaxEntries = GAME::Game::GAME_GetSkillDelayEndFrame();
+      nMaxEntries = GAME::Game::GetSkillDelayEndFrame();
       if (nEntryIdx < nMaxEntries) {
         return 8;
       }
@@ -1260,15 +1260,15 @@ int32_t __fastcall PLRSKILLS_CanUseSkillCheck(D2UnitStrc * pUnit, D2SkillStrc * 
     return nCanUse;
 }
 
-void __fastcall PLRSKILLS_GetParticleFromUnit_Thunk(D2UnitStrc * pUnit) {
+void __fastcall GetParticleFromUnitThunk(D2UnitStrc * pUnit) {
     Engine::Gfx::GetParticleFromUnit(pUnit);
 }
 
-void __fastcall PLRSKILLS_DrawUnitShadow_Thunk(D2UnitStrc * pUnit) {
-    Engine::Gfx::GFX_DrawUnitShadow(pUnit);
+void __fastcall DrawUnitShadowThunk(D2UnitStrc * pUnit) {
+    Engine::Gfx::DrawUnitShadow(pUnit);
 }
 
-static void * keep_004d8a30 = (0 ? (STATES_CalcDamageSeverityTier(*(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
-static void * keep_004d8d60 = (0 ? (PLRSKILLS_CalcDamageSeverityTier_Unreferenced(*(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
+static void * keep_004d8a30 = (0 ? (sStatesCalcDamageSeverityTier(*(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
+static void * keep_004d8d60 = (0 ? (sCalcDamageSeverityTier(*(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
 
 } // namespace D2Client::UNIT::PlrSkills

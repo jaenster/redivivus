@@ -28,33 +28,33 @@ namespace D2Client::GAME::RosterPets {
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
 // @sourcefile .\GAME\RosterPets.cpp
 void __stdcall FreeRosterPet();
-struct D2RosterPetStrc * __fastcall Unreferenced_00478a90(int nRosterGUID);
+struct D2RosterPetStrc * __fastcall FindRosterPet(int nRosterGUID);
 // @sourcefile .\GAME\RosterPets.cpp
 void __fastcall AddRosterPet(int32_t nRosterGUID, int32_t nOwnerGUID, int32_t nSkillId, int32_t nRosterType);
-// Registers a pet or mercenary in the client-side roster pet list. For skillID 7 (merc), first removes any existing merc for the owner, then adds the pet entry and populates seed/owner fields from pMercArg. If the merc unit already exists in the world, initializes it via MERC_InitializeFromPacket, marks it attackable, sets up its light map, and flags it for update.
+// Registers a pet or mercenary in the client-side roster pet list. For skillID 7 (merc), first removes any existing merc for the owner, then adds the pet entry and populates seed/owner fields from pMercArg. If the merc unit already exists in the world, initializes it via MercInitFromPacket, marks it attackable, sets up its light map, and flags it for update.
 void __fastcall AddRosterPetMerc(DWORD nRosterGUID, int32_t nOwnerGUID, int32_t nSkillID, int32_t nRosterType, struct D2RosterMercArg * pMercArg);
 // Removes a pet/merc entry from the global roster pet list by nRosterGUID. For skillID 7 (merc) owned by the local player, sets a deferred-removal flag (field8_0x20=1) instead of freeing immediately. Otherwise unlinks and frees the D2RosterPetStrc via FreeClientMemory.
 // @sourcefile .\GAME\RosterPets.cpp
 void __fastcall RemoveRosterPet(int32_t nRosterGUID);
 // Returns the ownership relation of a roster pet to the local player: 0=not found or different party, 1=owned by local player, 2=owned by same-party member, 3=pet type lacks the party-share flag (nFlags&0x10==0) or skill out of range. Looks up the pet by nRosterGUID, checks PetType txt flags, then compares party IDs.
-int __fastcall ROSTER_GetPetOwnershipRelation(int32_t nRosterGUID);
+int __fastcall GetPetOwnershipRelation(int32_t nRosterGUID);
 struct D2RosterPetSeedStrc * __fastcall GetSeed(int32_t nRosterGUID);
 // Returns 1 (hostile) or 0 (friendly) for two units. If pRosterUnit is a roster pet, hostility is determined by whether pUnit is the pet's owner (0) or not (delegates to CheckRostersArePartied). For non-pet units, returns 1 unless both are monsters that are allies via IsAllyOf. Null unit arguments always yield hostile.
-uint32_t __fastcall ROSTER_AreUnitsHostile(struct D2UnitStrc * pUnit, struct D2UnitStrc * pRosterUnit);
+uint32_t __fastcall AreUnitsHostile(struct D2UnitStrc * pUnit, struct D2UnitStrc * pRosterUnit);
 int32_t __fastcall CountRostersForUnitFilterBySkill(struct D2UnitStrc * pUnit, int32_t nSkillId);
 int32_t __fastcall GetRosterPetGUID(struct D2UnitStrc * pUnit, int32_t nSkillId, int32_t bAllowActive);
 BOOL __fastcall CheckIfUnitHasRosterPet(struct D2UnitStrc * pUnit);
-void __stdcall ROSTER_UpdateHostileColors();
+void __stdcall UpdateHostileColors();
 void __fastcall UpdateLifeAndArea(DWORD nRosterGUID, int32_t nHpPercent, uint16_t eLevel);
 int32_t __fastcall GetRosterPerHPPercent(int32_t nRosterGUID);
-void __fastcall ROSTERPETS_GetPetData(int32_t nRosterGUID, int * pnSkillId, int * pnField6_0x18);
-eD2LevelId __fastcall Unreferenced_004790f0(int32_t nRosterGUID);
+void __fastcall GetPetData(int32_t nRosterGUID, int * pnSkillId, int * pnField6_0x18);
+eD2LevelId __fastcall GetRosterPetLevel(int32_t nRosterGUID);
 int32_t __fastcall GetRosterClass(int32_t nRosterGUID);
 DWORD __fastcall GetRosterOwnerGUID(DWORD nRosterGUID);
 int32_t __fastcall GetSkillId(int32_t nRosterGUID);
 // Returns 1 if pUnit is hostile to the local player, 0 if friendly. If pUnit is a known roster pet, resolves to the pet's owner GUID first. Then queries the player-list hostility flag (bit 8) between the resolved GUID and the local player's GUID via GetFlag. Halts if the local player unit is missing.
-uint32_t __fastcall ROSTER_IsUnitHostileToPlayer(struct D2UnitStrc * pUnit);
-void __fastcall ROSTER_UpdateMercHostileColors(int32_t nOwnerGUID);
+uint32_t __fastcall IsUnitHostileToPlayer(struct D2UnitStrc * pUnit);
+void __fastcall UpdateMercHostileColors(int32_t nOwnerGUID);
 #endif // D2_MODULE_D2Client
 // 1 internal function (defined in .cpp)
 

@@ -4,7 +4,7 @@
   "file": "Source/D2Client/Game/Game.cpp",
   "functions": [
     {
-      "name": "GAME_HasQueuedPrimaryClick_Unref_00402a80",
+      "name": "HasQueuedPrimaryClick",
       "address": "00402a80",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "GAME_HasQueuedPrimaryClick_Unref_00402a80"
+        "HasQueuedPrimaryClick"
       ],
       "usedTypes": [
         "uint32_t"
@@ -22,7 +22,7 @@
       "dh": "392ed8ac"
     },
     {
-      "name": "TSIntrusiveList_Clear_Unref_0040f860",
+      "name": "TSIntrusiveListClear",
       "address": "0040f860",
       "lines": [
         {
@@ -32,7 +32,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "TSIntrusiveList_Clear_Unref_0040f860"
+        "TSIntrusiveListClear"
       ],
       "usedTypes": [
         "StormLinkedListStrc"
@@ -46,7 +46,7 @@
       ]
     },
     {
-      "name": "TSIntrusiveList_Clear_Unref_004179f0",
+      "name": "TSIntrusiveListClear2",
       "address": "004179f0",
       "lines": [
         {
@@ -56,7 +56,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "TSIntrusiveList_Clear_Unref_004179f0"
+        "TSIntrusiveListClear2"
       ],
       "usedTypes": [
         "StormLinkedListStrc"
@@ -70,7 +70,7 @@
       ]
     },
     {
-      "name": "TSIntrusiveList_Clear_Unref_00417a30",
+      "name": "TSIntrusiveListClear3",
       "address": "00417a30",
       "lines": [
         {
@@ -80,7 +80,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "TSIntrusiveList_Clear_Unref_00417a30"
+        "TSIntrusiveListClear3"
       ],
       "usedTypes": [
         "StormLinkedListStrc"
@@ -94,7 +94,7 @@
       ]
     },
     {
-      "name": "TSIntrusiveList_Clear_Unref_00417c30",
+      "name": "TSIntrusiveListClear4",
       "address": "00417c30",
       "lines": [
         {
@@ -104,7 +104,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "TSIntrusiveList_Clear_Unref_00417c30"
+        "TSIntrusiveListClear4"
       ],
       "usedTypes": [
         "StormLinkedListStrc"
@@ -118,7 +118,7 @@
       ]
     },
     {
-      "name": "TSIntrusiveList_Clear_Unref_0041c540",
+      "name": "TSIntrusiveListClear5",
       "address": "0041c540",
       "lines": [
         {
@@ -128,7 +128,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "TSIntrusiveList_Clear_Unref_0041c540"
+        "TSIntrusiveListClear5"
       ],
       "usedTypes": [
         "StormLinkedListStrc"
@@ -142,7 +142,7 @@
       ]
     },
     {
-      "name": "TSIntrusiveList_Clear_Unref_0041eb20",
+      "name": "TSIntrusiveListClear6",
       "address": "0041eb20",
       "lines": [
         {
@@ -152,7 +152,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "TSIntrusiveList_Clear_Unref_0041eb20"
+        "TSIntrusiveListClear6"
       ],
       "usedTypes": [
         "StormLinkedListStrc"
@@ -166,7 +166,7 @@
       ]
     },
     {
-      "name": "TSIntrusiveList_Clear_Unref_00426ac0",
+      "name": "TSIntrusiveListClear7",
       "address": "00426ac0",
       "lines": [
         {
@@ -176,7 +176,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "TSIntrusiveList_Clear_Unref_00426ac0"
+        "TSIntrusiveListClear7"
       ],
       "usedTypes": [
         "StormLinkedListStrc"
@@ -190,7 +190,7 @@
       ]
     },
     {
-      "name": "GAME_SetAppModeContinue",
+      "name": "SetAppModeContinue",
       "address": "0044b870",
       "lines": [
         {
@@ -200,12 +200,12 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "GAME_SetAppModeContinue"
+        "SetAppModeContinue"
       ],
       "dh": "7675ab4e"
     },
     {
-      "name": "GAMEDATA_TimerInitWithTickCount",
+      "name": "TimerInitWithTickCount",
       "address": "0044bdf0",
       "lines": [
         {
@@ -215,7 +215,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "GAMEDATA_TimerInitWithTickCount",
+        "TimerInitWithTickCount",
         "GetTickCount"
       ],
       "usedTypes": [
@@ -234,7 +234,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0044be10",
+      "name": "Unknown1",
       "address": "0044be10",
       "lines": [
         {
@@ -244,7 +244,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "Unreferenced_0044be10"
+        "Unknown1"
       ],
       "dh": "a1981e17",
       "paramStorage": [
@@ -255,7 +255,7 @@
       ]
     },
     {
-      "name": "GAMEDATA_SetByteInUshort",
+      "name": "SetByteInUshort",
       "address": "0044be30",
       "lines": [
         {
@@ -265,7 +265,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "GAMEDATA_SetByteInUshort"
+        "SetByteInUshort"
       ],
       "usedTypes": [
         "uint16_t",
@@ -305,7 +305,7 @@
       ]
     },
     {
-      "name": "GAME_GetRunKeyDown",
+      "name": "GetRunKeyDown",
       "address": "0044be70",
       "lines": [
         {
@@ -315,7 +315,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "GAME_GetRunKeyDown"
+        "GetRunKeyDown"
       ],
       "dh": "3b9a13d3"
     },
@@ -359,7 +359,7 @@
       "dh": "498a5185"
     },
     {
-      "name": "GAMEDATA_SetClickModifier",
+      "name": "SetClickModifier",
       "address": "0044bea0",
       "lines": [
         {
@@ -369,7 +369,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "GAMEDATA_SetClickModifier"
+        "SetClickModifier"
       ],
       "usedTypes": [
         "int32_t"
@@ -383,7 +383,7 @@
       ]
     },
     {
-      "name": "GAME_GetClickModifierDown",
+      "name": "GetClickModifierDown",
       "address": "0044beb0",
       "lines": [
         {
@@ -393,7 +393,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "GAME_GetClickModifierDown"
+        "GetClickModifierDown"
       ],
       "dh": "174303bd"
     },
@@ -416,7 +416,7 @@
       "dh": "11e868e4"
     },
     {
-      "name": "GAME_SetMouseButtonEventPending",
+      "name": "SetMouseButtonEventPending",
       "address": "0044bef0",
       "lines": [
         {
@@ -426,12 +426,12 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "GAME_SetMouseButtonEventPending"
+        "SetMouseButtonEventPending"
       ],
       "dh": "f3e4626c"
     },
     {
-      "name": "GAME_GetPrimaryClickState",
+      "name": "GetPrimaryClickState",
       "address": "0044bf00",
       "lines": [
         {
@@ -441,7 +441,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "GAME_GetPrimaryClickState"
+        "GetPrimaryClickState"
       ],
       "usedTypes": [
         "uint32_t"
@@ -449,7 +449,7 @@
       "dh": "149cff44"
     },
     {
-      "name": "GAME_GetMouseButtonEventState",
+      "name": "GetMouseButtonEventState",
       "address": "0044bf10",
       "lines": [
         {
@@ -459,12 +459,12 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "GAME_GetMouseButtonEventState"
+        "GetMouseButtonEventState"
       ],
       "dh": "dc1b2044"
     },
     {
-      "name": "GAME_GetQueuedSecondaryClick",
+      "name": "GetQueuedSecondaryClick",
       "address": "0044bf20",
       "lines": [
         {
@@ -474,12 +474,12 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "GAME_GetQueuedSecondaryClick"
+        "GetQueuedSecondaryClick"
       ],
       "dh": "c8d36e6b"
     },
     {
-      "name": "GAMEDATA_GetQueuedPrimaryClick",
+      "name": "GetQueuedPrimaryClick",
       "address": "0044bf30",
       "lines": [
         {
@@ -489,12 +489,12 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "GAMEDATA_GetQueuedPrimaryClick"
+        "GetQueuedPrimaryClick"
       ],
       "dh": "6424dc28"
     },
     {
-      "name": "UnderMouse_PrimaryClick",
+      "name": "UnderMousePrimaryClick",
       "address": "0044bf40",
       "lines": [
         {
@@ -505,9 +505,9 @@
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
         "ClickMap",
-        "UnderMouse_PrimaryClick",
+        "UnderMousePrimaryClick",
         "SetCanBeSelectedToFalse",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
@@ -524,7 +524,7 @@
       ]
     },
     {
-      "name": "GAME_HasQueuedPrimaryClick",
+      "name": "HasQueuedPrimaryClick2",
       "address": "0044bfe0",
       "lines": [
         {
@@ -534,7 +534,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "GAME_HasQueuedPrimaryClick"
+        "HasQueuedPrimaryClick2"
       ],
       "usedTypes": [
         "uint32_t"
@@ -542,7 +542,7 @@
       "dh": "c460fbf0"
     },
     {
-      "name": "GAME_HasQueuedSecondaryClickX",
+      "name": "HasQueuedSecondaryClickX",
       "address": "0044bff0",
       "lines": [
         {
@@ -552,7 +552,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "GAME_HasQueuedSecondaryClickX"
+        "HasQueuedSecondaryClickX"
       ],
       "usedTypes": [
         "uint32_t"
@@ -573,7 +573,7 @@
         "ClickMap",
         "GetMouseClickFlags",
         "ProcessQueuedPrimaryClick",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "GetMouseY",
         "GetMouseX"
       ],
@@ -597,7 +597,7 @@
         "ClickMap",
         "ProcessPrimaryClickImmediate",
         "SetCanBeSelectedToFalse",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "GetMouseY",
         "GetMouseX"
       ],
@@ -608,7 +608,7 @@
       "dh": "6ec98a8d"
     },
     {
-      "name": "INPUT_HandlePrimaryClickUp",
+      "name": "InputHandlePrimaryClickUp",
       "address": "0044c0f0",
       "lines": [
         {
@@ -618,7 +618,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "INPUT_HandlePrimaryClickUp",
+        "InputHandlePrimaryClickUp",
         "ProcessPrimaryClickImmediate"
       ],
       "usedTypes": [
@@ -661,7 +661,7 @@
       ]
     },
     {
-      "name": "INPUT_HandleRightClick",
+      "name": "InputHandleRightClick",
       "address": "0044c180",
       "lines": [
         {
@@ -672,10 +672,10 @@
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
         "GetMouseClickFlags",
-        "INPUT_HandleRightClick",
+        "InputHandleRightClick",
         "SetCanBeSelectedToFalse",
         "DrawGetTypeOfBorder",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "ClickMap",
         "SMsgBreakHandlerChain"
       ],
@@ -705,7 +705,7 @@
       "calledFunctions": [
         "ClickMap",
         "ProcessQueuedSecondaryClick",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "GetMouseY",
         "GetMouseX"
       ],
@@ -716,7 +716,7 @@
       "dh": "1b87ca3a"
     },
     {
-      "name": "Unreferenced_0044c340",
+      "name": "ResetMouseClickState",
       "address": "0044c340",
       "lines": [
         {
@@ -726,13 +726,13 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "Unreferenced_0044c340",
+        "ResetMouseClickState",
         "SetCanBeSelectedToFalse"
       ],
       "dh": "29ea7ead"
     },
     {
-      "name": "INPUT_HandleSecondaryClick",
+      "name": "InputHandleSecondaryClick",
       "address": "0044c370",
       "lines": [
         {
@@ -742,9 +742,9 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "INPUT_HandleSecondaryClick",
+        "InputHandleSecondaryClick",
         "SetCanBeSelectedToFalse",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "ClickMap",
         "SMsgBreakHandlerChain"
       ],
@@ -761,7 +761,7 @@
       ]
     },
     {
-      "name": "INPUT_HandleMouseWheel",
+      "name": "InputHandleMouseWheel",
       "address": "0044c400",
       "lines": [
         {
@@ -771,7 +771,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "INPUT_HandleMouseWheel",
+        "InputHandleMouseWheel",
         "InvokeCallbackByParam",
         "SMsgBreakHandlerChain"
       ],
@@ -787,7 +787,7 @@
       ]
     },
     {
-      "name": "INPUT_HandleScrollDown",
+      "name": "InputHandleScrollDown",
       "address": "0044c470",
       "lines": [
         {
@@ -797,7 +797,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "INPUT_HandleScrollDown",
+        "InputHandleScrollDown",
         "InvokeCallback0x1144",
         "SMsgBreakHandlerChain"
       ],
@@ -813,7 +813,7 @@
       ]
     },
     {
-      "name": "INPUT_HandleScrollUp",
+      "name": "InputHandleScrollUp",
       "address": "0044c4a0",
       "lines": [
         {
@@ -823,7 +823,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "INPUT_HandleScrollUp",
+        "InputHandleScrollUp",
         "InvokeMouseLeftButtonHandler",
         "SMsgBreakHandlerChain"
       ],
@@ -839,7 +839,7 @@
       ]
     },
     {
-      "name": "INPUT_HandlePageUpDown",
+      "name": "InputHandlePageUpDown",
       "address": "0044c4d0",
       "lines": [
         {
@@ -849,7 +849,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "INPUT_HandlePageUpDown",
+        "InputHandlePageUpDown",
         "InvokeCallback0x1152",
         "InvokeCallback0x1148",
         "SMsgBreakHandlerChain"
@@ -866,7 +866,7 @@
       ]
     },
     {
-      "name": "INPUT_HandleScrollToEnd",
+      "name": "InputHandleScrollToEnd",
       "address": "0044c520",
       "lines": [
         {
@@ -876,7 +876,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "INPUT_HandleScrollToEnd",
+        "InputHandleScrollToEnd",
         "InvokeMouseRightButtonHandler",
         "InvokeMouseMiddleButtonHandler",
         "SMsgBreakHandlerChain"
@@ -893,7 +893,7 @@
       ]
     },
     {
-      "name": "INPUT_HandleSysCommand",
+      "name": "InputHandleSysCommand",
       "address": "0044c570",
       "lines": [
         {
@@ -903,7 +903,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "INPUT_HandleSysCommand",
+        "InputHandleSysCommand",
         "IsFullscreen",
         "SMsgBreakHandlerChain"
       ],
@@ -921,7 +921,7 @@
       ]
     },
     {
-      "name": "INPUT_HandlePassthrough",
+      "name": "InputHandlePassthrough",
       "address": "0044c5c0",
       "lines": [
         {
@@ -931,7 +931,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "INPUT_HandlePassthrough",
+        "InputHandlePassthrough",
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
@@ -979,7 +979,7 @@
       ]
     },
     {
-      "name": "ClientInit_Noop04_Unref_0044c6a0",
+      "name": "Unknown2",
       "address": "0044c6a0",
       "lines": [
         {
@@ -989,7 +989,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "ClientInit_Noop04_Unref_0044c6a0"
+        "Unknown2"
       ],
       "usedTypes": [
         "D2IniConfigStrc"
@@ -1003,7 +1003,7 @@
       ]
     },
     {
-      "name": "GAMEDATA_CheckAutomapCenterOnLoad",
+      "name": "CheckAutomapCenterOnLoad",
       "address": "0044c6b0",
       "lines": [
         {
@@ -1013,14 +1013,14 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "GAMEDATA_CheckAutomapCenterOnLoad",
+        "CheckAutomapCenterOnLoad",
         "CloseActivePanels",
         "CenterOnPlayer"
       ],
       "dh": "f494a8a4"
     },
     {
-      "name": "NET_D2GS_CLIENT_HandleAllNonVariableSizePackets",
+      "name": "D2GSHandleAllNonVariableSizePackets",
       "address": "0044c6e0",
       "lines": [
         {
@@ -1030,11 +1030,11 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "NET_D2GS_CLIENT_HandleAllNonVariableSizePackets",
+        "D2GSHandleAllNonVariableSizePackets",
         "ExtractPacketSizeFrom0xAE",
-        "NET_D2GS_CLIENT_PacketHandle_from0xAF",
+        "SCmdConnectionState",
         "ExtractPacketSizeTo0xAE",
-        "NET_D2GS_CLIENT_PacketHandle_to0xAF"
+        "D2GSPacketHandleTo0xAF"
       ],
       "usedTypes": [
         "uint8_t"
@@ -1054,7 +1054,7 @@
       "calledFunctions": [
         "GameLoop",
         "DrlgRoomGetRoomFromAct",
-        "DRLGROOM_SpawnRandomMonsters",
+        "DrlgRoomSpawnRandomMonsters",
         "CreateUnitsForMissiles",
         "DenOfEvilLight"
       ],
@@ -1078,11 +1078,11 @@
         "ClientSideGameLoop",
         "GetTickCount",
         "GameLoop",
-        "CLIENT_UpdateUnitGfxState",
+        "UpdateUnitGfxState",
         "GetCurrentRoom",
         "AnimateTiles",
-        "ClientLight_UpdateLightTimers",
-        "GFXProcessGameGfxLists",
+        "UpdateLightTimers",
+        "GfxProcessGameGfxLists",
         "DrlgEnvUpdatePeriodOfDay",
         "UpdateObjectAutoLightOnPeriodChange",
         "GetDrlgFromAct",
@@ -1096,7 +1096,7 @@
       "dh": "cb1e13b9"
     },
     {
-      "name": "GAMEDATA_InitializeEclipseEnvironment",
+      "name": "InitEclipseEnvironment",
       "address": "0044c820",
       "lines": [
         {
@@ -1106,7 +1106,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "GAMEDATA_InitializeEclipseEnvironment",
+        "InitEclipseEnvironment",
         "GetCurrentRoom",
         "DrlgEnvInitEnvironment"
       ],
@@ -1117,7 +1117,7 @@
       "dh": "e551fa18"
     },
     {
-      "name": "ExitFunction",
+      "name": "ExitFunc",
       "address": "0044c850",
       "lines": [
         {
@@ -1127,7 +1127,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "ExitFunction",
+        "ExitFunc",
         "D2GfxDestroyWindow",
         "Release"
       ],
@@ -1148,7 +1148,7 @@
       ]
     },
     {
-      "name": "D2CLIENT_SetExitVar2",
+      "name": "SetExitVar2",
       "address": "0044c860",
       "lines": [
         {
@@ -1158,7 +1158,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "D2CLIENT_SetExitVar2"
+        "SetExitVar2"
       ],
       "dh": "5dec354f",
       "paramStorage": [
@@ -1169,7 +1169,7 @@
       ]
     },
     {
-      "name": "GAMEDATA_GetExitFlag2",
+      "name": "GetExitFlag2",
       "address": "0044c870",
       "lines": [
         {
@@ -1179,21 +1179,21 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "GAMEDATA_GetExitFlag2"
+        "GetExitFlag2"
       ],
       "dh": "cacd9f53"
     },
     {
-      "name": "thunk_WEATHER_FreeDC6Graphics",
+      "name": "WeatherFreeDC6GraphicsThunk",
       "address": "0044c880",
       "lines": [],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "WEATHER_FreeDC6Graphics"
+        "FreeDC6Graphics"
       ]
     },
     {
-      "name": "GAME_FreeClientSideStructures",
+      "name": "FreeClientSideStructures",
       "address": "0044c890",
       "lines": [
         {
@@ -1203,8 +1203,8 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "GAME_FreeClientSideStructures",
-        "WEATHER_FreeDC6Graphics",
+        "FreeClientSideStructures",
+        "FreeDC6Graphics",
         "FreeGamePalShift",
         "FreeAllUnits",
         "FreeAct",
@@ -1213,8 +1213,8 @@
         "GfxShutdownSpriteCacheAndCofSystem",
         "FreeGameView",
         "FreeDraw",
-        "ENV_FreeClientSide_NoOp",
-        "LIGHTMAP_FreeAll",
+        "EnvFreeClientSideNoOp",
+        "FreeAll",
         "Free",
         "FreeMemoryPool",
         "memset",
@@ -1223,7 +1223,7 @@
       "dh": "50bdce7d"
     },
     {
-      "name": "GAMEDATA_SetDrawFunction",
+      "name": "SetDrawFunc",
       "address": "0044c930",
       "lines": [
         {
@@ -1233,7 +1233,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "GAMEDATA_SetDrawFunction"
+        "SetDrawFunc"
       ],
       "usedTypes": [
         "int32_t"
@@ -1247,7 +1247,7 @@
       ]
     },
     {
-      "name": "GAMEDATA_GetCurrentLevelBlankScreen",
+      "name": "GetCurrentLevelBlankScreen",
       "address": "0044c950",
       "lines": [
         {
@@ -1257,7 +1257,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "GAMEDATA_GetCurrentLevelBlankScreen",
+        "GetCurrentLevelBlankScreen",
         "GetCurrentRoom",
         "DrlgRoomGetLevelIdFromRoom",
         "LevelsGetLine",
@@ -1281,13 +1281,13 @@
         "InGameDraw",
         "CleanupAfterLoadingAct",
         "EndCutSceneReturnSceneState",
-        "GetPlayerUnit_UI",
-        "VIEW_GetViewRect",
+        "GetPlayerUnitUI",
+        "GetViewRect",
         "GetScreenX",
         "GetScreenY",
-        "SHAKE_AdjustCenterByShake",
+        "ShakeAdjustCenterByShake",
         "SetCenterXY",
-        "GAMEVIEW_PrepareScene",
+        "PrepareScene",
         "WeatherEffects",
         "DrlgEnvGetLightColorFromAct",
         "SetGlobalLight",
@@ -1306,7 +1306,7 @@
         "RendererDrawOutOfGameScene",
         "Unknown4",
         "DrawCursor",
-        "DRAW_UI_FPSStats",
+        "DrawUIFPSStats",
         "ClearScreen",
         "EndScene"
       ],
@@ -1362,7 +1362,7 @@
       "dh": "4e0f2148"
     },
     {
-      "name": "ComputeFrameSkipLevel",
+      "name": "CalcFrameSkipLevel",
       "address": "0044cca0",
       "lines": [
         {
@@ -1372,7 +1372,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "ComputeFrameSkipLevel"
+        "CalcFrameSkipLevel"
       ],
       "usedTypes": [
         "int32_t",
@@ -1406,7 +1406,7 @@
       "dh": "0d6c5601"
     },
     {
-      "name": "Unreferenced_0044cd40",
+      "name": "ResetFrameStats",
       "address": "0044cd40",
       "lines": [
         {
@@ -1416,12 +1416,12 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "Unreferenced_0044cd40"
+        "ResetFrameStats"
       ],
       "dh": "8b83c544"
     },
     {
-      "name": "GAMEDATA_SendPeriodicPing",
+      "name": "SendPeriodicPing",
       "address": "0044cd70",
       "lines": [
         {
@@ -1431,14 +1431,14 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "GAMEDATA_SendPeriodicPing",
+        "SendPeriodicPing",
         "GetTickCount",
-        "NET_D2GS_CLIENT_Send_0x6D_PING"
+        "SendPing"
       ],
       "dh": "bbc0442f"
     },
     {
-      "name": "NET_D2GS_CLIENT_Incoming0x8F_HEARTBEAT_PING",
+      "name": "SCmdHeartbeatPing",
       "address": "0044cdb0",
       "lines": [
         {
@@ -1448,7 +1448,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "NET_D2GS_CLIENT_Incoming0x8F_HEARTBEAT_PING",
+        "SCmdHeartbeatPing",
         "GetTickCount"
       ],
       "dh": "a9775634",
@@ -1460,7 +1460,7 @@
       ]
     },
     {
-      "name": "GAME_SetSkillDelayEndFrame",
+      "name": "SetSkillDelayEndFrame",
       "address": "0044ce40",
       "lines": [
         {
@@ -1470,7 +1470,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "GAME_SetSkillDelayEndFrame"
+        "SetSkillDelayEndFrame"
       ],
       "usedTypes": [
         "int32_t"
@@ -1484,7 +1484,7 @@
       ]
     },
     {
-      "name": "GAME_GetSkillDelayEndFrame",
+      "name": "GetSkillDelayEndFrame",
       "address": "0044ce50",
       "lines": [
         {
@@ -1494,7 +1494,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "GAME_GetSkillDelayEndFrame"
+        "GetSkillDelayEndFrame"
       ],
       "usedTypes": [
         "uint32_t"
@@ -1520,7 +1520,7 @@
       "dh": "57fdd36b"
     },
     {
-      "name": "GAME_GetAveragePing",
+      "name": "GetAveragePing",
       "address": "0044ce70",
       "lines": [
         {
@@ -1530,7 +1530,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "GAME_GetAveragePing"
+        "GetAveragePing"
       ],
       "usedTypes": [
         "uint32_t"
@@ -1538,7 +1538,7 @@
       "dh": "8ec9e7fd"
     },
     {
-      "name": "GAME_GetWardenResponseTickPart4Ptr",
+      "name": "GetWardenResponseTickPart4Ptr",
       "address": "0044ce80",
       "lines": [
         {
@@ -1548,7 +1548,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "GAME_GetWardenResponseTickPart4Ptr"
+        "GetWardenResponseTickPart4Ptr"
       ],
       "dh": "84371b58"
     },
@@ -1574,7 +1574,7 @@
       "dh": "95ced930"
     },
     {
-      "name": "pfModes_Save",
+      "name": "PfModesSave",
       "address": "0044d080",
       "lines": [
         {
@@ -1584,7 +1584,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "pfModes_Save",
+        "PfModesSave",
         "ClientAppModeQueue"
       ],
       "usedTypes": [
@@ -1593,7 +1593,7 @@
       "dh": "348e9d7b"
     },
     {
-      "name": "BetaScreen_NextPage",
+      "name": "BetaScreenNextPage",
       "address": "0044d0a0",
       "lines": [
         {
@@ -1603,7 +1603,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "BetaScreen_NextPage",
+        "BetaScreenNextPage",
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
@@ -1618,7 +1618,7 @@
       ]
     },
     {
-      "name": "BetaScreen_NextPageIfVisible",
+      "name": "BetaScreenNextPageIfVisible",
       "address": "0044d0d0",
       "lines": [
         {
@@ -1628,7 +1628,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "BetaScreen_NextPageIfVisible",
+        "BetaScreenNextPageIfVisible",
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
@@ -1656,14 +1656,14 @@
         "DrawBetaScreen",
         "EndCutSceneReturnSceneState",
         "BeginScene",
-        "IMAGE_LoadDC6Ex",
+        "ImageLoadDC6Ex",
         "GetTickCount",
         "LoadActPalette",
         "memset",
         "DrawImage",
         "EndScene",
-        "DC6_FreeAndDelete",
-        "D2CLIENT_SetExitVar1"
+        "DC6FreeAndDelete",
+        "SetExitVar1"
       ],
       "usedTypes": [
         "D2GfxDataStrc",
@@ -1681,7 +1681,7 @@
       ]
     },
     {
-      "name": "GAMEDATA_IsMouseInRect",
+      "name": "sIsMouseInRect",
       "address": "0044d320",
       "lines": [
         {
@@ -1691,7 +1691,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "GAMEDATA_IsMouseInRect",
+        "sIsMouseInRect",
         "GetMouseX",
         "GetMouseY"
       ],
@@ -1719,7 +1719,7 @@
       ]
     },
     {
-      "name": "Congratz_SetOkClicked",
+      "name": "CongratzSetOkClicked",
       "address": "0044d360",
       "lines": [
         {
@@ -1729,7 +1729,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "Congratz_SetOkClicked",
+        "CongratzSetOkClicked",
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
@@ -1744,7 +1744,7 @@
       ]
     },
     {
-      "name": "GAMEDATA_GetCenteredTextX",
+      "name": "GetCenteredTextX",
       "address": "0044d390",
       "lines": [
         {
@@ -1754,7 +1754,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "GAMEDATA_GetCenteredTextX",
+        "GetCenteredTextX",
         "GetLocaleString",
         "strcpy",
         "DrawText0"
@@ -1777,7 +1777,7 @@
       ]
     },
     {
-      "name": "GAMEDATA_DrawLoadingScreenText",
+      "name": "DrawLoadingScreenText",
       "address": "0044d3e0",
       "lines": [
         {
@@ -1787,12 +1787,12 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "GAMEDATA_DrawLoadingScreenText",
+        "DrawLoadingScreenText",
         "GetLocaleString",
         "strcpy",
         "DrawText0",
         "D2WinFontDrawText",
-        "GAMEDATA_GetCenteredTextX"
+        "GetCenteredTextX"
       ],
       "usedTypes": [
         "WCHAR",
@@ -1816,7 +1816,7 @@
       "dh": "9abaf99a"
     },
     {
-      "name": "D2CLIENT_SetExitVar3ToTrue",
+      "name": "SetExitVar3ToTrue",
       "address": "0044d520",
       "lines": [
         {
@@ -1826,7 +1826,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "D2CLIENT_SetExitVar3ToTrue"
+        "SetExitVar3ToTrue"
       ],
       "dh": "2c4f6d98"
     },
@@ -1855,7 +1855,7 @@
       ]
     },
     {
-      "name": "GAME_GetBNetClientCallbacks",
+      "name": "GetBNetClientCallbacks",
       "address": "0044d540",
       "lines": [
         {
@@ -1865,7 +1865,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "GAME_GetBNetClientCallbacks"
+        "GetBNetClientCallbacks"
       ],
       "usedTypes": [
         "D2BNetClientCallbacksStrc"
@@ -1873,7 +1873,7 @@
       "dh": "342c40fe"
     },
     {
-      "name": "pfModes_ExitGame",
+      "name": "PfModesExitGame",
       "address": "0044d550",
       "lines": [
         {
@@ -1883,13 +1883,13 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "pfModes_ExitGame",
-        "VIEW_FreeLookupTables",
-        "UI_FreeCursor",
+        "PfModesExitGame",
+        "FreeLookupTables",
+        "UIFreeCursor",
         "FreeGameRecord",
         "ClearBothRosterLists",
         "FreeRosterPet",
-        "MESSAGE_UndoLastEventRegistrations"
+        "UndoLastEventRegistrations"
       ],
       "usedTypes": [
         "eD2ClientAppMode"
@@ -1897,7 +1897,7 @@
       "dh": "4637b550"
     },
     {
-      "name": "ClientInit_NoSaveFlag",
+      "name": "NoSaveFlag",
       "address": "0044d580",
       "lines": [
         {
@@ -1907,7 +1907,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "ClientInit_NoSaveFlag",
+        "NoSaveFlag",
         "PlayerSaveEnableSaveFileWriting"
       ],
       "usedTypes": [
@@ -1922,7 +1922,7 @@
       ]
     },
     {
-      "name": "ClientInit_StartingAct",
+      "name": "StartingAct",
       "address": "0044d5a0",
       "lines": [
         {
@@ -1932,7 +1932,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "ClientInit_StartingAct",
+        "StartingAct",
         "InitStartingAct",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -1950,7 +1950,7 @@
       ]
     },
     {
-      "name": "ClientInit_JoinTcpIpServer",
+      "name": "JoinTcpIpServer",
       "address": "0044d5f0",
       "lines": [
         {
@@ -1960,7 +1960,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "ClientInit_JoinTcpIpServer",
+        "JoinTcpIpServer",
         "SStrCopy"
       ],
       "usedTypes": [
@@ -1975,7 +1975,7 @@
       ]
     },
     {
-      "name": "ClientInit_JoinBNetServer",
+      "name": "JoinBNetServer",
       "address": "0044d650",
       "lines": [
         {
@@ -1985,7 +1985,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "ClientInit_JoinBNetServer",
+        "JoinBNetServer",
         "SStrCopy"
       ],
       "usedTypes": [
@@ -2000,7 +2000,7 @@
       ]
     },
     {
-      "name": "ClientInit_JoinMcpServer",
+      "name": "JoinMcpServer",
       "address": "0044d680",
       "lines": [
         {
@@ -2010,7 +2010,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "ClientInit_JoinMcpServer",
+        "JoinMcpServer",
         "SStrCopy"
       ],
       "usedTypes": [
@@ -2025,7 +2025,7 @@
       ]
     },
     {
-      "name": "ClientInit_PlayerClass",
+      "name": "PlayerClass",
       "address": "0044d6b0",
       "lines": [
         {
@@ -2035,7 +2035,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "ClientInit_PlayerClass"
+        "PlayerClass"
       ],
       "usedTypes": [
         "D2IniConfigStrc"
@@ -2049,7 +2049,7 @@
       ]
     },
     {
-      "name": "ClientInit_Noop04",
+      "name": "Unknown3",
       "address": "0044d730",
       "lines": [
         {
@@ -2059,7 +2059,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "ClientInit_Noop04"
+        "Unknown3"
       ],
       "usedTypes": [
         "D2IniConfigStrc"
@@ -2073,7 +2073,7 @@
       ]
     },
     {
-      "name": "ClientInit_Noop05",
+      "name": "Unknown4",
       "address": "0044d740",
       "lines": [
         {
@@ -2083,7 +2083,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "ClientInit_Noop05"
+        "Unknown4"
       ],
       "usedTypes": [
         "D2IniConfigStrc"
@@ -2097,7 +2097,7 @@
       ]
     },
     {
-      "name": "ClientInit_Noop03",
+      "name": "InitInvincible",
       "address": "0044d750",
       "lines": [
         {
@@ -2107,7 +2107,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "ClientInit_Noop03"
+        "InitInvincible"
       ],
       "usedTypes": [
         "D2IniConfigStrc"
@@ -2121,7 +2121,7 @@
       ]
     },
     {
-      "name": "ClientInit_Fullscreen",
+      "name": "Fullscreen",
       "address": "0044d760",
       "lines": [
         {
@@ -2131,7 +2131,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "ClientInit_Fullscreen",
+        "Fullscreen",
         "SetCurrentEngineToOne"
       ],
       "usedTypes": [
@@ -2146,7 +2146,7 @@
       ]
     },
     {
-      "name": "ClientInit_AspectRatio",
+      "name": "AspectRatio",
       "address": "0044d770",
       "lines": [
         {
@@ -2156,7 +2156,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "ClientInit_AspectRatio",
+        "AspectRatio",
         "DisableFixAspect"
       ],
       "usedTypes": [
@@ -2171,7 +2171,7 @@
       ]
     },
     {
-      "name": "ClientInit_Renderer_3DFX",
+      "name": "Renderer3DFX",
       "address": "0044d780",
       "lines": [
         {
@@ -2181,8 +2181,8 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "ClientInit_Renderer_3DFX",
-        "RENDERER_Set3DFX"
+        "Renderer3DFX",
+        "RendererSet3DFX"
       ],
       "usedTypes": [
         "D2IniConfigStrc"
@@ -2196,7 +2196,7 @@
       ]
     },
     {
-      "name": "ClientInit_Renderer_OpenGL",
+      "name": "RendererOpenGL",
       "address": "0044d790",
       "lines": [
         {
@@ -2206,8 +2206,8 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "ClientInit_Renderer_OpenGL",
-        "RENDERER_SetOpenGL"
+        "RendererOpenGL",
+        "RendererSetOpenGL"
       ],
       "usedTypes": [
         "D2IniConfigStrc"
@@ -2221,7 +2221,7 @@
       ]
     },
     {
-      "name": "ClientInit_Renderer_D3D",
+      "name": "RendererD3D",
       "address": "0044d7a0",
       "lines": [
         {
@@ -2231,8 +2231,8 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "ClientInit_Renderer_D3D",
-        "RENDERER_SetMode6"
+        "RendererD3D",
+        "RendererSetMode6"
       ],
       "usedTypes": [
         "D2IniConfigStrc"
@@ -2246,7 +2246,7 @@
       ]
     },
     {
-      "name": "ClientInit_Renderer_Rave",
+      "name": "RendererRave",
       "address": "0044d7b0",
       "lines": [
         {
@@ -2256,8 +2256,8 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "ClientInit_Renderer_Rave",
-        "RENDERER_SetMode7"
+        "RendererRave",
+        "RendererSetMode7"
       ],
       "usedTypes": [
         "D2IniConfigStrc"
@@ -2271,7 +2271,7 @@
       ]
     },
     {
-      "name": "ClientInit_Noop01",
+      "name": "Unknown5",
       "address": "0044d7c0",
       "lines": [
         {
@@ -2281,7 +2281,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "ClientInit_Noop01"
+        "Unknown5"
       ],
       "usedTypes": [
         "D2IniConfigStrc"
@@ -2295,7 +2295,7 @@
       ]
     },
     {
-      "name": "ClientInit_Gamma",
+      "name": "Gamma",
       "address": "0044d7d0",
       "lines": [
         {
@@ -2305,8 +2305,8 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "ClientInit_Gamma",
-        "SetupGamma"
+        "Gamma",
+        "InitGamma"
       ],
       "usedTypes": [
         "D2IniConfigStrc"
@@ -2320,7 +2320,7 @@
       ]
     },
     {
-      "name": "ClientInit_Vsync",
+      "name": "Vsync",
       "address": "0044d7e0",
       "lines": [
         {
@@ -2330,7 +2330,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "ClientInit_Vsync",
+        "Vsync",
         "EnableVSync"
       ],
       "usedTypes": [
@@ -2345,7 +2345,7 @@
       ]
     },
     {
-      "name": "ClientInit_Noop06",
+      "name": "Unknown7",
       "address": "0044d7f0",
       "lines": [
         {
@@ -2355,7 +2355,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "ClientInit_Noop06"
+        "Unknown7"
       ],
       "usedTypes": [
         "D2IniConfigStrc"
@@ -2369,7 +2369,7 @@
       ]
     },
     {
-      "name": "ClientInit_Noop12",
+      "name": "InitNoSound",
       "address": "0044d800",
       "lines": [
         {
@@ -2379,7 +2379,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "ClientInit_Noop12"
+        "InitNoSound"
       ],
       "usedTypes": [
         "D2IniConfigStrc"
@@ -2393,7 +2393,7 @@
       ]
     },
     {
-      "name": "ClientInit_Noop02",
+      "name": "InitFrameRate",
       "address": "0044d810",
       "lines": [
         {
@@ -2403,7 +2403,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "ClientInit_Noop02"
+        "InitFrameRate"
       ],
       "usedTypes": [
         "D2IniConfigStrc"
@@ -2417,7 +2417,7 @@
       ]
     },
     {
-      "name": "ClientInit_Noop07",
+      "name": "Unknown6",
       "address": "0044d820",
       "lines": [
         {
@@ -2427,7 +2427,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "ClientInit_Noop07"
+        "Unknown6"
       ],
       "usedTypes": [
         "D2IniConfigStrc"
@@ -2441,7 +2441,7 @@
       ]
     },
     {
-      "name": "ClientInit_Noop08",
+      "name": "Unknown9",
       "address": "0044d830",
       "lines": [
         {
@@ -2451,7 +2451,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "ClientInit_Noop08"
+        "Unknown9"
       ],
       "usedTypes": [
         "D2IniConfigStrc"
@@ -2465,7 +2465,7 @@
       ]
     },
     {
-      "name": "ClientInit_Log",
+      "name": "Log",
       "address": "0044d840",
       "lines": [
         {
@@ -2475,7 +2475,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "ClientInit_Log",
+        "Log",
         "LoggingEnableLogFile"
       ],
       "usedTypes": [
@@ -2490,7 +2490,7 @@
       ]
     },
     {
-      "name": "ClientInit_CustomSeed",
+      "name": "CustomSeed",
       "address": "0044d860",
       "lines": [
         {
@@ -2500,7 +2500,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "ClientInit_CustomSeed",
+        "CustomSeed",
         "SetForcedGameSeed"
       ],
       "usedTypes": [
@@ -2515,7 +2515,7 @@
       ]
     },
     {
-      "name": "ClientInit_Noop09",
+      "name": "Unknown8",
       "address": "0044d880",
       "lines": [
         {
@@ -2525,7 +2525,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "ClientInit_Noop09"
+        "Unknown8"
       ],
       "usedTypes": [
         "D2IniConfigStrc"
@@ -2539,7 +2539,7 @@
       ]
     },
     {
-      "name": "ClientInit_CharName",
+      "name": "CharName",
       "address": "0044d890",
       "lines": [
         {
@@ -2549,7 +2549,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "ClientInit_CharName",
+        "CharName",
         "strncpy"
       ],
       "usedTypes": [
@@ -2564,7 +2564,7 @@
       ]
     },
     {
-      "name": "ClientInit_Realm",
+      "name": "GameRealm",
       "address": "0044d900",
       "lines": [
         {
@@ -2574,7 +2574,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "ClientInit_Realm",
+        "GameRealm",
         "SStrCopy"
       ],
       "usedTypes": [
@@ -2589,7 +2589,7 @@
       ]
     },
     {
-      "name": "ClientInit_ArenaFlags",
+      "name": "ArenaFlags",
       "address": "0044d920",
       "lines": [
         {
@@ -2599,8 +2599,8 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "ClientInit_ArenaFlags",
-        "CLIENT_ToggleDefaultActiveFlag"
+        "ArenaFlags",
+        "ToggleDefaultActiveFlag"
       ],
       "usedTypes": [
         "D2IniConfigStrc"
@@ -2614,7 +2614,7 @@
       ]
     },
     {
-      "name": "ClientInit_Noop10",
+      "name": "InitCheats",
       "address": "0044d930",
       "lines": [
         {
@@ -2624,7 +2624,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "ClientInit_Noop10"
+        "InitCheats"
       ],
       "usedTypes": [
         "D2IniConfigStrc"
@@ -2638,7 +2638,7 @@
       ]
     },
     {
-      "name": "ClientInit_Noop11",
+      "name": "InitTeen",
       "address": "0044d940",
       "lines": [
         {
@@ -2648,7 +2648,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "ClientInit_Noop11"
+        "InitTeen"
       ],
       "usedTypes": [
         "D2IniConfigStrc"
@@ -2662,7 +2662,7 @@
       ]
     },
     {
-      "name": "ClientInit_Noop15",
+      "name": "InitQuestAll",
       "address": "0044d950",
       "lines": [
         {
@@ -2672,7 +2672,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "ClientInit_Noop15"
+        "InitQuestAll"
       ],
       "usedTypes": [
         "D2IniConfigStrc"
@@ -2686,7 +2686,7 @@
       ]
     },
     {
-      "name": "ClientInit_PlayerClassId",
+      "name": "PlayerClassId",
       "address": "0044d960",
       "lines": [
         {
@@ -2696,8 +2696,8 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "ClientInit_PlayerClassId",
-        "CLIENT_SetDefaultCharClass"
+        "PlayerClassId",
+        "SetDefaultCharClass"
       ],
       "usedTypes": [
         "D2IniConfigStrc"
@@ -2711,7 +2711,7 @@
       ]
     },
     {
-      "name": "GLOBAL_SetGameVersionInfo",
+      "name": "GlobalSetGameVersionInfo",
       "address": "0044d970",
       "lines": [
         {
@@ -2721,7 +2721,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "GLOBAL_SetGameVersionInfo"
+        "GlobalSetGameVersionInfo"
       ],
       "usedTypes": [
         "D2IniConfigStrc"
@@ -2735,7 +2735,7 @@
       ]
     },
     {
-      "name": "ClientInit_Noop13",
+      "name": "InitNoPreload",
       "address": "0044d980",
       "lines": [
         {
@@ -2745,7 +2745,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "ClientInit_Noop13"
+        "InitNoPreload"
       ],
       "usedTypes": [
         "D2IniConfigStrc"
@@ -2759,7 +2759,7 @@
       ]
     },
     {
-      "name": "ClientInit_Noop14",
+      "name": "InitLowEnd",
       "address": "0044d990",
       "lines": [
         {
@@ -2769,7 +2769,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "ClientInit_Noop14"
+        "InitLowEnd"
       ],
       "usedTypes": [
         "D2IniConfigStrc"
@@ -2783,7 +2783,7 @@
       ]
     },
     {
-      "name": "ClientInit_NoCompression",
+      "name": "NoCompression",
       "address": "0044d9a0",
       "lines": [
         {
@@ -2793,7 +2793,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "ClientInit_NoCompression",
+        "NoCompression",
         "SetCompressedDataGlobalAndSaveItToRegistry"
       ],
       "usedTypes": [
@@ -2808,7 +2808,7 @@
       ]
     },
     {
-      "name": "ClientInit_UseTxt",
+      "name": "UseTxt",
       "address": "0044d9c0",
       "lines": [
         {
@@ -2818,7 +2818,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "ClientInit_UseTxt",
+        "UseTxt",
         "SgtDataTableSetupIfUseTxt"
       ],
       "usedTypes": [
@@ -2833,7 +2833,7 @@
       ]
     },
     {
-      "name": "ClientInit_Noop16",
+      "name": "InitBuild",
       "address": "0044d9e0",
       "lines": [
         {
@@ -2843,7 +2843,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "ClientInit_Noop16"
+        "InitBuild"
       ],
       "usedTypes": [
         "D2IniConfigStrc"
@@ -2882,7 +2882,7 @@
       ]
     },
     {
-      "name": "GAMEDATA_GetExitFlag3",
+      "name": "GetExitFlag3",
       "address": "0044da30",
       "lines": [
         {
@@ -2892,12 +2892,12 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "GAMEDATA_GetExitFlag3"
+        "GetExitFlag3"
       ],
       "dh": "05b0ed55"
     },
     {
-      "name": "UI_ResetInputState",
+      "name": "UIResetInputState",
       "address": "0044da40",
       "lines": [
         {
@@ -2907,13 +2907,13 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "UI_ResetInputState",
+        "UIResetInputState",
         "ClearSelectedUnit"
       ],
       "dh": "b14af66e"
     },
     {
-      "name": "GAMEDATA_ClearQueuedClicks",
+      "name": "ClearQueuedClicks",
       "address": "0044da70",
       "lines": [
         {
@@ -2923,7 +2923,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "GAMEDATA_ClearQueuedClicks"
+        "ClearQueuedClicks"
       ],
       "dh": "a0f8f979"
     },
@@ -2946,7 +2946,7 @@
       "dh": "f446e61d"
     },
     {
-      "name": "GAMEDATA_GetGlobalTickCount",
+      "name": "GetGlobalTickCount",
       "address": "0044daa0",
       "lines": [
         {
@@ -2956,7 +2956,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "GAMEDATA_GetGlobalTickCount"
+        "GetGlobalTickCount"
       ],
       "usedTypes": [
         "uint32_t"
@@ -2964,7 +2964,7 @@
       "dh": "16777565"
     },
     {
-      "name": "GAMEDATA_GetGlobalTickCount_Unref_0044dab0",
+      "name": "GetGlobalTickCount2",
       "address": "0044dab0",
       "lines": [
         {
@@ -2974,7 +2974,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "GAMEDATA_GetGlobalTickCount_Unref_0044dab0"
+        "GetGlobalTickCount2"
       ],
       "usedTypes": [
         "uint32_t"
@@ -2982,7 +2982,7 @@
       "dh": "ec5d307d"
     },
     {
-      "name": "GAME_GetSyncTickCount",
+      "name": "GetSyncTickCount",
       "address": "0044dac0",
       "lines": [
         {
@@ -2992,7 +2992,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "GAME_GetSyncTickCount"
+        "GetSyncTickCount"
       ],
       "usedTypes": [
         "uint32_t"
@@ -3000,7 +3000,7 @@
       "dh": "a5b63743"
     },
     {
-      "name": "GAME_SetSyncTickCount",
+      "name": "SetSyncTickCount",
       "address": "0044dad0",
       "lines": [
         {
@@ -3010,7 +3010,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "GAME_SetSyncTickCount"
+        "SetSyncTickCount"
       ],
       "usedTypes": [
         "uint32_t"
@@ -3024,7 +3024,7 @@
       ]
     },
     {
-      "name": "GAMEDATA_GetFpsDrawn",
+      "name": "GetFpsDrawn",
       "address": "0044dae0",
       "lines": [
         {
@@ -3034,7 +3034,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "GAMEDATA_GetFpsDrawn"
+        "GetFpsDrawn"
       ],
       "usedTypes": [
         "uint32_t"
@@ -3060,7 +3060,7 @@
       "dh": "e7eac254"
     },
     {
-      "name": "gnRecordingIndex",
+      "name": "GnRecordingIndex",
       "address": "0044db00",
       "lines": [
         {
@@ -3070,7 +3070,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "gnRecordingIndex"
+        "GnRecordingIndex"
       ],
       "usedTypes": [
         "int32_t"
@@ -3096,7 +3096,7 @@
       "dh": "0c4a0af5"
     },
     {
-      "name": "GAME_GetClientPoolManager",
+      "name": "GetClientPoolManager",
       "address": "0044db20",
       "lines": [
         {
@@ -3106,7 +3106,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "GAME_GetClientPoolManager"
+        "GetClientPoolManager"
       ],
       "usedTypes": [
         "D2PoolManagerStrc"
@@ -3114,7 +3114,7 @@
       "dh": "e37c4935"
     },
     {
-      "name": "CLIENT_GetD2GSGameType",
+      "name": "GetD2GSGameType",
       "address": "0044db30",
       "lines": [
         {
@@ -3124,7 +3124,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "CLIENT_GetD2GSGameType"
+        "GetD2GSGameType"
       ],
       "usedTypes": [
         "eD2GSGameType"
@@ -3132,7 +3132,7 @@
       "dh": "81f271ca"
     },
     {
-      "name": "GAMEDATA_ExtendTimeout",
+      "name": "ExtendTimeout",
       "address": "0044db40",
       "lines": [
         {
@@ -3142,7 +3142,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "GAMEDATA_ExtendTimeout",
+        "ExtendTimeout",
         "GetTickCount"
       ],
       "usedTypes": [
@@ -3157,7 +3157,7 @@
       ]
     },
     {
-      "name": "GAMEDATA_LoadActTiles",
+      "name": "LoadActTiles",
       "address": "0044db60",
       "lines": [
         {
@@ -3167,7 +3167,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "GAMEDATA_LoadActTiles",
+        "LoadActTiles",
         "LvlTypesCheckIfTypeIsAssignedToAct",
         "GetLvlTypeFilename",
         "Alloc"
@@ -3184,7 +3184,7 @@
       ]
     },
     {
-      "name": "GAMEDATA_CheckColorTxtOverride",
+      "name": "CheckColorTxtOverride",
       "address": "0044dbe0",
       "lines": [
         {
@@ -3194,7 +3194,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "GAMEDATA_CheckColorTxtOverride",
+        "CheckColorTxtOverride",
         "CheckIfFileExists",
         "D2FILE_ReadFile",
         "D2FILE_CloseFile"
@@ -3205,7 +3205,7 @@
       "dh": "69189c3d"
     },
     {
-      "name": "GAME_ToggleBloodFlag",
+      "name": "ToggleBloodFlag",
       "address": "0044dc40",
       "lines": [
         {
@@ -3215,12 +3215,12 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "GAME_ToggleBloodFlag"
+        "ToggleBloodFlag"
       ],
       "dh": "c8ec390a"
     },
     {
-      "name": "GAMEDATA_GetBloodFlag",
+      "name": "GetBloodFlag",
       "address": "0044dc60",
       "lines": [
         {
@@ -3230,12 +3230,12 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "GAMEDATA_GetBloodFlag"
+        "GetBloodFlag"
       ],
       "dh": "d0e6100b"
     },
     {
-      "name": "CLIENT_SetDifficulty",
+      "name": "SetDifficulty",
       "address": "0044dc70",
       "lines": [
         {
@@ -3245,7 +3245,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "CLIENT_SetDifficulty"
+        "SetDifficulty"
       ],
       "dh": "0f7714e7",
       "paramStorage": [
@@ -3256,7 +3256,7 @@
       ]
     },
     {
-      "name": "CLIENT_SetExpansion",
+      "name": "SetExpansion",
       "address": "0044dc80",
       "lines": [
         {
@@ -3266,7 +3266,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "CLIENT_SetExpansion"
+        "SetExpansion"
       ],
       "usedTypes": [
         "uint8_t"
@@ -3280,7 +3280,7 @@
       ]
     },
     {
-      "name": "CLIENT_SetLadder",
+      "name": "SetLadder",
       "address": "0044dc90",
       "lines": [
         {
@@ -3290,7 +3290,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "CLIENT_SetLadder"
+        "SetLadder"
       ],
       "dh": "443e5f4d",
       "paramStorage": [
@@ -3301,7 +3301,7 @@
       ]
     },
     {
-      "name": "GAMEDATA_GetLadderOrGameType",
+      "name": "GetLadderOrGameType",
       "address": "0044dca0",
       "lines": [
         {
@@ -3311,7 +3311,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "GAMEDATA_GetLadderOrGameType"
+        "GetLadderOrGameType"
       ],
       "usedTypes": [
         "uint32_t"
@@ -3319,7 +3319,7 @@
       "dh": "e4fcb85d"
     },
     {
-      "name": "CLIENT_CheckExpansion",
+      "name": "CheckExpansion",
       "address": "0044dcc0",
       "lines": [
         {
@@ -3329,7 +3329,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "CLIENT_CheckExpansion"
+        "CheckExpansion"
       ],
       "dh": "40c6d033"
     },
@@ -3364,7 +3364,7 @@
       "calledFunctions": [
         "ClearInGameUIFlags",
         "GetHwnd",
-        "MESSAGE_UnregisterEventHandlerBatch"
+        "UnregisterEventHandlerBatch"
       ],
       "usedTypes": [
         "int32_t"
@@ -3372,7 +3372,7 @@
       "dh": "9e234578"
     },
     {
-      "name": "GAMEDATA_RegisterEventHandlers",
+      "name": "RegisterEventHandlers",
       "address": "0044dd20",
       "lines": [
         {
@@ -3382,9 +3382,9 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "GAMEDATA_RegisterEventHandlers",
+        "RegisterEventHandlers",
         "GetHwnd",
-        "MESSAGE_RegisterEventHandlerBatch"
+        "RegisterEventHandlerBatch"
       ],
       "usedTypes": [
         "int32_t"
@@ -3392,7 +3392,7 @@
       "dh": "a1d1ed52"
     },
     {
-      "name": "D2CLIENT_ExitGame",
+      "name": "ExitGame",
       "address": "0044dd60",
       "lines": [
         {
@@ -3402,9 +3402,9 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "D2CLIENT_ExitGame",
-        "D2CLIENT_SetExitVar1",
-        "NET_D2GS_CLIENT_Send_0x69"
+        "ExitGame",
+        "SetExitVar1",
+        "SendLeaveGame"
       ],
       "usedTypes": [
         "int32_t"
@@ -3418,7 +3418,7 @@
       ]
     },
     {
-      "name": "GAMEDATA_TimerGetRemaining",
+      "name": "TimerGetRemaining",
       "address": "0044dfb0",
       "lines": [
         {
@@ -3428,7 +3428,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "GAMEDATA_TimerGetRemaining",
+        "TimerGetRemaining",
         "GetTickCount"
       ],
       "usedTypes": [
@@ -3443,7 +3443,7 @@
       ]
     },
     {
-      "name": "GAMEDATA_CheckTimerExpired",
+      "name": "CheckTimerExpired",
       "address": "0044dff0",
       "lines": [
         {
@@ -3453,7 +3453,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "GAMEDATA_CheckTimerExpired",
+        "CheckTimerExpired",
         "GetTickCount"
       ],
       "usedTypes": [
@@ -3469,7 +3469,7 @@
       ]
     },
     {
-      "name": "Timer_IsActiveAndUpdate",
+      "name": "TimerIsActiveAndUpdate",
       "address": "0044e040",
       "lines": [
         {
@@ -3479,7 +3479,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "Timer_IsActiveAndUpdate",
+        "TimerIsActiveAndUpdate",
         "GetTickCount"
       ],
       "usedTypes": [
@@ -3507,8 +3507,8 @@
       "calledFunctions": [
         "SendExitGameRequest",
         "FreeAllPanelAssets",
-        "SELECT_InitConstants",
-        "NET_D2GS_CLIENT_Send_0x69"
+        "InitConstants",
+        "SendLeaveGame"
       ],
       "usedTypes": [
         "D2UIMouseMsgStrc"
@@ -3522,7 +3522,7 @@
       ]
     },
     {
-      "name": "CLIENT_AllocAct",
+      "name": "AllocAct",
       "address": "0044e100",
       "lines": [
         {
@@ -3532,8 +3532,8 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "CLIENT_AllocAct",
-        "GAMEDATA_LoadActTiles",
+        "AllocAct",
+        "LoadActTiles",
         "FreeAct",
         "AllocAct",
         "GetCurrentRoom",
@@ -3541,10 +3541,10 @@
         "SetActNo",
         "UILoadGame",
         "InitPaletteColors",
-        "VIEW_Init",
+        "Init",
         "InitGlobalsWithColors",
-        "GFX_FreeMonsterCofCache",
-        "GFX_LoadMonsterCofArchive",
+        "FreeMonsterCofCache",
+        "LoadMonsterCofArchive",
         "GetTickCount"
       ],
       "usedTypes": [
@@ -3574,7 +3574,7 @@
       ]
     },
     {
-      "name": "GAME_InitClientSide",
+      "name": "InitClientSide",
       "address": "0044e200",
       "lines": [
         {
@@ -3584,37 +3584,37 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "GAME_InitClientSide",
+        "InitClientSide",
         "memset",
         "InitPoolSystem",
-        "HANDSHAKE_SetClientPlayerUnit",
-        "GAMEDATA_CheckColorTxtOverride",
+        "HandshakeSetClientPlayerUnit",
+        "CheckColorTxtOverride",
         "AllocGameView",
         "InitMiniPanel",
         "LoadingsScreen",
         "UILoadGame",
-        "NET_D2GS_CLIENT_Send_0x6C",
+        "SendSaveFile",
         "RegisterExitFunction",
         "InitPal",
         "PaletteInitItemPalettes",
         "AdjustMemoryBudget",
-        "CLIENTMODE_InitializeCallback",
+        "InitCallback",
         "GetTickCount",
         "SetCenterXY",
         "TypeOfUiOverlayOverWorld",
-        "CLIENT_ClearActiveUnitSlotArray",
-        "ENV_InitClientSide_NoOp",
-        "CLIENT_InitializeQuestStateGlobals",
+        "ClearActiveUnitSlotArray",
+        "EnvInitClientSideNoOp2",
+        "InitQuestStateGlobals",
         "AllocClientMemory",
-        "CLIENT_ClearServerAndClientUnitLists",
-        "LIGHTMAP_ClearToBlack",
-        "WEATHER_Init",
+        "ClearServerAndClientUnitLists",
+        "ClearToBlack",
+        "Init",
         "InitHistoryIndices"
       ],
       "dh": "d985adf5"
     },
     {
-      "name": "CLIENT_ConnectionRefused",
+      "name": "ConnectionRefused",
       "address": "0044e380",
       "lines": [
         {
@@ -3624,11 +3624,11 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "CLIENT_ConnectionRefused",
-        "Timer_IsActiveAndUpdate",
+        "ConnectionRefused",
+        "TimerIsActiveAndUpdate",
         "CloseActivePanels",
         "GetTickCount",
-        "D2CLIENT_SetExitVar1"
+        "SetExitVar1"
       ],
       "usedTypes": [
         "int32_t",
@@ -3643,7 +3643,7 @@
       ]
     },
     {
-      "name": "LoadingScreen_TickOrCleanup",
+      "name": "LoadingScreenUpdateOrCleanup",
       "address": "0044e400",
       "lines": [
         {
@@ -3653,7 +3653,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "LoadingScreen_TickOrCleanup",
+        "LoadingScreenUpdateOrCleanup",
         "GetTickCount",
         "DrawLoadingMessage",
         "CleanupAfterLoadingAct"
@@ -3670,7 +3670,7 @@
       ]
     },
     {
-      "name": "INPUT_HandleMinimapClick",
+      "name": "InputHandleMinimapClick",
       "address": "0044e460",
       "lines": [
         {
@@ -3680,7 +3680,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "INPUT_HandleMinimapClick",
+        "InputHandleMinimapClick",
         "GetMouseX",
         "GetMouseY",
         "SMsgBreakHandlerChain"
@@ -3697,7 +3697,7 @@
       ]
     },
     {
-      "name": "Congratz_HandleOkButton",
+      "name": "CongratzHandleOkButton",
       "address": "0044e4f0",
       "lines": [
         {
@@ -3707,7 +3707,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "Congratz_HandleOkButton",
+        "CongratzHandleOkButton",
         "GetMouseX",
         "GetMouseY",
         "SMsgBreakHandlerChain"
@@ -3724,7 +3724,7 @@
       ]
     },
     {
-      "name": "GAMEDATA_DrawCharacterPortrait",
+      "name": "DrawCharacterPortrait",
       "address": "0044e5a0",
       "lines": [
         {
@@ -3734,8 +3734,8 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "GAMEDATA_DrawCharacterPortrait",
-        "D2IniData_Getter",
+        "DrawCharacterPortrait",
+        "D2IniDataGetter",
         "toUnicode",
         "DrawText0",
         "D2WinFontDrawText",
@@ -3752,7 +3752,7 @@
       "dh": "47fc772f"
     },
     {
-      "name": "DRAW_Congratz",
+      "name": "DrawCongratz",
       "address": "0044e770",
       "lines": [
         {
@@ -3762,25 +3762,25 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "DRAW_Congratz",
+        "DrawCongratz",
         "EndCutSceneReturnSceneState",
         "BeginScene",
         "sprintf",
-        "IMAGE_LoadDC6Ex",
+        "ImageLoadDC6Ex",
         "LoadPalette",
         "memset",
         "DrawSetOrReloadPalleteMain",
         "DrawImage",
         "SetAndReturnLastFont",
-        "GAMEDATA_DrawLoadingScreenText",
-        "GAMEDATA_DrawCharacterPortrait",
-        "GAMEDATA_GetCenteredTextX",
+        "DrawLoadingScreenText",
+        "DrawCharacterPortrait",
+        "GetCenteredTextX",
         "GetLocaleString",
         "D2WinFontDrawText",
         "DrawCursor",
         "EndScene",
-        "DC6_FreeAndDelete",
-        "D2CLIENT_SetExitVar1"
+        "DC6FreeAndDelete",
+        "SetExitVar1"
       ],
       "usedTypes": [
         "D2GfxDataStrc",
@@ -3797,7 +3797,7 @@
       ]
     },
     {
-      "name": "GAMEDATA_ShowEndGameCutscene",
+      "name": "ShowEndGameCutscene",
       "address": "0044ec80",
       "lines": [
         {
@@ -3807,12 +3807,12 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "GAMEDATA_ShowEndGameCutscene"
+        "ShowEndGameCutscene"
       ],
       "dh": "dff45aa0"
     },
     {
-      "name": "TSIntrusiveList_Clear",
+      "name": "TSIntrusiveListClear8",
       "address": "0044ee50",
       "lines": [
         {
@@ -3822,7 +3822,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "TSIntrusiveList_Clear"
+        "TSIntrusiveListClear8"
       ],
       "usedTypes": [
         "StormLinkedListStrc"
@@ -3836,7 +3836,7 @@
       ]
     },
     {
-      "name": "TSIntrusiveList_Clear_Unreferenced",
+      "name": "TSIntrusiveListClear9",
       "address": "0044ee70",
       "lines": [
         {
@@ -3846,7 +3846,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "TSIntrusiveList_Clear_Unreferenced"
+        "TSIntrusiveListClear9"
       ],
       "usedTypes": [
         "StormLinkedListStrc"
@@ -3860,7 +3860,7 @@
       ]
     },
     {
-      "name": "Client_CheckConnectionTimeouts",
+      "name": "CheckConnectionTimeouts",
       "address": "0044eec0",
       "lines": [
         {
@@ -3870,10 +3870,10 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "Client_CheckConnectionTimeouts",
+        "CheckConnectionTimeouts",
         "GetTickCount",
         "IsConnected",
-        "CLIENT_ConnectionRefused"
+        "ConnectionRefused"
       ],
       "usedTypes": [
         "int32_t"
@@ -3881,7 +3881,7 @@
       "dh": "9a09ee93"
     },
     {
-      "name": "CLIENT_GameLoopFrame",
+      "name": "GameLoopFrame",
       "address": "0044efa0",
       "lines": [
         {
@@ -3891,37 +3891,37 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "CLIENT_GameLoopFrame",
-        "GetPlayerUnit_UI",
+        "GameLoopFrame",
+        "GetPlayerUnitUI",
         "EndCutSceneReturnSceneState",
         "GetTickCount",
         "GetFlag",
         "GetCurrentRoom",
-        "DRAW_AfterDraw",
+        "DrawAfterDraw",
         "RecordCurrentStep",
         "ProcessQueuedPrimaryClick",
         "ProcessQueuedSecondaryClick",
         "UpdateMouseModifierKeyState",
-        "NET_D2GS_CLIENT_Send_0x6D_PING",
-        "WARDEN_Tick",
+        "SendPing",
+        "Update",
         "UpdateFrameStats",
-        "UNITMODE_ExecuteDeferredAction",
+        "ExecuteDeferredAction",
         "HandleAnyIncomingPacket",
         "SrvProcessAllGames",
         "QServerDispatchAndCleanup",
-        "NET_D2GS_CLIENT_HandleAllNonVariableSizePackets",
+        "D2GSHandleAllNonVariableSizePackets",
         "ProcessBattleNetMessage",
         "ReadAndParsePacket",
-        "Client_CheckConnectionTimeouts",
+        "CheckConnectionTimeouts",
         "ClientSideGameLoop",
-        "ComputeFrameSkipLevel",
-        "PLAYER_ClearRecursionClick",
-        "SELECT_UpdateSelectedUnit",
+        "CalcFrameSkipLevel",
+        "ClearRecursionClick",
+        "UpdateSelectedUnit",
         "IsAmbientStreaming",
         "FreeSoundBuffer",
-        "SOUND_StopMusic",
+        "StopMusic",
         "SetGlobalVolume",
-        "WARDEN_Cleanup",
+        "Shutdown",
         "LoadActPalette",
         "CloseActivePanels",
         "QServerShutdownAllGames"
@@ -3941,7 +3941,7 @@
       ]
     },
     {
-      "name": "pfModes_EnterGame",
+      "name": "PfModesEnterGame",
       "address": "0044f360",
       "lines": [
         {
@@ -3951,39 +3951,39 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "pfModes_EnterGame",
-        "D2CLIENT_SetExitVar1",
+        "PfModesEnterGame",
+        "SetExitVar1",
         "GetTickCount",
-        "VIEW_InitLookupTables",
-        "INV_ResetItemDescFlags",
-        "MESSAGE_SnapshotEventHandlers",
-        "UI_InitializeCursor",
+        "InitLookupTables",
+        "InvResetItemDescFlags",
+        "SnapshotEventHandlers",
+        "UIInitCursor",
         "GetHwnd",
-        "MESSAGE_RegisterEventHandlerBatch",
-        "NET_D2GS_CLIENT_Send_0x68",
-        "WARDEN_Initialize",
-        "CLIENT_GetArenaFlags",
-        "NET_D2GS_CLIENT_Send_0x67",
-        "SOUNDHDR_Init",
-        "GAME_InitClientSide",
+        "RegisterEventHandlerBatch",
+        "SendGameLogon",
+        "Init",
+        "GetArenaFlags",
+        "SendCreateGame",
+        "Init",
+        "InitClientSide",
         "IsNotRecording",
         "IsRecording",
-        "SetCleanupFunction",
-        "RECORD_SetPlaybackActive",
+        "SetCleanupFunc",
+        "SetPlaybackActive",
         "SetPoolIdForMemoryManager",
         "MessageGameLoop",
         "FreeSoundBuffer",
-        "Cleanup",
-        "Timer_IsActiveAndUpdate",
+        "Shutdown",
+        "TimerIsActiveAndUpdate",
         "SaveGameRecordToFile",
         "ExitGamePlayCutScene",
-        "MESSAGE_UnregisterEventHandlerBatch",
+        "UnregisterEventHandlerBatch",
         "ClearInGameUIFlags",
-        "CLIENT_SetScreenResolution",
-        "GAME_FreeClientSideStructures",
-        "SOUNDHDR_ShutdownCleanup",
-        "VIEW_FreeLookupTables",
-        "UI_FreeCursor",
+        "SetScreenResolution",
+        "FreeClientSideStructures",
+        "ShutdownCleanup",
+        "FreeLookupTables",
+        "UIFreeCursor",
         "ClearCachesThunk",
         "ClientAppModeQueue"
       ],
@@ -3997,7 +3997,7 @@
       "dh": "a3b70e8f"
     },
     {
-      "name": "GAME_TryCopyFrom",
+      "name": "TryCopyFrom",
       "address": "00450d50",
       "lines": [
         {
@@ -4007,7 +4007,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "GAME_TryCopyFrom",
+        "TryCopyFrom",
         "CopyConstructor"
       ],
       "usedTypes": [
@@ -4057,7 +4057,7 @@
       "dh": "62cb3862"
     },
     {
-      "name": "ClientInit_Noop16_Unref_00452160",
+      "name": "Unknown10",
       "address": "00452160",
       "lines": [
         {
@@ -4067,7 +4067,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "ClientInit_Noop16_Unref_00452160"
+        "Unknown10"
       ],
       "usedTypes": [
         "D2IniConfigStrc"
@@ -4081,7 +4081,7 @@
       ]
     },
     {
-      "name": "TSIntrusiveList_Clear_Unreferenced_Unref_0045bb10",
+      "name": "TSIntrusiveListClear10",
       "address": "0045bb10",
       "lines": [
         {
@@ -4091,7 +4091,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "TSIntrusiveList_Clear_Unreferenced_Unref_0045bb10"
+        "TSIntrusiveListClear10"
       ],
       "usedTypes": [
         "StormLinkedListStrc"
@@ -4105,16 +4105,16 @@
       ]
     },
     {
-      "name": "thunk_GAMEDATA_CheckAutomapCenterOnLoad",
+      "name": "CheckAutomapCenterOnLoadThunk",
       "address": "004690a0",
       "lines": [],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "GAMEDATA_CheckAutomapCenterOnLoad"
+        "CheckAutomapCenterOnLoad"
       ]
     },
     {
-      "name": "TSIntrusiveList_Clear_Unreferenced_Unref_00602370",
+      "name": "TSIntrusiveListClear11",
       "address": "00602370",
       "lines": [
         {
@@ -4124,7 +4124,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "TSIntrusiveList_Clear_Unreferenced_Unref_00602370"
+        "TSIntrusiveListClear11"
       ],
       "usedTypes": [
         "StormLinkedListStrc"
@@ -4138,7 +4138,7 @@
       ]
     },
     {
-      "name": "TSIntrusiveList_Clear_Unreferenced_Unref_00602390",
+      "name": "TSIntrusiveListClear12",
       "address": "00602390",
       "lines": [
         {
@@ -4148,7 +4148,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "TSIntrusiveList_Clear_Unreferenced_Unref_00602390"
+        "TSIntrusiveListClear12"
       ],
       "usedTypes": [
         "StormLinkedListStrc"
@@ -4162,7 +4162,7 @@
       ]
     },
     {
-      "name": "TSIntrusiveList_Clear_Unreferenced_Unref_00603510",
+      "name": "TSIntrusiveListClear13",
       "address": "00603510",
       "lines": [
         {
@@ -4172,7 +4172,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "TSIntrusiveList_Clear_Unreferenced_Unref_00603510"
+        "TSIntrusiveListClear13"
       ],
       "usedTypes": [
         "StormLinkedListStrc"
@@ -4186,7 +4186,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00603570",
+      "name": "ConstructCelList",
       "address": "00603570",
       "lines": [
         {
@@ -4196,7 +4196,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "Unreferenced_00603570"
+        "ConstructCelList"
       ],
       "usedTypes": [
         "CELLIST"
@@ -4210,7 +4210,7 @@
       ]
     },
     {
-      "name": "TSIntrusiveList_Clear_Unreferenced_Unref_0060e610",
+      "name": "TSIntrusiveListClear14",
       "address": "0060e610",
       "lines": [
         {
@@ -4220,7 +4220,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "TSIntrusiveList_Clear_Unreferenced_Unref_0060e610"
+        "TSIntrusiveListClear14"
       ],
       "usedTypes": [
         "StormLinkedListStrc"
@@ -4234,7 +4234,7 @@
       ]
     },
     {
-      "name": "TSIntrusiveList_Clear_Unreferenced_Unref_006c4140",
+      "name": "TSIntrusiveListClear15",
       "address": "006c4140",
       "lines": [
         {
@@ -4244,7 +4244,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "TSIntrusiveList_Clear_Unreferenced_Unref_006c4140"
+        "TSIntrusiveListClear15"
       ],
       "usedTypes": [
         "StormLinkedListStrc"

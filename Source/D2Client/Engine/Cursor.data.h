@@ -16,7 +16,7 @@
 // Forward declarations
 struct DC6;
 
-// Current animation frame index for the cursor sprite. Incremented by animation speed from CursorDataTable, wraps using UI_GetCursorMaxFrames(). Used by MOUSE_DrawCursorSprite to select frame from pCursorsDC6[6].
+// Current animation frame index for the cursor sprite. Incremented by animation speed from CursorDataTable, wraps using sUIGetCursorMaxFrames(). Used by MouseDrawCursorSprite to select frame from pCursorsDC6[6].
 extern int32_t gCursorAnimationFrame;
 
 namespace D2Client::Cursor {

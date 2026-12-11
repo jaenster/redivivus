@@ -937,7 +937,7 @@ void __fastcall ProcessClientMessageSystem(uint8_t * pBytes, int32_t iSize) {
 // - System (>0x70): Admin, ping, disconnect
 // - GameSetup (0x67-0x70): Join, create, character select
 // - InGame (<0x67): Movement, skills, items, chat
-// Single-player: Runs synchronously in CLIENT_GameLoopFrame
+// Single-player: Runs synchronously in GameLoopFrame
 // Multiplayer: Async via QServer packet queue
 // Connects client input → server validation → game state changes.
 void HandleAnyIncomingPacket() {

@@ -19,7 +19,7 @@
       "dh": "e021ff0c"
     },
     {
-      "name": "INPUT_HandleIMEComposition",
+      "name": "InputHandleIMEComposition",
       "address": "0047aa60",
       "lines": [
         {
@@ -29,14 +29,14 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "INPUT_HandleIMEComposition",
+        "InputHandleIMEComposition",
         "memset",
         "GetHwnd",
         "strlen",
         "toUnicode",
         "strcpy",
         "strncpy",
-        "SOUND_PlaySound",
+        "SoundPlaySound",
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
@@ -55,7 +55,7 @@
       ]
     },
     {
-      "name": "INPUT_HandleIMEStartComposition",
+      "name": "InputHandleIMEStartComposition",
       "address": "0047aca0",
       "lines": [
         {
@@ -65,7 +65,7 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "INPUT_HandleIMEStartComposition",
+        "InputHandleIMEStartComposition",
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
@@ -80,7 +80,7 @@
       ]
     },
     {
-      "name": "INPUT_HandleIMEEndComposition",
+      "name": "InputHandleIMEEndComposition",
       "address": "0047ad10",
       "lines": [
         {
@@ -90,7 +90,7 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "INPUT_HandleIMEEndComposition",
+        "InputHandleIMEEndComposition",
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
@@ -218,7 +218,7 @@
       "calledFunctions": [
         "InitIME",
         "GetHwnd",
-        "MESSAGE_RegisterEventHandlerBatch",
+        "RegisterEventHandlerBatch",
         "GetLanguageCode",
         "CheckIMELanguage"
       ],
@@ -243,7 +243,7 @@
       "calledFunctions": [
         "ShutdownIME",
         "GetHwnd",
-        "MESSAGE_UnregisterEventHandlerBatch",
+        "UnregisterEventHandlerBatch",
         "FreeClientMemory"
       ],
       "usedTypes": [
@@ -419,8 +419,8 @@
         "win2Unicode",
         "D2WinFontDrawText",
         "DrawIMECandidates",
-        "D2GFX_DrawSolidRectExBySize",
-        "GAMEDATA_GetExitFlag3",
+        "DrawSolidRectExBySize",
+        "GetExitFlag3",
         "SetUIFlag",
         "strlen",
         "DrawIMEComposition",
@@ -519,7 +519,7 @@
         "ParseCommand",
         "strncpy",
         "SStrLen",
-        "CLIENT_GetD2GSGameType",
+        "GetD2GSGameType",
         "SStrCmpI",
         "SStrTokenize",
         "SStrCopy"
@@ -719,7 +719,7 @@
       "namespace": "D2Client::UI::Chat",
       "calledFunctions": [
         "ProcessBattleNetMessage",
-        "CLIENT_GetBNetClientCallbacks",
+        "GetBNetClientCallbacks",
         "CONTAINER_InitializeBuffer",
         "GetIgnorelist",
         "StringConvertCharToWchar",
@@ -757,7 +757,7 @@
         "sHandleResignCommand",
         "sCompareCaseInsensitive",
         "strtok",
-        "CLIENT_GetBNetClientCallbacks",
+        "GetBNetClientCallbacks",
         "sprintf",
         "ProcessChatMessage"
       ],
@@ -796,9 +796,9 @@
         "GetRosterName",
         "_stricmp",
         "strncpy",
-        "NET_D2GS_CLIENT_Send_Chat",
+        "D2GSSendChat",
         "sprintf",
-        "CLIENT_GetBNetClientCallbacks",
+        "GetBNetClientCallbacks",
         "ProcessChatMessage"
       ],
       "usedTypes": [
@@ -872,11 +872,11 @@
         "ChatCommandProcessor",
         "memset",
         "_stricmp",
-        "STATLIST_ResetIfNotUpdating",
+        "StatListResetIfNotUpdating",
         "SetUIFlag",
         "ResetStats",
         "_strnicmp",
-        "CLIENT_GetD2GSGameType",
+        "GetD2GSGameType",
         "CommandPlayersX",
         "sprintf",
         "SoundChaosDebug",
@@ -892,9 +892,9 @@
         "SStrCmpI",
         "sHandleWhisperCommand",
         "sHandleResignCommand",
-        "CLIENT_GetBNetClientCallbacks",
+        "GetBNetClientCallbacks",
         "strlen",
-        "NET_D2GS_CLIENT_Send_Chat",
+        "D2GSSendChat",
         "sprintf",
         "PrintGameString"
       ],

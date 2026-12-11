@@ -203,10 +203,10 @@
       "calledFunctions": [
         "sInitPartyButtons",
         "GetRosterInPartyBool",
-        "ROSTER_GetHostileFlag",
-        "ROSTER_GetLootFlag",
-        "ROSTER_GetListenFlag",
-        "ROSTER_GetMuteFlag",
+        "GetHostileFlag",
+        "GetLootFlag",
+        "GetListenFlag",
+        "GetMuteFlag",
         "GetRosterGUID"
       ],
       "usedTypes": [
@@ -444,7 +444,7 @@
       "namespace": "D2Client::UI::Party",
       "calledFunctions": [
         "DrawPlayerNameInParty",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "GetPlayerRosterName",
         "Utf8GetStringLength",
         "SetAndReturnLastFont",
@@ -494,9 +494,9 @@
       "namespace": "D2Client::UI::Party",
       "calledFunctions": [
         "DrawPartyButtons",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "memset",
-        "CLIENTMODE_IsHardcoreCharacter",
+        "IsHardcoreCharacter",
         "DrawImage",
         "UnitGetRoom",
         "DrlgRoomIsRoomInTown",
@@ -505,7 +505,7 @@
         "GetNextRosterPlayer",
         "GetRosterLevel",
         "GetColorFromCurrentPallete",
-        "D2GFX_DrawSolidRectExBySize"
+        "DrawSolidRectExBySize"
       ],
       "usedTypes": [
         "D2GfxDataStrc",
@@ -694,7 +694,7 @@
         "GetLocaleString",
         "strcpy",
         "DrawText0",
-        "D2GFX_DrawSolidRectExBySize"
+        "DrawSolidRectExBySize"
       ],
       "usedTypes": [
         "WCHAR",
@@ -823,17 +823,17 @@
         "sRosterDrawPlayerTooltip",
         "GetRosterName",
         "toUnicode",
-        "ROSTER_HasOutgoingHostile",
-        "ROSTER_HasOutgoingLoot",
-        "ROSTER_HasIncomingHostile",
-        "ROSTER_HasIncomingLoot",
+        "HasOutgoingHostile",
+        "HasOutgoingLoot",
+        "HasIncomingHostile",
+        "HasIncomingLoot",
         "RosterIsFemale",
         "GetLocaleString",
         "strcpy",
         "sprintf",
-        "CLIENTMODE_IsHardcoreCharacter",
+        "IsHardcoreCharacter",
         "DrawText0",
-        "D2GFX_DrawSolidRectExBySize",
+        "DrawSolidRectExBySize",
         "D2WinFontDrawText"
       ],
       "usedTypes": [
@@ -864,7 +864,7 @@
       "calledFunctions": [
         "HandlePartyButtonTooltips",
         "GetNextRosterPlayer",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "UnitGetRoom",
         "GetColorFromCurrentPallete",
         "DrlgRoomIsRoomInTown",
@@ -877,12 +877,12 @@
         "DrawText0",
         "D2WinFontDrawText",
         "CalcCenteredTextXPosition",
-        "ROSTER_GetHostileFlag",
+        "GetHostileFlag",
         "sDrawPartyButtonTextWithTooltip",
-        "CLIENTMODE_IsHardcoreCharacter",
-        "ROSTER_GetLootFlag",
-        "ROSTER_GetListenFlag",
-        "ROSTER_GetMuteFlag",
+        "IsHardcoreCharacter",
+        "GetLootFlag",
+        "GetListenFlag",
+        "GetMuteFlag",
         "sRosterDrawPlayerTooltip"
       ],
       "usedTypes": [
@@ -909,16 +909,16 @@
       "namespace": "D2Client::UI::Party",
       "calledFunctions": [
         "sClickPartyII",
-        "ROSTER_ToggleHostileAndSend",
-        "ROSTER_GetHostileFlag",
-        "CLIENTMODE_IsHardcoreCharacter",
-        "ROSTER_ToggleLootAndSend",
-        "ROSTER_GetLootFlag",
-        "ROSTER_ToggleListenAndSend",
-        "ROSTER_GetListenFlag",
-        "ROSTER_ToggleMuteAndSend",
-        "ROSTER_GetMuteFlag",
-        "CLIENT_GetBNetClientCallbacks",
+        "ToggleHostileAndSend",
+        "GetHostileFlag",
+        "IsHardcoreCharacter",
+        "ToggleLootAndSend",
+        "GetLootFlag",
+        "ToggleListenAndSend",
+        "GetListenFlag",
+        "ToggleMuteAndSend",
+        "GetMuteFlag",
+        "GetBNetClientCallbacks",
         "GetRosterName"
       ],
       "usedTypes": [
@@ -951,7 +951,7 @@
       "namespace": "D2Client::UI::Party",
       "calledFunctions": [
         "sHandlePartyButtonClick",
-        "ClickParty_i",
+        "ClickPartyI",
         "GetRosterInPartyBool",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -1006,7 +1006,7 @@
         "InputPartyScreenLeftClick",
         "GetMouseX",
         "GetNextRosterPlayer",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "GetMouseY",
         "GetRosterLevel",
         "UnitGetRoom",
@@ -1043,7 +1043,7 @@
         "InputPartyScreenMouseUp",
         "GetMouseX",
         "GetNextRosterPlayer",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "GetMouseY",
         "CheckMouseInRectangle",
         "GetRosterPartyId",
@@ -1054,7 +1054,7 @@
         "sHandlePartyButtonClick",
         "LeaveParty",
         "SetUIFlag",
-        "GAMEDATA_ClearQueuedClicks",
+        "ClearQueuedClicks",
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
@@ -1102,7 +1102,7 @@
       "namespace": "D2Client::UI::Party",
       "calledFunctions": [
         "FreePartyDC6",
-        "DC6_FreeAndDelete"
+        "DC6FreeAndDelete"
       ],
       "dh": "8c7abcfb"
     },
@@ -1159,7 +1159,7 @@
         "DrawPartyMembers",
         "GetNextRosterPlayer",
         "GetRosterPartyId",
-        "ROSTER_HasIncomingHostile",
+        "HasIncomingHostile",
         "SetAndReturnLastFont",
         "DrawPartyMemberName",
         "sDrawPartyMemberClass",

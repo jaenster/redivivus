@@ -17,7 +17,7 @@
 namespace D2Client { namespace SKILLS { namespace SkillsDru {
 
 // 1.14d mac: 00089976
-BOOL __fastcall Skills_CltStFunc_AddAuraToggleOverlay(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall CltStFuncAddAuraToggleOverlay(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!(pSkillTxt && pSkillTxt->aurastate >= 0)) {
       return 0;
@@ -38,7 +38,7 @@ BOOL __fastcall Skills_CltStFunc_AddAuraToggleOverlay(D2UnitStrc * pUnit, eD2Ski
         }
       }
 
-      Engine::Gfx::GFX_AddOverlayToUnit(pUnit, eOverlay, 2, 0, 0, 0, 0, 0);
+      Engine::Gfx::AddOverlayToUnit(pUnit, eOverlay, 2, 0, 0, 0, 0, 0);
       return 1;
     }
 
@@ -47,7 +47,7 @@ BOOL __fastcall Skills_CltStFunc_AddAuraToggleOverlay(D2UnitStrc * pUnit, eD2Ski
 
 // Client-side helper for Druid shapeshifted melee skills: spawns nParam1 linear-path missiles of eMissileId at the owner's position toward cursor coordinates. If nParam4 is set, first spawns an extra lead missile and decrements the remaining count. Applies nParam3 animation speed override and optional flags0x40 clear (nParam5). Returns 1 on success, 0 if coords unavailable.
 // 1.14d mac: 00089a67
-BOOL __fastcall SKILLSDRU_CltCreateElementalMissiles(D2UnitStrc * pUnit, int32_t nNumMissiles, eMissilesId eMissileId, eD2Skills eSkill, int32_t nSkillLevel, int32_t nAnimSpeed, int32_t bSpawnLeadMissile, int32_t bClearPathFlag0x40) {
+BOOL __fastcall CltCreateElementalMissiles(D2UnitStrc * pUnit, int32_t nNumMissiles, eMissilesId eMissileId, eD2Skills eSkill, int32_t nSkillLevel, int32_t nAnimSpeed, int32_t bSpawnLeadMissile, int32_t bClearPathFlag0x40) {
     D2UnitStrc* pLeadMissile;
     D2SkillArgStrc sSkillArg;
     int nCoordY;
@@ -58,7 +58,7 @@ BOOL __fastcall SKILLSDRU_CltCreateElementalMissiles(D2UnitStrc * pUnit, int32_t
     }
     if (bSpawnLeadMissile) {
       nNumMissiles--;
-      pLeadMissile = Skills::MakeMissileAtSkillTarget(pUnit, eMissileId, eSkill, nSkillLevel);
+      pLeadMissile = Skills::CreateMissileAtSkillTarget(pUnit, eMissileId, eSkill, nSkillLevel);
       if (pLeadMissile) {
         if (bClearPathFlag0x40) {
           D2Common::PATH::DynamicPath::SetUnsetFlags0x40(pLeadMissile->pPath.pDynamicPath, 0);
@@ -98,13 +98,13 @@ BOOL __fastcall SKILLSDRU_CltCreateElementalMissiles(D2UnitStrc * pUnit, int32_t
     sSkillArg.eSkillNo = eSkill;
     sSkillArg.nSkillLevel = nSkillLevel;
     sSkillArg.nMissileTxtNo = eMissileId;
-    sSkillArg.fpFunction = SkillsMon::SKILLSMON_SetMissilePathLinear;
+    sSkillArg.fpFunction = SkillsMon::SetMissilePathLinear;
     if (bClearPathFlag0x40) {
       sSkillArg.nFlags |= 0x2000;
     }
     for (int nMissileIdx = 0; nMissileIdx < nNumMissiles; nMissileIdx++) {
       sSkillArg.nFunctionParam = nMissileIdx;
-      pLeadMissile = UNIT::Missile::MakeMissile(&sSkillArg);
+      pLeadMissile = UNIT::Missile::CreateMissile(&sSkillArg);
       if (pLeadMissile) {
         if (bClearPathFlag0x40) {
           D2Common::PATH::DynamicPath::SetUnsetFlags0x40(pLeadMissile->pPath.pDynamicPath, 0);
@@ -118,13 +118,13 @@ BOOL __fastcall SKILLSDRU_CltCreateElementalMissiles(D2UnitStrc * pUnit, int32_t
 }
 
 // 1.14d mac: 00089c0d
-BOOL __fastcall Skills_CltDoFunc_Dru_Firestorm(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall CltDoFuncDruFirestorm(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
       return 0;
     }
 
-    eMissilesId eMissileId = SkillsAss::SKILLSASS_GetCltMissileByAuraLevel(pUnit, eSkill);
+    eMissilesId eMissileId = SkillsAss::GetCltMissileByAuraLevel(pUnit, eSkill);
     if (!((int)eMissileId >= 0 && (int)eMissileId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize)) {
       return 0;
     }
@@ -135,7 +135,7 @@ BOOL __fastcall Skills_CltDoFunc_Dru_Firestorm(D2UnitStrc * pUnit, eD2Skills eSk
     int32_t nMissileCount = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[0], eSkill, nSkillLvl);
     if (nMissileCount > 0) {
       BOOL bResult;
-      bResult = SKILLSDRU_CltCreateElementalMissiles(pUnit, nMissileCount, eMissileId, eSkill, nSkillLvl, 0x200, 1, 0);
+      bResult = CltCreateElementalMissiles(pUnit, nMissileCount, eMissileId, eSkill, nSkillLvl, 0x200, 1, 0);
       return bResult;
     }
 
@@ -143,13 +143,13 @@ BOOL __fastcall Skills_CltDoFunc_Dru_Firestorm(D2UnitStrc * pUnit, eD2Skills eSk
 }
 
 // 1.14d mac: 00089ceb
-BOOL __fastcall Skills_CltDoFunc_Dru_Twister(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall CltDoFuncDruTwister(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
       return 0;
     }
 
-    eMissilesId eMissileId = SkillsAss::SKILLSASS_GetCltMissileByAuraLevel(pUnit, eSkill);
+    eMissilesId eMissileId = SkillsAss::GetCltMissileByAuraLevel(pUnit, eSkill);
     if (!((int)eMissileId >= 0 && (int)eMissileId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize)) {
       return 0;
     }
@@ -160,7 +160,7 @@ BOOL __fastcall Skills_CltDoFunc_Dru_Twister(D2UnitStrc * pUnit, eD2Skills eSkil
     int32_t nMissileCount = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[0], eSkill, nSkillLvl);
     if (nMissileCount > 0) {
       BOOL bResult;
-      bResult = SKILLSDRU_CltCreateElementalMissiles(pUnit, nMissileCount, eMissileId, eSkill, nSkillLvl, 0x100, 0, 1);
+      bResult = CltCreateElementalMissiles(pUnit, nMissileCount, eMissileId, eSkill, nSkillLvl, 0x100, 0, 1);
       return bResult;
     }
 
@@ -168,13 +168,13 @@ BOOL __fastcall Skills_CltDoFunc_Dru_Twister(D2UnitStrc * pUnit, eD2Skills eSkil
 }
 
 // 1.14d mac: 00089dc9
-BOOL __fastcall Skills_CltDoFunc_Dru_Tornado(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall CltDoFuncDruTornado(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
       return 0;
     }
 
-    eMissilesId eMissileId = SkillsAss::SKILLSASS_GetCltMissileByAuraLevel(pUnit, eSkill);
+    eMissilesId eMissileId = SkillsAss::GetCltMissileByAuraLevel(pUnit, eSkill);
     if (!((int)eMissileId >= 0 && (int)eMissileId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize)) {
       return 0;
     }
@@ -185,7 +185,7 @@ BOOL __fastcall Skills_CltDoFunc_Dru_Tornado(D2UnitStrc * pUnit, eD2Skills eSkil
     int32_t nMissileCount = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[0], eSkill, nSkillLvl);
     if (nMissileCount > 0) {
       BOOL bResult;
-      bResult = SKILLSDRU_CltCreateElementalMissiles(pUnit, nMissileCount, eMissileId, eSkill, nSkillLvl, 0x200, 0, 1);
+      bResult = CltCreateElementalMissiles(pUnit, nMissileCount, eMissileId, eSkill, nSkillLvl, 0x200, 0, 1);
       return bResult;
     }
 

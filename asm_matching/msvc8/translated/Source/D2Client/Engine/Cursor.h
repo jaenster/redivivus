@@ -41,31 +41,31 @@ namespace D2Client { namespace Cursor {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
-void __stdcall UI_HandleCursorMouseDown(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall UI_HandleCursorMouseMove(struct D2UIMouseMsgStrc * pMsgEvent);
-void __stdcall UI_HandleCursorMouseUp(struct D2UIMouseMsgStrc * pMsg);
-void __fastcall CURSOR_SetCursorItem(struct D2UnitStrc * pUnit, int32_t nAnimFrame);
-int32_t __stdcall CURSOR_GetAnimationFrame();
-void __fastcall UI_SetCursorToSpecialIcon(int32_t nAnimFrame, int32_t bAltIcon);
-void __fastcall ITEM_SetItemOnHand(struct D2UnitStrc * pUnit);
+void __stdcall UIHandleCursorMouseDown(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall UIHandleCursorMouseMove(struct D2UIMouseMsgStrc * pMsgEvent);
+void __stdcall UIHandleCursorMouseUp(struct D2UIMouseMsgStrc * pMsg);
+void __fastcall SetCursorItem(struct D2UnitStrc * pUnit, int32_t nAnimFrame);
+int32_t __stdcall GetAnimationFrame();
+void __fastcall UISetCursorToSpecialIcon(int32_t nAnimFrame, int32_t bAltIcon);
+void __fastcall ItemSetItemOnHand(struct D2UnitStrc * pUnit);
 struct D2UnitStrc * __stdcall GetCursorItem();
-int __fastcall UI_InitializeCursor(int32_t nCursorType);
-void __stdcall UI_FreeCursor();
-void __stdcall UI_AnimateCursorForward();
-void __stdcall UI_AnimateCursorBackward();
-void __stdcall UI_UpdateCursorAnimation();
-void __stdcall MOUSE_DrawCursorSprite();
-void __stdcall UI_DrawCursorIcon();
+int __fastcall UIInitCursor(int32_t nCursorType);
+void __stdcall UIFreeCursor();
+void __stdcall UIAnimateCursorForward();
+void __stdcall UIAnimateCursorBackward();
+void __stdcall UIUpdateCursorAnimation();
+void __stdcall MouseDrawCursorSprite();
+void __stdcall UIDrawCursorIcon();
 void __stdcall DrawCursor();
-void __stdcall UI_DrawCursorWithItem();
+void __stdcall UIDrawCursorWithItem();
 int __stdcall GetMouseX();
 int __stdcall GetMouseY();
 // SetCursorPos(nX, nY), then caches nX in the GetMouseX global (007a6ab0) and nY in the
 // GetMouseY global (007a6aac). nX arrives in ECX, nY in EDX (00468752/00468754).
-void __fastcall UI_SetMousePosition(int32_t nX, int32_t nY);
+void __fastcall UISetMousePosition(int32_t nX, int32_t nY);
 void __fastcall SetMouseXY(int32_t x, int32_t y);
 int __stdcall GetItemType();
-void __stdcall UI_HandleMousePositionUpdate(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall UIHandleMousePositionUpdate(struct D2UIMouseMsgStrc * pMsg);
 #endif // D2_MODULE_D2Client
 // 3 internal functions (defined in .cpp)
 

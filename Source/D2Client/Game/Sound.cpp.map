@@ -4,52 +4,52 @@
   "file": "Source/D2Client/Game/Sound.cpp",
   "functions": [
     {
-      "name": "SOUND_IsInitialized_ForSoundOptionsItem",
+      "name": "IsInitializedForSoundOptionsItem",
       "address": "0047cd80",
       "lines": [],
       "namespace": "D2Client::GAME::Sound",
       "calledFunctions": [
-        "SOUND_IsInitializedDup"
+        "IsInitializedDup"
       ]
     },
     {
-      "name": "SOUND_IsInitialized_ForSoundVolumeItem",
+      "name": "IsInitializedForSoundVolumeItem",
       "address": "0047cd90",
       "lines": [],
       "namespace": "D2Client::GAME::Sound",
       "calledFunctions": [
-        "SOUND_IsInitializedDup"
+        "IsInitializedDup"
       ]
     },
     {
-      "name": "SOUND_IsInitialized_ForMusicVolumeItem",
+      "name": "IsInitializedForMusicVolumeItem",
       "address": "0047cde0",
       "lines": [],
       "namespace": "D2Client::GAME::Sound",
       "calledFunctions": [
-        "SOUND_IsInitializedDup"
+        "IsInitializedDup"
       ]
     },
     {
-      "name": "SOUND_Is3DMixerActive_For3DBiasItem",
+      "name": "Is3DMixerActiveFor3DBiasItem",
       "address": "0047ce60",
       "lines": [],
       "namespace": "D2Client::GAME::Sound",
       "calledFunctions": [
-        "SOUND_Is3DMixerActive"
+        "Is3DMixerActive"
       ]
     },
     {
-      "name": "SOUND_IsInitialized_ForNpcSpeechItem",
+      "name": "IsInitializedForNpcSpeechItem",
       "address": "0047cee0",
       "lines": [],
       "namespace": "D2Client::GAME::Sound",
       "calledFunctions": [
-        "SOUND_IsInitializedDup"
+        "IsInitializedDup"
       ]
     },
     {
-      "name": "SOUND_ParseStreamWavHeader",
+      "name": "ParseStreamWavHeader",
       "address": "004df630",
       "lines": [
         {
@@ -59,7 +59,7 @@
       ],
       "namespace": "D2Client::GAME::Sound",
       "calledFunctions": [
-        "SOUND_ParseStreamWavHeader",
+        "ParseStreamWavHeader",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -80,7 +80,7 @@
       ]
     },
     {
-      "name": "SOUND_SetEaxEnvironment",
+      "name": "SetEaxEnvironment",
       "address": "004df6c0",
       "lines": [
         {
@@ -90,7 +90,7 @@
       ],
       "namespace": "D2Client::GAME::Sound",
       "calledFunctions": [
-        "SOUND_SetEaxEnvironment",
+        "SetEaxEnvironment",
         "GetSoundEnvironLine",
         "GetSoundMixer",
         "GetSound3DFlag",
@@ -110,7 +110,7 @@
       ]
     },
     {
-      "name": "SOUND_MatchesSoundId",
+      "name": "MatchesSoundId",
       "address": "004df770",
       "lines": [
         {
@@ -120,7 +120,7 @@
       ],
       "namespace": "D2Client::GAME::Sound",
       "calledFunctions": [
-        "SOUND_MatchesSoundId"
+        "MatchesSoundId"
       ],
       "usedTypes": [
         "int32_t",
@@ -139,7 +139,7 @@
       ]
     },
     {
-      "name": "SOUND_DetachUnit",
+      "name": "DetachUnit",
       "address": "004df790",
       "lines": [
         {
@@ -149,7 +149,7 @@
       ],
       "namespace": "D2Client::GAME::Sound",
       "calledFunctions": [
-        "SOUND_DetachUnit"
+        "DetachUnit"
       ],
       "usedTypes": [
         "D2ClientSoundChannelStrc"
@@ -163,7 +163,7 @@
       ]
     },
     {
-      "name": "SOUND_StopAndDetach",
+      "name": "StopAndDetach",
       "address": "004df7b0",
       "lines": [
         {
@@ -173,7 +173,7 @@
       ],
       "namespace": "D2Client::GAME::Sound",
       "calledFunctions": [
-        "SOUND_StopAndDetach",
+        "StopAndDetach",
         "GetStreamProgress",
         "Stop"
       ],
@@ -214,7 +214,7 @@
       "dh": "d28309a6"
     },
     {
-      "name": "SOUND_IsInitialized",
+      "name": "IsInitialized",
       "address": "004df870",
       "lines": [
         {
@@ -224,12 +224,12 @@
       ],
       "namespace": "D2Client::GAME::Sound",
       "calledFunctions": [
-        "SOUND_IsInitialized"
+        "IsInitialized"
       ],
       "dh": "0a3a9903"
     },
     {
-      "name": "SOUND_IsInitializedDup",
+      "name": "IsInitializedDup",
       "address": "004df880",
       "lines": [
         {
@@ -239,12 +239,12 @@
       ],
       "namespace": "D2Client::GAME::Sound",
       "calledFunctions": [
-        "SOUND_IsInitializedDup"
+        "IsInitializedDup"
       ],
       "dh": "bc8b4048"
     },
     {
-      "name": "SOUND_UpdateNonLoopingStreams",
+      "name": "UpdateNonLoopingStreams",
       "address": "004df890",
       "lines": [
         {
@@ -254,11 +254,11 @@
       ],
       "namespace": "D2Client::GAME::Sound",
       "calledFunctions": [
-        "SOUND_UpdateNonLoopingStreams",
-        "TXT_sounds_GetLineBySoundId",
+        "UpdateNonLoopingStreams",
+        "SoundsGetLineBySoundId",
         "IsPlaying",
         "IsStreaming",
-        "SOUND_StopAndDetach"
+        "StopAndDetach"
       ],
       "usedTypes": [
         "D2SoundChannelStrc *",
@@ -269,7 +269,7 @@
       "dh": "4bc3ea5e"
     },
     {
-      "name": "SOUND_GetStreamProgress",
+      "name": "GetStreamProgress",
       "address": "004df900",
       "lines": [
         {
@@ -279,7 +279,7 @@
       ],
       "namespace": "D2Client::GAME::Sound",
       "calledFunctions": [
-        "SOUND_GetStreamProgress",
+        "GetStreamProgress",
         "GetStreamProgress"
       ],
       "usedTypes": [
@@ -295,7 +295,7 @@
       ]
     },
     {
-      "name": "SOUND_GetSoundMixer_Thunk",
+      "name": "GetSoundMixerThunk",
       "address": "004df910",
       "lines": [
         {
@@ -305,13 +305,13 @@
       ],
       "namespace": "D2Client::GAME::Sound",
       "calledFunctions": [
-        "SOUND_GetSoundMixer_Thunk",
+        "GetSoundMixerThunk",
         "GetSoundMixer"
       ],
       "dh": "0543c1cf"
     },
     {
-      "name": "SOUND_Is3DMixerActive",
+      "name": "Is3DMixerActive",
       "address": "004df980",
       "lines": [
         {
@@ -321,7 +321,7 @@
       ],
       "namespace": "D2Client::GAME::Sound",
       "calledFunctions": [
-        "SOUND_Is3DMixerActive",
+        "Is3DMixerActive",
         "GetSoundMixer"
       ],
       "usedTypes": [
@@ -330,7 +330,7 @@
       "dh": "e5f5602a"
     },
     {
-      "name": "SOUND_IsEaxMixerActive",
+      "name": "IsEaxMixerActive",
       "address": "004df9b0",
       "lines": [
         {
@@ -340,7 +340,7 @@
       ],
       "namespace": "D2Client::GAME::Sound",
       "calledFunctions": [
-        "SOUND_IsEaxMixerActive",
+        "IsEaxMixerActive",
         "GetSoundMixer"
       ],
       "usedTypes": [
@@ -350,7 +350,7 @@
       "dh": "7e9f5faa"
     },
     {
-      "name": "SOUND_FindPlayingByIdSafe",
+      "name": "SoundChannelFind",
       "address": "004df9d0",
       "lines": [
         {
@@ -360,7 +360,7 @@
       ],
       "namespace": "D2Client::GAME::Sound",
       "calledFunctions": [
-        "SOUND_FindPlayingByIdSafe",
+        "SoundChannelFind",
         "IsPlaying"
       ],
       "usedTypes": [
@@ -376,7 +376,7 @@
       ]
     },
     {
-      "name": "SOUND_GetPlaybackStatus",
+      "name": "GetPlaybackStatus",
       "address": "004dfa40",
       "lines": [
         {
@@ -386,7 +386,7 @@
       ],
       "namespace": "D2Client::GAME::Sound",
       "calledFunctions": [
-        "SOUND_GetPlaybackStatus",
+        "GetPlaybackStatus",
         "GetStatus"
       ],
       "usedTypes": [
@@ -402,7 +402,7 @@
       ]
     },
     {
-      "name": "SOUND_ShutdownAudio",
+      "name": "ShutdownAudio",
       "address": "004dfa60",
       "lines": [
         {
@@ -412,7 +412,7 @@
       ],
       "namespace": "D2Client::GAME::Sound",
       "calledFunctions": [
-        "SOUND_ShutdownAudio",
+        "ShutdownAudio",
         "CleanUpGame",
         "Free"
       ],
@@ -422,7 +422,7 @@
       "dh": "0fa4196a"
     },
     {
-      "name": "SOUND_InitStreamChannels",
+      "name": "sInitStreamChannels",
       "address": "004dfaa0",
       "lines": [
         {
@@ -432,14 +432,14 @@
       ],
       "namespace": "D2Client::GAME::Sound",
       "calledFunctions": [
-        "SOUND_InitStreamChannels",
+        "sInitStreamChannels",
         "GetDirectSoundDevice",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "CallSounds",
-        "SOUND_SetEaxEnvironment",
-        "SOUND_ShutdownAudio"
+        "SetEaxEnvironment",
+        "ShutdownAudio"
       ],
       "usedTypes": [
         "D2SoundSmpStrc",
@@ -455,7 +455,7 @@
       ]
     },
     {
-      "name": "SOUND_FindAvailableChannel",
+      "name": "sFindAvailableChannel",
       "address": "004dfb50",
       "lines": [
         {
@@ -465,9 +465,9 @@
       ],
       "namespace": "D2Client::GAME::Sound",
       "calledFunctions": [
-        "SOUND_FindAvailableChannel",
+        "sFindAvailableChannel",
         "IsPlaying",
-        "SOUND_IsChannelAvailable",
+        "IsChannelAvailable",
         "GetStreamProgress",
         "Stop"
       ],
@@ -491,7 +491,7 @@
       ]
     },
     {
-      "name": "SOUND_UpdateChannelParams",
+      "name": "UpdateChannelParams",
       "address": "004dfc20",
       "lines": [
         {
@@ -501,18 +501,18 @@
       ],
       "namespace": "D2Client::GAME::Sound",
       "calledFunctions": [
-        "SOUND_UpdateChannelParams",
+        "UpdateChannelParams",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "TXT_sounds_GetLineBySoundId",
-        "SOUNDHDR_GetFalloffMin",
-        "SOUNDHDR_GetFalloffMax",
+        "SoundsGetLineBySoundId",
+        "GetFalloffMin",
+        "GetFalloffMax",
         "GetMusicVolume",
         "GetMasterVolume",
         "GetSoundMixer",
         "GetPositionalBias",
-        "CalculateHypotenuse",
+        "CalcHypotenuse",
         "CalcVolumeAndPan",
         "SetPan",
         "Set3DPosition",
@@ -537,7 +537,7 @@
       ]
     },
     {
-      "name": "SOUND_SetSoundMixer",
+      "name": "SetSoundMixer",
       "address": "004e0000",
       "lines": [
         {
@@ -547,11 +547,11 @@
       ],
       "namespace": "D2Client::GAME::Sound",
       "calledFunctions": [
-        "SOUND_SetSoundMixer",
+        "SetSoundMixer",
         "GetPrimaryBufferModeFlag",
         "GetSound3DFlag",
-        "SOUND_ShutdownAudio",
-        "SOUND_InitStreamChannels",
+        "ShutdownAudio",
+        "sInitStreamChannels",
         "GetSoundMixer"
       ],
       "usedTypes": [
@@ -566,7 +566,7 @@
       ]
     },
     {
-      "name": "SOUND_SetBackgroundSoundsActive",
+      "name": "SetBackgroundSoundsActive",
       "address": "004e0050",
       "lines": [
         {
@@ -576,13 +576,13 @@
       ],
       "namespace": "D2Client::GAME::Sound",
       "calledFunctions": [
-        "SOUND_SetBackgroundSoundsActive",
+        "SetBackgroundSoundsActive",
         "GetSoundMixer",
         "GetPrimaryBufferModeFlag",
         "GetSound3DFlag",
-        "SOUND_ShutdownAudio",
-        "SOUND_InitStreamChannels",
-        "SOUND_SetSoundMixer"
+        "ShutdownAudio",
+        "sInitStreamChannels",
+        "SetSoundMixer"
       ],
       "usedTypes": [
         "int32_t"
@@ -596,16 +596,16 @@
       ]
     },
     {
-      "name": "SOUND_ShutdownAudio_Thunk",
+      "name": "ShutdownAudioThunk",
       "address": "004e00c0",
       "lines": [],
       "namespace": "D2Client::GAME::Sound",
       "calledFunctions": [
-        "SOUND_ShutdownAudio"
+        "ShutdownAudio"
       ]
     },
     {
-      "name": "SOUND_PlaySoundWithPanning",
+      "name": "PlaySoundWithPanning",
       "address": "004e01b0",
       "lines": [
         {
@@ -615,21 +615,21 @@
       ],
       "namespace": "D2Client::GAME::Sound",
       "calledFunctions": [
-        "SOUND_PlaySoundWithPanning",
-        "TXT_sounds_GetLineBySoundId",
-        "SOUNDHDR_RandomizeSoundFromGroup",
-        "SOUND_FindPlayingByIdSafe",
-        "SOUNDHDR_LoadSoundFile",
+        "PlaySoundWithPanning",
+        "SoundsGetLineBySoundId",
+        "RandomizeSoundFromGroup",
+        "SoundChannelFind",
+        "LoadSoundFile",
         "GetSoundMixer",
-        "SOUND_FindAvailableChannel",
+        "sFindAvailableChannel",
         "D2SoundSmpReset",
         "SetFrequency",
         "SetMinDistance",
         "LoadWavDataIntoBuffer",
         "SetEaxRoomLevel",
-        "SOUND_UpdateChannelParams",
+        "UpdateChannelParams",
         "Play",
-        "SOUNDHDR_BuildSoundPath",
+        "BuildSoundPath",
         "OpenAndStreamFile"
       ],
       "usedTypes": [
@@ -647,7 +647,7 @@
       ]
     },
     {
-      "name": "SOUND_GetNpcGreetingSounds",
+      "name": "sGetNpcGreetingSounds",
       "address": "004e0370",
       "lines": [
         {
@@ -657,7 +657,7 @@
       ],
       "namespace": "D2Client::GAME::Sound",
       "calledFunctions": [
-        "SOUND_GetNpcGreetingSounds"
+        "sGetNpcGreetingSounds"
       ],
       "usedTypes": [
         "D2NpcGreetingSoundsStrc",
@@ -673,7 +673,7 @@
       ]
     },
     {
-      "name": "SOUND_SelectNpcGreetingSound",
+      "name": "SelectNpcGreetingSound",
       "address": "004e0590",
       "lines": [
         {
@@ -683,12 +683,12 @@
       ],
       "namespace": "D2Client::GAME::Sound",
       "calledFunctions": [
-        "SOUND_SelectNpcGreetingSound",
-        "SOUND_GetNpcGreetingSounds",
+        "SelectNpcGreetingSound",
+        "sGetNpcGreetingSounds",
         "RollRandomNumerUpToArgument",
         "DrlgEnvGetCycleIndexFromAct",
-        "SOUNDHDR_RandomizeSoundFromGroup",
-        "gnRecordingIndex"
+        "RandomizeSoundFromGroup",
+        "GnRecordingIndex"
       ],
       "usedTypes": [
         "D2NpcGreetingSoundsStrc",
@@ -709,7 +709,7 @@
       ]
     },
     {
-      "name": "SOUND_GetDialogDataInitialized",
+      "name": "GetDialogDataInitialized",
       "address": "004e0680",
       "lines": [
         {
@@ -719,7 +719,7 @@
       ],
       "namespace": "D2Client::GAME::Sound",
       "calledFunctions": [
-        "SOUND_GetDialogDataInitialized"
+        "GetDialogDataInitialized"
       ],
       "dh": "3d91b36d"
     }

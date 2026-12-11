@@ -430,7 +430,7 @@
       "namespace": "D2Client::UI::ListBox::ListBoxImplementation",
       "calledFunctions": [
         "OnUpArrow",
-        "SOUND_PlaySound"
+        "SoundPlaySound"
       ],
       "usedTypes": [
         "D2UIMouseMsgStrc",
@@ -460,7 +460,7 @@
       "namespace": "D2Client::UI::ListBox::ListBoxImplementation",
       "calledFunctions": [
         "OnDownArrow",
-        "SOUND_PlaySound"
+        "SoundPlaySound"
       ],
       "usedTypes": [
         "D2UIMouseMsgStrc",
@@ -737,7 +737,7 @@
       "namespace": "D2Client::UI::ListBox::ListBoxImplementation",
       "calledFunctions": [
         "HandleScrollTrackClick",
-        "SOUND_PlaySound",
+        "SoundPlaySound",
         "EnsureSelectionVisible"
       ],
       "usedTypes": [

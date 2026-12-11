@@ -715,7 +715,7 @@ struct D2CofCacheStrc {
     /* 0x00 */ int32_t nFrameCount;
     /* 0x04 */ void * pCacheMemory;
     /* 0x08 */ int32_t nCacheEntryCount;
-    /* 0x0C */ struct D2CofTextureCacheEntryStrc * apBuckets[512]; // hash buckets walked 0x200 deep by GFX_FreeUnusedCofEntries
+    /* 0x0C */ struct D2CofTextureCacheEntryStrc * apBuckets[512]; // hash buckets walked 0x200 deep by sFreeUnusedCofEntries
 };
 #endif // D2_DEFINED_D2CofCacheStrc
 #ifndef D2_DEFINED_D2CofTextureCacheEntryStrc
@@ -935,7 +935,7 @@ struct D2GameNpcControlStrc {
 #ifndef D2_DEFINED_D2GamePalShiftGreenBloodStrc
 #define D2_DEFINED_D2GamePalShiftGreenBloodStrc
 struct D2GamePalShiftGreenBloodStrc {
-    /* 0x00 */ uint8_t abyRemap[256]; // palette index remap read whole from GreenBlood.dat; AllocPalShift_GreenBlood allocs/memsets/reads 0x100 bytes
+    /* 0x00 */ uint8_t abyRemap[256]; // palette index remap read whole from GreenBlood.dat; AllocPalShiftGreenBlood allocs/memsets/reads 0x100 bytes
 };
 #endif // D2_DEFINED_D2GamePalShiftGreenBloodStrc
 #ifndef D2_DEFINED_D2GameRecordEntryStrc
@@ -969,7 +969,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GameRecordStrc {
 #ifndef D2_DEFINED_D2Wall2DrawEntryStrc
 #define D2_DEFINED_D2Wall2DrawEntryStrc
 struct D2Wall2DrawEntryStrc {
-    /* 0x00 */ uint32_t dwType; // 0 unit, 1 tile, 2 unit shadow (dShadowPass tests bits 0/1); 1 for WALL2_AddLowerWallTile
+    /* 0x00 */ uint32_t dwType; // 0 unit, 1 tile, 2 unit shadow (dShadowPass tests bits 0/1); 1 for sAddLowerWallTile
     /* 0x04 */ int nX; // screen x (tile/unit position * 8)
     /* 0x08 */ int nY; // screen y
     /* 0x0C */ void * pData; // struct D2UnitStrc* for units, struct D2DrlgTileDataStrc* for tiles
@@ -981,11 +981,11 @@ struct D2Wall2DrawEntryStrc {
 D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2Wall2DrawListStrc {
     /* 0x0000 */ uint32_t dwWall2PassMask; // pass mask: bit0 under-floor (AddLowerWallTile), bit1 roof (AddRoofTile), bit3 shadow pass (AddShadowPassTile/InsertUnitDraw)
     /* 0x0004 */ D2Wall2DrawEntryStrc aWall2Entries[3000]; // draw-entry pool; every WALL2_Add*/Insert* takes aWall2Entries[nWall2EntryCount++] while it is < 3000
-    /* 0xEA64 */ uint32_t nWall2EntryCount; // entries used; WALL2_BuildSceneDrawList zeroes it
-    /* 0xEA68 */ int nWall2GridOriginX; // iso X of cell 0 (WALL2_IsInDrawGrid subtracts it)
+    /* 0xEA64 */ uint32_t nWall2EntryCount; // entries used; BuildSceneDrawList zeroes it
+    /* 0xEA68 */ int nWall2GridOriginX; // iso X of cell 0 (sIsInDrawGrid subtracts it)
     /* 0xEA6C */ int nWall2GridOriginY; // iso Y of cell 0
-    /* 0xEA70 */ struct D2Wall2CellStrc * pWall2; // nWall2GridDim*nWall2GridDim cells, (re)allocated by WALL2_AllocDrawList
-    /* 0xEA74 */ int nWall2CellCount; // cell count of the current pWall2 allocation; WALL2_AllocDrawList reallocates when it changes
+    /* 0xEA70 */ struct D2Wall2CellStrc * pWall2; // nWall2GridDim*nWall2GridDim cells, (re)allocated by sAllocDrawList
+    /* 0xEA74 */ int nWall2CellCount; // cell count of the current pWall2 allocation; sAllocDrawList reallocates when it changes
     /* 0xEA78 */ int32_t nWall2GridDim; // grid side: view width/0xa0 + 0xb + view height/0x50
     /* 0xEA7C */ int nWall2GridWidth; // view width/0xa0 + 0xb
     /* 0xEA80 */ int nWall2GridHeight; // view height/0x50 + 0xc
@@ -1002,7 +1002,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GameViewStrc {
     /* 0x2C */ uint8_t * * pPalPointerTable32x8;
     /* 0x30 */ uint8_t * pPalByteTable32x16;
     /* 0x34 */ uint8_t * pPalByteTable16x32;
-    /* 0x38 */ D2Wall2DrawListStrc sWall2; // wall2 draw list: pass mask, 3000-entry pool, count and the cell grid. WALL2_IsInDrawGrid and the Add*/Insert* helpers take &sWall2 and reach the grid fields through it
+    /* 0x38 */ D2Wall2DrawListStrc sWall2; // wall2 draw list: pass mask, 3000-entry pool, count and the cell grid. sIsInDrawGrid and the Add*/Insert* helpers take &sWall2 and reach the grid fields through it
 }; __pragma(pack(pop)) D2_PACKED_END
 #endif // D2_DEFINED_D2GameViewStrc
 #ifndef D2_DEFINED_D2GemsTxt
@@ -1034,7 +1034,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GfxDataStrc {
     /* 0x10 */ int nMode; // Animation mode index
     /* 0x14 */ int nOverlayId; // Overlay texture ID (used for UNIT_WARP/overlays)
     /* 0x18 */ union {
-        /* 0x18 */ uint32_t nUnitToken; // Four-character COF token for the unit, the first of the token group with nCompositToken / nArmorToken / nModeToken. GFXUTIL_GetUnitToken @004daa00 returns it in EAX as a dword (MOV EAX,[EAX+0x10] / [EAX+0x20]); it was typed void * and its one caller round-tripped the dword through a float conversion.
+        /* 0x18 */ uint32_t nUnitToken; // Four-character COF token for the unit, the first of the token group with nCompositToken / nArmorToken / nModeToken. GetUnitToken @004daa00 returns it in EAX as a dword (MOV EAX,[EAX+0x10] / [EAX+0x20]); it was typed void * and its one caller round-tripped the dword through a float conversion.
         /* 0x18 */ char szUnitToken[4]; // the same token read byte by byte: sLoadDC6 @005fe610 builds the path from the bytes at +0x18..+0x1a (MOVZX byte loads)
     };
     /* 0x1C */ union {
@@ -1045,7 +1045,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GfxDataStrc {
     /* 0x24 */ uint32_t nModeToken; // Mode token (from gPlrModeTokens/gMonModeTokens/gObjModeTokens)
     /* 0x28 */ uint32_t nWeaponClass; // Weapon class / COF weapon configuration index
     /* 0x2C */ char * szFilename; // DC6/COF filename pointer (used for overlays: pTxtOverlay.Filename)
-    /* 0x30 */ uint32_t nFrameCount; // frames in the loaded sprite: SPRITECACHE_FindByHash copies it from the cache entry byte +0x24; CUNIT_CalculateSpriteBounds halts (line 0x5df) when the requested frame exceeds it
+    /* 0x30 */ uint32_t nFrameCount; // frames in the loaded sprite: SPRITECACHE_FindByHash copies it from the cache entry byte +0x24; sCalcSpriteBounds halts (line 0x5df) when the requested frame exceeds it
     /* 0x34 */ struct DC6 * pDC6; // DC6 sprite file pointer
     /* 0x38 */ int bLoaded; // Sprite loaded/valid flag
     /* 0x3C */ struct DC6Block * pDC6Block; // DC6 frame block (specific frame data, loaded by sprite cache)
@@ -1068,9 +1068,9 @@ struct D2GfxHelperStrc {
 #ifndef D2_DEFINED_D2GfxInfoUnkStrc
 #define D2_DEFINED_D2GfxInfoUnkStrc
 struct D2GfxInfoUnkStrc {
-    /* 0x00 */ int nAnimMode; // animation mode key; GFX_FindGfxInfoByModeAndWeapon compares it with the requested mode
+    /* 0x00 */ int nAnimMode; // animation mode key; FindGfxInfoByModeAndWeapon compares it with the requested mode
     /* 0x04 */ int nWeaponParam; // Weapon/COF param used as cache key alongside pAnimMode
-    /* 0x08 */ struct D2CofTextureCacheEntryStrc * pCofDataArray; // COF data array pointer, accessed at [5] (offset 0x14) by GFX_GetGfxInfoCofData
+    /* 0x08 */ struct D2CofTextureCacheEntryStrc * pCofDataArray; // COF data array pointer, accessed at [5] (offset 0x14) by GetGfxInfoCofData
     /* 0x0C */ int nCofDataCount; // COF data count or flags
     /* 0x10 */ struct D2GfxInfoUnkStrc * pNext; // Next entry in linked list
 };
@@ -1133,14 +1133,14 @@ struct D2GfxSettingsStrc {
 #ifndef D2_DEFINED_D2GfxUnknown_0xa8
 #define D2_DEFINED_D2GfxUnknown_0xa8
 D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GfxUnknown_0xa8 {
-    /* 0x00 */ int32_t nOverlayType; // From nOverlayType param of GFX_AddOverlayToUnit; later tested == 8 and == 2 / == 6.
+    /* 0x00 */ int32_t nOverlayType; // From nOverlayType param of AddOverlayToUnit; later tested == 8 and == 2 / == 6.
     /* 0x04 */ eOverlayId neOverlayId; // From eOverlay param; indexes sgptDataTable->pTxtOverlay.
     /* 0x08 */ uint32_t nValue0; // 0x8. = nValue0 param in the general case; forced to 1 when nOverlayType == 2.
     /* 0x0C */ int32_t nValue1; // 0xc. = nValue1 param (general case only).
     /* 0x10 */ int32_t nValue2; // 0x10. = nValue2 param (general case only).
     /* 0x14 */ int32_t nAnimRate; // 0x14. = pOverlayTxt->AnimRate << 4, then += RANDOM(nRandomMod << 4) when nRandomMod != 0.
     /* 0x18 */ uint32_t nRandomOffset; // 0x18. = RandomRandomNumberSelector(...) - set when nOverlayType == 6, and again from nColorScale << 8 when nColorScale != 0.
-    /* 0x1C */ uint32_t nFrameDelay; // 0x1c. = GFXUTIL_GetOverlayFrameDelay(pUnit, pOverlay).
+    /* 0x1C */ uint32_t nFrameDelay; // 0x1c. = GetOverlayFrameDelay(pUnit, pOverlay).
     /* 0x20 */ int32_t nOffsetX; // 0x20. = pOverlayTxt->Xoffset.
     /* 0x24 */ int32_t nOffsetY; // 0x24. = pOverlayTxt->Yoffset, then += Height1..Height4 (or 0x4b) per GetOverlayHeight.
     /* 0x28 */ int32_t nLoopWaitTime; // 0x28. = pOverlayTxt->LoopWaitTime.
@@ -1153,7 +1153,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GfxUnknown_0xa8 {
     /* 0x32 */ uint8_t field_0x32;
     /* 0x33 */ uint8_t field_0x33;
     /* 0x34 */ uint32_t nPreDraw; // 0x34. = (uint)(byte)pOverlayTxt->PreDraw.
-    /* 0x38 */ uint32_t nStatePriorityValue; // 0x38. = nValue0, written only when nOverlayType == 8, just before GFX_SyncStateOverlayPriority.
+    /* 0x38 */ uint32_t nStatePriorityValue; // 0x38. = nValue0, written only when nOverlayType == 8, just before sSyncStateOverlayPriority.
     /* 0x3C */ uint8_t field_0x3c;
     /* 0x3D */ uint8_t field_0x3d;
     /* 0x3E */ uint8_t field_0x3e;
@@ -2338,7 +2338,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2MonModeTxt {
 #ifndef D2_DEFINED_D2MonMsgAnimModeStrc
 #define D2_DEFINED_D2MonMsgAnimModeStrc
 D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2MonMsgAnimModeStrc {
-    /* 0x00 */ eD2MonsterAnimMode eMode; // Mode MonsterMessage sets for this message id; 0x10 = none (MONSTER_IsModeMoveFlagSet rejects >= 0x10)
+    /* 0x00 */ eD2MonsterAnimMode eMode; // Mode MonsterMessage sets for this message id; 0x10 = none (sIsModeMoveFlagSet rejects >= 0x10)
     /* 0x04 */ int bCheckMoveFlag; // Nonzero: test the MonStats2 per-mode move flag (+0x104 bit[mode])
 }; __pragma(pack(pop)) D2_PACKED_END
 #endif // D2_DEFINED_D2MonMsgAnimModeStrc
@@ -2985,7 +2985,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SoundChannelStrc {
     /* 0x08 */ int nChannelHandle; // sound system channel handle
     /* 0x0C */ struct D2SoundPositionStrc sPosition; // 3D position
     /* 0x18 */ float fPanResult; // calculated pan/hypotenuse
-    /* 0x1C */ int nPriority; // channel priority (set by SOUND_SetChannelPriority)
+    /* 0x1C */ int nPriority; // channel priority (set by SetChannelPriority)
     /* 0x20 */ float fUnitDistance; // unit distance (pChannel[8])
     /* 0x24 */ int nParam; // extra param (pChannel[9])
     /* 0x28 */ struct D2SoundListNodeStrc * pUnitList; // ptr to global3 timing struct (checked non-null + [4]!=0)
@@ -3270,8 +3270,8 @@ struct D2UnderMouseStrc {
     /* 0x08 */ struct D2UnitStrc * pTarget;
     /* 0x0C */ uint32_t nX;
     /* 0x10 */ uint32_t nY;
-    /* 0x14 */ int32_t nMoveActionType; // Action type for movement: 1=left skill, 3=right skill. Passed as nActionType to UNITMODE_ExecuteSkillAction via CLIENT_MovePlayerToPosition
-    /* 0x18 */ int32_t nAttackActionType; // Action type for unit attacks: 0/1=move, 2=left skill, 4=right skill. Passed directly as nActionType to UNITMODE_ExecuteSkillAction
+    /* 0x14 */ int32_t nMoveActionType; // Action type for movement: 1=left skill, 3=right skill. Passed as nActionType to ExecuteSkillAction via sMovePlayerToPosition
+    /* 0x18 */ int32_t nAttackActionType; // Action type for unit attacks: 0/1=move, 2=left skill, 4=right skill. Passed directly as nActionType to ExecuteSkillAction
     /* 0x1C */ struct D2SkillStrc * pSkill;
 };
 #endif // D2_DEFINED_D2UnderMouseStrc
@@ -3310,18 +3310,18 @@ struct D2UnitPartyControlSub {
 #ifndef D2_DEFINED_D2Wall2CellStrc
 #define D2_DEFINED_D2Wall2CellStrc
 struct D2Wall2CellStrc {
-    /* 0x00 */ uint32_t dwFlags; // cleared by WALL2_CollectRoomTilesAndUnits; WALL2_AddWallTile/AddLowerWallTile set bit 2
+    /* 0x00 */ uint32_t dwFlags; // cleared by CollectRoomTilesAndUnits; sAddWallTile/AddLowerWallTile set bit 2
     /* 0x04 */ uint8_t field_0x4;
     /* 0x05 */ uint8_t field_0x5;
     /* 0x06 */ uint8_t field_0x6;
     /* 0x07 */ uint8_t field_0x7;
     /* 0x08 */ int32_t nGridIsoX;
     /* 0x0C */ int32_t nGridIsoY;
-    /* 0x10 */ struct D2Wall2DrawEntryStrc * pShadowPassList; // units, shadow-pass tiles and unit shadows; WALL2_InsertUnitDraw/InsertUnitShadowDraw/AddShadowPassTile append, dShadowPass walks
-    /* 0x14 */ struct D2Wall2DrawEntryStrc * pWallList; // WALL2_AddWallTile appends; dWallPass and WALL2_DrawWallTilesWithAlpha walk
-    /* 0x18 */ struct D2Wall2DrawEntryStrc * pUnitBelowList; // WALL2_InsertUnitDrawBelow appends
-    /* 0x1C */ struct D2Wall2DrawEntryStrc * pRoofPassList; // WALL2_AddRoofTile (tile type 0xf) inserts sorted; dRoofDraw walks
-    /* 0x20 */ struct D2Wall2DrawEntryStrc * pUnderFloorList; // WALL2_AddLowerWallTile (tile types 0x10..0x13) inserts sorted; WALL2_DrawUnderFloorTiles walks
+    /* 0x10 */ struct D2Wall2DrawEntryStrc * pShadowPassList; // units, shadow-pass tiles and unit shadows; sInsertUnitDraw/InsertUnitShadowDraw/AddShadowPassTile append, dShadowPass walks
+    /* 0x14 */ struct D2Wall2DrawEntryStrc * pWallList; // sAddWallTile appends; dWallPass and Wall2DrawWallTilesWithAlpha walk
+    /* 0x18 */ struct D2Wall2DrawEntryStrc * pUnitBelowList; // sInsertUnitDrawBelow appends
+    /* 0x1C */ struct D2Wall2DrawEntryStrc * pRoofPassList; // sAddRoofTile (tile type 0xf) inserts sorted; dRoofDraw walks
+    /* 0x20 */ struct D2Wall2DrawEntryStrc * pUnderFloorList; // sAddLowerWallTile (tile types 0x10..0x13) inserts sorted; sWall2DrawUnderFloorTiles walks
 };
 #endif // D2_DEFINED_D2Wall2CellStrc
 #ifndef D2_DEFINED_D2WardenModuleObjectStrc
@@ -3751,7 +3751,7 @@ namespace D2Client { namespace _Message {
 LRESULT __stdcall WndProcB(HWND hWnd, uint32_t uMsg, WPARAM wParam, LPARAM lParam);
 }} // namespace D2Client::_Message
 namespace D2Client { namespace Archive {
-__declspec(noinline) inline void __fastcall ARCHIVE_ClearList(struct StormLinkedListStrc * nList);
+__declspec(noinline) inline void __fastcall ClearList(struct StormLinkedListStrc * nList);
 }} // namespace D2Client::Archive
 namespace D2Client { namespace ClientModeInGame {
 fnAppModeRun * (__fastcall AppModeClientInit)(HMODULE hModule);
@@ -3760,7 +3760,7 @@ void __stdcall AppModeClientShutdown();
 }} // namespace D2Client::ClientModeInGame
 namespace D2Client { namespace Draw { namespace LightMap {
 // Client-side light-map activation callback. Iterates the gpLightMap linked list looking for dynamic (nLightType==2) entries. For each, resolves the owning unit (client- or server-side lookup via bUnknown flag) and checks whether the light radius edge (±nRadiusX>>3 cells in X and Y) touches pRoom via DungeonFindRoomGame. If the light bleeds into pRoom, marks bPixelMapReady=0 so the renderer will rebuild the pixel map for that room on the next frame.
-void __fastcall ACTCALLBACKFN(struct D2RoomStrc * pRoom);
+void __fastcall ActCallbackFunc(struct D2RoomStrc * pRoom);
 }}} // namespace D2Client::Draw::LightMap
 namespace D2Client { namespace Engine {
 // Simple UI draw loop used by MessageGameLoop (clear, palette, popup/ok/cancel, cursor).
@@ -3771,7 +3771,7 @@ namespace D2Client { namespace Engine {
 // read 2 against the funcdef's 1. That ESI parameter was fabricated: the body never reads it, and
 // both references (00460568, 00460608) only register the address with MOV ECX,0x460490 / CALL
 // 00451bb0 - neither loads ESI. Here the funcdef was right and the implementation was the outlier.
-uint32_t __stdcall fpGameLoopFunction(uint32_t dwUnused);
+uint32_t __stdcall GameLoopFunc(uint32_t dwUnused);
 BOOL RequiredUserAction();
 }} // namespace D2Client::Engine
 namespace D2Client { namespace GAME { namespace Game {
@@ -3976,7 +3976,7 @@ extern D2WaypointStrc * pWaypoint;
 namespace D2Client { namespace Archive {
 #ifndef D2_DEFINED_INLINE_0045bd00
 #define D2_DEFINED_INLINE_0045bd00
-__declspec(noinline) inline void __fastcall ARCHIVE_ClearList(StormLinkedListStrc * nList) {
+__declspec(noinline) inline void __fastcall ClearList(StormLinkedListStrc * nList) {
     StormLinkStrc** pPrevLink;
     StormLinkStrc* pNode;
     while (true) {

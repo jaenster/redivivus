@@ -71,7 +71,7 @@
         "TypeOfUiOverlayOverWorld",
         "SetOverlayMode",
         "SetViewRectangleSize",
-        "GAMEDATA_ClearQueuedClicks"
+        "ClearQueuedClicks"
       ],
       "usedTypes": [
         "uint32_t"
@@ -320,10 +320,10 @@
       "namespace": "D2Client::UI::Path",
       "calledFunctions": [
         "DrawUpdateMouseWorldOffsets",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "GetScreenX",
         "GetScreenY",
-        "SHAKE_GetShake"
+        "ShakeGetShake"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -418,7 +418,7 @@
       "calledFunctions": [
         "DebugDrawLogicalRoomOverlay",
         "GetRendererMode",
-        "GetPlayerUnit_Net",
+        "UnitGetControlUnit",
         "GetXPos",
         "GetYPos",
         "UnitGetRoom",

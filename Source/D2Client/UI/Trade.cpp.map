@@ -35,11 +35,11 @@
         "DrawIsDialogActive",
         "GetLocaleString",
         "TextTooltipSetAttributes",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "UnitGetRoom",
         "IsPlayerDead",
         "GetUIFlag",
-        "NET_D2GS_CLIENT_Send_SHORT_SHORT_SHORT",
+        "D2GSSendShortShortShort",
         "SetUIFlag",
         "ClearItemDescPending",
         "ResetInventoryState",
@@ -90,7 +90,7 @@
         "ClearItemDescPending",
         "ResetInventoryState",
         "IsPlayerDead",
-        "NET_D2GS_CLIENT_Send_SHORT_SHORT_SHORT"
+        "D2GSSendShortShortShort"
       ],
       "usedTypes": [
         "int32_t",
@@ -146,9 +146,9 @@
       "namespace": "D2Client::UI::Trade",
       "calledFunctions": [
         "ConfirmExchange",
-        "SOUND_PlaySound",
+        "SoundPlaySound",
         "FreeDialogStrc",
-        "NET_D2GS_CLIENT_Send_SHORT_SHORT_SHORT"
+        "D2GSSendShortShortShort"
       ],
       "dh": "f190c0dc"
     },
@@ -164,9 +164,9 @@
       "namespace": "D2Client::UI::Trade",
       "calledFunctions": [
         "GetPlayerGoldAmount",
-        "SOUND_PlaySound",
+        "SoundPlaySound",
         "FreeDialogStrc",
-        "NET_D2GS_CLIENT_Send_SHORT_SHORT_SHORT",
+        "D2GSSendShortShortShort",
         "GetTickCount"
       ],
       "dh": "07224561"
@@ -209,10 +209,10 @@
       "namespace": "D2Client::UI::Trade",
       "calledFunctions": [
         "GetPartnerGoldAmount",
-        "SOUND_PlaySound",
+        "SoundPlaySound",
         "FreeDialogStrc",
         "GetTickCount",
-        "NET_D2GS_CLIENT_Send_SHORT_SHORT_SHORT"
+        "D2GSSendShortShortShort"
       ],
       "dh": "830eacb6"
     },
@@ -257,7 +257,7 @@
       "namespace": "D2Client::UI::Trade",
       "calledFunctions": [
         "CloseTrade",
-        "NET_D2GS_CLIENT_Send_SHORT_SHORT_SHORT",
+        "D2GSSendShortShortShort",
         "GetTickCount"
       ],
       "dh": "fd8f9591"
@@ -279,18 +279,18 @@
         "ClearItemDescPending",
         "HandleTradeCancel",
         "InitTradeMode",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "INVENTORYGetHandItem",
         "GetDialogCounter",
         "DrawAgreeToTrade",
         "CloseTrade",
-        "NET_D2GS_CLIENT_Send_SHORT_SHORT_SHORT",
+        "D2GSSendShortShortShort",
         "PlayTradeStatusSound",
         "CloseTradeWindow",
         "GetFlag",
         "FreeDialogStrc",
-        "UNITSND_PlayPlayerSound",
-        "UNITS_FindClientSideUnit",
+        "PlayPlayerSound",
+        "UnitGetFromId",
         "SetItemDescPending",
         "CloseStash2",
         "CloseStash",
@@ -363,7 +363,7 @@
       "namespace": "D2Client::UI::Trade",
       "calledFunctions": [
         "AcceptTrade",
-        "NET_D2GS_CLIENT_Send_SHORT_SHORT_SHORT"
+        "D2GSSendShortShortShort"
       ],
       "dh": "30c3553a"
     },
@@ -379,7 +379,7 @@
       "namespace": "D2Client::UI::Trade",
       "calledFunctions": [
         "CancelTrade",
-        "NET_D2GS_CLIENT_Send_SHORT_SHORT_SHORT"
+        "D2GSSendShortShortShort"
       ],
       "dh": "73075d63"
     },

@@ -30,7 +30,7 @@ void __stdcall DrawBorderClassic();
 void __stdcall DrawBorderXpac();
 // Same as DrawDarkOverlay 00494eb0: the two bodies are byte-identical apart
 // from the two relative CALL displacements, which resolve to the same absolute targets
-// (00499e30 SetRedToBlack, 0046efd0 D2GFX_DrawSolidRectExBySize) - one source function
+// (00499e30 SetRedToBlack, 0046efd0 DrawSolidRectExBySize) - one source function
 // emitted twice, not two behaviours. This copy has zero references of any kind; 00494eb0 is
 // the copy UI calls. The _B suffix is a disambiguator, not a claim about behaviour.
 void __stdcall DrawDarkOverlayB();

@@ -150,7 +150,7 @@
       "namespace": "D2Client::UI::Button::ButtonImplementation",
       "calledFunctions": [
         "OnMouseDown",
-        "SOUND_PlaySound"
+        "SoundPlaySound"
       ],
       "usedTypes": [
         "ButtonImplementation",

@@ -207,7 +207,7 @@ void __stdcall HandleShopReturnAction();
 BOOL __stdcall HandleInventoryMouseMove(struct D2UIMouseMsgStrc * pMsg);
 BOOL __stdcall HandleInventoryLeftClick(struct D2UIMouseMsgStrc * pMsg);
 BOOL __fastcall HandleInventoryLeftDown(struct D2UIMouseMsgStrc * pMsg);
-// Loads shop tab UI images (invshop1.dc6, invshop2.dc6, invshop3.dc6) from DATA\GLOBAL directory. Constructs file paths using format strings from global text pool and loads DC6 graphics via IMAGE_LoadDC6Ex. Third tab only loads in Expansion mode.
+// Loads shop tab UI images (invshop1.dc6, invshop2.dc6, invshop3.dc6) from DATA\GLOBAL directory. Constructs file paths using format strings from global text pool and loads DC6 graphics via ImageLoadDC6Ex. Third tab only loads in Expansion mode.
 void __stdcall LoadShopTabImages();
 void __stdcall FreeShopTabImages();
 // Initializes trade mode UI. Clears gbInventoryDragInProgress flag, sets up trade window inventory grids, loads partner inventory data. Called when trade UI opens.
@@ -233,7 +233,7 @@ void __stdcall HandleStashEscapeKey(struct D2UIMouseMsgStrc * pMsg);
 void __stdcall HandleStashRightClick(struct D2UIMouseMsgStrc * pMsg);
 void __fastcall SetStashNpcGuid(struct D2UnitStrc * pUnit);
 void __stdcall CloseStash2();
-// Loads stash UI images (invstash.dc6 and invstashex.dc6 for Expansion) from DATA\GLOBAL directory. Clears the inventory overlay flag and constructs file paths using format strings from global text pool before loading DC6 graphics via IMAGE_LoadDC6Ex.
+// Loads stash UI images (invstash.dc6 and invstashex.dc6 for Expansion) from DATA\GLOBAL directory. Clears the inventory overlay flag and constructs file paths using format strings from global text pool before loading DC6 graphics via ImageLoadDC6Ex.
 void __stdcall LoadStashImages();
 void __stdcall FreeStashImages();
 void __stdcall CloseStash();
@@ -247,9 +247,9 @@ void __stdcall HandleCubeEscapeKey(struct D2UIMouseMsgStrc * pMsg);
 // Calls SetUIFlag(UI_CUBE, UI_SET, 0) - and
 // SetUIFlag @00455f20 writes 1 into GFX_bShowUIFlag[eUI] for UI_SET, returning 1/0 for
 // accepted/rejected, not the previous state. On acceptance it initialises the cube page:
-// g_nCurrentInventoryPage = 0xE, gnInvCubeTransmuteClickState = 0, UI_ResetInputState(),
+// g_nCurrentInventoryPage = 0xE, gnInvCubeTransmuteClickState = 0, UIResetInputState(),
 // and clears gbInvCubePageOpen/gbInvCubeTransmuteClicked/gbInvCubeWithdrawClicked.
-// Sole caller is NET_D2GS_CLIENT_Incoming0x77, subcommand 0x15.
+// Sole caller is SCmdTradeRequest, subcommand 0x15.
 // 0048a050 (CloseCube) is the close - SetUIFlag(UI_CUBE, UI_RESET, 0), plus the client-to-server
 // 0x4F/0x17 notify and the stash-NPC interact.
 void __stdcall OpenCube();

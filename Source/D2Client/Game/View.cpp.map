@@ -4,7 +4,7 @@
   "file": "Source/D2Client/Game/View.cpp",
   "functions": [
     {
-      "name": "DRAW_CoordIsInCoord",
+      "name": "DrawCoordIsInCoord",
       "address": "00475aa0",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Client::GAME::View",
       "calledFunctions": [
-        "DRAW_CoordIsInCoord"
+        "DrawCoordIsInCoord"
       ],
       "usedTypes": [
         "int32_t",
@@ -65,7 +65,7 @@
       "dh": "12c3daa3"
     },
     {
-      "name": "VIEW_Init",
+      "name": "Init",
       "address": "00475b40",
       "lines": [
         {
@@ -75,7 +75,7 @@
       ],
       "namespace": "D2Client::GAME::View",
       "calledFunctions": [
-        "VIEW_Init",
+        "Init",
         "SetActCallbackFunc"
       ],
       "usedTypes": [
@@ -84,7 +84,7 @@
       "dh": "a7ec0278"
     },
     {
-      "name": "VIEW_AllocByteTable",
+      "name": "AllocByteTable",
       "address": "00475b80",
       "lines": [
         {
@@ -94,7 +94,7 @@
       ],
       "namespace": "D2Client::GAME::View",
       "calledFunctions": [
-        "VIEW_AllocByteTable",
+        "AllocByteTable",
         "D2MEM_VirtualAlloc"
       ],
       "usedTypes": [
@@ -115,7 +115,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00475c30",
+      "name": "FreeByteTable",
       "address": "00475c30",
       "lines": [
         {
@@ -125,7 +125,7 @@
       ],
       "namespace": "D2Client::GAME::View",
       "calledFunctions": [
-        "Unreferenced_00475c30",
+        "FreeByteTable",
         "D2MEM_VirtualFree"
       ],
       "dh": "f3ba134d",
@@ -137,7 +137,7 @@
       ]
     },
     {
-      "name": "VIEW_AllocPalettePointerTable",
+      "name": "AllocPalettePointerTable",
       "address": "00475c40",
       "lines": [
         {
@@ -147,7 +147,7 @@
       ],
       "namespace": "D2Client::GAME::View",
       "calledFunctions": [
-        "VIEW_AllocPalettePointerTable",
+        "AllocPalettePointerTable",
         "D2MEM_VirtualAlloc"
       ],
       "usedTypes": [
@@ -167,7 +167,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00475d20",
+      "name": "FreePalettePointerTable",
       "address": "00475d20",
       "lines": [
         {
@@ -177,7 +177,7 @@
       ],
       "namespace": "D2Client::GAME::View",
       "calledFunctions": [
-        "Unreferenced_00475d20",
+        "FreePalettePointerTable",
         "D2MEM_VirtualFree"
       ],
       "dh": "7b5afa42",
@@ -189,7 +189,7 @@
       ]
     },
     {
-      "name": "VIEW_AllocPalettePointerTable2",
+      "name": "AllocPalettePointerTable2",
       "address": "00475d30",
       "lines": [
         {
@@ -199,7 +199,7 @@
       ],
       "namespace": "D2Client::GAME::View",
       "calledFunctions": [
-        "VIEW_AllocPalettePointerTable2",
+        "AllocPalettePointerTable2",
         "D2MEM_VirtualAlloc"
       ],
       "usedTypes": [
@@ -220,7 +220,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00475de0",
+      "name": "FreePalettePointerTable2",
       "address": "00475de0",
       "lines": [
         {
@@ -230,7 +230,7 @@
       ],
       "namespace": "D2Client::GAME::View",
       "calledFunctions": [
-        "Unreferenced_00475de0",
+        "FreePalettePointerTable2",
         "D2MEM_VirtualFree"
       ],
       "dh": "ebd0005b",
@@ -242,7 +242,7 @@
       ]
     },
     {
-      "name": "VIEW_InitLookupTables",
+      "name": "InitLookupTables",
       "address": "00475df0",
       "lines": [
         {
@@ -252,11 +252,11 @@
       ],
       "namespace": "D2Client::GAME::View",
       "calledFunctions": [
-        "VIEW_InitLookupTables",
+        "InitLookupTables",
         "CopyPalette",
-        "VIEW_AllocPalettePointerTable",
-        "VIEW_AllocByteTable",
-        "VIEW_AllocPalettePointerTable2",
+        "AllocPalettePointerTable",
+        "AllocByteTable",
+        "AllocPalettePointerTable2",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -267,7 +267,7 @@
       "dh": "3439c704"
     },
     {
-      "name": "VIEW_FreeDC6Images",
+      "name": "FreeDC6Images",
       "address": "00475eb0",
       "lines": [
         {
@@ -277,13 +277,13 @@
       ],
       "namespace": "D2Client::GAME::View",
       "calledFunctions": [
-        "VIEW_FreeDC6Images",
-        "DC6_FreeAndDelete"
+        "FreeDC6Images",
+        "DC6FreeAndDelete"
       ],
       "dh": "e0de4e5a"
     },
     {
-      "name": "VIEW_FreeLookupTables",
+      "name": "FreeLookupTables",
       "address": "00475ef0",
       "lines": [
         {
@@ -293,9 +293,9 @@
       ],
       "namespace": "D2Client::GAME::View",
       "calledFunctions": [
-        "VIEW_FreeLookupTables",
+        "FreeLookupTables",
         "D2MEM_VirtualFree",
-        "VIEW_FreeDC6Images",
+        "FreeDC6Images",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -399,7 +399,7 @@
       ]
     },
     {
-      "name": "VIEW_GetViewRect",
+      "name": "GetViewRect",
       "address": "00476070",
       "lines": [
         {
@@ -409,7 +409,7 @@
       ],
       "namespace": "D2Client::GAME::View",
       "calledFunctions": [
-        "VIEW_GetViewRect"
+        "GetViewRect"
       ],
       "usedTypes": [
         "D2GameViewStrc"
@@ -504,7 +504,7 @@
       ]
     },
     {
-      "name": "VIEW_ConvertViewCoordsToIsometric",
+      "name": "ConvertViewCoordsToIsometric",
       "address": "004760e0",
       "lines": [
         {
@@ -514,7 +514,7 @@
       ],
       "namespace": "D2Client::GAME::View",
       "calledFunctions": [
-        "VIEW_ConvertViewCoordsToIsometric",
+        "ConvertViewCoordsToIsometric",
         "OrthToIsoCoordsDiv32",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -549,7 +549,7 @@
       ]
     },
     {
-      "name": "GAMEVIEW_PrepareScene",
+      "name": "PrepareScene",
       "address": "00476140",
       "lines": [
         {
@@ -559,12 +559,12 @@
       ],
       "namespace": "D2Client::GAME::View",
       "calledFunctions": [
-        "GAMEVIEW_PrepareScene",
+        "PrepareScene",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "DrawGetTypeOfBorder",
-        "WALL2_BuildSceneDrawList"
+        "BuildSceneDrawList"
       ],
       "usedTypes": [
         "D2GameViewStrc",
@@ -584,7 +584,7 @@
       ]
     },
     {
-      "name": "VIEW_GenerateRandomViewParams",
+      "name": "GenerateRandomViewParams",
       "address": "00476190",
       "lines": [
         {
@@ -594,7 +594,7 @@
       ],
       "namespace": "D2Client::GAME::View",
       "calledFunctions": [
-        "VIEW_GenerateRandomViewParams",
+        "GenerateRandomViewParams",
         "UnitGetModuloFromSeed"
       ],
       "usedTypes": [
@@ -615,7 +615,7 @@
       ]
     },
     {
-      "name": "DRAW_Overlay_ArcaneStars",
+      "name": "DrawOverlayArcaneStars",
       "address": "00476290",
       "lines": [
         {
@@ -625,12 +625,12 @@
       ],
       "namespace": "D2Client::GAME::View",
       "calledFunctions": [
-        "DRAW_Overlay_ArcaneStars",
+        "DrawOverlayArcaneStars",
         "InitDefault",
         "GenerateRandomSeed",
         "InitSeedParam666",
         "GetColorFromCurrentPallete",
-        "VIEW_GenerateRandomViewParams",
+        "GenerateRandomViewParams",
         "DrawLine",
         "GetTickCount"
       ],
@@ -641,7 +641,7 @@
       "dh": "4d10e0d9"
     },
     {
-      "name": "DRAW_Background_Ancients",
+      "name": "sDrawBackgroundAncients",
       "address": "00476460",
       "lines": [
         {
@@ -651,9 +651,9 @@
       ],
       "namespace": "D2Client::GAME::View",
       "calledFunctions": [
-        "DRAW_Background_Ancients",
+        "sDrawBackgroundAncients",
         "GetScreenX",
-        "IMAGE_LoadDC6Ex",
+        "ImageLoadDC6Ex",
         "memset",
         "DrawImage",
         "GetResolutionMode",
@@ -680,7 +680,7 @@
       ]
     },
     {
-      "name": "VIEW_ToggleFrameDrawCounter",
+      "name": "ToggleFrameDrawCounter",
       "address": "004769b0",
       "lines": [
         {
@@ -690,12 +690,12 @@
       ],
       "namespace": "D2Client::GAME::View",
       "calledFunctions": [
-        "VIEW_ToggleFrameDrawCounter"
+        "ToggleFrameDrawCounter"
       ],
       "dh": "949383d7"
     },
     {
-      "name": "SHAKE_UpdateShakeSoundVolume",
+      "name": "sShakeUpdateShakeSoundVolume",
       "address": "004769d0",
       "lines": [
         {
@@ -705,11 +705,11 @@
       ],
       "namespace": "D2Client::GAME::View",
       "calledFunctions": [
-        "SHAKE_UpdateShakeSoundVolume",
-        "SOUND_PlaySound",
-        "SOUND_SetChannelPriority",
-        "SOUND_SetMasterVolume",
-        "SOUND_StopById"
+        "sShakeUpdateShakeSoundVolume",
+        "SoundPlaySound",
+        "SetChannelPriority",
+        "SetMasterVolume",
+        "StopById"
       ],
       "usedTypes": [
         "int32_t",
@@ -761,7 +761,7 @@
       ]
     },
     {
-      "name": "SHAKE_GetShake",
+      "name": "ShakeGetShake",
       "address": "00476ac0",
       "lines": [
         {
@@ -771,7 +771,7 @@
       ],
       "namespace": "D2Client::GAME::View",
       "calledFunctions": [
-        "SHAKE_GetShake"
+        "ShakeGetShake"
       ],
       "dh": "c1b4bb5c",
       "paramStorage": [
@@ -786,7 +786,7 @@
       ]
     },
     {
-      "name": "SHAKE_Reset",
+      "name": "ShakeReset",
       "address": "00476af0",
       "lines": [
         {
@@ -796,7 +796,7 @@
       ],
       "namespace": "D2Client::GAME::View",
       "calledFunctions": [
-        "SHAKE_Reset"
+        "ShakeReset"
       ],
       "dh": "9b3cdf90"
     },
@@ -813,7 +813,7 @@
       "calledFunctions": [
         "AllocGameView",
         "AllocClientMemory",
-        "WALL2_OnAllocGameView_NoOp",
+        "OnAllocGameViewNoOp2",
         "ResetWall2Data",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -842,29 +842,29 @@
         "UpdateScaleFactor",
         "GetScaleFactor",
         "IsPerspectiveActive",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "GetPrecisionX",
         "GetPrecisionY",
         "ScreenToWorldShift5",
         "SetPerspectiveScale",
-        "gnRecordingIndex",
+        "GnRecordingIndex",
         "dLightMapUpdate",
-        "dInitWallDraw",
+        "DInitWallDraw",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
-        "DRAW_Overlay_ArcaneStars",
-        "DRAW_Background_Ancients",
-        "DC6_FreeAndDelete",
-        "DRAW_WORLD_UnderFloor",
-        "dFloorDraw",
-        "DRAW_WORLD_RainEffectOnFloor",
-        "dShadowPass",
-        "dWallPass",
-        "dRoofDraw",
+        "DrawOverlayArcaneStars",
+        "sDrawBackgroundAncients",
+        "DC6FreeAndDelete",
+        "UnderFloor",
+        "DFloorDraw",
+        "RainEffectOnFloor",
+        "DShadowPass",
+        "DWallPass",
+        "DRoofDraw",
         "DrawLight",
         "SetDefaultScaleFactor",
-        "DRAW_Overlay_Weather",
-        "dSceneTransitionDraw"
+        "OverlayWeather",
+        "DSceneTransitionDraw"
       ],
       "usedTypes": [
         "D2GameViewStrc",
@@ -883,7 +883,7 @@
       ]
     },
     {
-      "name": "SHAKE_AdjustCenterByShake",
+      "name": "ShakeAdjustCenterByShake",
       "address": "00476d40",
       "lines": [
         {
@@ -893,10 +893,10 @@
       ],
       "namespace": "D2Client::GAME::View",
       "calledFunctions": [
-        "SHAKE_AdjustCenterByShake",
+        "ShakeAdjustCenterByShake",
         "GetTickCount",
-        "SHAKE_UpdateShakeSoundVolume",
-        "GetPlayerUnit_UI",
+        "sShakeUpdateShakeSoundVolume",
+        "GetPlayerUnitUI",
         "RollBetweenMinAndMax"
       ],
       "usedTypes": [
@@ -916,7 +916,7 @@
       ]
     },
     {
-      "name": "SOUND_IsDirectSoundAvailable",
+      "name": "IsDirectSoundAvailable",
       "address": "004df940",
       "lines": [
         {
@@ -926,13 +926,13 @@
       ],
       "namespace": "D2Client::Sound",
       "calledFunctions": [
-        "SOUND_IsDirectSoundAvailable",
+        "IsDirectSoundAvailable",
         "GetPrimaryBufferModeFlag"
       ],
       "dh": "6bed95b1"
     },
     {
-      "name": "SOUND_IsEaxAvailable",
+      "name": "IsEaxAvailable",
       "address": "004df960",
       "lines": [
         {
@@ -942,7 +942,7 @@
       ],
       "namespace": "D2Client::Sound",
       "calledFunctions": [
-        "SOUND_IsEaxAvailable",
+        "IsEaxAvailable",
         "GetSound3DFlag"
       ],
       "dh": "b2aeaeb5"

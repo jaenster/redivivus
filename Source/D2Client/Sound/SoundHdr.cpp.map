@@ -4,7 +4,7 @@
   "file": "Source/D2Client/Sound/SoundHdr.cpp",
   "functions": [
     {
-      "name": "SOUNDHDR_CompleteAsyncLoad",
+      "name": "sCompleteAsyncLoad",
       "address": "00481720",
       "lines": [
         {
@@ -14,13 +14,13 @@
       ],
       "namespace": "D2Client::Sound::SoundHdr",
       "calledFunctions": [
-        "SOUNDHDR_CompleteAsyncLoad",
+        "sCompleteAsyncLoad",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "GetResult",
         "GetReadSize",
-        "SOUND_ParseStreamWavHeader"
+        "ParseStreamWavHeader"
       ],
       "usedTypes": [
         "D2SoundsTxt",
@@ -35,7 +35,7 @@
       ]
     },
     {
-      "name": "SOUND_GetCurrentLevelId",
+      "name": "GetCurrentLevelId",
       "address": "00481780",
       "lines": [
         {
@@ -45,8 +45,8 @@
       ],
       "namespace": "D2Client::Sound::SoundHdr",
       "calledFunctions": [
-        "SOUND_GetCurrentLevelId",
-        "GetPlayerUnit_UI",
+        "GetCurrentLevelId",
+        "GetPlayerUnitUI",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom"
       ],
@@ -69,7 +69,7 @@
       "namespace": "D2Client::Sound::SoundHdr",
       "calledFunctions": [
         "GetSoundEnv",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
         "LevelsGetLine"
@@ -84,7 +84,7 @@
       "dh": "2516c1b8"
     },
     {
-      "name": "SOUNDHDR_GetTxtSoundsSize",
+      "name": "GetTxtSoundsSize",
       "address": "004817d0",
       "lines": [
         {
@@ -94,12 +94,12 @@
       ],
       "namespace": "D2Client::Sound::SoundHdr",
       "calledFunctions": [
-        "SOUNDHDR_GetTxtSoundsSize"
+        "GetTxtSoundsSize"
       ],
       "dh": "1d2c280e"
     },
     {
-      "name": "SOUNDHDR_GetTxtSoundEnvironSize",
+      "name": "GetTxtSoundEnvironSize",
       "address": "004817e0",
       "lines": [
         {
@@ -109,12 +109,12 @@
       ],
       "namespace": "D2Client::Sound::SoundHdr",
       "calledFunctions": [
-        "SOUNDHDR_GetTxtSoundEnvironSize"
+        "GetTxtSoundEnvironSize"
       ],
       "dh": "2cf25061"
     },
     {
-      "name": "SOUNDHDR_GetGlobal0",
+      "name": "GetGlobal0",
       "address": "004817f0",
       "lines": [
         {
@@ -124,12 +124,12 @@
       ],
       "namespace": "D2Client::Sound::SoundHdr",
       "calledFunctions": [
-        "SOUNDHDR_GetGlobal0"
+        "GetGlobal0"
       ],
       "dh": "5e273479"
     },
     {
-      "name": "SOUNDHDR_GetGlobal1",
+      "name": "GetGlobal1",
       "address": "00481800",
       "lines": [
         {
@@ -139,12 +139,12 @@
       ],
       "namespace": "D2Client::Sound::SoundHdr",
       "calledFunctions": [
-        "SOUNDHDR_GetGlobal1"
+        "GetGlobal1"
       ],
       "dh": "69dd1641"
     },
     {
-      "name": "SOUNDHDR_GetGlobal2",
+      "name": "GetGlobal2",
       "address": "00481810",
       "lines": [
         {
@@ -154,12 +154,12 @@
       ],
       "namespace": "D2Client::Sound::SoundHdr",
       "calledFunctions": [
-        "SOUNDHDR_GetGlobal2"
+        "GetGlobal2"
       ],
       "dh": "6e60b688"
     },
     {
-      "name": "SOUNDHDR_GetGlobal3",
+      "name": "GetGlobal3",
       "address": "00481820",
       "lines": [
         {
@@ -169,12 +169,12 @@
       ],
       "namespace": "D2Client::Sound::SoundHdr",
       "calledFunctions": [
-        "SOUNDHDR_GetGlobal3"
+        "GetGlobal3"
       ],
       "dh": "e893f483"
     },
     {
-      "name": "Cleanup",
+      "name": "Shutdown",
       "address": "00481830",
       "lines": [
         {
@@ -184,14 +184,14 @@
       ],
       "namespace": "D2Client::Sound::SoundHdr",
       "calledFunctions": [
-        "Cleanup",
+        "Shutdown",
         "CleanUpGame",
-        "SOUND_ShutdownSystem"
+        "ShutdownSystem"
       ],
       "dh": "2d266290"
     },
     {
-      "name": "SOUNDHDR_SetGlobal4",
+      "name": "SetGlobal4",
       "address": "00481840",
       "lines": [
         {
@@ -201,7 +201,7 @@
       ],
       "namespace": "D2Client::Sound::SoundHdr",
       "calledFunctions": [
-        "SOUNDHDR_SetGlobal4"
+        "SetGlobal4"
       ],
       "usedTypes": [
         "uint32_t"
@@ -215,7 +215,7 @@
       ]
     },
     {
-      "name": "SOUNDHDR_Nop",
+      "name": "Unknown1",
       "address": "00481850",
       "lines": [
         {
@@ -225,12 +225,12 @@
       ],
       "namespace": "D2Client::Sound::SoundHdr",
       "calledFunctions": [
-        "SOUNDHDR_Nop"
+        "Unknown1"
       ],
       "dh": "6cd71a1e"
     },
     {
-      "name": "TXT_sounds_GetLineBySoundId",
+      "name": "SoundsGetLineBySoundId",
       "address": "00481860",
       "lines": [
         {
@@ -240,7 +240,7 @@
       ],
       "namespace": "D2Client::Sound::SoundHdr",
       "calledFunctions": [
-        "TXT_sounds_GetLineBySoundId"
+        "SoundsGetLineBySoundId"
       ],
       "usedTypes": [
         "D2SoundsTxt",
@@ -255,7 +255,7 @@
       ]
     },
     {
-      "name": "SOUNDHDR_GetSoundField0x60",
+      "name": "GetSoundField0x60",
       "address": "00481890",
       "lines": [
         {
@@ -265,7 +265,7 @@
       ],
       "namespace": "D2Client::Sound::SoundHdr",
       "calledFunctions": [
-        "SOUNDHDR_GetSoundField0x60"
+        "GetSoundField0x60"
       ],
       "usedTypes": [
         "int32_t"
@@ -279,7 +279,7 @@
       ]
     },
     {
-      "name": "SOUNDHDR_GetSoundGroupSize",
+      "name": "GetSoundGroupSize",
       "address": "004818c0",
       "lines": [
         {
@@ -289,7 +289,7 @@
       ],
       "namespace": "D2Client::Sound::SoundHdr",
       "calledFunctions": [
-        "SOUNDHDR_GetSoundGroupSize"
+        "GetSoundGroupSize"
       ],
       "usedTypes": [
         "int32_t",
@@ -304,7 +304,7 @@
       ]
     },
     {
-      "name": "SOUNDHDR_GetSoundLoopFlag",
+      "name": "GetSoundLoopFlag",
       "address": "004818f0",
       "lines": [
         {
@@ -314,7 +314,7 @@
       ],
       "namespace": "D2Client::Sound::SoundHdr",
       "calledFunctions": [
-        "SOUNDHDR_GetSoundLoopFlag"
+        "GetSoundLoopFlag"
       ],
       "usedTypes": [
         "int32_t",
@@ -354,7 +354,7 @@
       ]
     },
     {
-      "name": "TXT_AllocTxt_sounds_soundenviron",
+      "name": "AllocTxtSoundsSoundenviron",
       "address": "00481950",
       "lines": [
         {
@@ -364,7 +364,7 @@
       ],
       "namespace": "D2Client::Sound::SoundHdr",
       "calledFunctions": [
-        "TXT_AllocTxt_sounds_soundenviron",
+        "AllocTxtSoundsSoundenviron",
         "GetMemoryPool",
         "D2FILE_AllocAndLoadD2File",
         "CreateBinFieldExcelAndFillData",
@@ -390,7 +390,7 @@
       "dh": "0004e487"
     },
     {
-      "name": "SOUNDHDR_Init",
+      "name": "Init",
       "address": "00482260",
       "lines": [
         {
@@ -400,13 +400,13 @@
       ],
       "namespace": "D2Client::Sound::SoundHdr",
       "calledFunctions": [
-        "SOUNDHDR_Init",
+        "Init",
         "GetDirectSoundDevice",
-        "TXT_AllocTxt_sounds_soundenviron",
-        "SOUND_SetBackgroundSoundsActive",
-        "SOUND_PauseAll",
-        "WALL2_ResetAmbientSound",
-        "SOUND_ClearGlobalState",
+        "AllocTxtSoundsSoundenviron",
+        "SetBackgroundSoundsActive",
+        "PauseAll",
+        "ResetAmbientSound",
+        "SoundClearGlobalState",
         "SetGlobalVolume"
       ],
       "usedTypes": [
@@ -421,7 +421,7 @@
       ]
     },
     {
-      "name": "SOUNDHDR_AdjustReferenceCount",
+      "name": "AdjustReferenceCount",
       "address": "004822b0",
       "lines": [
         {
@@ -431,7 +431,7 @@
       ],
       "namespace": "D2Client::Sound::SoundHdr",
       "calledFunctions": [
-        "SOUNDHDR_AdjustReferenceCount",
+        "AdjustReferenceCount",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -453,7 +453,7 @@
       ]
     },
     {
-      "name": "SOUNDHDR_ClearReferenceCounts",
+      "name": "ClearReferenceCounts",
       "address": "00482370",
       "lines": [
         {
@@ -463,7 +463,7 @@
       ],
       "namespace": "D2Client::Sound::SoundHdr",
       "calledFunctions": [
-        "SOUNDHDR_ClearReferenceCounts"
+        "ClearReferenceCounts"
       ],
       "usedTypes": [
         "D2SoundsTxt",
@@ -478,7 +478,7 @@
       ]
     },
     {
-      "name": "SOUNDHDR_FreeSoundBuffer",
+      "name": "FreeSoundBuffer",
       "address": "004823e0",
       "lines": [
         {
@@ -488,8 +488,8 @@
       ],
       "namespace": "D2Client::Sound::SoundHdr",
       "calledFunctions": [
-        "SOUNDHDR_FreeSoundBuffer",
-        "SOUND_FindPlayingByIdSafe",
+        "FreeSoundBuffer",
+        "SoundChannelFind",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -511,7 +511,7 @@
       ]
     },
     {
-      "name": "SOUNDHDR_EvictLeastRecentlyUsed",
+      "name": "EvictLeastRecentlyUsed",
       "address": "004824a0",
       "lines": [
         {
@@ -521,9 +521,9 @@
       ],
       "namespace": "D2Client::Sound::SoundHdr",
       "calledFunctions": [
-        "SOUNDHDR_EvictLeastRecentlyUsed",
-        "SOUND_FindPlayingByIdSafe",
-        "SOUNDHDR_FreeSoundBuffer"
+        "EvictLeastRecentlyUsed",
+        "SoundChannelFind",
+        "FreeSoundBuffer"
       ],
       "usedTypes": [
         "D2ClientSoundChannelStrc",
@@ -548,7 +548,7 @@
       ]
     },
     {
-      "name": "SOUNDHDR_GetFalloffMin",
+      "name": "GetFalloffMin",
       "address": "004825b0",
       "lines": [
         {
@@ -558,7 +558,7 @@
       ],
       "namespace": "D2Client::Sound::SoundHdr",
       "calledFunctions": [
-        "SOUNDHDR_GetFalloffMin"
+        "GetFalloffMin"
       ],
       "usedTypes": [
         "D2SoundsTxt",
@@ -573,7 +573,7 @@
       ]
     },
     {
-      "name": "SOUNDHDR_GetFalloffMax",
+      "name": "GetFalloffMax",
       "address": "00482610",
       "lines": [
         {
@@ -583,7 +583,7 @@
       ],
       "namespace": "D2Client::Sound::SoundHdr",
       "calledFunctions": [
-        "SOUNDHDR_GetFalloffMax"
+        "GetFalloffMax"
       ],
       "usedTypes": [
         "D2SoundsTxt",
@@ -598,7 +598,7 @@
       ]
     },
     {
-      "name": "SOUNDHDR_RandomizeSoundFromGroup",
+      "name": "RandomizeSoundFromGroup",
       "address": "00482680",
       "lines": [
         {
@@ -608,7 +608,7 @@
       ],
       "namespace": "D2Client::Sound::SoundHdr",
       "calledFunctions": [
-        "SOUNDHDR_RandomizeSoundFromGroup",
+        "RandomizeSoundFromGroup",
         "RollRandomNumerUpToArgument"
       ],
       "usedTypes": [
@@ -625,7 +625,7 @@
       ]
     },
     {
-      "name": "SOUNDHDR_BuildSoundPath",
+      "name": "BuildSoundPath",
       "address": "00482710",
       "lines": [
         {
@@ -635,7 +635,7 @@
       ],
       "namespace": "D2Client::Sound::SoundHdr",
       "calledFunctions": [
-        "SOUNDHDR_BuildSoundPath",
+        "BuildSoundPath",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -658,7 +658,7 @@
       ]
     },
     {
-      "name": "SOUNDHDR_UpdateLRUTimestamp",
+      "name": "UpdateLRUTimestamp",
       "address": "00482860",
       "lines": [
         {
@@ -668,7 +668,7 @@
       ],
       "namespace": "D2Client::Sound::SoundHdr",
       "calledFunctions": [
-        "SOUNDHDR_UpdateLRUTimestamp",
+        "UpdateLRUTimestamp",
         "D2SoundSmpFree",
         "AppendToLinkedList"
       ],
@@ -685,7 +685,7 @@
       ]
     },
     {
-      "name": "SOUNDHDR_Shutdown",
+      "name": "Shutdown2",
       "address": "004828b0",
       "lines": [
         {
@@ -695,14 +695,14 @@
       ],
       "namespace": "D2Client::Sound::SoundHdr",
       "calledFunctions": [
-        "SOUNDHDR_Shutdown",
+        "Shutdown2",
         "FreeClientMemory",
-        "SOUNDHDR_FreeSoundBuffer"
+        "FreeSoundBuffer"
       ],
       "dh": "8f1ab5b6"
     },
     {
-      "name": "SOUNDHDR_ShutdownCleanup",
+      "name": "ShutdownCleanup",
       "address": "00482940",
       "lines": [
         {
@@ -712,13 +712,13 @@
       ],
       "namespace": "D2Client::Sound::SoundHdr",
       "calledFunctions": [
-        "SOUNDHDR_ShutdownCleanup",
+        "ShutdownCleanup",
         "GetDirectSoundDevice",
         "CleanUpGame",
-        "SOUND_ShutdownSystem",
-        "SOUND_ResumeAll",
-        "SOUND_ShutdownAudio_Thunk",
-        "SOUNDHDR_Shutdown"
+        "ShutdownSystem",
+        "ResumeAll",
+        "ShutdownAudioThunk",
+        "Shutdown2"
       ],
       "usedTypes": [
         "IDirectSound"
@@ -726,7 +726,7 @@
       "dh": "8e4abdf3"
     },
     {
-      "name": "SOUNDHDR_LoadSoundFile",
+      "name": "LoadSoundFile",
       "address": "00482970",
       "lines": [
         {
@@ -736,17 +736,17 @@
       ],
       "namespace": "D2Client::Sound::SoundHdr",
       "calledFunctions": [
-        "SOUNDHDR_LoadSoundFile",
-        "SOUNDHDR_CompleteAsyncLoad",
-        "SOUNDHDR_BuildSoundPath",
+        "LoadSoundFile",
+        "sCompleteAsyncLoad",
+        "BuildSoundPath",
         "ArchiveOpenD2FileWrap",
         "ErrorManagerFGetFileSize",
         "ErrorManagerFCloseFile",
-        "SOUNDHDR_EvictLeastRecentlyUsed",
+        "EvictLeastRecentlyUsed",
         "GetMemoryPool",
         "D2FILE_AllocAndLoadD2File",
-        "SOUNDHDR_UpdateLRUTimestamp",
-        "SOUND_ParseStreamWavHeader",
+        "UpdateLRUTimestamp",
+        "ParseStreamWavHeader",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -777,7 +777,7 @@
       ]
     },
     {
-      "name": "SOUNDHDR_ProcessAsyncLoads",
+      "name": "ProcessAsyncLoads",
       "address": "00482b40",
       "lines": [
         {
@@ -787,10 +787,10 @@
       ],
       "namespace": "D2Client::Sound::SoundHdr",
       "calledFunctions": [
-        "SOUNDHDR_ProcessAsyncLoads",
-        "SOUNDHDR_LoadSoundFile",
+        "ProcessAsyncLoads",
+        "LoadSoundFile",
         "IsComplete",
-        "SOUNDHDR_CompleteAsyncLoad"
+        "sCompleteAsyncLoad"
       ],
       "usedTypes": [
         "D2SoundsTxt",
@@ -806,7 +806,7 @@
       ]
     },
     {
-      "name": "DRAW_AfterDraw",
+      "name": "DrawAfterDraw",
       "address": "00482c20",
       "lines": [
         {
@@ -816,13 +816,13 @@
       ],
       "namespace": "D2Client::Sound::SoundHdr",
       "calledFunctions": [
-        "DRAW_AfterDraw",
-        "SOUND_IsInitialized",
-        "SOUND_UpdateEnvironmentAmbience",
-        "WALL2_UpdateAmbientMusic",
-        "SOUNDHDR_ProcessAsyncLoads",
-        "SOUND_UpdateAllChannels",
-        "SOUND_UpdateNonLoopingStreams"
+        "DrawAfterDraw",
+        "IsInitialized",
+        "UpdateEnvironmentAmbience",
+        "UpdateAmbientMusic",
+        "ProcessAsyncLoads",
+        "UpdateAllChannels",
+        "UpdateNonLoopingStreams"
       ],
       "dh": "010a3144"
     },
@@ -841,7 +841,7 @@
       ]
     },
     {
-      "name": "SOUNDHDR_UpdateRegistryVersion",
+      "name": "UpdateRegistryVersion",
       "address": "00482ca0",
       "lines": [
         {
@@ -851,7 +851,7 @@
       ],
       "namespace": "D2Client::Sound::SoundHdr",
       "calledFunctions": [
-        "SOUNDHDR_UpdateRegistryVersion",
+        "UpdateRegistryVersion",
         "SRegLoadString",
         "sscanf",
         "sprintf",
@@ -871,7 +871,7 @@
       ]
     },
     {
-      "name": "SOUND_FileExists",
+      "name": "FileExists",
       "address": "00482e00",
       "lines": [
         {
@@ -881,7 +881,7 @@
       ],
       "namespace": "D2Client::Sound",
       "calledFunctions": [
-        "SOUND_FileExists",
+        "FileExists",
         "SFileOpenFileEx",
         "SFileCloseFile"
       ],
@@ -897,7 +897,7 @@
       ]
     },
     {
-      "name": "SOUND_LocalizeSoundPath",
+      "name": "sSoundLocalizeSoundPath",
       "address": "00482e30",
       "lines": [
         {
@@ -907,7 +907,7 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "SOUND_LocalizeSoundPath",
+        "sSoundLocalizeSoundPath",
         "TablesGetLangAbbreviation",
         "sprintf",
         "SFileOpenFileEx",
@@ -946,31 +946,31 @@
       "namespace": "D2Client",
       "calledFunctions": [
         "RequiredUserAction",
-        "NET_D2GS_CLIENT_Send_0x6D_PING",
+        "SendPing",
         "ExitGamePlayCutScene",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "SOUNDHDR_UpdateRegistryVersion",
-        "NET_D2GS_CLIENT_Send_CMD",
+        "UpdateRegistryVersion",
+        "D2GSSendCmd",
         "sprintf",
-        "Cleanup",
-        "WALL2_ResetAmbientSound",
+        "Shutdown",
+        "ResetAmbientSound",
         "MPQUnloadAllMediaMpqFiles",
         "GetInstallPath",
         "SetPendingExitCutsceneId",
         "SetExitCutscenePlayed",
-        "LOADER_SetConnectionLostFlag",
+        "LoaderSetConnectionLostFlag",
         "MPQLoadVideoMpqFiles",
-        "SOUND_LocalizeSoundPath",
-        "DRAW_WORLD_ClearWarpFadeTimer",
+        "sSoundLocalizeSoundPath",
+        "DrawWorldClearWarpFadeTimer",
         "SetUIFlag",
         "BeginCutSceneAtResolutionMode0",
         "PlayCutScene",
         "GetResolutionMode",
         "SetResolutionModeWithEndCutScene",
         "LoadActPalette",
-        "D2CLIENT_ExitGame",
+        "ExitGame",
         "MPQLoadAllMediaMpqFiles"
       ],
       "usedTypes": [
@@ -985,7 +985,7 @@
       ]
     },
     {
-      "name": "INV_SetItemDescFlag",
+      "name": "InvSetItemDescFlag",
       "address": "00483300",
       "lines": [
         {
@@ -995,12 +995,12 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "INV_SetItemDescFlag"
+        "InvSetItemDescFlag"
       ],
       "dh": "74db1ac0"
     },
     {
-      "name": "INV_ResetItemDescFlags",
+      "name": "InvResetItemDescFlags",
       "address": "00483310",
       "lines": [
         {
@@ -1010,13 +1010,13 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "INV_ResetItemDescFlags",
+        "InvResetItemDescFlags",
         "GetLoggerStateStub"
       ],
       "dh": "179676a3"
     },
     {
-      "name": "INV_SetItemDescHighlight",
+      "name": "InvSetItemDescHighlight",
       "address": "00483340",
       "lines": [
         {
@@ -1026,12 +1026,12 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "INV_SetItemDescHighlight"
+        "InvSetItemDescHighlight"
       ],
       "dh": "de29891b"
     },
     {
-      "name": "INV_GetItemDescDirtyFlag",
+      "name": "InvGetItemDescDirtyFlag",
       "address": "00483350",
       "lines": [
         {
@@ -1041,7 +1041,7 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "INV_GetItemDescDirtyFlag"
+        "InvGetItemDescDirtyFlag"
       ],
       "usedTypes": [
         "uint8_t"
@@ -1049,7 +1049,7 @@
       "dh": "8948f000"
     },
     {
-      "name": "Cleanup_Unref_00522c20",
+      "name": "Shutdown3",
       "address": "00522c20",
       "lines": [
         {
@@ -1059,7 +1059,7 @@
       ],
       "namespace": "D2Client::Sound::SoundHdr",
       "calledFunctions": [
-        "Cleanup_Unref_00522c20",
+        "Shutdown3",
         "IdeaDestroy",
         "ShaDestroy"
       ],

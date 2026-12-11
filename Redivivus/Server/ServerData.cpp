@@ -1,7 +1,7 @@
 // Redivivus' own code, not recovered from any Blizzard binary.
 //
 // The server's data load: the archives, then the data in the client app mode's order
-// (fAPPMODE_client_ReturnAppMode, 0044b8a0): the Fog memory managers, the server part of
+// (AppModeClientReturnAppMode, 0044b8a0): the Fog memory managers, the server part of
 // LoadDataForGame, the string tables, the txt tables.
 //
 // The data MPQs are opened with D2Hell's archive functions directly, as Blizzard's 1.00
@@ -86,8 +86,8 @@ void CloseDataArchives() {
 }
 
 // The server part of LoadDataForGame (0044d9f0). Its 52 entries set up the client's
-// renderer, window, sound, character and connection; of them only ClientInit_Log
-// (0044d840) and ClientInit_UseTxt (0044d9c0) touch the server's tables.
+// renderer, window, sound, character and connection; of them only Log
+// (0044d840) and UseTxt (0044d9c0) touch the server's tables.
 void LoadDataForServer(D2IniConfigStrc * pIni) {
     if (pIni->bLOG) {
         D2Common::Src::LogManager::LoggingEnableLogFile(1);
@@ -106,7 +106,7 @@ bool ServerData_Load(D2IniConfigStrc * pIni) {
     // What ApplicationMain records after its archive load, outside APPMODE_server.
     *(BOOL *)pIni->bD2ExpMpqExistsOrLanugageCode = Fog::D2CheckExpansionGame();
 
-    // fAPPMODE_client_ReturnAppMode's data load, without the client's UI and language DLL.
+    // AppModeClientReturnAppMode's data load, without the client's UI and language DLL.
     Fog::Memory::InitMemoryManagers(nullptr);
     Fog::Memory::SetPoolIdForMemoryManager(nullptr, 1);
     LoadDataForServer(pIni);
@@ -130,7 +130,7 @@ void ServerData_Free() {
     if (!gbTablesLoaded) {
         return;
     }
-    // fAPPMODE_client_ReturnAppMode's teardown, the server part, then the archives.
+    // AppModeClientReturnAppMode's teardown, the server part, then the archives.
     // ApplicationMain frees the memory pool after its loop.
     D2Common::DATATBLS::DataTbls::FreeTables();
     D2Lang::StrTable::strtable::StringTableFreeStringTables();

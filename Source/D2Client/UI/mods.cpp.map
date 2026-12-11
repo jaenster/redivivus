@@ -169,7 +169,7 @@
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
         "sCalcStatGroupValue",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "StatsGetCurrentStat",
         "ITEMSIsA"
       ],
@@ -281,7 +281,7 @@
         "MonStatsGetLine",
         "GetCharClassFromSkillIdValidated",
         "SkillsGetLine",
-        "GetPlayerUnit_UI"
+        "GetPlayerUnitUI"
       ],
       "usedTypes": [
         "D2CharStatsTxt",

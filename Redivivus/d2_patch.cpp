@@ -133,14 +133,14 @@ void __fastcall D2PATCH_ClientMessageInGame(char* pBytes, uint32_t nSize) {
 // The client game is linked into the client build only; the server has no D2Client.
 #ifdef D2_TARGET_CLIENT
 // Per-opcode counts of the packets the client game dispatches, for d2ctl's `pkt`, and a
-// trace line for the first two of each opcode. NET_D2GS_CLIENT_PacketHandle_to0xAF (0045f7b0)
+// trace line for the first two of each opcode. D2GSPacketHandleTo0xAF (0045f7b0)
 // dispatches one buffer of packets per call, from its one caller,
-// NET_D2GS_CLIENT_HandleAllNonVariableSizePackets (Game.cpp). 1.14d counts nothing there, so the
+// D2GSHandleAllNonVariableSizePackets (Game.cpp). 1.14d counts nothing there, so the
 // count lives here rather than in the handler, and walks the buffer the way the handler
 // does - each packet's size from the incoming table, the variable size as the step, stopping
 // where the handler stops - and then hands the buffer over unchanged.
 typedef void(__fastcall* PfnClientPacketHandle)(char*, uint32_t);
-PfnClientPacketHandle g_pfnClientPacketHandle = &D2Client::GAME::SCmd::NET_D2GS_CLIENT_PacketHandle_to0xAF;
+PfnClientPacketHandle g_pfnClientPacketHandle = &D2Client::GAME::SCmd::D2GSPacketHandleTo0xAF;
 
 void CountClientPackets(char* pBytes, uint32_t nSize) {
     if (nSize == (uint32_t)-1) return;
@@ -417,8 +417,8 @@ void D2PATCH_InstallAll(void) {
                              (void*)&D2PATCH_ClientMessageInGame, 1);
 
 #ifdef D2_TARGET_CLIENT
-    // One call, from NET_D2GS_CLIENT_HandleAllNonVariableSizePackets (Game.cpp).
-    D2PATCH_RedirectAllCalls((void*)&D2Client::GAME::SCmd::NET_D2GS_CLIENT_PacketHandle_to0xAF,
+    // One call, from D2GSHandleAllNonVariableSizePackets (Game.cpp).
+    D2PATCH_RedirectAllCalls((void*)&D2Client::GAME::SCmd::D2GSPacketHandleTo0xAF,
                              (void*)&D2PATCH_ClientPacketHandle, 1);
 #endif
 

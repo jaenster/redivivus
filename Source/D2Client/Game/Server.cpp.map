@@ -4,7 +4,7 @@
   "file": "Source/D2Client/Game/Server.cpp",
   "functions": [
     {
-      "name": "QSERVER_CooperativeThreadMain",
+      "name": "QServerCooperativeThreadMain",
       "address": "0044cf20",
       "lines": [
         {
@@ -14,10 +14,10 @@
       ],
       "namespace": "D2Client::GAME::Server",
       "calledFunctions": [
-        "QSERVER_CooperativeThreadMain",
+        "QServerCooperativeThreadMain",
         "QServerShutdownAllGames",
         "QServerDispatchAndCleanup",
-        "CLIENT_GetBNetClientCallbacks",
+        "GetBNetClientCallbacks",
         "GetUnitCountByServerId",
         "HandleAnyIncomingPacket",
         "SrvProcessAllGames"

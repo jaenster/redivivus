@@ -4,7 +4,7 @@
   "file": "Source/D2Client/Game/Wall2.cpp",
   "functions": [
     {
-      "name": "WALL2_InitUnitGfx",
+      "name": "InitUnitGfx",
       "address": "004dc510",
       "lines": [
         {
@@ -14,9 +14,9 @@
       ],
       "namespace": "D2Client::GAME::Wall2",
       "calledFunctions": [
-        "WALL2_InitUnitGfx",
+        "InitUnitGfx",
         "AllocGfxInfo",
-        "GFX_LoadUnitModeCof",
+        "LoadUnitModeCof",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -35,7 +35,7 @@
       ]
     },
     {
-      "name": "WALL2_DrawDebugUnitDiamond",
+      "name": "DrawDebugUnitDiamond",
       "address": "004dc580",
       "lines": [
         {
@@ -45,7 +45,7 @@
       ],
       "namespace": "D2Client::GAME::Wall2",
       "calledFunctions": [
-        "WALL2_DrawDebugUnitDiamond",
+        "DrawDebugUnitDiamond",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -71,7 +71,7 @@
       ]
     },
     {
-      "name": "DRAW_WORLD_IsUnitInLineOfSight",
+      "name": "DrawWorldIsUnitInLineOfSight",
       "address": "004dc710",
       "lines": [
         {
@@ -81,8 +81,8 @@
       ],
       "namespace": "D2Client::GAME::Wall2",
       "calledFunctions": [
-        "DRAW_WORLD_IsUnitInLineOfSight",
-        "GetPlayerUnit_Net",
+        "DrawWorldIsUnitInLineOfSight",
+        "UnitGetControlUnit",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
         "LevelDefsGetLOSDraw",
@@ -104,7 +104,7 @@
       ]
     },
     {
-      "name": "DRAW_WORLD_Unit",
+      "name": "DrawWorldUnit",
       "address": "004dc7b0",
       "lines": [
         {
@@ -114,13 +114,13 @@
       ],
       "namespace": "D2Client::GAME::Wall2",
       "calledFunctions": [
-        "DRAW_WORLD_Unit",
+        "DrawWorldUnit",
         "StatsGetState",
         "IsPerspectiveActive",
         "GetPrecisionX",
         "GetPrecisionY",
         "IsInPerspectiveBounds",
-        "DRAW_WORLD_IsUnitInLineOfSight",
+        "DrawWorldIsUnitInLineOfSight",
         "GetScreenX",
         "GetScreenY",
         "ObjectsGetLine",
@@ -128,12 +128,12 @@
         "PerspecitveScalePosition",
         "DrawGetWorldOffsetX",
         "DrawGetWorldOffsetY",
-        "PLRSKILLS_CheckSkillWhipAndLeap",
-        "DRAW_WORLD_Unit_1",
-        "PLRSKILLS_DrawSkillTrail_Secondary",
+        "CheckSkillWhipAndLeap",
+        "DrawWorldUnit1",
+        "DrawSkillTrailSecondary",
         "IsMonsterGhostly",
-        "PLRSKILLS_DrawChargeTrailIfPrimary",
-        "PLRSKILLS_DrawChargeTrailIfSecondary",
+        "DrawChargeTrailIfPrimary",
+        "DrawChargeTrailIfSecondary",
         "GetMissleById",
         "SetDefaultPerspectiveFactor"
       ],
@@ -163,7 +163,7 @@
       ]
     },
     {
-      "name": "WALL2_ResetAmbientSound",
+      "name": "ResetAmbientSound",
       "address": "004dca30",
       "lines": [
         {
@@ -173,16 +173,16 @@
       ],
       "namespace": "D2Client::GAME::Wall2",
       "calledFunctions": [
-        "WALL2_ResetAmbientSound",
-        "SOUNDHDR_GetGlobal2",
-        "SOUNDHDR_GetGlobal0",
-        "SOUNDHDR_GetGlobal1",
+        "ResetAmbientSound",
+        "GetGlobal2",
+        "GetGlobal0",
+        "GetGlobal1",
         "memset"
       ],
       "dh": "b6363d14"
     },
     {
-      "name": "WALL2_UpdateAmbientMusic",
+      "name": "UpdateAmbientMusic",
       "address": "004dcaa0",
       "lines": [
         {
@@ -192,27 +192,27 @@
       ],
       "namespace": "D2Client::GAME::Wall2",
       "calledFunctions": [
-        "WALL2_UpdateAmbientMusic",
-        "SOUND_GetCurrentLevelId",
+        "UpdateAmbientMusic",
+        "GetCurrentLevelId",
         "GetSoundEnv",
         "GetSoundEnvironLine",
-        "SOUNDHDR_GetGlobal0",
-        "SOUNDHDR_GetGlobal1",
+        "GetGlobal0",
+        "GetGlobal1",
         "GetMasterVolume",
         "GetMusicVolume",
-        "SOUND_StopMusic",
-        "gnRecordingIndex",
-        "SOUND_PlaySound",
-        "GetPlayerUnit_UI",
+        "StopMusic",
+        "GnRecordingIndex",
+        "SoundPlaySound",
+        "GetPlayerUnitUI",
         "IsActive",
-        "SOUND_FadeOutMusic",
-        "SOUND_StopSound",
-        "SOUNDHDR_GetGlobal2",
-        "SOUND_GetAmbientMusicState",
-        "SOUND_UpdateAmbientMusic",
-        "TXT_sounds_GetLineBySoundId",
-        "SOUND_GetSoundId",
-        "SOUND_GetCurrentMusic"
+        "FadeOutMusic",
+        "StopSound",
+        "GetGlobal2",
+        "GetAmbientMusicState",
+        "SoundUpdateAmbientMusic",
+        "SoundsGetLineBySoundId",
+        "GetSoundId",
+        "GetCurrentMusic"
       ],
       "usedTypes": [
         "D2SoundEnvironTxt",
@@ -230,7 +230,7 @@
       ]
     },
     {
-      "name": "WALL2_ScheduleSoundSequence",
+      "name": "ScheduleSoundSequence",
       "address": "004dcd40",
       "lines": [
         {
@@ -240,15 +240,15 @@
       ],
       "namespace": "D2Client::GAME::Wall2",
       "calledFunctions": [
-        "WALL2_ScheduleSoundSequence",
-        "TXT_sounds_GetLineBySoundId",
-        "SOUND_StopSound",
-        "SOUND_GetSoundId",
-        "SOUNDHDR_GetGlobal0",
-        "SOUNDHDR_GetGlobal2",
-        "SOUNDHDR_GetGlobal3",
-        "SOUND_StopMusic",
-        "gnRecordingIndex"
+        "ScheduleSoundSequence",
+        "SoundsGetLineBySoundId",
+        "StopSound",
+        "GetSoundId",
+        "GetGlobal0",
+        "GetGlobal2",
+        "GetGlobal3",
+        "StopMusic",
+        "GnRecordingIndex"
       ],
       "usedTypes": [
         "D2SoundsTxt",
@@ -288,7 +288,7 @@
       ]
     },
     {
-      "name": "WALL2_UpdateScheduledSound",
+      "name": "UpdateScheduledSound",
       "address": "004dce10",
       "lines": [
         {
@@ -298,8 +298,8 @@
       ],
       "namespace": "D2Client::GAME::Wall2",
       "calledFunctions": [
-        "WALL2_UpdateScheduledSound",
-        "gnRecordingIndex"
+        "UpdateScheduledSound",
+        "GnRecordingIndex"
       ],
       "usedTypes": [
         "int32_t"
@@ -317,7 +317,7 @@
       ]
     },
     {
-      "name": "WALL2_AllocDrawList",
+      "name": "sAllocDrawList",
       "address": "004dce60",
       "lines": [
         {
@@ -327,7 +327,7 @@
       ],
       "namespace": "D2Client::GAME::Wall2",
       "calledFunctions": [
-        "WALL2_AllocDrawList",
+        "sAllocDrawList",
         "FreeClientMemory",
         "AllocClientMemory"
       ],
@@ -393,7 +393,7 @@
       ]
     },
     {
-      "name": "WALL2_IsInDrawGrid",
+      "name": "sIsInDrawGrid",
       "address": "004dcf70",
       "lines": [
         {
@@ -403,7 +403,7 @@
       ],
       "namespace": "D2Client::GAME::Wall2",
       "calledFunctions": [
-        "WALL2_IsInDrawGrid"
+        "sIsInDrawGrid"
       ],
       "usedTypes": [
         "D2Wall2DrawListStrc"
@@ -425,7 +425,7 @@
       ]
     },
     {
-      "name": "WALL2_InsertUnitDrawBelow",
+      "name": "sInsertUnitDrawBelow",
       "address": "004dcfa0",
       "lines": [
         {
@@ -435,7 +435,7 @@
       ],
       "namespace": "D2Client::GAME::Wall2",
       "calledFunctions": [
-        "WALL2_InsertUnitDrawBelow",
+        "sInsertUnitDrawBelow",
         "GetXPos",
         "GetYPos"
       ],
@@ -464,7 +464,7 @@
       ]
     },
     {
-      "name": "WALL2_IsTileOccludingPlayer",
+      "name": "sIsTileOccludingPlayer",
       "address": "004dd060",
       "lines": [
         {
@@ -474,7 +474,7 @@
       ],
       "namespace": "D2Client::GAME::Wall2",
       "calledFunctions": [
-        "WALL2_IsTileOccludingPlayer",
+        "sIsTileOccludingPlayer",
         "DrlgRoomGetRoomCoordinates"
       ],
       "usedTypes": [
@@ -496,7 +496,7 @@
       ]
     },
     {
-      "name": "WALL2_AddWallTile",
+      "name": "sAddWallTile",
       "address": "004dd180",
       "lines": [
         {
@@ -506,9 +506,9 @@
       ],
       "namespace": "D2Client::GAME::Wall2",
       "calledFunctions": [
-        "WALL2_AddWallTile",
+        "sAddWallTile",
         "GetTickCount",
-        "WALL2_IsTileOccludingPlayer",
+        "sIsTileOccludingPlayer",
         "DrlgRoomGetRoomCoordinates"
       ],
       "usedTypes": [
@@ -541,7 +541,7 @@
       ]
     },
     {
-      "name": "WALL2_AddLowerWallTile",
+      "name": "sAddLowerWallTile",
       "address": "004dd350",
       "lines": [
         {
@@ -551,7 +551,7 @@
       ],
       "namespace": "D2Client::GAME::Wall2",
       "calledFunctions": [
-        "WALL2_AddLowerWallTile",
+        "sAddLowerWallTile",
         "DrlgRoomGetRoomCoordinates"
       ],
       "usedTypes": [
@@ -584,7 +584,7 @@
       ]
     },
     {
-      "name": "WALL2_AddRoofTile",
+      "name": "sAddRoofTile",
       "address": "004dd460",
       "lines": [
         {
@@ -594,7 +594,7 @@
       ],
       "namespace": "D2Client::GAME::Wall2",
       "calledFunctions": [
-        "WALL2_AddRoofTile",
+        "sAddRoofTile",
         "DrlgRoomGetRoomCoordinates"
       ],
       "usedTypes": [
@@ -627,7 +627,7 @@
       ]
     },
     {
-      "name": "WALL2_AddShadowPassTile",
+      "name": "sAddShadowPassTile",
       "address": "004dd550",
       "lines": [
         {
@@ -637,7 +637,7 @@
       ],
       "namespace": "D2Client::GAME::Wall2",
       "calledFunctions": [
-        "WALL2_AddShadowPassTile",
+        "sAddShadowPassTile",
         "DrlgRoomGetRoomCoordinates"
       ],
       "usedTypes": [
@@ -670,7 +670,7 @@
       ]
     },
     {
-      "name": "WALL2_InsertUnitDraw",
+      "name": "sInsertUnitDraw",
       "address": "004dd600",
       "lines": [
         {
@@ -680,7 +680,7 @@
       ],
       "namespace": "D2Client::GAME::Wall2",
       "calledFunctions": [
-        "WALL2_InsertUnitDraw",
+        "sInsertUnitDraw",
         "GetXPos",
         "GetYPos"
       ],
@@ -709,7 +709,7 @@
       ]
     },
     {
-      "name": "WALL2_InsertUnitShadowDraw",
+      "name": "sInsertUnitShadowDraw",
       "address": "004dd6e0",
       "lines": [
         {
@@ -719,7 +719,7 @@
       ],
       "namespace": "D2Client::GAME::Wall2",
       "calledFunctions": [
-        "WALL2_InsertUnitShadowDraw",
+        "sInsertUnitShadowDraw",
         "GetXPos",
         "GetYPos"
       ],
@@ -748,7 +748,7 @@
       ]
     },
     {
-      "name": "WALL2_CollectRoomTilesAndUnits",
+      "name": "CollectRoomTilesAndUnits",
       "address": "004dd7c0",
       "lines": [
         {
@@ -758,16 +758,16 @@
       ],
       "namespace": "D2Client::GAME::Wall2",
       "calledFunctions": [
-        "WALL2_CollectRoomTilesAndUnits",
+        "CollectRoomTilesAndUnits",
         "DrlgRoomGetMinimapRect",
         "DrlgRoomGetWallTilesFromRoom",
         "TileProjectGetRoofHeightIndex",
         "OrthToIsoCoordsDiv160",
-        "WALL2_IsInDrawGrid",
-        "WALL2_AddShadowPassTile",
-        "WALL2_AddRoofTile",
-        "WALL2_AddLowerWallTile",
-        "WALL2_AddWallTile",
+        "sIsInDrawGrid",
+        "sAddShadowPassTile",
+        "sAddRoofTile",
+        "sAddLowerWallTile",
+        "sAddWallTile",
         "DrlgRoomGetRoofTilesFromRoom",
         "DrlgRoomGetFirstUnitInRoom",
         "GetScreenX",
@@ -776,9 +776,9 @@
         "UnrecoverableInternalErrorHalt",
         "exit",
         "IsAlive",
-        "WALL2_InsertUnitDrawBelow",
-        "WALL2_InsertUnitShadowDraw",
-        "WALL2_InsertUnitDraw"
+        "sInsertUnitDrawBelow",
+        "sInsertUnitShadowDraw",
+        "sInsertUnitDraw"
       ],
       "usedTypes": [
         "D2DrlgTileDataStrc",
@@ -806,7 +806,7 @@
       ]
     },
     {
-      "name": "WALL2_BuildSceneDrawList",
+      "name": "BuildSceneDrawList",
       "address": "004ddb70",
       "lines": [
         {
@@ -817,12 +817,12 @@
       "namespace": "D2Client::GAME::Wall2",
       "calledFunctions": [
         "CallRoomCallback",
-        "WALL2_BuildSceneDrawList",
-        "WALL2_AllocDrawList",
+        "BuildSceneDrawList",
+        "sAllocDrawList",
         "IsPerspectiveActive",
         "memset",
         "OrthToIsoCoordsDiv160",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "GetCurrentRoom",
         "GetXPos",
         "GetYPos",
@@ -855,7 +855,7 @@
       ]
     },
     {
-      "name": "Unreferenced_004dddd0",
+      "name": "Unknown1",
       "address": "004dddd0",
       "lines": [
         {
@@ -865,7 +865,7 @@
       ],
       "namespace": "D2Client::GAME::Wall2",
       "calledFunctions": [
-        "Unreferenced_004dddd0"
+        "Unknown1"
       ],
       "dh": "470a88d9",
       "paramStorage": [
@@ -876,7 +876,7 @@
       ]
     },
     {
-      "name": "WALL2_OnAllocGameView_NoOp_Unref_004ddde0",
+      "name": "OnAllocGameViewNoOp",
       "address": "004ddde0",
       "lines": [
         {
@@ -886,12 +886,12 @@
       ],
       "namespace": "D2Client::GAME::Wall2",
       "calledFunctions": [
-        "WALL2_OnAllocGameView_NoOp_Unref_004ddde0"
+        "OnAllocGameViewNoOp"
       ],
       "dh": "1be2f3a1"
     },
     {
-      "name": "WALL2_OnAllocGameView_NoOp",
+      "name": "OnAllocGameViewNoOp2",
       "address": "004dddf0",
       "lines": [
         {
@@ -901,12 +901,12 @@
       ],
       "namespace": "D2Client::GAME::Wall2",
       "calledFunctions": [
-        "WALL2_OnAllocGameView_NoOp"
+        "OnAllocGameViewNoOp2"
       ],
       "dh": "94693a25"
     },
     {
-      "name": "WALL2_OnAllocGameView_NoOp_Unref_004df920",
+      "name": "OnAllocGameViewNoOp3",
       "address": "004df920",
       "lines": [
         {
@@ -916,12 +916,12 @@
       ],
       "namespace": "D2Client::GAME::Wall2",
       "calledFunctions": [
-        "WALL2_OnAllocGameView_NoOp_Unref_004df920"
+        "OnAllocGameViewNoOp3"
       ],
       "dh": "a9fd9b28"
     },
     {
-      "name": "WALL2_OnAllocGameView_NoOp_Unref_004df930",
+      "name": "OnAllocGameViewNoOp4",
       "address": "004df930",
       "lines": [
         {
@@ -931,7 +931,7 @@
       ],
       "namespace": "D2Client::GAME::Wall2",
       "calledFunctions": [
-        "WALL2_OnAllocGameView_NoOp_Unref_004df930"
+        "OnAllocGameViewNoOp4"
       ],
       "dh": "2e761a1f"
     }

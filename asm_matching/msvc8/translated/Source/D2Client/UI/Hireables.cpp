@@ -118,7 +118,7 @@ void __stdcall FreeHireablesList() {
     DC6** ppClassIcon = ClassIcons;
     do {
       if (*ppClassIcon) {
-        Core::Archive::DC6_FreeAndDelete(*ppClassIcon);
+        Core::Archive::DC6FreeAndDelete(*ppClassIcon);
         *ppClassIcon = 0;
       }
 
@@ -133,7 +133,7 @@ void __stdcall FreeHireablesList() {
     D2HireablesListStrc* pMemoryToFree = gpHireablesList;
     for (nIconIdx = 0; nIconIdx < nIconCount; nIconIdx++) {
       if ((&pMemoryToFree->pIcon)[nIconIdx]) {
-        Core::Archive::DC6_FreeAndDelete((&pMemoryToFree->pIcon)[nIconIdx]);
+        Core::Archive::DC6FreeAndDelete((&pMemoryToFree->pIcon)[nIconIdx]);
         pMemoryToFree = gpHireablesList;
       }
     }
@@ -297,7 +297,7 @@ void __stdcall DrawOverlayPetsAndPartyMembers() {
       return;
     }
 
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
+    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
     BOOL bHasRosterPet = 0;
     if (GAME::RosterPets::CheckIfUnitHasRosterPet(pPlayer)) {
       bHasRosterPet = 1;
@@ -306,7 +306,7 @@ void __stdcall DrawOverlayPetsAndPartyMembers() {
     if ((GAME::Roster::CheckIfUnitHasPartiedRosters(pPlayer) && gnHireDisplayMode != 1) || bHasRosterPet) {
       int32_t nPetGUID;
       nPetGUID = GAME::RosterPets::GetRosterPetGUID(pPlayer, 7, 0);
-      if (nPetGUID == -1 || (pPlayer = UNIT::CUnit::UNITS_FindClientSideUnit(nPetGUID, UNIT_MONSTER) , pPlayer && (bIsActive = UNIT::CUnit::IsActive(pPlayer) , bIsActive != 0))) {
+      if (nPetGUID == -1 || (pPlayer = UNIT::CUnit::UnitGetFromId(nPetGUID, UNIT_MONSTER) , pPlayer && (bIsActive = UNIT::CUnit::IsActive(pPlayer) , bIsActive != 0))) {
         gnHireIconHoverX = 0;
         gnHireIconHoverY = 0;
         gnHireIconHoverIndex = 0;
@@ -333,7 +333,7 @@ void __stdcall InputHireableInteract(D2UIMouseMsgStrc * pMsg) {
       Storm::SMsgBreakHandlerChain(pMsg);
     }
 
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
+    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
     int32_t nPetGUID = GAME::RosterPets::GetRosterPetGUID(pPlayer, 7, 0);
     if (nPetGUID != -1) {
       pMsg->bHandled = 0;
@@ -341,13 +341,13 @@ void __stdcall InputHireableInteract(D2UIMouseMsgStrc * pMsg) {
     }
 
     D2UnitStrc* pPetUnit;
-    pPetUnit = UNIT::CUnit::UNITS_FindClientSideUnit(-1, UNIT_MONSTER);
+    pPetUnit = UNIT::CUnit::UnitGetFromId(-1, UNIT_MONSTER);
     if (!pPetUnit) {
       pMsg->bHandled = 0;
       return;
     }
 
-    GAME::Select::SELECT_SetPetSeedTimestamp(pPlayer, pPetUnit, 1);
+    GAME::Select::SetPetSeedTimestamp(pPlayer, pPetUnit, 1);
     pMsg->bHandled = 1;
     pMsg->dwResult = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
@@ -356,7 +356,7 @@ void __stdcall InputHireableInteract(D2UIMouseMsgStrc * pMsg) {
 
 // 1.14d mac: 000aa1f4
 D2UnitStrc * GetPlayerCursorItem() {
-    D2UnitStrc* pDVar1 = UNIT::Player::GetPlayerUnit_UI();
+    D2UnitStrc* pDVar1 = UNIT::Player::GetPlayerUnitUI();
     if (!pDVar1) {
       return nullptr;
     }
@@ -367,17 +367,17 @@ D2UnitStrc * GetPlayerCursorItem() {
 
 // 1.14d mac: 000a9e45
 int32_t __stdcall CheckItemCanEquipToHireling(int32_t bPlaySound) {
-    if (!GAME::Game::CLIENT_CheckExpansion()) {
+    if (!GAME::Game::CheckExpansion()) {
       return 0;
     }
 
     int32_t bCanEquip = 0;
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
+    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
     if (!pPlayer) {
       return 0;
     }
 
-    D2UnitStrc* pHandOwner = UNIT::Player::GetPlayerUnit_UI();
+    D2UnitStrc* pHandOwner = UNIT::Player::GetPlayerUnitUI();
     D2UnitStrc* pItem = pHandOwner ? D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pHandOwner->pInventory) : nullptr;
     if (!pItem) {
       return 0;
@@ -390,7 +390,7 @@ int32_t __stdcall CheckItemCanEquipToHireling(int32_t bPlaySound) {
 
     if (!D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEMFLAG_IDENTIFIED, 0x3bb, ".\\UI\\Hireables.cpp") || D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEMFLAG_BROKEN, 0x3bb, ".\\UI\\Hireables.cpp")) {
       if (bPlaySound) {
-        UNIT::UnitSnd::UNITSND_PlaySoundForMercenary(nMercGUID, '\x01', 0x56);
+        UNIT::UnitSnd::PlaySoundForMercenary(nMercGUID, '\x01', 0x56);
       }
 
       return 0;
@@ -398,7 +398,7 @@ int32_t __stdcall CheckItemCanEquipToHireling(int32_t bPlaySound) {
 
     if (D2Common::ITEMS::Items::ITEMSIsA(pItem, ITEMTYPE_HealingPotion) || D2Common::ITEMS::Items::ITEMSIsA(pItem, ITEMTYPE_AntidotePotion) || D2Common::ITEMS::Items::ITEMSIsA(pItem, ITEMTYPE_ThawingPotion)) {
       if (bPlaySound) {
-        UNIT::UnitSnd::UNITSND_PlaySoundForMercenary(nMercGUID, '\x01', 0x54);
+        UNIT::UnitSnd::PlaySoundForMercenary(nMercGUID, '\x01', 0x54);
       }
 
       return 1;
@@ -408,7 +408,7 @@ int32_t __stdcall CheckItemCanEquipToHireling(int32_t bPlaySound) {
       bCanEquip = 1;
     }
 
-    D2UnitStrc* pMerc = UNIT::CUnit::UNITS_FindClientSideUnit(nMercGUID, UNIT_MONSTER);
+    D2UnitStrc* pMerc = UNIT::CUnit::UnitGetFromId(nMercGUID, UNIT_MONSTER);
     if (!pMerc) {
       return 0;
     }
@@ -446,7 +446,7 @@ int32_t __stdcall CheckItemCanEquipToHireling(int32_t bPlaySound) {
 
     if (!bCanEquip) {
       if (bPlaySound) {
-        UNIT::UnitSnd::UNITSND_PlaySoundForMercenary(nMercGUID, '\x01', 0x55);
+        UNIT::UnitSnd::PlaySoundForMercenary(nMercGUID, '\x01', 0x55);
       }
     } else if (!D2Common::ITEMS::Items::CheckEquipRequirements(pItem, pMerc, 0, nullptr, nullptr, nullptr)) {
       bCanEquip = 0;
@@ -457,7 +457,7 @@ int32_t __stdcall CheckItemCanEquipToHireling(int32_t bPlaySound) {
 
 // 1.14d mac: 000a9d80
 void __stdcall InputHireableHireClick(D2UIMouseMsgStrc * pMsg) {
-    BOOL bIsExpansion = GAME::Game::CLIENT_CheckExpansion();
+    BOOL bIsExpansion = GAME::Game::CheckExpansion();
     if (!bIsExpansion) {
       return;
     }
@@ -473,7 +473,7 @@ void __stdcall InputHireableHireClick(D2UIMouseMsgStrc * pMsg) {
       return;
     }
 
-    GAME::Msg::NET_D2GS_CLIENT_Send_SHORT('a', 0);
+    GAME::Msg::D2GSSendShort('a', 0);
     pMsg->bHandled = 1;
     pMsg->dwResult = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
@@ -481,7 +481,7 @@ void __stdcall InputHireableHireClick(D2UIMouseMsgStrc * pMsg) {
 
 // 1.14d mac: 000aa133
 void __stdcall HandleHirelingTooltipHoverTimer(D2UIMouseMsgStrc * pMsg) {
-    BOOL bIsExpansion = GAME::Game::CLIENT_CheckExpansion();
+    BOOL bIsExpansion = GAME::Game::CheckExpansion();
     if (!bIsExpansion) {
       return;
     }
@@ -497,10 +497,10 @@ void __stdcall HandleHirelingTooltipHoverTimer(D2UIMouseMsgStrc * pMsg) {
       gnHireIconHoverIndex = GetTickCount();
     }
 
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
+    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
     D2UnitStrc* pCursorItem = pPlayer ? D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pPlayer->pInventory) : nullptr;
     if (!pCursorItem) {
-      if (GAME::RosterPets::GetRosterPetGUID(UNIT::Player::GetPlayerUnit_UI(), 7, 0) != -1) {
+      if (GAME::RosterPets::GetRosterPetGUID(UNIT::Player::GetPlayerUnitUI(), 7, 0) != -1) {
         gnHireIconHoverY = 1;
         if (GetTickCount() - gnHireIconHoverIndex >= 700) {
           gnHireIconHoverX = 1;
@@ -518,7 +518,7 @@ void __stdcall ToggleHirelingIconsVisibility() {
     switch (gnHireDisplayMode) {
       case 0:
         {
-          eGameType = GAME::Game::CLIENT_GetD2GSGameType();
+          eGameType = GAME::Game::GetD2GSGameType();
           if (eGameType == GAMETYPE_SINGLEPLAYER) {
             gnHireDisplayMode = 2;
             gnHireIconHoverIndex = 0;
@@ -532,7 +532,7 @@ void __stdcall ToggleHirelingIconsVisibility() {
         }
       case 1:
         {
-          eGameType = GAME::Game::CLIENT_GetD2GSGameType();
+          eGameType = GAME::Game::GetD2GSGameType();
           if (eGameType == GAMETYPE_SINGLEPLAYER) {
             gnHireDisplayMode = 0;
             ui::SetUIFlag(UI_HIREICONS, UI_SET, 0);
@@ -555,7 +555,7 @@ void __stdcall ToggleHirelingIconsVisibility() {
 
 // 1.14d mac: 000aa2a5
 void __stdcall InputHireableLongPress(D2UIMouseMsgStrc * pMsg) {
-    if (!GAME::Game::CLIENT_CheckExpansion()) {
+    if (!GAME::Game::CheckExpansion()) {
       return;
     }
 
@@ -581,7 +581,7 @@ void __stdcall InputHireableLongPress(D2UIMouseMsgStrc * pMsg) {
       return;
     }
 
-    if (GAME::RosterPets::GetRosterPetGUID(UNIT::Player::GetPlayerUnit_UI(), 7, 0) == -1) {
+    if (GAME::RosterPets::GetRosterPetGUID(UNIT::Player::GetPlayerUnitUI(), 7, 0) == -1) {
       return;
     }
 
@@ -727,7 +727,7 @@ static BOOL __stdcall sHirelingDrawPortraitIcon(D2UnitStrc * pUnit, int * pnYTog
     }
 
     sDrawHealthBar(nRosterGUID, 7, *pnX);
-    sDrawHirelingNameFromUnit(UNIT::CUnit::UNITS_FindClientSideUnit(nRosterGUID, UNIT_MONSTER), *pnX, *pnY);
+    sDrawHirelingNameFromUnit(UNIT::CUnit::UnitGetFromId(nRosterGUID, UNIT_MONSTER), *pnX, *pnY);
     HIRELING_ToggleNameRow(pnY, pnYToggle);
 
     gnHireIconDrawX = *pnX;
@@ -817,13 +817,13 @@ static BOOL __stdcall sHirelingDrawGenericPetIcon(D2UnitStrc * pUnit, int * pnX,
 
 // 1.14d mac: 000a9070
 void __stdcall DrawHireableIcons() {
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
+    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
     int nY = 0x48;
     int nYToggle = 0;
     int nX = 0xf;
     uint32_t nBorderType = Path::DrawGetTypeOfBorder();
     if (nBorderType != 3 && nBorderType != 2 && !ui::GetUIFlag(UI_ESCMENU) && !ui::GetUIFlag(UI_CONFIG) && gnHireDisplayMode != 2) {
-      if (GAME::Game::CLIENT_CheckExpansion() && !ui::GetUIFlag(UI_HIREICONS) && gnHireDisplayMode != 2 && GAME::RosterPets::GetRosterPetGUID(pPlayer, 7, 0) != -1) {
+      if (GAME::Game::CheckExpansion() && !ui::GetUIFlag(UI_HIREICONS) && gnHireDisplayMode != 2 && GAME::RosterPets::GetRosterPetGUID(pPlayer, 7, 0) != -1) {
         ui::SetUIFlag(UI_HIREICONS, UI_SET, 0);
       }
 

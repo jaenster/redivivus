@@ -65,14 +65,14 @@ static D2BNetClientCallbacksStrc * sgpUnknownSequence = 0; D2_STATIC_GUARD(sgpUn
 
 namespace D2Client { namespace Warden {
 
-// Swaps two bytes. 0047f8b0 is the out-of-line copy, with no callers; WARDEN_RC4Decrypt expands it.
+// Swaps two bytes. 0047f8b0 is the out-of-line copy, with no callers; RC4Decrypt expands it.
 D2_INLINE void __fastcall WARDEN_SwapBytes(uint8_t * pA, uint8_t * pB) {
     uint8_t bySwapTmp = *pA;
     *pA = *pB;
     *pB = bySwapTmp;
 }
 
-void __fastcall WARDEN_RC4Decrypt(D2RC4StateStrc * pState, int, uint8_t * pData, uint32_t nLen) {
+void __fastcall RC4Decrypt(D2RC4StateStrc * pState, int, uint8_t * pData, uint32_t nLen) {
     for (uint32_t nByteIndex = 0; nByteIndex < nLen; nByteIndex++) {
       pState->nIndexI++;
       pState->nIndexJ += pState->sbox[pState->nIndexI];
@@ -81,7 +81,7 @@ void __fastcall WARDEN_RC4Decrypt(D2RC4StateStrc * pState, int, uint8_t * pData,
     }
 }
 
-static uint32_t __stdcall WARDEN_CheckSignatureMagic(int32_t nTotalLen, int32_t nDataLen, uint8_t * pBuffer, int * pnSigOffset) {
+static uint32_t __stdcall sCheckSignatureMagic(int32_t nTotalLen, int32_t nDataLen, uint8_t * pBuffer, int * pnSigOffset) {
     *pnSigOffset = nTotalLen - nDataLen - 4;
     if (nTotalLen >= nDataLen + 4U) {
       int32_t nMagic;
@@ -92,7 +92,7 @@ static uint32_t __stdcall WARDEN_CheckSignatureMagic(int32_t nTotalLen, int32_t 
     return 0;
 }
 
-static void __stdcall WARDEN_ComputeModuleHash(char * szModuleName, uint8_t * pHashOut, uint8_t * pModuleData, uint32_t nSplitOffset, uint32_t nTotalLen) {
+static void __stdcall sCalcModuleHash(char * szModuleName, uint8_t * pHashOut, uint8_t * pModuleData, uint32_t nSplitOffset, uint32_t nTotalLen) {
     uint8_t szUpperName[1024];
     D2Sha1ContextStrc sha1Ctx;
     Storm::Source::SSignature::Sha1Init(&sha1Ctx);
@@ -111,7 +111,7 @@ static void __stdcall WARDEN_ComputeModuleHash(char * szModuleName, uint8_t * pH
 
 // Verifies a Warden module's RSA signature: checks the 'NGIS' tag at the end of the module, builds the expected padded SHA-1 hash of the module and its name, decrypts the trailing signature with the supplied modulus and exponent (SBigPowMod) and returns TRUE when the two match.
 // Source file WARDEN/WardenClient.cpp (__FILE__ literal, 4 sites).
-static BOOL __stdcall WARDEN_VerifyModuleSignature(uint32_t nTotalLen, char * szModuleName, uint8_t * pData, void * pModulus, void * pExponent, uint32_t nExponentLen, uint32_t nSigDataLen, uint32_t nKeySize) {
+static BOOL __stdcall sVerifyModuleSignature(uint32_t nTotalLen, char * szModuleName, uint8_t * pData, void * pModulus, void * pExponent, uint32_t nExponentLen, uint32_t nSigDataLen, uint32_t nKeySize) {
     if (nSigDataLen > nTotalLen) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa3);
       exit(-1);
@@ -137,7 +137,7 @@ static BOOL __stdcall WARDEN_VerifyModuleSignature(uint32_t nTotalLen, char * sz
     uint8_t* pExpectedHash = (uint8_t*)Storm::Source::SMem::SMemAlloc(nKeySize, ".\\WARDEN\\WardenClient.cpp", 0xab, 0);
     Storm::Source::SMem::SMemFill(pExpectedHash, nKeySize, 0xbb);
     pExpectedHash[nKeySize - 1] = '\v';
-    WARDEN_ComputeModuleHash(szModuleName, pExpectedHash, pData, nSigDataLen, nSigOffset);
+    sCalcModuleHash(szModuleName, pExpectedHash, pData, nSigDataLen, nSigOffset);
     uint8_t* pDecryptedSig = (uint8_t*)Storm::Source::SMem::SMemAlloc(nKeySize, ".\\WARDEN\\WardenClient.cpp", 0xb5, 0);
     Storm::Source::SMem::SMemCopy(pDecryptedSig, pSignature + 4, nKeySize);
     BigData* pBnResult;
@@ -163,7 +163,7 @@ static BOOL __stdcall WARDEN_VerifyModuleSignature(uint32_t nTotalLen, char * sz
     return bValid;
 }
 
-D2WardenModuleStrc * __fastcall Unreferenced_0047fbc0(D2WardenModuleStrc * pModule) {
+D2WardenModuleStrc * __fastcall InitModule(D2WardenModuleStrc * pModule) {
     pModule->pLibrary = 0;
     pModule->nImageSize = 0;
     pModule->nLoadedLibraryCount = 0;
@@ -173,18 +173,18 @@ D2WardenModuleStrc * __fastcall Unreferenced_0047fbc0(D2WardenModuleStrc * pModu
 }
 
 // @sourcefile .\WARDEN\WardenClient.cpp
-void __fastcall WARDEN_CbAllocModuleStruct(uint32_t nSize) {
+void __fastcall CallbackAllocModuleStruct(uint32_t nSize) {
     Storm::Source::SMem::SMemAlloc(nSize, ".\\WARDEN\\WardenClient.cpp", 0x10d, 0);
 }
 
 // @sourcefile .\WARDEN\WardenClient.cpp
-void __fastcall WARDEN_CbFreeModuleStruct(void * pModuleStruct) {
+void __fastcall CallbackFreeModuleStruct(void * pModuleStruct) {
     Storm::Source::SMem::SMemFree(pModuleStruct, ".\\WARDEN\\WardenClient.cpp", 0x117, 0);
 }
 
 // @sourcefile .\WARDEN\WardenClient.cpp
-D2WardenModuleStrc * __fastcall WARDEN_DestroyModuleObject(D2WardenModuleStrc * ppModule, int, uint8_t bFreeStruct) {
-    WARDEN_FreeModuleLibraries(ppModule);
+D2WardenModuleStrc * __fastcall DestroyModuleObject(D2WardenModuleStrc * ppModule, int, uint8_t bFreeStruct) {
+    FreeModuleLibraries(ppModule);
     if (bFreeStruct & 1) {
       Storm::Source::SMem::SMemFree(ppModule, ".\\WARDEN\\WardenClient.cpp", 0x117, 0);
     }
@@ -193,9 +193,9 @@ D2WardenModuleStrc * __fastcall WARDEN_DestroyModuleObject(D2WardenModuleStrc * 
 }
 
 // @sourcefile .\WARDEN\WardenClient.cpp
-static BOOL __stdcall WARDEN_DecryptAndLoadModule(void * pSrcData, void * pRc4Key, uint32_t nSize) {
+static BOOL __stdcall sDecryptAndLoadModule(void * pSrcData, void * pRc4Key, uint32_t nSize) {
     // Static local variables (originally global data)
-    static uint32_t gdwWardenModuleRsaExponent = 0x10001; D2_STATIC_GUARD(gdwWardenModuleRsaExponent, "D2Client::Warden::WARDEN_DecryptAndLoadModule::gdwWardenModuleRsaExponent");
+    static uint32_t gdwWardenModuleRsaExponent = 0x10001; D2_STATIC_GUARD(gdwWardenModuleRsaExponent, "D2Client::Warden::sDecryptAndLoadModule::gdwWardenModuleRsaExponent");
     static uint8_t gabWardenModuleRsaModulus[256] = {
     0x6b,
     0xce,
@@ -453,7 +453,7 @@ static BOOL __stdcall WARDEN_DecryptAndLoadModule(void * pSrcData, void * pRc4Ke
     0xf4,
     0xaf,
     0xc7
-}; D2_STATIC_GUARD(gabWardenModuleRsaModulus, "D2Client::Warden::WARDEN_DecryptAndLoadModule::gabWardenModuleRsaModulus");
+}; D2_STATIC_GUARD(gabWardenModuleRsaModulus, "D2Client::Warden::sDecryptAndLoadModule::gabWardenModuleRsaModulus");
 
     int32_t nErrLine;
     D2WardenModuleStrc* ppModule;
@@ -479,10 +479,10 @@ static BOOL __stdcall WARDEN_DecryptAndLoadModule(void * pSrcData, void * pRc4Ke
     } while (i < 10);
 
     if (gpWardenPendingModule) {
-      WARDEN_FreeModuleLibraries(gpWardenPendingModule);
+      FreeModuleLibraries(gpWardenPendingModule);
       ppModule = gpWardenPendingModule;
       if (gpWardenPendingModule) {
-        WARDEN_FreeModuleLibraries(gpWardenPendingModule);
+        FreeModuleLibraries(gpWardenPendingModule);
         Storm::Source::SMem::SMemFree(ppModule, ".\\WARDEN\\WardenClient.cpp", 0x117, 0);
       }
 
@@ -495,9 +495,9 @@ static BOOL __stdcall WARDEN_DecryptAndLoadModule(void * pSrcData, void * pRc4Ke
       return 0;
     }
 
-    vc8_thiscall(WARDEN_RC4Init)(&rc4State, (uint8_t*)pRc4Key, 0x10);
-    vc8_thiscall(WARDEN_RC4Decrypt)(&rc4State, (uint8_t*)pDecrypted, nSize);
-    BOOL BVar1 = WARDEN_VerifyModuleSignature(nSize, szModuleName, (uint8_t*)pDecrypted, gabWardenModuleRsaModulus, &gdwWardenModuleRsaExponent, 4, 0, 0x100);
+    vc8_thiscall(WardenRC4Init)(&rc4State, (uint8_t*)pRc4Key, 0x10);
+    vc8_thiscall(RC4Decrypt)(&rc4State, (uint8_t*)pDecrypted, nSize);
+    BOOL BVar1 = sVerifyModuleSignature(nSize, szModuleName, (uint8_t*)pDecrypted, gabWardenModuleRsaModulus, &gdwWardenModuleRsaExponent, 4, 0, 0x100);
     if (!BVar1) {
       Storm::Source::SMem::SMemFree(pDecrypted, ".\\WARDEN\\WardenClient.cpp", 0x17c, 0);
       return 0;
@@ -532,20 +532,20 @@ static BOOL __stdcall WARDEN_DecryptAndLoadModule(void * pSrcData, void * pRc4Ke
       return 0;
     }
 
-    bDecryptOk = vc8_thiscall(WARDEN_DecryptModule)(ppModule, pDecompressed, nDecompressedSize);
+    bDecryptOk = vc8_thiscall(WardenDecryptModule)(ppModule, pDecompressed, nDecompressedSize);
     if (!(char)bDecryptOk) {
       Storm::Source::SMem::SMemFree(pDecompressed, ".\\WARDEN\\WardenClient.cpp", 0x1a0, 0);
-      WARDEN_FreeModuleLibraries(ppModule);
+      FreeModuleLibraries(ppModule);
       Storm::Source::SMem::SMemFree(ppModule, ".\\WARDEN\\WardenClient.cpp", 0x117, 0);
       return 0;
     }
 
-    pLoadedLib = vc8_thiscall(WARDEN_DecryptBuffer)(ppModule, 1);
+    pLoadedLib = vc8_thiscall(WardenDecryptBuffer)(ppModule, 1);
     ppModule->pfnCreateInterface = pLoadedLib;
     if (!pLoadedLib) {
-      WARDEN_FreeModuleLibraries(ppModule);
+      FreeModuleLibraries(ppModule);
       Storm::Source::SMem::SMemFree(pDecompressed, ".\\WARDEN\\WardenClient.cpp", 0x1aa, 0);
-      WARDEN_FreeModuleLibraries(ppModule);
+      FreeModuleLibraries(ppModule);
       Storm::Source::SMem::SMemFree(ppModule, ".\\WARDEN\\WardenClient.cpp", 0x117, 0);
       return 0;
     }
@@ -562,7 +562,7 @@ static BOOL __stdcall WARDEN_DecryptAndLoadModule(void * pSrcData, void * pRc4Ke
 // decrypted with pRc4Key, loaded and freed with pfnCacheFreeMem. Returns the load result, 0 if the
 // module is not cached.
 // Provenance: 1.14d asm 0047fee0 (callers 004803e4 MOV EBX,0x6d8768 and 00480027 MOV EBX,[EBP+8]).
-static BOOL __stdcall WARDEN_ResolveAndLoadModule(void * pRc4Key, uint8_t * pModuleHash) {
+static BOOL __stdcall sResolveAndLoadModule(void * pRc4Key, uint8_t * pModuleHash) {
     // Static local variables (originally global data)
     static uint8_t gaWardenModuleLoadData[185] = {
     0x1,
@@ -750,7 +750,7 @@ static BOOL __stdcall WARDEN_ResolveAndLoadModule(void * pRc4Key, uint8_t * pMod
     0x64,
     0x34,
     0x17
-}; D2_STATIC_GUARD(gaWardenModuleLoadData, "D2Client::Warden::WARDEN_ResolveAndLoadModule::gaWardenModuleLoadData");
+}; D2_STATIC_GUARD(gaWardenModuleLoadData, "D2Client::Warden::sResolveAndLoadModule::gaWardenModuleLoadData");
 
     // Frame -28..-12 is ONE Ghidra variable the decompiler printed as 2 locals.
     // Separate locals let the compiler reorder them, so the pieces are one struct.
@@ -766,7 +766,7 @@ static BOOL __stdcall WARDEN_ResolveAndLoadModule(void * pRc4Key, uint8_t * pMod
     uint32_t nFileSize;
     int nCmpResult = Storm::Source::SMem::SMemCmp(pModuleHash, gabWardenEmbeddedModuleHash, 0x10);
     if (!nCmpResult) {
-      bCacheReadSuccess = WARDEN_DecryptAndLoadModule(gaWardenModuleLoadData, gabWardenModuleRc4Key, 0x12b2);
+      bCacheReadSuccess = sDecryptAndLoadModule(gaWardenModuleLoadData, gabWardenModuleRc4Key, 0x12b2);
       return bCacheReadSuccess;
     }
 
@@ -784,7 +784,7 @@ static BOOL __stdcall WARDEN_ResolveAndLoadModule(void * pRc4Key, uint8_t * pMod
       return 0;
     }
 
-    bCacheReadSuccess = WARDEN_DecryptAndLoadModule(pFileData, pRc4Key, nFileSize);
+    bCacheReadSuccess = sDecryptAndLoadModule(pFileData, pRc4Key, nFileSize);
     sgpUnknownSequence->pfnCacheFreeMem(pFileData, nFileSize);
     return bCacheReadSuccess;
 }
@@ -792,7 +792,7 @@ static BOOL __stdcall WARDEN_ResolveAndLoadModule(void * pRc4Key, uint8_t * pMod
 #if !defined(_WIN32)
 // Windows-only: the Mac build loads no Warden module.
 #else
-BOOL __stdcall WARDEN_DownloadModule(char * szKey, void * pData, uint32_t nSize) {
+BOOL __stdcall DownloadModule(char * szKey, void * pData, uint32_t nSize) {
     _FILETIME fileTime;
     if (!sgpUnknownSequence) {
       return 0;
@@ -807,11 +807,11 @@ BOOL __stdcall WARDEN_DownloadModule(char * szKey, void * pData, uint32_t nSize)
 }} // namespace D2Client::Warden
 
 void WardenClient::SendPacket(void * pData, uint32_t nLen) {
-    D2Client::GAME::Msg::NET_D2GS_CLIENT_Send_0x66(pData, nLen);
+    D2Client::GAME::Msg::SendWardenResponse(pData, nLen);
 }
 
 bool WardenClient::CheckModule(uint8_t * pModuleHash, void * pRc4Key) {
-    BOOL bResult = D2Client::Warden::WARDEN_ResolveAndLoadModule(pRc4Key, pModuleHash);
+    BOOL bResult = D2Client::Warden::sResolveAndLoadModule(pRc4Key, pModuleHash);
     return bResult;
 }
 
@@ -884,11 +884,11 @@ bool WardenClient::GetRC4Data(void * pDest, uint32_t * pnSize) {
 namespace D2Client { namespace Warden {
 
 // @sourcefile .\WARDEN\WardenClient.cpp
-void __stdcall WARDEN_UnloadActiveModule() {
+void __stdcall UnloadActiveModule() {
     if (gpWardenActiveModule) {
       D2WardenModuleStrc* pModule;
       gpWardenActiveModule->pModuleObject->Unload();
-      WARDEN_FreeModuleLibraries(gpWardenActiveModule);
+      FreeModuleLibraries(gpWardenActiveModule);
       pModule = gpWardenActiveModule;
       if (!gpWardenActiveModule) {
         gpWardenActiveModule = 0;
@@ -896,7 +896,7 @@ void __stdcall WARDEN_UnloadActiveModule() {
       }
 
       {
-        WARDEN_FreeModuleLibraries(gpWardenActiveModule);
+        FreeModuleLibraries(gpWardenActiveModule);
         Storm::Source::SMem::SMemFree(pModule, ".\\WARDEN\\WardenClient.cpp", 0x117, 0);
       }
       gpWardenActiveModule = 0;
@@ -911,7 +911,7 @@ void __stdcall WARDEN_UnloadActiveModule() {
 static ::WardenClient gWardenClient; D2_STATIC_GUARD(gWardenClient, "D2Client::Warden::gWardenClient");
 
 // @sourcefile .\WARDEN\WardenClient.cpp
-void __fastcall WARDEN_ActivatePendingModule() {
+void __fastcall ActivatePendingModule() {
     D2WardenModuleObjectStrc* pVtable;
     D2WardenModuleStrc* pModule;
     uint32_t initArg;
@@ -919,10 +919,10 @@ void __fastcall WARDEN_ActivatePendingModule() {
       D2WardenModuleStrc* pDVar1;
       if (gpWardenActiveModule) {
         gpWardenActiveModule->pModuleObject->Unload();
-        WARDEN_FreeModuleLibraries(gpWardenActiveModule);
+        FreeModuleLibraries(gpWardenActiveModule);
         pModule = gpWardenActiveModule;
         if (gpWardenActiveModule) {
-          WARDEN_FreeModuleLibraries(gpWardenActiveModule);
+          FreeModuleLibraries(gpWardenActiveModule);
           Storm::Source::SMem::SMemFree(pModule, ".\\WARDEN\\WardenClient.cpp", 0x117, 0);
         }
       }
@@ -937,40 +937,40 @@ void __fastcall WARDEN_ActivatePendingModule() {
     }
 }
 
-void __fastcall WARDEN_HandleServerPacket(void * pPacket, uint32_t nPacketLen) {
+void __fastcall HandleServerPacket(void * pPacket, uint32_t nPacketLen) {
     if (!gpWardenActiveModule) {
       return;
     }
 
     uint32_t nResult = 0;
     gpWardenActiveModule->pModuleObject->HandlePacket(pPacket, nPacketLen, &nResult);
-    WARDEN_ActivatePendingModule();
+    ActivatePendingModule();
 }
 
-void __fastcall WARDEN_Tick(uint32_t dwTickArg) {
+void __fastcall Update(uint32_t dwTickArg) {
     if (!gpWardenActiveModule) {
       return;
     }
 
     gpWardenActiveModule->pModuleObject->Tick(dwTickArg);
-    WARDEN_ActivatePendingModule();
+    ActivatePendingModule();
 }
 
 // @sourcefile .\WARDEN\WardenClient.cpp
-void __stdcall WARDEN_Cleanup() {
+void __stdcall Shutdown() {
     if (gpWardenPendingModule) {
       D2WardenModuleStrc* pModule;
-      WARDEN_FreeModuleLibraries(gpWardenPendingModule);
+      FreeModuleLibraries(gpWardenPendingModule);
       pModule = gpWardenPendingModule;
       if (gpWardenPendingModule) {
-        WARDEN_FreeModuleLibraries(gpWardenPendingModule);
+        FreeModuleLibraries(gpWardenPendingModule);
         Storm::Source::SMem::SMemFree(pModule, ".\\WARDEN\\WardenClient.cpp", 0x117, 0);
       }
 
       gpWardenPendingModule = 0;
     }
 
-    WARDEN_UnloadActiveModule();
+    UnloadActiveModule();
     gpWardenModuleParam = -1;
     sgpUnknownSequence = 0;
     if (gpWardenResponseData) {
@@ -981,24 +981,24 @@ void __stdcall WARDEN_Cleanup() {
     gpWardenResponseData = 0;
 }
 
-BOOL __fastcall WARDEN_Initialize(uint32_t dwModuleParam) {
-    WARDEN_Cleanup();
+BOOL __fastcall Init(uint32_t dwModuleParam) {
+    Shutdown();
     gpWardenModuleParam = dwModuleParam;
     sgpUnknownSequence = Bnclient::GetCallbackTable();
     if (!sgpUnknownSequence) {
       return FALSE;
     }
 
-    WARDEN_ResolveAndLoadModule(gabWardenModuleRc4Key, gabWardenEmbeddedModuleHash);
-    WARDEN_ActivatePendingModule();
+    sResolveAndLoadModule(gabWardenModuleRc4Key, gabWardenEmbeddedModuleHash);
+    ActivatePendingModule();
     return TRUE;
 }
 
-void __fastcall WARDEN_SetGlobalFlag(uint32_t dwParam) {
+void __fastcall SetGlobalFlag(uint32_t dwParam) {
     gnDialogDataInitialized = dwParam;
 }
 
-void __fastcall WARDEN_FreeModuleLibraries(D2WardenModuleStrc * pModule) {
+void __fastcall FreeModuleLibraries(D2WardenModuleStrc * pModule) {
     if (!pModule->pLibrary) {
       return;
     }
@@ -1016,6 +1016,6 @@ void __fastcall WARDEN_FreeModuleLibraries(D2WardenModuleStrc * pModule) {
     pModule->nImageSize = 0;
 }
 
-static void * keep_0047f950 = (0 ? (WARDEN_CheckSignatureMagic(*(uint32_t *)0, *(int32_t *)0, *(uint8_t * *)0, *(int * *)0), (void *)0) : (void *)0);
+static void * keep_0047f950 = (0 ? (sCheckSignatureMagic(*(uint32_t *)0, *(int32_t *)0, *(uint8_t * *)0, *(int * *)0), (void *)0) : (void *)0);
 
 }} // namespace D2Client::Warden

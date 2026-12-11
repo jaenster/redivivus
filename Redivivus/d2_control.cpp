@@ -622,7 +622,7 @@ static void HandleLine(char* line, char* reply, int replyMax) {
     }
     // "walls are not drawn" has two completely different causes and the screen cannot tell them
     // apart: either the collect pass put nothing in the wall2 grid, or it did and the draw pass
-    // skipped it. WALL2_IsInDrawGrid once rejected every tile (191097 rejects, 0 inserts) and
+    // skipped it. sIsInDrawGrid once rejected every tile (191097 rejects, 0 inserts) and
     // looked exactly like a broken renderer. Count the grid instead of guessing.
     if (!strncmp(line, "wall2", 5)) {
         static char wOut[1024];
@@ -744,7 +744,7 @@ static void HandleLine(char* line, char* reply, int replyMax) {
                     int wx = pNode->nX;
                     int wy = pNode->nY;
                     uint32_t packed = 0; byte r = 0, gg = 0, b = 0;
-                    D2Client::GAME::View::DRAW_CoordIsInCoord(wx, wy, (byte*)&packed, &r, &gg, &b);
+                    D2Client::GAME::View::DrawCoordIsInCoord(wx, wy, (byte*)&packed, &r, &gg, &b);
                     byte inten = (byte)packed;
                     if (inten) nLit++; else nZero++;
                     if (n < 6 && u < (int)sizeof(lo) - 120) {
@@ -762,12 +762,12 @@ static void HandleLine(char* line, char* reply, int replyMax) {
         lstrcpynA(reply, lo, replyMax);
         return;
     }
-    // SELECT_UpdateSelectedUnit hit-tests the player's room plus its adjacent rooms, NOT the
+    // UpdateSelectedUnit hit-tests the player's room plus its adjacent rooms, NOT the
     // unit hash tables. A dangling or wrong-typed entry in a room list is invisible to `units`
     // but is exactly what makes HitTestScreen look up an item's class id in Objects.txt.
     if (!strncmp(line, "roomunits", 9)) {
         static char ro[1024];
-        D2UnitStrc* pPl = D2Client::UNIT::Player::GetPlayerUnit_UI();
+        D2UnitStrc* pPl = D2Client::UNIT::Player::GetPlayerUnitUI();
         D2RoomStrc* pRoom = pPl ? D2Common::Units::UnitGetRoom(pPl) : nullptr;
         if (!pRoom) { lstrcpynA(reply, "{\"err\":\"no room\"}", replyMax); return; }
         int nTotal = 0, nBad = 0, nRooms = 0;
@@ -844,7 +844,7 @@ static void HandleLine(char* line, char* reply, int replyMax) {
         return;
     }
     // Walk EVERY room in the level via pRoomEx->pRoomExNext, not just the player's near
-    // list, and evaluate the room-level gate that WALL2_CollectRoomTilesAndUnits applies.
+    // list, and evaluate the room-level gate that CollectRoomTilesAndUnits applies.
     // A room rejected there contributes no tiles at all, which is what a whole missing
     // colonnade looks like.
     // Objects reach the draw list but paint nothing: check whether their graphics are
@@ -901,7 +901,7 @@ static void HandleLine(char* line, char* reply, int replyMax) {
     }
     if (!strncmp(line, "levelrooms", 10)) {
         static char lr[1024];
-        D2UnitStrc* pPl = D2Client::UNIT::Player::GetPlayerUnit_UI();
+        D2UnitStrc* pPl = D2Client::UNIT::Player::GetPlayerUnitUI();
         D2RoomStrc* pRoom = pPl ? D2Common::Units::UnitGetRoom(pPl) : nullptr;
         if (!pRoom) { lstrcpynA(reply, "{\"err\":\"no room\"}", replyMax); return; }
         D2GameViewStrc* pGV = D2Client::GAME::Game::D2GameView;
@@ -1007,7 +1007,7 @@ static void HandleLine(char* line, char* reply, int replyMax) {
     // here too, they were never created and the fault is upstream in the grid.
     if (!strncmp(line, "roomtiles", 9)) {
         static char rt[6144];
-        D2UnitStrc* pPl = D2Client::UNIT::Player::GetPlayerUnit_UI();
+        D2UnitStrc* pPl = D2Client::UNIT::Player::GetPlayerUnitUI();
         D2RoomStrc* pRoom = pPl ? D2Common::Units::UnitGetRoom(pPl) : nullptr;
         if (!pRoom) { lstrcpynA(reply, "{\"err\":\"no room\"}", replyMax); return; }
         int aType[24] = { 0 }, aNeg[24] = { 0 }, aOn[24] = { 0 }, aNoLayer[24] = { 0 }, nRooms = 0, nTiles = 0, nOther = 0;
@@ -1058,12 +1058,12 @@ static void HandleLine(char* line, char* reply, int replyMax) {
                     if (sy < aMinY[t]) aMinY[t] = sy;
                     if (sy > aMaxY[t]) aMaxY[t] = sy;
                 }
-                // Routing in WALL2_CollectRoomTilesAndUnits keys on the render-layer bits:
+                // Routing in CollectRoomTilesAndUnits keys on the render-layer bits:
                 // no 0x1c000 -> AddRoofTile -> slot 0x10 -> drawn as a SHADOW tile.
                 if (t >= 0 && t < 24 && !((unsigned)pT->nFlags & 0x1c000U)) aNoLayer[t]++;
                 const D2TileLibraryEntryStrc* pLib = pT->pTileLibraryEntry;
                 if (pLib && !IsBadReadPtr(pLib, offsetof(D2TileLibraryEntryStrc, nWidth)) && t >= 0 && t < 24) {
-                    // Replicate WALL2_CollectRoomTilesAndUnits' three gates exactly.
+                    // Replicate CollectRoomTilesAndUnits' three gates exactly.
                     int rawX = pT->nScreenX, rawY = pT->nScreenY;
                     int nH  = pLib->nHeight;                 // GetRoofHeightIndex
                     int adjY = rawY - (int)pLib->nRoofHeight;
@@ -1284,7 +1284,7 @@ static void HandleLine(char* line, char* reply, int replyMax) {
     if (!strncmp(line, "gaddr", 5)) {
         // The status table pointer is file-static in Gfx.cpp; entry 0 is the table itself.
         wsprintfA(reply, "{\"value\":\"0x%p\",\"gameView\":\"0x%p\"}",
-                  (void*)(uintptr_t)D2Client::Engine::Gfx::GFX_GetModeStatusEntry(0),
+                  (void*)(uintptr_t)D2Client::Engine::Gfx::GetModeStatusEntry(0),
                   (void*)(uintptr_t)D2Client::GAME::Game::D2GameView);
         return;
     }
@@ -1335,7 +1335,7 @@ static void HandleLine(char* line, char* reply, int replyMax) {
             "\"clip2\":\"clipBottom=%d minTileScreenY=%d overlayMode=%d clipZMax=%d innerYMax=%d\"}",
             nZero, nNonZero, nMax, nNonZero ? nSum / nNonZero : 0, nColl,
             (unsigned)D2Client::GAME::View::gnLastLightmapUpdateFrame,
-            (int)D2Client::GAME::Game::gnRecordingIndex(),
+            (int)D2Client::GAME::Game::GnRecordingIndex(),
             RENDERER_nWindowWidth, RENDERER_nWindowHeight,
             RENDERER_nWindowHeight + 0x20,
             (int)D2Win::Src::D2WinMain::D2GFX_eRendererMode, (int)D2gfx::D2GFX::eRendererMode, szFns,
@@ -1378,7 +1378,7 @@ static void HandleLine(char* line, char* reply, int replyMax) {
     // Casting needs the RIGHT skill set, and nothing in the UI layer can be driven blind.
     if (!strncmp(line, "skills", 6)) {
         static char skOut[4096];
-        D2UnitStrc* pPl = D2Client::UNIT::Player::GetPlayerUnit_UI();
+        D2UnitStrc* pPl = D2Client::UNIT::Player::GetPlayerUnitUI();
         D2SkillListStrc* pList = pPl ? pPl->pSkillsList : nullptr;
         if (!pList) { lstrcpynA(reply, "{\"err\":\"no skill list\"}", replyMax); return; }
         int u = wsprintfA(skOut, "{\"left\":%d,\"right\":%d,\"skills\":[",
@@ -1398,7 +1398,7 @@ static void HandleLine(char* line, char* reply, int replyMax) {
     // the game's own usability check and print its code beside the player's resources.
     if (!strncmp(line, "why", 3)) {
         static char whyOut[512];
-        D2UnitStrc* pPl = D2Client::UNIT::Player::GetPlayerUnit_UI();
+        D2UnitStrc* pPl = D2Client::UNIT::Player::GetPlayerUnitUI();
         D2SkillListStrc* pList = pPl ? pPl->pSkillsList : nullptr;
         if (!pList) { lstrcpynA(reply, "{\"err\":\"no player\"}", replyMax); return; }
         D2SkillStrc* pRight = pList->pRightSkill;
@@ -1417,9 +1417,9 @@ static void HandleLine(char* line, char* reply, int replyMax) {
             (int)D2Common::Stats::StatsEx::StatsGetCurrentStat(pPl, UNITSTAT_maxmana, 0) >> 8,
             (int)D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom),
             bUsableR, nCodeR,
-            pRight ? (int)D2Client::UNIT::PlrSkills::PLRSKILLS_CanUseSkillCheck(pPl, pRight) : -1,
+            pRight ? (int)D2Client::UNIT::PlrSkills::CanUseSkillCheck(pPl, pRight) : -1,
             bUsableL, nCodeL,
-            pLeft ? (int)D2Client::UNIT::PlrSkills::PLRSKILLS_CanUseSkillCheck(pPl, pLeft) : -1,
+            pLeft ? (int)D2Client::UNIT::PlrSkills::CanUseSkillCheck(pPl, pLeft) : -1,
             (int)D2Client::Cursor::GetMouseX(), (int)D2Client::Cursor::GetMouseY(),
             (int)D2Client::UI::ui::DrawGetBottomPanelY());
         lstrcpynA(reply, whyOut, replyMax);
@@ -1430,7 +1430,7 @@ static void HandleLine(char* line, char* reply, int replyMax) {
     // correct in memory - so the INDEX, or the struct the index is read from, is what is wrong.
     if (!strncmp(line, "cof", 3) && line[3] != 'n') {
         static char cfOut[900];
-        D2UnitStrc* pPl = D2Client::UNIT::Player::GetPlayerUnit_UI();
+        D2UnitStrc* pPl = D2Client::UNIT::Player::GetPlayerUnitUI();
         if (!pPl) { lstrcpynA(reply, "{\"err\":\"no player\"}", replyMax); return; }
         void* apCand[3] = { (void*)pPl->pAnimData, (void*)pPl->pGfxInfo, (void*)pPl->pGfxDataCopy };
         const char* aszName[3] = { "pAnimData", "pGfxInfo", "pGfxDataCopy" };
@@ -1463,7 +1463,7 @@ static void HandleLine(char* line, char* reply, int replyMax) {
         int nMode = 10;
         sscanf(line, "cofname %d", &nMode);
         static char cnOut[700];
-        D2UnitStrc* pPl = D2Client::UNIT::Player::GetPlayerUnit_UI();
+        D2UnitStrc* pPl = D2Client::UNIT::Player::GetPlayerUnitUI();
         if (!pPl) { lstrcpynA(reply, "{\"err\":\"no player\"}", replyMax); return; }
         char szCof[16]; memset(szCof, 0, sizeof(szCof));
         int32_t nWc = 0;
@@ -1561,7 +1561,7 @@ static void HandleLine(char* line, char* reply, int replyMax) {
             lstrcpynA(reply, "{\"err\":\"castdbg <0left|1right> <sx> <sy>\"}", replyMax); return;
         }
         static char cdOut[1024];
-        D2UnitStrc* pPl = D2Client::UNIT::Player::GetPlayerUnit_UI();
+        D2UnitStrc* pPl = D2Client::UNIT::Player::GetPlayerUnitUI();
         if (!pPl) { lstrcpynA(reply, "{\"err\":\"no player\"}", replyMax); return; }
         int wx = sx, wy = sy;
         D2Client::UI::Path::ConvertCoordToPerspectiveView(&wx, &wy);
@@ -1578,7 +1578,7 @@ static void HandleLine(char* line, char* reply, int replyMax) {
             pSk ? (int)D2Common::Skills::GetSkillId(pSk, "", 0) : -1,
             pSk ? (int)D2Common::Skills::GetOwnerGUID(pSk) : -1);
         // The packet only goes out if the CLIENT-side cast returns non-zero
-        // (UNITMODE_ExecuteSkillAction gates ClickWithSkillOnUnitOrCoord on HandleMessage's
+        // (ExecuteSkillAction gates ClickWithSkillOnUnitOrCoord on HandleMessage's
         // result), so a silent cast is decided here, five frames below the click.
         if (pSk) {
             D2ServerMessageHandleStrc msg;
@@ -2405,8 +2405,8 @@ static int UnitsReply(char* out, int outMax, int nWantType) {
     const int nOffY = D2Client::UI::Path::DrawGetWorldOffsetY();
     const int bPersp = (int)D2gfx::D2GFX::IsPerspectiveActive();
 
-    // Both tables are walked and tagged. `UNITS_FindClientSideUnit` reads
-    // ServerSideUnitHashTables and `UNITS_FindServerSideUnit` reads the Client one, so one
+    // Both tables are walked and tagged. `UnitGetFromId` reads
+    // ServerSideUnitHashTables and `FindServerSideUnit` reads the Client one, so one
     // pair of names is wrong in Ghidra and guessing which would put the NPC list on the
     // wrong side. Report the table each unit came from and let the caller see it.
     D2UnitStrc* (*apTables[2])[128] = { D2Client::UNIT::CUnit::ClientSideUnitHashTables, D2Client::UNIT::CUnit::ServerSideUnitHashTables };
@@ -2489,7 +2489,7 @@ static DWORD WINAPI D2CONTROL_HangWatchdog(LPVOID) {
 // In-game walker. Driving the player by injecting clicks from outside costs a round trip
 // per step, so crossing a town takes longer than the session that is watching it. This
 // runs on the game thread instead: one movement order every few frames straight into
-// CLIENT_MovePlayerToPosition, the same entry the click path reaches, with the target
+// sMovePlayerToPosition, the same entry the click path reaches, with the target
 // stepped along in short hops because the pathfinder only ever plans a dozen tiles ahead.
 // It also watches the unit tables each frame, so it reports a shopkeeper the moment one
 // comes into spawn range rather than when someone remembers to ask.
@@ -2664,10 +2664,10 @@ extern "C" void D2CONTROL_Pump(void) {
                 // the click at -1292608,560644.
                 int32_t cx = D2Common::Units::GetScreenX(pTarget) - D2Client::UI::Path::DrawGetWorldOffsetX();
                 int32_t cy = D2Common::Units::GetScreenY(pTarget) - D2Client::UI::Path::DrawGetWorldOffsetY();
-                // SetSelectedUnit_I is file-static in Select.cpp (the original passes pUnit in
+                // sSetSelectedUnitI is file-static in Select.cpp (the original passes pUnit in
                 // EAX), so select through its public caller and put the hover lock back.
                 BOOL bCanSelect = D2Client::_Selection::bCanSelectUnit;
-                D2Client::GAME::Select::SELECT_UpdateUnitSelection(pTarget);
+                D2Client::GAME::Select::UpdateUnitSelection(pTarget);
                 D2Client::_Selection::bCanSelectUnit = bCanSelect;
                 D2Client::UNIT::Player::ClickMap(a.x, cx, cy, 0);
                 D2TraceFmt("CLICKUNIT t=%d guid=%d -> screen %d,%d type=%d",
@@ -2677,7 +2677,7 @@ extern "C" void D2CONTROL_Pump(void) {
             }
         } else if (a.kind == 4) {
             // The cast path bails before it sends anything if the REAL cursor is below the
-            // bottom panel (PLAYER_ExecuteModeBasedAction's first two lines), so the cursor
+            // bottom panel (sExecuteModeBasedAction's first two lines), so the cursor
             // has to be where the click says it is - a queued WM_MOUSEMOVE is not enough.
             D2Client::Cursor::SetMouseXY(a.x, a.y);
             D2Client::UNIT::Player::ClickMap((int32_t)a.wp, a.x, a.y, 0);
@@ -2685,8 +2685,8 @@ extern "C" void D2CONTROL_Pump(void) {
                        (int)D2Client::Cursor::GetMouseX(), (int)D2Client::Cursor::GetMouseY(),
                        (int)D2Client::UI::ui::DrawGetBottomPanelY());
         } else if (a.kind == 6) {
-            D2Client::UNIT::UnitMode::UNITMODE_ExecuteSkillAction(
-                (eD2UnitModeAction)(int)a.wp, D2Client::UNIT::Player::GetPlayerUnit_UI(), a.x, a.y, 0);
+            D2Client::UNIT::UnitMode::ExecuteSkillAction(
+                (eD2UnitModeAction)(int)a.wp, D2Client::UNIT::Player::GetPlayerUnitUI(), a.x, a.y, 0);
             D2TraceFmt("CASTDBG action=%d at world %d,%d", (int)a.wp, a.x, a.y);
         } else if (a.kind == 5) {
             D2Client::GAME::Msg::NET_D2GS_CLIENT_Send_Extern((byte*)a.path, a.x);
@@ -2714,7 +2714,7 @@ extern "C" void D2CONTROL_Pump(void) {
         int u = wsprintfA(g_shopList, "{\"npc\":%d,\"items\":[",
                           (int)D2Client::UI::npcmenu::gNpcMenuState.nCurrentInteractedNpcGUID);
         int n = 0;
-        D2UnitStrc* pNpc = D2Client::UNIT::CUnit::UNITS_FindClientSideUnit(
+        D2UnitStrc* pNpc = D2Client::UNIT::CUnit::UnitGetFromId(
             D2Client::UI::npcmenu::gNpcMenuState.nCurrentInteractedNpcGUID, UNIT_MONSTER);
         D2InventoryStrc* pInv = pNpc ? pNpc->pInventory : nullptr;
         if (pInv) {
@@ -2731,7 +2731,7 @@ extern "C" void D2CONTROL_Pump(void) {
     if (InterlockedExchange(&g_reqMyList, 0)) {
         int u = wsprintfA(g_myList, "{\"items\":[");
         int n = 0;
-        D2UnitStrc* pPl = D2Client::UNIT::Player::GetPlayerUnit_UI();
+        D2UnitStrc* pPl = D2Client::UNIT::Player::GetPlayerUnitUI();
         D2InventoryStrc* pInv = pPl ? pPl->pInventory : nullptr;
         if (pInv) {
             for (D2UnitStrc* pIt = D2Common::INVENTORY::Inventory::GetFirstItem(pInv);
@@ -2749,10 +2749,10 @@ extern "C" void D2CONTROL_Pump(void) {
     long nFree = g_reqFreeGuid;
     if (nFree) {
         if (g_freeStage == 0) {
-            D2Client::GAME::Msg::NET_D2GS_CLIENT_Send_INT(0x19, nFree);
+            D2Client::GAME::Msg::D2GSSendInt(0x19, nFree);
             g_freeStage = 1;
         } else if (++g_freeStage > 60) {
-            D2Client::GAME::Msg::NET_D2GS_CLIENT_Send_INT(0x17, nFree);
+            D2Client::GAME::Msg::D2GSSendInt(0x17, nFree);
             InterlockedExchange(&g_reqFreeGuid, 0);
             g_freeStage = 0;
         }

@@ -38,7 +38,7 @@ namespace D2Client { namespace SKILLS {
 
 // Client-side skill handler for Baal's Corpse Explosion (skill 0x11D). Finds all units within the explosion radius centred on pUnit using UnitFinds, then casts MISSILE_Baalcorpseexplodedelay at each corpse position. Randomises the missile start frame using the unit seed to stagger the visual burst. Returns TRUE always.
 // 1.14d mac: 0008c74c
-BOOL __fastcall Skills_CltDoFunc_BaalCorpseExplosion(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall CltDoFuncBaalCorpseExplosion(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     int32_t nPosY;
     D2UnitStrc* pCorpse;
     int nExplosionRadius;
@@ -126,10 +126,10 @@ BOOL __fastcall Skills_CltDoFunc_BaalCorpseExplosion(D2UnitStrc * pUnit, eD2Skil
 
 // Spawns a single directed missile as part of a multi-missile/spread skill effect. Advances the owner unit's RNG seed to pick one of 8 directional offsets (gnSkillBaseTableIndex/Offset), derives the spawn X/Y from the owner's static or dynamic path position, and selects a missile id from a 3-entry table at nParam1+0xEA/0xEC/0xEE (seed-randomized choice). Builds a zeroed D2SkillArgStrc, calls MakeMissile, then sets a seed-derived Z position (via D2GetSkillCalc + UnitGetModuloFromSeed) and the missile target X/Y to the owner's current position. No return value; nParam1 points to the skill/missile parameter record.
 // 1.14d mac: 0008a007
-static void __stdcall SKILLSCLT_CreateMultiMissileDirected(D2SkillsTxt * pSkillsTxt, eD2Skills eSkill, int32_t nSkillLevel, D2UnitStrc * pUnit) {
+static void __stdcall sCreateMultiMissileDirected(D2SkillsTxt * pSkillsTxt, eD2Skills eSkill, int32_t nSkillLevel, D2UnitStrc * pUnit) {
     // Static local variables (originally global data)
-    static int gnSkillBaseTableOffset[8] = { 0x7, 0x5, 0x0, -0x5, -0x7, -0x5, 0x0, 0x5 }; D2_STATIC_GUARD(gnSkillBaseTableOffset, "D2Client::SKILLS::SKILLSCLT_CreateMultiMissileDirected::gnSkillBaseTableOffset");
-    static int gnSkillBaseTableIndex[8] = { 0x0, 0x5, 0x7, 0x5, 0x0, -0x5, -0x7, -0x5 }; D2_STATIC_GUARD(gnSkillBaseTableIndex, "D2Client::SKILLS::SKILLSCLT_CreateMultiMissileDirected::gnSkillBaseTableIndex");
+    static int gnSkillBaseTableOffset[8] = { 0x7, 0x5, 0x0, -0x5, -0x7, -0x5, 0x0, 0x5 }; D2_STATIC_GUARD(gnSkillBaseTableOffset, "D2Client::SKILLS::sCreateMultiMissileDirected::gnSkillBaseTableOffset");
+    static int gnSkillBaseTableIndex[8] = { 0x0, 0x5, 0x7, 0x5, 0x0, -0x5, -0x7, -0x5 }; D2_STATIC_GUARD(gnSkillBaseTableIndex, "D2Client::SKILLS::sCreateMultiMissileDirected::gnSkillBaseTableIndex");
 
     uint32_t nIndex = D2_SeedRoll(&pUnit->sSeed) & 7;
     D2CoordStrc sUnitCoord;
@@ -169,7 +169,7 @@ static void __stdcall SKILLSCLT_CreateMultiMissileDirected(D2SkillsTxt * pSkills
     sSkillArg.nSkillLevel = nSkillLevel;
     sSkillArg.nUnitX = nOffsetY;
     sSkillArg.nUnitY = -nOffsetX;
-    D2UnitStrc* pMissile = UNIT::Missile::MakeMissile(&sSkillArg);
+    D2UnitStrc* pMissile = UNIT::Missile::CreateMissile(&sSkillArg);
     if (!pMissile) {
       return;
     }
@@ -180,9 +180,9 @@ static void __stdcall SKILLSCLT_CreateMultiMissileDirected(D2SkillsTxt * pSkills
     D2Common::Units::Missile::SetTargetY(pMissile, D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit));
 }
 
-// Client-side do-function for multi-missile directed skills (e.g. Strafe, multi-shot variants). Validates skill id and txt row, checks room/town status, manages the progressive missile sound (plays if out of town, stops if in town). If not in town, evaluates cltcalc[0] for the repeat count and calls SKILLSCLT_CreateMultiMissileDirected three times per iteration for nSkillLvl calc rounds. Returns 0 if in town or skill invalid, 1 on success.
+// Client-side do-function for multi-missile directed skills (e.g. Strafe, multi-shot variants). Validates skill id and txt row, checks room/town status, manages the progressive missile sound (plays if out of town, stops if in town). If not in town, evaluates cltcalc[0] for the repeat count and calls sCreateMultiMissileDirected three times per iteration for nSkillLvl calc rounds. Returns 0 if in town or skill invalid, 1 on success.
 // 1.14d mac: 00089ea7
-BOOL __fastcall Skills_CltDoFunc_MultiMissileDirected(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall CltDoFuncMultiMissileDirected(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     BOOL bInTown;
     int32_t nCount;
     D2SkillsTxt* pSkillTxt;
@@ -200,14 +200,14 @@ BOOL __fastcall Skills_CltDoFunc_MultiMissileDirected(D2UnitStrc * pUnit, eD2Ski
     }
     if (pSkillTxt->prgsound > 0) {
       int32_t nMissileSound;
-      nMissileSound = UNIT::UnitSnd::UNITSND_GetMissileSound(pUnit, (int)pSkillTxt->prgsound);
+      nMissileSound = UNIT::UnitSnd::GetMissileSound(pUnit, (int)pSkillTxt->prgsound);
       if (bInTown) {
         if (nMissileSound) {
-          Sound::SOUND_StopUnitSoundByIndex(nMissileSound, pUnit, 1);
+          Sound::StopUnitSoundByIndex(nMissileSound, pUnit, 1);
         }
       } else {
         if (!nMissileSound) {
-          Sound::SOUND_PlaySound((int)pSkillTxt->prgsound, pUnit, 0, 0, 0);
+          Sound::SoundPlaySound((int)pSkillTxt->prgsound, pUnit, 0, 0, 0);
         }
 
         goto spawn_missile_rounds;
@@ -220,9 +220,9 @@ BOOL __fastcall Skills_CltDoFunc_MultiMissileDirected(D2UnitStrc * pUnit, eD2Ski
     spawn_missile_rounds:
     nCount = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->cltcalc[0], eSkill, nSkillLvl);
     for (int32_t i = 0; i < nCount; i++) {
-      SKILLSCLT_CreateMultiMissileDirected(pSkillTxt, eSkill, nSkillLvl, pUnit);
-      SKILLSCLT_CreateMultiMissileDirected(pSkillTxt, eSkill, nSkillLvl, pUnit);
-      SKILLSCLT_CreateMultiMissileDirected(pSkillTxt, eSkill, nSkillLvl, pUnit);
+      sCreateMultiMissileDirected(pSkillTxt, eSkill, nSkillLvl, pUnit);
+      sCreateMultiMissileDirected(pSkillTxt, eSkill, nSkillLvl, pUnit);
+      sCreateMultiMissileDirected(pSkillTxt, eSkill, nSkillLvl, pUnit);
     }
 
     return 1;
@@ -230,7 +230,7 @@ BOOL __fastcall Skills_CltDoFunc_MultiMissileDirected(D2UnitStrc * pUnit, eD2Ski
 
 // Client-side skill do-function that spawns two missiles (cltmissilea / cltmissileb) with 3D positional offsets derived from aurarangecalc and the first three cltcalc[] entries. After creation, repositions each missile via SetPosVectorShifted and SetOffsetVector to produce the characteristic paired-projectile-with-Z-axis-spread effect. Returns 1 on success, 0 if skill data or coordinates are invalid.
 // 1.14d mac: 0008a265
-BOOL __fastcall Skills_CltDoFunc_DualMissileWithZ(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall CltDoFuncDualMissileWithZ(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2UnitStrc* pMissile;
     D2SkillArgStrc sSkillArg;
     int nCoordY;
@@ -278,7 +278,7 @@ BOOL __fastcall Skills_CltDoFunc_DualMissileWithZ(D2UnitStrc * pUnit, eD2Skills 
     int nCalcC = nCalcB;
     if (pSkillTxt->cltmissile[1] >= 0) {
       sSkillArg.nMissileTxtNo = (eMissilesId)pSkillTxt->cltmissile[1];
-      pMissile = UNIT::Missile::MakeMissile(&sSkillArg);
+      pMissile = UNIT::Missile::CreateMissile(&sSkillArg);
       nCalcC = nCalcB;
       if (pMissile) {
         Engine::Particle::SetPosVectorShifted(pMissile, nCalcA2, 0, nOffsetX);
@@ -288,7 +288,7 @@ BOOL __fastcall Skills_CltDoFunc_DualMissileWithZ(D2UnitStrc * pUnit, eD2Skills 
     }
     if (pSkillTxt->cltmissile[2] >= 0) {
       sSkillArg.nMissileTxtNo = (eMissilesId)pSkillTxt->cltmissile[2];
-      pMissile = UNIT::Missile::MakeMissile(&sSkillArg);
+      pMissile = UNIT::Missile::CreateMissile(&sSkillArg);
       if (pMissile) {
         Engine::Particle::SetPosVectorShifted(pMissile, nCalcA2, 0, nOffsetX);
         Engine::Particle::SetOffsetVector(pMissile, -nAuraRange2, 0, -nCalcC, 1);
@@ -300,7 +300,7 @@ BOOL __fastcall Skills_CltDoFunc_DualMissileWithZ(D2UnitStrc * pUnit, eD2Skills 
 
 // Client skill do-function: resolves the cast target coordinates then fires two missiles defined by SkillsTxt cltmissilea and cltmissileb at those coordinates. For the second missile, if it spawns successfully, seeds its targetX with the caster's nInitSeed (used for synchronized randomness). Returns TRUE on success, FALSE if coords or skill entry are invalid.
 // 1.14d mac: 0008a4cc
-BOOL __fastcall Skills_CltDoFunc_DualMissileAtCoords(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall CltDoFuncDualMissileAtCoords(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillArgStrc sSkillArg;
     int nCoordY;
     int nCoordX;
@@ -324,7 +324,7 @@ BOOL __fastcall Skills_CltDoFunc_DualMissileAtCoords(D2UnitStrc * pUnit, eD2Skil
     if (pSkillTxt->cltmissile[1] >= 0) {
       if ((int)(eMissilesId)pSkillTxt->cltmissile[1] < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
         sSkillArg.nMissileTxtNo = (eMissilesId)pSkillTxt->cltmissile[1];
-        UNIT::Missile::MakeMissile(&sSkillArg);
+        UNIT::Missile::CreateMissile(&sSkillArg);
       }
     }
     if (pSkillTxt->cltmissile[2] < 0) {
@@ -335,7 +335,7 @@ BOOL __fastcall Skills_CltDoFunc_DualMissileAtCoords(D2UnitStrc * pUnit, eD2Skil
     }
 
     sSkillArg.nMissileTxtNo = (eMissilesId)pSkillTxt->cltmissile[2];
-    D2UnitStrc* pUnit_00 = UNIT::Missile::MakeMissile(&sSkillArg);
+    D2UnitStrc* pUnit_00 = UNIT::Missile::CreateMissile(&sSkillArg);
     if (pUnit_00) {
       D2Common::Units::Missile::SetTargetX(pUnit_00, pUnit->nInitSeed);
     }
@@ -344,7 +344,7 @@ BOOL __fastcall Skills_CltDoFunc_DualMissileAtCoords(D2UnitStrc * pUnit, eD2Skil
 }
 
 // 1.14d mac: 000865e3
-BOOL __fastcall Skills_CltStFunc_CheckTargetIsMonsterOrPlayer(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall CltStFuncCheckTargetIsMonsterOrPlayer(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2UnitStrc* pTargetUnit = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
     if (!pTargetUnit) {
       return 0;
@@ -358,7 +358,7 @@ BOOL __fastcall Skills_CltStFunc_CheckTargetIsMonsterOrPlayer(D2UnitStrc * pUnit
 
 // Client-side helper that spawns up to nCount² missiles of type pMissileId in a circular area of radius nCount around (nCenterX, nCenterY). Uses a seeded PRNG to pick random offsets within the diameter; skips positions outside the circle or without a valid nearby room. Used by client skill effects to display visual missile bursts.
 // 1.14d mac: 00086609
-void __fastcall SKILLSCLT_CreateMissileWithGfx(D2UnitStrc * pUnit, uint32_t nSeed, eMissilesId pMissileId, int32_t nCenterX, int32_t nCenterY, int32_t nCount, eD2Skills eSkill, int32_t nSkillLevel) {
+void __fastcall CreateMissileWithGfx(D2UnitStrc * pUnit, uint32_t nSeed, eMissilesId pMissileId, int32_t nCenterX, int32_t nCenterY, int32_t nCount, eD2Skills eSkill, int32_t nSkillLevel) {
     D2SkillArgStrc sSkillArg;
     D2SeedStrc sSeed;
     D2Common::Seed::InitSeedParam666(&sSeed, nSeed);
@@ -378,15 +378,15 @@ void __fastcall SKILLSCLT_CreateMissileWithGfx(D2UnitStrc * pUnit, uint32_t nSee
         sSkillArg.nX = nCenterX + nDeltaX;
         sSkillArg.nY = nDeltaY + nCenterY;
         if (D2Common::Collision::DungeonFindRoomGame(pRoom, sSkillArg.nX, sSkillArg.nY)) {
-          UNIT::Missile::MakeMissile(&sSkillArg);
+          UNIT::Missile::CreateMissile(&sSkillArg);
         }
       }
     }
 }
 
-// Client aura do-function: fires one missile toward the current target (or cursor if no target) with graphics and range determined by the aura's current level via SKILLSASS_GetCltMissileByAuraLevel and SKILLSASS_GetPrgCalcByAuraLevel. Falls back to aurarangecalc from SkillsTxt if prgcalc returns less than 1. Returns FALSE if the skill entry is invalid or missile ID is -1.
+// Client aura do-function: fires one missile toward the current target (or cursor if no target) with graphics and range determined by the aura's current level via GetCltMissileByAuraLevel and GetPrgCalcByAuraLevel. Falls back to aurarangecalc from SkillsTxt if prgcalc returns less than 1. Returns FALSE if the skill entry is invalid or missile ID is -1.
 // 1.14d mac: 0008684d
-BOOL __fastcall Skills_CltDoFunc_AuraLevel_MissileAtTarget(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall CltDoFuncAuraLevelMissileAtTarget(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     uint32_t nPosX;
     int32_t nPosY;
     D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
@@ -394,12 +394,12 @@ BOOL __fastcall Skills_CltDoFunc_AuraLevel_MissileAtTarget(D2UnitStrc * pUnit, e
       return 0;
     }
 
-    eMissilesId eMissileId = SkillsAss::SKILLSASS_GetCltMissileByAuraLevel(pUnit, eSkill);
+    eMissilesId eMissileId = SkillsAss::GetCltMissileByAuraLevel(pUnit, eSkill);
     if ((int)eMissileId < 0) {
       return 0;
     }
 
-    uint32_t nPrgCalc = SkillsAss::SKILLSASS_GetPrgCalcByAuraLevel(pUnit, eSkill, nSkillLvl);
+    uint32_t nPrgCalc = SkillsAss::GetPrgCalcByAuraLevel(pUnit, eSkill, nSkillLvl);
     if ((int)nPrgCalc <= 0) {
       nPrgCalc = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->aurarangecalc, eSkill, nSkillLvl);
     }
@@ -416,12 +416,12 @@ BOOL __fastcall Skills_CltDoFunc_AuraLevel_MissileAtTarget(D2UnitStrc * pUnit, e
       }
     }
 
-    SKILLSCLT_CreateMissileWithGfx(pUnit, nPosX, eMissileId, nPosX, nPosY, nPrgCalc, eSkill, nSkillLvl);
+    CreateMissileWithGfx(pUnit, nPosX, eMissileId, nPosX, nPosY, nPrgCalc, eSkill, nSkillLvl);
     return 1;
 }
 
 // 1.14d mac: 00087724
-void __fastcall SKILLSCLT_SetMissilePathAndCalc(D2UnitStrc * pUnit, intptr_t nInitSeed) {
+void __fastcall SetMissilePathAndCalc(D2UnitStrc * pUnit, intptr_t nInitSeed) {
     if (!pUnit) {
       return;
     }
@@ -440,8 +440,8 @@ void __fastcall SKILLSCLT_SetMissilePathAndCalc(D2UnitStrc * pUnit, intptr_t nIn
     D2Common::PATH::DynamicPath::CalcPath(pDynamicPath, pUnit, 0);
 }
 
-// Client-side missile spread fan: spawns nCount-indexed missiles for skill eSkill arranged via gnMissileSpreadTableX_Alt/Y_Alt offsets (stepped by nSkillLevel). Builds a zeroed D2SkillArgStrc (owner=pTargetUnit, target X/Y, missile txt id, flags=3, callback SKILLSCLT_SetMissilePathAndCalc), advances a 64-bit LCG seed per missile, calls MakeMissile then SetTargetX with GetSkilParam1+1. Display/prediction only; no server damage.
-static void __stdcall SKILLSCLT_CltCreateMissileAtTarget(uint32_t dwSeed, uint32_t pUnit, D2UnitStrc * pTargetUnit, eMissilesId pMissileId, int32_t nX, int32_t nY, eD2Skills eSkill, int32_t nSkillLevel, int32_t nCount) {
+// Client-side missile spread fan: spawns nCount-indexed missiles for skill eSkill arranged via gnMissileSpreadTableX_Alt/Y_Alt offsets (stepped by nSkillLevel). Builds a zeroed D2SkillArgStrc (owner=pTargetUnit, target X/Y, missile txt id, flags=3, callback SetMissilePathAndCalc), advances a 64-bit LCG seed per missile, calls MakeMissile then SetTargetX with GetSkilParam1+1. Display/prediction only; no server damage.
+static void __stdcall sCltCreateMissileAtTarget(uint32_t dwSeed, uint32_t pUnit, D2UnitStrc * pTargetUnit, eMissilesId pMissileId, int32_t nX, int32_t nY, eD2Skills eSkill, int32_t nSkillLevel, int32_t nCount) {
     // Static local variables (originally global data)
     static int gnMissileSpreadTableX_Alt[64] = {
     0x1e,
@@ -508,7 +508,7 @@ static void __stdcall SKILLSCLT_CltCreateMissileAtTarget(uint32_t dwSeed, uint32
     0x1c,
     0x1d,
     0x1d
-}; D2_STATIC_GUARD(gnMissileSpreadTableX_Alt, "D2Client::SKILLS::SKILLSCLT_CltCreateMissileAtTarget::gnMissileSpreadTableX_Alt");
+}; D2_STATIC_GUARD(gnMissileSpreadTableX_Alt, "D2Client::SKILLS::sCltCreateMissileAtTarget::gnMissileSpreadTableX_Alt");
     static int gnMissileSpreadTableY_Alt[64] = {
     0x0,
     0x2,
@@ -574,7 +574,7 @@ static void __stdcall SKILLSCLT_CltCreateMissileAtTarget(uint32_t dwSeed, uint32
     -0x8,
     -0x5,
     -0x2
-}; D2_STATIC_GUARD(gnMissileSpreadTableY_Alt, "D2Client::SKILLS::SKILLSCLT_CltCreateMissileAtTarget::gnMissileSpreadTableY_Alt");
+}; D2_STATIC_GUARD(gnMissileSpreadTableY_Alt, "D2Client::SKILLS::sCltCreateMissileAtTarget::gnMissileSpreadTableY_Alt");
 
     int32_t nSkillParam1;
     D2SkillArgStrc sSkillArg;
@@ -588,7 +588,7 @@ static void __stdcall SKILLSCLT_CltCreateMissileAtTarget(uint32_t dwSeed, uint32
     sSkillArg.nFlags = 3;
     sSkillArg.eSkillNo = nCount;
     sSkillArg.nSkillLevel = eSkill;
-    sSkillArg.fpFunction = SKILLSCLT_SetMissilePathAndCalc;
+    sSkillArg.fpFunction = SetMissilePathAndCalc;
     int nSpreadStep = nSkillLevel * 4;
     int nSpreadTableOffset = 0;
     do {
@@ -597,7 +597,7 @@ static void __stdcall SKILLSCLT_CltCreateMissileAtTarget(uint32_t dwSeed, uint32
       sSkillArg.nUnitY = *(int*)((char*)gnMissileSpreadTableY_Alt + nSpreadTableOffset);
       D2_SeedRoll(&ullSeedPair);
       sSkillArg.nFunctionParam = ullSeedPair.nSeedLow;
-      pMissileUnit = UNIT::Missile::MakeMissile(&sSkillArg);
+      pMissileUnit = UNIT::Missile::CreateMissile(&sSkillArg);
       nSkillParam1 = D2Common::Skills::GetSkilParam1(nCount);
       nSkillParam1 += 1;
       D2Common::Units::Missile::SetTargetX(pMissileUnit, nSkillParam1);
@@ -637,12 +637,12 @@ static __forceinline int SKILLSCLT_GetUnitYInline(D2UnitStrc* pUnit) {
 
 // Builds a serpentine (weaving) pre-computed path for a missile unit, used by skills like Guided Arrow. Caps the path at 0x4D frames, sets path type 10, then for each frame advances the direction by a randomly-seeded amplitude and sign (flipping every gapSkillDamageDescFuncTable[0x89] frames), samples gnSkillSynergiesTableIndex/Offset for X/Y deltas, and writes each resulting (nX, nY) into the missile's path-point array via GetPathPoint.
 // 1.14d mac: 000874e7
-void __fastcall SKILLSCLT_SetMissilePathExtended(D2UnitStrc * pUnit, intptr_t nInitSeed) {
+void __fastcall SetMissilePathExtended(D2UnitStrc * pUnit, intptr_t nInitSeed) {
     // Static local variables (originally global data)
-    static int gnSkillSynergiesTableOffset[8] = { 0x0, 0x2, 0x2, 0x2, 0x0, -0x2, -0x2, -0x2 }; D2_STATIC_GUARD(gnSkillSynergiesTableOffset, "D2Client::SKILLS::SKILLSCLT_SetMissilePathExtended::gnSkillSynergiesTableOffset");
-    static int gnSkillSynergiesTableIndex[8] = { 0x2, 0x2, 0x0, -0x2, -0x2, -0x2, 0x0, 0x2 }; D2_STATIC_GUARD(gnSkillSynergiesTableIndex, "D2Client::SKILLS::SKILLSCLT_SetMissilePathExtended::gnSkillSynergiesTableIndex");
-    static int32_t gnSkillDescLayoutPos_0072d98c = 0xf; D2_STATIC_GUARD(gnSkillDescLayoutPos_0072d98c, "D2Client::SKILLS::SKILLSCLT_SetMissilePathExtended::gnSkillDescLayoutPos_0072d98c");
-    static int32_t gnSkillDescLayoutPos_0072d990 = 0x2; D2_STATIC_GUARD(gnSkillDescLayoutPos_0072d990, "D2Client::SKILLS::SKILLSCLT_SetMissilePathExtended::gnSkillDescLayoutPos_0072d990");
+    static int gnSkillSynergiesTableOffset[8] = { 0x0, 0x2, 0x2, 0x2, 0x0, -0x2, -0x2, -0x2 }; D2_STATIC_GUARD(gnSkillSynergiesTableOffset, "D2Client::SKILLS::SetMissilePathExtended::gnSkillSynergiesTableOffset");
+    static int gnSkillSynergiesTableIndex[8] = { 0x2, 0x2, 0x0, -0x2, -0x2, -0x2, 0x0, 0x2 }; D2_STATIC_GUARD(gnSkillSynergiesTableIndex, "D2Client::SKILLS::SetMissilePathExtended::gnSkillSynergiesTableIndex");
+    static int32_t gnSkillDescLayoutPos_0072d98c = 0xf; D2_STATIC_GUARD(gnSkillDescLayoutPos_0072d98c, "D2Client::SKILLS::SetMissilePathExtended::gnSkillDescLayoutPos_0072d98c");
+    static int32_t gnSkillDescLayoutPos_0072d990 = 0x2; D2_STATIC_GUARD(gnSkillDescLayoutPos_0072d990, "D2Client::SKILLS::SetMissilePathExtended::gnSkillDescLayoutPos_0072d990");
 
     int nSerpentineSign;
     int nPathFrameIdx;
@@ -708,8 +708,8 @@ void __fastcall SKILLSCLT_SetMissilePathExtended(D2UnitStrc * pUnit, intptr_t nI
     D2Common::PATH::DynamicPath::SetPathPointsSize(pDynamicPath, nTotalFrames);
 }
 
-// Variant of SKILLSCLT_CltCreateMissileAtTarget using the alternate spread tables gnMissileSpreadTableX_Alt2/Y_Alt2 and the SKILLSCLT_SetMissilePathExtended path callback. Client-side missile-fan spawner: iterates nCount missiles offset by spread tables (stepped by nSkillLevel), builds a D2SkillArgStrc, advances a per-missile LCG seed, calls MakeMissile + SetTargetX(GetSkilParam1+1). Prediction/display only.
-static void __stdcall SKILLS_CltCreateMissileSpreadAtTarget_ExtendedPath(uint32_t dwSeed, int32_t nInitSeed, D2UnitStrc * pTargetUnit, eMissilesId pMissileId, int32_t nX, int32_t nY, eD2Skills eSkill, int32_t nSkillLevel, int32_t nCount) {
+// Variant of sCltCreateMissileAtTarget using the alternate spread tables gnMissileSpreadTableX_Alt2/Y_Alt2 and the SetMissilePathExtended path callback. Client-side missile-fan spawner: iterates nCount missiles offset by spread tables (stepped by nSkillLevel), builds a D2SkillArgStrc, advances a per-missile LCG seed, calls MakeMissile + SetTargetX(GetSkilParam1+1). Prediction/display only.
+static void __stdcall sCltCreateMissileSpreadAtTargetExtendedPath(uint32_t dwSeed, int32_t nInitSeed, D2UnitStrc * pTargetUnit, eMissilesId pMissileId, int32_t nX, int32_t nY, eD2Skills eSkill, int32_t nSkillLevel, int32_t nCount) {
     // Static local variables (originally global data)
     static int gnMissileSpreadTableX_Alt2[64] = {
     0x1e,
@@ -776,7 +776,7 @@ static void __stdcall SKILLS_CltCreateMissileSpreadAtTarget_ExtendedPath(uint32_
     0x1c,
     0x1d,
     0x1d
-}; D2_STATIC_GUARD(gnMissileSpreadTableX_Alt2, "D2Client::SKILLS::SKILLS_CltCreateMissileSpreadAtTarget_ExtendedPath::gnMissileSpreadTableX_Alt2");
+}; D2_STATIC_GUARD(gnMissileSpreadTableX_Alt2, "D2Client::SKILLS::sCltCreateMissileSpreadAtTargetExtendedPath::gnMissileSpreadTableX_Alt2");
     static int gnMissileSpreadTableY_Alt2[64] = {
     0x0,
     0x2,
@@ -842,7 +842,7 @@ static void __stdcall SKILLS_CltCreateMissileSpreadAtTarget_ExtendedPath(uint32_
     -0x8,
     -0x5,
     -0x2
-}; D2_STATIC_GUARD(gnMissileSpreadTableY_Alt2, "D2Client::SKILLS::SKILLS_CltCreateMissileSpreadAtTarget_ExtendedPath::gnMissileSpreadTableY_Alt2");
+}; D2_STATIC_GUARD(gnMissileSpreadTableY_Alt2, "D2Client::SKILLS::sCltCreateMissileSpreadAtTargetExtendedPath::gnMissileSpreadTableY_Alt2");
 
     int32_t nSkillParam1;
     D2SkillArgStrc sSkillArg;
@@ -856,7 +856,7 @@ static void __stdcall SKILLS_CltCreateMissileSpreadAtTarget_ExtendedPath(uint32_
     sSkillArg.nFlags = 3;
     sSkillArg.eSkillNo = nCount;
     sSkillArg.nSkillLevel = eSkill;
-    sSkillArg.fpFunction = SKILLSCLT_SetMissilePathExtended;
+    sSkillArg.fpFunction = SetMissilePathExtended;
     int nStride = nSkillLevel * 4;
     int nSpreadTableOffset = 0;
     do {
@@ -865,7 +865,7 @@ static void __stdcall SKILLS_CltCreateMissileSpreadAtTarget_ExtendedPath(uint32_
       sSkillArg.nUnitY = *(int*)((char*)gnMissileSpreadTableY_Alt2 + nSpreadTableOffset);
       D2_SeedRoll(&ullSeedPair);
       sSkillArg.nFunctionParam = ullSeedPair.nSeedLow;
-      pMissileUnit = UNIT::Missile::MakeMissile(&sSkillArg);
+      pMissileUnit = UNIT::Missile::CreateMissile(&sSkillArg);
       nSkillParam1 = D2Common::Skills::GetSkilParam1(nCount);
       nSkillParam1 += 1;
       D2Common::Units::Missile::SetTargetX(pMissileUnit, nSkillParam1);
@@ -874,13 +874,13 @@ static void __stdcall SKILLS_CltCreateMissileSpreadAtTarget_ExtendedPath(uint32_
 }
 
 // 1.14d mac: 000869be
-BOOL __fastcall Skills_CltDoFunc_AuraLevel_MissilesOnTargetVelocity(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall CltDoFuncAuraLevelMissilesOnTargetVelocity(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxt) {
       return 0;
     }
 
-    eMissilesId eMissileId = SkillsAss::SKILLSASS_GetCltMissileByAuraLevel(pUnit, eSkill);
+    eMissilesId eMissileId = SkillsAss::GetCltMissileByAuraLevel(pUnit, eSkill);
     if ((int)eMissileId < 0) {
       return 0;
     }
@@ -891,18 +891,18 @@ BOOL __fastcall Skills_CltDoFunc_AuraLevel_MissilesOnTargetVelocity(D2UnitStrc *
     }
 
     int32_t nVelocity = D2Common::DATATBLS::MissileTbls::CalcVelocity(eMissileId, nSkillLvl);
-    Skills::SKILL_SpawnMissilesAtTarget(pUnit, pTargetUnit, eMissileId, ~MISSILE_Arrow, eSkill, nSkillLvl, nVelocity);
+    Skills::SpawnMissilesAtTarget(pUnit, pTargetUnit, eMissileId, ~MISSILE_Arrow, eSkill, nSkillLvl, nVelocity);
     return 1;
 }
 
 // 1.14d mac: 00086a6b
-BOOL __fastcall Skills_CltDoFunc_AuraLevel_CltCreateMissileAtTarget(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall CltDoFuncAuraLevelCltCreateMissileAtTarget(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
       return 0;
     }
 
-    uint32_t nMissileId = SkillsAss::SKILLSASS_GetCltMissileByAuraLevel(pUnit, eSkill);
+    uint32_t nMissileId = SkillsAss::GetCltMissileByAuraLevel(pUnit, eSkill);
     if ((int)nMissileId < 0) {
       return 0;
     }
@@ -912,7 +912,7 @@ BOOL __fastcall Skills_CltDoFunc_AuraLevel_CltCreateMissileAtTarget(D2UnitStrc *
       return 0;
     }
 
-    uint32_t nPrgCalc = SkillsAss::SKILLSASS_GetPrgCalcByAuraLevel(pUnit, eSkill, nSkillLvl);
+    uint32_t nPrgCalc = SkillsAss::GetPrgCalcByAuraLevel(pUnit, eSkill, nSkillLvl);
     if ((int)nPrgCalc <= 0) {
       nPrgCalc = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->aurarangecalc, eSkill, nSkillLvl);
     }
@@ -920,18 +920,18 @@ BOOL __fastcall Skills_CltDoFunc_AuraLevel_CltCreateMissileAtTarget(D2UnitStrc *
     uint32_t pOwnerUnit = pUnit->nInitSeed;
     int32_t nTargetX = D2Common::Units::GetXPosFromDynamicPathUnit(pTargetUnit);
     int32_t nTargetY = D2Common::Units::GetYPosFromDynamicPathUnit(pTargetUnit);
-    SKILLSCLT_CltCreateMissileAtTarget(nMissileId, pOwnerUnit, pUnit, nMissileId, nTargetX, nTargetY, nSkillLvl, nPrgCalc, eSkill);
+    sCltCreateMissileAtTarget(nMissileId, pOwnerUnit, pUnit, nMissileId, nTargetX, nTargetY, nSkillLvl, nPrgCalc, eSkill);
     return 1;
 }
 
 // 1.14d mac: 00086ce7
-BOOL __fastcall SKILLS_CltDoFunc_AuraLevelMissileAtTarget_ExtendedPath(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall CltDoFuncAuraLevelMissileAtTargetExtendedPath(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
       return 0;
     }
 
-    uint32_t nMissileId = SkillsAss::SKILLSASS_GetCltMissileByAuraLevel(pUnit, eSkill);
+    uint32_t nMissileId = SkillsAss::GetCltMissileByAuraLevel(pUnit, eSkill);
     if ((int)nMissileId < 0) {
       return 0;
     }
@@ -941,7 +941,7 @@ BOOL __fastcall SKILLS_CltDoFunc_AuraLevelMissileAtTarget_ExtendedPath(D2UnitStr
       return 0;
     }
 
-    uint32_t nPrgCalc = SkillsAss::SKILLSASS_GetPrgCalcByAuraLevel(pUnit, eSkill, nSkillLvl);
+    uint32_t nPrgCalc = SkillsAss::GetPrgCalcByAuraLevel(pUnit, eSkill, nSkillLvl);
     if ((int)nPrgCalc <= 0) {
       nPrgCalc = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->aurarangecalc, eSkill, nSkillLvl);
     }
@@ -949,13 +949,13 @@ BOOL __fastcall SKILLS_CltDoFunc_AuraLevelMissileAtTarget_ExtendedPath(D2UnitStr
     int32_t nInitSeed = pUnit->nInitSeed;
     int32_t nTargetX = D2Common::Units::GetXPosFromDynamicPathUnit(pTargetUnit);
     int32_t nTargetY = D2Common::Units::GetYPosFromDynamicPathUnit(pTargetUnit);
-    SKILLS_CltCreateMissileSpreadAtTarget_ExtendedPath(nMissileId, nInitSeed, pUnit, nMissileId, nTargetX, nTargetY, nSkillLvl, nPrgCalc, eSkill);
+    sCltCreateMissileSpreadAtTargetExtendedPath(nMissileId, nInitSeed, pUnit, nMissileId, nTargetX, nTargetY, nSkillLvl, nPrgCalc, eSkill);
     return 1;
 }
 
 // Client aura do-function: applies a visual overlay and plays a sound on the confirmed target unit. When SkillsTxt has the aura flag (bit 2) and a valid aurastate, reads the aura stat value to select a tier-1/2/3 overlay and sound from prgoverlay/prgsound. Requires a live target; returns FALSE if none. Used by auras like Conviction, Fanaticism when hitting enemies.
 // 1.14d mac: 00086f63
-BOOL __fastcall Skills_CltDoFunc_AuraState_OverlayOnTarget(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall CltDoFuncAuraStateOverlayOnTarget(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     int nAuraStat;
     eOverlayId eOverlay;
     eD2Sounds nSoundId;
@@ -989,14 +989,14 @@ BOOL __fastcall Skills_CltDoFunc_AuraState_OverlayOnTarget(D2UnitStrc * pUnit, e
     eOverlay = (eOverlayId)pSkillTxt->prgoverlay;
     nSoundId = (eD2Sounds)pSkillTxt->prgsound;
     apply_overlay_and_sound:
-    Engine::Gfx::GFX_AddOverlayToUnit(pTargetUnit, eOverlay, 2, 0, 0, 0, 0, 0);
-    Sound::SOUND_PlaySound(nSoundId, pUnit, 0, 0, 0);
+    Engine::Gfx::AddOverlayToUnit(pTargetUnit, eOverlay, 2, 0, 0, 0, 0, 0);
+    Sound::SoundPlaySound(nSoundId, pUnit, 0, 0, 0);
     return 1;
 }
 
 // Client aura do-function: same overlay/sound selection logic as AuraState_OverlayOnTarget but applies the effect to the caster (pUnit) rather than the confirmed target. Reads SkillsTxt aura flag, aurastate, and aurastat tier to pick among three prgoverlay/prgsound levels. Returns FALSE if the skill entry is invalid.
 // 1.14d mac: 000870e9
-BOOL __fastcall Skills_CltDoFunc_AuraState_OverlayOnCaster(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall CltDoFuncAuraStateOverlayOnCaster(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     int nAuraStat;
     eOverlayId eOverlay;
     eD2Sounds nSoundId;
@@ -1024,13 +1024,13 @@ BOOL __fastcall Skills_CltDoFunc_AuraState_OverlayOnCaster(D2UnitStrc * pUnit, e
     eOverlay = (eOverlayId)pSkillTxt->prgoverlay;
     nSoundId = (eD2Sounds)pSkillTxt->prgsound;
     play_overlay_and_sound:
-    Engine::Gfx::GFX_AddOverlayToUnit(pUnit, eOverlay, 2, 0, 0, 0, 0, 0);
-    Sound::SOUND_PlaySound(nSoundId, pUnit, 0, 0, 0);
+    Engine::Gfx::AddOverlayToUnit(pUnit, eOverlay, 2, 0, 0, 0, 0, 0);
+    Sound::SoundPlaySound(nSoundId, pUnit, 0, 0, 0);
     return 1;
 }
 
 // Spawns nCount missiles from a seeded RNG (nSeed, multiplier 0x6ac690c5) at randomly scattered offsets (±20 subtiles in X and Y) around the cast coordinates (nX, nY). Each missile is fired via MakeMissile with the RNG-derived direction offsets stored in nUnitX/nUnitY; on success, stores the seed value in targetX and the packed direction word in targetY for server synchronization. Used by skills like Frozen Orb projectile burst.
-static void __stdcall SKILLSCLT_CreateProjectileMissile(uint32_t dwUnused, uint32_t nSeed, D2UnitStrc * pUnit, int32_t nX, int32_t nY, eD2Skills eSkill, int32_t nSkillLevel, eMissilesId pMissileId, int32_t nCount) {
+static void __stdcall sCreateProjectileMissile(uint32_t dwUnused, uint32_t nSeed, D2UnitStrc * pUnit, int32_t nX, int32_t nY, eD2Skills eSkill, int32_t nSkillLevel, eMissilesId pMissileId, int32_t nCount) {
     uint32_t nSeedLowVal;
     D2SkillArgStrc sSkillArg;
     D2SeedStrc sSeed;
@@ -1060,7 +1060,7 @@ static void __stdcall SKILLSCLT_CreateProjectileMissile(uint32_t dwUnused, uint3
         sSkillArg.nUnitX = 0x14;
       }
 
-      pMissileUnit = UNIT::Missile::MakeMissile(&sSkillArg);
+      pMissileUnit = UNIT::Missile::CreateMissile(&sSkillArg);
       if (pMissileUnit) {
         nSeedLowVal = D2Common::Seed::GetSeedSeedLow2(&sSeed);
         D2Common::Units::Missile::SetTargetX(pMissileUnit, nSeedLowVal);
@@ -1072,7 +1072,7 @@ static void __stdcall SKILLSCLT_CreateProjectileMissile(uint32_t dwUnused, uint3
 }
 
 // 1.14d mac: 00087244
-BOOL __fastcall Skills_CltDoFunc_AuraLevel_CastAttackAtCoords(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall CltDoFuncAuraLevelCastAttackAtCoords(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     int32_t nPosX;
     int32_t nPosY;
     D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
@@ -1080,7 +1080,7 @@ BOOL __fastcall Skills_CltDoFunc_AuraLevel_CastAttackAtCoords(D2UnitStrc * pUnit
       return 0;
     }
 
-    eMissilesId eMissileId = SkillsAss::SKILLSASS_GetCltMissileByAuraLevel(pUnit, eSkill);
+    eMissilesId eMissileId = SkillsAss::GetCltMissileByAuraLevel(pUnit, eSkill);
     if ((int)eMissileId < 0) {
       return 0;
     }
@@ -1095,7 +1095,7 @@ BOOL __fastcall Skills_CltDoFunc_AuraLevel_CastAttackAtCoords(D2UnitStrc * pUnit
 }
 
 // 1.14d mac: 000872d7
-BOOL __fastcall Skills_CltDoFunc_AuraLevel_ProjectileMissile(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall CltDoFuncAuraLevelProjectileMissile(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     uint32_t nTargetX;
     int32_t nTargetY;
     D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
@@ -1103,7 +1103,7 @@ BOOL __fastcall Skills_CltDoFunc_AuraLevel_ProjectileMissile(D2UnitStrc * pUnit,
       return 0;
     }
 
-    uint32_t nAuraMissile = SkillsAss::SKILLSASS_GetCltMissileByAuraLevel(pUnit, eSkill);
+    uint32_t nAuraMissile = SkillsAss::GetCltMissileByAuraLevel(pUnit, eSkill);
     if ((int)nAuraMissile < 0) {
       return 0;
     }
@@ -1113,21 +1113,21 @@ BOOL __fastcall Skills_CltDoFunc_AuraLevel_ProjectileMissile(D2UnitStrc * pUnit,
       return 0;
     }
 
-    uint32_t nPrgCalc = SkillsAss::SKILLSASS_GetPrgCalcByAuraLevel(pUnit, eSkill, nSkillLvl);
+    uint32_t nPrgCalc = SkillsAss::GetPrgCalcByAuraLevel(pUnit, eSkill, nSkillLvl);
     if (!nPrgCalc) {
       return 0;
     }
 
-    SKILLSCLT_CreateProjectileMissile(nAuraMissile, nTargetX, pUnit, nTargetX, nTargetY, eSkill, nSkillLvl, nAuraMissile, nPrgCalc);
+    sCreateProjectileMissile(nAuraMissile, nTargetX, pUnit, nTargetX, nTargetY, eSkill, nSkillLvl, nAuraMissile, nPrgCalc);
     return 1;
 }
 
-uint32_t __fastcall SKILLSCLT_ValidateSkillAndMissile(D2UnitStrc * pUnit, int32_t nMonId, uint32_t nMissileId, uint32_t dwUnused) {
+uint32_t __fastcall CheckSkillAndMissile(D2UnitStrc * pUnit, int32_t nMonId, uint32_t nMissileId, uint32_t dwUnused) {
     uint32_t nResult = nMissileId;
     if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER) {
       int32_t nBaseId = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetBaseIdInline(UnitGetClass(pUnit));
       if (nBaseId >= 0 && nBaseId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize && nBaseId == MonsterUnitBloodraven && nMonId == SKILL_Nest) {
-        Engine::Gfx::GFX_AddOverlayToUnit(pUnit, OVERLAY_brraiseback, 2, 0, 0, 0, 0, 0);
+        Engine::Gfx::AddOverlayToUnit(pUnit, OVERLAY_brraiseback, 2, 0, 0, 0, 0, 0);
         nResult = 0x54;
       }
     }
@@ -1137,7 +1137,7 @@ uint32_t __fastcall SKILLSCLT_ValidateSkillAndMissile(D2UnitStrc * pUnit, int32_
 
 // Returns the sound duration (in frames) for a monster's charge-skill animation. Looks up the monster unit's MonStats entry, finds the matching skill slot among Skill1..Skill8, and reads the corresponding Skill[N] duration from MonSoundsTxt. Returns 0 if the monster, stats row, or sounds row are invalid; clamps negative durations to 0 via bitmask.
 // 1.14d mac: 00117d8a
-uint32_t __fastcall SKILLSCLT_CalcChargeSkillDuration(D2UnitStrc * pMonUnit, int32_t nSkillId) {
+uint32_t __fastcall CalcChargeSkillDuration(D2UnitStrc * pMonUnit, int32_t nSkillId) {
     int nSkillSlot;
     D2MonStatsTxt* pMonStats = nullptr;
     if (pMonUnit) {

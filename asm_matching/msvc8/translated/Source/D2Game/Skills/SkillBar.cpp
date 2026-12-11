@@ -269,7 +269,7 @@ BOOL __fastcall SrvDoFuncWarCry(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skil
 
     eMissilesId eMissileId = SkillAss::GetChargeUpMissile(pUnit, eSkill);
     if ((int)eMissileId >= 0 && (int)eMissileId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
-      SkillsServer::SKILLS_CreateMissileRing(pGame, pUnit, pUnit, eMissileId, eSkill, nSkillLvl, 0);
+      SkillsServer::CreateMissileRing(pGame, pUnit, pUnit, eMissileId, eSkill, nSkillLvl, 0);
       ApplyWarCryBuff(pGame, pUnit, pUnit, eSkill, nSkillLvl);
       return 1;
     }

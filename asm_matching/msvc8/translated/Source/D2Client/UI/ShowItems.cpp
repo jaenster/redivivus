@@ -216,7 +216,7 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_7(D2UnitStrc * p)
 // 1.14d mac: 000dceef
 void __stdcall DrawAltItems() {
     const uint32_t bPerspectiveActive = D2gfx::D2GFX::IsPerspectiveActive();
-    D2UnitStrc* pPlayerUnit = UNIT::Player::GetPlayerUnit_UI();
+    D2UnitStrc* pPlayerUnit = UNIT::Player::GetPlayerUnitUI();
     if (!pPlayerUnit) {
       return;
     }
@@ -320,7 +320,7 @@ void __stdcall DrawAltItems() {
           pLabel->nColorKey = (uint32_t)bColorKey;
           pLabel->nDrawPosition = 5;
           pLabel->nTextColor = 0;
-          GAME::Select::SELECT_UpdateUnitSelection(pItem);
+          GAME::Select::UpdateUnitSelection(pItem);
           bFoundMatch = TRUE;
         } else if (!bFoundMatch && pItem == pSelectedUnit) {
           pLabel->nColorKey = (uint32_t)bColorKey;

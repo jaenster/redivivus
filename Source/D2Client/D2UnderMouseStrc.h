@@ -27,8 +27,8 @@ struct D2UnderMouseStrc {
     /* 0x08 */ struct D2UnitStrc * pTarget;
     /* 0x0C */ uint32_t nX;
     /* 0x10 */ uint32_t nY;
-    /* 0x14 */ int32_t nMoveActionType; // Action type for movement: 1=left skill, 3=right skill. Passed as nActionType to UNITMODE_ExecuteSkillAction via CLIENT_MovePlayerToPosition
-    /* 0x18 */ int32_t nAttackActionType; // Action type for unit attacks: 0/1=move, 2=left skill, 4=right skill. Passed directly as nActionType to UNITMODE_ExecuteSkillAction
+    /* 0x14 */ int32_t nMoveActionType; // Action type for movement: 1=left skill, 3=right skill. Passed as nActionType to ExecuteSkillAction via sMovePlayerToPosition
+    /* 0x18 */ int32_t nAttackActionType; // Action type for unit attacks: 0/1=move, 2=left skill, 4=right skill. Passed directly as nActionType to ExecuteSkillAction
     /* 0x1C */ struct D2SkillStrc * pSkill;
 };
 

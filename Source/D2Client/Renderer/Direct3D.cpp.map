@@ -4,7 +4,7 @@
   "file": "Source/D2Client/Renderer/Direct3D.cpp",
   "functions": [
     {
-      "name": "RENDERER_D3D_CopyPixelsWithStride",
+      "name": "CopyPixelsWithStride",
       "address": "006b1d80",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Client::Renderer::Direct3D",
       "calledFunctions": [
-        "RENDERER_D3D_CopyPixelsWithStride",
+        "CopyPixelsWithStride",
         "memcpy"
       ],
       "usedTypes": [
@@ -49,7 +49,7 @@
       ]
     },
     {
-      "name": "RENDERER_D3D_CloseRegistryKey",
+      "name": "CloseRegistryKey",
       "address": "006b2f40",
       "lines": [
         {
@@ -59,7 +59,7 @@
       ],
       "namespace": "D2Client::Renderer::Direct3D",
       "calledFunctions": [
-        "RENDERER_D3D_CloseRegistryKey"
+        "CloseRegistryKey"
       ],
       "usedTypes": [
         "HKEY"

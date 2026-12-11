@@ -1067,7 +1067,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2ObjectsTxt {
     /* 0x16C */ uint8_t field_0x16c;
     /* 0x16D */ bool MonsterOK;
     /* 0x16E */ char OperateRange;
-    /* 0x16F */ uint8_t ShrineFunction; // read zero-extended (movzx) by OBJECT_DispatchShrineServerActivate 004bd5c0
+    /* 0x16F */ uint8_t ShrineFunction; // read zero-extended (movzx) by sDispatchShrineServerActivate 004bd5c0
     /* 0x170 */ char Act;
     /* 0x171 */ bool Lockable;
     /* 0x172 */ bool Gore;
@@ -2659,7 +2659,7 @@ void __stdcall SetForcedGameSeed(uint32_t dwForcedSeed);
 // - System (>0x70): Admin, ping, disconnect
 // - GameSetup (0x67-0x70): Join, create, character select
 // - InGame (<0x67): Movement, skills, items, chat
-// Single-player: Runs synchronously in CLIENT_GameLoopFrame
+// Single-player: Runs synchronously in GameLoopFrame
 // Multiplayer: Async via QServer packet queue
 // Connects client input → server validation → game state changes.
 void HandleAnyIncomingPacket();

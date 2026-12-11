@@ -619,7 +619,7 @@ BOOL __fastcall SrvDoFuncNovaFrostNova(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
       int32_t nVelocity;
       nVelocity = D2Common::DATATBLS::MissileTbls::CalcVelocity(peMissileId, nSkillLvl);
       nVelocity += (int32_t)D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxtBase->calc[0], eSkill, nSkillLvl);
-      SkillsServer::SKILLS_CreateMissileRing(pGame, pUnit, pUnit, peMissileId, eSkill, nSkillLvl, nVelocity);
+      SkillsServer::CreateMissileRing(pGame, pUnit, pUnit, peMissileId, eSkill, nSkillLvl, nVelocity);
       return 1;
     }
 

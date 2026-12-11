@@ -46,7 +46,7 @@
       "namespace": "D2Client::UI::SpellSel",
       "calledFunctions": [
         "Shutdown",
-        "DC6_FreeAndDelete"
+        "DC6FreeAndDelete"
       ],
       "usedTypes": [
         "D2ClassIconWithNameStrc"
@@ -151,7 +151,7 @@
       "namespace": "D2Client::UI::SpellSel",
       "calledFunctions": [
         "GetSkillPalette",
-        "PLRSKILLS_CanUseSkillCheck"
+        "CanUseSkillCheck"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -184,7 +184,7 @@
         "DrawSkillTooltip",
         "GetMouseX",
         "GetMouseY",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "BuildSkillShortTooltip"
       ],
       "usedTypes": [
@@ -392,7 +392,7 @@
         "DrawShiftedImage",
         "sDrawKeyBindingsForRightHand",
         "sDrawKeyBindingsForLeftHand",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "GetEquipedWeapon",
         "GetTxtItemTypesThrowable",
         "IsStackable",
@@ -709,7 +709,7 @@
       "namespace": "D2Client::UI::SpellSel",
       "calledFunctions": [
         "InputSpellSelectClick",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -720,8 +720,8 @@
         "GetSkillData",
         "GetUIFlag",
         "SetUIFlag",
-        "NET_D2GS_CLIENT_Send_INT_INT",
-        "UI_ResetInputState",
+        "D2GSSendIntInt",
+        "UIResetInputState",
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
@@ -750,7 +750,7 @@
       "namespace": "D2Client::UI::SpellSel",
       "calledFunctions": [
         "ClearSkillBinding",
-        "NET_D2GS_CLIENT_Send_INT_INT"
+        "D2GSSendIntInt"
       ],
       "usedTypes": [
         "int32_t"
@@ -779,7 +779,7 @@
       "namespace": "D2Client::UI::SpellSel",
       "calledFunctions": [
         "ClearChargedSkillBindings",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "GetFirstSkill",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -811,7 +811,7 @@
         "HandleSkillSelection",
         "GetMouseX",
         "GetMouseY",
-        "NET_D2GS_CLIENT_Send_INT_INT"
+        "D2GSSendIntInt"
       ],
       "usedTypes": [
         "D2SpellSelGridRegionStrc",
@@ -837,7 +837,7 @@
       "namespace": "D2Client::UI::SpellSel",
       "calledFunctions": [
         "sIsSkillSlotValid",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "GetSkillByIdAndOwner",
         "GetOwnerGUID",
         "GetSkillData"
@@ -868,8 +868,8 @@
       "calledFunctions": [
         "ActivateSkillSlot",
         "sIsSkillSlotValid",
-        "GetPlayerUnit_UI",
-        "NET_D2GS_CLIENT_Send_INT_INT",
+        "GetPlayerUnitUI",
+        "D2GSSendIntInt",
         "SelectSkillLeft",
         "SelectSkillRight"
       ],
@@ -934,7 +934,7 @@
       "namespace": "D2Client::UI::SpellSel",
       "calledFunctions": [
         "sAssignSkillToSlot",
-        "NET_D2GS_CLIENT_Send_INT_INT"
+        "D2GSSendIntInt"
       ],
       "usedTypes": [
         "int32_t"
@@ -967,7 +967,7 @@
       "namespace": "D2Client::UI::SpellSel",
       "calledFunctions": [
         "AutoBindNonChargedSkills",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "GetFirstSkill",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -1053,7 +1053,7 @@
         "GetFlags",
         "GetSkillData",
         "GetQuantity",
-        "PLRSKILLS_CanUseSkillCheck",
+        "CanUseSkillCheck",
         "DrawSkillIcon",
         "sRegisterSkillSlot",
         "GetSkillLevel",
@@ -1105,7 +1105,7 @@
       "namespace": "D2Client::UI::SpellSel",
       "calledFunctions": [
         "DrawLeftSkillGrid",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "DrawSkillGrid"
       ],
       "dh": "fb4ce81d"
@@ -1122,7 +1122,7 @@
       "namespace": "D2Client::UI::SpellSel",
       "calledFunctions": [
         "DrawRightSkillGrid",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "DrawSkillGrid"
       ],
       "dh": "39e4b3e0",
@@ -1145,7 +1145,7 @@
       "namespace": "D2Client::UI::SpellSel",
       "calledFunctions": [
         "DrawLeftSkillGridWithTooltips",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "DrawSkillGrid"
       ],
       "dh": "31c67d2a"
@@ -1162,7 +1162,7 @@
       "namespace": "D2Client::UI::SpellSel",
       "calledFunctions": [
         "DrawRightSkillGridWithTooltips",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "DrawSkillGrid"
       ],
       "dh": "50f80f1f"
@@ -1208,7 +1208,7 @@
       "calledFunctions": [
         "DrawAllSkillGrids",
         "memset",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "DrawSkillGrid"
       ],
       "usedTypes": [
@@ -1259,7 +1259,7 @@
       "namespace": "D2Client::UI::SpellSel",
       "calledFunctions": [
         "IsWaitingForSkill",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "StatsGetState"
       ],
       "usedTypes": [
@@ -1302,7 +1302,7 @@
       "namespace": "D2Client::UI::SpellSel",
       "calledFunctions": [
         "FreeSkilltreeGraphic",
-        "DC6_FreeAndDelete"
+        "DC6FreeAndDelete"
       ],
       "dh": "c3b16c94"
     },
@@ -1470,7 +1470,7 @@
         "GetMouseY",
         "GetColorFromCurrentPallete",
         "SetAndReturnLastFont",
-        "D2GFX_DrawSolidRectExBySize",
+        "DrawSolidRectExBySize",
         "GetLocaleString",
         "DrawTextCentered"
       ],
@@ -1598,8 +1598,8 @@
       "calledFunctions": [
         "InputSkillTreeLeftClick",
         "CalcBeltSlotIndex",
-        "GetPlayerUnit_UI",
-        "GAMEDATA_ClearQueuedClicks",
+        "GetPlayerUnitUI",
+        "ClearQueuedClicks",
         "SMsgBreakHandlerChain",
         "GetUnitStat",
         "AmountOfSkillsByClassId",
@@ -1608,11 +1608,11 @@
         "GetSkillDescription",
         "sGetSkillTreeRowOffset",
         "sGetSkillTreeColumnOffset",
-        "NET_D2GS_CLIENT_Send_INT_INT",
+        "D2GSSendIntInt",
         "SetUIFlag",
-        "SOUND_PlaySound",
+        "SoundPlaySound",
         "sSkilltreeIsMouseOnSkillNode",
-        "UI_HandleCursorMouseMove"
+        "UIHandleCursorMouseMove"
       ],
       "usedTypes": [
         "D2SkillDescTxt",
@@ -1643,10 +1643,10 @@
       "namespace": "D2Client::UI::SpellSel",
       "calledFunctions": [
         "ClickOnScreenSkillWindow",
-        "GetPlayerUnit_UI",
-        "UI_HandleCursorMouseUp",
+        "GetPlayerUnitUI",
+        "UIHandleCursorMouseUp",
         "CalcBeltSlotIndex",
-        "GAMEDATA_ClearQueuedClicks",
+        "ClearQueuedClicks",
         "SMsgBreakHandlerChain",
         "GetUnitStat",
         "AmountOfSkillsByClassId",
@@ -1660,7 +1660,7 @@
         "D2GetSkillCalc",
         "GetMaxLevelForSkill",
         "IsWaitingForSkill",
-        "NET_D2GS_CLIENT_Send_SHORT",
+        "D2GSSendShort",
         "sSkilltreeIsMouseOnSkillNode",
         "SetUIFlag"
       ],
@@ -1694,7 +1694,7 @@
       "namespace": "D2Client::UI::SpellSel",
       "calledFunctions": [
         "SkilltreeFreeResources",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "GetClassId",
         "AmountOfSkillsByClassId"
       ],
@@ -1721,7 +1721,7 @@
         "GetMouseX",
         "GetMouseY",
         "ArchiveLoadSpellsClassSkillicon",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "GetSkillByIdAndOwner",
         "GetSkillLevel",
         "GetSkillBonus",
@@ -1783,7 +1783,7 @@
       "namespace": "D2Client::UI::SpellSel",
       "calledFunctions": [
         "DrawSkillSkillsWithAvailableSkills",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "GetUnitStat",
         "toUnicode",
         "StatsGetState",
@@ -1822,7 +1822,7 @@
       "namespace": "D2Client::UI::SpellSel",
       "calledFunctions": [
         "SkilltreeDrawAllSkillNodes",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "toUnicode",
         "DrawTextCentered",
         "GetClassId",
@@ -1855,7 +1855,7 @@
       "namespace": "D2Client::UI::SpellSel",
       "calledFunctions": [
         "DrawSkillWindow",
-        "GetPlayerUnit_UI",
+        "GetPlayerUnitUI",
         "SetAndReturnLastFont",
         "DrawSkilltreeBackground",
         "DrawSkillsWindowII",

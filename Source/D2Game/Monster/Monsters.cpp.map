@@ -2008,7 +2008,7 @@
         "GetSkillLevel",
         "GetCurrentLifePercentage",
         "CalcVelocity",
-        "SKILLS_CreateMissileRing"
+        "CreateMissileRing"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -2138,7 +2138,7 @@
         "DeathMissileRing",
         "StatsGetCurrentStat",
         "CalcVelocity",
-        "SKILLS_CreateMissileRing"
+        "CreateMissileRing"
       ],
       "usedTypes": [
         "D2UnitStrc",

@@ -4,7 +4,7 @@
   "file": "Source/D2Client/Game/PalShift.cpp",
   "functions": [
     {
-      "name": "AllocPalShift_GreenBlood",
+      "name": "AllocPalShiftGreenBlood",
       "address": "00476e30",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Client::GAME::PalShift",
       "calledFunctions": [
-        "AllocPalShift_GreenBlood",
+        "AllocPalShiftGreenBlood",
         "CheckIfFileExists",
         "AllocClientMemory",
         "memset",
@@ -72,7 +72,7 @@
       "dh": "51f1f471"
     },
     {
-      "name": "PALSHIFT_FindPalShiftByToken",
+      "name": "FindPalShiftByToken",
       "address": "00477030",
       "lines": [
         {
@@ -82,7 +82,7 @@
       ],
       "namespace": "D2Client::GAME::PalShift",
       "calledFunctions": [
-        "PALSHIFT_FindPalShiftByToken"
+        "FindPalShiftByToken"
       ],
       "usedTypes": [
         "D2PalShiftEntryStrc",
@@ -97,7 +97,7 @@
       ]
     },
     {
-      "name": "PALSHIFT_ApplyGreenBloodPalette",
+      "name": "sApplyGreenBloodPalette",
       "address": "00477060",
       "lines": [
         {
@@ -107,7 +107,7 @@
       ],
       "namespace": "D2Client::GAME::PalShift",
       "calledFunctions": [
-        "PALSHIFT_ApplyGreenBloodPalette"
+        "sApplyGreenBloodPalette"
       ],
       "usedTypes": [
         "D2GamePalShiftGreenBloodStrc",
@@ -127,7 +127,7 @@
       ]
     },
     {
-      "name": "PALSHIFT_LoadMonsterPalShift",
+      "name": "LoadMonsterPalShift",
       "address": "00477170",
       "lines": [
         {
@@ -137,15 +137,15 @@
       ],
       "namespace": "D2Client::GAME::PalShift",
       "calledFunctions": [
-        "PALSHIFT_LoadMonsterPalShift",
+        "LoadMonsterPalShift",
         "MonStatsGetLine",
-        "PALSHIFT_FindPalShiftByToken",
+        "FindPalShiftByToken",
         "CheckIfFileExists",
         "AllocClientMemory",
         "memset",
         "D2FILE_ReadFile",
         "D2FILE_CloseFile",
-        "PALSHIFT_ApplyGreenBloodPalette",
+        "sApplyGreenBloodPalette",
         "GetTxtMonStatsSize"
       ],
       "usedTypes": [
@@ -163,7 +163,7 @@
       ]
     },
     {
-      "name": "PALSHIFT_InitPalShiftTable",
+      "name": "InitPalShiftTable",
       "address": "00477470",
       "lines": [
         {
@@ -173,11 +173,11 @@
       ],
       "namespace": "D2Client::GAME::PalShift",
       "calledFunctions": [
-        "PALSHIFT_InitPalShiftTable",
+        "InitPalShiftTable",
         "FreeClientMemory",
         "AllocClientMemory",
         "memset",
-        "PALSHIFT_LoadMonsterPalShift"
+        "LoadMonsterPalShift"
       ],
       "usedTypes": [
         "D2MonsterPalShiftSlotStrc"
@@ -185,7 +185,7 @@
       "dh": "c1c9bd14"
     },
     {
-      "name": "PALSHIFT_GetMonsterTransform",
+      "name": "GetMonsterTransform",
       "address": "00477530",
       "lines": [
         {
@@ -195,12 +195,12 @@
       ],
       "namespace": "D2Client::GAME::PalShift",
       "calledFunctions": [
-        "PALSHIFT_GetMonsterTransform",
+        "GetMonsterTransform",
         "GetPalShiftIndex",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "GAMEDATA_GetBloodFlag",
+        "GetBloodFlag",
         "MonStatsGetMonStats2"
       ],
       "usedTypes": [
@@ -219,7 +219,7 @@
       ]
     },
     {
-      "name": "PALSHIFT_GenerateShiftDuration",
+      "name": "GenerateShiftDuration",
       "address": "00477620",
       "lines": [
         {
@@ -229,7 +229,7 @@
       ],
       "namespace": "D2Client::GAME::PalShift",
       "calledFunctions": [
-        "PALSHIFT_GenerateShiftDuration",
+        "GenerateShiftDuration",
         "InitSeedParam666"
       ],
       "usedTypes": [
@@ -251,7 +251,7 @@
       ]
     },
     {
-      "name": "PALSHIFT_GetGreenBloodTable",
+      "name": "GetGreenBloodTable",
       "address": "00477680",
       "lines": [
         {
@@ -261,7 +261,7 @@
       ],
       "namespace": "D2Client::GAME::PalShift",
       "calledFunctions": [
-        "PALSHIFT_GetGreenBloodTable"
+        "GetGreenBloodTable"
       ],
       "usedTypes": [
         "D2GamePalShiftGreenBloodStrc"

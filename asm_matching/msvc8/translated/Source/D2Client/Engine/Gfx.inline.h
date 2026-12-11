@@ -1,7 +1,7 @@
 #pragma once
-// CLIENT_GetEffectiveInventory as the original's header defines it: an out-of-line inline whose body
+// GetEffectiveInventory as the original's header defines it: an out-of-line inline whose body
 // every user sees. Gfx.cpp holds its code; GfxUtil.cpp includes it because the body steers
-// GFXUTIL_BuildCofParams' frame (codegen-chosen: the callee body visible to its caller).
+// sBuildCofParams' frame (codegen-chosen: the callee body visible to its caller).
 
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/D2UnitStrc.h"
@@ -19,7 +19,7 @@ static D2_FORCEINLINE uint32_t GFX_UnitFlagsEx3Bit(D2UnitStrc * p) {
     return p->eUnitFlagsEx >> 3 & 1;
 }
 
-__declspec(noinline) inline D2InventoryStrc * __fastcall CLIENT_GetEffectiveInventory(D2UnitStrc * pUnit, int * pUnit2) {
+__declspec(noinline) inline D2InventoryStrc * __fastcall GetEffectiveInventory(D2UnitStrc * pUnit, int * pUnit2) {
     D2UnitStrc* pOwnerUnit;
     if (!(pUnit && GFX_UnitFlagsEx3Bit(pUnit))) {
       if (pUnit2) {
@@ -33,7 +33,7 @@ __declspec(noinline) inline D2InventoryStrc * __fastcall CLIENT_GetEffectiveInve
       BOOL bHasStateFlag;
       bHasStateFlag = D2Common::DATATBLS::ItemStats::CheckUnitHasStateFlagIndex(pUnit, 0x25);
       if (bHasStateFlag) {
-        pOwnerUnit = UNIT::CUnit::MISSILE_GetOwnerUnit(pUnit);
+        pOwnerUnit = UNIT::CUnit::MissileGetOwnerUnit(pUnit);
         if (pOwnerUnit) {
           if (pUnit2) {
             *pUnit2 = 1;

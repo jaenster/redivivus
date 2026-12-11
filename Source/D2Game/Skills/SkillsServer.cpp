@@ -2018,8 +2018,8 @@ void __fastcall NormalizeDirectionPerp(int * pnDx, int * pnDy) {
 }
 
 // Server-side helper that spawns a full ring of 64 missiles around a target unit's position (used by nova/ring-style skills). Resolves the ring center from the target's path (static path pos for objects/tiles, dynamic path GetXPos/GetYPos otherwise, else 0). Builds a D2SkillArgStrc owned by pUnit with the given missile txt id, skill no (nParam1), nToHit (eSkill), and an optional velocity override (nParam2, sets flag 4). Loops the 64-entry global ring cos/sin offset tables, setting each missile's directional unit X/Y and calling Missiles::CreatingMissile per angle. __fastcall: pGame(ECX), pUnit(EDX), remaining args (pTargetUnit, pMissileTxtNo, nParam1, eSkill, nParam2) on stack; no return.
-// 1.14d mac: 0026d298 D2Game::SKILLS::SkillsServer::SKILLS_CreateMissileRing
-void __fastcall SKILLS_CreateMissileRing(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTargetUnit, eMissilesId eMissileId, eD2Skills eSkill, int32_t nSkillLevel, int32_t nVelocity) {
+// 1.14d mac: 0026d298 D2Game::SKILLS::SkillsServer::CreateMissileRing
+void __fastcall CreateMissileRing(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTargetUnit, eMissilesId eMissileId, eD2Skills eSkill, int32_t nSkillLevel, int32_t nVelocity) {
     // Static local variables (originally global data)
     static int ganMissileRingCosTable[64] = {
     0x1e,
@@ -2086,7 +2086,7 @@ void __fastcall SKILLS_CreateMissileRing(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     0x1c,
     0x1d,
     0x1d
-}; D2_STATIC_GUARD(ganMissileRingCosTable, "D2Game::SKILLS::SkillsServer::SKILLS_CreateMissileRing::ganMissileRingCosTable");
+}; D2_STATIC_GUARD(ganMissileRingCosTable, "D2Game::SKILLS::SkillsServer::CreateMissileRing::ganMissileRingCosTable");
     static int ganMissileRingYOffsets[64] = {
     0x0,
     0x2,
@@ -2152,7 +2152,7 @@ void __fastcall SKILLS_CreateMissileRing(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     -0x8,
     -0x5,
     -0x2
-}; D2_STATIC_GUARD(ganMissileRingYOffsets, "D2Game::SKILLS::SkillsServer::SKILLS_CreateMissileRing::ganMissileRingYOffsets");
+}; D2_STATIC_GUARD(ganMissileRingYOffsets, "D2Game::SKILLS::SkillsServer::CreateMissileRing::ganMissileRingYOffsets");
 
     D2SkillArgStrc sSkillArg;
     memset(&sSkillArg, 0, sizeof(sSkillArg));

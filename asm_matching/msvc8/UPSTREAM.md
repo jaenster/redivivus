@@ -21,7 +21,7 @@ FileToolsGetUserMyDocumentsDiabloIIGameLogsFolder (0040f000), `-1 < nResult`
 compiles to `cmp eax, -1; jle`, the original has `test eax, eax; jl`.
 An unsigned `x > 0` comes out as `x != 0`; where the original's `jbe`
 stands against the tree's `jne` the if/else is also the other way round,
-and both are restored together (GFX_PrecacheMonsterCofSprites, 0046f650:
+and both are restored together (sPrecacheMonsterCofSprites, 0046f650:
 `if (c == '\0') {A} else {B}` is `if ((uint32_t)c > 0) {B} else {A}`).
 
 **Assertions in front of the code they guard** (`fix_assert.py`). Blizzard's
@@ -189,8 +189,8 @@ sFormatSignedRangeOrValue(...)`, 004e7f40; InternalRegister,
 0055fe80) or a truth value (`return D2CheckCorpseConsumed(pUnit, 7) != 0;`,
 CorpseConsumedCheck, 005c3300). Two stay `void` for now:
 sUpdateItemUnderCursor (00487000), whose EAX at its returns is no value,
-and SKILL_ExecuteItemCastAtCoords (004ca230), which returns what
-SKILL_ExecuteItemCast (004ca060) returns - a value that function computes
+and ExecuteItemCastAtCoords (004ca230), which returns what
+ExecuteItemCast (004ca060) returns - a value that function computes
 (`mov eax, edi`) and the database types `void`.
 
 **Arguments a function ignores.** A parameter the body never reads leaves
@@ -199,11 +199,11 @@ no trace in the function, only in its callers: GetObjectControlSeed
 load EDX with the room first - its signature is `(pGame, pRoom)`. The tree had
 one parameter, and the decompiler dropped the room computed for it (a bare
 `UnitGetRoom(pUnit);` statement before the call); the tree now passes it.
-GFX_LoadUnitModeCof (00470610) is the same: its callers load EDX with 0
-(STATES_ResetUnitGfxAndMode with 1), and the tree now passes it. Where
+LoadUnitModeCof (00470610) is the same: its callers load EDX with 0
+(sStatesResetUnitGfxAndMode with 1), and the tree now passes it. Where
 callers set ECX or EDX right before calling a function that does not read
 them, the database is missing a parameter; FreeMem (005193c0),
-LoadStringTableFile (00525920), ITEM_CltRecalcAllEquippedItems
+LoadStringTableFile (00525920), ItemCltRecalcAllEquippedItems
 (004c1bc0) and SendHeartbeatPing (0053e020) still
 lack theirs.
 

@@ -62,7 +62,7 @@ void __stdcall LoadBorder() {
         goto load_help_images;
       }
 
-      Core::Archive::DC6_FreeAndDelete(pHelpBorder);
+      Core::Archive::DC6FreeAndDelete(pHelpBorder);
       pFilename = "Menu\\800helpborder";
     } else {
       if (!pHelpBorder) {
@@ -70,7 +70,7 @@ void __stdcall LoadBorder() {
         goto load_help_images;
       }
 
-      Core::Archive::DC6_FreeAndDelete(pHelpBorder);
+      Core::Archive::DC6FreeAndDelete(pHelpBorder);
       pFilename = "Menu\\helpborder";
     }
 
@@ -133,12 +133,12 @@ void __stdcall DrawBorderXpac() {
 
 // Same as DrawDarkOverlay 00494eb0: the two bodies are byte-identical apart
 // from the two relative CALL displacements, which resolve to the same absolute targets
-// (00499e30 SetRedToBlack, 0046efd0 D2GFX_DrawSolidRectExBySize) - one source function
+// (00499e30 SetRedToBlack, 0046efd0 DrawSolidRectExBySize) - one source function
 // emitted twice, not two behaviours. This copy has zero references of any kind; 00494eb0 is
 // the copy UI calls. The _B suffix is a disambiguator, not a claim about behaviour.
 void __stdcall DrawDarkOverlayB() {
     Party::SetRedToBlack();
-    Engine::Gfx::D2GFX_DrawSolidRectExBySize(0, 0, ui::ScreenSizeX, Inv::ScreenSizeY - 0x31, (uint32_t)nColor.rgbBlue, DRAW_TRANSPARENT);
+    Engine::Gfx::DrawSolidRectExBySize(0, 0, ui::ScreenSizeX, Inv::ScreenSizeY - 0x31, (uint32_t)nColor.rgbBlue, DRAW_TRANSPARENT);
 }
 
 void __stdcall DrawYellowBullet() {
@@ -251,23 +251,23 @@ void __stdcall DrawSellBtn() {
 // 1.14d mac: 000a5de6
 void __stdcall DrawDarkOverlay() {
     Party::SetRedToBlack();
-    Engine::Gfx::D2GFX_DrawSolidRectExBySize(0, 0, ui::ScreenSizeX, Inv::ScreenSizeY - 0x31, (uint32_t)nColor.rgbBlue, DRAW_TRANSPARENT);
+    Engine::Gfx::DrawSolidRectExBySize(0, 0, ui::ScreenSizeX, Inv::ScreenSizeY - 0x31, (uint32_t)nColor.rgbBlue, DRAW_TRANSPARENT);
 }
 
 void __stdcall FreeHelpBorder() {
     if (pHelpBorder) {
-      Core::Archive::DC6_FreeAndDelete(pHelpBorder);
+      Core::Archive::DC6FreeAndDelete(pHelpBorder);
       pHelpBorder = 0;
     }
     if (HelpWhiteBullet) {
-      Core::Archive::DC6_FreeAndDelete(HelpWhiteBullet);
+      Core::Archive::DC6FreeAndDelete(HelpWhiteBullet);
       HelpWhiteBullet = 0;
     }
     if (!HelpYellowBullet) {
       return;
     }
 
-    Core::Archive::DC6_FreeAndDelete(HelpYellowBullet);
+    Core::Archive::DC6FreeAndDelete(HelpYellowBullet);
     HelpYellowBullet = 0;
 }
 
@@ -291,7 +291,7 @@ void __stdcall InputHelpCloseButtonDown(D2UIMouseMsgStrc * pMsg) {
       return;
     }
 
-    GAME::Game::GAMEDATA_ClearQueuedClicks();
+    GAME::Game::ClearQueuedClicks();
     pMsg->bHandled = 1;
     pMsg->dwResult = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
@@ -924,7 +924,7 @@ void __stdcall InputHelpCloseButtonUp(D2UIMouseMsgStrc * pMsg) {
     }
 
     gpHelpCloseButton = 0;
-    GAME::Game::GAMEDATA_ClearQueuedClicks();
+    GAME::Game::ClearQueuedClicks();
     pMsg->bHandled = 1;
     pMsg->dwResult = 0;
     Storm::SMsgBreakHandlerChain(pMsg);

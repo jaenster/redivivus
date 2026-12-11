@@ -4,7 +4,7 @@
   "file": "Source/D2Client/Skills/SkillsEMon.cpp",
   "functions": [
     {
-      "name": "Skills_CltDoFunc_EMon_PerpendicularMissile",
+      "name": "CltDoFuncEMonPerpendicularMissile",
       "address": "004efcf0",
       "lines": [
         {
@@ -14,13 +14,13 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsEMon",
       "calledFunctions": [
-        "Skills_CltDoFunc_EMon_PerpendicularMissile",
-        "SKILLSASS_GetCltMissileByAuraLevel",
+        "CltDoFuncEMonPerpendicularMissile",
+        "GetCltMissileByAuraLevel",
         "GetCooordinates",
         "memset",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
-        "MakeMissile",
+        "CreateMissile",
         "SetTargetX",
         "SetTargetY"
       ],
@@ -48,7 +48,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_EMon_FallingMissileWithZ",
+      "name": "CltDoFuncEMonFallingMissileWithZ",
       "address": "004efdf0",
       "lines": [
         {
@@ -58,7 +58,7 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsEMon",
       "calledFunctions": [
-        "Skills_CltDoFunc_EMon_FallingMissileWithZ",
+        "CltDoFuncEMonFallingMissileWithZ",
         "GetConfirmedTargetUnit",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
@@ -68,15 +68,15 @@
         "UpdateDirectionAndSpeed",
         "memset",
         "D2GetSkillCalc",
-        "PARTICLE_GetPosZShifted",
+        "GetPosZShifted",
         "UnitGetModuloFromSeed",
-        "MakeMissile",
+        "CreateMissile",
         "OverwriteDistanceAndMaxDistance",
         "SetAnimationSpeed",
         "SetTotalFrames",
         "SetCurrentFrame",
         "SetPosVectorShifted",
-        "PARTICLE_UpdatePosition",
+        "UpdatePosition",
         "SetOffsetVector"
       ],
       "usedTypes": [
@@ -108,7 +108,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_EMon_MissileAtOwnerWithZ",
+      "name": "CltDoFuncEMonMissileAtOwnerWithZ",
       "address": "004f0050",
       "lines": [
         {
@@ -118,16 +118,16 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsEMon",
       "calledFunctions": [
-        "Skills_CltDoFunc_EMon_MissileAtOwnerWithZ",
-        "SKILLSASS_GetCltMissileByAuraLevel",
+        "CltDoFuncEMonMissileAtOwnerWithZ",
+        "GetCltMissileByAuraLevel",
         "GetCooordinates",
-        "MISSILE_CreateAtOwnerCoords",
+        "CreateAtOwnerCoords",
         "GetTotalFrames",
         "D2GetSkillCalc",
-        "PARTICLE_GetPosZShifted",
+        "GetPosZShifted",
         "SetPosVectorShifted",
         "SetOffsetVector",
-        "PARTICLE_UpdatePosition"
+        "UpdatePosition"
       ],
       "usedTypes": [
         "D2SkillsTxt",
@@ -153,7 +153,7 @@
       ]
     },
     {
-      "name": "Skills_CltStFunc_CastBaalTauntMissile",
+      "name": "CltStFuncCastBaalTauntMissile",
       "address": "004f0160",
       "lines": [
         {
@@ -163,9 +163,9 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsEMon",
       "calledFunctions": [
-        "Skills_CltStFunc_CastBaalTauntMissile",
-        "SKILLSASS_GetCltMissileByAuraLevel",
-        "SOUND_PlaySound",
+        "CltStFuncCastBaalTauntMissile",
+        "GetCltMissileByAuraLevel",
+        "SoundPlaySound",
         "CastAttackWithDistanceCheck"
       ],
       "usedTypes": [
@@ -193,7 +193,7 @@
       ]
     },
     {
-      "name": "Skills_CltStFunc_CastMissileWithPositionOffset",
+      "name": "CltStFuncCastMissileWithPositionOffset",
       "address": "004f01f0",
       "lines": [
         {
@@ -203,15 +203,15 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsEMon",
       "calledFunctions": [
-        "Skills_CltStFunc_CastMissileWithPositionOffset",
-        "SKILLSASS_GetCltMissileByAuraLevel",
+        "CltStFuncCastMissileWithPositionOffset",
+        "GetCltMissileByAuraLevel",
         "GetUpgradeSkillsAndCount",
         "CastAttackWithDistanceCheck",
         "D2GetSkillCalc",
         "CoordsMapToScreen",
         "SetPosVectorShifted",
         "SetOffsetVector",
-        "PARTICLE_UpdatePosition"
+        "UpdatePosition"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -239,7 +239,7 @@
       ]
     },
     {
-      "name": "Skills_CltStFunc_SpawnCltMissileAtSelf",
+      "name": "CltStFuncSpawnCltMissileAtSelf",
       "address": "004f0350",
       "lines": [
         {
@@ -249,7 +249,7 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsEMon",
       "calledFunctions": [
-        "Skills_CltStFunc_SpawnCltMissileAtSelf",
+        "CltStFuncSpawnCltMissileAtSelf",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
         "CastAttack"
@@ -277,7 +277,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_EMon_CastAttackMissileB",
+      "name": "CltDoFuncEMonCastAttackMissileB",
       "address": "004f03c0",
       "lines": [
         {
@@ -287,7 +287,7 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsEMon",
       "calledFunctions": [
-        "Skills_CltDoFunc_EMon_CastAttackMissileB",
+        "CltDoFuncEMonCastAttackMissileB",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
         "CastAttack"
@@ -315,7 +315,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_EMon_OffsetParticleMissile",
+      "name": "CltDoFuncEMonOffsetParticleMissile",
       "address": "004f0430",
       "lines": [
         {
@@ -325,11 +325,11 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsEMon",
       "calledFunctions": [
-        "Skills_CltDoFunc_EMon_OffsetParticleMissile",
+        "CltDoFuncEMonOffsetParticleMissile",
         "CastAttackWithDistanceCheck",
         "GetConfirmedTargetUnit",
         "AllocParticle",
-        "GFX_GetUnitSpriteOffset",
+        "GetUnitSpriteOffset",
         "SetPosVectorShifted"
       ],
       "usedTypes": [
@@ -355,7 +355,7 @@
       ]
     },
     {
-      "name": "SKILLSEMON_CltSetReviveGfx",
+      "name": "sCltSetReviveGfx",
       "address": "004f04f0",
       "lines": [
         {
@@ -365,10 +365,10 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsEMon",
       "calledFunctions": [
-        "SKILLSEMON_CltSetReviveGfx",
+        "sCltSetReviveGfx",
         "memset",
         "GetCooordinates",
-        "MakeMissile"
+        "CreateMissile"
       ],
       "usedTypes": [
         "D2SkillArgStrc",
@@ -403,7 +403,7 @@
       ]
     },
     {
-      "name": "SKILLSEMON_CltCreateMissileAtUnit",
+      "name": "sCltCreateMissileAtUnit",
       "address": "004f0590",
       "lines": [
         {
@@ -413,7 +413,7 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsEMon",
       "calledFunctions": [
-        "SKILLSEMON_CltCreateMissileAtUnit",
+        "sCltCreateMissileAtUnit",
         "GetYPos",
         "GetXPos",
         "CastAttack",
@@ -456,7 +456,7 @@
       ]
     },
     {
-      "name": "Skills_CltStFunc_SetSrvDoFlagAndReviveGfx",
+      "name": "CltStFuncSetSrvDoFlagAndReviveGfx",
       "address": "004f0650",
       "lines": [
         {
@@ -466,10 +466,10 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsEMon",
       "calledFunctions": [
-        "Skills_CltStFunc_SetSrvDoFlagAndReviveGfx",
-        "SKILLSEMON_CltCreateMissileAtUnit",
+        "CltStFuncSetSrvDoFlagAndReviveGfx",
+        "sCltCreateMissileAtUnit",
         "D2GetSkillCalc",
-        "SKILLSEMON_CltSetReviveGfx"
+        "sCltSetReviveGfx"
       ],
       "usedTypes": [
         "D2SkillsTxt",
@@ -495,7 +495,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_EMon_ScreenShake",
+      "name": "CltDoFuncEMonScreenShake",
       "address": "004f0710",
       "lines": [
         {
@@ -505,7 +505,7 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsEMon",
       "calledFunctions": [
-        "Skills_CltDoFunc_EMon_ScreenShake",
+        "CltDoFuncEMonScreenShake",
         "SetShake"
       ],
       "usedTypes": [
@@ -530,7 +530,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_EMon_DelayedLineMissileChain",
+      "name": "CltDoFuncEMonDelayedLineMissileChain",
       "address": "004f0830",
       "lines": [
         {
@@ -540,7 +540,7 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsEMon",
       "calledFunctions": [
-        "Skills_CltDoFunc_EMon_DelayedLineMissileChain",
+        "CltDoFuncEMonDelayedLineMissileChain",
         "GetCooordinates",
         "GetDistanceToXY",
         "GetXPosFromDynamicPathUnit",
@@ -582,7 +582,7 @@
       ]
     },
     {
-      "name": "Skills_CltStFunc_SetTimedDurationAndInfernoState",
+      "name": "CltStFuncSetTimedDurationAndInfernoState",
       "address": "004f0ab0",
       "lines": [
         {
@@ -592,7 +592,7 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsEMon",
       "calledFunctions": [
-        "Skills_CltStFunc_SetTimedDurationAndInfernoState",
+        "CltStFuncSetTimedDurationAndInfernoState",
         "GetCurrentSkill",
         "D2GetSkillCalc",
         "GetEntryIndex",
@@ -624,7 +624,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_EMon_InfernoWithZ",
+      "name": "CltDoFuncEMonInfernoWithZ",
       "address": "004f0b50",
       "lines": [
         {
@@ -634,16 +634,16 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsEMon",
       "calledFunctions": [
-        "Skills_CltDoFunc_EMon_InfernoWithZ",
+        "CltDoFuncEMonInfernoWithZ",
         "GetCurrentSkill",
         "GetParam1",
         "GetEntryIndex",
         "SetState",
-        "SKILLSSOR_CltCreateInfernoMissile",
+        "CltCreateInfernoMissile",
         "AllocParticle",
         "D2GetSkillCalc",
         "SetPosVectorShifted",
-        "PARTICLE_SetReverseDirection"
+        "SetReverseDirection"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -670,7 +670,7 @@
       ]
     },
     {
-      "name": "Skills_CltStFunc_SetParamsFromTargetPositionEMon",
+      "name": "CltStFuncSetParamsFromTargetPositionEMon",
       "address": "004f0c20",
       "lines": [
         {
@@ -680,7 +680,7 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsEMon",
       "calledFunctions": [
-        "Skills_CltStFunc_SetParamsFromTargetPositionEMon",
+        "CltStFuncSetParamsFromTargetPositionEMon",
         "GetCurrentSkill",
         "GetConfirmedTargetUnit",
         "GetXPos",
@@ -712,7 +712,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_EMon_MissileAtParam",
+      "name": "CltDoFuncEMonMissileAtParam",
       "address": "004f0cd0",
       "lines": [
         {
@@ -722,12 +722,12 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsEMon",
       "calledFunctions": [
-        "Skills_CltDoFunc_EMon_MissileAtParam",
+        "CltDoFuncEMonMissileAtParam",
         "GetCurrentSkill",
         "GetParam1",
         "GetParam2",
         "CastAttack",
-        "SOUND_PlaySound"
+        "SoundPlaySound"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -754,7 +754,7 @@
       ]
     },
     {
-      "name": "Skills_CltStFunc_CheckReviveCorpseSetParams",
+      "name": "CltStFuncCheckReviveCorpseSetParams",
       "address": "004f0dd0",
       "lines": [
         {
@@ -764,7 +764,7 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsEMon",
       "calledFunctions": [
-        "Skills_CltStFunc_CheckReviveCorpseSetParams",
+        "CltStFuncCheckReviveCorpseSetParams",
         "GetCurrentSkill",
         "GetConfirmedTargetUnit",
         "IsCorpseValidForRevive",
@@ -798,7 +798,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_EMon_MissileAtParamSP1",
+      "name": "CltDoFuncEMonMissileAtParamSP1",
       "address": "004f0e30",
       "lines": [
         {
@@ -808,7 +808,7 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsEMon",
       "calledFunctions": [
-        "Skills_CltDoFunc_EMon_MissileAtParamSP1",
+        "CltDoFuncEMonMissileAtParamSP1",
         "GetCurrentSkill",
         "GetParam1",
         "GetParam2",
@@ -840,7 +840,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_EMon_HomingToOwner",
+      "name": "CltDoFuncEMonHomingToOwner",
       "address": "004f0ef0",
       "lines": [
         {
@@ -850,8 +850,8 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsEMon",
       "calledFunctions": [
-        "Skills_CltDoFunc_EMon_HomingToOwner",
-        "MISSILE_GetOwnerUnit",
+        "CltDoFuncEMonHomingToOwner",
+        "MissileGetOwnerUnit",
         "MoveUnitToUnitPosition"
       ],
       "usedTypes": [
@@ -876,7 +876,7 @@
       ]
     },
     {
-      "name": "SKILLSCLT_CheckSkillIsValid",
+      "name": "SkillsCltCheckSkillIsValid",
       "address": "004f0f10",
       "lines": [
         {
@@ -886,7 +886,7 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "SKILLSCLT_CheckSkillIsValid"
+        "SkillsCltCheckSkillIsValid"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -905,7 +905,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_EMon_VineAttack",
+      "name": "CltDoFuncEMonVineAttack",
       "address": "004f0f30",
       "lines": [
         {
@@ -915,7 +915,7 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsEMon",
       "calledFunctions": [
-        "Skills_CltDoFunc_EMon_VineAttack",
+        "CltDoFuncEMonVineAttack",
         "GetSkillByEnum",
         "AddSkill",
         "GetSkillId",
@@ -930,11 +930,11 @@
         "GetXPosFromDynamicPathUnit",
         "UnitGetRoom",
         "CallCollisionFunc",
-        "MISSILE_ClientHitExplode",
+        "ClientHitExplode",
         "UnitGetModuloFromSeed",
         "SetParam2",
         "SetParam3",
-        "SKILLSEMON_CltCreateMissileAtUnit"
+        "sCltCreateMissileAtUnit"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -964,7 +964,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_EMon_BloodAndMissileB",
+      "name": "CltDoFuncEMonBloodAndMissileB",
       "address": "004f1120",
       "lines": [
         {
@@ -974,11 +974,11 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsEMon",
       "calledFunctions": [
-        "Skills_CltDoFunc_EMon_BloodAndMissileB",
+        "CltDoFuncEMonBloodAndMissileB",
         "GetConfirmedTargetUnit",
-        "MONSTER_SpawnBloodParticles",
+        "SpawnBloodParticles",
         "memset",
-        "MakeMissile"
+        "CreateMissile"
       ],
       "usedTypes": [
         "D2SkillArgStrc",
@@ -1004,7 +1004,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_EMon_WallMissileRow",
+      "name": "CltDoFuncEMonWallMissileRow",
       "address": "004f11d0",
       "lines": [
         {
@@ -1014,18 +1014,18 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsEMon",
       "calledFunctions": [
-        "Skills_CltDoFunc_EMon_WallMissileRow",
-        "SKILLSASS_GetCltMissileByAuraLevel",
+        "CltDoFuncEMonWallMissileRow",
+        "GetCltMissileByAuraLevel",
         "GetCooordinates",
         "D2GetSkillCalc",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
-        "SKILL_ScaleUpVelocityVector",
-        "SKILL_ComputePerpendicularUnitVector",
+        "ScaleUpVelocityVector",
+        "CalcPerpendicularUnitVector",
         "memset",
-        "MakeMissile",
+        "CreateMissile",
         "GetTotalFrames",
-        "SKILLSSOR_SetInfernoFrames",
+        "SetInfernoFrames",
         "StatsGetState",
         "SetSequenceFrame"
       ],
@@ -1055,7 +1055,7 @@
       ]
     },
     {
-      "name": "Skills_CltDoFunc_EMon_PerpendicularMissile2",
+      "name": "CltDoFuncEMonPerpendicularMissile2",
       "address": "004f1370",
       "lines": [
         {
@@ -1065,10 +1065,10 @@
       ],
       "namespace": "D2Client::SKILLS::SkillsEMon",
       "calledFunctions": [
-        "Skills_CltDoFunc_EMon_PerpendicularMissile2",
-        "SKILLSASS_GetCltMissileByAuraLevel",
+        "CltDoFuncEMonPerpendicularMissile2",
+        "GetCltMissileByAuraLevel",
         "GetCooordinates",
-        "MakeMissileAtSkillTarget",
+        "CreateMissileAtSkillTarget",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
         "SetTargetX",

@@ -4,7 +4,7 @@
   "file": "Source/D2Client/D2Hell/Src/Archive.cpp",
   "functions": [
     {
-      "name": "ARCHIVE_WriteFormattedText",
+      "name": "WriteFormattedText",
       "address": "0045b960",
       "lines": [
         {
@@ -14,12 +14,12 @@
       ],
       "namespace": "D2Client::Archive",
       "calledFunctions": [
-        "ARCHIVE_WriteFormattedText"
+        "WriteFormattedText"
       ],
       "dh": "0ae738a3"
     },
     {
-      "name": "ARCHIVE_ComputeAddress",
+      "name": "CalcAddress",
       "address": "0045b9a0",
       "lines": [
         {
@@ -29,7 +29,7 @@
       ],
       "namespace": "D2Client::Archive",
       "calledFunctions": [
-        "ARCHIVE_ComputeAddress"
+        "CalcAddress"
       ],
       "usedTypes": [
         "StormLinkStrc",
@@ -49,7 +49,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0045b9d0",
+      "name": "GetNextNode",
       "address": "0045b9d0",
       "lines": [
         {
@@ -59,7 +59,7 @@
       ],
       "namespace": "D2Client::Archive",
       "calledFunctions": [
-        "Unreferenced_0045b9d0"
+        "GetNextNode"
       ],
       "usedTypes": [
         "StormLinkStrc"
@@ -73,7 +73,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0045b9e0",
+      "name": "ArchiveGetNextLink",
       "address": "0045b9e0",
       "lines": [
         {
@@ -83,7 +83,7 @@
       ],
       "namespace": "D2Client::Archive",
       "calledFunctions": [
-        "Unreferenced_0045b9e0"
+        "ArchiveGetNextLink"
       ],
       "usedTypes": [
         "StormLinkStrc",
@@ -98,7 +98,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0045ba80",
+      "name": "InitTerminator",
       "address": "0045ba80",
       "lines": [
         {
@@ -108,7 +108,7 @@
       ],
       "namespace": "D2Client::Archive",
       "calledFunctions": [
-        "Unreferenced_0045ba80"
+        "InitTerminator"
       ],
       "usedTypes": [
         "StormLinkedListStrc",
@@ -123,7 +123,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0045baa0",
+      "name": "GetNextNode2",
       "address": "0045baa0",
       "lines": [
         {
@@ -133,7 +133,7 @@
       ],
       "namespace": "D2Client::Archive",
       "calledFunctions": [
-        "Unreferenced_0045baa0"
+        "GetNextNode2"
       ],
       "usedTypes": [
         "StormLinkStrc"
@@ -147,7 +147,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0045bab0",
+      "name": "GetHead",
       "address": "0045bab0",
       "lines": [
         {
@@ -157,7 +157,7 @@
       ],
       "namespace": "D2Client::Archive",
       "calledFunctions": [
-        "Unreferenced_0045bab0"
+        "GetHead"
       ],
       "usedTypes": [
         "uint32_t"
@@ -171,7 +171,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0045bac0",
+      "name": "InitLink",
       "address": "0045bac0",
       "lines": [
         {
@@ -181,7 +181,7 @@
       ],
       "namespace": "D2Client::Archive",
       "calledFunctions": [
-        "Unreferenced_0045bac0"
+        "InitLink"
       ],
       "usedTypes": [
         "uint32_t"
@@ -195,7 +195,7 @@
       ]
     },
     {
-      "name": "LINKEDLIST_UnlinkSelf_Unref_0045bad0",
+      "name": "LinkedListUnlinkSelf",
       "address": "0045bad0",
       "lines": [
         {
@@ -205,7 +205,7 @@
       ],
       "namespace": "D2Client::Archive",
       "calledFunctions": [
-        "LINKEDLIST_UnlinkSelf_Unref_0045bad0"
+        "LinkedListUnlinkSelf"
       ],
       "usedTypes": [
         "StormLinkStrc"
@@ -219,7 +219,7 @@
       ]
     },
     {
-      "name": "ARCHIVE_GetNodeOrDefault",
+      "name": "GetNodeOrDefault",
       "address": "0045bb30",
       "lines": [
         {
@@ -229,7 +229,7 @@
       ],
       "namespace": "D2Client::Archive",
       "calledFunctions": [
-        "ARCHIVE_GetNodeOrDefault"
+        "GetNodeOrDefault"
       ],
       "usedTypes": [
         "int32_t"
@@ -247,7 +247,7 @@
       ]
     },
     {
-      "name": "ARCHIVE_GetNodeValue",
+      "name": "GetNodeValue",
       "address": "0045bb50",
       "lines": [
         {
@@ -257,7 +257,7 @@
       ],
       "namespace": "D2Client::Archive",
       "calledFunctions": [
-        "ARCHIVE_GetNodeValue"
+        "GetNodeValue"
       ],
       "usedTypes": [
         "StormLinkStrc",
@@ -277,7 +277,7 @@
       ]
     },
     {
-      "name": "ARCHIVE_UnlinkNode",
+      "name": "UnlinkNode",
       "address": "0045bb70",
       "lines": [
         {
@@ -287,7 +287,7 @@
       ],
       "namespace": "D2Client::Archive",
       "calledFunctions": [
-        "ARCHIVE_UnlinkNode"
+        "UnlinkNode"
       ],
       "usedTypes": [
         "StormLinkStrc",
@@ -319,7 +319,7 @@
       "namespace": "D2Client::Archive"
     },
     {
-      "name": "ARCHIVE_LinkNode",
+      "name": "LinkNode",
       "address": "0045bbe0",
       "lines": [
         {
@@ -329,7 +329,7 @@
       ],
       "namespace": "D2Client::Archive",
       "calledFunctions": [
-        "ARCHIVE_LinkNode"
+        "LinkNode"
       ],
       "usedTypes": [
         "int *",
@@ -356,7 +356,7 @@
       ]
     },
     {
-      "name": "ARCHIVE_GetNodeSize",
+      "name": "GetNodeSize",
       "address": "0045bc90",
       "lines": [
         {
@@ -366,7 +366,7 @@
       ],
       "namespace": "D2Client::Archive",
       "calledFunctions": [
-        "ARCHIVE_GetNodeSize"
+        "GetNodeSize"
       ],
       "usedTypes": [
         "StormLinkStrc",
@@ -386,7 +386,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0045bcb0",
+      "name": "InitLink2",
       "address": "0045bcb0",
       "lines": [
         {
@@ -396,7 +396,7 @@
       ],
       "namespace": "D2Client::Archive",
       "calledFunctions": [
-        "Unreferenced_0045bcb0"
+        "InitLink2"
       ],
       "dh": "8a597ff8",
       "paramStorage": [
@@ -407,7 +407,7 @@
       ]
     },
     {
-      "name": "LINKEDLIST_UnlinkSelf_Unref_0045bcc0",
+      "name": "LinkedListUnlinkSelf2",
       "address": "0045bcc0",
       "lines": [
         {
@@ -417,7 +417,7 @@
       ],
       "namespace": "D2Client::Archive",
       "calledFunctions": [
-        "LINKEDLIST_UnlinkSelf_Unref_0045bcc0"
+        "LinkedListUnlinkSelf2"
       ],
       "usedTypes": [
         "StormLinkStrc"
@@ -431,7 +431,7 @@
       ]
     },
     {
-      "name": "ARCHIVE_ClearList",
+      "name": "ClearList",
       "address": "0045bd00",
       "lines": [
         {
@@ -442,7 +442,7 @@
       "namespace": "D2Client::Archive",
       "definedIn": "D2Client/D2Hell/Src/Archive.inline.h",
       "calledFunctions": [
-        "ARCHIVE_ClearList"
+        "ClearList"
       ],
       "usedTypes": [
         "StormLinkStrc",
@@ -459,7 +459,7 @@
       ]
     },
     {
-      "name": "ARCHIVE_ClearAndFreeHead",
+      "name": "ClearAndFreeHead",
       "address": "0045bd40",
       "lines": [
         {
@@ -469,8 +469,8 @@
       ],
       "namespace": "D2Client::Archive",
       "calledFunctions": [
-        "ARCHIVE_ClearAndFreeHead",
-        "ARCHIVE_ClearList"
+        "ClearAndFreeHead",
+        "ClearList"
       ],
       "usedTypes": [
         "StormLinkStrc",
@@ -487,7 +487,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0045bd80",
+      "name": "InitLink3",
       "address": "0045bd80",
       "lines": [
         {
@@ -497,7 +497,7 @@
       ],
       "namespace": "D2Client::Archive",
       "calledFunctions": [
-        "Unreferenced_0045bd80"
+        "InitLink3"
       ],
       "usedTypes": [
         "uint32_t"
@@ -511,7 +511,7 @@
       ]
     },
     {
-      "name": "LINKEDLIST_UnlinkSelf_Unref_0045bd90",
+      "name": "LinkedListUnlinkSelf3",
       "address": "0045bd90",
       "lines": [
         {
@@ -521,7 +521,7 @@
       ],
       "namespace": "D2Client::Archive",
       "calledFunctions": [
-        "LINKEDLIST_UnlinkSelf_Unref_0045bd90"
+        "LinkedListUnlinkSelf3"
       ],
       "usedTypes": [
         "StormLinkStrc"
@@ -535,7 +535,7 @@
       ]
     },
     {
-      "name": "ARCHIVE_AllocNode",
+      "name": "AllocNode",
       "address": "0045bdd0",
       "lines": [
         {
@@ -545,9 +545,9 @@
       ],
       "namespace": "D2Client::Archive",
       "calledFunctions": [
-        "ARCHIVE_AllocNode",
+        "AllocNode",
         "SMemAlloc",
-        "ARCHIVE_LinkNode"
+        "LinkNode"
       ],
       "usedTypes": [
         "int *",
@@ -575,7 +575,7 @@
       ]
     },
     {
-      "name": "ARCHIVE_FreeNode",
+      "name": "FreeNode",
       "address": "0045be30",
       "lines": [
         {
@@ -585,7 +585,7 @@
       ],
       "namespace": "D2Client::Archive",
       "calledFunctions": [
-        "ARCHIVE_FreeNode",
+        "FreeNode",
         "SMemFree"
       ],
       "usedTypes": [
@@ -607,7 +607,7 @@
       ]
     },
     {
-      "name": "ARCHIVE_RemoveNode",
+      "name": "RemoveNode",
       "address": "0045be90",
       "lines": [
         {
@@ -617,7 +617,7 @@
       ],
       "namespace": "D2Client::Archive",
       "calledFunctions": [
-        "ARCHIVE_RemoveNode",
+        "RemoveNode",
         "SMemFree"
       ],
       "usedTypes": [
@@ -639,7 +639,7 @@
       ]
     },
     {
-      "name": "ARCHIVE_WriteMemoryCheckReport",
+      "name": "WriteMemoryCheckReport",
       "address": "0045bf00",
       "lines": [
         {
@@ -649,14 +649,14 @@
       ],
       "namespace": "D2Client::Archive",
       "calledFunctions": [
-        "ARCHIVE_WriteMemoryCheckReport",
-        "ARCHIVE_WriteFormattedText",
+        "WriteMemoryCheckReport",
+        "WriteFormattedText",
         "SMemFindNextHeap",
         "SMemAlloc",
-        "ARCHIVE_LinkNode",
+        "LinkNode",
         "SMemGetHeapByCaller",
         "SMemFindNextBlock",
-        "ARCHIVE_ClearList"
+        "ClearList"
       ],
       "usedTypes": [
         "SMemBlockDetailsStrc",

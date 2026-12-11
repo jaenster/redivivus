@@ -30,7 +30,7 @@ static char s___AUTALLOCREC___00711480[16] = {
 namespace D2Client::Archive {
 
 // Writes formatted text to a file handle using wvsprintfA. Variadic printf-style format arguments follow pFormat on the stack. Epilogue is a bare RET (no stack cleanup by callee), so the convention is __cdecl, not __stdcall.
-BOOL ARCHIVE_WriteFormattedText(HANDLE hFile, char * pFormat, ...) {
+BOOL WriteFormattedText(HANDLE hFile, char * pFormat, ...) {
     int _bResult;
     va_list __va;
     va_start(__va, pFormat);
@@ -41,7 +41,7 @@ BOOL ARCHIVE_WriteFormattedText(HANDLE hFile, char * pFormat, ...) {
     return _bResult;
 }
 
-StormLinkStrc * __thiscall ARCHIVE_ComputeAddress(StormLinkStrc * pNode, intptr_t nBaseAddr) {
+StormLinkStrc * __thiscall CalcAddress(StormLinkStrc * pNode, intptr_t nBaseAddr) {
     intptr_t nOffset = pNode->pNext;
     if (nOffset < 0) {
       return (StormLinkStrc*)~nOffset;
@@ -53,36 +53,36 @@ StormLinkStrc * __thiscall ARCHIVE_ComputeAddress(StormLinkStrc * pNode, intptr_
     return (StormLinkStrc*)(nOffset + nBaseAddr);
 }
 
-intptr_t __fastcall Unreferenced_0045b9d0(StormLinkStrc * pLink) {
+intptr_t __fastcall GetNextNode(StormLinkStrc * pLink) {
     return pLink->pNext <= 0 ? 0 : pLink->pNext;
 }
 
-uintptr_t __fastcall Unreferenced_0045b9e0(StormLinkStrc * pLink) {
+uintptr_t __fastcall ArchiveGetNextLink(StormLinkStrc * pLink) {
     return pLink->pNext;
 }
 
-intptr_t __fastcall Unreferenced_0045ba80(StormLinkedListStrc * pList) {
+intptr_t __fastcall InitTerminator(StormLinkedListStrc * pList) {
     StormLinkStrc* pSVar1 = &pList->head;
     pSVar1->pPrevLink = pSVar1;
     pList->head.pNext = ~(uintptr_t)pSVar1;
     return ~(uintptr_t)pSVar1;
 }
 
-intptr_t __fastcall Unreferenced_0045baa0(StormLinkStrc * pLink) {
+intptr_t __fastcall GetNextNode2(StormLinkStrc * pLink) {
     return pLink->pNext <= 0 ? 0 : pLink->pNext;
 }
 
-uint32_t __fastcall Unreferenced_0045bab0(int * pList) {
+uint32_t __fastcall GetHead(int * pList) {
     return pList[2] <= 0 ? 0 : pList[2];
 }
 
-uint32_t * __fastcall Unreferenced_0045bac0(uint32_t * pData) {
+uint32_t * __fastcall InitLink(uint32_t * pData) {
     *pData = 0;
     pData[1] = 0;
     return pData;
 }
 
-void __fastcall LINKEDLIST_UnlinkSelf_Unref_0045bad0(StormLinkStrc * pNode) {
+void __fastcall LinkedListUnlinkSelf(StormLinkStrc * pNode) {
     StormLinkStrc** piVar3;
     StormLinkStrc* pSVar1 = pNode->pPrevLink;
     if (!pSVar1) {
@@ -96,7 +96,7 @@ void __fastcall LINKEDLIST_UnlinkSelf_Unref_0045bad0(StormLinkStrc * pNode) {
     pNode->pNext = 0;
 }
 
-int32_t __thiscall ARCHIVE_GetNodeOrDefault(int32_t pThis, int32_t nNode) {
+int32_t __thiscall GetNodeOrDefault(int32_t pThis, int32_t nNode) {
     if (nNode) {
       return nNode;
     }
@@ -105,7 +105,7 @@ int32_t __thiscall ARCHIVE_GetNodeOrDefault(int32_t pThis, int32_t nNode) {
     return nNode;
 }
 
-uintptr_t __thiscall ARCHIVE_GetNodeValue(StormLinkedListStrc * pThis, StormLinkStrc * nNode) {
+uintptr_t __thiscall GetNodeValue(StormLinkedListStrc * pThis, StormLinkStrc * nNode) {
     if (!nNode) {
       nNode = &pThis->head;
     }
@@ -113,7 +113,7 @@ uintptr_t __thiscall ARCHIVE_GetNodeValue(StormLinkedListStrc * pThis, StormLink
     return nNode->pNext <= 0 ? 0 : nNode->pNext;
 }
 
-void __thiscall ARCHIVE_UnlinkNode(StormLinkedListStrc * pThis, int * pNode) {
+void __thiscall UnlinkNode(StormLinkedListStrc * pThis, int * pNode) {
     StormLinkStrc** pPrevLink;
     if (!pNode) {
       pNode = (int*)&pThis->head;
@@ -143,7 +143,7 @@ StormLinkedListStrc * __fastcall Unreferenced_0045bbc0(StormLinkedListStrc * pLi
     return pList;
 }
 
-void __thiscall ARCHIVE_LinkNode(StormLinkedListStrc * pList, StormLinkStrc * pNode, int32_t nMode, StormLinkStrc * pTarget) {
+void __thiscall LinkNode(StormLinkedListStrc * pList, StormLinkStrc * pNode, int32_t nMode, StormLinkStrc * pTarget) {
     StormLinkStrc** pPrevLink;
     StormLinkStrc* pCurNode = pNode;
     if (!pNode) {
@@ -183,7 +183,7 @@ void __thiscall ARCHIVE_LinkNode(StormLinkedListStrc * pList, StormLinkStrc * pN
     }
 }
 
-intptr_t __thiscall ARCHIVE_GetNodeSize(StormLinkedListStrc * pThis, StormLinkStrc * nNode) {
+intptr_t __thiscall GetNodeSize(StormLinkedListStrc * pThis, StormLinkStrc * nNode) {
     if (nNode) {
       return nNode->pNext;
     }
@@ -191,13 +191,13 @@ intptr_t __thiscall ARCHIVE_GetNodeSize(StormLinkedListStrc * pThis, StormLinkSt
     return pThis->head.pNext;
 }
 
-StormLinkStrc * __fastcall Unreferenced_0045bcb0(StormLinkStrc * pLink) {
+StormLinkStrc * __fastcall InitLink2(StormLinkStrc * pLink) {
     pLink->pPrevLink = 0;
     pLink->pNext = 0;
     return pLink;
 }
 
-void __fastcall LINKEDLIST_UnlinkSelf_Unref_0045bcc0(StormLinkStrc * pNode) {
+void __fastcall LinkedListUnlinkSelf2(StormLinkStrc * pNode) {
     StormLinkStrc** piVar3;
     StormLinkStrc* pSVar1 = pNode->pPrevLink;
     if (!pSVar1) {
@@ -211,9 +211,9 @@ void __fastcall LINKEDLIST_UnlinkSelf_Unref_0045bcc0(StormLinkStrc * pNode) {
     pNode->pNext = 0;
 }
 
-void __fastcall ARCHIVE_ClearAndFreeHead(StormLinkedListStrc * nList) {
+void __fastcall ClearAndFreeHead(StormLinkedListStrc * nList) {
     StormLinkStrc** pPrevLink;
-    ARCHIVE_ClearList(nList);
+    ClearList(nList);
     StormLinkStrc* pSVar1 = &nList->head;
     StormLinkStrc* nNext = pSVar1->pPrevLink;
     if (!nNext) {
@@ -227,13 +227,13 @@ void __fastcall ARCHIVE_ClearAndFreeHead(StormLinkedListStrc * nList) {
     pSVar1->pNext = 0;
 }
 
-uint32_t * __fastcall Unreferenced_0045bd80(uint32_t * pData) {
+uint32_t * __fastcall InitLink3(uint32_t * pData) {
     *pData = 0;
     pData[1] = 0;
     return pData;
 }
 
-void __fastcall LINKEDLIST_UnlinkSelf_Unref_0045bd90(StormLinkStrc * pNode) {
+void __fastcall LinkedListUnlinkSelf3(StormLinkStrc * pNode) {
     StormLinkStrc** piVar3;
     StormLinkStrc* pSVar1 = pNode->pPrevLink;
     if (!pSVar1) {
@@ -247,7 +247,7 @@ void __fastcall LINKEDLIST_UnlinkSelf_Unref_0045bd90(StormLinkStrc * pNode) {
     pNode->pNext = 0;
 }
 
-StormLinkStrc * __thiscall ARCHIVE_AllocNode(StormLinkedListStrc * pList, int32_t nLinkMode, int32_t nSize, uint32_t dwAllocFlags) {
+StormLinkStrc * __thiscall AllocNode(StormLinkedListStrc * pList, int32_t nLinkMode, int32_t nSize, uint32_t dwAllocFlags) {
     StormLinkStrc* pNodeNew = (StormLinkStrc*)Storm::Source::SMem::SMemAlloc(nSize + sizeof(TALLOCREC), s___AUTALLOCREC___00711480, -2, dwAllocFlags | 8);
     StormLinkStrc* pNode;
     if (pNodeNew) {
@@ -258,13 +258,13 @@ StormLinkStrc * __thiscall ARCHIVE_AllocNode(StormLinkedListStrc * pList, int32_
       pNode = 0;
     }
     if (nLinkMode) {
-      ARCHIVE_LinkNode(pList, pNode, nLinkMode, nullptr);
+      LinkNode(pList, pNode, nLinkMode, nullptr);
     }
 
     return pNode;
 }
 
-int * __thiscall ARCHIVE_FreeNode(StormLinkStrc * pNode, uint8_t byFree) {
+int * __thiscall FreeNode(StormLinkStrc * pNode, uint8_t byFree) {
     StormLinkStrc** pPrevLink;
     StormLinkStrc* nNext = pNode->pPrevLink;
     if (nNext) {
@@ -281,7 +281,7 @@ int * __thiscall ARCHIVE_FreeNode(StormLinkStrc * pNode, uint8_t byFree) {
     return (int*)pNode;
 }
 
-uintptr_t __thiscall ARCHIVE_RemoveNode(StormLinkedListStrc * pThis, StormLinkStrc * pNode) {
+uintptr_t __thiscall RemoveNode(StormLinkedListStrc * pThis, StormLinkStrc * pNode) {
     StormLinkStrc** pPrevLink;
     StormLinkStrc* pSVar1 = pNode ? pNode : &pThis->head;
     uintptr_t nValue = pSVar1->pNext <= 0 ? 0 : pSVar1->pNext; // steer-ok: the next link is read before the unlink below clears it
@@ -329,10 +329,10 @@ static D2_FORCEINLINE void ARCHIVE_LinkRecToHead(StormLinkedListStrc* pList, TAL
     pList->head.pNext = (intptr_t)pRec;
 }
 
-void ARCHIVE_WriteMemoryCheckReport() {
+void WriteMemoryCheckReport() {
     HANDLE hFile = CreateFileA("D2Mem.txt", 0x40000000, 0, (LPSECURITY_ATTRIBUTES)0x0, 2, 0x80, (HANDLE)0x0);
-    ARCHIVE_WriteFormattedText(hFile, "D2 MEMORY CHECK\n");
-    ARCHIVE_WriteFormattedText(hFile, "================================================\n\n");
+    WriteFormattedText(hFile, "D2 MEMORY CHECK\n");
+    WriteFormattedText(hFile, "================================================\n\n");
 
     StormLinkedListStrc sRecList;
     sRecList.nLinkOffset = 0;
@@ -361,7 +361,7 @@ void ARCHIVE_WriteMemoryCheckReport() {
             pCurrent = pNext;
           }
 
-          ARCHIVE_LinkNode(&sRecList, (StormLinkStrc*)pNewRec, 1, (StormLinkStrc*)pCurrent);
+          LinkNode(&sRecList, (StormLinkStrc*)pNewRec, 1, (StormLinkStrc*)pCurrent);
         }
       } else {
         ARCHIVE_LinkRecToHead(&sRecList, pNewRec);
@@ -375,9 +375,9 @@ void ARCHIVE_WriteMemoryCheckReport() {
     uint32_t nTotalMax = 0;
     uint32_t nTotalRegions = 0;
     int nHeapCount = 0;
-    ARCHIVE_WriteFormattedText(hFile, "      SIZE|    BLOCKS|  RESERVED| COMMITTED|       MAX|   REGIONS|FILENAME:LINE\n");
+    WriteFormattedText(hFile, "      SIZE|    BLOCKS|  RESERVED| COMMITTED|       MAX|   REGIONS|FILENAME:LINE\n");
     for (TALLOCREC* pRec = (TALLOCREC*)((((intptr_t)sRecList.head.pNext <= 0) - 1) & sRecList.head.pNext); (intptr_t)pRec > 0; pRec = (TALLOCREC*)pRec->m_link.m_next) {
-      ARCHIVE_WriteFormattedText(hFile, "%10d|%10d|%10d|%10d|%10d|%10d|%s:%d\n", pRec->sHeapDetails.dwAllocatedBytes, pRec->sHeapDetails.nAllocatedBlocks, pRec->sHeapDetails.dwReservedBytes, pRec->sHeapDetails.dwCommittedBytes, pRec->sHeapDetails.dwMaximumSize, pRec->sHeapDetails.nRegions, pRec->sHeapDetails.szFilename, pRec->sHeapDetails.nLineNumber);
+      WriteFormattedText(hFile, "%10d|%10d|%10d|%10d|%10d|%10d|%s:%d\n", pRec->sHeapDetails.dwAllocatedBytes, pRec->sHeapDetails.nAllocatedBlocks, pRec->sHeapDetails.dwReservedBytes, pRec->sHeapDetails.dwCommittedBytes, pRec->sHeapDetails.dwMaximumSize, pRec->sHeapDetails.nRegions, pRec->sHeapDetails.szFilename, pRec->sHeapDetails.nLineNumber);
       nTotalBytes += pRec->sHeapDetails.dwAllocatedBytes;
       nTotalBlocks += pRec->sHeapDetails.nAllocatedBlocks;
       nTotalReserved += pRec->sHeapDetails.dwReservedBytes;
@@ -387,15 +387,15 @@ void ARCHIVE_WriteMemoryCheckReport() {
       ++nHeapCount;
     }
 
-    ARCHIVE_WriteFormattedText(hFile, "================================================\n\n");
-    ARCHIVE_WriteFormattedText(hFile, "NUM HEAPS:       %10d\n", nHeapCount);
-    ARCHIVE_WriteFormattedText(hFile, "TOTAL MEMORY:    %10d\n", nTotalBytes);
-    ARCHIVE_WriteFormattedText(hFile, "TOTAL BLOCKS:    %10d\n", nTotalBlocks);
-    ARCHIVE_WriteFormattedText(hFile, "TOTAL RESERVED:  %10d\n", nTotalReserved);
-    ARCHIVE_WriteFormattedText(hFile, "TOTAL COMMITTED: %10d\n", nTotalCommitted);
-    ARCHIVE_WriteFormattedText(hFile, "TOTAL MAX:       %10d\n", nTotalMax);
-    ARCHIVE_WriteFormattedText(hFile, "TOTAL REGIONS:   %10d\n\n\n\n\n", nTotalRegions);
-    ARCHIVE_WriteFormattedText(hFile, "================================================\n\n");
+    WriteFormattedText(hFile, "================================================\n\n");
+    WriteFormattedText(hFile, "NUM HEAPS:       %10d\n", nHeapCount);
+    WriteFormattedText(hFile, "TOTAL MEMORY:    %10d\n", nTotalBytes);
+    WriteFormattedText(hFile, "TOTAL BLOCKS:    %10d\n", nTotalBlocks);
+    WriteFormattedText(hFile, "TOTAL RESERVED:  %10d\n", nTotalReserved);
+    WriteFormattedText(hFile, "TOTAL COMMITTED: %10d\n", nTotalCommitted);
+    WriteFormattedText(hFile, "TOTAL MAX:       %10d\n", nTotalMax);
+    WriteFormattedText(hFile, "TOTAL REGIONS:   %10d\n\n\n\n\n", nTotalRegions);
+    WriteFormattedText(hFile, "================================================\n\n");
 
     nHeapId = Storm::Source::SMem::SMemGetHeapByCaller("SOURCE\\D2HELL\\Src\\Archive.cpp", 0xf5);
     SMemBlockDetailsStrc sBlockInfo;
@@ -408,7 +408,7 @@ void ARCHIVE_WriteMemoryCheckReport() {
       if ((uint32_t)sBlockInfo.nBlockSize > 0x220 && sBlockInfo.bValid && sBlockInfo.bAllocated) {
         for (uint32_t* pScan = (uint32_t*)pBlock; pScan < (uint32_t*)((char*)pBlock + sBlockInfo.nBlockSize); ++pScan) {
           if (pScan[0] == 0x4c4f4144 && pScan[1] == 0x4655434b && pScan[2] == 0x54484953 && pScan[3] == 0x4e4f5720) {
-            ARCHIVE_WriteFormattedText(hFile, "%8d\t%50s\t(%s:%d)\n", pScan[5], (char*)(pScan + 0x47), (char*)(pScan + 6), pScan[4]);
+            WriteFormattedText(hFile, "%8d\t%50s\t(%s:%d)\n", pScan[5], (char*)(pScan + 0x47), (char*)(pScan + 6), pScan[4]);
             nAllocTotal += pScan[5];
             nBlockTotal += sBlockInfo.nBlockSize;
             ++nAllocCount;
@@ -418,11 +418,11 @@ void ARCHIVE_WriteMemoryCheckReport() {
       }
     }
 
-    ARCHIVE_WriteFormattedText(hFile, "TOTAL MEMORY: %8d\n", nAllocTotal);
-    ARCHIVE_WriteFormattedText(hFile, "TOTAL ALLOC:  %8d\n", nBlockTotal);
-    ARCHIVE_WriteFormattedText(hFile, "TOTAL BLOCKS: %8d\n\n\n\n", nAllocCount);
+    WriteFormattedText(hFile, "TOTAL MEMORY: %8d\n", nAllocTotal);
+    WriteFormattedText(hFile, "TOTAL ALLOC:  %8d\n", nBlockTotal);
+    WriteFormattedText(hFile, "TOTAL BLOCKS: %8d\n\n\n\n", nAllocCount);
     CloseHandle(hFile);
-    ARCHIVE_ClearList(&sRecList);
+    ClearList(&sRecList);
     ARCHIVE_UnlinkLink(&sRecList.head);
 }
 #endif

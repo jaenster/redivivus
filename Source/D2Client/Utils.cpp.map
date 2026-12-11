@@ -4,7 +4,7 @@
   "file": "Source/D2Client/Utils.cpp",
   "functions": [
     {
-      "name": "UTILS_OnUnitModeChange_NoOp",
+      "name": "OnUnitModeChangeNoOp",
       "address": "004e4020",
       "lines": [
         {
@@ -14,12 +14,12 @@
       ],
       "namespace": "D2Client::_Utils",
       "calledFunctions": [
-        "UTILS_OnUnitModeChange_NoOp"
+        "OnUnitModeChangeNoOp"
       ],
       "dh": "630f88d4"
     },
     {
-      "name": "UTILS_OnUnitModeChange_NoOp_Unref_004e4030",
+      "name": "OnUnitModeChangeNoOp2",
       "address": "004e4030",
       "lines": [
         {
@@ -29,12 +29,12 @@
       ],
       "namespace": "D2Client::_Utils",
       "calledFunctions": [
-        "UTILS_OnUnitModeChange_NoOp_Unref_004e4030"
+        "OnUnitModeChangeNoOp2"
       ],
       "dh": "a06fa9a3"
     },
     {
-      "name": "ANIM_OnSkillCastStub",
+      "name": "AnimOnSkillCastStub",
       "address": "004e4050",
       "lines": [
         {
@@ -44,7 +44,7 @@
       ],
       "namespace": "D2Client::_Utils",
       "calledFunctions": [
-        "ANIM_OnSkillCastStub"
+        "AnimOnSkillCastStub"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -62,7 +62,7 @@
       ]
     },
     {
-      "name": "UTILS_SqrtFloat",
+      "name": "SqrtFloat",
       "address": "004e4060",
       "lines": [
         {
@@ -72,7 +72,7 @@
       ],
       "namespace": "D2Client::_Utils",
       "calledFunctions": [
-        "UTILS_SqrtFloat",
+        "SqrtFloat",
         "__CIsqrt"
       ],
       "dh": "046ae60b",
@@ -84,7 +84,7 @@
       ]
     },
     {
-      "name": "thunk___CIsqrt",
+      "name": "CIsqrtThunk",
       "address": "004e4080",
       "lines": [
         {
@@ -94,7 +94,7 @@
       ],
       "namespace": "D2Client::_Utils",
       "calledFunctions": [
-        "thunk___CIsqrt",
+        "CIsqrtThunk",
         "__CIsqrt"
       ],
       "dh": "be575dcd",
@@ -117,7 +117,7 @@
       "namespace": "D2Client::_Utils",
       "calledFunctions": [
         "RollRandomNumerUpToArgument",
-        "GetPlayerUnit_UI"
+        "GetPlayerUnitUI"
       ],
       "usedTypes": [
         "D2SeedStrc",
@@ -188,7 +188,7 @@
       ]
     },
     {
-      "name": "CalculateHypotenuse",
+      "name": "CalcHypotenuse",
       "address": "004e4130",
       "lines": [
         {
@@ -198,7 +198,7 @@
       ],
       "namespace": "D2Client::_Utils",
       "calledFunctions": [
-        "CalculateHypotenuse",
+        "CalcHypotenuse",
         "__CIsqrt"
       ],
       "dh": "f81a5a00",
@@ -214,7 +214,7 @@
       ]
     },
     {
-      "name": "CalculateHypotenusePowered",
+      "name": "CalcHypotenusePowered",
       "address": "004e4160",
       "lines": [
         {
@@ -224,7 +224,7 @@
       ],
       "namespace": "D2Client::_Utils",
       "calledFunctions": [
-        "CalculateHypotenusePowered"
+        "CalcHypotenusePowered"
       ],
       "dh": "6d1e53bc",
       "paramStorage": [
@@ -239,7 +239,7 @@
       ]
     },
     {
-      "name": "ANIM_OnSkillCastStub_Unref_004f52c0",
+      "name": "AnimOnSkillCastStub2",
       "address": "004f52c0",
       "lines": [
         {
@@ -249,12 +249,12 @@
       ],
       "namespace": "D2Client::_Utils",
       "calledFunctions": [
-        "ANIM_OnSkillCastStub_Unref_004f52c0"
+        "AnimOnSkillCastStub2"
       ],
       "dh": "bce85573"
     },
     {
-      "name": "ANIM_OnSkillCastStub_Unref_004f52d0",
+      "name": "AnimOnSkillCastStub3",
       "address": "004f52d0",
       "lines": [
         {
@@ -264,7 +264,7 @@
       ],
       "namespace": "D2Client::_Utils",
       "calledFunctions": [
-        "ANIM_OnSkillCastStub_Unref_004f52d0"
+        "AnimOnSkillCastStub3"
       ],
       "dh": "bf5a2f6f"
     }
