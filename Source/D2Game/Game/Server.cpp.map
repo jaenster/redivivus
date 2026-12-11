@@ -1986,7 +1986,7 @@
         "SUNIT_SpawnPresetUnitsForRoom",
         "SUNITINACTIVE_RoomInit",
         "OBJECT_PopulateRoomObjects",
-        "MONSTER_SpawnRoomMonsters"
+        "SpawnRoomMonsters"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -2016,11 +2016,11 @@
       "namespace": "D2Game::GAME::Server",
       "calledFunctions": [
         "SetSomeRoomFlags",
-        "MONSTER_TrySpawnWanderingMonster",
+        "TrySpawnWanderingMonster",
         "SUNIT_SpawnPresetUnitsForRoom",
         "SUNITINACTIVE_RoomInit",
         "OBJECT_PopulateRoomObjects",
-        "MONSTER_SpawnRoomMonsters",
+        "SpawnRoomMonsters",
         "DrlgRoomSetUnitInactiveProcessed",
         "DrlgRoomIsUnitInactiveProcessed"
       ],
@@ -2057,11 +2057,11 @@
         "UnrecoverableInternalErrorHalt",
         "exit",
         "DrlgRoomGetRoomFromAct",
-        "MONSTER_TrySpawnWanderingMonster",
+        "TrySpawnWanderingMonster",
         "SUNIT_SpawnPresetUnitsForRoom",
         "SUNITINACTIVE_RoomInit",
         "OBJECT_PopulateRoomObjects",
-        "MONSTER_SpawnRoomMonsters",
+        "SpawnRoomMonsters",
         "DrlgRoomSetUnitInactiveProcessed",
         "DrlgRoomIsUnitInactiveProcessed"
       ],
@@ -2332,7 +2332,7 @@
         "UpdateClients",
         "ProcessUnitUpdateFlags",
         "FreePendingDrlgDeletes",
-        "QUEST_ProcessQuestTimers",
+        "ProcessQuestTimers",
         "CleanupIdleRooms",
         "FreeDungeons",
         "GAME_FreeUnusedItemsPeriodic"

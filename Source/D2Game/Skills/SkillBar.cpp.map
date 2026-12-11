@@ -363,7 +363,7 @@
         "SKILLBAR_Callback_FindTargetForTaunt",
         "SKILLS_CanSwitchAi",
         "CheckForModeZeroDeath",
-        "AIGENERAL_GetOwnerData"
+        "GetOwnerData"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -402,8 +402,8 @@
         "memset",
         "ItemStatCostGetLine",
         "SKILLNEC_ApplyCurseToUnit",
-        "SetDwArgsIfNotNeg0x29a",
-        "MONSTERAI_SetOwnerGUIDAndType",
+        "SetArgsIfNotNeg0x29a",
+        "SetOwnerGUIDAndType",
         "EVENT_RemoveUnitTimersByType",
         "SetEvent",
         "SetTargetUnitForDynamicUnit"
@@ -1253,8 +1253,8 @@
       "namespace": "D2Game::SKILLS::SkillBar",
       "calledFunctions": [
         "SKILLBAR_InitChargeTarget",
-        "MONSTER_RecalculateCombatStats",
-        "MONSTER_AttackTarget",
+        "RecalculateCombatStats",
+        "AttackTarget",
         "DAMAGE_ProcessCombatQueueEntry",
         "SetParam3",
         "SetParam4"

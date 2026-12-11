@@ -4,7 +4,7 @@
   "file": "Source/D2Game/Quests/A3Q1.cpp",
   "functions": [
     {
-      "name": "Objects_InitFn49_HratliStart",
+      "name": "InitFuncHratliStart",
       "address": "005b70b0",
       "lines": [
         {
@@ -14,9 +14,9 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q1",
       "calledFunctions": [
-        "Objects_InitFn49_HratliStart",
+        "InitFuncHratliStart",
         "GetQuestDataByQuestNoInternal",
-        "QUEST_GetQuestRecordState",
+        "GetQuestRecordState",
         "FindUnitFromTable",
         "SpawnMonsterAtRoomPos"
       ],
@@ -35,7 +35,7 @@
       ]
     },
     {
-      "name": "Q17_GetHratliCoords",
+      "name": "GetHratliCoords",
       "address": "005b7120",
       "lines": [
         {
@@ -45,7 +45,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q1",
       "calledFunctions": [
-        "Q17_GetHratliCoords",
+        "GetHratliCoords",
         "GetQuestDataByQuestNoInternal"
       ],
       "usedTypes": [
@@ -67,7 +67,7 @@
       ]
     },
     {
-      "name": "Objects_InitFn50_HratliEnd",
+      "name": "InitFuncHratliEnd",
       "address": "005b7160",
       "lines": [
         {
@@ -77,9 +77,9 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q1",
       "calledFunctions": [
-        "Objects_InitFn50_HratliEnd",
+        "InitFuncHratliEnd",
         "GetQuestDataByQuestNoInternal",
-        "QUEST_GetQuestRecordState",
+        "GetQuestRecordState",
         "FindUnitFromTable",
         "SpawnMonsterAtRoomPos",
         "GetMonsterMapAi",
@@ -101,7 +101,7 @@
       ]
     },
     {
-      "name": "Q17_SetupHratliMapAi",
+      "name": "InitHratliMapAi",
       "address": "005b7230",
       "lines": [
         {
@@ -111,7 +111,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q1",
       "calledFunctions": [
-        "Q17_SetupHratliMapAi",
+        "InitHratliMapAi",
         "GetQuestDataByQuestNoInternal",
         "FindUnitFromTable",
         "GetMonsterMapAi",
@@ -135,7 +135,7 @@
       ]
     },
     {
-      "name": "Q18_ActiveFilter",
+      "name": "ActiveFilter",
       "address": "005b72b0",
       "lines": [
         {
@@ -145,7 +145,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q1",
       "calledFunctions": [
-        "Q18_ActiveFilter",
+        "ActiveFilter",
         "GetQuestState",
         "HasQuestItem"
       ],
@@ -180,7 +180,7 @@
       ]
     },
     {
-      "name": "Q18_InitObjectMode",
+      "name": "InitObjectMode",
       "address": "005b7310",
       "lines": [
         {
@@ -190,7 +190,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q1",
       "calledFunctions": [
-        "Q18_InitObjectMode",
+        "InitObjectMode",
         "ChangeAnimMode"
       ],
       "usedTypes": [
@@ -210,7 +210,7 @@
       ]
     },
     {
-      "name": "Q18_PlayerNotifyCompleted",
+      "name": "PlayerNotifyCompleted",
       "address": "005b7340",
       "lines": [
         {
@@ -220,10 +220,10 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q1",
       "calledFunctions": [
-        "Q18_PlayerNotifyCompleted",
+        "PlayerNotifyCompleted",
         "GetPlayerData",
         "GetQuestState",
-        "QUEST_SendQuestUpdateToPlayer"
+        "SendQuestUpdateToPlayer"
       ],
       "usedTypes": [
         "D2BitBufferStrc",
@@ -248,7 +248,7 @@
       ]
     },
     {
-      "name": "Q18_PlayerUpdateTomeState",
+      "name": "PlayerUpdateTomeState",
       "address": "005b73a0",
       "lines": [
         {
@@ -258,7 +258,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q1",
       "calledFunctions": [
-        "Q18_PlayerUpdateTomeState",
+        "PlayerUpdateTomeState",
         "GetPlayerData",
         "GetQuestState",
         "GetQuestDataByQuestNoInternal",
@@ -287,7 +287,7 @@
       ]
     },
     {
-      "name": "Q18_Callback00_NpcActivate",
+      "name": "NpcActivateCallback",
       "address": "005b7400",
       "lines": [
         {
@@ -297,11 +297,11 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q1",
       "calledFunctions": [
-        "Q18_Callback00_NpcActivate",
+        "NpcActivateCallback",
         "GetPlayerData",
         "GetQuestState",
         "HasQuestItem",
-        "QUEST_HasPlayerParticipated",
+        "HasPlayerParticipated",
         "AddGossipMessageOnMonster"
       ],
       "usedTypes": [
@@ -344,7 +344,7 @@
         "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
         "SetQuestState",
-        "QUEST_SendQuestInfoToUnit"
+        "SendQuestInfoToUnit"
       ],
       "usedTypes": [
         "D2BitBufferStrc",
@@ -446,7 +446,7 @@
       ]
     },
     {
-      "name": "Q18_Callback10_PlayerLeavesGame",
+      "name": "PlayerLeavesGameCallback",
       "address": "005b7610",
       "lines": [],
       "namespace": "D2Game::Quests::QUESTS::A3Q1",
@@ -469,7 +469,7 @@
       ]
     },
     {
-      "name": "Q18_Callback03_ChangedLevel",
+      "name": "ChangedLevelCallback",
       "address": "005b7620",
       "lines": [
         {
@@ -479,12 +479,12 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q1",
       "calledFunctions": [
-        "Q18_Callback03_ChangedLevel",
-        "QUESTGUID_RemovePlayerFromQuest",
+        "ChangedLevelCallback",
+        "RemovePlayerFromQuest",
         "GetPlayerData",
         "GetQuestState",
-        "QUEST_SetStateAndBroadcast",
-        "QUEST_SetStateFlag",
+        "SetStateAndBroadcast",
+        "SetStateFlag",
         "IteratePlayerOrMonsterUnits"
       ],
       "usedTypes": [
@@ -508,7 +508,7 @@
       ]
     },
     {
-      "name": "QUEST_StateHandler_PlayTomeHandInSound",
+      "name": "StateHandlerPlayTomeHandInSound",
       "address": "005b76e0",
       "lines": [
         {
@@ -518,7 +518,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q1",
       "calledFunctions": [
-        "QUEST_StateHandler_PlayTomeHandInSound",
+        "StateHandlerPlayTomeHandInSound",
         "SetupUpdateEvent_AttachEventSound"
       ],
       "usedTypes": [
@@ -540,7 +540,7 @@
       ]
     },
     {
-      "name": "Q18_Callback11_ScrollMessage",
+      "name": "ScrollMessageCallback",
       "address": "005b7740",
       "lines": [
         {
@@ -550,17 +550,17 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q1",
       "calledFunctions": [
-        "Q18_Callback11_ScrollMessage",
+        "ScrollMessageCallback",
         "GetPlayerData",
         "GetQuestState",
-        "QUEST_SetStateFlag",
-        "QUEST_SetStateAndBroadcast",
+        "SetStateFlag",
+        "SetStateAndBroadcast",
         "IteratePlayerOrMonsterUnits",
-        "QUEST_SendNpcGossipPacket",
+        "SendNpcGossipPacket",
         "HasQuestItem",
-        "QUEST_RemoveQuestItemFromPlayer",
-        "QUESTGUID_AddPlayerToList",
-        "QUEST_SetQuestRecordState",
+        "RemoveQuestItemFromPlayer",
+        "AddPlayerToList",
+        "SetQuestRecordState",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -589,7 +589,7 @@
       ]
     },
     {
-      "name": "Q18_Callback04_ItemPickedUp",
+      "name": "ItemPickedUpCallback",
       "address": "005b7970",
       "lines": [
         {
@@ -599,11 +599,11 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q1",
       "calledFunctions": [
-        "Q18_Callback04_ItemPickedUp",
-        "QUEST_DebugPrint",
-        "QUEST_SetStateAndBroadcast",
-        "QUEST_SetStateFlag",
-        "QUESTGUID_AddPlayerToList"
+        "ItemPickedUpCallback",
+        "DebugPrint",
+        "SetStateAndBroadcast",
+        "SetStateFlag",
+        "AddPlayerToList"
       ],
       "usedTypes": [
         "D2QuestArgStrc",
@@ -623,7 +623,7 @@
       ]
     },
     {
-      "name": "Q18_Callback05_ItemDropped",
+      "name": "ItemDroppedCallback",
       "address": "005b7a00",
       "lines": [
         {
@@ -633,10 +633,10 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q1",
       "calledFunctions": [
-        "Q18_Callback05_ItemDropped",
-        "QUESTGUID_RemovePlayerFromList",
-        "QUEST_SetStateFlag",
-        "QUEST_SetStateAndBroadcast"
+        "ItemDroppedCallback",
+        "RemovePlayerFromList",
+        "SetStateFlag",
+        "SetStateAndBroadcast"
       ],
       "usedTypes": [
         "D2QuestArgStrc",
@@ -656,7 +656,7 @@
       ]
     },
     {
-      "name": "OBJOP_A3Q1_ActivateLamEsensTome",
+      "name": "ObjOpActivateLamEsensTome",
       "address": "005b7a60",
       "lines": [
         {
@@ -666,15 +666,15 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q1",
       "calledFunctions": [
-        "OBJOP_A3Q1_ActivateLamEsensTome",
+        "ObjOpActivateLamEsensTome",
         "GetQuestDataByQuestNoInternal",
         "GetPlayerData",
         "GetQuestState",
         "SetupUpdateEvent_AttachEventSound",
         "ITEM_RewardItemToDrop",
         "ChangeAnimMode",
-        "QUEST_SetStateFlag",
-        "QUEST_SetStateAndBroadcast"
+        "SetStateFlag",
+        "SetStateAndBroadcast"
       ],
       "usedTypes": [
         "D2ObjectOperateFnArg",
@@ -695,7 +695,7 @@
       ]
     },
     {
-      "name": "Q18_Callback09_PlayerDroppedWithQuestItem",
+      "name": "PlayerDroppedWithQuestItemCallback",
       "address": "005b7b80",
       "lines": [
         {
@@ -705,8 +705,8 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q1",
       "calledFunctions": [
-        "Q18_Callback09_PlayerDroppedWithQuestItem",
-        "QUEST_SetStateAndBroadcast"
+        "PlayerDroppedWithQuestItemCallback",
+        "SetStateAndBroadcast"
       ],
       "usedTypes": [
         "D2QuestArgStrc",
@@ -727,7 +727,7 @@
       ]
     },
     {
-      "name": "Q18_Callback14_PlayerJoinedGame",
+      "name": "PlayerJoinedGameCallback",
       "address": "005b7bc0",
       "lines": [
         {
@@ -737,9 +737,9 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q1",
       "calledFunctions": [
-        "Q18_Callback14_PlayerJoinedGame",
+        "PlayerJoinedGameCallback",
         "HasQuestItem",
-        "QUEST_SetStateAndBroadcast"
+        "SetStateAndBroadcast"
       ],
       "usedTypes": [
         "D2QuestArgStrc",
@@ -760,7 +760,7 @@
       ]
     },
     {
-      "name": "Q18_Callback13_PlayerStartedGame",
+      "name": "PlayerStartedGameCallback",
       "address": "005b7c10",
       "lines": [
         {
@@ -770,12 +770,12 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q1",
       "calledFunctions": [
-        "Q18_Callback13_PlayerStartedGame",
+        "PlayerStartedGameCallback",
         "GetPlayerData",
         "GetQuestState",
-        "QUEST_SetQuestRecordState",
+        "SetQuestRecordState",
         "HasQuestItem",
-        "QUESTGUID_AddPlayerToList"
+        "AddPlayerToList"
       ],
       "usedTypes": [
         "D2BitBufferStrc",
@@ -799,7 +799,7 @@
       ]
     },
     {
-      "name": "Q18_SequenceFilter",
+      "name": "SequenceFilter",
       "address": "005b7cd0",
       "lines": [
         {
@@ -809,7 +809,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q1",
       "calledFunctions": [
-        "Q18_SequenceFilter",
+        "SequenceFilter",
         "GetQuestDataByQuestNoInternal",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -828,7 +828,7 @@
       ]
     },
     {
-      "name": "Q18_CheckPlayerHasTome",
+      "name": "CheckPlayerHasTome",
       "address": "005b7d40",
       "lines": [
         {
@@ -838,7 +838,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q1",
       "calledFunctions": [
-        "Q18_CheckPlayerHasTome",
+        "CheckPlayerHasTome",
         "HasQuestItem",
         "GetQuestDataByQuestNoInternal"
       ],
@@ -864,7 +864,7 @@
       ]
     },
     {
-      "name": "Q18_StatusFilter",
+      "name": "StatusFilter",
       "address": "005b7d70",
       "lines": [
         {
@@ -874,7 +874,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q1",
       "calledFunctions": [
-        "Q18_StatusFilter",
+        "StatusFilter",
         "GetQuestState",
         "HasQuestItem",
         "GetPartyId",
@@ -918,7 +918,7 @@
       ]
     },
     {
-      "name": "Q18_InitData",
+      "name": "InitData",
       "address": "005b7e90",
       "lines": [
         {
@@ -928,10 +928,10 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q1",
       "calledFunctions": [
-        "Q18_InitData",
+        "InitData",
         "memset",
         "AllocServerMemory",
-        "QUESTGUID_SetPlayerCountToZero"
+        "SetPlayerCountToZero"
       ],
       "usedTypes": [
         "D2QuestDataA3Q1Strc",

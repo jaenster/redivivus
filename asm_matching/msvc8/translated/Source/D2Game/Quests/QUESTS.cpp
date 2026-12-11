@@ -125,7 +125,7 @@ static int NPCINTRO_ListAct5[7] = { 0x208, 0x209, 0x1ff, 0x200, 0x201, 0x202, 0x
 
 namespace D2Game { namespace Quests { namespace QUESTS {
 
-D2UnitDataPlayerInteractedNPCStrc * __fastcall Unreferenced_00543540(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+D2UnitDataPlayerInteractedNPCStrc * __fastcall GetPlayerInteractedNpcs(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     D2UnitDataPlayerStrc* pDVar1 = D2Common::Units::GetPlayerData(pUnit);
     return pDVar1->pInteractedNPCs[pGame->nDifficulty];
 }
@@ -142,7 +142,7 @@ void __fastcall FreeQuestDataList(::SGAMEDATA * pGame, D2UnitQuestDataListStrc *
 }
 
 // @sourcefile .\QUESTS\QUESTS.CPP
-static BOOL __stdcall QUEST_AttachToUnit(::SGAMEDATA * pGame, D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit) {
+static BOOL __stdcall sAttachToUnit(::SGAMEDATA * pGame, D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit) {
     D2UnitQuestDataListStrc* pExistingNode = pUnit->uSideData.pServerSide.pQuestEventList;
     if (!pQuestData) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5d);
@@ -206,7 +206,7 @@ D2QuestDataStrc * __fastcall GetQuestDataByQuestNoInternal(::SGAMEDATA * pGame, 
     return nullptr;
 }
 
-int * __fastcall Unreferenced_00543690(intptr_t param_1, int param_2) {
+int * __fastcall Unknown1(intptr_t param_1, int param_2) {
     for (int** ppNode = *(int***)(param_1 + 0x74); ppNode; ppNode = (int**)ppNode[1]) {
       if (!ppNode[0]) {
         break;
@@ -220,9 +220,9 @@ int * __fastcall Unreferenced_00543690(intptr_t param_1, int param_2) {
     return nullptr;
 }
 
-// Looks up quest data by internal quest ID and attaches it to a unit. For QUESTINT_TheSearchForCain attaches to the cage object (classId 0x3d) and calls Q04_SetRescueTrigger; for QUESTINT_RadamentsLair attaches to Radament (0xe5); for QUESTINT_TheSummoner runs Q14 join noop on the Summoner (0xfa). Falls through to QUEST_AttachToUnit for all others.
+// Looks up quest data by internal quest ID and attaches it to a unit. For QUESTINT_TheSearchForCain attaches to the cage object (classId 0x3d) and calls SetRescueTrigger; for QUESTINT_RadamentsLair attaches to Radament (0xe5); for QUESTINT_TheSummoner runs Q14 join noop on the Summoner (0xfa). Falls through to sAttachToUnit for all others.
 // 1.14d mac: 0021334b
-BOOL __fastcall QUEST_AttachToUnitByQuestId(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2QuestsInternal nQuestNoInternal) {
+BOOL __fastcall AttachToUnitByQuestId(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2QuestsInternal nQuestNoInternal) {
     eD2UnitType eUnitType;
     BOOL bAttached;
     if ((int)nQuestNoInternal < 0) {
@@ -238,21 +238,21 @@ BOOL __fastcall QUEST_AttachToUnitByQuestId(::SGAMEDATA * pGame, D2UnitStrc * pU
       }
       if (nQuestNoInternal == QUESTINT_TheSearchForCain) {
         if (eUnitType == UNIT_OBJECT && pUnit && UnitGetClass(pUnit) == 0x3d) {
-          A1Q4::Q04_SetRescueTrigger(pGame, pQuestData, pUnit);
-          bAttached = QUEST_AttachToUnit(pGame, pQuestData, pUnit);
+          A1Q4::SetRescueTrigger(pGame, pQuestData, pUnit);
+          bAttached = sAttachToUnit(pGame, pQuestData, pUnit);
           return bAttached;
         }
       } else if (nQuestNoInternal == QUESTINT_RadamentsLair) {
         if (eUnitType == UNIT_MONSTER && pUnit && UnitGetClass(pUnit) == 0xe5) {
-          A2Q1::Q09_OnPlayerJoinNoop(pGame, pQuestData, pUnit);
-          bAttached = QUEST_AttachToUnit(pGame, pQuestData, pUnit);
+          A2Q1::OnPlayerJoinNoop(pGame, pQuestData, pUnit);
+          bAttached = sAttachToUnit(pGame, pQuestData, pUnit);
           return bAttached;
         }
       } else if (nQuestNoInternal == QUESTINT_TheSummoner && eUnitType == UNIT_MONSTER && pUnit && UnitGetClass(pUnit) == 0xfa) {
-        A2Q6::Q14_OnPlayerJoinNoop(pGame, pQuestData, pUnit);
+        A2Q6::OnPlayerJoinNoop(pGame, pQuestData, pUnit);
       }
 
-      bAttached = QUEST_AttachToUnit(pGame, pQuestData, pUnit);
+      bAttached = sAttachToUnit(pGame, pQuestData, pUnit);
       return bAttached;
     }
 
@@ -324,7 +324,7 @@ D2SeedStrc * __fastcall GetQuestControlSeed(::SGAMEDATA * pGame) {
 }
 
 // 1.14d mac: 00213b35
-static void __stdcall QUEST_DispatchBroadcast(bool bFlag1, uint8_t bFlag2, D2QuestArgStrc * pQuestArg) {
+static void __stdcall sDispatchBroadcast(bool bFlag1, uint8_t bFlag2, D2QuestArgStrc * pQuestArg) {
     eD2LevelId eLevelId;
     BOOL bIsBadPtr;
     D2QuestControlStrc* pQuestControl = pQuestArg->pGame->pQuestControl;
@@ -357,7 +357,7 @@ static void __stdcall QUEST_DispatchBroadcast(bool bFlag1, uint8_t bFlag2, D2Que
 }
 
 // 1.14d mac: 00213a76
-static void __stdcall QUEST_DispatchToUnit(bool bForce, D2QuestArgStrc * pCall) {
+static void __stdcall sDispatchToUnit(bool bForce, D2QuestArgStrc * pCall) {
     BOOL bIsBadPtr;
     D2UnitQuestDataListStrc* pList = pCall->pTarget->uSideData.pServerSide.pQuestEventList;
     do {
@@ -381,9 +381,9 @@ static void __stdcall QUEST_DispatchToUnit(bool bForce, D2QuestArgStrc * pCall) 
     } while (true);
 }
 
-// Called server-side when any monster dies. Resolves the effective killer (falls back to the first client in SP if killer is null, or traces a minion back to its owner). Checks if the dead monster is a super-unique with a quest-relevant hcIdx or a special class ID (Diablo seal infectors 0xF2/0xF3, Baal 0x220, super-unique 0x187), then dispatches a QUEST_EVENT=8 (monster killed) to the resolved player unit via QUEST_DispatchToUnit.
+// Called server-side when any monster dies. Resolves the effective killer (falls back to the first client in SP if killer is null, or traces a minion back to its owner). Checks if the dead monster is a super-unique with a quest-relevant hcIdx or a special class ID (Diablo seal infectors 0xF2/0xF3, Baal 0x220, super-unique 0x187), then dispatches a QUEST_EVENT=8 (monster killed) to the resolved player unit via sDispatchToUnit.
 // 1.14d mac: 00213930
-void __fastcall QUEST_OnMonsterKilled(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pKiller) {
+void __fastcall OnMonsterKilled(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pKiller) {
     if (!pUnit->uSideData.pClientSide.nSfxMode) {
       return;
     }
@@ -406,7 +406,7 @@ void __fastcall QUEST_OnMonsterKilled(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
       if (pKiller && UnitGetType(pKiller) == UNIT_MONSTER) {
         int32_t nOwnerType;
         uint32_t nOwnerGUID;
-        Ai::AiGeneral::AIGENERAL_GetOwnerData(pKiller, &nOwnerGUID, &nOwnerType);
+        Ai::AiGeneral::GetOwnerData(pKiller, &nOwnerGUID, &nOwnerType);
         if (nOwnerType == 0) {
           questArg2.pPlayer = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, nOwnerGUID);
         }
@@ -416,7 +416,7 @@ void __fastcall QUEST_OnMonsterKilled(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
     bool bForce = false;
     if (Monsters::CheckMonsterType(pUnit, 2)) {
       int nBossNo = Monsters::GetBossNo(pUnit);
-      switch (Unreferenced_00543560(nBossNo)) {
+      switch (GetSuperUniqueHcIdx(nBossNo)) {
         case 0x1a:
         case 0x1b:
         case 0x1d:
@@ -443,23 +443,23 @@ void __fastcall QUEST_OnMonsterKilled(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
         break;
     }
 
-    QUEST_DispatchToUnit(bForce, &questArg2);
+    sDispatchToUnit(bForce, &questArg2);
 }
 
 // 1.14d mac: 00213b01
-void __fastcall QUEST_OnPlayerEnteredArea(::SGAMEDATA * pGame, int32_t ePreviousLevelId, int32_t eEnteredLevelId, D2UnitStrc * pUnit) {
+void __fastcall OnPlayerEnteredArea(::SGAMEDATA * pGame, int32_t ePreviousLevelId, int32_t eEnteredLevelId, D2UnitStrc * pUnit) {
     D2QuestArgStrc questArg;
     questArg.pGame = pGame;
     questArg.nEvent = 3;
     questArg.sQuestArgs.sLevelChange.nOldLevel = ePreviousLevelId;
     questArg.sQuestArgs.sLevelChange.nNewLevel = eEnteredLevelId;
     questArg.pPlayer = pUnit;
-    QUEST_DispatchBroadcast(true, '\0', &questArg);
+    sDispatchBroadcast(true, '\0', &questArg);
 }
 
-// Quest system hook called when a player disconnects. Iterates all items in the player's inventory looking for carried quest items (pItemTxt-&gt;bQuest != 0); for each found quest item fires fpQuestStateHandler[9] (the disconnect event handler) of the matching quest data node, validating the callback pointer with IsBadCodePtr first (halts on bad ptr). After the item loop, broadcasts quest event 10 (QUEST_EVENT_DISCONNECT_POST) to all quests via QUEST_DispatchBroadcast.
+// Quest system hook called when a player disconnects. Iterates all items in the player's inventory looking for carried quest items (pItemTxt-&gt;bQuest != 0); for each found quest item fires fpQuestStateHandler[9] (the disconnect event handler) of the matching quest data node, validating the callback pointer with IsBadCodePtr first (halts on bad ptr). After the item loop, broadcasts quest event 10 (QUEST_EVENT_DISCONNECT_POST) to all quests via sDispatchBroadcast.
 // 1.14d mac: 00213bf6
-void __fastcall QUEST_OnPlayerDisconnect(::SGAMEDATA * pGame, D2UnitStrc * pPlayer) {
+void __fastcall OnPlayerDisconnect(::SGAMEDATA * pGame, D2UnitStrc * pPlayer) {
     D2QuestArgStrc questArg2;
     questArg2.pPlayer = pPlayer;
     D2InventoryStrc* pInventory = pPlayer->pInventory;
@@ -485,79 +485,79 @@ void __fastcall QUEST_OnPlayerDisconnect(::SGAMEDATA * pGame, D2UnitStrc * pPlay
     }
 
     questArg2.nEvent = 10;
-    QUEST_DispatchBroadcast(true, '\0', &questArg2);
+    sDispatchBroadcast(true, '\0', &questArg2);
 }
 
-void __fastcall QUEST_OnUnitInteraction_Unused(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2UnitStrc * pUnit) {
+void __fastcall OnUnitInteraction(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2UnitStrc * pUnit) {
     D2QuestArgStrc questArg;
     questArg.pGame = pGame;
     questArg.nEvent = 0;
     questArg.pTarget = pUnit;
     questArg.pPlayer = pPlayer;
-    QUEST_DispatchToUnit(false, &questArg);
+    sDispatchToUnit(false, &questArg);
 }
 
 // NOTE: Register param types inferred (medium confidence): pClient (ECX): D2ClientStrc *, pUnitStrc (EDX): D2UnitStrc *
 // 1.14d mac: 00213ced
-void __fastcall QUEST_OnNpcInteraction(D2ClientStrc * pClient, D2UnitStrc * pUnitStrc, D2UnitStrc * pUnit, D2GSPacketSrv0x27_TextStrc * pGSPacketSrv0x27_Text) {
+void __fastcall OnNpcInteraction(D2ClientStrc * pClient, D2UnitStrc * pUnitStrc, D2UnitStrc * pUnit, D2GSPacketSrv0x27_TextStrc * pGSPacketSrv0x27_Text) {
     D2QuestArgStrc questArg;
     questArg.pGame = GAME::Clients::CLIENT_GetGame(pClient);
     questArg.nEvent = 0;
     questArg.pTarget = pUnit;
     questArg.pPlayer = pUnitStrc;
     questArg.sQuestArgs.sNpcActivate.pTextControl = pGSPacketSrv0x27_Text;
-    QUEST_DispatchBroadcast(true, '\x01', &questArg);
+    sDispatchBroadcast(true, '\x01', &questArg);
 }
 
-// Takes THREE arguments and the entire 0x1c-byte frame (SUB ESP,0x1c) is ONE D2QuestArgStrc, which is also 28 bytes. The body fills it and hands it to QUEST_DispatchBroadcast in EDI:
+// Takes THREE arguments and the entire 0x1c-byte frame (SUB ESP,0x1c) is ONE D2QuestArgStrc, which is also 28 bytes. The body fills it and hands it to sDispatchBroadcast in EDI:
 //   MOV [EBP-0x1c],ECX  -> questArg.pGame   (ECX)
 //   MOV [EBP-0x18],2    -> questArg.nEvent  (constant 2)
 //   MOV [EBP-0x14],EAX  -> questArg.pTarget (the one stack argument, [EBP+8])
 //   MOV [EBP-0x10],EDX  -> questArg.pPlayer (EDX)
 // Declaring only the stack argument left pGame and pPlayer as uninitialised locals and split the struct into loose dwTmp slots, so the broadcast received a garbage game pointer and a garbage player.
 // 1.14d mac: 00213d2c
-void __fastcall QUEST_OnNpcDeactivate(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2UnitStrc * pTarget) {
+void __fastcall OnNpcDeactivate(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2UnitStrc * pTarget) {
     D2QuestArgStrc DStack_20;
     DStack_20.pGame = pGame;
     DStack_20.pTarget = pTarget;
     DStack_20.pPlayer = pPlayer;
     DStack_20.nEvent = 2;
-    QUEST_DispatchBroadcast(true, '\x01', &DStack_20);
+    sDispatchBroadcast(true, '\x01', &DStack_20);
 }
 
 // 1.14d mac: 00213d5d
-void __fastcall QUEST_OnItemPickedUp(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2UnitStrc * pUnit) {
+void __fastcall OnItemPickedUp(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2UnitStrc * pUnit) {
     D2QuestArgStrc questArg;
     questArg.pGame = pGame;
     questArg.nEvent = 4;
     questArg.pTarget = pUnit;
     questArg.pPlayer = pPlayer;
-    QUEST_DispatchToUnit(false, &questArg);
+    sDispatchToUnit(false, &questArg);
 }
 
 // 1.14d mac: 00213d8b
-void __fastcall QUEST_OnItemDropped(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2UnitStrc * pUnit) {
+void __fastcall OnItemDropped(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2UnitStrc * pUnit) {
     D2QuestArgStrc questArg;
     questArg.pGame = pGame;
     questArg.nEvent = 5;
     questArg.pTarget = pUnit;
     questArg.pPlayer = pPlayer;
-    QUEST_DispatchToUnit(false, &questArg);
+    sDispatchToUnit(false, &questArg);
 }
 
-void __fastcall QUEST_OnItemEvent_Unused(::SGAMEDATA * pGame, D2UnitStrc * pTarget) {
+void __fastcall OnItemEvent(::SGAMEDATA * pGame, D2UnitStrc * pTarget) {
     D2QuestArgStrc questArg;
     questArg.pGame = pGame;
     questArg.nEvent = 6;
     questArg.pTarget = pTarget;
     questArg.pPlayer = 0;
-    QUEST_DispatchToUnit(false, &questArg);
+    sDispatchToUnit(false, &questArg);
 }
 
 // Advances the quest tick counter and fires/reschedules/frees expired quest timers in pQuestControl->pTimer.
 // @sourcefile .\QUESTS\QUESTS.CPP
 // 1.14d mac: 00213dbc
-void __fastcall QUEST_ProcessQuestTimers(::SGAMEDATA * pGame) {
+void __fastcall ProcessQuestTimers(::SGAMEDATA * pGame) {
     uint8_t bTimerDone;
     BOOL bIsBadPtr;
     D2QuestTimerStrc* pTimer;
@@ -636,7 +636,7 @@ void __fastcall AddQuestTimer(D2QuestDataStrc * pQuestData, QUESTUPDATE fpQuestU
 
 // Determines the display byte to write into the quest-log packet for a single quest. Reads QUESTSTATE_JustCompleted and QUESTSTATE_CannotCompleteQuestInGame from the bit buffer, applies special-case logic for TheSearchForCain (Cain rescued check) and TheTaintedSun, and writes the resulting state byte into pQuestData2->nQuestNoInternal for the caller to pack into the log packet.
 // 1.14d mac: 00213fc7
-void __fastcall QUEST_GetQuestLogDisplayState(D2QuestDataStrc * pQuestData, uint8_t * pQuestData2, D2BitBufferStrc * pBitBuffer) {
+void __fastcall GetQuestLogDisplayState(D2QuestDataStrc * pQuestData, uint8_t * pQuestData2, D2BitBufferStrc * pBitBuffer) {
     BOOL bCannotComplete = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_CannotCompleteQuestInGame);
     if (pQuestData->nStateFlag >= pQuestData->nInitNo) {
       if (D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_JustCompleted) == 1) {
@@ -667,7 +667,7 @@ void __fastcall QUEST_GetQuestLogDisplayState(D2QuestDataStrc * pQuestData, uint
 }
 
 // 1.14d mac: 002134d1
-void __fastcall QUEST_DebugPrint(::SGAMEDATA * pGame, char * szMessage, char * szFile, int32_t nLine) {
+void __fastcall DebugPrint(::SGAMEDATA * pGame, char * szMessage, char * szFile, int32_t nLine) {
     if (!DEBUGPRINT) {
       return;
     }
@@ -676,7 +676,7 @@ void __fastcall QUEST_DebugPrint(::SGAMEDATA * pGame, char * szMessage, char * s
 }
 
 // @sourcefile .\QUESTS\QUESTS.CPP
-static void __stdcall QUEST_RemoveItemFromInventory(D2InventoryStrc * pInventory, D2UnitStrc * pUnit, ::SGAMEDATA * pGame, D2UnitStrc * pItem) {
+static void __stdcall sRemoveItemFromInventory(D2InventoryStrc * pInventory, D2UnitStrc * pUnit, ::SGAMEDATA * pGame, D2UnitStrc * pItem) {
     eD2ItemAnimMode eItemMode;
     int32_t dwXPos;
     D2ClientStrc* pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\QUESTS\\QUESTS.CPP", 0x534);
@@ -712,18 +712,18 @@ static void __stdcall QUEST_RemoveItemFromInventory(D2InventoryStrc * pInventory
 }
 
 // 1.14d mac: 00214410
-void __fastcall QUEST_RemoveQuestItemFromPlayer(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t dwItemCode) {
+void __fastcall RemoveQuestItemFromPlayer(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t dwItemCode) {
     D2UnitStrc* pItem = ITEMS::Items::Drop::HasQuestItem(pGame, pUnit, dwItemCode);
     if (!pItem) {
       return;
     }
 
-    QUEST_RemoveItemFromInventory(pUnit->pInventory, pUnit, pGame, pItem);
+    sRemoveItemFromInventory(pUnit->pInventory, pUnit, pGame, pItem);
 }
 
 // Sends a 0x5D QuestState packet to the client for a specific quest identified by nInternalQuestNo. Looks up the matching D2QuestDataStrc, verifies the player is in the correct act, assembles the packet (quest flags + optional status-filter callback), appends extra data for Den of Evil (monsters remaining) or Rescue on Mount Arreat (prisoners remaining), then calls NET_D2GS_SERVER_Send_0x5D_QuestState.
 // @sourcefile .\QUESTS\QUESTS.CPP
-void __fastcall QUEST_SendQuestUpdateToPlayer(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nInternalQuestNo) {
+void __fastcall SendQuestUpdateToPlayer(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nInternalQuestNo) {
     D2QuestDataStrc* pQuestData = GetQuestDataInline(pGame, (eD2QuestsInternal)(uint8_t)nInternalQuestNo);
     if (!pQuestData) {
       return;
@@ -745,7 +745,7 @@ void __fastcall QUEST_SendQuestUpdateToPlayer(::SGAMEDATA * pGame, D2UnitStrc * 
       sPacket.nFilterStatus = 0;
       D2BitBufferStrc* pBitBufferEx = D2Common::Units::GetPlayerData(pUnit)->pQuestRecord[pGame->nDifficulty];
       if (!pQuestData->fpStatusFilter) {
-        QUEST_GetQuestLogDisplayState(pQuestData, &sPacket.nFilterStatus, pBitBufferEx);
+        GetQuestLogDisplayState(pQuestData, &sPacket.nFilterStatus, pBitBufferEx);
       } else {
         uint8_t nStatus = 0;
         if (IsBadCodePtr((FARPROC)pQuestData->fpStatusFilter)) {
@@ -761,7 +761,7 @@ void __fastcall QUEST_SendQuestUpdateToPlayer(::SGAMEDATA * pGame, D2UnitStrc * 
       if (pQuestData->nQuestIdReal == QUEST_DenOfEvil) {
         sPacket.nExtra = (uint16_t)A1Q1::GetDenMonstersLeftToKillCount(pQuestData);
       } else if (pQuestData->nQuestIdReal == QUEST_RescueOnMountArreat) {
-        sPacket.nExtra = (uint16_t)A5Q2::Q32_GetRemainingPrisonersCount(pQuestData);
+        sPacket.nExtra = (uint16_t)A5Q2::GetRemainingPrisonersCount(pQuestData);
       }
 
       GAME::SCmd::NET_D2GS_SERVER_Send_0x5D_QuestState(pClient, &sPacket);
@@ -775,7 +775,7 @@ void __stdcall QUEST_SendQuestUpdateToPlayer_HaltTail(int nLine) {
 }
 
 // 1.14d mac: 002146d5
-void __fastcall QUEST_SetStateAndBroadcast(D2QuestDataStrc * pQuestData, int nPrevStateFlag, D2UnitStrc * pUnit, ::fpExecuteOnUnitFunction fpFunction, uint8_t bExecute) {
+void __fastcall SetStateAndBroadcast(D2QuestDataStrc * pQuestData, int nPrevStateFlag, D2UnitStrc * pUnit, ::fpExecuteOnUnitFunction fpFunction, uint8_t bExecute) {
     pQuestData->nStateFlagPrev = (uint8_t)nPrevStateFlag;
     if (bExecute != 1) {
       return;
@@ -790,7 +790,7 @@ void __fastcall QUEST_SetStateAndBroadcast(D2QuestDataStrc * pQuestData, int nPr
 }
 
 // 1.14d mac: 0021473e
-void __fastcall QUEST_SetStateFlag(D2QuestDataStrc * pQuestData, int32_t nState, char * szSourceFile, uint32_t nSourceLine) {
+void __fastcall SetStateFlag(D2QuestDataStrc * pQuestData, int32_t nState, char * szSourceFile, uint32_t nSourceLine) {
     char szDebugMsg[128];
     /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ pQuestData->nStateFlag = (uint8_t)nState;
     wsprintfA(szDebugMsg, "changing state to %d\n", nState);
@@ -800,7 +800,7 @@ void __fastcall QUEST_SetStateFlag(D2QuestDataStrc * pQuestData, int32_t nState,
 }
 
 // 1.14d mac: 002147c6
-void __fastcall QUEST_OnNpcGossip(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, uint32_t nNpcGUID, uint16_t nGossipIndex) {
+void __fastcall OnNpcGossip(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, uint32_t nNpcGUID, uint16_t nGossipIndex) {
     D2QuestArgStrc questArg;
     questArg.pGame = pGame;
     questArg.nEvent = 0xb;
@@ -818,10 +818,10 @@ void __fastcall QUEST_OnNpcGossip(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, uin
     // The message index is the second dword of the argument, which the event 0xB handlers read as
     // sNpcMessage.nMessageIndex. sNpcActivate.nIndex follows a pointer, so on x64 it is a different slot.
     questArg.sQuestArgs.sLevelChange.nNewLevel = (int)nGossipIndex;
-    QUEST_DispatchBroadcast(true, '\x01', &questArg);
+    sDispatchBroadcast(true, '\x01', &questArg);
 }
 
-static void QUEST_ResetQuestDataForReconnect(::SGAMEDATA * pGame, eD2QuestsInternal nQuestNoInternal) {
+static void sResetQuestDataForReconnect(::SGAMEDATA * pGame, eD2QuestsInternal nQuestNoInternal) {
     struct D2QuestControlStrc* t2_c0 = pGame->pQuestControl;
     if ((int)nQuestNoInternal < 0) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x77);
@@ -844,7 +844,7 @@ static void QUEST_ResetQuestDataForReconnect(::SGAMEDATA * pGame, eD2QuestsInter
     }
 }
 
-int32_t __stdcall QUEST_GetQuestSpecificDataPtr(::SGAMEDATA * pGame) {
+int32_t __stdcall GetQuestSpecificDataPtr(::SGAMEDATA * pGame) {
     if (!pGame) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7b3);
       exit(-1);
@@ -884,7 +884,7 @@ uint32_t __stdcall CheckIntroductionFlagByInternalQuestId(::SGAMEDATA * pGame, e
     }
 }
 
-void __fastcall NET_D2GS_SERVER_Send_0x29_GAMEQUESTRECORD_Prepare(::SGAMEDATA * pGame, D2ClientStrc * pClient) {
+void __fastcall SendGameQuestRecordPrepare(::SGAMEDATA * pGame, D2ClientStrc * pClient) {
     D2GSPacketSrv0x29 sPacket0x29;
     if (!pGame->pQuestControl->bPickedSet) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7dd);
@@ -899,7 +899,7 @@ void __fastcall NET_D2GS_SERVER_Send_0x29_GAMEQUESTRECORD_Prepare(::SGAMEDATA * 
 // Server-side handler that determines whether an NPC wants to initiate a quest interaction with a player unit. Validates that pUnit is a player and that the target NPC's MonStats.interact flag is set. Iterates the game's quest list for the player's current act; for each quest calls fpActiveFilter to check eligibility against the player's quest record. On first match, sends packet 0x8A (NpcWantsInteract) to the client and returns 1. Triggers fatal error if called with bad state (null quest-set, bad function pointer, null player data, null quest record).
 // @sourcefile .\QUESTS\QUESTS.CPP
 // 1.14d mac: 00214e8a
-uint32_t __fastcall QUEST_NpcWantsInteract(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pNpcUnit) {
+uint32_t __fastcall NpcWantsInteract(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pNpcUnit) {
     const bool bIsPlayer = pUnit && UnitGetType(pUnit) == UNIT_PLAYER;
     if (!bIsPlayer) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7ec);
@@ -962,7 +962,7 @@ uint32_t __fastcall QUEST_NpcWantsInteract(::SGAMEDATA * pGame, D2UnitStrc * pUn
 
 // Sets a quest record state in the game quest tracking system. Validates quest control pointer and updates the quest state via the quest record interface.
 // 1.14d mac: 0021510d
-void __fastcall QUEST_SetQuestRecordState(::SGAMEDATA * pGame, eD2Quests eQuest, eD2QuestState eState) {
+void __fastcall SetQuestRecordState(::SGAMEDATA * pGame, eD2Quests eQuest, eD2QuestState eState) {
     if (!pGame->pQuestControl->bPickedSet) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x820);
       exit(-1);
@@ -972,7 +972,7 @@ void __fastcall QUEST_SetQuestRecordState(::SGAMEDATA * pGame, eD2Quests eQuest,
 }
 
 // 1.14d mac: 0021516b
-int __fastcall QUEST_GetQuestRecordState(::SGAMEDATA * pGame, eD2Quests eQuestId, int32_t nUnused) {
+int __fastcall GetQuestRecordState(::SGAMEDATA * pGame, eD2Quests eQuestId, int32_t nUnused) {
     if (!pGame->pQuestControl->bPickedSet) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x82c);
       exit(-1);
@@ -983,7 +983,7 @@ int __fastcall QUEST_GetQuestRecordState(::SGAMEDATA * pGame, eD2Quests eQuestId
 }
 
 // 1.14d mac: 002151c9
-void __fastcall QUEST_DispatchMonsterCreateToA2Q4(::SGAMEDATA * pGame, D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t nMonsterClassId) {
+void __fastcall DispatchMonsterCreateToA2Q4(::SGAMEDATA * pGame, D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t nMonsterClassId) {
     if (!(nMonsterClassId >= 0 && nMonsterClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize)) {
       return;
     }
@@ -991,26 +991,26 @@ void __fastcall QUEST_DispatchMonsterCreateToA2Q4(::SGAMEDATA * pGame, D2RoomStr
     switch (nMonsterClassId) {
       case 0xc9:
         {
-          A2Q4::A2Q4_OnJerhynCreated_NoOp(pGame, pRoom, nX, nY);
+          A2Q4::OnJerhynCreatedNoOp(pGame, pRoom, nX, nY);
           break;
         }
       case 0x14b:
         {
-          A2Q4::A2Q4_OnAct2Guard2Created_NoOp(pGame, pRoom, nX, nY);
+          A2Q4::OnAct2Guard2CreatedNoOp(pGame, pRoom, nX, nY);
           return;
         }
     }
 }
 
-// Finds the QUESTINT_SistersToTheSlaughter entry in pGame's quest list (pPrev chain) and returns Q06_GetQuestSpecificFlag for it; halts (line 2140) when there is none.
+// Finds the QUESTINT_SistersToTheSlaughter entry in pGame's quest list (pPrev chain) and returns GetQuestSpecificFlag for it; halts (line 2140) when there is none.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-uint32_t __fastcall QUEST_GetSistersToTheSlaughterSpecificFlag(::SGAMEDATA * pGame) {
+uint32_t __fastcall GetSistersToTheSlaughterSpecificFlag(::SGAMEDATA * pGame) {
     uint32_t dwSpecificFlag;
     if (pGame->pQuestControl) {
       D2QuestDataStrc* pQuestData;
       for (pQuestData = pGame->pQuestControl->pQuestData; pQuestData; pQuestData = pQuestData->pPrev) {
         if (pQuestData->nQuestNoInternal == QUESTINT_SistersToTheSlaughter) {
-          dwSpecificFlag = A1Q6::Q06_GetQuestSpecificFlag(pQuestData);
+          dwSpecificFlag = A1Q6::GetQuestSpecificFlag(pQuestData);
           return dwSpecificFlag;
         }
       }
@@ -1021,7 +1021,7 @@ uint32_t __fastcall QUEST_GetSistersToTheSlaughterSpecificFlag(::SGAMEDATA * pGa
 }
 
 // 1.14d mac: 0021520d
-void __fastcall QUEST_HandleClientQuestMessage(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD dwItemGUID) {
+void __fastcall HandleClientQuestMessage(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD dwItemGUID) {
     BOOL _bHoldingItem;
     bool bHoldingItem;
     D2UnitStrc* pItemUnit = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, dwItemGUID);
@@ -1040,18 +1040,18 @@ void __fastcall QUEST_HandleClientQuestMessage(::SGAMEDATA * pGame, D2UnitStrc *
       return;
     }
     if (pItemTxt->dwCode == 0x20646b62) {
-      A1Q4::Q04_SendStonesOrderToClient(pGame, pUnit);
+      A1Q4::SendStonesOrderToClient(pGame, pUnit);
       return;
     }
     if (pItemTxt->dwCode != 0x20737274) {
       return;
     }
 
-    A2Q6::Q14_SendTombLevelInfo(pGame, pUnit);
+    A2Q6::SendTombLevelInfo(pGame, pUnit);
 }
 
 // 1.14d mac: 0021528c
-void __fastcall Objects_InitFn18_JerhynPosition(D2ObjectInitFnArg * pInitArg) {
+void __fastcall InitFuncJerhynPosition(D2ObjectInitFnArg * pInitArg) {
     D2QuestDataStrc* pQuestData;
     D2QuestControlStrc* pQuestCtrl = pInitArg->pGame->pQuestControl;
     if (!pQuestCtrl) {
@@ -1067,7 +1067,7 @@ void __fastcall Objects_InitFn18_JerhynPosition(D2ObjectInitFnArg * pInitArg) {
 }
 
 // 1.14d mac: 002152c3
-void __fastcall Objects_InitFn19_JerhynPosition(D2ObjectInitFnArg * pInitArg) {
+void __fastcall InitFuncJerhynPosition2(D2ObjectInitFnArg * pInitArg) {
     D2QuestDataStrc* pQuestData;
     D2QuestControlStrc* pQuestCtrl = pInitArg->pGame->pQuestControl;
     if (!pQuestCtrl) {
@@ -1076,20 +1076,20 @@ void __fastcall Objects_InitFn19_JerhynPosition(D2ObjectInitFnArg * pInitArg) {
 
     for (pQuestData = pQuestCtrl->pQuestData; pQuestData; pQuestData = pQuestData->pPrev) {
       if (pQuestData->nQuestNoInternal == QUESTINT_TheArcaneSanctuary) {
-        QUEST_PlaceGuardInFrontOfJerhyn(pQuestData, pInitArg);
+        PlaceGuardInFrontOfJerhyn(pQuestData, pInitArg);
         return;
       }
     }
 }
 
 // 1.14d mac: 002152fa
-void __fastcall Objects_InitFn20_TaintedSunAltar(D2ObjectInitFnArg * pInitArg) {
+void __fastcall InitFuncTaintedSunAltar(D2ObjectInitFnArg * pInitArg) {
     D2QuestControlStrc* pQuestCtrl = pInitArg->pGame->pQuestControl;
     if (pQuestCtrl) {
       D2QuestDataStrc* pQuestData;
       for (pQuestData = pQuestCtrl->pQuestData; pQuestData; pQuestData = pQuestData->pPrev) {
         if (pQuestData->nQuestNoInternal == QUESTINT_TheTaintedSun) {
-          A2Q3::Q11_OnViperAmuletInit(pQuestData, pInitArg);
+          A2Q3::OnViperAmuletInit(pQuestData, pInitArg);
           return;
         }
       }
@@ -1104,13 +1104,13 @@ void __fastcall Objects_InitFn20_TaintedSunAltar(D2ObjectInitFnArg * pInitArg) {
 }
 
 // 1.14d mac: 00215350
-void __fastcall Objects_InitFn15_Malus(D2ObjectInitFnArg * pInitArg) {
+void __fastcall InitFuncMalus(D2ObjectInitFnArg * pInitArg) {
     D2QuestControlStrc* pQuestCtrl = pInitArg->pGame->pQuestControl;
     if (pQuestCtrl) {
       D2QuestDataStrc* pQuestData;
       for (pQuestData = pQuestCtrl->pQuestData; pQuestData; pQuestData = pQuestData->pPrev) {
         if (pQuestData->nQuestNoInternal == QUESTINT_ToolsOfTheTrade) {
-          A1Q4::Q04_UpdateCainNpcAnimState(pQuestData, (D2UnitStrc**)pInitArg);
+          A1Q4::UpdateCainNpcAnimState(pQuestData, (D2UnitStrc**)pInitArg);
           return;
         }
       }
@@ -1125,13 +1125,13 @@ void __fastcall Objects_InitFn15_Malus(D2ObjectInitFnArg * pInitArg) {
 }
 
 // 1.14d mac: 002153a6
-void __fastcall Objects_InitFn07_CainGibbet(D2ObjectInitFnArg * pInitArg) {
+void __fastcall InitFuncCainGibbet(D2ObjectInitFnArg * pInitArg) {
     D2QuestControlStrc* pQuestCtrl = pInitArg->pGame->pQuestControl;
     if (pQuestCtrl) {
       D2QuestDataStrc* pQuestData;
       for (pQuestData = pQuestCtrl->pQuestData; pQuestData; pQuestData = pQuestData->pPrev) {
         if (pQuestData->nQuestNoInternal == QUESTINT_TheSearchForCain) {
-          A1Q4::Q04_InitializeCainGibbetObject(pQuestData, pInitArg);
+          A1Q4::InitCainGibbetObject(pQuestData, pInitArg);
           return;
         }
       }
@@ -1146,7 +1146,7 @@ void __fastcall Objects_InitFn07_CainGibbet(D2ObjectInitFnArg * pInitArg) {
 }
 
 // Quest dispatcher keyed on a unit's monster/object class id. Given pGame and the triggering pUnit, looks up the unit's nClassId and routes to the matching act-quest timer/callback (e.g. Khalim's Will compelling orb 0x16f, Cain/Tower 0xbd by level, Countess 0x173, Hell's Forge 0x178, Anya/Nihlathak act-5 0x1cb-0x1cd, Ancients 0x1da-0x1dc). Walks pGame->pQuestControl->pQuestData list to find the relevant quest record before invoking its handler. No return; pure side-effecting quest progression.
-void __fastcall QUESTS_DispatchObjectEvent(::SGAMEDATA * pGame, D2UnitStrc * pObject) {
+void __fastcall DispatchObjectEvent(::SGAMEDATA * pGame, D2UnitStrc * pObject) {
     eD2LevelId eLevelId;
     eAct eActNo;
     D2QuestDataStrc* pQuestData;
@@ -1154,7 +1154,7 @@ void __fastcall QUESTS_DispatchObjectEvent(::SGAMEDATA * pGame, D2UnitStrc * pOb
     D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pObject);
     switch (nObjectClassId) {
       case 0x1a:
-        A1Q4::MakeTownPortalFromScroolTree(pGame, pObject);
+        A1Q4::CreateTownPortalFromScroolTree(pGame, pObject);
         return;
       case 0x7a:
       if (pGame->pQuestControl) {
@@ -1179,7 +1179,7 @@ void __fastcall QUESTS_DispatchObjectEvent(::SGAMEDATA * pGame, D2UnitStrc * pOb
               Monster::Create::SpawnMonsterAtUnit(pGame, pObject, 0x12d, eD2MonsterAnimMode_ns::Neutral, -1, 0);
               return;
             case LEVEL_ChaosSanctuary:
-              A4Q3::Q27_SpawnSealBoss(pGame, pObject);
+              A4Q3::SpawnSealBoss(pGame, pObject);
               return;
           }
         }
@@ -1192,7 +1192,7 @@ void __fastcall QUESTS_DispatchObjectEvent(::SGAMEDATA * pGame, D2UnitStrc * pOb
             pQuestData = pGame->pQuestControl->pQuestData;
             while (pQuestData) {
               if (pQuestData->nQuestNoInternal == QUESTINT_TheSearchForCain) {
-                A1Q4::Q04_UpdateCainPortalInTown(pQuestData, pObject);
+                A1Q4::UpdateCainPortalInTown(pQuestData, pObject);
                 return;
               }
               pQuestData = pQuestData->pPrev;
@@ -1203,7 +1203,7 @@ void __fastcall QUESTS_DispatchObjectEvent(::SGAMEDATA * pGame, D2UnitStrc * pOb
             pQuestData = pGame->pQuestControl->pQuestData;
             while (pQuestData) {
               if (pQuestData->nQuestNoInternal == QUESTINT_PrisonOfIce) {
-                A5Q3::Q33_AnyaTimerCallback(pQuestData, pObject);
+                A5Q3::AnyaTimerCallback(pQuestData, pObject);
                 return;
               }
               pQuestData = pQuestData->pPrev;
@@ -1214,7 +1214,7 @@ void __fastcall QUESTS_DispatchObjectEvent(::SGAMEDATA * pGame, D2UnitStrc * pOb
             pQuestData = pGame->pQuestControl->pQuestData;
             while (pQuestData) {
               if (pQuestData->nQuestNoInternal == QUESTINT_RescueOnMountArreat) {
-                A5Q2::Q32_PrisonerTimerCallback(pQuestData, pObject);
+                A5Q2::PrisonerTimerCallback(pQuestData, pObject);
                 return;
               }
               pQuestData = pQuestData->pPrev;
@@ -1227,7 +1227,7 @@ void __fastcall QUESTS_DispatchObjectEvent(::SGAMEDATA * pGame, D2UnitStrc * pOb
         pQuestData = pGame->pQuestControl->pQuestData;
         while (pQuestData) {
           if (pQuestData->nQuestNoInternal == QUESTINT_TheSearchForCain) {
-            A1Q4::Q04_DropShieldRewards(pQuestData, pObject);
+            A1Q4::DropShieldRewards(pQuestData, pObject);
             return;
           }
           pQuestData = pQuestData->pPrev;
@@ -1239,7 +1239,7 @@ void __fastcall QUESTS_DispatchObjectEvent(::SGAMEDATA * pGame, D2UnitStrc * pOb
         pQuestData = pGame->pQuestControl->pQuestData;
         while (pQuestData) {
           if (pQuestData->nQuestNoInternal == QUESTINT_TheGuardian) {
-            A3Q6::Q23_TimerCallback_MephistoApproach(pQuestData, pObject);
+            A3Q6::TimerCallbackMephistoApproach(pQuestData, pObject);
             return;
           }
           pQuestData = pQuestData->pPrev;
@@ -1251,7 +1251,7 @@ void __fastcall QUESTS_DispatchObjectEvent(::SGAMEDATA * pGame, D2UnitStrc * pOb
         pQuestData = pGame->pQuestControl->pQuestData;
         while (pQuestData) {
           if (pQuestData->nQuestNoInternal == QUESTINT_KhalimsWill) {
-            A3Q2::Q19_UpdateSewerStairsObject(pQuestData, pObject);
+            A3Q2::UpdateSewerStairsObject(pQuestData, pObject);
             return;
           }
           pQuestData = pQuestData->pPrev;
@@ -1263,7 +1263,7 @@ void __fastcall QUESTS_DispatchObjectEvent(::SGAMEDATA * pGame, D2UnitStrc * pOb
         pQuestData = pGame->pQuestControl->pQuestData;
         while (pQuestData) {
           if (pQuestData->nQuestNoInternal == QUESTINT_HellsForge) {
-            A4Q3::Q28_TimerCallback_DropForgeRunes(pQuestData, pObject);
+            A4Q3::TimerCallbackDropForgeRunes(pQuestData, pObject);
             return;
           }
           pQuestData = pQuestData->pPrev;
@@ -1277,7 +1277,7 @@ void __fastcall QUESTS_DispatchObjectEvent(::SGAMEDATA * pGame, D2UnitStrc * pOb
         pQuestData = pGame->pQuestControl->pQuestData;
         while (pQuestData) {
           if (pQuestData->nQuestNoInternal == QUESTINT_RiteOfPassage) {
-            A5Q5::Q35_SpawnAncientTimer(pQuestData, pObject);
+            A5Q5::SpawnAncientTimer(pQuestData, pObject);
             return;
           }
           pQuestData = pQuestData->pPrev;
@@ -1285,10 +1285,10 @@ void __fastcall QUESTS_DispatchObjectEvent(::SGAMEDATA * pGame, D2UnitStrc * pOb
       }
         return;
       case 0x1cd:
-        A5Q3::Q33_KillAnyaMonsterTimer(pGame, pObject);
+        A5Q3::KillAnyaMonsterTimer(pGame, pObject);
         return;
       case 0x1cb:
-        A5Q4::Q34_SpawnNihlathakPortalTimer(pGame, pObject);
+        A5Q4::SpawnNihlathakPortalTimer(pGame, pObject);
         return;
       case 0x1cc:
         A5Q3::SpawnFrozenAnya(pGame, pObject);
@@ -1297,7 +1297,7 @@ void __fastcall QUESTS_DispatchObjectEvent(::SGAMEDATA * pGame, D2UnitStrc * pOb
         if (pGame->pQuestControl && (pQuestData = pGame->pQuestControl->pQuestData) != 0) {
           do {
             if (pQuestData->nQuestNoInternal == QUESTINT_ForgottenTower) {
-              A1Q5::Q05_TriggerCountessDeathEffect(pQuestData, pObject);
+              A1Q5::TriggerCountessDeathEffect(pQuestData, pObject);
               break;
             }
             pQuestData = pQuestData->pPrev;
@@ -1308,13 +1308,13 @@ void __fastcall QUESTS_DispatchObjectEvent(::SGAMEDATA * pGame, D2UnitStrc * pOb
 }
 
 // 1.14d mac: 002157cd
-void __fastcall Objects_InitFn23_LamEsenTome(D2ObjectInitFnArg * pInitArg) {
+void __fastcall InitFuncLamEsenTome(D2ObjectInitFnArg * pInitArg) {
     D2QuestControlStrc* pQuestCtrl = pInitArg->pGame->pQuestControl;
     if (pQuestCtrl) {
       D2QuestDataStrc* pQuestData;
       for (pQuestData = pQuestCtrl->pQuestData; pQuestData; pQuestData = pQuestData->pPrev) {
         if (pQuestData->nQuestNoInternal == QUESTINT_LamEsensTome) {
-          A3Q1::Q18_InitObjectMode(pQuestData, pInitArg);
+          A3Q1::InitObjectMode(pQuestData, pInitArg);
           return;
         }
       }
@@ -1325,7 +1325,7 @@ void __fastcall Objects_InitFn23_LamEsenTome(D2ObjectInitFnArg * pInitArg) {
 }
 
 // 1.14d mac: 0021582d
-void __fastcall QUEST_CheckGoldenBirdDrop(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+void __fastcall CheckGoldenBirdDrop(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     if (D2Common::Drlg::GetActNoFromLevelNumber(D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(D2Common::Units::UnitGetRoom(pUnit))) != ACT_III) {
       return;
     }
@@ -1337,13 +1337,13 @@ void __fastcall QUEST_CheckGoldenBirdDrop(::SGAMEDATA * pGame, D2UnitStrc * pUni
 
     D2MonStatsTxt* pMonStatsTxt = TXT_MonStats_GetLineInline(UnitGetClass(pUnit));
     if (pMonStatsTxt && pQuestData && pQuestData->bIsNotIntroduction == 1 && UnitGetClass(pUnit) != 0x197 && !(pMonStatsTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[6])) {
-      A3Q5::Q21_CheckGoldenBirdDropConditions(pQuestData, pUnit);
+      A3Q5::CheckGoldenBirdDropConditions(pQuestData, pUnit);
     }
 }
 
 // NOTE: Register param types inferred (medium confidence): pGameStrc (ECX): SGAMEDATA *, pUnit (EDX): D2UnitStrc *
 // 1.14d mac: 002158ed
-void __fastcall QUEST_OnGoldenBirdCouncilKilled(::SGAMEDATA * pGameStrc, D2UnitStrc * pUnit) {
+void __fastcall OnGoldenBirdCouncilKilled(::SGAMEDATA * pGameStrc, D2UnitStrc * pUnit) {
     D2UnitQuestDataListStrc* pQuestEventList = pUnit->uSideData.pServerSide.pQuestEventList;
     if (!pQuestEventList) {
       return;
@@ -1361,11 +1361,11 @@ void __fastcall QUEST_OnGoldenBirdCouncilKilled(::SGAMEDATA * pGameStrc, D2UnitS
       return;
     }
 
-    A3Q5::Q22_OnCouncilMemberKilled(pQuestData, pUnit);
+    A3Q5::OnCouncilMemberKilled(pQuestData, pUnit);
 }
 
 // 1.14d mac: 0021717e
-static void __stdcall QUEST_MarkNPCsAsIntroduced(::SGAMEDATA * pGame, int32_t * pNpcIdArray, D2UnitStrc * pUnit, int32_t nNpcIdCount) {
+static void __stdcall sMarkNPCsAsIntroduced(::SGAMEDATA * pGame, int32_t * pNpcIdArray, D2UnitStrc * pUnit, int32_t nNpcIdCount) {
     int i;
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     D2UnitDataPlayerInteractedNPCStrc* pInteractedNPCs = pPlayerData->pInteractedNPCs[pGame->nDifficulty];
@@ -1376,7 +1376,7 @@ static void __stdcall QUEST_MarkNPCsAsIntroduced(::SGAMEDATA * pGame, int32_t * 
 
 // Marks all NPCs in the destination act as already-introduced (spoken-with) for pUnit when an act transition occurs. Switches on eActNo (ACT_I through ACT_V; ACT_IV is a no-op) and iterates the corresponding NPCINTRO_ListActN table, calling INTRONPC_SetSpokenWithNPC_Intro2 for each entry. Ensures the player does not see first-meeting NPC intros upon entering the new act.
 // 1.14d mac: 002163d0
-static void QUEST_SetActNpcIntroFlags(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eAct eActNo) {
+static void sSetActNpcIntroFlags(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eAct eActNo) {
     D2UnitDataPlayerStrc* pPlayerData;
     int* pNpcListIter;
     D2UnitDataPlayerInteractedNPCStrc* pInteractedNPCs;
@@ -1429,7 +1429,7 @@ static void QUEST_SetActNpcIntroFlags(::SGAMEDATA * pGame, D2UnitStrc * pUnit, e
 }
 
 // 1.14d mac: 00215f2c
-static BOOL __stdcall INTRONPC_FillInPacketWithIntroNpcIds(D2UnitDataPlayerInteractedNPCStrc * pInteractedNPCs, int * aNpcList, int32_t nListSize, D2GSPacketSrv0x91 * pD2GSPacketSrv0x91) {
+static BOOL __stdcall sIntroNPCFillInPacketWithIntroNpcIds(D2UnitDataPlayerInteractedNPCStrc * pInteractedNPCs, int * aNpcList, int32_t nListSize, D2GSPacketSrv0x91 * pD2GSPacketSrv0x91) {
     BOOL bNeedSend = 0;
     memset(pD2GSPacketSrv0x91->nNpcID, 0xff, sizeof(pD2GSPacketSrv0x91->nNpcID));
     int nIndex = 0;
@@ -1449,26 +1449,26 @@ static BOOL __stdcall INTRONPC_FillInPacketWithIntroNpcIds(D2UnitDataPlayerInter
     return bNeedSend;
 }
 
-// Builds and sends packet 0x91 (NpcGossip) to the player's client for a given act, listing which intro NPCs the player has already spoken with. Selects the act-specific NPC list (Acts I/II/III/V), calls INTRONPC_FillInPacketWithIntroNpcIds to populate the packet, and sends it only if at least one NPC entry needs to be communicated.
+// Builds and sends packet 0x91 (NpcGossip) to the player's client for a given act, listing which intro NPCs the player has already spoken with. Selects the act-specific NPC list (Acts I/II/III/V), calls sIntroNPCFillInPacketWithIntroNpcIds to populate the packet, and sends it only if at least one NPC entry needs to be communicated.
 // @sourcefile .\QUESTS\QUESTS.CPP
 // @returns void: EAX at the epilogue is leftover from the last call, and all four call sites in IterateNpcIntroUnits (void) discard it. Found by KierTaylor on the Mac twin (Redivivus proposal #1215).
 // 1.14d mac: 00215e54
-void __fastcall INTRONPC_FillInPacketWithIntroNpcIdsInAct(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eAct nActNo) {
+void __fastcall IntroNPCFillInPacketWithIntroNpcIdsInAct(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eAct nActNo) {
     D2GSPacketSrv0x91 pD2GSPacketSrv0x91;
     BOOL bNeedToBeSent;
     D2UnitDataPlayerInteractedNPCStrc* pInteractedNPCs = D2Common::Units::GetPlayerData(pUnit)->pInteractedNPCs[pGame->nDifficulty];
     switch (nActNo) {
       case ACT_I:
-        bNeedToBeSent = INTRONPC_FillInPacketWithIntroNpcIds(pInteractedNPCs, NPCINTRO_ListAct1, 6, &pD2GSPacketSrv0x91);
+        bNeedToBeSent = sIntroNPCFillInPacketWithIntroNpcIds(pInteractedNPCs, NPCINTRO_ListAct1, 6, &pD2GSPacketSrv0x91);
         break;
       case ACT_II:
-        bNeedToBeSent = INTRONPC_FillInPacketWithIntroNpcIds(pInteractedNPCs, NPCINTRO_ListAct2, 11, &pD2GSPacketSrv0x91);
+        bNeedToBeSent = sIntroNPCFillInPacketWithIntroNpcIds(pInteractedNPCs, NPCINTRO_ListAct2, 11, &pD2GSPacketSrv0x91);
         break;
       case ACT_III:
-        bNeedToBeSent = INTRONPC_FillInPacketWithIntroNpcIds(pInteractedNPCs, NPCINTRO_ListAct3, 7, &pD2GSPacketSrv0x91);
+        bNeedToBeSent = sIntroNPCFillInPacketWithIntroNpcIds(pInteractedNPCs, NPCINTRO_ListAct3, 7, &pD2GSPacketSrv0x91);
         break;
       case ACT_V:
-        bNeedToBeSent = INTRONPC_FillInPacketWithIntroNpcIds(pInteractedNPCs, NPCINTRO_ListAct5, 7, &pD2GSPacketSrv0x91);
+        bNeedToBeSent = sIntroNPCFillInPacketWithIntroNpcIds(pInteractedNPCs, NPCINTRO_ListAct5, 7, &pD2GSPacketSrv0x91);
         break;
       default:
         return;
@@ -1481,7 +1481,7 @@ void __fastcall INTRONPC_FillInPacketWithIntroNpcIdsInAct(::SGAMEDATA * pGame, D
     }
 }
 
-uint32_t __fastcall Unreferenced_005451b0(D2UnitStrc * pUnit) {
+uint32_t __fastcall Unknown2(D2UnitStrc * pUnit) {
     uint32_t nItemClassId;
     D2ItemsTxt* pDVar2;
     D2UnitStrc* pUnit_00 = D2Common::INVENTORY::Inventory::GetFirstItem(pUnit->pInventory);
@@ -1510,7 +1510,7 @@ uint32_t __fastcall Unreferenced_005451b0(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 00216607
-void __fastcall QUESTGUID_AddPlayerToList(D2QuestGUIDStrc * pQuestGUID, int32_t nPlayerGUID) {
+void __fastcall AddPlayerToList(D2QuestGUIDStrc * pQuestGUID, int32_t nPlayerGUID) {
     if (pQuestGUID->nPlayerCount >= 0x20) {
       return;
     }
@@ -1525,7 +1525,7 @@ void __fastcall QUESTGUID_AddPlayerToList(D2QuestGUIDStrc * pQuestGUID, int32_t 
 }
 
 // 1.14d mac: 0021663c
-BOOL __fastcall QUESTGUID_RemovePlayerFromList(D2QuestGUIDStrc * pQuestGUID, int32_t nPlayerGUID) {
+BOOL __fastcall RemovePlayerFromList(D2QuestGUIDStrc * pQuestGUID, int32_t nPlayerGUID) {
     int nPlayerCount = pQuestGUID->nPlayerCount;
     for (int nSearchIdx = 0; nSearchIdx < pQuestGUID->nPlayerCount; nSearchIdx++) {
       if (pQuestGUID->aPlayerGUID[nSearchIdx] == nPlayerGUID) {
@@ -1545,7 +1545,7 @@ BOOL __fastcall QUESTGUID_RemovePlayerFromList(D2QuestGUIDStrc * pQuestGUID, int
 // pQuestGUID->aPlayerGUID, else 0. ECX is a D2QuestGUIDStrc (int[32] at +0, word count at +0x80);
 // every caller passes a quest data block's sQuestGUID member.
 // 1.14d mac: 00216696
-BOOL __fastcall QUESTGUID_SearchForValueInIntArray32(D2QuestGUIDStrc * pQuestGUID, int32_t iValue) {
+BOOL __fastcall SearchForValueInIntArray32(D2QuestGUIDStrc * pQuestGUID, int32_t iValue) {
     for (int nSearchIdx = 0; nSearchIdx < pQuestGUID->nPlayerCount; nSearchIdx++) {
       /* If the value is found, stop and return 1 */ if (pQuestGUID->aPlayerGUID[nSearchIdx] == iValue) {
         return 1;
@@ -1556,7 +1556,7 @@ BOOL __fastcall QUESTGUID_SearchForValueInIntArray32(D2QuestGUIDStrc * pQuestGUI
 }
 
 // 1.14d mac: 002166c5
-BOOL __fastcall QUEST_HasPlayerParticipated(D2QuestDataStrc * pQuestData, int32_t nPlayerGUID) {
+BOOL __fastcall HasPlayerParticipated(D2QuestDataStrc * pQuestData, int32_t nPlayerGUID) {
     int nSearchIdx;
     for (nSearchIdx = 0; nSearchIdx < (int32_t)pQuestData->sQuestGUID.nPlayerCount; nSearchIdx++) {
       if (pQuestData->sQuestGUID.aPlayerGUID[nSearchIdx] == nPlayerGUID) {
@@ -1567,25 +1567,25 @@ BOOL __fastcall QUEST_HasPlayerParticipated(D2QuestDataStrc * pQuestData, int32_
     return 0;
 }
 
-int __fastcall Unreferenced_005452f0(intptr_t param_1) {
+int __fastcall Unknown3(intptr_t param_1) {
     return (uint32_t)((D2QuestGUIDStrc*)param_1)->nPlayerCount;
 }
 
 // 1.14d mac: 002166f8
-void __fastcall QUESTGUID_SetPlayerCountToZero(D2QuestGUIDStrc * pQuestGUID) {
+void __fastcall SetPlayerCountToZero(D2QuestGUIDStrc * pQuestGUID) {
     pQuestGUID->nPlayerCount = 0;
 }
 
-// @wasnamed QUESTGUID_RemovePlayerFromList - one name on two different functions.
+// @wasnamed RemovePlayerFromList - one name on two different functions.
 // @evidence Takes D2QuestDataStrc + D2QuestArgStrc, resolves the player
 // GUID (-1 if none) and delegates to 00545240. A wrapper, not the list operation itself.
 // 1.14d mac: 00216709
-void __fastcall QUESTGUID_RemovePlayerFromQuest(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall RemovePlayerFromQuest(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     if (pQuestData->sQuestGUID.nPlayerCount <= 0) {
       return;
     }
 
-    QUESTGUID_RemovePlayerFromList(&pQuestData->sQuestGUID, !pQuestArgs->pPlayer ? -1 : UnitGetId(pQuestArgs->pPlayer));
+    RemovePlayerFromList(&pQuestData->sQuestGUID, !pQuestArgs->pPlayer ? -1 : UnitGetId(pQuestArgs->pPlayer));
 }
 
 // Searches outward from a candidate POINT in expanding rings (up to nSearchIterations passes, stride 2) for a map tile that passes a collision-vector check (eCollisionFlags) within nScanRadius. Steps across nearby rooms via DungeonFindRoomGame when the search position leaves the current room. On success writes the adjusted tile coordinates back into pPoint and the containing room into *pRoomsNear; on failure sets *pRoomsNear to NULL.
@@ -1638,7 +1638,7 @@ void __fastcall FindSpawnableLocation(D2RoomStrc * pRoom, POINT * pPoint, uint32
     *pRoomsNear = nullptr;
 }
 
-void __fastcall Unreferenced_005454e0(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+void __fastcall RemoveItemFromRoomAndDelete(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UnitGetRoom(pUnit), !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
     D2Common::Units::RemoveCollisionVector(pUnit);
     D2Common::Unit::RemoveUnitFromRoom(pUnit);
@@ -1664,19 +1664,19 @@ void __fastcall SetRewardAndFinishFlags(D2QuestDataStrc * pQuestData, D2QuestArg
       return;
     }
 
-    QUESTGUID_RemovePlayerFromList(&pQuestData->sQuestGUID, !pQuestArgs->pPlayer ? -1 : UnitGetId(pQuestArgs->pPlayer));
+    RemovePlayerFromList(&pQuestData->sQuestGUID, !pQuestArgs->pPlayer ? -1 : UnitGetId(pQuestArgs->pPlayer));
 }
 
 // Sends quest state information to a specific unit (player). Retrieves quest control by difficulty, constructs a quest info packet, and sends to the player client.
 // @sourcefile .\QUESTS\QUESTS.CPP
 // 1.14d mac: 0021439b
-D2_INLINE void __fastcall QUEST_SendQuestInfoToUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+D2_INLINE void __fastcall SendQuestInfoToUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     D2BitBufferStrc* pQuestRecord = D2Common::Units::GetPlayerData(pUnit)->pQuestRecord[pGame->nDifficulty];
     GAME::SCmd::NET_D2GS_SERVER_Send_0x28_PlayerQuestInfo(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\QUESTS\\QUESTS.CPP", 0xca7), 0x28, 6, 0, pQuestRecord, 0);
 }
 
 // 1.14d mac: 002167d6
-void __fastcall QUEST_SetSuccessFinishStates(::SGAMEDATA * pGame, D2QuestGUIDStrc * pQuestGUID, eD2Quests eQuestId, int32_t nSoundId) {
+void __fastcall SetSuccessFinishStates(::SGAMEDATA * pGame, D2QuestGUIDStrc * pQuestGUID, eD2Quests eQuestId, int32_t nSoundId) {
     D2UnitDataPlayerStrc* pPlayerData;
     BOOL bQuestState;
     D2BitBufferStrc* pBitBuffer;
@@ -1710,7 +1710,7 @@ void __fastcall QUEST_SetSuccessFinishStates(::SGAMEDATA * pGame, D2QuestGUIDStr
 
 // @sourcefile .\QUESTS\QUESTS.CPP
 // 1.14d mac: 002168d0
-void __fastcall QUEST_SendNpcInfoPacket(D2UnitStrc * pUnit, D2UnitStrc * pNpcUnit, short wNpcClassId) {
+void __fastcall SendNpcInfoPacket(D2UnitStrc * pUnit, D2UnitStrc * pNpcUnit, short wNpcClassId) {
     D2GSPacketSrv0x27 packet;
     D2ClientStrc* pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\QUESTS\\QUESTS.CPP", 0xcca);
     packet.nId = 0x27;
@@ -1731,11 +1731,11 @@ void __fastcall QUEST_SendNpcInfoPacket(D2UnitStrc * pUnit, D2UnitStrc * pNpcUni
 
 // @sourcefile .\QUESTS\QUESTS.CPP
 // 1.14d mac: 0021697d
-BOOL __fastcall QUESTS_SendQuestInfoAndEventTrigger(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall SendQuestInfoAndEventTrigger(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2GSPacketClt0x89 DStack_8;
     DStack_8.nPacketId = 0x89;
     DStack_8.nEventType = (uint8_t)pGame->pQuestControl->nEventId;
-    QUEST_SendQuestInfoToUnit(pGame, pUnit);
+    SendQuestInfoToUnit(pGame, pUnit);
     D2ClientStrc* pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\QUESTS\\QUESTS.CPP", 0xd0e);
     GAME::SCmd::NET_D2GS_SERVER_Send_0x89_QUESTEVENTTRIGGER(pClient, &DStack_8);
     return 0;
@@ -1744,12 +1744,12 @@ BOOL __fastcall QUESTS_SendQuestInfoAndEventTrigger(::SGAMEDATA * pGame, D2UnitS
 // 1.14d mac: 00216939
 void __fastcall NotifyPlayersAboutEvent(::SGAMEDATA * pGame, uint8_t nEventId) {
     pGame->pQuestControl->nEventId = nEventId;
-    UNIT::SUnit::IteratePlayerOrMonsterUnits(pGame, 0, nullptr, (::fpExecuteOnUnitFunction)QUESTS_SendQuestInfoAndEventTrigger);
+    UNIT::SUnit::IteratePlayerOrMonsterUnits(pGame, 0, nullptr, (::fpExecuteOnUnitFunction)SendQuestInfoAndEventTrigger);
 }
 
 // @sourcefile .\QUESTS\QUESTS.CPP
 // 1.14d mac: 002169df
-void __fastcall QUEST_SendNpcGossipPacket(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
+void __fastcall SendNpcGossipPacket(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
     D2GSPacketSrv0x27 sPacket0x27Buf;
     D2QuestArgStrc sQuestArgsBuf;
     D2GSPacketSrv0x27_TextStrc* pTxtMsg = D2Common::Text::AllocTxtMessageForPacket0x27(pGame->pMemoryPool);
@@ -1759,20 +1759,20 @@ void __fastcall QUEST_SendNpcGossipPacket(::SGAMEDATA * pGame, D2UnitStrc * pUni
     sQuestArgsBuf.nEvent = 0;
     sQuestArgsBuf.pTarget = pTarget;
     sQuestArgsBuf.pPlayer = pUnit;
-    QUEST_DispatchBroadcast(true, '\x01', &sQuestArgsBuf);
+    sDispatchBroadcast(true, '\x01', &sQuestArgsBuf);
     sPacket0x27Buf.nId = 0x27;
     sPacket0x27Buf.nUnitGUID = D2Common::Units::GetGUIDInline(pTarget);
     sPacket0x27Buf.eUnitType = (uint8_t)D2Common::Units::GetTypeInline(pTarget);
     D2Common::Text::BuildPacket0x27Messages(pTxtMsg, &sPacket0x27Buf.nMessageCount);
     GAME::SCmd::NET_D2GS_SERVER_Send_0x27_NpcInfo(pClient, &sPacket0x27Buf);
     D2Common::Text::FreeTxtMessageForPacket0x27(pTxtMsg);
-    NET_D2GS_SERVER_Send_0x29_GAMEQUESTRECORD_Prepare(pGame, pClient);
+    SendGameQuestRecordPrepare(pGame, pClient);
 }
 
 BOOL __fastcall IsPortalFromDuriel(::SGAMEDATA * pGame, POINT * pPoint, eD2LevelId eLevelId, D2RoomStrc * * ppRoom) {
     if (eLevelId == LEVEL_DurielsLair) {
       BOOL nResult;
-      nResult = A2Q7::Q14_GetTyraelSpawnCoords(pGame, pPoint, ppRoom);
+      nResult = A2Q7::GetTyraelSpawnCoords(pGame, pPoint, ppRoom);
       return nResult;
     }
 
@@ -1780,7 +1780,7 @@ BOOL __fastcall IsPortalFromDuriel(::SGAMEDATA * pGame, POINT * pPoint, eD2Level
 }
 
 // 1.14d mac: 00216ad5
-BOOL __fastcall QUESTS_OpenQuestChest(D2ObjectOperateFnArg * pOperation) {
+BOOL __fastcall OpenQuestChest(D2ObjectOperateFnArg * pOperation) {
     if (D2Common::Units::GetAnimModeInline(pOperation->sArg.pVictim) == eD2ObjectAnimMode_ns::Neutral) {
       POINT sCoords;
       D2Common::Units::GetCoords(pOperation->sArg.pVictim, &sCoords);
@@ -1817,7 +1817,7 @@ void __fastcall SendQuestState(D2UnitStrc * pUnit, int32_t nQuestId) {
 
 // @sourcefile .\QUESTS\QUESTS.CPP
 // 1.14d mac: 00216bf2
-void __fastcall QUEST_SendQuestStatePacket(D2UnitStrc * pUnit, int bQuestId, uint8_t bReasoned) {
+void __fastcall SendQuestStatePacket(D2UnitStrc * pUnit, int bQuestId, uint8_t bReasoned) {
     eD2LevelId eLevel;
     D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (pRoom) {
@@ -1845,13 +1845,13 @@ void __fastcall QUEST_SendQuestStatePacket(D2UnitStrc * pUnit, int bQuestId, uin
 
 // Registers: pQuestData (ECX) and pQuestArgs (EDX) are passed by the quest callbacks but not read.
 // 1.14d mac: 00216c86
-void __fastcall QUEST_StubEmpty(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs, uint32_t nUnused) {
+void __fastcall StubEmpty(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs, uint32_t nUnused) {
 
 }
 
 // Quest helper that spawns a monster (nMonstatClassId) at or near a desired tile (nSpawnX,nSpawnY) in pRoom. First nudges the point inward if it lies outside the room's DRLG bounds (up to 0x15 diagonal steps), then FindSpawnableLocation searches for a collision-free spot (COLLIDE_MONSTER) and SpawnMonsters as Neutral. On failure it retries with a wider search radius, optionally relocating to a better nearby room (DungeonFindRoomGame), up to ~0x14 attempts, finally falling back to the original coords. If bSetResurrectFlag is set, ORs UNITFLAG_ISRESURRECT|UNITFLAG_ISINIT onto the spawned monster. No return; side effect is the created monster unit.
 // 1.14d mac: 00216c8b
-D2UnitStrc * __fastcall QUEST_SpawnMonsterNearCoords(::SGAMEDATA * pGame, int32_t nSpawnX, int32_t nSpawnY, D2RoomStrc * pRoom, int32_t bSetResurrectFlag, uint32_t nMonstatClassId) {
+D2UnitStrc * __fastcall SpawnMonsterNearCoords(::SGAMEDATA * pGame, int32_t nSpawnX, int32_t nSpawnY, D2RoomStrc * pRoom, int32_t bSetResurrectFlag, uint32_t nMonstatClassId) {
     D2RoomStrc* pBestRoom = pRoom;
     D2DrlgRoomCoordsStrc sRoomCoords;
     D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &sRoomCoords);
@@ -1930,38 +1930,38 @@ D2UnitStrc * __fastcall QUEST_SpawnMonsterNearCoords(::SGAMEDATA * pGame, int32_
     return pSpawnedMonster;
 }
 
-void __fastcall QUEST_OnUniqueMonsterSpawned(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+void __fastcall OnUniqueMonsterSpawned(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     if ((int)eLevelId < 0x6c) {
-      A3Q5::Q22_TrackCouncilKill(pGame, pUnit);
+      A3Q5::TrackCouncilKill(pGame, pUnit);
       return;
     }
 
-    A5Q5::Q35_Noop(pGame, pUnit);
+    A5Q5::OnUniqueMonsterSpawned(pGame, pUnit);
 }
 
 // 1.14d mac: 00216fd5
-uint32_t __fastcall QUEST_CheckSpecialLevelCondition(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2LevelId eSourceLevelId, eD2LevelId eDestLevelId) {
+uint32_t __fastcall CheckSpecialLevelCondition(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2LevelId eSourceLevelId, eD2LevelId eDestLevelId) {
     uint32_t nCheckResult;
     uint32_t nResult;
     switch (eDestLevelId) {
       case LEVEL_DurielsLair:
-        nResult = A2Q6::Q14_IsPortalNotCreated(pGame);
+        nResult = A2Q6::IsPortalNotCreated(pGame);
       return nResult;
       case LEVEL_DuranceOfHateLevel1:
-        nResult = A3Q6::Q23_CheckDuranceOfHateLevel2(pGame, pUnit);
+        nResult = A3Q6::CheckDuranceOfHateLevel2(pGame, pUnit);
       return nResult;
       case LEVEL_AncientsWay:
 
       case LEVEL_TheWorldstoneKeepLevel1:
         if (eSourceLevelId == LEVEL_ArreatSummit) {
-          nCheckResult = A5Q5::Q35_CheckQuestNotStarted(pGame, pUnit, eDestLevelId);
+          nCheckResult = A5Q5::CheckQuestNotStarted(pGame, pUnit, eDestLevelId);
           return nCheckResult;
         }
       break;
       case LEVEL_TheWorldstoneChamber:
-        nResult = A5Q6::Q36_IsBaalAlive(pGame);
+        nResult = A5Q6::IsBaalAlive(pGame);
       return nResult;
     }
 
@@ -1969,7 +1969,7 @@ uint32_t __fastcall QUEST_CheckSpecialLevelCondition(::SGAMEDATA * pGame, D2Unit
 }
 
 // 1.14d mac: 00217047
-D2UnitStrc * __fastcall QUEST_SpawnSuperUniqueAtPoint(::SGAMEDATA * pGame, D2UnitStrc * pUnit, POINT * pPoint, int32_t nType, int32_t nSuperUnique) {
+D2UnitStrc * __fastcall SpawnSuperUniqueAtPoint(::SGAMEDATA * pGame, D2UnitStrc * pUnit, POINT * pPoint, int32_t nType, int32_t nSuperUnique) {
     int32_t nMonstatClassId = D2Common::DATATBLS::MonsterTbls::MapSuperUniqueId(nType, nSuperUnique);
     D2RoomStrc* pRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pUnit), pPoint->x, pPoint->y);
     if (pRoom) {
@@ -1982,7 +1982,7 @@ D2UnitStrc * __fastcall QUEST_SpawnSuperUniqueAtPoint(::SGAMEDATA * pGame, D2Uni
 }
 
 // 1.14d mac: 00217143
-void __fastcall QUEST_DispatchPresetObjectLoad(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2MapAIStrc * pMapAI) {
+void __fastcall DispatchPresetObjectLoad(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2MapAIStrc * pMapAI) {
     if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) != UNIT_OBJECT) {
       return;
     }
@@ -1991,17 +1991,17 @@ void __fastcall QUEST_DispatchPresetObjectLoad(::SGAMEDATA * pGame, D2UnitStrc *
     switch (nClassId) {
       case 0x1cb:
         {
-          A5Q3::Q33_OnPresetObjectLoad1(pGame, pUnit, pMapAI);
+          A5Q3::OnPresetObjectLoad1(pGame, pUnit, pMapAI);
           return;
         }
       case 0x1cd:
         {
-          A5Q3::Q33_OnPresetObjectLoad2(pGame, pUnit, pMapAI);
+          A5Q3::OnPresetObjectLoad2(pGame, pUnit, pMapAI);
           return;
         }
       case 0x21f:
         {
-          A5Q1::Q31_OnPresetObjectLoad(pGame, pUnit, pMapAI);
+          A5Q1::OnPresetObjectLoad(pGame, pUnit, pMapAI);
           return;
         }
     }
@@ -2022,13 +2022,13 @@ void __fastcall AttachToUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2RoomStrc
       return;
     }
     if (bExpectedResult) {
-      nAttachResult = QUEST_AttachToUnitByQuestId(pGame, pUnit, (eD2QuestsInternal)byQuestId);
+      nAttachResult = AttachToUnitByQuestId(pGame, pUnit, (eD2QuestsInternal)byQuestId);
       bAttachFailed = false;
       if (!nAttachResult) {
         bAttachFailed = true;
       }
     } else {
-      nAttachResult = QUEST_AttachToUnitByQuestId(pGame, pUnit, (eD2QuestsInternal)byQuestId);
+      nAttachResult = AttachToUnitByQuestId(pGame, pUnit, (eD2QuestsInternal)byQuestId);
       bAttachFailed = false;
       if (nAttachResult == 1) {
         bAttachFailed = true;
@@ -2041,7 +2041,7 @@ void __fastcall AttachToUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2RoomStrc
     PLAYER::PlayerMsg::PrepareClientMessage(pGame, "Error attaching to unit", '\x04');
 }
 
-static void __stdcall QUEST_InitializeQuestDataStruct(::SGAMEDATA * pGame, uint32_t nQuestNoInternal, bool bIsNotIntroduction, D2QuestDataStrc * pQuestData) {
+static void __stdcall sInitQuestDataStruct(::SGAMEDATA * pGame, uint32_t nQuestNoInternal, bool bIsNotIntroduction, D2QuestDataStrc * pQuestData) {
     memset(pQuestData, 0, sizeof(*pQuestData));
     pQuestData->nQuestNoInternal = nQuestNoInternal;
     pQuestData->pGame = pGame;
@@ -2070,19 +2070,19 @@ void __fastcall AllocQuestControl(::SGAMEDATA * pGame) {
     // Static local variables (originally global data)
     static D2QuestInitDataSimple QuestInitDataSimple[4] = {
     {
-        /* .fpQuestData = */ &D2Game::Quests::QUESTS::Quest37::Q37_InitData,
+        /* .fpQuestData = */ &D2Game::Quests::QUESTS::Quest37::InitData,
         /* .nAct = */ 0x0
     },
     {
-        /* .fpQuestData = */ &D2Game::Quests::QUESTS::Quest38::Q38_InitData,
+        /* .fpQuestData = */ &D2Game::Quests::QUESTS::Quest38::InitData,
         /* .nAct = */ 0x1
     },
     {
-        /* .fpQuestData = */ &D2Game::Quests::QUESTS::Quest39::Q39_InitData,
+        /* .fpQuestData = */ &D2Game::Quests::QUESTS::Quest39::InitData,
         /* .nAct = */ 0x2
     },
     {
-        /* .fpQuestData = */ &D2Game::Quests::QUESTS::Quest40::Q40_InitData,
+        /* .fpQuestData = */ &D2Game::Quests::QUESTS::Quest40::InitData,
         /* .nAct = */ 0x4
     }
 }; D2_STATIC_GUARD(QuestInitDataSimple, "D2Game::Quests::QUESTS::AllocQuestControl::QuestInitDataSimple");
@@ -2181,7 +2181,7 @@ void __fastcall RemoveQuestTimer(D2QuestDataStrc * pQuestData, QUESTUPDATE pQues
     PLAYER::PlayerMsg::PrepareClientMessage(pQuestData->pGame, "Error in timer usage", '\x04');
 }
 
-// Resends a player's full quest state to their client (called on (re)entering a game / quest log refresh). Sends the raw quest-record bitfield via the 0x28 PlayerQuestInfo packet, then walks the game's quest-data linked list computing each quest's display state into a 0x29-byte per-quest array using each quest's fpStatusFilter callback (or QUEST_GetQuestLogDisplayState fallback). Builds and conditionally sends a 0x50 QuestSpecial packet carrying Act1 Den-of-Evil monsters-left, Act5 RescueOnMountArreat barbarians-left, and (once the Summoner is dead and Act2 reached) Tal Rasha's tomb symbol level id. Finally sends the assembled 0x52 PlayerQuestLog packet. Halts via ErrorManager on a malformed quest list / bad filter pointer.
+// Resends a player's full quest state to their client (called on (re)entering a game / quest log refresh). Sends the raw quest-record bitfield via the 0x28 PlayerQuestInfo packet, then walks the game's quest-data linked list computing each quest's display state into a 0x29-byte per-quest array using each quest's fpStatusFilter callback (or GetQuestLogDisplayState fallback). Builds and conditionally sends a 0x50 QuestSpecial packet carrying Act1 Den-of-Evil monsters-left, Act5 RescueOnMountArreat barbarians-left, and (once the Summoner is dead and Act2 reached) Tal Rasha's tomb symbol level id. Finally sends the assembled 0x52 PlayerQuestLog packet. Halts via ErrorManager on a malformed quest list / bad filter pointer.
 // @sourcefile .\QUESTS\QUESTS.CPP
 // 1.14d mac: 002140d8
 void __fastcall RefreshQuestDataForUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
@@ -2190,7 +2190,7 @@ void __fastcall RefreshQuestDataForUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit)
       uint8_t byMsgId52;
       uint8_t aQuestStateArray[0x29];
     } sPacket52;
-    /* Send player quest states info to client */ QUEST_SendQuestInfoToUnit(pGame, pUnit);
+    /* Send player quest states info to client */ SendQuestInfoToUnit(pGame, pUnit);
     D2ClientStrc* pClientData = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\QUESTS\\QUESTS.CPP", 0x49a);
     sPacket52.byMsgId52 = 0x52;
     memset(sPacket52.aQuestStateArray, 0, sizeof(sPacket52.aQuestStateArray));
@@ -2209,7 +2209,7 @@ void __fastcall RefreshQuestDataForUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit)
 
       if (pGameQuestData->nStateFlagPrev) {
         if (!pGameQuestData->fpStatusFilter) {
-          QUEST_GetQuestLogDisplayState(pGameQuestData, &sPacket52.aQuestStateArray[pGameQuestData->nQuestIdReal], pBitBuffer2);
+          GetQuestLogDisplayState(pGameQuestData, &sPacket52.aQuestStateArray[pGameQuestData->nQuestIdReal], pBitBuffer2);
         } else {
           if (IsBadCodePtr((FARPROC)pGameQuestData->fpStatusFilter)) {
             /* Invalid address: error */ Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x4cb);
@@ -2240,7 +2240,7 @@ void __fastcall RefreshQuestDataForUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit)
       for (pGameQuestData = pGame->pQuestControl->pQuestData; pGameQuestData; pGameQuestData = pGameQuestData->pPrev) {
         /* If player started Act5 Q2, a special msg with remaining barbs to free count should be sent */ if (pGameQuestData->nQuestNoInternal == QUESTINT_RescueOnMountArreat) {
           bNeedSpecialMsg = true;
-          sPacket50.aPayload[2] = (uint16_t)A5Q2::Q32_GetRemainingPrisonersCount(pGameQuestData);
+          sPacket50.aPayload[2] = (uint16_t)A5Q2::GetRemainingPrisonersCount(pGameQuestData);
           break;
         }
       }
@@ -2263,7 +2263,7 @@ void __fastcall RefreshQuestDataForUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit)
 // Server-side quest initialization run when a player joins/enters the game. On first call (bPickedSet==0) it picks the quest set: for fresh games (nExperienceFrame==0) handles reconnect carry-over of completed quests (gbQuestReconnectMode), fires each quest's join-init handler (state-fn index 0xD), then runs the act-quest sequence filters (Den of Evil, Radament, Golden Bird, Fallen Angel, Siege/Haggorath) via fpSequenceFilter. On subsequent calls fires handler index 0xE. Always sends the client its quest UI state: 0x5E (quest availability per extended quest's bIsNotIntroduction), 0x28 (PlayerQuestInfo from the difficulty's quest record), 0x29 (quest-log prep), and 0x89 (unique events) if Den-of-Evil QuestDataBool is set. Halts via ERROR_UnrecoverableInternalError on bad handler pointers.
 // @sourcefile .\QUESTS\QUESTS.CPP
 // 1.14d mac: 00214836
-void __fastcall QUEST_OnPlayerJoinGame(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nExperienceFrame) {
+void __fastcall OnPlayerJoinGame(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nExperienceFrame) {
     D2QuestControlStrc* pQuestControl = pGame->pQuestControl;
     if (!pQuestControl->bPickedSet) {
       D2BitBufferStrc* pQuestRecord = D2Common::Units::GetPlayerData(pUnit)->pQuestRecord[pGame->nDifficulty];
@@ -2282,7 +2282,7 @@ void __fastcall QUEST_OnPlayerJoinGame(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
             if (!pQuestInit->field3_0xc
                 && (D2Common::QuestRecord::GetQuestState(pQuestRecord, pQuestInit->nQuestIdReal, QUESTSTATE_Completed)
                     || D2Common::QuestRecord::GetQuestState(pQuestRecord, pQuestInit->nQuestIdReal, QUESTSTATE_FinishedInPreviousGame))) {
-              QUEST_ResetQuestDataForReconnect(pGame, pQuestInit->nQuestNoInternal);
+              sResetQuestDataForReconnect(pGame, pQuestInit->nQuestNoInternal);
               ++anActQuestCount[pQuestInit->nAct];
               D2Common::QuestRecord::SetQuestState(pQuestControl->pQuestFlags, aQuestInitDataExtended[i].nQuestIdReal, QUESTSTATE_FinishedInPreviousGame);
             }
@@ -2371,8 +2371,8 @@ void __fastcall QUEST_OnPlayerJoinGame(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
 
     D2ClientStrc* pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\QUESTS\\QUESTS.CPP", 0x681);
     GAME::SCmd::NET_D2GS_SERVER_Send_0x5E_QUESTPICKS(pClient, &sPacket0x5E);
-    QUEST_SendQuestInfoToUnit(pGame, pUnit);
-    NET_D2GS_SERVER_Send_0x29_GAMEQUESTRECORD_Prepare(pGame, pClient);
+    SendQuestInfoToUnit(pGame, pUnit);
+    SendGameQuestRecordPrepare(pGame, pClient);
     D2QuestDataStrc* pDenOfEvil = GetQuestDataInline(pGame, QUESTINT_DenOfEvil);
     if (pDenOfEvil && A1Q2::QuestDataBool(pDenOfEvil)) {
       D2GSPacketClt0x89 sPacket0x89;
@@ -2387,7 +2387,7 @@ using ::D2Common::Units::GetGUIDInline;
 // Quest reward delivery: creates an item from a 4-char item code at the given level and quality, sets full durability, and attempts to place it directly into the player's inventory. If inventory is full and bMustDrop is set, finds a nearby spawnable floor tile and drops it there instead; otherwise deletes the item. Returns the created item unit, or null on failure.
 // @sourcefile .\QUESTS\QUESTS.CPP
 // 1.14d mac: 0021593f
-D2UnitStrc * __fastcall ITEM_RewardItemInInventory(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t szRewardCode, int32_t nRewardLevel, eD2ItemQuality eQuality, BOOL bMustDrop) {
+D2UnitStrc * __fastcall ItemRewardItemInInventory(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t szRewardCode, int32_t nRewardLevel, eD2ItemQuality eQuality, BOOL bMustDrop) {
     int _bInventoryPlaced;
     bool bInventoryPlaced;
     int32_t nSearchIterations;
@@ -2442,7 +2442,7 @@ D2UnitStrc * __fastcall ITEM_RewardItemInInventory(::SGAMEDATA * pGame, D2UnitSt
 // Server-side act-travel gate triggered when a player talks to a caravan/escort NPC. Branches on the NPC monster class: Warriv (Act1->2) marks QUEST_AbleGoToAct2 Completed+JustCompleted, sends quest info, and pushes SCMD 0x61 CanGoToAct(2); if Sisters quest just completed it also fires that quest's handler[3] (with IsBadCodePtr guard) and force-starts A1Q4. Meshif (Act2->3) completes The Horadric Staff (removing 'msf '/'vip ' staff items), marks AbleGoToAct3, grants Act II reward, sends CanGoToAct(3). Tyrael (Act4->5, expansion only) marks AbleGoToAct5, grants reward, sends quest-state 0x5D then CanGoToAct(5). Guarded by dwTradeTick so each transition packet sends once.
 // @sourcefile .\QUESTS\QUESTS.CPP
 // 1.14d mac: 00215fba
-void __fastcall QUEST_ProcessActTransition(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pMonster, int32_t nDestinationAct, int32_t nUnused) {
+void __fastcall ProcessActTransition(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pMonster, int32_t nDestinationAct, int32_t nUnused) {
     D2UnitDataPlayerStrc* pPlayerDataSaved;
     QUESTCALLBACKFN lpfn;
     BOOL bQuestState;
@@ -2463,14 +2463,14 @@ void __fastcall QUEST_ProcessActTransition(::SGAMEDATA * pGame, D2UnitStrc * pUn
           if (!bQuestState) {
             D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_AbleGoToAct2, QUESTSTATE_Completed);
             D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_AbleGoToAct2, QUESTSTATE_JustCompleted);
-            QUEST_SendQuestInfoToUnit(pGame, pUnit);
+            SendQuestInfoToUnit(pGame, pUnit);
             pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\QUESTS\\QUESTS.CPP", 0xad3);
             if (pPlayerDataSaved->bCutscenePending != 1) {
               pPlayerDataSaved->bCutscenePending = 1;
               GAME::SCmd::NET_D2GS_SERVER_Send_0x61_CanGoToAct(pClient, 2);
             }
 
-            QUEST_SetActNpcIntroFlags(pGame, pUnit, ACT_I);
+            sSetActNpcIntroFlags(pGame, pUnit, ACT_I);
           }
 
           bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_SistersToTheSlaughter, QUESTSTATE_JustCompleted);
@@ -2521,14 +2521,14 @@ void __fastcall QUEST_ProcessActTransition(::SGAMEDATA * pGame, D2UnitStrc * pUn
             if (!bQuestState) {
               D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_TheHoradricStaff, QUESTSTATE_Completed);
               D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_TheHoradricStaff, QUESTSTATE_JustCompleted);
-              QUEST_RemoveQuestItemFromPlayer(pGame, pUnit, 0x2066736d);
-              QUEST_RemoveQuestItemFromPlayer(pGame, pUnit, 0x20706976);
+              RemoveQuestItemFromPlayer(pGame, pUnit, 0x2066736d);
+              RemoveQuestItemFromPlayer(pGame, pUnit, 0x20706976);
             }
 
             D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_AbleGoToAct3, QUESTSTATE_Completed);
             D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_AbleGoToAct3, QUESTSTATE_JustCompleted);
-            QUEST_SetActNpcIntroFlags(pGame, pUnit, ACT_II);
-            QUEST_SendQuestInfoToUnit(pGame, pUnit);
+            sSetActNpcIntroFlags(pGame, pUnit, ACT_II);
+            SendQuestInfoToUnit(pGame, pUnit);
             pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\QUESTS\\QUESTS.CPP", 0xb0f);
             if (pPlayerDataSaved->bCutscenePending != 1) {
               pPlayerDataSaved->bCutscenePending = 1;
@@ -2545,8 +2545,8 @@ void __fastcall QUEST_ProcessActTransition(::SGAMEDATA * pGame, D2UnitStrc * pUn
           if (!bQuestState && pGame->bExpansion) {
             D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_AbleGoToAct5, QUESTSTATE_Completed);
             D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_AbleGoToAct5, QUESTSTATE_JustCompleted);
-            QUEST_SetActNpcIntroFlags(pGame, pUnit, ACT_II);
-            QUEST_SendQuestInfoToUnit(pGame, pUnit);
+            sSetActNpcIntroFlags(pGame, pUnit, ACT_II);
+            SendQuestInfoToUnit(pGame, pUnit);
             pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\QUESTS\\QUESTS.CPP", 0xb1f);
             if (pPlayerDataSaved->bCutscenePending != 1) {
               pPlayerDataSaved->bCutscenePending = 1;
@@ -2566,10 +2566,10 @@ void __fastcall QUEST_ProcessActTransition(::SGAMEDATA * pGame, D2UnitStrc * pUn
     }
 }
 
-// Act change through the Act 4 portal. For level 0x66 (Durance of Hate level 3): if not already allowed into Act 4, marks QUEST_KhalimsWill Completed+JustCompleted, removes all five Khalim's-body-part quest items from inventory, grants the Act 3 transition reward, and sends a 0x28 quest-info packet plus a 0x61 CanGoToAct(4) packet to the client. For any other level delegates to Q24_HandleKhalimsWillCompletion (game-wide broadcast path).
+// Act change through the Act 4 portal. For level 0x66 (Durance of Hate level 3): if not already allowed into Act 4, marks QUEST_KhalimsWill Completed+JustCompleted, removes all five Khalim's-body-part quest items from inventory, grants the Act 3 transition reward, and sends a 0x28 quest-info packet plus a 0x61 CanGoToAct(4) packet to the client. For any other level delegates to HandleKhalimsWillCompletion (game-wide broadcast path).
 // @sourcefile .\QUESTS\QUESTS.CPP
 // 1.14d mac: 00216450
-void __fastcall QUEST_HellPortalActChange(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2LevelId nLevelId, D2UnitStrc * pObject) {
+void __fastcall HellPortalActChange(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2LevelId nLevelId, D2UnitStrc * pObject) {
     D2UnitStrc* pQuestItem;
     D2ClientStrc* pClient;
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
@@ -2585,34 +2585,34 @@ void __fastcall QUEST_HellPortalActChange(::SGAMEDATA * pGame, D2UnitStrc * pUni
           D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_KhalimsWill, QUESTSTATE_JustCompleted);
           pQuestItem = ITEMS::Items::Drop::HasQuestItem(pGame, pUnit, 0x20796571);
           if (pQuestItem) {
-            QUEST_RemoveItemFromInventory(pUnit->pInventory, pUnit, pGame, pQuestItem);
+            sRemoveItemFromInventory(pUnit->pInventory, pUnit, pGame, pQuestItem);
           }
 
           pQuestItem = ITEMS::Items::Drop::HasQuestItem(pGame, pUnit, 0x20726871);
           if (pQuestItem) {
-            QUEST_RemoveItemFromInventory(pUnit->pInventory, pUnit, pGame, pQuestItem);
+            sRemoveItemFromInventory(pUnit->pInventory, pUnit, pGame, pQuestItem);
           }
 
           pQuestItem = ITEMS::Items::Drop::HasQuestItem(pGame, pUnit, 0x20726271);
           if (pQuestItem) {
-            QUEST_RemoveItemFromInventory(pUnit->pInventory, pUnit, pGame, pQuestItem);
+            sRemoveItemFromInventory(pUnit->pInventory, pUnit, pGame, pQuestItem);
           }
 
           pQuestItem = ITEMS::Items::Drop::HasQuestItem(pGame, pUnit, 0x20316671);
           if (pQuestItem) {
-            QUEST_RemoveItemFromInventory(pUnit->pInventory, pUnit, pGame, pQuestItem);
+            sRemoveItemFromInventory(pUnit->pInventory, pUnit, pGame, pQuestItem);
           }
 
           pQuestItem = ITEMS::Items::Drop::HasQuestItem(pGame, pUnit, 0x20326671);
           if (pQuestItem) {
-            QUEST_RemoveItemFromInventory(pUnit->pInventory, pUnit, pGame, pQuestItem);
+            sRemoveItemFromInventory(pUnit->pInventory, pUnit, pGame, pQuestItem);
           }
         }
 
         D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_AbleGoToAct4, QUESTSTATE_Completed);
         D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_AbleGoToAct4, QUESTSTATE_JustCompleted);
-        QUEST_SetActNpcIntroFlags(pGame, pUnit, ACT_III);
-        QUEST_SendQuestInfoToUnit(pGame, pUnit);
+        sSetActNpcIntroFlags(pGame, pUnit, ACT_III);
+        SendQuestInfoToUnit(pGame, pUnit);
         pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\QUESTS\\QUESTS.CPP", 0xb56);
         if (pPlayerData->bCutscenePending != 1) {
           pPlayerData->bCutscenePending = 1;
@@ -2621,12 +2621,12 @@ void __fastcall QUEST_HellPortalActChange(::SGAMEDATA * pGame, D2UnitStrc * pUni
         }
       }
     } else {
-      A3Q7::Q24_HandleKhalimsWillCompletion(pGame, pObject);
+      A3Q7::HandleKhalimsWillCompletion(pGame, pObject);
     }
 }
 
 // 1.14d mac: 0023cbdc
-BOOL __fastcall Q32_CheckNearbyPrisoners(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pUnitFallback) {
+BOOL __fastcall CheckNearbyPrisoners(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pUnitFallback) {
     if (!pUnit) {
       if (pGame->nGameType == SGAMETYPE_SINGLEPLAYER) {
         D2ClientStrc* pClient = GAME::Clients::GetFirstClientOfGame(pGame);
@@ -2658,7 +2658,7 @@ BOOL __fastcall Q32_CheckNearbyPrisoners(::SGAMEDATA * pGame, D2UnitStrc * pUnit
 }
 
 // Quest item drop and callback functions for A1Q4 (Search for Cain), A1Q5 (Forgotten Tower), and A1Q6 (Sisters to the Slaughter)
-static void __stdcall QUEST_AddPlayerGUIDToTrackingList(uint32_t nPlayerGUID, int32_t nParam1, D2QuestDataA1Q5Strc * nParam2) {
+static void __stdcall sAddPlayerGUIDToTrackingList(uint32_t nPlayerGUID, int32_t nParam1, D2QuestDataA1Q5Strc * nParam2) {
     if (nParam1) {
       if (nParam2->nPlayersForRewardCount < 0xc) {
         nParam2->aPlayersForRewardGUIDs[nParam2->nPlayersForRewardCount] = nPlayerGUID;
@@ -2673,10 +2673,10 @@ static void __stdcall QUEST_AddPlayerGUIDToTrackingList(uint32_t nPlayerGUID, in
     }
 }
 
-static void * keep_00543560 = (0 ? (Unreferenced_00543560(*(int *)0), (void *)0) : (void *)0);
-static void * keep_00544f60 = (0 ? (QUEST_MarkNPCsAsIntroduced(*(::SGAMEDATA * *)0, *(int32_t * *)0, *(D2UnitStrc * *)0, *(int32_t *)0), (void *)0) : (void *)0);
-static void * keep_00545d40 = (0 ? (QUEST_InitializeQuestDataStruct(*(::SGAMEDATA * *)0, *(uint32_t *)0, *(bool *)0, *(D2QuestDataStrc * *)0), (void *)0) : (void *)0);
-static void * keep_00594700 = (0 ? (QUEST_AddPlayerGUIDToTrackingList(*(uint32_t *)0, *(int32_t *)0, *(D2QuestDataA1Q5Strc * *)0), (void *)0) : (void *)0);
+static void * keep_00543560 = (0 ? (GetSuperUniqueHcIdx(*(int *)0), (void *)0) : (void *)0);
+static void * keep_00544f60 = (0 ? (sMarkNPCsAsIntroduced(*(::SGAMEDATA * *)0, *(int32_t * *)0, *(D2UnitStrc * *)0, *(int32_t *)0), (void *)0) : (void *)0);
+static void * keep_00545d40 = (0 ? (sInitQuestDataStruct(*(::SGAMEDATA * *)0, *(uint32_t *)0, *(bool *)0, *(D2QuestDataStrc * *)0), (void *)0) : (void *)0);
+static void * keep_00594700 = (0 ? (sAddPlayerGUIDToTrackingList(*(uint32_t *)0, *(int32_t *)0, *(D2QuestDataA1Q5Strc * *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Game::Quests::QUESTS
 
@@ -2690,7 +2690,7 @@ namespace D2Game { namespace Quests { namespace QUESTS {
 
 D2QuestInitDataExtended aQuestInitDataExtended[37] = {
     {
-        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A1Q0::Q00_InitData,
+        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A1Q0::InitData,
         /* .nAct = */ 0x0,
         /* ._pad05 = */ {0},
         /* .field2_0x8 = */ 0x64,
@@ -2700,7 +2700,7 @@ D2QuestInitDataExtended aQuestInitDataExtended[37] = {
         /* .nQuestIdReal = */ QUEST_SpokeToWarriv
     },
     {
-        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A1Q1::Q01_InitData,
+        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A1Q1::InitData,
         /* .nAct = */ 0x0,
         /* ._pad05 = */ {0},
         /* .field2_0x8 = */ 0x64,
@@ -2710,7 +2710,7 @@ D2QuestInitDataExtended aQuestInitDataExtended[37] = {
         /* .nQuestIdReal = */ QUEST_DenOfEvil
     },
     {
-        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A1Q2::Q02_InitData,
+        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A1Q2::InitData,
         /* .nAct = */ 0x0,
         /* ._pad05 = */ {0},
         /* .field2_0x8 = */ 0x64,
@@ -2720,7 +2720,7 @@ D2QuestInitDataExtended aQuestInitDataExtended[37] = {
         /* .nQuestIdReal = */ QUEST_SistersBurialGrounds
     },
     {
-        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A1Q3::Q03_InitData,
+        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A1Q3::InitData,
         /* .nAct = */ 0x0,
         /* ._pad05 = */ {0},
         /* .field2_0x8 = */ 0x64,
@@ -2730,7 +2730,7 @@ D2QuestInitDataExtended aQuestInitDataExtended[37] = {
         /* .nQuestIdReal = */ QUEST_ToolsOfTheTrade
     },
     {
-        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A1Q4::Q04_InitData,
+        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A1Q4::InitData,
         /* .nAct = */ 0x0,
         /* ._pad05 = */ {0},
         /* .field2_0x8 = */ 0x64,
@@ -2740,7 +2740,7 @@ D2QuestInitDataExtended aQuestInitDataExtended[37] = {
         /* .nQuestIdReal = */ QUEST_TheSearchForCain
     },
     {
-        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A1Q5::Q05_InitData,
+        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A1Q5::InitData,
         /* .nAct = */ 0x0,
         /* ._pad05 = */ {0},
         /* .field2_0x8 = */ 0x64,
@@ -2750,7 +2750,7 @@ D2QuestInitDataExtended aQuestInitDataExtended[37] = {
         /* .nQuestIdReal = */ QUEST_ForgottenTower
     },
     {
-        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A1Q6::Q06_InitData,
+        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A1Q6::InitData,
         /* .nAct = */ 0x0,
         /* ._pad05 = */ {0},
         /* .field2_0x8 = */ 0x64,
@@ -2760,7 +2760,7 @@ D2QuestInitDataExtended aQuestInitDataExtended[37] = {
         /* .nQuestIdReal = */ QUEST_SistersToTheSlaughter
     },
     {
-        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A1Q7::Q07_InitData,
+        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A1Q7::InitData,
         /* .nAct = */ 0x0,
         /* ._pad05 = */ {0},
         /* .field2_0x8 = */ 0x64,
@@ -2770,7 +2770,7 @@ D2QuestInitDataExtended aQuestInitDataExtended[37] = {
         /* .nQuestIdReal = */ QUEST_Respec
     },
     {
-        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A2Q0::Q08_InitData,
+        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A2Q0::InitData,
         /* .nAct = */ 0x1,
         /* ._pad05 = */ {0},
         /* .field2_0x8 = */ 0x64,
@@ -2780,7 +2780,7 @@ D2QuestInitDataExtended aQuestInitDataExtended[37] = {
         /* .nQuestIdReal = */ QUEST_SpokeToJerhyn
     },
     {
-        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A2Q1::Q09_InitData,
+        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A2Q1::InitData,
         /* .nAct = */ 0x1,
         /* ._pad05 = */ {0},
         /* .field2_0x8 = */ 0x64,
@@ -2790,7 +2790,7 @@ D2QuestInitDataExtended aQuestInitDataExtended[37] = {
         /* .nQuestIdReal = */ QUEST_RadamentsLair
     },
     {
-        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A2Q2::Q10_InitData,
+        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A2Q2::InitData,
         /* .nAct = */ 0x1,
         /* ._pad05 = */ {0},
         /* .field2_0x8 = */ 0x64,
@@ -2800,7 +2800,7 @@ D2QuestInitDataExtended aQuestInitDataExtended[37] = {
         /* .nQuestIdReal = */ QUEST_TheHoradricStaff
     },
     {
-        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A2Q3::Q11_InitData,
+        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A2Q3::InitData,
         /* .nAct = */ 0x1,
         /* ._pad05 = */ {0},
         /* .field2_0x8 = */ 0x64,
@@ -2810,7 +2810,7 @@ D2QuestInitDataExtended aQuestInitDataExtended[37] = {
         /* .nQuestIdReal = */ QUEST_TheTaintedSun
     },
     {
-        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::Q12_InitData,
+        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::InitData,
         /* .nAct = */ 0x1,
         /* ._pad05 = */ {0},
         /* .field2_0x8 = */ 0x64,
@@ -2820,7 +2820,7 @@ D2QuestInitDataExtended aQuestInitDataExtended[37] = {
         /* .nQuestIdReal = */ QUEST_TheArcaneSanctuary
     },
     {
-        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A2Q5::Q13_InitData,
+        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A2Q5::InitData,
         /* .nAct = */ 0x1,
         /* ._pad05 = */ {0},
         /* .field2_0x8 = */ 0x64,
@@ -2830,7 +2830,7 @@ D2QuestInitDataExtended aQuestInitDataExtended[37] = {
         /* .nQuestIdReal = */ QUEST_TheSummoner
     },
     {
-        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A2Q6::Q14_InitData,
+        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A2Q6::InitData,
         /* .nAct = */ 0x1,
         /* ._pad05 = */ {0},
         /* .field2_0x8 = */ 0x64,
@@ -2840,7 +2840,7 @@ D2QuestInitDataExtended aQuestInitDataExtended[37] = {
         /* .nQuestIdReal = */ QUEST_TheSevenTombs
     },
     {
-        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A2Q7::Q15_InitData,
+        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A2Q7::InitData,
         /* .nAct = */ 0x1,
         /* ._pad05 = */ {0},
         /* .field2_0x8 = */ 0x64,
@@ -2850,7 +2850,7 @@ D2QuestInitDataExtended aQuestInitDataExtended[37] = {
         /* .nQuestIdReal = */ QUEST_Act2Guard4Gossip
     },
     {
-        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A2Q8::Q16_InitData,
+        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A2Q8::InitData,
         /* .nAct = */ 0x1,
         /* ._pad05 = */ {0},
         /* .field2_0x8 = */ 0x64,
@@ -2860,7 +2860,7 @@ D2QuestInitDataExtended aQuestInitDataExtended[37] = {
         /* .nQuestIdReal = */ QUEST_Act2Guard5Gossip
     },
     {
-        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A3Q0::Q17_InitData,
+        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A3Q0::InitData,
         /* .nAct = */ 0x2,
         /* ._pad05 = */ {0},
         /* .field2_0x8 = */ 0x64,
@@ -2870,7 +2870,7 @@ D2QuestInitDataExtended aQuestInitDataExtended[37] = {
         /* .nQuestIdReal = */ QUEST_SpokeToHratli
     },
     {
-        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A3Q1::Q18_InitData,
+        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A3Q1::InitData,
         /* .nAct = */ 0x2,
         /* ._pad05 = */ {0},
         /* .field2_0x8 = */ 0x64,
@@ -2880,7 +2880,7 @@ D2QuestInitDataExtended aQuestInitDataExtended[37] = {
         /* .nQuestIdReal = */ QUEST_LamEsensTome
     },
     {
-        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A3Q2::Q19_InitData,
+        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A3Q2::InitData,
         /* .nAct = */ 0x2,
         /* ._pad05 = */ {0},
         /* .field2_0x8 = */ 0x64,
@@ -2890,7 +2890,7 @@ D2QuestInitDataExtended aQuestInitDataExtended[37] = {
         /* .nQuestIdReal = */ QUEST_KhalimsWill
     },
     {
-        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A3Q3::Q20_InitData,
+        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A3Q3::InitData,
         /* .nAct = */ 0x2,
         /* ._pad05 = */ {0},
         /* .field2_0x8 = */ 0x64,
@@ -2900,7 +2900,7 @@ D2QuestInitDataExtended aQuestInitDataExtended[37] = {
         /* .nQuestIdReal = */ QUEST_BladeOfTheOldReligion
     },
     {
-        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A3Q4::Q21_InitData,
+        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A3Q4::InitData,
         /* .nAct = */ 0x2,
         /* ._pad05 = */ {0},
         /* .field2_0x8 = */ 0x64,
@@ -2910,7 +2910,7 @@ D2QuestInitDataExtended aQuestInitDataExtended[37] = {
         /* .nQuestIdReal = */ QUEST_TheGoldenBird
     },
     {
-        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A3Q5::Q22_InitData,
+        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A3Q5::InitData,
         /* .nAct = */ 0x2,
         /* ._pad05 = */ {0},
         /* .field2_0x8 = */ 0x64,
@@ -2920,7 +2920,7 @@ D2QuestInitDataExtended aQuestInitDataExtended[37] = {
         /* .nQuestIdReal = */ QUEST_TheBlackenedTemple
     },
     {
-        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A3Q6::Q23_InitData,
+        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A3Q6::InitData,
         /* .nAct = */ 0x2,
         /* ._pad05 = */ {0},
         /* .field2_0x8 = */ 0x64,
@@ -2930,7 +2930,7 @@ D2QuestInitDataExtended aQuestInitDataExtended[37] = {
         /* .nQuestIdReal = */ QUEST_TheGuardian
     },
     {
-        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A3Q7::Q24_InitData,
+        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A3Q7::InitData,
         /* .nAct = */ 0x2,
         /* ._pad05 = */ {0},
         /* .field2_0x8 = */ 0x64,
@@ -2940,7 +2940,7 @@ D2QuestInitDataExtended aQuestInitDataExtended[37] = {
         /* .nQuestIdReal = */ QUEST_UnknownDuplicate1
     },
     {
-        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A4Q0::Q25_InitData,
+        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A4Q0::InitData,
         /* .nAct = */ 0x3,
         /* ._pad05 = */ {0},
         /* .field2_0x8 = */ 0x64,
@@ -2950,7 +2950,7 @@ D2QuestInitDataExtended aQuestInitDataExtended[37] = {
         /* .nQuestIdReal = */ QUEST_SpokeToTyrael
     },
     {
-        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A4Q1::Q26_InitData,
+        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A4Q1::InitData,
         /* .nAct = */ 0x3,
         /* ._pad05 = */ {0},
         /* .field2_0x8 = */ 0x0,
@@ -2960,7 +2960,7 @@ D2QuestInitDataExtended aQuestInitDataExtended[37] = {
         /* .nQuestIdReal = */ QUEST_TheFallenAngel
     },
     {
-        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A4Q2::Q27_InitData,
+        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A4Q2::InitData,
         /* .nAct = */ 0x3,
         /* ._pad05 = */ {0},
         /* .field2_0x8 = */ 0x0,
@@ -2970,7 +2970,7 @@ D2QuestInitDataExtended aQuestInitDataExtended[37] = {
         /* .nQuestIdReal = */ QUEST_TerrorsEnd
     },
     {
-        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A4Q3::Q28_InitData,
+        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A4Q3::InitData,
         /* .nAct = */ 0x3,
         /* ._pad05 = */ {0},
         /* .field2_0x8 = */ 0x0,
@@ -2980,7 +2980,7 @@ D2QuestInitDataExtended aQuestInitDataExtended[37] = {
         /* .nQuestIdReal = */ QUEST_HellsForge
     },
     {
-        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A1Q7::Q07_InitData,
+        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A1Q7::InitData,
         /* .nAct = */ 0x0,
         /* ._pad05 = */ {0},
         /* .field2_0x8 = */ 0x64,
@@ -2990,7 +2990,7 @@ D2QuestInitDataExtended aQuestInitDataExtended[37] = {
         /* .nQuestIdReal = */ QUEST_UnknownDuplicate2
     },
     {
-        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A4Q4::Q30_InitData,
+        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A4Q4::InitData,
         /* .nAct = */ 0x3,
         /* ._pad05 = */ {0},
         /* .field2_0x8 = */ 0x64,
@@ -3000,7 +3000,7 @@ D2QuestInitDataExtended aQuestInitDataExtended[37] = {
         /* .nQuestIdReal = */ QUEST_SpokeToMalachai
     },
     {
-        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A5Q1::Q31_InitData,
+        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A5Q1::InitData,
         /* .nAct = */ 0x4,
         /* ._pad05 = */ {0},
         /* .field2_0x8 = */ 0x0,
@@ -3010,7 +3010,7 @@ D2QuestInitDataExtended aQuestInitDataExtended[37] = {
         /* .nQuestIdReal = */ QUEST_SiegeOnHaggorath
     },
     {
-        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A5Q2::Q32_InitData,
+        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A5Q2::InitData,
         /* .nAct = */ 0x4,
         /* ._pad05 = */ {0},
         /* .field2_0x8 = */ 0x0,
@@ -3020,7 +3020,7 @@ D2QuestInitDataExtended aQuestInitDataExtended[37] = {
         /* .nQuestIdReal = */ QUEST_RescueOnMountArreat
     },
     {
-        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A5Q3::Q33_InitData,
+        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A5Q3::InitData,
         /* .nAct = */ 0x4,
         /* ._pad05 = */ {0},
         /* .field2_0x8 = */ 0x0,
@@ -3030,7 +3030,7 @@ D2QuestInitDataExtended aQuestInitDataExtended[37] = {
         /* .nQuestIdReal = */ QUEST_PrisonOfIce
     },
     {
-        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A5Q4::Q34_InitData,
+        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A5Q4::InitData,
         /* .nAct = */ 0x4,
         /* ._pad05 = */ {0},
         /* .field2_0x8 = */ 0x0,
@@ -3040,7 +3040,7 @@ D2QuestInitDataExtended aQuestInitDataExtended[37] = {
         /* .nQuestIdReal = */ QUEST_BetrayalOfHaggorath
     },
     {
-        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A5Q5::Q35_InitData,
+        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A5Q5::InitData,
         /* .nAct = */ 0x4,
         /* ._pad05 = */ {0},
         /* .field2_0x8 = */ 0x0,
@@ -3050,7 +3050,7 @@ D2QuestInitDataExtended aQuestInitDataExtended[37] = {
         /* .nQuestIdReal = */ QUEST_RiteOfPassage
     },
     {
-        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A5Q6::Q36_InitData,
+        /* .fpQuestInit = */ &D2Game::Quests::QUESTS::A5Q6::InitData,
         /* .nAct = */ 0x4,
         /* ._pad05 = */ {0},
         /* .field2_0x8 = */ 0x0,

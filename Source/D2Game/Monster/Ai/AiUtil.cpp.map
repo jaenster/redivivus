@@ -57,7 +57,7 @@
       ]
     },
     {
-      "name": "AI_GetWeightedDistanceToPoint",
+      "name": "GetWeightedDistanceToPoint",
       "address": "005dc480",
       "lines": [
         {
@@ -67,7 +67,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AI_GetWeightedDistanceToPoint",
+        "GetWeightedDistanceToPoint",
         "GetXPos",
         "GetYPos",
         "GetUnitSizeX"
@@ -131,7 +131,7 @@
       ]
     },
     {
-      "name": "MONSTERAI_GetDistanceToCoords",
+      "name": "GetDistanceToCoords",
       "address": "005dc5c0",
       "lines": [
         {
@@ -141,7 +141,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "MONSTERAI_GetDistanceToCoords",
+        "GetDistanceToCoords",
         "GetXPos",
         "GetYPos",
         "GetInstructionPointer",
@@ -208,7 +208,7 @@
       ]
     },
     {
-      "name": "Unreferenced_005dc840",
+      "name": "IsUnitAliveOrMissile",
       "address": "005dc840",
       "lines": [
         {
@@ -218,7 +218,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "Unreferenced_005dc840",
+        "IsUnitAliveOrMissile",
         "CheckForModeZeroDeath"
       ],
       "usedTypes": [
@@ -233,7 +233,7 @@
       ]
     },
     {
-      "name": "MONSTERAI_FindNearestAllyCallback",
+      "name": "FindNearestAllyCallback",
       "address": "005dc870",
       "lines": [
         {
@@ -243,7 +243,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "MONSTERAI_FindNearestAllyCallback",
+        "FindNearestAllyCallback",
         "CheckForModeZeroDeath",
         "GetDistance",
         "UNITS_CheckIfCanAttackTarget"
@@ -276,7 +276,7 @@
       ]
     },
     {
-      "name": "AI_ForEachFn04_FindDyingMonster",
+      "name": "FindDyingMonsterCallback",
       "address": "005dc8e0",
       "lines": [
         {
@@ -286,7 +286,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AI_ForEachFn04_FindDyingMonster",
+        "FindDyingMonsterCallback",
         "GetDistance"
       ],
       "usedTypes": [
@@ -316,7 +316,7 @@
       ]
     },
     {
-      "name": "MONSTERAI_GetThreatLevel",
+      "name": "GetThreatLevel",
       "address": "005dc920",
       "lines": [
         {
@@ -326,7 +326,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "MONSTERAI_GetThreatLevel"
+        "GetThreatLevel"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -341,7 +341,7 @@
       ]
     },
     {
-      "name": "MONSTERAI_CanTargetUnit",
+      "name": "sCanTargetUnit",
       "address": "005dc970",
       "lines": [
         {
@@ -351,7 +351,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "MONSTERAI_CanTargetUnit",
+        "sCanTargetUnit",
         "CheckForModeZeroDeath",
         "UnitGetRoom",
         "DrlgRoomIsRoomInTown",
@@ -384,7 +384,7 @@
       ]
     },
     {
-      "name": "MONSTERAI_IsValidTarget",
+      "name": "sIsValidTarget",
       "address": "005dca20",
       "lines": [
         {
@@ -394,7 +394,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "MONSTERAI_IsValidTarget",
+        "sIsValidTarget",
         "CheckForModeZeroDeath",
         "UNITS_CheckIfCanAttackTarget"
       ],
@@ -420,7 +420,7 @@
       ]
     },
     {
-      "name": "AI_ForEachFn05_ScanTargetsByThreat",
+      "name": "ScanTargetsByThreatCallback",
       "address": "005dca70",
       "lines": [
         {
@@ -430,7 +430,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AI_ForEachFn05_ScanTargetsByThreat",
+        "ScanTargetsByThreatCallback",
         "CheckForModeZeroDeath",
         "UNITS_CheckIfCanAttackTarget",
         "StatsGetAlignment",
@@ -441,7 +441,7 @@
         "UnitGetRoom",
         "GetGridIndex",
         "GetDistance",
-        "MONSTERAI_GetThreatLevel",
+        "GetThreatLevel",
         "TestCollisionWithUnit"
       ],
       "usedTypes": [
@@ -474,7 +474,7 @@
       ]
     },
     {
-      "name": "AI_ForEachFn06_NearestTargetByThreat",
+      "name": "NearestTargetByThreatCallback",
       "address": "005dcbd0",
       "lines": [
         {
@@ -484,10 +484,10 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AI_ForEachFn06_NearestTargetByThreat",
-        "MONSTERAI_CanTargetUnit",
+        "NearestTargetByThreatCallback",
+        "sCanTargetUnit",
         "GetDistance",
-        "MONSTERAI_GetThreatLevel",
+        "GetThreatLevel",
         "TestCollisionWithUnit"
       ],
       "usedTypes": [
@@ -518,7 +518,7 @@
       ]
     },
     {
-      "name": "AI_ForEachFn07_AltHighThreatTarget",
+      "name": "AltHighThreatTargetCallback",
       "address": "005dcc60",
       "lines": [
         {
@@ -528,10 +528,10 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AI_ForEachFn07_AltHighThreatTarget",
-        "MONSTERAI_CanTargetUnit",
+        "AltHighThreatTargetCallback",
+        "sCanTargetUnit",
         "GetDistance",
-        "MONSTERAI_GetThreatLevel",
+        "GetThreatLevel",
         "TestCollisionWithUnit"
       ],
       "usedTypes": [
@@ -561,7 +561,7 @@
       ]
     },
     {
-      "name": "AI_ForEachFn11_AltHittableTarget",
+      "name": "AltHittableTargetCallback",
       "address": "005dccc0",
       "lines": [
         {
@@ -571,11 +571,11 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AI_ForEachFn11_AltHittableTarget",
+        "AltHittableTargetCallback",
         "CheckForModeZeroDeath",
         "UNITS_CheckIfCanAttackTarget",
         "GetDistance",
-        "MONSTERAI_GetThreatLevel",
+        "GetThreatLevel",
         "TestIfMonsterCanHitTarget"
       ],
       "usedTypes": [
@@ -606,7 +606,7 @@
       ]
     },
     {
-      "name": "AI_ForEachFn08_NearestClosedDoor",
+      "name": "NearestClosedDoorCallback",
       "address": "005dcd50",
       "lines": [
         {
@@ -616,7 +616,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AI_ForEachFn08_NearestClosedDoor",
+        "NearestClosedDoorCallback",
         "IsDoor",
         "GetDistanceBetween"
       ],
@@ -647,7 +647,7 @@
       ]
     },
     {
-      "name": "AI_ForEachFn09_FindOwnMinionCorpse",
+      "name": "FindOwnMinionCorpseCallback",
       "address": "005dcda0",
       "lines": [
         {
@@ -657,7 +657,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AI_ForEachFn09_FindOwnMinionCorpse",
+        "FindOwnMinionCorpseCallback",
         "GetDistance",
         "StatesHasUdeadFlagState",
         "GetOwnerUnit"
@@ -689,7 +689,7 @@
       ]
     },
     {
-      "name": "AI_ForEachFn12_CountClassInRange",
+      "name": "CountClassInRangeCallback",
       "address": "005dce10",
       "lines": [
         {
@@ -699,7 +699,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AI_ForEachFn12_CountClassInRange",
+        "CountClassInRangeCallback",
         "CheckForModeZeroDeath",
         "GetDistance"
       ],
@@ -731,7 +731,7 @@
       ]
     },
     {
-      "name": "ForEachCallOther",
+      "name": "sForEachCallOther",
       "address": "005dce60",
       "lines": [
         {
@@ -741,7 +741,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "ForEachCallOther",
+        "sForEachCallOther",
         "UnitGetRoom",
         "DrlgRoomGetAdjacentRoomsList"
       ],
@@ -820,7 +820,7 @@
       ]
     },
     {
-      "name": "ForEachCallType2",
+      "name": "sForEachCallType2",
       "address": "005dcf70",
       "lines": [
         {
@@ -830,7 +830,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "ForEachCallType2",
+        "sForEachCallType2",
         "CheckForModeZeroDeath",
         "UnitGetRoom",
         "DrlgRoomGetAdjacentRoomsList",
@@ -900,7 +900,7 @@
       ]
     },
     {
-      "name": "ForEachCallType3",
+      "name": "sForEachCallType3",
       "address": "005dd050",
       "lines": [
         {
@@ -910,7 +910,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "ForEachCallType3",
+        "sForEachCallType3",
         "GetOwnerUnit",
         "CallForEachMinion"
       ],
@@ -956,9 +956,9 @@
       "calledFunctions": [
         "ForEach",
         "ForEachCallType1",
-        "ForEachCallType2",
-        "ForEachCallOther",
-        "ForEachCallType3"
+        "sForEachCallType2",
+        "sForEachCallOther",
+        "sForEachCallType3"
       ],
       "usedTypes": [
         "D2MonsterAiParameterStruct",
@@ -994,7 +994,7 @@
       ]
     },
     {
-      "name": "AI_CountNearbyMinionsByClass",
+      "name": "CountNearbyMinionsByClass",
       "address": "005dd140",
       "lines": [
         {
@@ -1004,7 +1004,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AI_CountNearbyMinionsByClass",
+        "CountNearbyMinionsByClass",
         "CheckForModeZeroDeath",
         "GetDistance"
       ],
@@ -1126,7 +1126,7 @@
       ]
     },
     {
-      "name": "thunk_GetCurrentLifePercentage",
+      "name": "GetCurrentLifePercentageThunk",
       "address": "005dd280",
       "lines": [
         {
@@ -1137,7 +1137,7 @@
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
         "GetCurrentLifePercentage",
-        "thunk_GetCurrentLifePercentage"
+        "GetCurrentLifePercentageThunk"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1182,7 +1182,7 @@
       ]
     },
     {
-      "name": "MONSTERAI_IsMonsterAttacking",
+      "name": "IsMonsterAttacking",
       "address": "005dd2b0",
       "lines": [
         {
@@ -1192,7 +1192,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "MONSTERAI_IsMonsterAttacking",
+        "IsMonsterAttacking",
         "GetAiState"
       ],
       "usedTypes": [
@@ -1207,7 +1207,7 @@
       ]
     },
     {
-      "name": "MONSTERAI_HasSkillInSlots",
+      "name": "HasSkillInSlots",
       "address": "005dd2d0",
       "lines": [
         {
@@ -1217,7 +1217,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "MONSTERAI_HasSkillInSlots"
+        "HasSkillInSlots"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1236,7 +1236,7 @@
       ]
     },
     {
-      "name": "MONSTERAI_SetOwnerGUIDAndType",
+      "name": "SetOwnerGUIDAndType",
       "address": "005dd330",
       "lines": [
         {
@@ -1246,7 +1246,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "MONSTERAI_SetOwnerGUIDAndType"
+        "SetOwnerGUIDAndType"
       ],
       "usedTypes": [
         "D2AiGeneralStrc",
@@ -1265,7 +1265,7 @@
       ]
     },
     {
-      "name": "AI_FindUnitAtPositionByBaseId",
+      "name": "FindUnitAtPositionByBaseId",
       "address": "005dd370",
       "lines": [
         {
@@ -1275,7 +1275,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AI_FindUnitAtPositionByBaseId",
+        "FindUnitAtPositionByBaseId",
         "DungeonFindRoomGame",
         "GetXPos",
         "GetYPos",
@@ -1315,7 +1315,7 @@
       ]
     },
     {
-      "name": "MONSTERAI_CanSwitchAi",
+      "name": "CanSwitchAi2",
       "address": "005dd480",
       "lines": [
         {
@@ -1325,14 +1325,14 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "MONSTERAI_CanSwitchAi",
+        "CanSwitchAi2",
         "StatsGetState",
         "CanSwitchAI",
         "CheckFlags",
         "CheckForModeZeroDeath",
         "CheckMonsterType",
         "MonStatsGetLine",
-        "AI_CanSwitchAi"
+        "CanSwitchAi"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1352,7 +1352,7 @@
       ]
     },
     {
-      "name": "MONSTERAI_ValidateSwitchTarget",
+      "name": "sCheckSwitchTarget",
       "address": "005dd510",
       "lines": [
         {
@@ -1362,7 +1362,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "MONSTERAI_ValidateSwitchTarget",
+        "sCheckSwitchTarget",
         "GetPathType",
         "GetTargetUnit",
         "GetXSP1",
@@ -1409,7 +1409,7 @@
       ]
     },
     {
-      "name": "MONSTERAI_FindSwitchAiTarget",
+      "name": "sFindSwitchAiTarget",
       "address": "005dd610",
       "lines": [
         {
@@ -1419,9 +1419,9 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "MONSTERAI_FindSwitchAiTarget",
-        "AI_GetSwitchAiParam1",
-        "AI_GetSwitchAiParam2",
+        "sFindSwitchAiTarget",
+        "AiGetSwitchAiParam1",
+        "AiGetSwitchAiParam2",
         "StatsGetAlignment",
         "RngGetRandomInRange",
         "SetAlignment",
@@ -1434,7 +1434,7 @@
         "GetDistance",
         "TestCollisionWithUnit",
         "CheckForModeZeroDeath",
-        "AI_ClearSwitchAiTargetParams"
+        "AiClearSwitchAiTargetParams"
       ],
       "usedTypes": [
         "D2MonsterAiParameterStruct",
@@ -1475,7 +1475,7 @@
       ]
     },
     {
-      "name": "MONSTERAI_FindBestTarget",
+      "name": "FindBestTarget",
       "address": "005dd7f0",
       "lines": [
         {
@@ -1485,10 +1485,10 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "MONSTERAI_FindBestTarget",
+        "FindBestTarget",
         "UnitGetRoom",
         "DrlgRoomCheckLOSDraw",
-        "MONSTERAI_FindSwitchAiTarget",
+        "sFindSwitchAiTarget",
         "StatsGetAlignment",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
@@ -1499,7 +1499,7 @@
         "GetCollisionDistanceFromXY",
         "CheckForModeZeroDeath",
         "TestCollisionWithUnit",
-        "MONSTERAI_ValidateSwitchTarget",
+        "sCheckSwitchTarget",
         "GetGridIndex",
         "ForEach",
         "IsInMeleeRange"
@@ -1555,9 +1555,9 @@
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
         "FindTargetAndDistance",
-        "MONSTERAI_FindSwitchAiTarget",
+        "sFindSwitchAiTarget",
         "ForEach",
-        "MONSTERAI_ValidateSwitchTarget",
+        "sCheckSwitchTarget",
         "IsInMeleeRange"
       ],
       "usedTypes": [
@@ -1587,7 +1587,7 @@
       ]
     },
     {
-      "name": "MONSTERAI_ApplyTerrorToMonster",
+      "name": "ApplyTerrorToMonster",
       "address": "005ddd00",
       "lines": [
         {
@@ -1598,16 +1598,16 @@
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
         "SetStateWithExpiryTime",
-        "MONSTERAI_ApplyTerrorToMonster",
+        "ApplyTerrorToMonster",
         "CheckForModeZeroDeath",
         "StatsGetState",
         "CanSwitchAI",
         "CheckFlags",
         "CheckMonsterType",
         "MonStatsGetLine",
-        "AI_CanSwitchAi",
+        "CanSwitchAi",
         "SetTargetUnitForDynamicUnit",
-        "AttachCorrectAiFunctionToMonster",
+        "AttachCorrectAiFuncToMonster",
         "EVENT_RemoveUnitTimersByType",
         "SetEvent"
       ],

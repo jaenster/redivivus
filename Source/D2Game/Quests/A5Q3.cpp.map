@@ -4,7 +4,7 @@
   "file": "Source/D2Game/Quests/A5Q3.cpp",
   "functions": [
     {
-      "name": "Q33_NotifyQuestState",
+      "name": "NotifyQuestState",
       "address": "00588eb0",
       "lines": [
         {
@@ -14,10 +14,10 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q3",
       "calledFunctions": [
-        "Q33_NotifyQuestState",
+        "NotifyQuestState",
         "GetPlayerData",
         "GetQuestState",
-        "QUEST_SendQuestUpdateToPlayer"
+        "SendQuestUpdateToPlayer"
       ],
       "usedTypes": [
         "D2BitBufferStrc",
@@ -42,7 +42,7 @@
       ]
     },
     {
-      "name": "Q33_UpdateQuestStep",
+      "name": "UpdateQuestStep",
       "address": "00588f10",
       "lines": [
         {
@@ -52,7 +52,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q3",
       "calledFunctions": [
-        "Q33_UpdateQuestStep",
+        "UpdateQuestStep",
         "GetPlayerData",
         "GetQuestState",
         "GetQuestDataByQuestNoInternal",
@@ -81,7 +81,7 @@
       ]
     },
     {
-      "name": "Q33_Callback02_NpcDeactivate",
+      "name": "NpcDeactivateCallback",
       "address": "00588f80",
       "lines": [
         {
@@ -91,8 +91,8 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q3",
       "calledFunctions": [
-        "Q33_Callback02_NpcDeactivate",
-        "QUEST_SetStateAndBroadcast"
+        "NpcDeactivateCallback",
+        "SetStateAndBroadcast"
       ],
       "usedTypes": [
         "D2QuestArgStrc",
@@ -153,7 +153,7 @@
       ]
     },
     {
-      "name": "Q33_SendQuestStatePacket",
+      "name": "SendQuestStatePacket",
       "address": "00589070",
       "lines": [
         {
@@ -163,7 +163,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q3",
       "calledFunctions": [
-        "Q33_SendQuestStatePacket",
+        "SendQuestStatePacket",
         "SUNIT_GetClient",
         "NET_D2GS_SERVER_Send_0x5D_QuestState"
       ],
@@ -181,7 +181,7 @@
       ]
     },
     {
-      "name": "Q33_OnFrozenAnyaKilled",
+      "name": "OnFrozenAnyaKilled",
       "address": "005890b0",
       "lines": [
         {
@@ -191,11 +191,11 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q3",
       "calledFunctions": [
-        "Q33_OnFrozenAnyaKilled",
+        "OnFrozenAnyaKilled",
         "HasAiSub",
         "ClearAISub",
-        "MONMODE_InitModeChange",
-        "MONSTERAI_ExecuteLifecycleTransition",
+        "MonmodeInitModeChange",
+        "ExecuteLifecycleTransition",
         "GetQuestDataByQuestNoInternal"
       ],
       "usedTypes": [
@@ -222,7 +222,7 @@
       ]
     },
     {
-      "name": "Q33_SequenceFilter",
+      "name": "SequenceFilter",
       "address": "00589160",
       "lines": [
         {
@@ -232,7 +232,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q3",
       "calledFunctions": [
-        "Q33_SequenceFilter",
+        "SequenceFilter",
         "GetQuestDataByQuestNoInternal",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -251,7 +251,7 @@
       ]
     },
     {
-      "name": "Q33_SpawnAnyaAndPortal",
+      "name": "sSpawnAnyaAndPortal",
       "address": "005891d0",
       "lines": [
         {
@@ -261,18 +261,18 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q3",
       "calledFunctions": [
-        "Q33_SpawnAnyaAndPortal",
+        "sSpawnAnyaAndPortal",
         "FindUnitFromTable",
         "UnitGetRoom",
         "GetXPos",
         "GetYPos",
-        "QUEST_SpawnMonsterNearCoords",
+        "SpawnMonsterNearCoords",
         "GetMonsterMapAi",
         "TransferMapAI",
         "GetCoords",
         "DungeonFindRoomGame",
         "CreateUnit",
-        "Q33_SequenceFilter"
+        "SequenceFilter"
       ],
       "usedTypes": [
         "D2DrlgFileStrc",
@@ -297,7 +297,7 @@
       ]
     },
     {
-      "name": "A5Q3_KillMonsterInstantly",
+      "name": "KillMonsterInstantly",
       "address": "00589340",
       "lines": [
         {
@@ -307,14 +307,14 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q3",
       "calledFunctions": [
-        "A5Q3_KillMonsterInstantly",
+        "KillMonsterInstantly",
         "HasAiSub",
         "ClearAISub",
         "ZeroPathPointsSize",
         "EVENT_RemoveUnitTimersByType",
         "SetUnitStat",
-        "MONMODE_InitModeChange",
-        "MONSTERAI_ExecuteLifecycleTransition",
+        "MonmodeInitModeChange",
+        "ExecuteLifecycleTransition",
         "RoomLinkUnitToUpdateList"
       ],
       "usedTypes": [
@@ -336,7 +336,7 @@
       ]
     },
     {
-      "name": "Q33_CleanupQuestMonsters",
+      "name": "sCleanupQuestMonsters",
       "address": "005893e0",
       "lines": [
         {
@@ -346,18 +346,18 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q3",
       "calledFunctions": [
-        "Q33_CleanupQuestMonsters",
+        "sCleanupQuestMonsters",
         "FindUnitFromTable",
         "SUNITINACTIVE_RemoveInactiveUnitByTypeAndId",
         "HasAiSub",
         "ClearAISub",
-        "MONMODE_InitModeChange",
-        "MONSTERAI_ExecuteLifecycleTransition",
+        "MonmodeInitModeChange",
+        "ExecuteLifecycleTransition",
         "UnitGetRoom",
         "AllocDrlgDelete",
         "RemoveCollisionVector",
         "RemoveUnitFromRoom",
-        "A5Q3_KillMonsterInstantly",
+        "KillMonsterInstantly",
         "SetEvent"
       ],
       "usedTypes": [
@@ -379,7 +379,7 @@
       ]
     },
     {
-      "name": "Q33_KillAnyaMonsterTimer",
+      "name": "KillAnyaMonsterTimer",
       "address": "00589540",
       "lines": [
         {
@@ -389,10 +389,10 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q3",
       "calledFunctions": [
-        "Q33_KillAnyaMonsterTimer",
+        "KillAnyaMonsterTimer",
         "GetQuestDataByQuestNoInternal",
         "FindUnitFromTable",
-        "A5Q3_KillMonsterInstantly"
+        "KillMonsterInstantly"
       ],
       "usedTypes": [
         "D2QuestDataStrc",
@@ -412,7 +412,7 @@
       ]
     },
     {
-      "name": "Q33_Callback11_ScrollMessage",
+      "name": "ScrollMessageCallback",
       "address": "00589580",
       "lines": [
         {
@@ -422,28 +422,28 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q3",
       "calledFunctions": [
-        "Q33_Callback11_ScrollMessage",
+        "ScrollMessageCallback",
         "GetPlayerData",
-        "QUEST_SetStateFlag",
+        "SetStateFlag",
         "IteratePlayerOrMonsterUnits",
-        "QUEST_SendNpcGossipPacket",
+        "SendNpcGossipPacket",
         "HasQuestItem",
-        "ITEM_RewardItemInInventory",
+        "ItemRewardItemInInventory",
         "SUNIT_GetClient",
         "NET_D2GS_SERVER_Send_0x5D_QuestState",
         "GetQuestState",
         "SetQuestState",
-        "QUEST_SetStateAndBroadcast",
+        "SetStateAndBroadcast",
         "UnsetQuestState",
         "SUNITINACTIVE_RemoveInactiveUnitByTypeAndId",
-        "Q33_SpawnAnyaAndPortal",
-        "QUEST_SendQuestInfoToUnit",
+        "sSpawnAnyaAndPortal",
+        "SendQuestInfoToUnit",
         "GetUnitStat",
         "GetQuestControlSeed",
         "UnitGetModuloFromSeed",
         "GetLevel",
         "ItemsGetLine",
-        "Q33_CleanupQuestMonsters"
+        "sCleanupQuestMonsters"
       ],
       "usedTypes": [
         "D2BitBufferStrc",
@@ -474,7 +474,7 @@
       ]
     },
     {
-      "name": "Q33_PropagateCompleteToParty",
+      "name": "PropagateCompleteToParty",
       "address": "00589a50",
       "lines": [
         {
@@ -484,7 +484,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q3",
       "calledFunctions": [
-        "Q33_PropagateCompleteToParty",
+        "PropagateCompleteToParty",
         "GetPlayerData",
         "GetQuestState",
         "GetPartyId",
@@ -512,7 +512,7 @@
       ]
     },
     {
-      "name": "Q33_SetCannotComplete",
+      "name": "SetCannotComplete",
       "address": "00589aa0",
       "lines": [
         {
@@ -522,11 +522,11 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q3",
       "calledFunctions": [
-        "Q33_SetCannotComplete",
+        "SetCannotComplete",
         "GetPlayerData",
         "GetQuestState",
         "SetQuestState",
-        "QUEST_SendQuestStatePacket"
+        "SendQuestStatePacket"
       ],
       "usedTypes": [
         "D2UnitDataPlayerStrc",
@@ -550,7 +550,7 @@
       ]
     },
     {
-      "name": "Q33_Callback00_NpcActivate",
+      "name": "NpcActivateCallback",
       "address": "00589b00",
       "lines": [
         {
@@ -560,14 +560,14 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q3",
       "calledFunctions": [
-        "Q33_Callback00_NpcActivate",
+        "NpcActivateCallback",
         "GetPlayerData",
         "GetQuestState",
-        "MONMODE_InitModeChange",
-        "MONSTERAI_ExecuteLifecycleTransition",
+        "MonmodeInitModeChange",
+        "ExecuteLifecycleTransition",
         "HasQuestItem",
         "AddGossipMessageOnMonster",
-        "QUEST_HasPlayerParticipated"
+        "HasPlayerParticipated"
       ],
       "usedTypes": [
         "D2BitBufferStrc",
@@ -595,7 +595,7 @@
       ]
     },
     {
-      "name": "Q33_Callback10_PlayerLeavesGame",
+      "name": "PlayerLeavesGameCallback",
       "address": "00589d20",
       "lines": [
         {
@@ -605,8 +605,8 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q3",
       "calledFunctions": [
-        "Q33_Callback10_PlayerLeavesGame",
-        "QUESTGUID_RemovePlayerFromList",
+        "PlayerLeavesGameCallback",
+        "RemovePlayerFromList",
         "HasQuestItem"
       ],
       "usedTypes": [
@@ -629,7 +629,7 @@
       ]
     },
     {
-      "name": "Q33_Callback03_ChangedLevel",
+      "name": "ChangedLevelCallback",
       "address": "00589d80",
       "lines": [
         {
@@ -639,12 +639,12 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q3",
       "calledFunctions": [
-        "Q33_Callback03_ChangedLevel",
-        "QUEST_SetStateFlag",
-        "QUEST_SetStateAndBroadcast",
+        "ChangedLevelCallback",
+        "SetStateFlag",
+        "SetStateAndBroadcast",
         "IteratePlayerOrMonsterUnits",
-        "Q33_CleanupQuestMonsters",
-        "QUESTGUID_RemovePlayerFromQuest",
+        "sCleanupQuestMonsters",
+        "RemovePlayerFromQuest",
         "GetPlayerData",
         "GetQuestState"
       ],
@@ -670,7 +670,7 @@
       ]
     },
     {
-      "name": "Q33_ActiveFilter",
+      "name": "ActiveFilter",
       "address": "00589f10",
       "lines": [
         {
@@ -680,7 +680,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q3",
       "calledFunctions": [
-        "Q33_ActiveFilter",
+        "ActiveFilter",
         "GetQuestState",
         "HasQuestItem"
       ],
@@ -756,7 +756,7 @@
       ]
     },
     {
-      "name": "CalculateBonusResistances",
+      "name": "CalcBonusResistances",
       "address": "0058a0a0",
       "lines": [
         {
@@ -766,7 +766,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q3",
       "calledFunctions": [
-        "CalculateBonusResistances",
+        "CalcBonusResistances",
         "GetPlayerData",
         "GetQuestState",
         "AddBonusResistances"
@@ -792,7 +792,7 @@
       ]
     },
     {
-      "name": "Q33_Callback13_PlayerStartedGame",
+      "name": "PlayerStartedGameCallback",
       "address": "0058a110",
       "lines": [
         {
@@ -802,7 +802,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q3",
       "calledFunctions": [
-        "Q33_Callback13_PlayerStartedGame",
+        "PlayerStartedGameCallback",
         "HasQuestItem",
         "GetPlayerData",
         "GetQuestState"
@@ -829,7 +829,7 @@
       ]
     },
     {
-      "name": "Q33_Callback14_PlayerJoinedGame",
+      "name": "PlayerJoinedGameCallback",
       "address": "0058a1e0",
       "lines": [
         {
@@ -839,7 +839,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q3",
       "calledFunctions": [
-        "Q33_Callback14_PlayerJoinedGame",
+        "PlayerJoinedGameCallback",
         "HasQuestItem",
         "GetQuestDataByQuestNoInternal",
         "GetPlayerData",
@@ -868,7 +868,7 @@
       ]
     },
     {
-      "name": "Q33_CheckPlayerHasScrollOfResistance",
+      "name": "CheckPlayerHasScrollOfResistance",
       "address": "0058a270",
       "lines": [
         {
@@ -878,7 +878,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q3",
       "calledFunctions": [
-        "Q33_CheckPlayerHasScrollOfResistance",
+        "CheckPlayerHasScrollOfResistance",
         "HasQuestItem",
         "GetQuestDataByQuestNoInternal"
       ],
@@ -904,7 +904,7 @@
       ]
     },
     {
-      "name": "Q33_CheckPartyHasScrollOfResistance",
+      "name": "sCheckPartyHasScrollOfResistance",
       "address": "0058a2a0",
       "lines": [
         {
@@ -914,7 +914,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q3",
       "calledFunctions": [
-        "Q33_CheckPartyHasScrollOfResistance",
+        "sCheckPartyHasScrollOfResistance",
         "HasQuestItem",
         "GetPartyId",
         "ExecuteFunctionForEveryPartyMember"
@@ -939,7 +939,7 @@
       ]
     },
     {
-      "name": "Q33_StatusFilter",
+      "name": "StatusFilter",
       "address": "0058a300",
       "lines": [
         {
@@ -949,9 +949,9 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q3",
       "calledFunctions": [
-        "Q33_StatusFilter",
+        "StatusFilter",
         "GetQuestState",
-        "Q33_CheckPartyHasScrollOfResistance"
+        "sCheckPartyHasScrollOfResistance"
       ],
       "usedTypes": [
         "D2BitBufferStrc",
@@ -984,7 +984,7 @@
       ]
     },
     {
-      "name": "Q33_InitData",
+      "name": "InitData",
       "address": "0058a410",
       "lines": [
         {
@@ -994,10 +994,10 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q3",
       "calledFunctions": [
-        "Q33_InitData",
+        "InitData",
         "memset",
         "AllocServerMemory",
-        "QUESTGUID_SetPlayerCountToZero"
+        "SetPlayerCountToZero"
       ],
       "usedTypes": [
         "D2QuestDataA5Q3Strc",
@@ -1053,7 +1053,7 @@
       ]
     },
     {
-      "name": "Objects_InitFn67_DrehyaStartOutsideTown",
+      "name": "InitFuncDrehyaStartOutsideTown",
       "address": "0058a5b0",
       "lines": [
         {
@@ -1063,7 +1063,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q3",
       "calledFunctions": [
-        "Objects_InitFn67_DrehyaStartOutsideTown",
+        "InitFuncDrehyaStartOutsideTown",
         "GetQuestDataByQuestNoInternal",
         "SetEvent"
       ],
@@ -1082,7 +1082,7 @@
       ]
     },
     {
-      "name": "Objects_InitFn68_NihlathakStartInTown",
+      "name": "InitFuncNihlathakStartInTown",
       "address": "0058a610",
       "lines": [
         {
@@ -1092,9 +1092,9 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q3",
       "calledFunctions": [
-        "Objects_InitFn68_NihlathakStartInTown",
+        "InitFuncNihlathakStartInTown",
         "GetQuestDataByQuestNoInternal",
-        "QUEST_SpawnMonsterNearCoords",
+        "SpawnMonsterNearCoords",
         "GetMonsterMapAi",
         "TransferMapAI"
       ],
@@ -1115,7 +1115,7 @@
       ]
     },
     {
-      "name": "Objects_InitFn69_NihlathakStartOutsideTown",
+      "name": "InitFuncNihlathakStartOutsideTown",
       "address": "0058a6c0",
       "lines": [
         {
@@ -1125,7 +1125,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q3",
       "calledFunctions": [
-        "Objects_InitFn69_NihlathakStartOutsideTown",
+        "InitFuncNihlathakStartOutsideTown",
         "GetQuestDataByQuestNoInternal",
         "MapSuperUniqueId",
         "SpawnMonster"
@@ -1146,7 +1146,7 @@
       ]
     },
     {
-      "name": "Q33_AnyaTimerCallback",
+      "name": "AnyaTimerCallback",
       "address": "0058a730",
       "lines": [
         {
@@ -1156,7 +1156,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q3",
       "calledFunctions": [
-        "Q33_AnyaTimerCallback",
+        "AnyaTimerCallback",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
         "ChangeAnimMode",
@@ -1183,7 +1183,7 @@
       ]
     },
     {
-      "name": "Q33_GetAnyaCoordinates",
+      "name": "GetAnyaCoordinates",
       "address": "0058a7d0",
       "lines": [
         {
@@ -1193,7 +1193,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q3",
       "calledFunctions": [
-        "Q33_GetAnyaCoordinates",
+        "GetAnyaCoordinates",
         "GetQuestDataByQuestNoInternal"
       ],
       "usedTypes": [
@@ -1215,7 +1215,7 @@
       ]
     },
     {
-      "name": "Q33_SpawnPortalNearAnya",
+      "name": "SpawnPortalNearAnya",
       "address": "0058a820",
       "lines": [
         {
@@ -1225,7 +1225,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q3",
       "calledFunctions": [
-        "Q33_SpawnPortalNearAnya",
+        "SpawnPortalNearAnya",
         "GetQuestDataByQuestNoInternal",
         "UnitGetRoom",
         "DungeonFindRoomGame",
@@ -1251,7 +1251,7 @@
       ]
     },
     {
-      "name": "Q33_GetAnyaOrPortalCoords",
+      "name": "GetAnyaOrPortalCoords",
       "address": "0058a8d0",
       "lines": [
         {
@@ -1261,7 +1261,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q3",
       "calledFunctions": [
-        "Q33_GetAnyaOrPortalCoords",
+        "GetAnyaOrPortalCoords",
         "GetQuestDataByQuestNoInternal",
         "GetCoords"
       ],
@@ -1289,7 +1289,7 @@
       ]
     },
     {
-      "name": "Q33_StoreAnyaPosition",
+      "name": "StoreAnyaPosition",
       "address": "0058a940",
       "lines": [
         {
@@ -1299,7 +1299,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q3",
       "calledFunctions": [
-        "Q33_StoreAnyaPosition",
+        "StoreAnyaPosition",
         "GetQuestDataByQuestNoInternal",
         "GetCoords"
       ],
@@ -1322,7 +1322,7 @@
       ]
     },
     {
-      "name": "Q33_StartAnyaRescuePhase",
+      "name": "StartAnyaRescuePhase",
       "address": "0058a980",
       "lines": [
         {
@@ -1332,9 +1332,9 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q3",
       "calledFunctions": [
-        "Q33_StartAnyaRescuePhase",
+        "StartAnyaRescuePhase",
         "GetQuestDataByQuestNoInternal",
-        "Q33_SpawnAnyaAndPortal"
+        "sSpawnAnyaAndPortal"
       ],
       "usedTypes": [
         "D2QuestDataA5Q3Strc",
@@ -1355,7 +1355,7 @@
       ]
     },
     {
-      "name": "Q33_SetAnyaCanRun",
+      "name": "SetAnyaCanRun",
       "address": "0058a9b0",
       "lines": [
         {
@@ -1365,7 +1365,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q3",
       "calledFunctions": [
-        "Q33_SetAnyaCanRun",
+        "SetAnyaCanRun",
         "GetQuestDataByQuestNoInternal"
       ],
       "usedTypes": [
@@ -1381,7 +1381,7 @@
       ]
     },
     {
-      "name": "Q33_IsAnyaInTown",
+      "name": "IsAnyaInTown",
       "address": "0058a9d0",
       "lines": [
         {
@@ -1391,7 +1391,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q3",
       "calledFunctions": [
-        "Q33_IsAnyaInTown",
+        "IsAnyaInTown",
         "GetQuestDataByQuestNoInternal"
       ],
       "usedTypes": [
@@ -1407,7 +1407,7 @@
       ]
     },
     {
-      "name": "Q33_IsFrozenAnyaAlive",
+      "name": "IsFrozenAnyaAlive",
       "address": "0058a9f0",
       "lines": [
         {
@@ -1417,7 +1417,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q3",
       "calledFunctions": [
-        "Q33_IsFrozenAnyaAlive",
+        "IsFrozenAnyaAlive",
         "GetQuestDataByQuestNoInternal"
       ],
       "usedTypes": [
@@ -1434,7 +1434,7 @@
       ]
     },
     {
-      "name": "Q33_OnNpcNotifyPlayers",
+      "name": "OnNpcNotifyPlayers",
       "address": "0058aa10",
       "lines": [
         {
@@ -1444,9 +1444,9 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q3",
       "calledFunctions": [
-        "Q33_OnNpcNotifyPlayers",
+        "OnNpcNotifyPlayers",
         "GetQuestDataByQuestNoInternal",
-        "QUEST_SetStateAndBroadcast"
+        "SetStateAndBroadcast"
       ],
       "usedTypes": [
         "D2QuestDataStrc",
@@ -1461,7 +1461,7 @@
       ]
     },
     {
-      "name": "Objects_InitFn74_FrozenAnya",
+      "name": "InitFuncFrozenAnya",
       "address": "0058aa50",
       "lines": [
         {
@@ -1471,9 +1471,9 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q3",
       "calledFunctions": [
-        "Objects_InitFn74_FrozenAnya",
+        "InitFuncFrozenAnya",
         "GetQuestDataByQuestNoInternal",
-        "QUEST_SetStateAndBroadcast"
+        "SetStateAndBroadcast"
       ],
       "usedTypes": [
         "D2ObjectInitFnArg",
@@ -1489,7 +1489,7 @@
       ]
     },
     {
-      "name": "Q33_TransformFrozenAnya",
+      "name": "TransformFrozenAnya",
       "address": "0058aab0",
       "lines": [
         {
@@ -1499,17 +1499,17 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q3",
       "calledFunctions": [
-        "Q33_TransformFrozenAnya",
+        "TransformFrozenAnya",
         "FindUnitFromTable",
         "ChangeAnimMode",
         "RemoveCollisionVector",
         "UnitGetRoom",
-        "QUEST_SpawnMonsterNearCoords",
+        "SpawnMonsterNearCoords",
         "AllocDrlgDelete",
         "RemoveUnitFromRoom",
         "GetMonsterMapAi",
         "TransferMapAI",
-        "Q33_SequenceFilter"
+        "SequenceFilter"
       ],
       "usedTypes": [
         "D2MapAIStrc *",
@@ -1536,7 +1536,7 @@
       ]
     },
     {
-      "name": "OBJOP_A5Q3_RescueAnyaFromPortal",
+      "name": "ObjOpRescueAnyaFromPortal",
       "address": "0058abc0",
       "lines": [
         {
@@ -1546,15 +1546,15 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q3",
       "calledFunctions": [
-        "OBJOP_A5Q3_RescueAnyaFromPortal",
+        "ObjOpRescueAnyaFromPortal",
         "GetQuestDataByQuestNoInternal",
         "HasQuestItem",
-        "QUEST_SendNpcInfoPacket",
-        "QUEST_SetStateAndBroadcast",
+        "SendNpcInfoPacket",
+        "SetStateAndBroadcast",
         "GetPlayerData",
         "GetQuestState",
-        "QUEST_RemoveQuestItemFromPlayer",
-        "QUEST_SetStateFlag",
+        "RemoveQuestItemFromPlayer",
+        "SetStateFlag",
         "SetQuestState",
         "NotifyPlayersAboutEvent",
         "IteratePlayerOrMonsterUnits",
@@ -1584,7 +1584,7 @@
       ]
     },
     {
-      "name": "Q33_OnPresetObjectLoad1",
+      "name": "OnPresetObjectLoad1",
       "address": "0058ad80",
       "lines": [
         {
@@ -1594,7 +1594,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q3",
       "calledFunctions": [
-        "Q33_OnPresetObjectLoad1",
+        "OnPresetObjectLoad1",
         "GetQuestDataByQuestNoInternal",
         "CopyMapAI",
         "FindUnitFromTable",
@@ -1621,7 +1621,7 @@
       ]
     },
     {
-      "name": "Q33_OnPresetObjectLoad2",
+      "name": "OnPresetObjectLoad2",
       "address": "0058ae10",
       "lines": [
         {
@@ -1631,7 +1631,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q3",
       "calledFunctions": [
-        "Q33_OnPresetObjectLoad2",
+        "OnPresetObjectLoad2",
         "GetQuestDataByQuestNoInternal",
         "CopyMapAI",
         "FindUnitFromTable",

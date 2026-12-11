@@ -153,9 +153,9 @@ start	name	tu	kind	live_in	foreign_callers	sourcefile	caller_sourcefiles
 0057c3e0	D2Game::UNIT::SUnitDmg::DAMAGE_GetMonsterDrainEffectiveness	D2Game/UNIT/SUnitDmg	convention	ecx			
 0057ec10	D2Game::UNIT::SUnitDmg::DAMAGE_CalculateHitCheck	D2Game/UNIT/SUnitDmg	convention	ecx+edx	D2Game/Monster/Monsters:1, D2Game/SKILLS/SkillAma:4, D2Game/SKILLS/SkillAss:5, D2Game/SKILLS/SkillBar:5, D2Game/SKILLS/SkillDruid:3, D2Game/SKILLS/SkillMonst:2, D2Game/SKILLS/SkillNec:1, D2Game/SKILLS/SkillPal:4, D2Game/SKILLS/SkillsServer:3		.\SKILLS\SkillDruid.cpp
 00585580	D2Game::Objects::ObjectsMode::OBJMODE_FinalizePortalLink	D2Game/Objects/ObjectsMode	convention	ecx+edx			
-0059ef70	D2Game::Quests::QUESTS::ReplaceJerhyn	D2Game/Quests/QUESTS	object	eax+esi	D2Game/Quests/QUESTS/A2Q4:1		
+0059ef70	D2Game::Quests::QUESTS::sReplaceJerhyn	D2Game/Quests/QUESTS	object	eax+esi	D2Game/Quests/QUESTS/A2Q4:1		
 005a01e0	D2Game::Monsters::GetBossNo	D2Game/Monster/Monsters	object	eax	D2Game/GAME/SCmd:1, D2Game/PLAYER/PlayerMsg:1, D2Game/Quests/QUESTS:1, D2Game/Quests/QUESTS/A5Q1:1, D2Game/UNIT/SUnitInactive:1		.\PLAYER\PlrMsg.cpp, .\UNIT\SUnitInactive.cpp
-005a0760	D2Game::Monsters::MONSTER_RollAndAssignUMods	D2Game/Monster/Monsters	convention	ecx			
+005a0760	D2Game::Monsters::RollAndAssignUMods	D2Game/Monster/Monsters	convention	ecx			
 005a88e0	D2Game::MISSILES::MissilesMode::MISSILE_RollAttackHit	D2Game/MISSILES/MissilesMode	convention	ecx			
 005b0da0	D2Game::Monster::AI::AI_CanApplyColdState	D2Game/Monster/AI/AI	convention	ecx			
 005c2970	D2Game::SKILLS::Items::ITEMMOD_GenerateQualityItem	D2Game/SKILLS/Items	convention	ecx			

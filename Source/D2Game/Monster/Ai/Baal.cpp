@@ -56,10 +56,10 @@ namespace D2Game::Monster::AI::Baal {
 // Calculate threat/risk score for Baal monster based on target distance, resistances, and skill levels
 // @sourcefile .\Ai\AiBaal.cpp
 // 1.14d mac: 001a125d
-static int32_t __stdcall RiskAssignmentBaal(D2UnitStrc * pUnit, D2UnitStrc * pTarget, D2MonsterAiCmdStrc * pAnchorData) {
+static int32_t __stdcall sRiskAssignmentBaal(D2UnitStrc * pUnit, D2UnitStrc * pTarget, D2MonsterAiCmdStrc * pAnchorData) {
     BOOL bInMeleeRange = D2Common::Units::IsInMeleeRange(pUnit, pTarget, 0);
     int nAnchorBonus = 0;
-    if (pAnchorData && AI_GetWeightedDistanceToPoint(pUnit, pAnchorData->nCmdArg[1], pAnchorData->nCmdArg[2]) > 0x4b && AI_GetWeightedDistanceToPoint(pTarget, pAnchorData->nCmdArg[1], pAnchorData->nCmdArg[2]) < 0x4b) {
+    if (pAnchorData && GetWeightedDistanceToPoint(pUnit, pAnchorData->nCmdArg[1], pAnchorData->nCmdArg[2]) > 0x4b && GetWeightedDistanceToPoint(pTarget, pAnchorData->nCmdArg[1], pAnchorData->nCmdArg[2]) < 0x4b) {
       nAnchorBonus = 100;
     }
 
@@ -124,7 +124,7 @@ static int32_t __stdcall RiskAssignmentBaal(D2UnitStrc * pUnit, D2UnitStrc * pTa
 
 // Baal-AI target selector: scans the game's per-act player unit-node lists (pGame->pUnitNodes[0..]) to pick the highest-scoring player target for the Baal monster pUnit2. For the first list it calls an indirect predicate (pUnit, called as code ptr) to gate candidates, skipping dead/dying players, then scores survivors via RiskAssignmentBaal; later lists are filtered by matching act. Tracks a separate best-of-secondary-list candidate and, if it's very close (collision dist <5) and not already in melee range, repaths Baal toward it (SetTarget/CalcPath); if no path, that candidate becomes the result. Writes candidate count to *pnParam2 and best score to *pnParam1; returns the chosen target unit. Halts via Fog error if pUnit is null or a node holds a non-player. Custom calling convention (pUnit2 in EBX).
 // 1.14d mac: 0019fb67
-static D2UnitStrc * __stdcall SelectTargetBaal(::SGAMEDATA * pGame, int * pBestScore, int * pCandidateCount, D2MonsterAiCmdStrc * pAnchorData, fpAiTargetPredicate pUnit, D2UnitStrc * pUnit2) {
+static D2UnitStrc * __stdcall sSelectTargetBaal(::SGAMEDATA * pGame, int * pBestScore, int * pCandidateCount, D2MonsterAiCmdStrc * pAnchorData, fpAiTargetPredicate pUnit, D2UnitStrc * pUnit2) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9e);
       exit(-1);
@@ -149,7 +149,7 @@ static D2UnitStrc * __stdcall SelectTargetBaal(::SGAMEDATA * pGame, int * pBestS
         if (pUnit(pUnit2, pCandidate)) {
           int nRisk;
           if (pCandidate && pCandidate->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::Dead && pCandidate->eAnimMode.ePlayerMode != Death) {
-            nRisk = RiskAssignmentBaal(pUnit2, pCandidate, pAnchorData);
+            nRisk = sRiskAssignmentBaal(pUnit2, pCandidate, pAnchorData);
           } else {
             nRisk = 0;
           }
@@ -167,7 +167,7 @@ static D2UnitStrc * __stdcall SelectTargetBaal(::SGAMEDATA * pGame, int * pBestS
             }
 
             pCandidate = pNode->pUnit;
-            nRisk = RiskAssignmentBaal(pUnit2, pCandidate, pAnchorData);
+            nRisk = sRiskAssignmentBaal(pUnit2, pCandidate, pAnchorData);
           }
         }
       }
@@ -178,7 +178,7 @@ static D2UnitStrc * __stdcall SelectTargetBaal(::SGAMEDATA * pGame, int * pBestS
     while (pNode) {
       D2UnitStrc* pCandidate = pNode->pUnit;
       if (eUnitAct == pCandidate->nAct) {
-        const int nRisk = RiskAssignmentBaal(pUnit2, pCandidate, pAnchorData);
+        const int nRisk = sRiskAssignmentBaal(pUnit2, pCandidate, pAnchorData);
         if (nBestRisk < nRisk) {
           nBestRisk = nRisk;
           pBestTarget = pCandidate;
@@ -196,7 +196,7 @@ static D2UnitStrc * __stdcall SelectTargetBaal(::SGAMEDATA * pGame, int * pBestS
       do {
         D2UnitStrc* pCandidate = pNode->pUnit;
         if (eUnitAct == pCandidate->nAct) {
-          const int nRisk = RiskAssignmentBaal(pUnit2, pCandidate, pAnchorData);
+          const int nRisk = sRiskAssignmentBaal(pUnit2, pCandidate, pAnchorData);
           if (nSecondRisk < nRisk) {
             nSecondRisk = nRisk;
             pSecondTarget = pCandidate;
@@ -223,7 +223,7 @@ static D2UnitStrc * __stdcall SelectTargetBaal(::SGAMEDATA * pGame, int * pBestS
     return pBestTarget;
 }
 
-uint32_t __fastcall AI_BAAL_IsUnitInRange(D2UnitStrc * pUnit, int * pCandidate) {
+uint32_t __fastcall IsUnitInRange(D2UnitStrc * pUnit, int * pCandidate) {
     int32_t nLine;
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x11d);
@@ -246,7 +246,7 @@ uint32_t __fastcall AI_BAAL_IsUnitInRange(D2UnitStrc * pUnit, int * pCandidate) 
 
 // @sourcefile .\Ai\AiBaal.cpp
 // 1.14d mac: 001a11ce
-static BOOL AI_BAAL_IsSkillPowerful(D2UnitStrc * pUnit, D2SkillStrc * pSkill) {
+static BOOL sIsSkillPowerful(D2UnitStrc * pUnit, D2SkillStrc * pSkill) {
     if (!pSkill) {
       return 0;
     }
@@ -271,7 +271,7 @@ static BOOL AI_BAAL_IsSkillPowerful(D2UnitStrc * pUnit, D2SkillStrc * pSkill) {
 
 // @sourcefile .\Ai\AiBaal.cpp
 // 1.14d mac: 001a1132
-static BOOL AI_BAAL_HasPowerfulSkill(D2UnitStrc * pUnit) {
+static BOOL sHasPowerfulSkill(D2UnitStrc * pUnit) {
     int nSkillLevel;
     D2SkillStrc* pSkill = D2Common::Units::GetRightSkill(pUnit);
     if (pSkill) {
@@ -291,13 +291,13 @@ static BOOL AI_BAAL_HasPowerfulSkill(D2UnitStrc * pUnit) {
     }
 
     pSkill = D2Common::Units::GetLeftSkill(pUnit);
-    BOOL bResult = AI_BAAL_IsSkillPowerful(pUnit, pSkill);
+    BOOL bResult = sIsSkillPowerful(pUnit, pSkill);
     return bResult;
 }
 
 // Weighted random action selector for Baal AI. Sums the nWeightCount weights in pnWeights, draws a random value from the unit's RNG seed (using bitmask fast-path when sum is a power of two), then walks the weight array to find which bucket the value falls in. Returns the index of the selected action (0-based); returns 1 as fallback if total weight is zero.
 // 1.14d mac: 001a116a
-static int32_t __stdcall AI_BAAL_SelectWeightedAction(int * pnWeights, int32_t nWeightCount, D2UnitStrc * pUnit) {
+static int32_t __stdcall sSelectWeightedAction(int * pnWeights, int32_t nWeightCount, D2UnitStrc * pUnit) {
     int nTotalWeight = 0;
     int* pWeight = pnWeights;
     for (int i = 0; i < nWeightCount; i++) {
@@ -322,7 +322,7 @@ static int32_t __stdcall AI_BAAL_SelectWeightedAction(int * pnWeights, int32_t n
 }
 
 // Already-documented — existing description accurately covers Baal Clone's weighted-random action selection. Builds a 16-entry weight table biased by difficulty, Baal Clone's current life percentage, cold state, and whether a sub-unit (pUnit2) is present; rolls against the total weight using pUnit2's seed; returns the chosen action index 0-15.
-static int32_t __stdcall AI_BAAL_CloneChooseAction(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t bCollisionWithWall, D2UnitStrc * pUnit2) {
+static int32_t __stdcall sCloneChooseAction(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t bCollisionWithWall, D2UnitStrc * pUnit2) {
     int anWeights[16] = { 0, 0x32, 0, 0, 0, 0, 0, 0, 0x14, 0x1e, 0x96, 10, 10, 0x46, 0x28, 0 };
     if (!pGame->nDifficulty) {
       anWeights[1] = 0x4b;
@@ -368,8 +368,8 @@ static int32_t __stdcall AI_BAAL_CloneChooseAction(::SGAMEDATA * pGame, D2UnitSt
     return 1;
 }
 
-// Weighted random action selector for Baal's throne-room fight (custom regs: stack params pGame/pUnit/nParam2..4, ESI=pUnit2=Baal). Builds a 16-entry weight table seeded with base action weights, boosting the "act" entry by (100-Baal's life pct) plus a difficulty-dependent base (125 on Normal else 100), and adjusting entries based on the flags nParam2 (wave count <2), nParam3, AI_BAAL_HasPowerfulSkill, and nParam4. Sums total weight, draws a roll from pUnit2->sSeed (power-of-two fast path uses mask, else modulo), advancing the seed LCG, then walks the table accumulating weights and returns the index of the first bucket exceeding the roll (defaults to 1 if none). Return value is the chosen Baal action/skill index; no other side effects besides advancing Baal's seed.
-static int32_t __stdcall AI_BAAL_ThroneRoomChooseAction(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nCandidateCount, int32_t bVeryFarFromAnchor, int32_t bBeyondAnchorLimit, D2UnitStrc * pUnit2) {
+// Weighted random action selector for Baal's throne-room fight (custom regs: stack params pGame/pUnit/nParam2..4, ESI=pUnit2=Baal). Builds a 16-entry weight table seeded with base action weights, boosting the "act" entry by (100-Baal's life pct) plus a difficulty-dependent base (125 on Normal else 100), and adjusting entries based on the flags nParam2 (wave count <2), nParam3, sHasPowerfulSkill, and nParam4. Sums total weight, draws a roll from pUnit2->sSeed (power-of-two fast path uses mask, else modulo), advancing the seed LCG, then walks the table accumulating weights and returns the index of the first bucket exceeding the roll (defaults to 1 if none). Return value is the chosen Baal action/skill index; no other side effects besides advancing Baal's seed.
+static int32_t __stdcall sThroneRoomChooseAction(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nCandidateCount, int32_t bVeryFarFromAnchor, int32_t bBeyondAnchorLimit, D2UnitStrc * pUnit2) {
     int anWeights[16] = { 0, 100, 0x14, 0x14, 0x14, 0, 0x14, 0, 0x50, 0x46, 0, 0, 0, 0, 0, 0 };
     if (!pGame->nDifficulty) {
       anWeights[1] = 0x7d;
@@ -380,7 +380,7 @@ static int32_t __stdcall AI_BAAL_ThroneRoomChooseAction(::SGAMEDATA * pGame, D2U
     }
 
     anWeights[1] += 100 - D2Common::Units::GetCurrentLifePercentage(pUnit2);
-    if (AI_BAAL_HasPowerfulSkill(pUnit) && !bVeryFarFromAnchor) {
+    if (sHasPowerfulSkill(pUnit) && !bVeryFarFromAnchor) {
       anWeights[0xd] = 0x32;
       anWeights[0xe] = 0x32;
     } else if (bVeryFarFromAnchor) {
@@ -417,8 +417,8 @@ static int32_t __stdcall AI_BAAL_ThroneRoomChooseAction(::SGAMEDATA * pGame, D2U
     return 1;
 }
 
-// Baal AI decision: builds a 16-entry weight table for Baal's possible actions and returns the chosen action index via weighted RNG roll. Initializes base weights (skills, summons, teleport, etc.), with difficulty adjustment (normal lowers some), distance-to-target tweaks (GetDistance: >0x23 and >0x19 thresholds shift melee/ranged weights), a life-based weight (anWeights[1] = base + (100 - target life%)), and context flags (nParam2 phase count, nParam6, level-difficulty scaling, AI_BAAL_HasPowerfulSkill, nParam3/4/5). Sums all weights, rolls target's seed modulo total (power-of-two fast path), then walks the table accumulating until the roll is exceeded and returns that index (fallback 1).
-static int32_t __stdcall AI_Baal_SelectActionWeighted(::SGAMEDATA * pGame, D2AiGeneralStrc * nParam1, D2UnitStrc * pUnit, int32_t nCandidateCount, int32_t bVeryFarFromAnchor, int32_t bBeyondAnchorLimit, int32_t nParam5, int32_t nBestScore, D2UnitStrc * pUnit2) {
+// Baal AI decision: builds a 16-entry weight table for Baal's possible actions and returns the chosen action index via weighted RNG roll. Initializes base weights (skills, summons, teleport, etc.), with difficulty adjustment (normal lowers some), distance-to-target tweaks (GetDistance: >0x23 and >0x19 thresholds shift melee/ranged weights), a life-based weight (anWeights[1] = base + (100 - target life%)), and context flags (nParam2 phase count, nParam6, level-difficulty scaling, sHasPowerfulSkill, nParam3/4/5). Sums all weights, rolls target's seed modulo total (power-of-two fast path), then walks the table accumulating until the roll is exceeded and returns that index (fallback 1).
+static int32_t __stdcall sBaalSelectActionWeighted(::SGAMEDATA * pGame, D2AiGeneralStrc * nParam1, D2UnitStrc * pUnit, int32_t nCandidateCount, int32_t bVeryFarFromAnchor, int32_t bBeyondAnchorLimit, int32_t nParam5, int32_t nBestScore, D2UnitStrc * pUnit2) {
     int anWeights[16];
     anWeights[0] = 0;
     anWeights[1] = 100;
@@ -467,12 +467,12 @@ static int32_t __stdcall AI_Baal_SelectActionWeighted(::SGAMEDATA * pGame, D2AiG
     }
 
     D2MonsterLevelDataStrc levelDiffData;
-    MONSTER_InitLevelDifficultyScaling(pGame, &levelDiffData, D2Common::Units::UnitGetRoom(pUnit2), pUnit2);
+    InitLevelDifficultyScaling(pGame, &levelDiffData, D2Common::Units::UnitGetRoom(pUnit2), pUnit2);
     if (nCandidateCount < 2 && (int)levelDiffData.nDifficulty < 2) {
       anWeights[8] = 0;
     }
 
-    if (AI_BAAL_HasPowerfulSkill(pUnit) && !bVeryFarFromAnchor) {
+    if (sHasPowerfulSkill(pUnit) && !bVeryFarFromAnchor) {
       anWeights[6] += 0x1e;
       anWeights[0xb] += 10;
       anWeights[0xe] += 0xf;
@@ -514,9 +514,9 @@ static int32_t __stdcall AI_Baal_SelectActionWeighted(::SGAMEDATA * pGame, D2AiG
 
 using ::D2Common::Units::GetTypeInline;
 
-// Evaluates and returns the next combat action index for Baal's AI. When nCombatAiState==0 and no target (pUnit2 null): checks collision at Baal's current position and returns 4 if blocked, else 1 with 8% chance or 1. When a target is present: determines if the target's player-object is in the Throne Room within 75 units, measures distance to anchor point, tests melee range and wall collision, then delegates to AI_BAAL_CloneChooseAction (melee), AI_Baal_SelectActionWeighted (wall), or AI_BAAL_ThroneRoomChooseAction. Returns the chosen action index.
+// Evaluates and returns the next combat action index for Baal's AI. When nCombatAiState==0 and no target (pUnit2 null): checks collision at Baal's current position and returns 4 if blocked, else 1 with 8% chance or 1. When a target is present: determines if the target's player-object is in the Throne Room within 75 units, measures distance to anchor point, tests melee range and wall collision, then delegates to sCloneChooseAction (melee), sBaalSelectActionWeighted (wall), or sThroneRoomChooseAction. Returns the chosen action index.
 // 1.14d mac: 0019ff05
-static int32_t __stdcall AI_BaalEvaluateCombatAction(D2UnitStrc * pUnit, ::SGAMEDATA * pGame, D2AiGeneralStrc * pAiGeneral, int32_t nBestScore, int32_t nCandidateCount, D2MonsterAiCmdStrc * pAnchorAiCmd, D2UnitStrc * pUnit2) {
+static int32_t __stdcall sBaalEvaluateCombatAction(D2UnitStrc * pUnit, ::SGAMEDATA * pGame, D2AiGeneralStrc * pAiGeneral, int32_t nBestScore, int32_t nCandidateCount, D2MonsterAiCmdStrc * pAnchorAiCmd, D2UnitStrc * pUnit2) {
     int _bInThroneRoom;
     uint32_t _bVeryFarFromAnchor;
     BOOL _bInMeleeRange;
@@ -588,7 +588,7 @@ static int32_t __stdcall AI_BaalEvaluateCombatAction(D2UnitStrc * pUnit, ::SGAME
     nAction = 0;
     _bVeryFarFromAnchor = 0;
     if (pAnchorAiCmd) {
-      nDistToAnchorPt = AI_GetWeightedDistanceToPoint(pUnit2, pAnchorAiCmd->nCmdArg[1], pAnchorAiCmd->nCmdArg[2]);
+      nDistToAnchorPt = GetWeightedDistanceToPoint(pUnit2, pAnchorAiCmd->nCmdArg[1], pAnchorAiCmd->nCmdArg[2]);
       if (nDistToAnchorPt > 0x4b) {
         _bVeryFarFromAnchor = 1;
       }
@@ -600,20 +600,20 @@ static int32_t __stdcall AI_BaalEvaluateCombatAction(D2UnitStrc * pUnit, ::SGAME
     _bInMeleeRange = D2Common::Units::IsInMeleeRange(pUnit, pUnit2, 0);
     nFoundGUID = CollisionWithWall(pUnit, pUnit2);
     if (_bInMeleeRange) {
-      nAction = AI_BAAL_CloneChooseAction(pGame, pUnit2, nFoundGUID, pUnit);
+      nAction = sCloneChooseAction(pGame, pUnit2, nFoundGUID, pUnit);
       return nAction;
     }
     if (nFoundGUID) {
-      nAction = AI_Baal_SelectActionWeighted(pGame, pAiGeneral, pUnit2, nCandidateCount, _bVeryFarFromAnchor, nAction, _bInThroneRoom, nBestScore, pUnit);
+      nAction = sBaalSelectActionWeighted(pGame, pAiGeneral, pUnit2, nCandidateCount, _bVeryFarFromAnchor, nAction, _bInThroneRoom, nBestScore, pUnit);
       return nAction;
     }
 
-    nCombatAiState = AI_BAAL_ThroneRoomChooseAction(pGame, pUnit2, nCandidateCount, _bVeryFarFromAnchor, nAction, pUnit);
+    nCombatAiState = sThroneRoomChooseAction(pGame, pUnit2, nCandidateCount, _bVeryFarFromAnchor, nAction, pUnit);
     return nCombatAiState;
 }
 
 // 1.14d mac: 0019f900
-void __fastcall AI_BAAL_CountLivingMinions(D2UnitStrc * pMinion, D2UnitStrc * * ppSelf, int * pnCount) {
+void __fastcall CountLivingMinions(D2UnitStrc * pMinion, D2UnitStrc * * ppSelf, int * pnCount) {
     if (!(pMinion != *ppSelf && pMinion && pMinion->eAnimMode.ePlayerMode != Death && pMinion->eAnimMode.ePlayerMode != Kick)) {
       return;
     }
@@ -622,10 +622,10 @@ void __fastcall AI_BAAL_CountLivingMinions(D2UnitStrc * pMinion, D2UnitStrc * * 
 }
 
 // Baal-AI helper that spawns a single weakened Baal clone minion. First counts existing "powerful skill" minions via CallForEachMinion/AI_BAAL_CountPowerfulSkills and bails if any already exist (one-clone guard). Resolves Baal's current target/owner, derives a spawn position near the target (or Baal) by jittering its X/Y with the room/unit RNG (mod 0x18 offsets), finds a valid nearby room, and spawns the clone monster (class id ~0x23a) via SpawnMonster. The clone is flagged NOXP|NOTC, restarts AI thinking, is registered as Baal's minion (AssignMinionOwner/AddMinionToList, mutual StoreOwner), and gets 1/3 of Baal's max-hp/current-hp with hpregen 0. On success increments a counter at *(nParam+0x18) and returns 1 (packed in EAX high bits); returns 0 if guard hit, owner dead, or spawn failed.
-static bool __stdcall AI_Baal_SpawnClone(::SGAMEDATA * pGame, D2AiGeneralStrc * pAiGeneral, D2UnitStrc * pUnit) {
+static bool __stdcall sBaalSpawnClone(::SGAMEDATA * pGame, D2AiGeneralStrc * pAiGeneral, D2UnitStrc * pUnit) {
     int nLivingMinions = 0;
     D2UnitStrc* pSelf = pUnit;
-    Ai::AiGeneral::CallForEachMinion(pUnit, &pSelf, &nLivingMinions, (pfnMinionForEachCallback)AI_BAAL_CountLivingMinions);
+    Ai::AiGeneral::CallForEachMinion(pUnit, &pSelf, &nLivingMinions, (pfnMinionForEachCallback)CountLivingMinions);
     if (nLivingMinions) {
       return false;
     }
@@ -678,7 +678,7 @@ static bool __stdcall AI_Baal_SpawnClone(::SGAMEDATA * pGame, D2AiGeneralStrc * 
 // Executes a specific Baal AI action. Handles Baal clone spawning, teleport positioning, and multi-skill attack selection during the boss encounter.
 // @sourcefile .\Ai\AiBaal.cpp
 // 1.14d mac: 001a04f2
-void __fastcall AI_Baal_ExecuteAction(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiGeneralStrc * nParam, D2UnitStrc * pTarget, int nAction, D2MonsterAiCmdStrc * pClientSideData) {
+void __fastcall BaalExecuteAction(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiGeneralStrc * nParam, D2UnitStrc * pTarget, int nAction, D2MonsterAiCmdStrc * pClientSideData) {
     D2MonStatsTxt* pMonStats = nullptr;
     if (pUnit) {
       pMonStats = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(UnitGetClass(pUnit));
@@ -705,40 +705,40 @@ void __fastcall AI_Baal_ExecuteAction(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
         return;
       case 2:
       case 6:
-        MONSTERAI_CommandWalkToDistance(pGame, pUnit, pTarget, 12, 0);
+        CommandWalkToDistance(pGame, pUnit, pTarget, 12, 0);
         return;
       case 9:
-        SERVER_UNIT_CastSkill(pGame, pUnit, 9, SKILL_BaalTentacle, pTarget, 0, 0);
+        UnitCastSkill(pGame, pUnit, 9, SKILL_BaalTentacle, pTarget, 0, 0);
         return;
       case 11:
         D2Common::Skills::AddSkill(pUnit, SKILL_BaalNova, 1, 0, ".\\Ai\\AiBaal.cpp", 0x452);
-        SERVER_UNIT_CastSkill(pGame, pUnit, 10, SKILL_BaalNova, pTarget, 0, 0);
+        UnitCastSkill(pGame, pUnit, 10, SKILL_BaalNova, pTarget, 0, 0);
         return;
       case 13:
-        SERVER_UNIT_CastSkill(pGame, pUnit, 4, SKILL_BaalColdMissiles, pTarget, 0, 0);
+        UnitCastSkill(pGame, pUnit, 4, SKILL_BaalColdMissiles, pTarget, 0, 0);
         return;
       case 10:
-        AI_ChangeModeAndTargetUnit(pGame, pUnit, eD2MonsterAnimMode_ns::Attack2, pTarget);
+        ChangeModeAndTargetUnit(pGame, pUnit, eD2MonsterAnimMode_ns::Attack2, pTarget);
         return;
       case 12:
-        SERVER_UNIT_CastSkill(pGame, pUnit, 8, SKILL_BaalInferno, pTarget, 0, 0);
+        UnitCastSkill(pGame, pUnit, 8, SKILL_BaalInferno, pTarget, 0, 0);
         return;
       case 8:
         if (!pTarget) {
-          AI_Baal_ExecuteAction(pGame, pUnit, nParam, pTarget, 0, pClientSideData);
+          BaalExecuteAction(pGame, pUnit, nParam, pTarget, 0, pClientSideData);
           return;
         }
 
         if (pMonStats->aSkill[5] > 0 && (D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pTarget) > D2Common::Stats::StatsEx::GetMaxManaFromUnit(pTarget) || UnitGetType(pTarget) != UNIT_PLAYER)) {
-          SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[5], pMonStats->aSkill[5], pTarget, 0, 0);
+          UnitCastSkill(pGame, pUnit, pMonStats->aSkMode[5], pMonStats->aSkill[5], pTarget, 0, 0);
         } else if (pMonStats->aSkill[6] > 0 && UnitGetType(pTarget) == UNIT_PLAYER) {
-          SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[6], pMonStats->aSkill[6], pTarget, 0, 0);
+          UnitCastSkill(pGame, pUnit, pMonStats->aSkMode[6], pMonStats->aSkill[6], pTarget, 0, 0);
         }
         return;
       case 14:
         {
           if (!pTarget) {
-            AI_Baal_ExecuteAction(pGame, pUnit, nParam, nullptr, 0, pClientSideData);
+            BaalExecuteAction(pGame, pUnit, nParam, nullptr, 0, pClientSideData);
             return;
           }
 
@@ -754,19 +754,19 @@ void __fastcall AI_Baal_ExecuteAction(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
           int nDestX = nUnitX + 25 * (nUnitX - nTargetX) / nDistance;
           int nDestY = nUnitY + 25 * (nUnitY - nTargetY) / nDistance;
           if (UnitGetClass(pUnit) == MonsterUnitUberBaal) {
-            SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[4], pMonStats->aSkill[4], nullptr, nTargetX, nTargetY);
+            UnitCastSkill(pGame, pUnit, pMonStats->aSkMode[4], pMonStats->aSkill[4], nullptr, nTargetX, nTargetY);
             return;
           }
 
-          if (Monsters::Spawn::SPAWN_FindRandomPositionForMonster(pGame, D2Common::Units::UnitGetRoom(pUnit), 0, UnitGetClass(pUnit), &nDestX, &nDestY, 0)) {
-            SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[4], pMonStats->aSkill[4], nullptr, nDestX, nDestY);
+          if (Monsters::Spawn::FindRandomPositionForMonster(pGame, D2Common::Units::UnitGetRoom(pUnit), 0, UnitGetClass(pUnit), &nDestX, &nDestY, 0)) {
+            UnitCastSkill(pGame, pUnit, pMonStats->aSkMode[4], pMonStats->aSkill[4], nullptr, nDestX, nDestY);
           } else {
-            AI_Baal_ExecuteAction(pGame, pUnit, nParam, pTarget, 0, pClientSideData);
+            BaalExecuteAction(pGame, pUnit, nParam, pTarget, 0, pClientSideData);
           }
           return;
         }
       case 15:
-        AI_Baal_SpawnClone(pGame, nParam, pUnit);
+        sBaalSpawnClone(pGame, nParam, pUnit);
         PlanNextAiMove(pGame, pUnit, 5);
         return;
       default:
@@ -791,7 +791,7 @@ void __fastcall AI_Baal_ExecuteAction(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
 }
 
 // 1.14d mac: 0019f926
-void __fastcall BaalCrabAi_ResetInfernoAndReattach(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
+void __fastcall ResetInfernoAndReattach(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     D2AiGeneralStrc* pSavedAiGeneral = pAiParam->pMonsterAiGeneral;
     int storedCommandArg1 = 0;
     int storedCommandArg2 = 0;
@@ -806,7 +806,7 @@ void __fastcall BaalCrabAi_ResetInfernoAndReattach(::SGAMEDATA * pGame, D2UnitSt
       D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_inferno, 0);
     }
 
-    AttachCorrectAiFunctionToMonster(pGame, pUnit, pAiParam->pMonsterAiGeneral, pSavedAiGeneral->nFunctionId);
+    AttachCorrectAiFuncToMonster(pGame, pUnit, pAiParam->pMonsterAiGeneral, pSavedAiGeneral->nFunctionId);
     pInfernoCommand = Ai::AiGeneral::FindMonsterAiCmd(pUnit, 10, 0);
     if (!pInfernoCommand && storedCommandArg1 && storedCommandArg2) {
       D2MonsterAiCmdStrc cmdArgs;
@@ -819,14 +819,14 @@ void __fastcall BaalCrabAi_ResetInfernoAndReattach(::SGAMEDATA * pGame, D2UnitSt
     PlanNextAiMove(pGame, pUnit, 1);
 }
 
-// Baal Crab (Baal's crab minion) AI tick. Selects best target via SelectTargetBaal, stores an anchor position AI-cmd (id=10) on first tick, then calls AI_BaalEvaluateCombatAction to choose an action and AI_Baal_ExecuteAction to perform it. Schedules next tick in 25 frames (RestartAiThink 0x19).
+// Baal Crab (Baal's crab minion) AI tick. Selects best target via SelectTargetBaal, stores an anchor position AI-cmd (id=10) on first tick, then calls sBaalEvaluateCombatAction to choose an action and BaalExecuteAction to perform it. Schedules next tick in 25 frames (RestartAiThink 0x19).
 // 1.14d mac: 0019fa16
-void __fastcall AI_Fn1_BaalCrab(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
+void __fastcall ThinkBaalCrab(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     eD2UnitType eUnitType;
     int nCandidateCount = 0;
     int nBestScore = 0;
     ::SGAMEDATA* pGameSaved = pGame;
-    D2UnitStrc* pBestTarget = SelectTargetBaal(pGame, &nCandidateCount, &nBestScore, nullptr, (fpAiTargetPredicate)AI_BAAL_IsUnitInRange, pUnit);
+    D2UnitStrc* pBestTarget = sSelectTargetBaal(pGame, &nCandidateCount, &nBestScore, nullptr, (fpAiTargetPredicate)IsUnitInRange, pUnit);
     D2MonsterAiCmdStrc* pAnchorCmd = Ai::AiGeneral::FindMonsterAiCmd(pUnit, 10, 0);
     if (!pAnchorCmd) {
       D2MonsterAiCmdStrc anchorCmdArgs;
@@ -858,14 +858,14 @@ void __fastcall AI_Fn1_BaalCrab(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPar
     }
 
     D2AiGeneralStrc* pMonsterAiGeneral = pAiParam->pMonsterAiGeneral;
-    int32_t nSelectedAction = AI_BaalEvaluateCombatAction(pUnit, pGameSaved, pMonsterAiGeneral, nCandidateCount, nBestScore, pAnchorCmd, pBestTarget);
+    int32_t nSelectedAction = sBaalEvaluateCombatAction(pUnit, pGameSaved, pMonsterAiGeneral, nCandidateCount, nBestScore, pAnchorCmd, pBestTarget);
     ::SGAMEDATA* pGameCopy = pGameSaved;
-    AI_Baal_ExecuteAction(pGameSaved, pUnit, pMonsterAiGeneral, pBestTarget, nSelectedAction, pAnchorCmd);
+    BaalExecuteAction(pGameSaved, pUnit, pMonsterAiGeneral, pBestTarget, nSelectedAction, pAnchorCmd);
     RestartAiThink(pGameCopy, pUnit, 0x19);
 }
 
 // Spawns one of Baal's three tentacle monster variants (classIds 0x2DB/0x2DC/0x2DD) adjacent to Baal. Uses unit RNG bit 0 to pick variant index; finds a free non-monster-blocked tile via GetFreeCoordinatesWithNeighboorRooms within size-2 radius of Baal's position. Spawned tentacle gets UNITFLAG_NOXP and STATE_uberminion.
-void __fastcall AI_Baal_SpawnTentacle(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+void __fastcall BaalSpawnTentacle(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     uint32_t aTentacleClassIds[3];
     eD2MonsterAnimMode aeAnimModes[3];
     POINT ptSpawn;
@@ -920,13 +920,13 @@ void __fastcall AI_Baal_SpawnTentacle(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 001a0f4e
-void __fastcall AI_Fn1_UberBaal(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
+void __fastcall ThinkUberBaal(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
 
 }
 
-// Baal Crab Clone AI tick. Verifies its owner (both AI-general owner and unit owner) is still alive; kills itself via SERVER_KillMonster if owner is dead. If alive, runs the same SelectTargetBaal + anchor + AI_BaalEvaluateCombatAction loop as the real crab, but suppresses action ids 7/9/14/15 (special Baal-only actions), replacing them with action 2. Walks to idle position if no target found.
+// Baal Crab Clone AI tick. Verifies its owner (both AI-general owner and unit owner) is still alive; kills itself via SERVER_KillMonster if owner is dead. If alive, runs the same SelectTargetBaal + anchor + sBaalEvaluateCombatAction loop as the real crab, but suppresses action ids 7/9/14/15 (special Baal-only actions), replacing them with action 2. Walks to idle position if no target found.
 // 1.14d mac: 001a0f53
-void __fastcall AI_Fn1_BaalCrabClone(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
+void __fastcall ThinkBaalCrabClone(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     BOOL bIsDead;
     int nAction;
     D2MonsterAiCmdStrc anchorCmdArgs;
@@ -950,7 +950,7 @@ void __fastcall AI_Fn1_BaalCrabClone(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
       if (!bIsDead) {
         nCandidateCount = 0;
         nBestScore = 0;
-        pBestTarget = SelectTargetBaal(pGame, &nCandidateCount, &nBestScore, nullptr, (fpAiTargetPredicate)AI_BAAL_IsUnitInRange, pUnit);
+        pBestTarget = sSelectTargetBaal(pGame, &nCandidateCount, &nBestScore, nullptr, (fpAiTargetPredicate)IsUnitInRange, pUnit);
         pAiCmd = Ai::AiGeneral::FindMonsterAiCmd(pUnit, 10, 0);
         if (!pAiCmd) {
           anchorCmdArgs.nCmdArg[0] = 10;
@@ -961,12 +961,12 @@ void __fastcall AI_Fn1_BaalCrabClone(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
         }
 
         pMonsterAiGeneral = pAiParam->pMonsterAiGeneral;
-        nAction = AI_BaalEvaluateCombatAction(pUnit, pGame, pMonsterAiGeneral, nCandidateCount, nBestScore, pAiCmd, pBestTarget);
+        nAction = sBaalEvaluateCombatAction(pUnit, pGame, pMonsterAiGeneral, nCandidateCount, nBestScore, pAiCmd, pBestTarget);
         if (nAction == 7 || nAction == 9 || nAction == 0xe || nAction == 0xf) {
           nAction = 2;
         }
         if (pBestTarget) {
-          AI_Baal_ExecuteAction(pGame, pUnit, pMonsterAiGeneral, pBestTarget, nAction, pAiCmd);
+          BaalExecuteAction(pGame, pUnit, pMonsterAiGeneral, pBestTarget, nAction, pAiCmd);
           RestartAiThink(pGame, pUnit, 0x19);
           return;
         }
@@ -980,6 +980,6 @@ void __fastcall AI_Fn1_BaalCrabClone(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
     UNIT::SUnitDmg::SERVER_KillMonster(pGame, pUnit, nullptr, 1);
 }
 
-static void * keep_005fc130 = (0 ? (AI_BAAL_SelectWeightedAction(*(int * *)0, *(int32_t *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
+static void * keep_005fc130 = (0 ? (sSelectWeightedAction(*(int * *)0, *(int32_t *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Game::Monster::AI::Baal

@@ -4,7 +4,7 @@
   "file": "Source/D2Game/Quests/A3Q7.cpp",
   "functions": [
     {
-      "name": "Objects_InitFn52_NatalyaStart",
+      "name": "InitFuncNatalyaStart",
       "address": "005bce80",
       "lines": [
         {
@@ -14,8 +14,8 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q7",
       "calledFunctions": [
-        "Objects_InitFn52_NatalyaStart",
-        "QUEST_GetQuestRecordState",
+        "InitFuncNatalyaStart",
+        "GetQuestRecordState",
         "GetQuestDataByQuestNoInternal",
         "FindUnitFromTable",
         "SpawnMonsterAtRoomPos",
@@ -38,7 +38,7 @@
       ]
     },
     {
-      "name": "Q23_NotifyGuardianStateToPlayers",
+      "name": "NotifyGuardianStateToPlayers",
       "address": "005bcf60",
       "lines": [
         {
@@ -48,9 +48,9 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q7",
       "calledFunctions": [
-        "Q23_NotifyGuardianStateToPlayers",
+        "NotifyGuardianStateToPlayers",
         "GetQuestDataByQuestNoInternal",
-        "QUEST_SetStateAndBroadcast"
+        "SetStateAndBroadcast"
       ],
       "usedTypes": [
         "SGAMEDATA",
@@ -69,7 +69,7 @@
       ]
     },
     {
-      "name": "Q24_HandleKhalimsWillCompletion",
+      "name": "HandleKhalimsWillCompletion",
       "address": "005bcfd0",
       "lines": [
         {
@@ -79,7 +79,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q7",
       "calledFunctions": [
-        "Q24_HandleKhalimsWillCompletion",
+        "HandleKhalimsWillCompletion",
         "GetQuestDataByQuestNoInternal",
         "FindUnitFromTable",
         "ChangeAnimMode"
@@ -103,7 +103,7 @@
       ]
     },
     {
-      "name": "Q24_SetupDarkWandererMapAi",
+      "name": "InitDarkWandererMapAi",
       "address": "005bd040",
       "lines": [
         {
@@ -113,7 +113,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q7",
       "calledFunctions": [
-        "Q24_SetupDarkWandererMapAi",
+        "InitDarkWandererMapAi",
         "GetQuestDataByQuestNoInternal",
         "FindUnitFromTable",
         "GetMonsterMapAi",
@@ -138,7 +138,7 @@
       ]
     },
     {
-      "name": "Q24_StatusFilter",
+      "name": "StatusFilter",
       "address": "005bd0b0",
       "lines": [
         {
@@ -148,7 +148,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q7",
       "calledFunctions": [
-        "Q24_StatusFilter"
+        "StatusFilter"
       ],
       "usedTypes": [
         "D2BitBufferStrc",
@@ -180,7 +180,7 @@
       ]
     },
     {
-      "name": "Q24_ActiveFilter",
+      "name": "ActiveFilter",
       "address": "005bd0c0",
       "lines": [
         {
@@ -190,7 +190,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q7",
       "calledFunctions": [
-        "Q24_ActiveFilter"
+        "ActiveFilter"
       ],
       "usedTypes": [
         "D2BitBufferStrc",
@@ -223,7 +223,7 @@
       ]
     },
     {
-      "name": "Q24_GetDarkWandererSpawnCoords",
+      "name": "GetDarkWandererSpawnCoords",
       "address": "005bd0d0",
       "lines": [
         {
@@ -234,7 +234,7 @@
       "namespace": "D2Game::Quests::QUESTS::A3Q7",
       "calledFunctions": [
         "TestCollisionByCoordinates",
-        "Q24_GetDarkWandererSpawnCoords",
+        "GetDarkWandererSpawnCoords",
         "GetQuestDataByQuestNoInternal"
       ],
       "usedTypes": [
@@ -261,7 +261,7 @@
       ]
     },
     {
-      "name": "Objects_InitFn43_DarkWanderer",
+      "name": "InitFuncDarkWanderer",
       "address": "005bd1f0",
       "lines": [
         {
@@ -271,7 +271,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q7",
       "calledFunctions": [
-        "Objects_InitFn43_DarkWanderer",
+        "InitFuncDarkWanderer",
         "GetQuestDataByQuestNoInternal",
         "DungeonFindRoomGame",
         "SpawnMonsterAtRoomPos"
@@ -335,7 +335,7 @@
       ]
     },
     {
-      "name": "Q24_Callback13_PlayerStartedGame",
+      "name": "PlayerStartedGameCallback",
       "address": "005bd2c0",
       "lines": [
         {
@@ -345,10 +345,10 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q7",
       "calledFunctions": [
-        "Q24_Callback13_PlayerStartedGame",
+        "PlayerStartedGameCallback",
         "GetPlayerData",
         "GetQuestState",
-        "QUEST_SetQuestRecordState"
+        "SetQuestRecordState"
       ],
       "usedTypes": [
         "D2QuestArgStrc",
@@ -369,7 +369,7 @@
       ]
     },
     {
-      "name": "Q24_InitData",
+      "name": "InitData",
       "address": "005bd300",
       "lines": [
         {
@@ -379,7 +379,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q7",
       "calledFunctions": [
-        "Q24_InitData",
+        "InitData",
         "memset",
         "AllocServerMemory"
       ],
@@ -397,7 +397,7 @@
       ]
     },
     {
-      "name": "Q24_TimerCallback_SpawnPortals",
+      "name": "TimerCallbackSpawnPortals",
       "address": "005bd390",
       "lines": [
         {
@@ -407,7 +407,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q7",
       "calledFunctions": [
-        "Q24_TimerCallback_SpawnPortals",
+        "TimerCallbackSpawnPortals",
         "IteratePlayerOrMonsterUnits",
         "FindUnitFromTable",
         "GetQuestControlSeed",
@@ -439,7 +439,7 @@
       ]
     },
     {
-      "name": "Q24_StartDarkWandererPortalTimer",
+      "name": "StartDarkWandererPortalTimer",
       "address": "005bd4a0",
       "lines": [
         {
@@ -450,7 +450,7 @@
       "namespace": "D2Game::Quests::QUESTS::A3Q7",
       "calledFunctions": [
         "AddQuestTimer",
-        "Q24_StartDarkWandererPortalTimer",
+        "StartDarkWandererPortalTimer",
         "GetQuestDataByQuestNoInternal"
       ],
       "usedTypes": [

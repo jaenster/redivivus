@@ -21,7 +21,7 @@ using ::D2Common::Units::GetClassIdInline;
 
 // A1Q7 (hidden slot, nQuestIdReal=QUEST_UnknownDuplicate2): SpokeTo-Akara gossip pseudo-quest, NOT the Cow Level. Q07_Callback_00 = idle-gossip handler (state index 0). Target must be Akara (nClassId 0x10a). Drives Akara's chatter that is gated on the Den of Evil (Q1) progress: if Q1 not yet Completed/JustCompleted/RewardAwaits for this player AND not flagged JustCompleted-in-game AND Q1 is past its intro -> emit a seeded gossip line (modulo-2 variant). Otherwise advance player RNG seed and emit a different seeded gossip line (modulo-3 +2). No quest state is ever WRITTEN here; this slot only reads Q1 state to pick flavor text. Sets no rewards, spawns nothing.
 // 1.14d mac: 0022032d
-void __fastcall Q07_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     BOOL bQuestState;
     uint32_t nGossipVariantMod2;
     D2BitBufferStrc* pBitBuffer;
@@ -31,7 +31,7 @@ void __fastcall Q07_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
     }
 
     D2QuestDataStrc* pQ1Data = GetQuestDataByQuestNoInternal(pQuestData->pGame, QUESTINT_DenOfEvil);
-    int bDenJustCompleted = QUEST_GetQuestRecordState(pQuestArgs->pGame, QUEST_DenOfEvil, 0xd);
+    int bDenJustCompleted = GetQuestRecordState(pQuestArgs->pGame, QUEST_DenOfEvil, 0xd);
     if (!bDenJustCompleted && pQ1Data->bIsNotIntroduction != '\0') {
       D2UnitDataPlayerStrc* pPlayerData;
       pGame = pQuestArgs->pGame;
@@ -60,21 +60,21 @@ void __fastcall Q07_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
     }
 }
 
-// A1Q7 Q07_Callback_08: quest-state handler for state index 8. STUB / no-op (empty body). Registered into sStateFunctions[8] by Q07_InitData but does nothing; this pseudo-quest never reaches/uses state 8.
+// A1Q7 Q07_Callback_08: quest-state handler for state index 8. STUB / no-op (empty body). Registered into sStateFunctions[8] by InitData but does nothing; this pseudo-quest never reaches/uses state 8.
 // 1.14d mac: 00220471
-void __fastcall Q07_Callback08_MonsterKilled(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
 
 }
 
-// A1Q7 Q07_StatusFilter: always returns false. This hidden Akara-gossip slot has no quest-log/status-panel entry, so it never reports a displayable status. Trivial stub.
+// A1Q7 StatusFilter: always returns false. This hidden Akara-gossip slot has no quest-log/status-panel entry, so it never reports a displayable status. Trivial stub.
 // 1.14d mac: 00220476
-bool __fastcall Q07_StatusFilter(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode) {
+bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode) {
     return false;
 }
 
-// A1Q7 Q07_ActiveFilter: decides whether this slot's Akara gossip is "active" (selectable). Mirror of Callback_00's gate. Active (return true) ONLY when target is Akara (0x10a), Q1 DenOfEvil is past intro, Q1 not flagged JustCompleted-in-game (record state 0xd), and for THIS player Q1 is not Completed/JustCompleted/RewardAwaits — i.e. while the Den of Evil quest is still open. Once Q1 is finished, returns false and Akara stops offering this chatter. Reads only; writes no state.
+// A1Q7 ActiveFilter: decides whether this slot's Akara gossip is "active" (selectable). Mirror of Callback_00's gate. Active (return true) ONLY when target is Akara (0x10a), Q1 DenOfEvil is past intro, Q1 not flagged JustCompleted-in-game (record state 0xd), and for THIS player Q1 is not Completed/JustCompleted/RewardAwaits — i.e. while the Den of Evil quest is still open. Once Q1 is finished, returns false and Akara stops offering this chatter. Reads only; writes no state.
 // 1.14d mac: 0022047d
-bool __fastcall Q07_ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2UnitStrc * pUnitEx) {
+bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2UnitStrc * pUnitEx) {
     int nQ1RecordState;
     D2UnitDataPlayerStrc* pPlayerData;
     BOOL bQuestState;
@@ -84,9 +84,9 @@ bool __fastcall Q07_ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetCl
       D2QuestDataStrc* pQ1Data;
       pQ1Data = GetQuestDataByQuestNoInternal(pQuestData->pGame, QUESTINT_DenOfEvil);
       /* If not introduction to Q1 */ if (pQ1Data->bIsNotIntroduction != '\0') {
-        /* QUEST_GetQuestRecordState(Q1 DenOfEvil, 0xd): game-wide JustCompleted-in-game
+        /* GetQuestRecordState(Q1 DenOfEvil, 0xd): game-wide JustCompleted-in-game
                          flag; if set, gossip inactive. */ /* Check if game quest state for Q1 contains 13 (completed and reward used in
-                         same game ?) */ nQ1RecordState = QUEST_GetQuestRecordState(pQuestData->pGame, QUEST_DenOfEvil, 0xd);
+                         same game ?) */ nQ1RecordState = GetQuestRecordState(pQuestData->pGame, QUEST_DenOfEvil, 0xd);
         /* If yes ? */ if (!nQ1RecordState) {
           pGame = pQuestData->pGame;
           pPlayerData = D2Common::Units::GetPlayerData(pUnit);
@@ -113,19 +113,19 @@ bool __fastcall Q07_ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetCl
     return false;
 }
 
-// A1Q7 Q07_InitData: registers this hidden Act 1 slot. Zeroes sStateFunctions (0x3c bytes), installs Q07_Callback_00 at state[0] and Q07_Callback_08 at state[8], points pNpcMessages at aNpcGossipData (1 entry: Akara 0x10a, string 0x3b, menu=1), marks bIsActive, clears state flags, sets nQuestIdReal=QUEST_UnknownDuplicate2, and installs Q07_StatusFilter / Q07_ActiveFilter. Confirms slot identity: a SpokeTo-Akara gossip pseudo-quest, not a real journal quest.
+// A1Q7 InitData: registers this hidden Act 1 slot. Zeroes sStateFunctions (0x3c bytes), installs Q07_Callback_00 at state[0] and Q07_Callback_08 at state[8], points pNpcMessages at aNpcGossipData (1 entry: Akara 0x10a, string 0x3b, menu=1), marks bIsActive, clears state flags, sets nQuestIdReal=QUEST_UnknownDuplicate2, and installs StatusFilter / ActiveFilter. Confirms slot identity: a SpokeTo-Akara gossip pseudo-quest, not a real journal quest.
 // 1.14d mac: 002202ad
-void __fastcall Q07_InitData(D2QuestDataStrc * pQuestData) {
+void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     memset(&pQuestData->sStateFunctions, 0, sizeof(pQuestData->sStateFunctions));
-    pQuestData->sStateFunctions.fpQuestStateHandler[0] = Q07_Callback00_NpcActivate;
-    pQuestData->sStateFunctions.fpQuestStateHandler[8] = Q07_Callback08_MonsterKilled;
+    pQuestData->sStateFunctions.fpQuestStateHandler[0] = NpcActivateCallback;
+    pQuestData->sStateFunctions.fpQuestStateHandler[8] = MonsterKilledCallback;
     pQuestData->pNpcMessages = A1Q7::aNpcGossipData;
     pQuestData->bIsActive = '\x01';
     pQuestData->nStateFlag = 0;
     pQuestData->nStateFlagPrev = 0;
     pQuestData->nQuestIdReal = QUEST_UnknownDuplicate2;
-    pQuestData->fpStatusFilter = Q07_StatusFilter;
-    pQuestData->fpActiveFilter = Q07_ActiveFilter;
+    pQuestData->fpStatusFilter = StatusFilter;
+    pQuestData->fpActiveFilter = ActiveFilter;
 }
 
 } // namespace D2Game::Quests::QUESTS::A1Q7

@@ -177,7 +177,7 @@
         "EditItemDataD2ItemCmd",
         "UpsertToUpdateList",
         "RefreshInventory",
-        "QUEST_OnItemPickedUp",
+        "OnItemPickedUp",
         "PutItemInItem"
       ],
       "usedTypes": [
@@ -239,7 +239,7 @@
         "EditItemDataD2ItemCmd",
         "UpsertToUpdateList",
         "RefreshInventory",
-        "QUEST_OnItemPickedUp",
+        "OnItemPickedUp",
         "PutItemInItem"
       ],
       "usedTypes": [
@@ -970,7 +970,7 @@
         "GetPlayerData",
         "GetSkillByEnum",
         "Server_SelectSkill",
-        "QUEST_OnPlayerJoinGame"
+        "OnPlayerJoinGame"
       ],
       "usedTypes": [
         "D2CharStatsTxt",
@@ -1822,11 +1822,11 @@
         "UnrecoverableInternalErrorHalt",
         "exit",
         "GetBaseExperience",
-        "MERC_ApplyLevelStats",
+        "MercApplyLevelStats",
         "CreatePlayerInventory",
         "SERVERUNIT_RemovePetFromUnit",
         "FreeCombatAndChangeAnimMode",
-        "MONSTER_RemoveAiAndRegenTimers",
+        "RemoveAiAndRegenTimers",
         "PLRSAVE_DispatchItemLoadByFormat",
         "ITEMS_RecalcAndRefreshInventory",
         "ITEMMODE_ReturnZero3",
@@ -2135,7 +2135,7 @@
       "calledFunctions": [
         "CLIENT_LoadPlayerFromDisk",
         "CLIENT_ReadAndLoadSaveFile",
-        "QUEST_OnPlayerJoinGame"
+        "OnPlayerJoinGame"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -2198,7 +2198,7 @@
         "GetSaveGameSize",
         "SERVER_LoadPlayerFromSaveFile",
         "DeleteCurrentSave",
-        "QUEST_OnPlayerJoinGame"
+        "OnPlayerJoinGame"
       ],
       "usedTypes": [
         "D2ClientStrc",

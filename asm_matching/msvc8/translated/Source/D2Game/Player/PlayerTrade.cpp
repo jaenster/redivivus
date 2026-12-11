@@ -713,19 +713,19 @@ uint16_t __fastcall ITEM_SelectRandomItemClassByType(::SGAMEDATA * pGame, int32_
 // JMP thunk
 // 1.14d mac: 002131fe
 BOOL __fastcall CUBE_SpecialOutput_CowPortalRecipe(::SGAMEDATA * pGame, D2UnitStrc * pPlayer) {
-    return ::D2Game::Quests::QUESTS::A1Q4::CUBE_SpecialOutput_CowPortal(pGame, pPlayer);
+    return ::D2Game::Quests::QUESTS::A1Q4::CubeSpecialOutputCowPortal(pGame, pPlayer);
 }
 
 // JMP thunk
 // 1.14d mac: 00213207
 BOOL __fastcall CUBE_SpecialOutput_Unused2(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    return ::D2Game::Quests::QUESTS::A1Q4::CUBE_SpecialOutput_Quest_Unused2(pGame, pUnit);
+    return ::D2Game::Quests::QUESTS::A1Q4::CubeSpecialOutputQuest(pGame, pUnit);
 }
 
 // JMP thunk
 // 1.14d mac: 00213210
 BOOL __fastcall CUBE_SpecialOutput_Unused3(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    return ::D2Game::Quests::QUESTS::A1Q4::CUBE_SpecialOutput_Quest_Unused3(pGame, pUnit);
+    return ::D2Game::Quests::QUESTS::A1Q4::CubeSpecialOutputQuest2(pGame, pUnit);
 }
 
 // Generates cube recipe outputs. For each of 3 output slots: computes item level from nLvl/nPLvl/nILvl, calls special output hooks (cow portal, token respec), spawns or transforms items based on output type (0xff=use-item, 0xfe=use-type with upgrade, 0xfc=fixed classID, 0xfd=random by type), applies quality/affixes/mods/sockets, removes cube items, transfers outputs to inventory, and triggers quest hooks (Staff of Kings, Khalim's Will). Handles ethereal item socketing, runeword property removal, and nested cube item extraction.
@@ -1033,9 +1033,9 @@ D2UnitStrc * __fastcall CUBE_GenerateOutput(::SGAMEDATA * pGame, D2UnitStrc * pU
           D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(!pItem ? -1 : UnitGetClass(pItem));
           if (pItemTxt->bQuest) {
             if (pItemTxt->dwCode == 0x20747368) {
-              Quests::QUESTS::A2Q2::Q10_OnStaffAssembledViaCube(pGame, pUnit);
+              Quests::QUESTS::A2Q2::OnStaffAssembledViaCube(pGame, pUnit);
             } else if (pItemTxt->dwCode == 0x20326671) {
-              Quests::QUESTS::A3Q2::Q19_OnPlayerCubeKhalimsWill(pGame, pUnit);
+              Quests::QUESTS::A3Q2::OnPlayerCubeKhalimsWill(pGame, pUnit);
             }
           }
         }
@@ -1447,7 +1447,7 @@ void __fastcall CheckIfCanStartTradeWithPlayer(::SGAMEDATA * pGame, D2UnitStrc *
     if (Player::GetPlayerTradeTickOrBusy(pUnit)) {
       return;
     }
-    if (Quests::QUESTS::A4Q3::Q27_IsClassicGameCompleted(pGame)) {
+    if (Quests::QUESTS::A4Q3::IsClassicGameCompleted(pGame)) {
       return;
     }
 
@@ -1751,7 +1751,7 @@ uint32_t __fastcall PLRTRADE_ValidateAndInitiateTrade(::SGAMEDATA * pGame, D2Uni
           return 0;
         }
   
-        _bInteractValid = Quests::QUESTS::A4Q3::Q27_IsClassicGameCompleted(pGame);
+        _bInteractValid = Quests::QUESTS::A4Q3::IsClassicGameCompleted(pGame);
         if (_bInteractValid) {
           return 0;
         }
@@ -2134,7 +2134,7 @@ eD2ServerIncomingStatus __fastcall ClickButton(::SGAMEDATA * pGame, D2UnitStrc *
               return SERVERSTATUS_OK;
             }
 
-            if (Quests::QUESTS::A4Q3::Q27_IsClassicGameCompleted(pGame)) {
+            if (Quests::QUESTS::A4Q3::IsClassicGameCompleted(pGame)) {
               PLRTRADE_CancelTradeAndCleanup(pGame, pUnit, pTradePartner, pPlayerData, pPartnerData, 9);
               return SERVERSTATUS_OK;
             }
@@ -2193,7 +2193,7 @@ eD2ServerIncomingStatus __fastcall ClickButton(::SGAMEDATA * pGame, D2UnitStrc *
           }
           case 4: {
             if (!UNIT::ITEM_HasPendingInventoryUpdates(pGame, pUnit) && !UNIT::ITEM_HasPendingInventoryUpdates(pGame, pTradePartner)) {
-              if (Quests::QUESTS::A4Q3::Q27_IsClassicGameCompleted(pGame)) {
+              if (Quests::QUESTS::A4Q3::IsClassicGameCompleted(pGame)) {
                 PLRTRADE_CancelTradeAndCleanup(pGame, pUnit, pTradePartner, pPlayerData, pPartnerData, 9);
                 return SERVERSTATUS_OK;
               }

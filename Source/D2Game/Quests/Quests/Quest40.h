@@ -26,17 +26,17 @@ namespace D2Game::Quests::QUESTS::Quest40 {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-uint32_t __fastcall TXT_SuperUniquesHardcoded_GetSuperUniqueIndex(uint32_t nHardcodedIndex);
+uint32_t __fastcall SuperUniquesHardcodedGetSuperUniqueIndex(uint32_t nHardcodedIndex);
 // Quest 40 (Act V Nihlathak/Anya rescue) gossip handler [0]. Dispatches NPC gossip lines for Drehya, Malah, Nihlathak Town NPC, and Qualkehk based on the NPC's monster class ID. Checks whether the player has already spoken with each NPC via PLAYER_CheckIfSpokenWithNPC and selects the appropriate gossip variant (0=default, 1=alt, 2=idx) via AddGossipMessageOnMonster. Silent for unrecognised NPCs.
-void __fastcall Q40_Callback00_NpcActivate(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
-bool __fastcall Q40_StatusFilter(struct D2QuestDataStrc * pQuestData, struct D2UnitStrc * pUnit, struct D2BitBufferStrc * pBitBuffer, struct D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode);
-bool __fastcall Q40_ActiveFilter(struct D2QuestDataStrc * pQuestData, int32_t nTargetClassId, struct D2UnitStrc * pUnit, struct D2BitBufferStrc * pBitBuffer, struct D2UnitStrc * pUnitEx);
+void __fastcall NpcActivateCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
+bool __fastcall StatusFilter(struct D2QuestDataStrc * pQuestData, struct D2UnitStrc * pUnit, struct D2BitBufferStrc * pBitBuffer, struct D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode);
+bool __fastcall ActiveFilter(struct D2QuestDataStrc * pQuestData, int32_t nTargetClassId, struct D2UnitStrc * pUnit, struct D2BitBufferStrc * pBitBuffer, struct D2UnitStrc * pUnitEx);
 // Quest 40 (Siege on Harrogath) NPC-gossip callback. Dispatches on monster-class ID and dialog message index. For Drehya, Malah, Town (Korlic?), Qualkehk, and Deckard Cain: if the matching message index is spoken, calls PLAYER_SetSpokenWithNPC. Special Malah path also fetches the SiegeOnHaggorath quest data and sets nStateFlag=1 on first introduction (gate: bIsNotIntroduction && nStateFlag==0).
-void __fastcall Q40_Callback11_ScrollMessage(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
-// Quest-slot initializer for internal quest 40 (nQuestIdReal=QUEST_ActIntroduced, the "act intro" gossip pseudo-quest). Zeroes the 0x3C-byte state-function table on the D2QuestDataStrc, installs the gossip dispatch handlers (slot 0 = Q40_Callback_00, slot 0xB = Q40_Callback_11), points pNpcMessages at the act's aNpcGossipData, marks the quest active with cleared state flags, sets no per-game scratch (pQuestSpecificData=NULL), and registers the status/active filters (Q40_StatusFilter/Q40_ActiveFilter). No journal/reward; a dialog gate only.
-void __fastcall Q40_InitData(struct D2QuestDataStrc * pQuestData);
-// Object init callback for Quest 40 (Prison of Ice, A5Q3). Records the initialized object's GUID and coords into the A5Q3 quest-specific data. If the trigger count reaches 2, fires Q33_SequenceFilter; if the Tristram portal has not yet been initialized, spawns a monster near the object's coords and transfers its DRLG map AI file. Also fires a timed event if the BetrayalOfHaggorath quest completion flag is set.
-void __fastcall Objects_InitFn66_DrehyaStartInTown(struct D2ObjectInitFnArg * pInitArg);
+void __fastcall ScrollMessageCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
+// Quest-slot initializer for internal quest 40 (nQuestIdReal=QUEST_ActIntroduced, the "act intro" gossip pseudo-quest). Zeroes the 0x3C-byte state-function table on the D2QuestDataStrc, installs the gossip dispatch handlers (slot 0 = Q40_Callback_00, slot 0xB = Q40_Callback_11), points pNpcMessages at the act's aNpcGossipData, marks the quest active with cleared state flags, sets no per-game scratch (pQuestSpecificData=NULL), and registers the status/active filters (StatusFilter/ActiveFilter). No journal/reward; a dialog gate only.
+void __fastcall InitData(struct D2QuestDataStrc * pQuestData);
+// Object init callback for Quest 40 (Prison of Ice, A5Q3). Records the initialized object's GUID and coords into the A5Q3 quest-specific data. If the trigger count reaches 2, fires SequenceFilter; if the Tristram portal has not yet been initialized, spawns a monster near the object's coords and transfers its DRLG map AI file. Also fires a timed event if the BetrayalOfHaggorath quest completion flag is set.
+void __fastcall InitFuncDrehyaStartInTown(struct D2ObjectInitFnArg * pInitArg);
 #endif // D2_MODULE_D2Game
 
 } // namespace D2Game::Quests::QUESTS::Quest40

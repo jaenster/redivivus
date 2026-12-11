@@ -4,7 +4,7 @@
   "file": "Source/D2Game/Quests/A1Q5.cpp",
   "functions": [
     {
-      "name": "Q05_RemovePlayerFromTrackingList",
+      "name": "sRemovePlayerFromTrackingList",
       "address": "00594740",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q5",
       "calledFunctions": [
-        "Q05_RemovePlayerFromTrackingList"
+        "sRemovePlayerFromTrackingList"
       ],
       "usedTypes": [
         "D2QuestDataA1Q5Strc",
@@ -38,7 +38,7 @@
       ]
     },
     {
-      "name": "QUEST_IsPlayerGUIDInTrackingList",
+      "name": "sIsPlayerGUIDInTrackingList",
       "address": "005947e0",
       "lines": [
         {
@@ -48,7 +48,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q5",
       "calledFunctions": [
-        "QUEST_IsPlayerGUIDInTrackingList"
+        "sIsPlayerGUIDInTrackingList"
       ],
       "usedTypes": [
         "D2QuestDataA1Q5Strc",
@@ -71,7 +71,7 @@
       ]
     },
     {
-      "name": "Q05_NotifyQuestStateToPlayer",
+      "name": "NotifyQuestStateToPlayer",
       "address": "00594830",
       "lines": [
         {
@@ -81,10 +81,10 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q5",
       "calledFunctions": [
-        "Q05_NotifyQuestStateToPlayer",
+        "NotifyQuestStateToPlayer",
         "GetPlayerData",
         "GetQuestState",
-        "QUEST_SendQuestUpdateToPlayer"
+        "SendQuestUpdateToPlayer"
       ],
       "usedTypes": [
         "D2BitBufferStrc",
@@ -109,7 +109,7 @@
       ]
     },
     {
-      "name": "Q05_SyncQuestStepToPlayer",
+      "name": "SyncQuestStepToPlayer",
       "address": "00594890",
       "lines": [
         {
@@ -120,7 +120,7 @@
       "namespace": "D2Game::Quests::QUESTS::A1Q5",
       "calledFunctions": [
         "SetQuestState",
-        "Q05_SyncQuestStepToPlayer",
+        "SyncQuestStepToPlayer",
         "GetPlayerData",
         "GetQuestState",
         "GetQuestDataByQuestNoInternal"
@@ -146,7 +146,7 @@
       ]
     },
     {
-      "name": "Q05_Callback11_ScrollMessage",
+      "name": "ScrollMessageCallback",
       "address": "00594960",
       "lines": [
         {
@@ -156,9 +156,9 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q5",
       "calledFunctions": [
-        "Q05_Callback11_ScrollMessage",
-        "QUEST_SetStateAndBroadcast",
-        "QUEST_SetStateFlag",
+        "ScrollMessageCallback",
+        "SetStateAndBroadcast",
+        "SetStateFlag",
         "IteratePlayerOrMonsterUnits",
         "GetPlayerData",
         "GetQuestState",
@@ -188,7 +188,7 @@
       ]
     },
     {
-      "name": "Q05_Callback10_PlayerLeavesGame",
+      "name": "PlayerLeavesGameCallback",
       "address": "00594bb0",
       "lines": [
         {
@@ -198,8 +198,8 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q5",
       "calledFunctions": [
-        "Q05_Callback10_PlayerLeavesGame",
-        "QUESTGUID_RemovePlayerFromList"
+        "PlayerLeavesGameCallback",
+        "RemovePlayerFromList"
       ],
       "usedTypes": [
         "D2QuestArgStrc",
@@ -222,7 +222,7 @@
       ]
     },
     {
-      "name": "Q05_Callback00_NpcActivate",
+      "name": "NpcActivateCallback",
       "address": "00594c50",
       "lines": [
         {
@@ -232,7 +232,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q5",
       "calledFunctions": [
-        "Q05_Callback00_NpcActivate",
+        "NpcActivateCallback",
         "GetPlayerData",
         "GetQuestState",
         "AddGossipMessageOnMonster"
@@ -260,7 +260,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00594db0",
+      "name": "Unknown1",
       "address": "00594db0",
       "lines": [
         {
@@ -270,7 +270,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q5",
       "calledFunctions": [
-        "Unreferenced_00594db0",
+        "Unknown1",
         "ChangeAnimMode"
       ],
       "dh": "2a84baf5",
@@ -286,7 +286,7 @@
       ]
     },
     {
-      "name": "Q05_SetRewardForPlayersInTower",
+      "name": "SetRewardForPlayersInTower",
       "address": "00594dd0",
       "lines": [
         {
@@ -296,14 +296,14 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q5",
       "calledFunctions": [
-        "Q05_SetRewardForPlayersInTower",
+        "SetRewardForPlayersInTower",
         "GetPlayerData",
         "GetQuestState",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
         "GetQuestDataByQuestNoInternal",
-        "QUESTGUID_SearchForValueInIntArray32",
-        "QUESTGUID_AddPlayerToList",
+        "SearchForValueInIntArray32",
+        "AddPlayerToList",
         "SetQuestState"
       ],
       "usedTypes": [
@@ -333,7 +333,7 @@
       ]
     },
     {
-      "name": "OBJOP_A1Q5_ReadTowerTome",
+      "name": "ObjOpReadTowerTome",
       "address": "00594e70",
       "lines": [
         {
@@ -343,13 +343,13 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q5",
       "calledFunctions": [
-        "OBJOP_A1Q5_ReadTowerTome",
+        "ObjOpReadTowerTome",
         "ChangeAnimMode",
         "ObjectsGetLine",
         "SetEvent",
         "GetQuestDataByQuestNoInternal",
-        "QUEST_SendNpcInfoPacket",
-        "QUEST_SetStateFlag"
+        "SendNpcInfoPacket",
+        "SetStateFlag"
       ],
       "usedTypes": [
         "D2ObjectOperateFnArg",
@@ -366,7 +366,7 @@
       ]
     },
     {
-      "name": "Q05_MarkCompleteForPlayersInTower",
+      "name": "MarkCompleteForPlayersInTower",
       "address": "00594f10",
       "lines": [
         {
@@ -376,7 +376,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q5",
       "calledFunctions": [
-        "Q05_MarkCompleteForPlayersInTower",
+        "MarkCompleteForPlayersInTower",
         "GetPlayerData",
         "GetQuestState",
         "UnitGetRoom",
@@ -415,7 +415,7 @@
       ]
     },
     {
-      "name": "Q05_OnTowerComplete",
+      "name": "OnTowerComplete",
       "address": "00594fd0",
       "lines": [
         {
@@ -425,9 +425,9 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q5",
       "calledFunctions": [
-        "Q05_OnTowerComplete",
+        "OnTowerComplete",
         "IteratePlayerOrMonsterUnits",
-        "QUEST_SetQuestRecordState"
+        "SetQuestRecordState"
       ],
       "usedTypes": [
         "D2QuestDataStrc"
@@ -441,7 +441,7 @@
       ]
     },
     {
-      "name": "Q05_Callback03_ChangedLevel",
+      "name": "ChangedLevelCallback",
       "address": "00595010",
       "lines": [
         {
@@ -451,12 +451,12 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q5",
       "calledFunctions": [
-        "Q05_Callback03_ChangedLevel",
+        "ChangedLevelCallback",
         "GetPlayerData",
         "GetQuestState",
-        "QUEST_SetStateFlag",
-        "Q05_RemovePlayerFromTrackingList",
-        "QUEST_SetStateAndBroadcast",
+        "SetStateFlag",
+        "sRemovePlayerFromTrackingList",
+        "SetStateAndBroadcast",
         "IteratePlayerOrMonsterUnits"
       ],
       "usedTypes": [
@@ -479,7 +479,7 @@
       ]
     },
     {
-      "name": "Q05_CheckAndUpdateOnAreaEntry",
+      "name": "CheckAndUpdateOnAreaEntry",
       "address": "00595160",
       "lines": [
         {
@@ -489,12 +489,12 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q5",
       "calledFunctions": [
-        "Q05_CheckAndUpdateOnAreaEntry",
+        "CheckAndUpdateOnAreaEntry",
         "GetQuestDataByQuestNoInternal",
         "GetPlayerData",
         "GetQuestState",
-        "QUEST_SetStateFlag",
-        "QUEST_SetStateAndBroadcast",
+        "SetStateFlag",
+        "SetStateAndBroadcast",
         "IteratePlayerOrMonsterUnits",
         "SetQuestState"
       ],
@@ -523,7 +523,7 @@
       ]
     },
     {
-      "name": "Q05_SequenceFilter",
+      "name": "SequenceFilter",
       "address": "00595240",
       "lines": [
         {
@@ -533,7 +533,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q5",
       "calledFunctions": [
-        "Q05_SequenceFilter",
+        "SequenceFilter",
         "GetQuestDataByQuestNoInternal",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -552,7 +552,7 @@
       ]
     },
     {
-      "name": "Q05_ActiveFilter",
+      "name": "ActiveFilter",
       "address": "005952c0",
       "lines": [
         {
@@ -562,7 +562,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q5",
       "calledFunctions": [
-        "Q05_ActiveFilter"
+        "ActiveFilter"
       ],
       "usedTypes": [
         "D2BitBufferStrc",
@@ -596,7 +596,7 @@
       ]
     },
     {
-      "name": "Q05_SetCannotCompleteInGame",
+      "name": "SetCannotCompleteInGame",
       "address": "00595320",
       "lines": [
         {
@@ -606,11 +606,11 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q5",
       "calledFunctions": [
-        "Q05_SetCannotCompleteInGame",
+        "SetCannotCompleteInGame",
         "GetPlayerData",
         "GetQuestState",
         "SetQuestState",
-        "QUEST_SendQuestStatePacket"
+        "SendQuestStatePacket"
       ],
       "usedTypes": [
         "D2UnitDataPlayerStrc",
@@ -634,7 +634,7 @@
       ]
     },
     {
-      "name": "Q05_SetPartyMemberRewardStates",
+      "name": "SetPartyMemberRewardStates",
       "address": "00595370",
       "lines": [
         {
@@ -644,7 +644,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q5",
       "calledFunctions": [
-        "Q05_SetPartyMemberRewardStates",
+        "SetPartyMemberRewardStates",
         "GetPlayerData",
         "GetQuestState",
         "UnitGetRoom",
@@ -675,7 +675,7 @@
       ]
     },
     {
-      "name": "Q05_PropagateRewardToParty",
+      "name": "PropagateRewardToParty",
       "address": "005953d0",
       "lines": [
         {
@@ -685,7 +685,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q5",
       "calledFunctions": [
-        "Q05_PropagateRewardToParty",
+        "PropagateRewardToParty",
         "GetPlayerData",
         "GetQuestState",
         "GetPartyId",
@@ -713,7 +713,7 @@
       ]
     },
     {
-      "name": "Q05_SetCompletionForTrackedPlayers",
+      "name": "SetCompletionForTrackedPlayers",
       "address": "00595420",
       "lines": [
         {
@@ -723,7 +723,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q5",
       "calledFunctions": [
-        "Q05_SetCompletionForTrackedPlayers",
+        "SetCompletionForTrackedPlayers",
         "FindUnitFromTable",
         "GetPlayerData",
         "GetQuestState",
@@ -760,7 +760,7 @@
       ]
     },
     {
-      "name": "Q05_TimerNotifyCompletion",
+      "name": "TimerNotifyCompletion",
       "address": "005954c0",
       "lines": [
         {
@@ -770,8 +770,8 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q5",
       "calledFunctions": [
-        "Q05_TimerNotifyCompletion",
-        "QUEST_SetStateAndBroadcast"
+        "TimerNotifyCompletion",
+        "SetStateAndBroadcast"
       ],
       "usedTypes": [
         "D2QuestDataA1Q5Strc",
@@ -792,7 +792,7 @@
       ]
     },
     {
-      "name": "Q05_SpawnCountessDeathEffect",
+      "name": "SpawnCountessDeathEffect",
       "address": "005954f0",
       "lines": [
         {
@@ -802,7 +802,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q5",
       "calledFunctions": [
-        "Q05_SpawnCountessDeathEffect",
+        "SpawnCountessDeathEffect",
         "FindUnitFromTable",
         "UnitGetRoom",
         "DungeonFindRoomGame",
@@ -838,7 +838,7 @@
       ]
     },
     {
-      "name": "Q05_TriggerCountessDeathEffect",
+      "name": "TriggerCountessDeathEffect",
       "address": "005956c0",
       "lines": [
         {
@@ -848,8 +848,8 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q5",
       "calledFunctions": [
-        "Q05_TriggerCountessDeathEffect",
-        "Q05_SpawnCountessDeathEffect",
+        "TriggerCountessDeathEffect",
+        "SpawnCountessDeathEffect",
         "SetEvent"
       ],
       "usedTypes": [
@@ -869,7 +869,7 @@
       ]
     },
     {
-      "name": "Q05_Callback08_MonsterKilled",
+      "name": "MonsterKilledCallback",
       "address": "00595710",
       "lines": [
         {
@@ -879,15 +879,15 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q5",
       "calledFunctions": [
-        "Q05_Callback08_MonsterKilled",
+        "MonsterKilledCallback",
         "GetCoords",
-        "QUEST_DebugPrint",
-        "QUEST_SetStateFlag",
+        "DebugPrint",
+        "SetStateFlag",
         "IteratePlayerOrMonsterUnits",
-        "QUEST_SetQuestRecordState",
-        "Q05_SetCompletionForTrackedPlayers",
+        "SetQuestRecordState",
+        "SetCompletionForTrackedPlayers",
         "AddQuestTimer",
-        "Q05_SpawnCountessDeathEffect",
+        "SpawnCountessDeathEffect",
         "SetEvent"
       ],
       "usedTypes": [
@@ -909,7 +909,7 @@
       ]
     },
     {
-      "name": "Q05_Callback13_PlayerStartedGame",
+      "name": "PlayerStartedGameCallback",
       "address": "00595860",
       "lines": [
         {
@@ -919,7 +919,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q5",
       "calledFunctions": [
-        "Q05_Callback13_PlayerStartedGame",
+        "PlayerStartedGameCallback",
         "GetPlayerData",
         "GetQuestState"
       ],
@@ -943,7 +943,7 @@
       ]
     },
     {
-      "name": "Q05_InitData",
+      "name": "InitData",
       "address": "00595920",
       "lines": [
         {
@@ -953,10 +953,10 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q5",
       "calledFunctions": [
-        "Q05_InitData",
+        "InitData",
         "memset",
         "AllocServerMemory",
-        "QUESTGUID_SetPlayerCountToZero"
+        "SetPlayerCountToZero"
       ],
       "usedTypes": [
         "D2QuestDataA1Q5Strc",
@@ -972,7 +972,7 @@
       ]
     },
     {
-      "name": "Objects_InitFn04_TowerTome",
+      "name": "InitFuncTowerTome",
       "address": "00595a00",
       "lines": [
         {
@@ -982,7 +982,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q5",
       "calledFunctions": [
-        "Objects_InitFn04_TowerTome",
+        "InitFuncTowerTome",
         "GetQuestDataByQuestNoInternal",
         "ChangeAnimMode",
         "GetInstructionPointer",

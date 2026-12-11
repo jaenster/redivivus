@@ -307,7 +307,7 @@
       "namespace": "D2Game::UNIT::Item",
       "calledFunctions": [
         "MONSTER_SendNpcHealthUpdate",
-        "MONSTER_GetHpPercent128",
+        "GetHpPercent128",
         "SetUnitStat",
         "CheckMonsterType",
         "NET_D2GS_SERVER_Send_0x0C_UNITCHANGE"
@@ -346,7 +346,7 @@
         "GetXPos",
         "NET_D2GS_SERVER_Send_0x15_WarpXY",
         "UNITS_UpdateRoomClientVisibility",
-        "MONSTER_SendUpdateToClient",
+        "SendUpdateToClient",
         "SERVER_UnitQueuePacketSend",
         "PLAYER_SendHoverTextToClient",
         "CLIENTS_GetControlUnit",

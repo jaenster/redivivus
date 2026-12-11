@@ -69,7 +69,7 @@ struct D2RoomStrc * __stdcall GetFreeCoordinatesWithMaxDistance(struct D2RoomStr
 struct D2RoomStrc * __stdcall GetFreeCoordinatesWithNeighboorRooms(struct D2RoomStrc * pRoom, POINT * pPoint, int32_t nUnitSize, int32_t eCollisionFlag, BOOL bAllowNeighboorRooms);
 struct D2RoomStrc * __stdcall GetFreeCoordinatesWithIncrementValue(struct D2RoomStrc * pRoom, POINT * pPoint, int32_t nUnitSize, int32_t eCollisionFlag, int32_t nPosIncrementValue);
 struct D2RoomStrc * __stdcall GetFreeCoordinatesWithFieldCoords(struct D2RoomStrc * pRoom, POINT * pPoint, POINT * pFieldCoords, int32_t nUnitSize, int32_t eCollisionFlag, int32_t eCollisionFlagField, BOOL bAllowNeighboorRooms);
-// FindFreeCoordSpiral - Spirals outward from a point to find a collision-free position within a room. Used by SERVER_RoomInitInternal and SERVER_SpawnMonsterInternal to place units at valid locations.
+// FindFreeCoordSpiral - Spirals outward from a point to find a collision-free position within a room. Used by SERVER_RoomInitInternal and sSpawnMonsterInternal to place units at valid locations.
 void __fastcall FindFreeCoordSpiral(struct D2RoomStrc * pRoom, POINT * pPoint, int32_t nUnitSize, int32_t eCollisionFlag, struct D2RoomStrc * * ppRoom);
 void __stdcall AddCollisionWidth(struct D2RoomStrc * pRoom, int32_t nX, int32_t nY, eD2CollisionUnitSize nWidth, int32_t eCollisionFlag);
 // Applies eCollisionFlag to the collision grid at (nX,nY) using the shape specified by nType (eD2CollisionShapeType). Small shapes use sAddCollisionCross; big shapes use sAddCollisionBoundingBox1. For unit/pet presence patterns also adds a secondary COLLIDE_UNIT_RELATED or COLLIDE_PET flag via AddCollision_Internal. Dispatches on COLLISION_PATTERN_* enum cases.

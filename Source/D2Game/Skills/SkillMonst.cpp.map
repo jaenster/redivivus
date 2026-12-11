@@ -20,7 +20,7 @@
         "memset",
         "CalcToHit",
         "DAMAGE_CalculateHitCheck",
-        "MONSTER_RecalculateCombatStats",
+        "RecalculateCombatStats",
         "DAMAGE_CalculateAndApplyDamage"
       ],
       "usedTypes": [
@@ -1448,7 +1448,7 @@
         "UnitGetRoom",
         "StatsGetCurrentStat",
         "SetUnitStat",
-        "MONSTERAI_RescheduleThink",
+        "RescheduleThink",
         "DecreaseMonKillCount",
         "AttachToUnit",
         "ChangeCollisionType",
@@ -1500,9 +1500,9 @@
         "CheckCollisionBlockPlayerType",
         "SetTarget",
         "SKILLMONST_ResurrectUnit",
-        "MONSTERAI_GetResurrectMode",
-        "MONMODE_InitModeChange",
-        "MONSTERAI_ExecuteLifecycleTransition",
+        "GetResurrectMode",
+        "MonmodeInitModeChange",
+        "ExecuteLifecycleTransition",
         "SetOverlay"
       ],
       "usedTypes": [
@@ -1958,7 +1958,7 @@
         "FindUnitFromTable",
         "UnitGetRoom",
         "DrlgRoomIsRoomInTown",
-        "MONSTER_SpawnPredefinedAtUnit"
+        "SpawnPredefinedAtUnit"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",

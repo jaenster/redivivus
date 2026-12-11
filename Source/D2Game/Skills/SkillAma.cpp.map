@@ -537,7 +537,7 @@
         "GetTargetEx",
         "memset",
         "CalcToHit",
-        "MONSTER_RecalculateCombatStats",
+        "RecalculateCombatStats",
         "DAMAGE_CalculateHitCheck",
         "D2GetSkillCalc",
         "SetDamageOnEvent",

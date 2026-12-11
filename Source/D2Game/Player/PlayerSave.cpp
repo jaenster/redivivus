@@ -338,7 +338,7 @@ int __fastcall PLRSAVE_RestoreItemToUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     return 0;
 }
 
-// Server-side: re-instates one saved item onto a loaded player during character load. Recreates the item via PLRSAVE_CreateItemFromSaveData, then by the item's animMode places it: Death=drop to ground at recorded pos (SERVER_ItemToInventory); Neutral=equip to its saved body-loc (validates via GetItemAtBodyLoc, puts in inv slot 3, or 4 for swapped weapon set, clears TARGETABLE/ISRESURRECT, refreshes inv, fires QUEST_OnItemPickedUp); TownWalk=nest into a container item (PutItemInItem). Returns 0 on success, 0xd on any failure. Writes the placed item back into pGame2->nToken (container cursor) and the storage-type byte into *pnParam.
+// Server-side: re-instates one saved item onto a loaded player during character load. Recreates the item via PLRSAVE_CreateItemFromSaveData, then by the item's animMode places it: Death=drop to ground at recorded pos (SERVER_ItemToInventory); Neutral=equip to its saved body-loc (validates via GetItemAtBodyLoc, puts in inv slot 3, or 4 for swapped weapon set, clears TARGETABLE/ISRESURRECT, refreshes inv, fires OnItemPickedUp); TownWalk=nest into a container item (PutItemInItem). Returns 0 on success, 0xd on any failure. Writes the placed item back into pGame2->nToken (container cursor) and the storage-type byte into *pnParam.
 // @sourcefile .\PLAYER\PlrSave.cpp
 // 1.14d mac: 002090c1
 static int __stdcall PLRSAVE_RestoreEquippedItem(::SGAMEDATA * pGame, D2UnknownItemRelatedStruct * pItemUnknownStructure, D2UnitStrc * * pGame2, uint32_t * pnStorageType, D2UnitStrc * pUnit) {
@@ -383,7 +383,7 @@ static int __stdcall PLRSAVE_RestoreEquippedItem(::SGAMEDATA * pGame, D2UnknownI
         pItem->eUnitFlags &= ~UNITFLAG_ISRESURRECT;
         D2Common::INVENTORY::Inventory::UpsertToUpdateList(pInventory, pItem);
         D2Common::Units::RefreshInventory(pUnit, 1);
-        Quests::QUESTS::QUEST_OnItemPickedUp(pGame, pUnit, pItem);
+        Quests::QUESTS::OnItemPickedUp(pGame, pUnit, pItem);
         break;
       }
       case InItem: {
@@ -455,7 +455,7 @@ static int __stdcall PLRSAVE_RestoreItemToBodyLoc(D2UnitStrc * pUnit, ::SGAMEDAT
 
         D2Common::INVENTORY::Inventory::UpsertToUpdateList(pInventory, pUnit);
         D2Common::Units::RefreshInventory(pUnit2, 1);
-        Quests::QUESTS::QUEST_OnItemPickedUp(pGame, pUnit2, pUnit);
+        Quests::QUESTS::OnItemPickedUp(pGame, pUnit2, pUnit);
         break;
       }
       case Container: {
@@ -1081,7 +1081,7 @@ static BOOL __stdcall SERVER_CreatePlayerUnit(::SGAMEDATA * pGameStrc, D2ClientS
       }
     }
 
-    Quests::QUESTS::QUEST_OnPlayerJoinGame(pGameStrc, pUnit, 1);
+    Quests::QUESTS::OnPlayerJoinGame(pGameStrc, pUnit, 1);
     *ppUnitOut = pUnit;
     return 0;
 }
@@ -1958,7 +1958,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2OldMercSaveStrc {
     /* 0x0E */ uint32_t dwExperience;
 }; D2_PACKED_END
 
-// Legacy-save mercenary loader: parses the merc record from an older .d2s save buffer and reconstructs the hireling. For the "JM"-tagged 0x47 layout it just calls CreateMerc from type/name fields. Otherwise reads the merc block (dead flag, type, name, gold/exp), looks up HirelingTxt, converts experience for pre-0x5a versions, creates the merc, registers it as pet slot 7, then iterates the experience table to derive the merc level and applies stats (MERC_ApplyLevelStats), creating an inventory if missing and marking dead/freeing combat if the dead flag was set. Finally dispatches the merc's saved items (PLRSAVE_DispatchItemLoadByFormat), recalcs inventory and HP, and sends merc packets. Writes bytes-consumed to *pnParam2; returns 0 on success or 0xE on premature/invalid data. Custom convention (pGame in EBX).
+// Legacy-save mercenary loader: parses the merc record from an older .d2s save buffer and reconstructs the hireling. For the "JM"-tagged 0x47 layout it just calls CreateMerc from type/name fields. Otherwise reads the merc block (dead flag, type, name, gold/exp), looks up HirelingTxt, converts experience for pre-0x5a versions, creates the merc, registers it as pet slot 7, then iterates the experience table to derive the merc level and applies stats (MercApplyLevelStats), creating an inventory if missing and marking dead/freeing combat if the dead flag was set. Finally dispatches the merc's saved items (PLRSAVE_DispatchItemLoadByFormat), recalcs inventory and HP, and sends merc packets. Writes bytes-consumed to *pnParam2; returns 0 on success or 0xE on premature/invalid data. Custom convention (pGame in EBX).
 static int32_t __stdcall _oldSaveGameLoadingPart8(D2UnitStrc * pUnit, uint8_t * pdwReadPos, uint32_t nVersion, uint32_t nBytesRemaining, uint32_t * pnBytesConsumed, ::SGAMEDATA * pGame) {
     *pnBytesConsumed = 0;
     if (nVersion == 0x47) {
@@ -2046,7 +2046,7 @@ static int32_t __stdcall _oldSaveGameLoadingPart8(D2UnitStrc * pUnit, uint8_t * 
             nLevel = nNextLevel;
           }
 
-          Monster::MonsterAI::MERC_ApplyLevelStats(pGame, pUnit, pMerc, nLevel);
+          Monster::MonsterAI::MercApplyLevelStats(pGame, pUnit, pMerc, nLevel);
           if (!pMerc->pInventory) {
             D2Common::INVENTORY::Inventory::CreatePlayerInventory(nullptr, pMerc);
           }
@@ -2055,7 +2055,7 @@ static int32_t __stdcall _oldSaveGameLoadingPart8(D2UnitStrc * pUnit, uint8_t * 
             PlayerPets::SERVERUNIT_RemovePetFromUnit(pGame, pUnit, pMerc);
             pMerc->eUnitFlags |= UNITFLAG_ISDEAD;
             UNIT::SUnit::FreeCombatAndChangeAnimMode(pGame, pMerc, eD2MonsterAnimMode_ns::Dead);
-            Monster::MONSTER_RemoveAiAndRegenTimers(pGame, pMerc);
+            Monster::RemoveAiAndRegenTimers(pGame, pMerc);
           }
 
           uint32_t nItemBytes;
@@ -2314,7 +2314,7 @@ static int32_t __fastcall CLIENT_LoadPlayerFromDisk(::SGAMEDATA * pGame, char * 
     if (!BattleNetServerService) {
       nResult = CLIENT_ReadAndLoadSaveFile(pGame, pClient, szText, &pUnit, pRoom, nX, nY);
       if (pUnit) {
-        Quests::QUESTS::QUEST_OnPlayerJoinGame(pGame, pUnit, 0);
+        Quests::QUESTS::OnPlayerJoinGame(pGame, pUnit, 0);
       }
     }
 
@@ -2340,7 +2340,7 @@ static int32_t __stdcall CLIENT_LoadPlayerFromNetworkSave(::SGAMEDATA * pGame, D
         GAME::Clients::DeleteCurrentSave(pClient);
       }
 
-      Quests::QUESTS::QUEST_OnPlayerJoinGame(pGame, *ppUnit, 0);
+      Quests::QUESTS::OnPlayerJoinGame(pGame, *ppUnit, 0);
     }
 
     return 0;

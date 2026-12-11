@@ -9,7 +9,7 @@
 #include "Source/D2Game/Quests/QUESTS.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 
-static_assert(sizeof(void*) != 4 || sizeof(D2QuestDataCallbacksStrc) == 0x3c, "Q09_InitData clears 0x3c bytes of state callbacks");
+static_assert(sizeof(void*) != 4 || sizeof(D2QuestDataCallbacksStrc) == 0x3c, "InitData clears 0x3c bytes of state callbacks");
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -33,7 +33,7 @@ namespace D2Game { namespace Quests { namespace QUESTS { namespace A2Q1 {
 
 // A2Q1: send the act-2 "quest update" UI/log notification (event 8) to a player, but only when the quest is in a finished-ish state that hasn't yet been surfaced. Fires only if (Completed OR FinishedInPreviousGame) AND NOT JustCompleted AND NOT CannotCompleteQuestInGame. Otherwise returns without notifying. Used as the broadcast callback when transitioning to Completed/RewardAwaits.
 // 1.14d mac: 00222db2
-BOOL __fastcall Q09_NotifyRadamentComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall NotifyRadamentComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_RadamentsLair, QUESTSTATE_Completed);
@@ -47,13 +47,13 @@ BOOL __fastcall Q09_NotifyRadamentComplete(::SGAMEDATA * pGame, D2UnitStrc * pUn
       }
     }
 
-    QUEST_SendQuestUpdateToPlayer(pGame, pUnit, 8);
+    SendQuestUpdateToPlayer(pGame, pUnit, 8);
     return 0;
 }
 
 // A2Q1 fpActiveFilter: decides whether Atma (monster class 0xb0) should offer/continue this quest in her NPC menu. Returns false if quest already Completed. Returns true if the quest is freshly available (bIsNotIntroduction set, nStateFlag==1, not FinishedInPreviousGame) OR if RewardAwaits (player owed the Book of Skill). Otherwise false. nTargetClassId is the NPC being interacted with.
 // 1.14d mac: 002220ff
-bool __fastcall Q09_ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2UnitStrc * pUnitEx) {
+bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2UnitStrc * pUnitEx) {
     if (nTargetClassId == 0xb0) {
       BOOL bQuestState;
       bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Completed);
@@ -78,13 +78,13 @@ bool __fastcall Q09_ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetCl
 
 // JMP thunk
 // 1.14d mac: 002229e2
-void __fastcall Q09_Callback10_PlayerLeavesGame(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall PlayerLeavesGameCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     ::D2Game::Quests::QUESTS::SetRewardAndFinishFlags(pQuestData, pQuestArgs);
 }
 
-// A2Q1 callback[2]: Radament-proximity retrigger. When the event target is Atma (class 0xb0) and the quest-specific field_0x08 flag (A2Q1 bSpokeToAtma-area marker) == 1, advances quest to state 1 and broadcasts via QUEST_SetStateAndBroadcast (notify fn = Q09_NotifyRadamentComplete), clears the marker, and unhooks itself (state-handler[2]=null) so it runs once.
+// A2Q1 callback[2]: Radament-proximity retrigger. When the event target is Atma (class 0xb0) and the quest-specific field_0x08 flag (A2Q1 bSpokeToAtma-area marker) == 1, advances quest to state 1 and broadcasts via SetStateAndBroadcast (notify fn = NotifyRadamentComplete), clears the marker, and unhooks itself (state-handler[2]=null) so it runs once.
 // 1.14d mac: 002229eb
-void __fastcall Q09_Callback02_NpcDeactivate(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall NpcDeactivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     if (!(pQuestArgs->pTarget && (short int)UnitGetClass(pQuestArgs->pTarget) == 0xb0)) {
       return;
     }
@@ -95,13 +95,13 @@ void __fastcall Q09_Callback02_NpcDeactivate(D2QuestDataStrc * pQuestData, D2Que
     }
 
     pQuestData->nQuestPacketFlags = '\0';
-    QUEST_SetStateAndBroadcast(pQuestData, 1, nullptr, (::fpExecuteOnUnitFunction)Q09_NotifyRadamentComplete, 1);
+    SetStateAndBroadcast(pQuestData, 1, nullptr, (::fpExecuteOnUnitFunction)NotifyRadamentComplete, 1);
     pQuestSpecificData->bSpokeToAtma = 0;
     pQuestData->sStateFunctions.fpQuestStateHandler[2] = (QUESTCALLBACKFN)0x0;
 }
 
 // A2Q1: mirror the internal quest progress (nStateFlag) into the per-player quest record bits. Run per-player via IteratePlayerOrMonsterUnits. No-op once the quest is Completed or RewardAwaits. Otherwise maps nStateFlag -> record state: 2 => Step0x02 (talked to Atma, quest introduced); 3 with nStateFlagPrev==1 => Step0x03 (entered sewers), else => Step0x04 (deeper progress). Keeps the persisted quest log in sync with the live quest-engine state machine.
-BOOL __fastcall Q09_UpdateQuestRecord(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall UpdateQuestRecord(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pDVar1 = D2Common::Units::GetPlayerData(pUnit);
     D2BitBufferStrc* pBitBuffer = pDVar1->pQuestRecord[pGame->nDifficulty];
     BOOL BVar2 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_RadamentsLair, QUESTSTATE_Completed);
@@ -134,9 +134,9 @@ BOOL __fastcall Q09_UpdateQuestRecord(::SGAMEDATA * pGame, D2UnitStrc * pUnit, v
     return 0;
 }
 
-// A2Q1 callback[0xb]: Atma reward-dialog handler (gossip message events). Only for target NPC Atma (0xb0). msg 0x130 = player accepted the quest from Atma: sets bSpokeToAtma, advances nStateFlag to 2, mirrors state into all players' records (Q09_UpdateQuestRecord). msg 0x14e = player returns after the kill: requires RewardAwaits. If NOT JustCompleted yet, runs the sequence filter to unlock the next quest. If JustCompleted, finalizes: broadcasts state 0xd (Q09_NotifyRadamentComplete), unhooks handler[2], sets nStateFlag=5, runs sequence filter, then for non-intro pushes QUESTSTATE_JustCompleted to the quest record. Both reward branches then SetQuestState Completed + UnsetQuestState RewardAwaits and add the player to the participation GUID list. Always ends with QUEST_SendNpcGossipPacket.
+// A2Q1 callback[0xb]: Atma reward-dialog handler (gossip message events). Only for target NPC Atma (0xb0). msg 0x130 = player accepted the quest from Atma: sets bSpokeToAtma, advances nStateFlag to 2, mirrors state into all players' records (UpdateQuestRecord). msg 0x14e = player returns after the kill: requires RewardAwaits. If NOT JustCompleted yet, runs the sequence filter to unlock the next quest. If JustCompleted, finalizes: broadcasts state 0xd (NotifyRadamentComplete), unhooks handler[2], sets nStateFlag=5, runs sequence filter, then for non-intro pushes QUESTSTATE_JustCompleted to the quest record. Both reward branches then SetQuestState Completed + UnsetQuestState RewardAwaits and add the player to the participation GUID list. Always ends with SendNpcGossipPacket.
 // 1.14d mac: 00222743
-void __fastcall Q09_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     D2QuestDataStrc* pSeqQuestData;
     int32_t nErrorLine;
     uint16_t nMessageIndex = pQuestArgs->sQuestArgs.sNpcMessage.nMessageIndex;
@@ -152,9 +152,9 @@ void __fastcall Q09_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
     D2QuestDataA2Q1Strc* pA2Q1Data = pQuestData->pQuestSpecificData.pA2Q1;
     if (nMessageIndex == 0x130) {
       pA2Q1Data->bSpokeToAtma = 1;
-      QUEST_SetStateFlag(pQuestData, 2, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q1.cpp", 0xef);
-      UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)Q09_UpdateQuestRecord);
-      QUEST_SendNpcGossipPacket(pQuestArgs->pGame, pQuestArgs->pPlayer, pQuestArgs->pTarget);
+      SetStateFlag(pQuestData, 2, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q1.cpp", 0xef);
+      UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)UpdateQuestRecord);
+      SendNpcGossipPacket(pQuestArgs->pGame, pQuestArgs->pPlayer, pQuestArgs->pTarget);
     } else {
       BOOL bQuestState;
       if (nMessageIndex != 0x14e) {
@@ -170,9 +170,9 @@ void __fastcall Q09_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
       if (bQuestState) {
         if (pQuestData->nStateFlag != 5) {
           pQuestData->nQuestPacketFlags = '\0';
-          QUEST_SetStateAndBroadcast(pQuestData, 0xd, nullptr, (::fpExecuteOnUnitFunction)Q09_NotifyRadamentComplete, 1);
+          SetStateAndBroadcast(pQuestData, 0xd, nullptr, (::fpExecuteOnUnitFunction)NotifyRadamentComplete, 1);
           pQuestData->sStateFunctions.fpQuestStateHandler[2] = (QUESTCALLBACKFN)0x0;
-          QUEST_SetStateFlag(pQuestData, 5, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q1.cpp", 0xfd);
+          SetStateFlag(pQuestData, 5, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q1.cpp", 0xfd);
           /* FARPROC lpfn for IsBadCodePtr */ bQuestState = IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter);
           if (bQuestState) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xfe);
@@ -183,7 +183,7 @@ void __fastcall Q09_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
         }
         if (pQuestData->bIsNotIntroduction == '\0') {
           /* SetQuestRecordState JustCompleted: finalize quest on Atma reward turn-in
-                         (non-intro path) */ QUEST_SetQuestRecordState(pQuestData->pGame, QUEST_RadamentsLair, QUESTSTATE_JustCompleted);
+                         (non-intro path) */ SetQuestRecordState(pQuestData->pGame, QUEST_RadamentsLair, QUESTSTATE_JustCompleted);
         }
       } else {
         if (pA2Q1Data->bRewardPending) {
@@ -208,16 +208,16 @@ void __fastcall Q09_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
         nErrorLine = UnitGetId(pQuestArgs->pPlayer);
       }
 
-      QUESTGUID_AddPlayerToList(&pQuestData->sQuestGUID, nErrorLine);
-      QUEST_SendNpcGossipPacket(pQuestArgs->pGame, pQuestArgs->pPlayer, pQuestArgs->pTarget);
+      AddPlayerToList(&pQuestData->sQuestGUID, nErrorLine);
+      SendNpcGossipPacket(pQuestArgs->pGame, pQuestArgs->pPlayer, pQuestArgs->pTarget);
     }
 }
 
 // A2Q1 callback[0]: pick which gossip/quest-log line Atma speaks. Reads JustCompleted/Completed/RewardAwaits for the player. If RewardAwaits -> line 3 (come collect the book). Else if this player already participated in the kill -> line 4. Else, if not Completed and nStateFlag in 1..3 (or JustCompleted), looks up gdwQ09QuestStateMessages[nStateFlag] and, if valid (<9, !=0xffffffff), speaks that intro/progress line. AddGossipMessageOnMonster renders the chosen line.
 // 1.14d mac: 00222611
-void __fastcall Q09_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     // Static local variables (originally global data)
-    static int32_t gdwQ09QuestStateMessages[7] = { -0x1, 0x0, 0x1, 0x2, 0x3, 0x4, 0x0 }; D2_STATIC_GUARD(gdwQ09QuestStateMessages, "D2Game::Quests::QUESTS::A2Q1::Q09_Callback00_NpcActivate::gdwQ09QuestStateMessages");
+    static int32_t gdwQ09QuestStateMessages[7] = { -0x1, 0x0, 0x1, 0x2, 0x3, 0x4, 0x0 }; D2_STATIC_GUARD(gdwQ09QuestStateMessages, "D2Game::Quests::QUESTS::A2Q1::NpcActivateCallback::gdwQ09QuestStateMessages");
 
     int32_t nPlayerGUID;
     int32_t nTargetClassIdLocal = !pQuestArgs->pTarget ? -1 : UnitGetClass(pQuestArgs->pTarget);
@@ -236,7 +236,7 @@ void __fastcall Q09_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
       nPlayerGUID = UnitGetId(pQuestArgs->pPlayer);
     }
 
-    bRewardAwaits = QUEST_HasPlayerParticipated(pQuestData, nPlayerGUID);
+    bRewardAwaits = HasPlayerParticipated(pQuestData, nPlayerGUID);
     if (bRewardAwaits) {
       AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nTargetClassIdLocal, 4);
       return;
@@ -258,9 +258,9 @@ void __fastcall Q09_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
     AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nTargetClassIdLocal, nGossipLine);
 }
 
-// A2Q1: party-share variant of the Radament reward. Called via ExecuteFunctionForEveryPartyMember from Q09_CheckRadamentKillAndReward. Grants the reward only to members who are not already Completed/RewardAwaits AND are physically in an Act II level (room->levelId->act == ACT_II), i.e. nearby party members in act 2. Transition: SetQuestState JustCompleted (0xd) -> RewardAwaits (1) -> Step0x05, then sends quest info to the unit.
+// A2Q1: party-share variant of the Radament reward. Called via ExecuteFunctionForEveryPartyMember from CheckRadamentKillAndReward. Grants the reward only to members who are not already Completed/RewardAwaits AND are physically in an Act II level (room->levelId->act == ACT_II), i.e. nearby party members in act 2. Transition: SetQuestState JustCompleted (0xd) -> RewardAwaits (1) -> Step0x05, then sends quest info to the unit.
 // 1.14d mac: 00222190
-void __fastcall Q09_SetRadamentRewardOnPartyMember(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+void __fastcall SetRadamentRewardOnPartyMember(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_RadamentsLair, QUESTSTATE_Completed);
@@ -291,12 +291,12 @@ void __fastcall Q09_SetRadamentRewardOnPartyMember(::SGAMEDATA * pGame, D2UnitSt
     D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_RadamentsLair, QUESTSTATE_JustCompleted);
     D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_RadamentsLair, QUESTSTATE_RewardAwaits);
     D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_RadamentsLair, QUESTSTATE_Step0x05);
-    QUEST_SendQuestInfoToUnit(pGame, pUnit);
+    SendQuestInfoToUnit(pGame, pUnit);
 }
 
-// A2Q1: mark the quest as CannotCompleteQuestInGame for players who were NOT eligible for the kill reward. Run per-player right after Radament dies (after Q09_CheckRadamentKillAndReward). If the player has neither Completed nor RewardAwaits, sets QUESTSTATE_CannotCompleteQuestInGame and sends quest-state packet (event 8). This locks out players who missed the kill / weren't present from grabbing the book this game.
+// A2Q1: mark the quest as CannotCompleteQuestInGame for players who were NOT eligible for the kill reward. Run per-player right after Radament dies (after CheckRadamentKillAndReward). If the player has neither Completed nor RewardAwaits, sets QUESTSTATE_CannotCompleteQuestInGame and sends quest-state packet (event 8). This locks out players who missed the kill / weren't present from grabbing the book this game.
 // 1.14d mac: 0022b996
-BOOL __fastcall Q09_SetCannotComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall SetCannotComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_RadamentsLair, QUESTSTATE_Completed);
@@ -304,16 +304,16 @@ BOOL __fastcall Q09_SetCannotComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, v
       bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_RadamentsLair, QUESTSTATE_RewardAwaits);
       if (bQuestState != 1) {
         D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_RadamentsLair, QUESTSTATE_CannotCompleteQuestInGame);
-        QUEST_SendQuestStatePacket(pUnit, 8, 0);
+        SendQuestStatePacket(pUnit, 8, 0);
       }
     }
 
     return 0;
 }
 
-// A2Q1: per-player reward grant when Radament dies. Run via IteratePlayerOrMonsterUnits over all players; only credits players in (or adjacent to) the room where Radament was killed (pRadamentRoom stored in A1Q1-aliased quest GUID slot). If the player has not already Completed nor has RewardAwaits, transitions: SetQuestState JustCompleted (0xd) -> RewardAwaits (1) -> Step0x05 (book-not-yet-read marker), pushes quest info to the unit, then propagates the same reward to every party member via Q09_SetRadamentRewardOnPartyMember. local_8 = "player was near the kill".
+// A2Q1: per-player reward grant when Radament dies. Run via IteratePlayerOrMonsterUnits over all players; only credits players in (or adjacent to) the room where Radament was killed (pRadamentRoom stored in A1Q1-aliased quest GUID slot). If the player has not already Completed nor has RewardAwaits, transitions: SetQuestState JustCompleted (0xd) -> RewardAwaits (1) -> Step0x05 (book-not-yet-read marker), pushes quest info to the unit, then propagates the same reward to every party member via SetRadamentRewardOnPartyMember. local_8 = "player was near the kill".
 // 1.14d mac: 0022b7b4
-BOOL __fastcall Q09_CheckRadamentKillAndReward(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall CheckRadamentKillAndReward(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     uint16_t nPartyId;
     D2QuestDataStrc* pRadamentRoom;
     uint32_t nAdjacentRoomIdx;
@@ -365,10 +365,10 @@ BOOL __fastcall Q09_CheckRadamentKillAndReward(::SGAMEDATA * pGame, D2UnitStrc *
           /* SetQuestState Step0x05 (9): "reward earned, Book of Skill not yet read"
                          marker */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_RadamentsLair, QUESTSTATE_Step0x05);
           pPartyUnit = pPlayerUnit_lcl;
-          QUEST_SendQuestInfoToUnit(pRadamentRoom->pGame, pPlayerUnit_lcl);
+          SendQuestInfoToUnit(pRadamentRoom->pGame, pPlayerUnit_lcl);
           nPartyId = UNIT::SUnit::GetPartyId(pPartyUnit);
           if (nPartyId != 0xffff) {
-            UNIT::Party::ExecuteFunctionForEveryPartyMember(pGame, nPartyId, (::fpExecuteOnUnitFunction)Q09_SetRadamentRewardOnPartyMember, nullptr);
+            UNIT::Party::ExecuteFunctionForEveryPartyMember(pGame, nPartyId, (::fpExecuteOnUnitFunction)SetRadamentRewardOnPartyMember, nullptr);
           }
         }
       }
@@ -378,11 +378,11 @@ BOOL __fastcall Q09_CheckRadamentKillAndReward(::SGAMEDATA * pGame, D2UnitStrc *
 }
 
 // 1.14d mac: 0022bae0
-uint8_t __fastcall Q09_OnEndCallback(::SGAMEDATA * pGame, D2QuestDataStrc * pQuestData) {
+uint8_t __fastcall OnEndCallback(::SGAMEDATA * pGame, D2QuestDataStrc * pQuestData) {
     D2QuestDataA2Q1Strc* pA2Q1Data = pQuestData->pQuestSpecificData.pA2Q1;
     if (pQuestData->nStateFlag == 4) {
       pQuestData->nQuestPacketFlags = '\0';
-      QUEST_SetStateAndBroadcast(pQuestData, 3, nullptr, (::fpExecuteOnUnitFunction)Q09_NotifyRadamentComplete, 1);
+      SetStateAndBroadcast(pQuestData, 3, nullptr, (::fpExecuteOnUnitFunction)NotifyRadamentComplete, 1);
     }
 
     pA2Q1Data->bEndCallbackScheduled = false;
@@ -391,7 +391,7 @@ uint8_t __fastcall Q09_OnEndCallback(::SGAMEDATA * pGame, D2QuestDataStrc * pQue
 
 // A2Q1: Book-of-Skill drop accounting + completion sound. Run per-player after Radament's death. If quest is in Step0x05 (reward earned, book not yet consumed) AND the player does NOT currently hold the Book of Skill quest item (code 0x20737361 = 'ass '), increments the pending book-drop counter (A2Q1 nBookOfSkillDropCount, via the A1Q1-aliased GUID slot) so the death handler drops a (re)book. Separately, if the quest is JustCompleted (0xd), plays the quest-complete sound event 0x32 on the player.
 // 1.14d mac: 0022ba27
-BOOL __fastcall Q09_CheckBookOfSkillAndSound(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall CheckBookOfSkillAndSound(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2UnitStrc* pBookItem;
     BOOL BVar3 = D2Common::QuestRecord::GetQuestState(GetQuestBitBuffer(pGame, pUnit), QUEST_RadamentsLair, QUESTSTATE_Step0x05);
     if (BVar3) {
@@ -413,30 +413,30 @@ BOOL __fastcall Q09_CheckBookOfSkillAndSound(::SGAMEDATA * pGame, D2UnitStrc * p
     return 0;
 }
 
-// A2Q1 callback[8]: Radament death handler (the actual quest-objective trigger). For an active (non-intro) quest: debug-logs, advances nStateFlag to 4, pushes QUESTSTATE_JustCompleted to the quest record, records Radament's room (pRadamentRoom in the A1Q3-aliased scratch), unhooks handler[2]. Then iterates all players: Q09_CheckRadamentKillAndReward (grant reward to nearby), Q09_SetCannotComplete (lock out absent), Q09_CheckBookOfSkillAndSound (tally how many Book-of-Skill copies must drop). Schedules Q09_OnEndCallback timer (0xc) once. Finally sets the target's dropItemCode to 0x20737361 ('ass '=Book of Skill) and drops that many shield-type reward items so each eligible player can get a book.
+// A2Q1 callback[8]: Radament death handler (the actual quest-objective trigger). For an active (non-intro) quest: debug-logs, advances nStateFlag to 4, pushes QUESTSTATE_JustCompleted to the quest record, records Radament's room (pRadamentRoom in the A1Q3-aliased scratch), unhooks handler[2]. Then iterates all players: CheckRadamentKillAndReward (grant reward to nearby), SetCannotComplete (lock out absent), CheckBookOfSkillAndSound (tally how many Book-of-Skill copies must drop). Schedules OnEndCallback timer (0xc) once. Finally sets the target's dropItemCode to 0x20737361 ('ass '=Book of Skill) and drops that many shield-type reward items so each eligible player can get a book.
 // 1.14d mac: 00222466
-void __fastcall Q09_Callback08_MonsterKilled(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     int32_t nDropItemCode;
     int nBookDropCount;
     if (pQuestData->bIsNotIntroduction == '\0') {
       return;
     }
 
-    QUEST_DebugPrint(pQuestData->pGame, "killed radament for quest", "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q1.cpp", 0x1ef);
-    QUEST_SetStateFlag(pQuestData, 4, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q1.cpp", 0x1f0);
-    QUEST_SetQuestRecordState(pQuestArgs->pGame, pQuestData->nQuestIdReal, QUESTSTATE_JustCompleted);
+    DebugPrint(pQuestData->pGame, "killed radament for quest", "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q1.cpp", 0x1ef);
+    SetStateFlag(pQuestData, 4, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q1.cpp", 0x1f0);
+    SetQuestRecordState(pQuestArgs->pGame, pQuestData->nQuestIdReal, QUESTSTATE_JustCompleted);
     D2QuestDataA2Q1Strc* pDVar1 = pQuestData->pQuestSpecificData.pA2Q1;
     pQuestData->sStateFunctions.fpQuestStateHandler[2] = (QUESTCALLBACKFN)0x0;
     pDVar1->bRadamentKilled = true;
     D2RoomStrc* pKillRoom = D2Common::Units::UnitGetRoom(pQuestArgs->pTarget);
     pDVar1->pRadamentRoom = pKillRoom;
-    UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestArgs->pGame, 0, pQuestArgs->pTarget, (::fpExecuteOnUnitFunction)Q09_CheckRadamentKillAndReward);
-    UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestArgs->pGame, 0, pQuestArgs->pTarget, (::fpExecuteOnUnitFunction)Q09_SetCannotComplete);
+    UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestArgs->pGame, 0, pQuestArgs->pTarget, (::fpExecuteOnUnitFunction)CheckRadamentKillAndReward);
+    UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestArgs->pGame, 0, pQuestArgs->pTarget, (::fpExecuteOnUnitFunction)SetCannotComplete);
     pDVar1->nBookOfSkillDropCount = 0;
-    UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestArgs->pGame, 0, pQuestArgs->pTarget, (::fpExecuteOnUnitFunction)Q09_CheckBookOfSkillAndSound);
+    UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestArgs->pGame, 0, pQuestArgs->pTarget, (::fpExecuteOnUnitFunction)CheckBookOfSkillAndSound);
     if (!pDVar1->bEndCallbackScheduled) {
       pDVar1->bEndCallbackScheduled = true;
-      AddQuestTimer(pQuestData, Q09_OnEndCallback, 0xc);
+      AddQuestTimer(pQuestData, OnEndCallback, 0xc);
     }
     if (!pDVar1->nBookOfSkillDropCount) {
       return;
@@ -448,14 +448,14 @@ void __fastcall Q09_Callback08_MonsterKilled(D2QuestDataStrc * pQuestData, D2Que
     }
 }
 
-// A2Q1 callback[3]: Atma introduction-reply handler. Triggered when the gossip control id == 0x28 (player finished Atma's intro speech). Removes the player from the pending-gossip GUID list. If quest is at nStateFlag==2 (introduced) and not yet Completed/RewardAwaits, advances to nStateFlag 3 (objective active: go kill Radament) and mirrors state into all players' records via Q09_UpdateQuestRecord.
+// A2Q1 callback[3]: Atma introduction-reply handler. Triggered when the gossip control id == 0x28 (player finished Atma's intro speech). Removes the player from the pending-gossip GUID list. If quest is at nStateFlag==2 (introduced) and not yet Completed/RewardAwaits, advances to nStateFlag 3 (objective active: go kill Radament) and mirrors state into all players' records via UpdateQuestRecord.
 // 1.14d mac: 0022238d
-void __fastcall Q09_Callback03_ChangedLevel(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     if (pQuestArgs->sQuestArgs.sLevelChange.nOldLevel != 0x28) {
       return;
     }
 
-    QUESTGUID_RemovePlayerFromQuest(pQuestData, pQuestArgs);
+    RemovePlayerFromQuest(pQuestData, pQuestArgs);
     if (pQuestData->nStateFlag != 2) {
       return;
     }
@@ -474,19 +474,19 @@ void __fastcall Q09_Callback03_ChangedLevel(D2QuestDataStrc * pQuestData, D2Ques
       return;
     }
 
-    QUEST_SetStateFlag(pQuestData, 3, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q1.cpp", 0x227);
-    UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)Q09_UpdateQuestRecord);
+    SetStateFlag(pQuestData, 3, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q1.cpp", 0x227);
+    UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)UpdateQuestRecord);
 }
 
 // A2Q1 on-player-join hook: no-op (ret). A2Q1 does its join-time record reconciliation in callback[0xd] (Q09_Callback_13) instead, so this slot is intentionally empty.
 // 1.14d mac: 0022226a
-void __fastcall Q09_OnPlayerJoinNoop(::SGAMEDATA * pGame, D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit) {
+void __fastcall OnPlayerJoinNoop(::SGAMEDATA * pGame, D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit) {
 
 }
 
 // A2Q1 fpSequenceFilter: chain into the next quest's sequence filter once this quest is at its terminal state (nStateFlag==5) or already past intro. Looks up the sequence-successor quest (nSequenceQuestId = QUEST_TheSummoner) and tail-calls its fpSequenceFilter, with an IsBadCodePtr guard that halts on a corrupt pointer. Drives the act-2 quest-availability chain forward.
 // 1.14d mac: 00222c24
-bool __fastcall Q09_SequenceFilter(D2QuestDataStrc * pQuestData) {
+bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
     if (pQuestData->nStateFlag != 5 && pQuestData->bIsNotIntroduction != '\0') {
       return true;
     }
@@ -508,7 +508,7 @@ bool __fastcall Q09_SequenceFilter(D2QuestDataStrc * pQuestData) {
 
 // A2Q1 callback[0xd]: on-join-game state reconciliation from the persisted quest record. Branches on the stored record bits for this player: (a) Completed -> if Step0x05 set (book earned) but player no longer holds the Book of Skill item, clears Completed/RewardAwaits/FinishedInPreviousGame/Step0x05 (book was lost, re-allow); then pushes JustCompleted, marks intro done, nStateFlag=0. (b) FinishedInPreviousGame -> if RewardAwaits, sets bRewardPending so Atma still hands over the book this game; nStateFlag=0, intro done. (c) Step0x04 -> nStateFlag=3,prev=2. (d) Step0x03 -> nStateFlag=3,prev=1. (e) Step0x02 -> nStateFlag=2,prev=1. Restores live engine state from saved bits when a player enters.
 // 1.14d mac: 00222a5d
-void __fastcall Q09_Callback13_PlayerStartedGame(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
@@ -528,7 +528,7 @@ void __fastcall Q09_Callback13_PlayerStartedGame(D2QuestDataStrc * pQuestData, D
       }
 
       /* SetQuestRecordState JustCompleted: refresh on join for an already-Completed
-                         quest */ QUEST_SetQuestRecordState(pQuestData->pGame, QUEST_RadamentsLair, QUESTSTATE_JustCompleted);
+                         quest */ SetQuestRecordState(pQuestData->pGame, QUEST_RadamentsLair, QUESTSTATE_JustCompleted);
       pQuestData->bIsNotIntroduction = '\0';
       pQuestData->nStateFlag = 0;
       return;
@@ -570,29 +570,29 @@ void __fastcall Q09_Callback13_PlayerStartedGame(D2QuestDataStrc * pQuestData, D
     pQuestData->nStateFlagPrev = 1;
 }
 
-// A2Q1 (Radament's Lair) quest record init. Zeroes the 0x3c state-fn table, marks quest active with nStateFlag=1 (introduction/not-started). Wires the callback dispatch table indexed by gossip/state event: [0]=Q09_Callback_00 (gossip-line picker), [2]=Q09_Callback_02 (Radament-near retrigger), [3]=Q09_Callback_03 (Atma intro reply), [8]=Q09_Callback_08 (Radament death), [0xa]=noop thunk, [0xb]=Q09_Callback_11 (Atma reward dialog), [0xd]=Q09_Callback_13 (join-game state sync). Sets nSequenceQuestId=QUEST_TheSummoner (next quest in seq), fpSequenceFilter=Q09_SequenceFilter, fpActiveFilter=Q09_ActiveFilter, nQuestIdReal=QUEST_RadamentsLair. Allocs the 0x14-byte D2QuestDataA2Q1Strc scratch (bRadamentKilled/bSpokeToAtma/nBookOfSkillDropCount/bRewardPending/pRadamentRoom) and zeroes it.
+// A2Q1 (Radament's Lair) quest record init. Zeroes the 0x3c state-fn table, marks quest active with nStateFlag=1 (introduction/not-started). Wires the callback dispatch table indexed by gossip/state event: [0]=Q09_Callback_00 (gossip-line picker), [2]=Q09_Callback_02 (Radament-near retrigger), [3]=Q09_Callback_03 (Atma intro reply), [8]=Q09_Callback_08 (Radament death), [0xa]=noop thunk, [0xb]=Q09_Callback_11 (Atma reward dialog), [0xd]=Q09_Callback_13 (join-game state sync). Sets nSequenceQuestId=QUEST_TheSummoner (next quest in seq), fpSequenceFilter=SequenceFilter, fpActiveFilter=ActiveFilter, nQuestIdReal=QUEST_RadamentsLair. Allocs the 0x14-byte D2QuestDataA2Q1Strc scratch (bRadamentKilled/bSpokeToAtma/nBookOfSkillDropCount/bRewardPending/pRadamentRoom) and zeroes it.
 // 1.14d mac: 0022226f
-void __fastcall Q09_InitData(D2QuestDataStrc * pQuestData) {
+void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     memset(&pQuestData->sStateFunctions, 0, sizeof(pQuestData->sStateFunctions));
     pQuestData->bIsActive = '\x01';
     pQuestData->nStateFlag = 1;
     ::SGAMEDATA* pGame = pQuestData->pGame;
-    pQuestData->sStateFunctions.fpQuestStateHandler[3] = Q09_Callback03_ChangedLevel;
-    pQuestData->sStateFunctions.fpQuestStateHandler[8] = Q09_Callback08_MonsterKilled;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0] = Q09_Callback00_NpcActivate;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xb] = Q09_Callback11_ScrollMessage;
-    pQuestData->sStateFunctions.fpQuestStateHandler[10] = Q09_Callback10_PlayerLeavesGame;
-    pQuestData->sStateFunctions.fpQuestStateHandler[2] = Q09_Callback02_NpcDeactivate;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xd] = Q09_Callback13_PlayerStartedGame;
+    pQuestData->sStateFunctions.fpQuestStateHandler[3] = ChangedLevelCallback;
+    pQuestData->sStateFunctions.fpQuestStateHandler[8] = MonsterKilledCallback;
+    pQuestData->sStateFunctions.fpQuestStateHandler[0] = NpcActivateCallback;
+    pQuestData->sStateFunctions.fpQuestStateHandler[0xb] = ScrollMessageCallback;
+    pQuestData->sStateFunctions.fpQuestStateHandler[10] = PlayerLeavesGameCallback;
+    pQuestData->sStateFunctions.fpQuestStateHandler[2] = NpcDeactivateCallback;
+    pQuestData->sStateFunctions.fpQuestStateHandler[0xd] = PlayerStartedGameCallback;
     pQuestData->nSequenceQuestId = QUEST_TheSummoner;
-    pQuestData->fpSequenceFilter = Q09_SequenceFilter;
+    pQuestData->fpSequenceFilter = SequenceFilter;
     pQuestData->pNpcMessages = A2Q1::aNpcGossipData;
     D2QuestDataA2Q1Strc* pQuestSpecificData = D2_NEW_POOL_AT(pGame->pMemoryPool, D2QuestDataA2Q1Strc, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q1.cpp", 0x29e);
     pQuestData->pQuestSpecificData.pA2Q1 = pQuestSpecificData;
     pQuestData->nQuestIdReal = QUEST_RadamentsLair;
     pQuestData->fpStatusFilter = 0;
     pQuestData->nInitNo = 4;
-    pQuestData->fpActiveFilter = Q09_ActiveFilter;
+    pQuestData->fpActiveFilter = ActiveFilter;
     memset(pQuestSpecificData, 0, sizeof(*pQuestSpecificData));
     pQuestSpecificData->pRadamentRoom = nullptr;
     pQuestSpecificData->bRadamentKilled = false;

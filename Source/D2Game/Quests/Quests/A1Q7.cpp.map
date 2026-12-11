@@ -4,7 +4,7 @@
   "file": "Source/D2Game/Quests/Quests/A1Q7.cpp",
   "functions": [
     {
-      "name": "Q07_Callback00_NpcActivate",
+      "name": "NpcActivateCallback",
       "address": "00596a90",
       "lines": [
         {
@@ -14,9 +14,9 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q7",
       "calledFunctions": [
-        "Q07_Callback00_NpcActivate",
+        "NpcActivateCallback",
         "GetQuestDataByQuestNoInternal",
-        "QUEST_GetQuestRecordState",
+        "GetQuestRecordState",
         "GetPlayerData",
         "GetQuestState",
         "UnitGetModuloFromSeed",
@@ -45,7 +45,7 @@
       ]
     },
     {
-      "name": "Q07_Callback08_MonsterKilled",
+      "name": "MonsterKilledCallback",
       "address": "00596ba0",
       "lines": [
         {
@@ -55,7 +55,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q7",
       "calledFunctions": [
-        "Q07_Callback08_MonsterKilled"
+        "MonsterKilledCallback"
       ],
       "usedTypes": [
         "D2QuestArgStrc",
@@ -74,7 +74,7 @@
       ]
     },
     {
-      "name": "Q07_StatusFilter",
+      "name": "StatusFilter",
       "address": "00596bb0",
       "lines": [
         {
@@ -84,7 +84,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q7",
       "calledFunctions": [
-        "Q07_StatusFilter"
+        "StatusFilter"
       ],
       "usedTypes": [
         "D2BitBufferStrc",
@@ -116,7 +116,7 @@
       ]
     },
     {
-      "name": "Q07_ActiveFilter",
+      "name": "ActiveFilter",
       "address": "00596bc0",
       "lines": [
         {
@@ -126,9 +126,9 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q7",
       "calledFunctions": [
-        "Q07_ActiveFilter",
+        "ActiveFilter",
         "GetQuestDataByQuestNoInternal",
-        "QUEST_GetQuestRecordState",
+        "GetQuestRecordState",
         "GetPlayerData",
         "GetQuestState"
       ],
@@ -165,7 +165,7 @@
       ]
     },
     {
-      "name": "Q07_InitData",
+      "name": "InitData",
       "address": "00596c40",
       "lines": [
         {
@@ -175,7 +175,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q7",
       "calledFunctions": [
-        "Q07_InitData",
+        "InitData",
         "memset"
       ],
       "usedTypes": [

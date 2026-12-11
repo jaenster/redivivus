@@ -215,7 +215,7 @@ void __fastcall Q03_AutoCompleteIfHighLevel(::SGAMEDATA * pGame, D2UnitStrc * pU
     D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_ToolsOfTheTrade, QUESTSTATE_RewardAwaits);
 }
 
-// A2Q3 - per-party-member cb (Q11_SetTaintedSunRewardOnPartyMember; invoked by Q11_PropagateRewardToParty).
+// A2Q3 - per-party-member cb (Q11_SetTaintedSunRewardOnPartyMember; invoked by PropagateRewardToParty).
 // For each in-game party member not already Completed/RewardAwaits, mark their record JustCompleted + RewardAwaits
 // so partymates near the destroyed altar also get the Tainted-Sun reward credit.
 // 1.14d mac: 0022436f

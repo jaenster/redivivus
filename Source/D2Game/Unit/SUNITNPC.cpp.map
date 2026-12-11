@@ -959,7 +959,7 @@
         "RollMercStats",
         "CheckIfPlayerCanAffordCost",
         "SpawnMonsterAtUnit",
-        "MERC_HireAndReplaceMerc",
+        "MercHireAndReplaceMerc",
         "GetMonsterAI",
         "CountMonstersByAi",
         "SUNIT_GetClient",
@@ -1089,7 +1089,7 @@
         "exit",
         "GetGameNpcbyClassId",
         "CreateUnit",
-        "MERC_HireAndReplaceMerc"
+        "MercHireAndReplaceMerc"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -2192,7 +2192,7 @@
         "SUNIT_GetClient",
         "NET_D2GS_SERVER_Send_0x50_QuestSpecial",
         "SpawnMonsterAtUnit",
-        "MERC_HireAndReplaceMerc",
+        "MercHireAndReplaceMerc",
         "ResetNpcHireListIfEmpty",
         "__security_check_cookie"
       ],
@@ -2550,7 +2550,7 @@
         "UseMenu",
         "FindUnitFromTable",
         "CountMonstersByAi",
-        "NpcState_MoveState1To2",
+        "NpcStateMoveState1To2",
         "SUNITNPC_HandleTradeAction",
         "GetMonsterAI",
         "SUNIT_GetClient",
@@ -2581,20 +2581,20 @@
         "FindBestSpotToSpawnItem",
         "DropItem",
         "DeactivateToolsOfTrade",
-        "RESPEC_GrantRespecReward",
+        "RespecGrantRespecReward",
         "ClearSkills",
         "ClearStats",
         "SetupUpdateEvent_AttachEventSound",
         "DeactivateRespecQuest",
         "LoadAreaOrSpawnPortal",
-        "QUEST_ProcessActTransition",
+        "ProcessActTransition",
         "FindWaypointIdByLevelId",
         "GetWaypointsForCurrentDifficulty",
         "EnableWaypoint",
         "CheckIfItemCanBeNamed",
         "ITEM_CloneFromSerializedData",
         "GetPlayerData",
-        "Q34_ClaimReward",
+        "ClaimReward",
         "__security_check_cookie",
         "CheckIfItemCanHaveSockets",
         "GetMaxSockCount",
@@ -2602,7 +2602,7 @@
         "GetItemSeed",
         "RandomRandomNumberSelector",
         "ITEM_RollSocketCount",
-        "Q31_ClaimReward"
+        "ClaimReward"
       ],
       "usedTypes": [
         "D2BitBufferStrc",

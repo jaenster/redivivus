@@ -164,7 +164,7 @@ BOOL __fastcall Skills_SrvDoFunc_150_Smite(::SGAMEDATA * pGame, D2UnitStrc * pUn
     memset(&DStack_8c, 0, sizeof(DStack_8c));
     if (!pUnit || UnitGetType(pUnit) != UNIT_PLAYER) {
       ::SGAMEDATA* pGame_00;
-      Monsters::MONSTER_RecalculateCombatStats(pUnit, eD2MonsterAnimMode_ns::Attack2);
+      Monsters::RecalculateCombatStats(pUnit, eD2MonsterAnimMode_ns::Attack2);
       DStack_8c.dwStunLen = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->calc[1], eSkill, nSkillLvl);
       DStack_8c.wResultFlags = UNIT::SUnitDmg::DAMAGE_CalculateHitCheck(nSkillLvlSaved, pUnit, pTarget, 0, 0);
       apply_damage:
@@ -646,9 +646,9 @@ BOOL __fastcall SKILPAL_SrvStFn31_Charge(::SGAMEDATA * pGame, D2UnitStrc * pUnit
         }
 
         D2ModeChangeStrc sModeChange;
-        Monster::MonsterMode::MONMODE_InitModeChange(pUnit, eAttackMode, &sModeChange);
+        Monster::MonsterMode::MonmodeInitModeChange(pUnit, eAttackMode, &sModeChange);
         sModeChange.pTargetUnit = pTarget;
-        return Monster::MonsterMode::MONSTERAI_ExecuteLifecycleTransition(pGame, &sModeChange, 1);
+        return Monster::MonsterMode::ExecuteLifecycleTransition(pGame, &sModeChange, 1);
       }
 
       if (!D2Common::DATATBLS::ItemStats::StatsGetState(pTarget, STATE_uninterruptable)) {
@@ -836,7 +836,7 @@ BOOL __fastcall Skills_SrvDoFunc_067_Charge(::SGAMEDATA * pGame, D2UnitStrc * pU
             break;
         }
 
-        Monsters::MONSTER_RecalculateCombatStats(pUnit, eMode);
+        Monsters::RecalculateCombatStats(pUnit, eMode);
       }
 
       sDamage.dwHitClass = 0x70;

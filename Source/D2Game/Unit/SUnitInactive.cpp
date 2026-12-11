@@ -455,7 +455,7 @@ static void __stdcall SUNITINACTIVE_RestoreMonsterStateFromInactive(::SGAMEDATA 
     const int nClassId = UnitGetClass(pUnit);
     D2MonStatsTxt* pMonStatsTxt = TXT_MonStats_GetLineInline(nClassId);
     if (Fog::BitBuffer::gadwBitMasks[1] & (uint32_t)pMonStatsTxt->aFlagBytes[1] || Fog::BitBuffer::gadwBitMasks[0] & (uint32_t)pMonStatsTxt->aFlagBytes[1] || Fog::BitBuffer::gadwBitMasks[2] & (uint32_t)pMonStatsTxt->aFlagBytes[1]) {
-      D2MonsterAiCmdStrc* pAiCmd = Ai::AiGeneral::AI_CreateCmdIfNotExists(pGame, pUnit, 10, 0);
+      D2MonsterAiCmdStrc* pAiCmd = Ai::AiGeneral::CreateCmdIfNotExists(pGame, pUnit, 10, 0);
       if (pAiCmd) {
         pAiCmd->nCmdArg[1] = pInactiveMonRec->nAiArgument;
         pAiCmd->nCmdArg[2] = pInactiveMonRec->nAiArgument2;
@@ -471,7 +471,7 @@ static void __stdcall SUNITINACTIVE_RestoreMonsterStateFromInactive(::SGAMEDATA 
 
     if (nClassId == 0x10b || nClassId == 0xf3 || (pInactiveMonRec->nTypeFlags & 0x800) && pInactiveMonRec->nBossNo == 6) {
       if (pInactiveMonRec->nAiArgument || pInactiveMonRec->nAiArgument2) {
-        D2MonsterAiCmdStrc* pAiCmd = Ai::AiGeneral::AI_CreateCmdIfNotExists(pGame, pUnit, 10, 0);
+        D2MonsterAiCmdStrc* pAiCmd = Ai::AiGeneral::CreateCmdIfNotExists(pGame, pUnit, 10, 0);
         if (pAiCmd) {
           pAiCmd->nCmdArg[1] = pInactiveMonRec->nAiArgument;
           pAiCmd->nCmdArg[2] = pInactiveMonRec->nAiArgument2;
@@ -546,7 +546,7 @@ static void SUNITINACTIVE_SaveMonsterStateToInactive(D2InactiveMonsterRecordStrc
     }
 
     if (Fog::BitBuffer::gadwBitMasks[1] & (uint32_t)pMonStatsTxt->aFlagBytes[1] || Fog::BitBuffer::gadwBitMasks[0] & (uint32_t)pMonStatsTxt->aFlagBytes[1] || Fog::BitBuffer::gadwBitMasks[2] & (uint32_t)pMonStatsTxt->aFlagBytes[1]) {
-      D2MonsterAiCmdStrc* pAiCmd = Ai::AiGeneral::AI_CreateCmdIfNotExists(pGame, pUnit, 10, 0);
+      D2MonsterAiCmdStrc* pAiCmd = Ai::AiGeneral::CreateCmdIfNotExists(pGame, pUnit, 10, 0);
       if (pAiCmd && pAiCmd->nCmdArg[1]) {
         pInactiveMonsterRecord->nAiArgument = pAiCmd->nCmdArg[1];
         pInactiveMonsterRecord->nAiArgument2 = pAiCmd->nCmdArg[2];
@@ -559,7 +559,7 @@ static void SUNITINACTIVE_SaveMonsterStateToInactive(D2InactiveMonsterRecordStrc
     }
 
     if (nClassId == 0x10b || nClassId == 0xf3 || (pInactiveMonsterRecord->nTypeFlags & 0x800) && pInactiveMonsterRecord->nBossNo == 6) {
-      D2MonsterAiCmdStrc* pAiCmd = Ai::AiGeneral::AI_CreateCmdIfNotExists(pGame, pUnit, 10, 0);
+      D2MonsterAiCmdStrc* pAiCmd = Ai::AiGeneral::CreateCmdIfNotExists(pGame, pUnit, 10, 0);
       if (pAiCmd) {
         pInactiveMonsterRecord->nAiArgument = pAiCmd->nCmdArg[1];
         pInactiveMonsterRecord->nAiArgument2 = pAiCmd->nCmdArg[2];
@@ -637,7 +637,7 @@ static void __stdcall SUNITINACTIVE_DeactivateMonster(::SGAMEDATA * pGame, D2Uni
 
     if (Monsters::CheckMonsterType(pUnit, 1)) {
       pInactiveRec->nTypeFlags |= 1;
-      Quests::QUESTS::QUEST_OnGoldenBirdCouncilKilled(pGame, pUnit);
+      Quests::QUESTS::OnGoldenBirdCouncilKilled(pGame, pUnit);
     }
 
     if (Monsters::CheckMonsterType(pUnit, 0x10)) {
@@ -707,7 +707,7 @@ static void __stdcall SUNITINACTIVE_DeactivateMonster(::SGAMEDATA * pGame, D2Uni
     pInactiveList->pInactiveMonsters = pInactiveRec;
 }
 
-// Server-side re-activation of stored ("inactive") monsters when a room is loaded/entered. Finds the inactive-unit list for the room's act and DRLG coordinates, then iterates each saved D2InactiveMonsterRecordStrc and respawns the monster: chooses spawn flags (flying/initial), picks the right spawn path (plain SpawnMonster with fallback to random/spiral free positions, SERVER_SpawnMonster for boss/superunique, or MONSTER_SpawnWithUniqueModifiers), then restores its alignment, minion list, experience/maxhp/hitpoints stats (decayed if offline > ~0x1d4c frames), AI function, saved state, unique mods, and unit flags. Handles Chaos Sanctuary seal-Diablo special case (corpse/skip), relocation of already-existing units, node-table registration, and monster-region update. Frees each record after processing. Pure side-effects on game world; no return.
+// Server-side re-activation of stored ("inactive") monsters when a room is loaded/entered. Finds the inactive-unit list for the room's act and DRLG coordinates, then iterates each saved D2InactiveMonsterRecordStrc and respawns the monster: chooses spawn flags (flying/initial), picks the right spawn path (plain SpawnMonster with fallback to random/spiral free positions, SpawnMonster for boss/superunique, or SpawnWithUniqueModifiers), then restores its alignment, minion list, experience/maxhp/hitpoints stats (decayed if offline > ~0x1d4c frames), AI function, saved state, unique mods, and unit flags. Handles Chaos Sanctuary seal-Diablo special case (corpse/skip), relocation of already-existing units, node-table registration, and monster-region update. Frees each record after processing. Pure side-effects on game world; no return.
 // @sourcefile .\UNIT\SUnitInactive.cpp
 static void __stdcall SUNITINACTIVE_RoomInitMonsters(::SGAMEDATA * pGame, D2RoomStrc * pRoom) {
     D2InactiveUnitListStrc* pList = SUNITINACTIVE_AllocInactiveListForRoom(pGame, 0, pRoom);
@@ -717,7 +717,7 @@ static void __stdcall SUNITINACTIVE_RoomInitMonsters(::SGAMEDATA * pGame, D2Room
 
     D2InactiveMonsterRecordStrc* pNext = pList->pInactiveMonsters;
     BOOL bSealsActivated = 0;
-    if (D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom) == LEVEL_ChaosSanctuary && Quests::QUESTS::A4Q2::Q27_GetAllSealsActivated(pGame)) {
+    if (D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom) == LEVEL_ChaosSanctuary && Quests::QUESTS::A4Q2::GetAllSealsActivated(pGame)) {
       bSealsActivated = 1;
     }
 
@@ -767,10 +767,10 @@ static void __stdcall SUNITINACTIVE_RoomInitMonsters(::SGAMEDATA * pGame, D2Room
 
         switch (nSpawnType) {
           case 2:
-            pMonster = Monsters::MONSTER_SpawnWithUniqueModifiers(pGame, pRoom, nX, nY, nClassId, pRecord->nUnitGUID, pRecord->nMonUMods);
+            pMonster = Monsters::SpawnWithUniqueModifiers(pGame, pRoom, nX, nY, nClassId, pRecord->nUnitGUID, pRecord->nMonUMods);
             break;
           case 1:
-            pMonster = Monsters::SERVER_SpawnMonster(pGame, pRoom, nX, nY, nClassId, pRecord->nUnitGUID, pRecord->nNameSeed, pRecord->nTypeFlags & 2, pRecord->nTypeFlags & 0x800, pRecord->nBossNo, (char*)pRecord->nMonUMods);
+            pMonster = Monsters::SpawnMonster(pGame, pRoom, nX, nY, nClassId, pRecord->nUnitGUID, pRecord->nNameSeed, pRecord->nTypeFlags & 2, pRecord->nTypeFlags & 0x800, pRecord->nBossNo, (char*)pRecord->nMonUMods);
             break;
           case 0:
             pMonster = D2Game::Monster::Create::SpawnMonsterAtRoomPosGuid(pGame, pRoom, nX, nY, nClassId, eMode, pRecord->nUnitGUID, -1, (int16_t)nSpawnFlags);
@@ -779,7 +779,7 @@ static void __stdcall SUNITINACTIVE_RoomInitMonsters(::SGAMEDATA * pGame, D2Room
               if (!pMonster) {
                 int nFreeX;
                 int nFreeY;
-                if (!Monsters::Spawn::SPAWN_FindRandomPositionForMonster(pGame, pRoom, nullptr, nClassId, &nFreeX, &nFreeY, 0)
+                if (!Monsters::Spawn::FindRandomPositionForMonster(pGame, pRoom, nullptr, nClassId, &nFreeX, &nFreeY, 0)
                     || (pMonster = D2Game::Monster::Create::SpawnMonsterAtRoomPosGuid(pGame, pRoom, nFreeX, nFreeY, nClassId, eMode, pRecord->nUnitGUID, -1, (int16_t)nSpawnFlags)) == nullptr) {
                   POINT sSpawnPos;
                   sSpawnPos.x = nX;
@@ -814,7 +814,7 @@ static void __stdcall SUNITINACTIVE_RoomInitMonsters(::SGAMEDATA * pGame, D2Room
             D2Common::Stats::StatsEx::SetUnitStat(pMonster, UNITSTAT_hitpoints, pRecord->nHitpoints, 0);
           }
 
-          D2Game::Monster::AI::AttachCorrectAiFunctionToMonster(pGame, pMonster, GetAiGeneralInline(pMonster), pRecord->nAiCmdType);
+          D2Game::Monster::AI::AttachCorrectAiFuncToMonster(pGame, pMonster, GetAiGeneralInline(pMonster), pRecord->nAiCmdType);
           SUNITINACTIVE_RestoreMonsterStateFromInactive(pGame, pRecord, pMonster);
           if (pRecord->nTypeFlags & 0x400) {
             if (nAlignment == 2) {

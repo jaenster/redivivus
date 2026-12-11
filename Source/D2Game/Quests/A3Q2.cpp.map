@@ -4,7 +4,7 @@
   "file": "Source/D2Game/Quests/A3Q2.cpp",
   "functions": [
     {
-      "name": "Q19_PlayerNotifyKhalimsWill",
+      "name": "PlayerNotifyKhalimsWill",
       "address": "005b7f90",
       "lines": [
         {
@@ -14,10 +14,10 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q2",
       "calledFunctions": [
-        "Q19_PlayerNotifyKhalimsWill",
+        "PlayerNotifyKhalimsWill",
         "GetPlayerData",
         "GetQuestState",
-        "QUEST_SendQuestUpdateToPlayer"
+        "SendQuestUpdateToPlayer"
       ],
       "usedTypes": [
         "D2BitBufferStrc",
@@ -42,7 +42,7 @@
       ]
     },
     {
-      "name": "Q19_Callback10_PlayerLeavesGame",
+      "name": "PlayerLeavesGameCallback",
       "address": "005b7fe0",
       "lines": [
         {
@@ -52,7 +52,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q2",
       "calledFunctions": [
-        "Q19_Callback10_PlayerLeavesGame"
+        "PlayerLeavesGameCallback"
       ],
       "usedTypes": [
         "D2QuestArgStrc",
@@ -71,7 +71,7 @@
       ]
     },
     {
-      "name": "Q19_Callback03_ChangedLevel",
+      "name": "ChangedLevelCallback",
       "address": "005b7ff0",
       "lines": [
         {
@@ -81,8 +81,8 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q2",
       "calledFunctions": [
-        "Q19_Callback03_ChangedLevel",
-        "QUEST_SetStateFlag"
+        "ChangedLevelCallback",
+        "SetStateFlag"
       ],
       "usedTypes": [
         "D2QuestArgStrc",
@@ -101,7 +101,7 @@
       ]
     },
     {
-      "name": "Q19_Callback02_NpcDeactivate",
+      "name": "NpcDeactivateCallback",
       "address": "005b8020",
       "lines": [
         {
@@ -111,8 +111,8 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q2",
       "calledFunctions": [
-        "QUEST_SetStateAndBroadcast",
-        "Q19_Callback02_NpcDeactivate"
+        "SetStateAndBroadcast",
+        "NpcDeactivateCallback"
       ],
       "usedTypes": [
         "D2QuestArgStrc",
@@ -131,7 +131,7 @@
       ]
     },
     {
-      "name": "Q19_Callback11_ScrollMessage",
+      "name": "ScrollMessageCallback",
       "address": "005b8060",
       "lines": [
         {
@@ -141,9 +141,9 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q2",
       "calledFunctions": [
-        "Q19_Callback11_ScrollMessage",
+        "ScrollMessageCallback",
         "GetPlayerData",
-        "QUEST_SetStateFlag",
+        "SetStateFlag",
         "SetQuestState"
       ],
       "usedTypes": [
@@ -167,7 +167,7 @@
       ]
     },
     {
-      "name": "Q19_SequenceFilter",
+      "name": "SequenceFilter",
       "address": "005b8150",
       "lines": [
         {
@@ -177,7 +177,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q2",
       "calledFunctions": [
-        "Q19_SequenceFilter",
+        "SequenceFilter",
         "GetQuestDataByQuestNoInternal",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -196,7 +196,7 @@
       ]
     },
     {
-      "name": "Q19_SendQuestStatePacket",
+      "name": "SendQuestStatePacket",
       "address": "005b81c0",
       "lines": [
         {
@@ -206,7 +206,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q2",
       "calledFunctions": [
-        "Q19_SendQuestStatePacket",
+        "SendQuestStatePacket",
         "SUNIT_GetClient",
         "NET_D2GS_SERVER_Send_0x5D_QuestState"
       ],
@@ -234,7 +234,7 @@
       ]
     },
     {
-      "name": "Q19_Callback04_ItemPickedUp",
+      "name": "ItemPickedUpCallback",
       "address": "005b8210",
       "lines": [
         {
@@ -244,12 +244,12 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q2",
       "calledFunctions": [
-        "Q19_Callback04_ItemPickedUp",
+        "ItemPickedUpCallback",
         "GetPlayerData",
         "GetQuestState",
         "GetItemsTxtCode",
         "HasQuestItem",
-        "Q19_SendQuestStatePacket"
+        "SendQuestStatePacket"
       ],
       "usedTypes": [
         "D2BitBufferStrc",
@@ -274,7 +274,7 @@
       ]
     },
     {
-      "name": "Q19_Callback13_PlayerStartedGame",
+      "name": "PlayerStartedGameCallback",
       "address": "005b8470",
       "lines": [
         {
@@ -284,7 +284,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q2",
       "calledFunctions": [
-        "Q19_Callback13_PlayerStartedGame",
+        "PlayerStartedGameCallback",
         "GetPlayerData",
         "GetQuestState"
       ],
@@ -309,7 +309,7 @@
       ]
     },
     {
-      "name": "OBJOP_UseStairDirect",
+      "name": "ObjOpUseStairDirect",
       "address": "005b84e0",
       "lines": [
         {
@@ -319,7 +319,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q2",
       "calledFunctions": [
-        "OBJOP_UseStairDirect",
+        "ObjOpUseStairDirect",
         "TakeStairs"
       ],
       "usedTypes": [
@@ -335,7 +335,7 @@
       ]
     },
     {
-      "name": "Q19_IsKhalimsWillNotComplete",
+      "name": "IsKhalimsWillNotComplete",
       "address": "005b8500",
       "lines": [
         {
@@ -345,7 +345,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q2",
       "calledFunctions": [
-        "Q19_IsKhalimsWillNotComplete",
+        "IsKhalimsWillNotComplete",
         "GetQuestDataByQuestNoInternal"
       ],
       "usedTypes": [
@@ -361,7 +361,7 @@
       ]
     },
     {
-      "name": "OBJOP_A3Q2_PullSewerLever",
+      "name": "ObjOpPullSewerLever",
       "address": "005b8530",
       "lines": [
         {
@@ -372,7 +372,7 @@
       "namespace": "D2Game::Quests::QUESTS::A3Q2",
       "calledFunctions": [
         "NotifyPlayersAboutEvent",
-        "OBJOP_A3Q2_PullSewerLever",
+        "ObjOpPullSewerLever",
         "GetQuestDataByQuestNoInternal",
         "FindUnitFromTable",
         "ChangeAnimMode",
@@ -396,7 +396,7 @@
       ]
     },
     {
-      "name": "Q19_UpdateSewerStairsObject",
+      "name": "UpdateSewerStairsObject",
       "address": "005b85e0",
       "lines": [
         {
@@ -406,7 +406,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q2",
       "calledFunctions": [
-        "Q19_UpdateSewerStairsObject",
+        "UpdateSewerStairsObject",
         "FindUnitFromTable",
         "ChangeAnimMode",
         "ObjectsGetLine",
@@ -431,7 +431,7 @@
       ]
     },
     {
-      "name": "Objects_InitFn41_SewerStairs",
+      "name": "InitFuncSewerStairs",
       "address": "005b8660",
       "lines": [
         {
@@ -441,7 +441,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q2",
       "calledFunctions": [
-        "Objects_InitFn41_SewerStairs",
+        "InitFuncSewerStairs",
         "GetQuestDataByQuestNoInternal",
         "ChangeAnimMode"
       ],
@@ -458,7 +458,7 @@
       ]
     },
     {
-      "name": "Objects_InitFn42_SewerLever",
+      "name": "InitFuncSewerLever",
       "address": "005b86b0",
       "lines": [
         {
@@ -468,7 +468,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q2",
       "calledFunctions": [
-        "Objects_InitFn42_SewerLever",
+        "InitFuncSewerLever",
         "GetQuestDataByQuestNoInternal",
         "ChangeAnimMode"
       ],
@@ -485,7 +485,7 @@
       ]
     },
     {
-      "name": "Q19_OnPlayerCubeKhalimsWill",
+      "name": "OnPlayerCubeKhalimsWill",
       "address": "005b86e0",
       "lines": [
         {
@@ -495,7 +495,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q2",
       "calledFunctions": [
-        "Q19_OnPlayerCubeKhalimsWill",
+        "OnPlayerCubeKhalimsWill",
         "GetPlayerData",
         "GetQuestState",
         "GetQuestDataByQuestNoInternal"
@@ -517,7 +517,7 @@
       ]
     },
     {
-      "name": "Unreferenced_005b8750",
+      "name": "LacksKhalimsWill",
       "address": "005b8750",
       "lines": [
         {
@@ -527,7 +527,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q2",
       "calledFunctions": [
-        "Unreferenced_005b8750",
+        "LacksKhalimsWill",
         "HasQuestItem"
       ],
       "usedTypes": [
@@ -547,7 +547,7 @@
       ]
     },
     {
-      "name": "Q19_CheckPlayerHasKhalimsEye",
+      "name": "CheckPlayerHasKhalimsEye",
       "address": "005b8770",
       "lines": [
         {
@@ -557,7 +557,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q2",
       "calledFunctions": [
-        "Q19_CheckPlayerHasKhalimsEye",
+        "CheckPlayerHasKhalimsEye",
         "HasQuestItem",
         "GetQuestDataByQuestNoInternal"
       ],
@@ -583,7 +583,7 @@
       ]
     },
     {
-      "name": "Q19_CheckPlayerHasKhalimsBrain",
+      "name": "CheckPlayerHasKhalimsBrain",
       "address": "005b87c0",
       "lines": [
         {
@@ -593,7 +593,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q2",
       "calledFunctions": [
-        "Q19_CheckPlayerHasKhalimsBrain",
+        "CheckPlayerHasKhalimsBrain",
         "HasQuestItem",
         "GetQuestDataByQuestNoInternal"
       ],
@@ -619,7 +619,7 @@
       ]
     },
     {
-      "name": "Q19_CheckPlayerHasKhalimsHeart",
+      "name": "CheckPlayerHasKhalimsHeart",
       "address": "005b8810",
       "lines": [
         {
@@ -629,7 +629,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q2",
       "calledFunctions": [
-        "Q19_CheckPlayerHasKhalimsHeart",
+        "CheckPlayerHasKhalimsHeart",
         "HasQuestItem",
         "GetQuestDataByQuestNoInternal"
       ],
@@ -655,7 +655,7 @@
       ]
     },
     {
-      "name": "OBJOP_A3Q2_KhalimsRelicPortalDrop1",
+      "name": "ObjOpKhalimsRelicPortalDrop1",
       "address": "005b8860",
       "lines": [
         {
@@ -665,8 +665,8 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q2",
       "calledFunctions": [
-        "OBJOP_A3Q2_KhalimsRelicPortalDrop1",
-        "QUESTS_OpenQuestChest",
+        "ObjOpKhalimsRelicPortalDrop1",
+        "OpenQuestChest",
         "GetQuestControlSeed",
         "SpawnDrop",
         "GetQuestDataByQuestNoInternal",
@@ -689,7 +689,7 @@
       ]
     },
     {
-      "name": "OBJOP_A3Q2_KhalimsRelicPortalDrop2",
+      "name": "ObjOpKhalimsRelicPortalDrop2",
       "address": "005b8940",
       "lines": [
         {
@@ -699,8 +699,8 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q2",
       "calledFunctions": [
-        "OBJOP_A3Q2_KhalimsRelicPortalDrop2",
-        "QUESTS_OpenQuestChest",
+        "ObjOpKhalimsRelicPortalDrop2",
+        "OpenQuestChest",
         "GetQuestControlSeed",
         "SpawnDrop",
         "GetQuestDataByQuestNoInternal",
@@ -723,7 +723,7 @@
       ]
     },
     {
-      "name": "OBJOP_A3Q2_KhalimsRelicPortalDrop3",
+      "name": "ObjOpKhalimsRelicPortalDrop3",
       "address": "005b8a20",
       "lines": [
         {
@@ -733,8 +733,8 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q2",
       "calledFunctions": [
-        "OBJOP_A3Q2_KhalimsRelicPortalDrop3",
-        "QUESTS_OpenQuestChest",
+        "ObjOpKhalimsRelicPortalDrop3",
+        "OpenQuestChest",
         "GetQuestControlSeed",
         "SpawnDrop",
         "GetQuestDataByQuestNoInternal",
@@ -757,7 +757,7 @@
       ]
     },
     {
-      "name": "Q19_UpdateOrbCount",
+      "name": "UpdateOrbCount",
       "address": "005b8b00",
       "lines": [
         {
@@ -767,7 +767,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q2",
       "calledFunctions": [
-        "Q19_UpdateOrbCount",
+        "UpdateOrbCount",
         "GetQuestDataByQuestNoInternal"
       ],
       "usedTypes": [
@@ -789,7 +789,7 @@
       ]
     },
     {
-      "name": "Q19_ActiveFilter",
+      "name": "ActiveFilter",
       "address": "005bd500",
       "lines": [
         {
@@ -799,10 +799,10 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q2",
       "calledFunctions": [
-        "Q19_ActiveFilter",
+        "ActiveFilter",
         "GetQuestState",
         "HasQuestItem",
-        "Q23_IsBlackenedTempleNotDone"
+        "IsBlackenedTempleNotDone"
       ],
       "usedTypes": [
         "D2BitBufferStrc",
@@ -835,7 +835,7 @@
       ]
     },
     {
-      "name": "Q19_Callback00_NpcActivate",
+      "name": "NpcActivateCallback",
       "address": "005bd630",
       "lines": [
         {
@@ -845,7 +845,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q2",
       "calledFunctions": [
-        "Q19_Callback00_NpcActivate",
+        "NpcActivateCallback",
         "GetPlayerData",
         "GetQuestState",
         "HasQuestItem",
@@ -874,7 +874,7 @@
       ]
     },
     {
-      "name": "Q19_StatusFilter",
+      "name": "StatusFilter",
       "address": "005bd850",
       "lines": [
         {
@@ -884,7 +884,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q2",
       "calledFunctions": [
-        "Q19_StatusFilter",
+        "StatusFilter",
         "GetQuestState",
         "HasQuestItem",
         "GetQuestDataByQuestNoInternal"
@@ -919,7 +919,7 @@
       ]
     },
     {
-      "name": "Q19_InitData",
+      "name": "InitData",
       "address": "005bda30",
       "lines": [
         {
@@ -929,10 +929,10 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q2",
       "calledFunctions": [
-        "Q19_InitData",
+        "InitData",
         "memset",
         "AllocServerMemory",
-        "QUESTGUID_SetPlayerCountToZero"
+        "SetPlayerCountToZero"
       ],
       "usedTypes": [
         "D2QuestDataA3Q2Strc",
@@ -948,7 +948,7 @@
       ]
     },
     {
-      "name": "Q19_Callback10_PlayerLeavesGame_Unref_005bdb10",
+      "name": "PlayerLeavesGameCallback2",
       "address": "005bdb10",
       "lines": [
         {
@@ -958,7 +958,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q2",
       "calledFunctions": [
-        "Q19_Callback10_PlayerLeavesGame_Unref_005bdb10"
+        "PlayerLeavesGameCallback2"
       ],
       "usedTypes": [
         "D2QuestArgStrc",

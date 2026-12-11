@@ -4,7 +4,7 @@
   "file": "Source/D2Game/Quests/Quests/A4Q2Seals.cpp",
   "functions": [
     {
-      "name": "CreateSealGlow",
+      "name": "sCreateSealGlow",
       "address": "005b6ad0",
       "lines": [
         {
@@ -14,13 +14,13 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "CreateSealGlow",
+        "sCreateSealGlow",
         "UnitGetRoom",
         "DungeonFindRoomGame",
         "FindSpawnableLocation",
         "CreateUnit",
         "ToggleHasPortalFlagRoom",
-        "OBJOP_A4Q2_DiabloSealActivateKillChaos"
+        "ObjOpDiabloSealActivateKillChaos"
       ],
       "usedTypes": [
         "D2ObjectOperateFnArg",
@@ -46,7 +46,7 @@
       ]
     },
     {
-      "name": "OBJOP_A4Q2_DiabloSealCreateGlow1",
+      "name": "ObjOpA4Q2DiabloSealCreateGlow1",
       "address": "005b6b70",
       "lines": [
         {
@@ -56,10 +56,10 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "OBJOP_A4Q2_DiabloSealCreateGlow1",
+        "ObjOpA4Q2DiabloSealCreateGlow1",
         "GetQuestDataByQuestNoInternal",
         "GetCoords",
-        "CreateSealGlow"
+        "sCreateSealGlow"
       ],
       "usedTypes": [
         "D2ObjectOperateFnArg",
@@ -77,7 +77,7 @@
       ]
     },
     {
-      "name": "OBJOP_A4Q2_DiabloSealCreateGlow2",
+      "name": "ObjOpA4Q2DiabloSealCreateGlow2",
       "address": "005b6bc0",
       "lines": [
         {
@@ -87,10 +87,10 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "OBJOP_A4Q2_DiabloSealCreateGlow2",
+        "ObjOpA4Q2DiabloSealCreateGlow2",
         "GetQuestDataByQuestNoInternal",
         "GetCoords",
-        "CreateSealGlow"
+        "sCreateSealGlow"
       ],
       "usedTypes": [
         "D2ObjectOperateFnArg",
@@ -108,7 +108,7 @@
       ]
     },
     {
-      "name": "OBJOP_A4Q2_DiabloSealCreateGlow3",
+      "name": "ObjOpA4Q2DiabloSealCreateGlow3",
       "address": "005b6c10",
       "lines": [
         {
@@ -118,10 +118,10 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "OBJOP_A4Q2_DiabloSealCreateGlow3",
+        "ObjOpA4Q2DiabloSealCreateGlow3",
         "GetQuestDataByQuestNoInternal",
         "GetCoords",
-        "CreateSealGlow"
+        "sCreateSealGlow"
       ],
       "usedTypes": [
         "D2ObjectOperateFnArg",

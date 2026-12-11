@@ -4,7 +4,7 @@
   "file": "Source/D2Game/Monster/Ai/Baal.cpp",
   "functions": [
     {
-      "name": "RiskAssignmentBaal",
+      "name": "sRiskAssignmentBaal",
       "address": "005fbb00",
       "lines": [
         {
@@ -14,9 +14,9 @@
       ],
       "namespace": "D2Game::Monster::AI::Baal",
       "calledFunctions": [
-        "RiskAssignmentBaal",
+        "sRiskAssignmentBaal",
         "IsInMeleeRange",
-        "AI_GetWeightedDistanceToPoint",
+        "GetWeightedDistanceToPoint",
         "StatsGetCurrentStat",
         "StatsGetState",
         "GetCurrentLifePercentage",
@@ -51,7 +51,7 @@
       ]
     },
     {
-      "name": "SelectTargetBaal",
+      "name": "sSelectTargetBaal",
       "address": "005fbdd0",
       "lines": [
         {
@@ -61,13 +61,13 @@
       ],
       "namespace": "D2Game::Monster::AI::Baal",
       "calledFunctions": [
-        "SelectTargetBaal",
+        "sSelectTargetBaal",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "GetXPos",
         "GetYPos",
-        "RiskAssignmentBaal",
+        "sRiskAssignmentBaal",
         "GetCollisionDistanceFromXY",
         "IsInMeleeRange",
         "SetTarget",
@@ -115,7 +115,7 @@
       ]
     },
     {
-      "name": "AI_BAAL_IsUnitInRange",
+      "name": "IsUnitInRange",
       "address": "005fc000",
       "lines": [
         {
@@ -125,7 +125,7 @@
       ],
       "namespace": "D2Game::Monster::AI::Baal",
       "calledFunctions": [
-        "AI_BAAL_IsUnitInRange",
+        "IsUnitInRange",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
         "GetCollisionDistanceFromXY",
@@ -151,7 +151,7 @@
       ]
     },
     {
-      "name": "AI_BAAL_IsSkillPowerful",
+      "name": "sIsSkillPowerful",
       "address": "005fc070",
       "lines": [
         {
@@ -161,7 +161,7 @@
       ],
       "namespace": "D2Game::Monster::AI::Baal",
       "calledFunctions": [
-        "AI_BAAL_IsSkillPowerful",
+        "sIsSkillPowerful",
         "GetSkillId",
         "GetSkillLevel"
       ],
@@ -183,7 +183,7 @@
       ]
     },
     {
-      "name": "AI_BAAL_HasPowerfulSkill",
+      "name": "sHasPowerfulSkill",
       "address": "005fc0c0",
       "lines": [
         {
@@ -193,12 +193,12 @@
       ],
       "namespace": "D2Game::Monster::AI::Baal",
       "calledFunctions": [
-        "AI_BAAL_HasPowerfulSkill",
+        "sHasPowerfulSkill",
         "GetRightSkill",
         "GetSkillId",
         "GetSkillLevel",
         "GetLeftSkill",
-        "AI_BAAL_IsSkillPowerful"
+        "sIsSkillPowerful"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -214,7 +214,7 @@
       ]
     },
     {
-      "name": "AI_BAAL_SelectWeightedAction",
+      "name": "sSelectWeightedAction",
       "address": "005fc130",
       "lines": [
         {
@@ -224,7 +224,7 @@
       ],
       "namespace": "D2Game::Monster::AI::Baal",
       "calledFunctions": [
-        "AI_BAAL_SelectWeightedAction"
+        "sSelectWeightedAction"
       ],
       "usedTypes": [
         "D2SeedStrc",
@@ -250,7 +250,7 @@
       ]
     },
     {
-      "name": "AI_BAAL_CloneChooseAction",
+      "name": "sCloneChooseAction",
       "address": "005fc1c0",
       "lines": [
         {
@@ -260,7 +260,7 @@
       ],
       "namespace": "D2Game::Monster::AI::Baal",
       "calledFunctions": [
-        "AI_BAAL_CloneChooseAction",
+        "sCloneChooseAction",
         "GetCurrentLifePercentage",
         "StatsGetState"
       ],
@@ -293,7 +293,7 @@
       ]
     },
     {
-      "name": "AI_BAAL_ThroneRoomChooseAction",
+      "name": "sThroneRoomChooseAction",
       "address": "005fc300",
       "lines": [
         {
@@ -303,9 +303,9 @@
       ],
       "namespace": "D2Game::Monster::AI::Baal",
       "calledFunctions": [
-        "AI_BAAL_ThroneRoomChooseAction",
+        "sThroneRoomChooseAction",
         "GetCurrentLifePercentage",
-        "AI_BAAL_HasPowerfulSkill"
+        "sHasPowerfulSkill"
       ],
       "usedTypes": [
         "D2SeedStrc",
@@ -344,7 +344,7 @@
       ]
     },
     {
-      "name": "AI_Baal_SelectActionWeighted",
+      "name": "sBaalSelectActionWeighted",
       "address": "005fc450",
       "lines": [
         {
@@ -354,12 +354,12 @@
       ],
       "namespace": "D2Game::Monster::AI::Baal",
       "calledFunctions": [
-        "AI_Baal_SelectActionWeighted",
+        "sBaalSelectActionWeighted",
         "GetDistance",
         "GetCurrentLifePercentage",
         "UnitGetRoom",
-        "MONSTER_InitLevelDifficultyScaling",
-        "AI_BAAL_HasPowerfulSkill"
+        "InitLevelDifficultyScaling",
+        "sHasPowerfulSkill"
       ],
       "usedTypes": [
         "D2AiGeneralStrc",
@@ -413,7 +413,7 @@
       ]
     },
     {
-      "name": "AI_BaalEvaluateCombatAction",
+      "name": "sBaalEvaluateCombatAction",
       "address": "005fc630",
       "lines": [
         {
@@ -423,9 +423,9 @@
       ],
       "namespace": "D2Game::Monster::AI::Baal",
       "calledFunctions": [
-        "AI_BAAL_CloneChooseAction",
-        "AI_Baal_SelectActionWeighted",
-        "AI_BaalEvaluateCombatAction",
+        "sCloneChooseAction",
+        "sBaalSelectActionWeighted",
+        "sBaalEvaluateCombatAction",
         "GetYPos",
         "GetXPos",
         "UnitGetRoom",
@@ -435,10 +435,10 @@
         "FindUnitFromTable",
         "DrlgRoomGetLevelIdFromRoom",
         "GetDistanceToXY",
-        "AI_GetWeightedDistanceToPoint",
+        "GetWeightedDistanceToPoint",
         "IsInMeleeRange",
         "CollisionWithWall",
-        "AI_BAAL_ThroneRoomChooseAction"
+        "sThroneRoomChooseAction"
       ],
       "usedTypes": [
         "D2AiGeneralStrc",
@@ -486,7 +486,7 @@
       ]
     },
     {
-      "name": "AI_BAAL_CountLivingMinions",
+      "name": "CountLivingMinions",
       "address": "005fc830",
       "lines": [
         {
@@ -496,7 +496,7 @@
       ],
       "namespace": "D2Game::Monster::AI::Baal",
       "calledFunctions": [
-        "AI_BAAL_CountLivingMinions"
+        "CountLivingMinions"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -519,7 +519,7 @@
       ]
     },
     {
-      "name": "AI_Baal_SpawnClone",
+      "name": "sBaalSpawnClone",
       "address": "005fc860",
       "lines": [
         {
@@ -529,7 +529,7 @@
       ],
       "namespace": "D2Game::Monster::AI::Baal",
       "calledFunctions": [
-        "AI_Baal_SpawnClone",
+        "sBaalSpawnClone",
         "CallForEachMinion",
         "GetOwnerUnit",
         "CheckForModeZeroDeath",
@@ -580,7 +580,7 @@
       ]
     },
     {
-      "name": "AI_Baal_ExecuteAction",
+      "name": "BaalExecuteAction",
       "address": "005fcb60",
       "lines": [
         {
@@ -590,21 +590,21 @@
       ],
       "namespace": "D2Game::Monster::AI::Baal",
       "calledFunctions": [
-        "AI_Baal_ExecuteAction",
+        "BaalExecuteAction",
         "PlanNextAiMove",
-        "MONSTERAI_CommandWalkToDistance",
+        "CommandWalkToDistance",
         "SetCombatStateAndApproachTarget",
         "WalkRandomOffset",
         "WalkToCoords",
-        "SERVER_UNIT_CastSkill",
-        "AI_ChangeModeAndTargetUnit",
+        "UnitCastSkill",
+        "ChangeModeAndTargetUnit",
         "AddSkill",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
         "GetCollisionDistance",
         "UnitGetRoom",
-        "SPAWN_FindRandomPositionForMonster",
-        "AI_Baal_SpawnClone",
+        "FindRandomPositionForMonster",
+        "sBaalSpawnClone",
         "GetMaxLifeFromUnit",
         "GetMaxManaFromUnit"
       ],
@@ -647,7 +647,7 @@
       ]
     },
     {
-      "name": "BaalCrabAi_ResetInfernoAndReattach",
+      "name": "ResetInfernoAndReattach",
       "address": "005fcf30",
       "lines": [
         {
@@ -657,11 +657,11 @@
       ],
       "namespace": "D2Game::Monster::AI::Baal",
       "calledFunctions": [
-        "BaalCrabAi_ResetInfernoAndReattach",
+        "ResetInfernoAndReattach",
         "FindMonsterAiCmd",
         "StatsGetState",
         "SetState",
-        "AttachCorrectAiFunctionToMonster",
+        "AttachCorrectAiFuncToMonster",
         "CreateAiCmdAndFill",
         "PlanNextAiMove"
       ],
@@ -690,7 +690,7 @@
       ]
     },
     {
-      "name": "AI_Fn1_BaalCrab",
+      "name": "ThinkBaalCrab",
       "address": "005fcfe0",
       "lines": [
         {
@@ -700,14 +700,14 @@
       ],
       "namespace": "D2Game::Monster::AI::Baal",
       "calledFunctions": [
-        "AI_Fn1_BaalCrab",
-        "SelectTargetBaal",
+        "ThinkBaalCrab",
+        "sSelectTargetBaal",
         "FindMonsterAiCmd",
         "GetXPos",
         "GetYPos",
         "CreateAiCmdAndFill",
-        "AI_BaalEvaluateCombatAction",
-        "AI_Baal_ExecuteAction",
+        "sBaalEvaluateCombatAction",
+        "BaalExecuteAction",
         "RestartAiThink"
       ],
       "usedTypes": [
@@ -737,7 +737,7 @@
       ]
     },
     {
-      "name": "AI_Baal_SpawnTentacle",
+      "name": "BaalSpawnTentacle",
       "address": "005fd0f0",
       "lines": [
         {
@@ -747,7 +747,7 @@
       ],
       "namespace": "D2Game::Monster::AI::Baal",
       "calledFunctions": [
-        "AI_Baal_SpawnTentacle",
+        "BaalSpawnTentacle",
         "GetXPos",
         "GetYPos",
         "UnitGetRoom",
@@ -779,7 +779,7 @@
       ]
     },
     {
-      "name": "AI_Fn1_UberBaal",
+      "name": "ThinkUberBaal",
       "address": "005fd200",
       "lines": [
         {
@@ -789,7 +789,7 @@
       ],
       "namespace": "D2Game::Monster::AI::Baal",
       "calledFunctions": [
-        "AI_Fn1_UberBaal"
+        "ThinkUberBaal"
       ],
       "usedTypes": [
         "D2AiParamStrc",
@@ -813,7 +813,7 @@
       ]
     },
     {
-      "name": "AI_Fn1_BaalCrabClone",
+      "name": "ThinkBaalCrabClone",
       "address": "005fd210",
       "lines": [
         {
@@ -823,16 +823,16 @@
       ],
       "namespace": "D2Game::Monster::AI::Baal",
       "calledFunctions": [
-        "AI_Fn1_BaalCrabClone",
+        "ThinkBaalCrabClone",
         "GetOwnerUnit",
         "CheckForModeZeroDeath",
-        "SelectTargetBaal",
+        "sSelectTargetBaal",
         "FindMonsterAiCmd",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
         "CreateAiCmdAndFill",
-        "AI_BaalEvaluateCombatAction",
-        "AI_Baal_ExecuteAction",
+        "sBaalEvaluateCombatAction",
+        "BaalExecuteAction",
         "RestartAiThink",
         "PlanNextAiMove",
         "SERVER_KillMonster"

@@ -4,7 +4,7 @@
   "file": "Source/D2Game/Quests/A2Q1.cpp",
   "functions": [
     {
-      "name": "Q09_NotifyRadamentComplete",
+      "name": "NotifyRadamentComplete",
       "address": "005988b0",
       "lines": [
         {
@@ -14,10 +14,10 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q1",
       "calledFunctions": [
-        "Q09_NotifyRadamentComplete",
+        "NotifyRadamentComplete",
         "GetPlayerData",
         "GetQuestState",
-        "QUEST_SendQuestUpdateToPlayer"
+        "SendQuestUpdateToPlayer"
       ],
       "usedTypes": [
         "D2BitBufferStrc",
@@ -42,7 +42,7 @@
       ]
     },
     {
-      "name": "Q09_ActiveFilter",
+      "name": "ActiveFilter",
       "address": "00598910",
       "lines": [
         {
@@ -52,7 +52,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q1",
       "calledFunctions": [
-        "Q09_ActiveFilter",
+        "ActiveFilter",
         "GetQuestState"
       ],
       "usedTypes": [
@@ -86,7 +86,7 @@
       ]
     },
     {
-      "name": "Q09_Callback10_PlayerLeavesGame",
+      "name": "PlayerLeavesGameCallback",
       "address": "00598980",
       "lines": [],
       "namespace": "D2Game::Quests::QUESTS::A2Q1",
@@ -109,7 +109,7 @@
       ]
     },
     {
-      "name": "Q09_Callback02_NpcDeactivate",
+      "name": "NpcDeactivateCallback",
       "address": "00598990",
       "lines": [
         {
@@ -119,8 +119,8 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q1",
       "calledFunctions": [
-        "QUEST_SetStateAndBroadcast",
-        "Q09_Callback02_NpcDeactivate"
+        "SetStateAndBroadcast",
+        "NpcDeactivateCallback"
       ],
       "usedTypes": [
         "D2QuestArgStrc",
@@ -140,7 +140,7 @@
       ]
     },
     {
-      "name": "Q09_UpdateQuestRecord",
+      "name": "UpdateQuestRecord",
       "address": "005989e0",
       "lines": [
         {
@@ -150,7 +150,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q1",
       "calledFunctions": [
-        "Q09_UpdateQuestRecord",
+        "UpdateQuestRecord",
         "GetPlayerData",
         "GetQuestState",
         "GetQuestDataByQuestNoInternal",
@@ -177,7 +177,7 @@
       ]
     },
     {
-      "name": "Q09_Callback11_ScrollMessage",
+      "name": "ScrollMessageCallback",
       "address": "00598a70",
       "lines": [
         {
@@ -187,21 +187,21 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q1",
       "calledFunctions": [
-        "Q09_Callback11_ScrollMessage",
+        "ScrollMessageCallback",
         "GetPlayerData",
-        "QUEST_SetStateFlag",
+        "SetStateFlag",
         "IteratePlayerOrMonsterUnits",
         "GetQuestState",
         "GetQuestDataByQuestNoInternal",
-        "QUEST_SetStateAndBroadcast",
+        "SetStateAndBroadcast",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "QUEST_SetQuestRecordState",
+        "SetQuestRecordState",
         "SetQuestState",
         "UnsetQuestState",
-        "QUESTGUID_AddPlayerToList",
-        "QUEST_SendNpcGossipPacket"
+        "AddPlayerToList",
+        "SendNpcGossipPacket"
       ],
       "usedTypes": [
         "D2BitBufferStrc",
@@ -226,7 +226,7 @@
       ]
     },
     {
-      "name": "Q09_Callback00_NpcActivate",
+      "name": "NpcActivateCallback",
       "address": "00598c40",
       "lines": [
         {
@@ -236,11 +236,11 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q1",
       "calledFunctions": [
-        "Q09_Callback00_NpcActivate",
+        "NpcActivateCallback",
         "GetPlayerData",
         "GetQuestState",
         "AddGossipMessageOnMonster",
-        "QUEST_HasPlayerParticipated"
+        "HasPlayerParticipated"
       ],
       "usedTypes": [
         "D2BitBufferStrc",
@@ -265,7 +265,7 @@
       ]
     },
     {
-      "name": "Q09_SetRadamentRewardOnPartyMember",
+      "name": "SetRadamentRewardOnPartyMember",
       "address": "00598d40",
       "lines": [
         {
@@ -275,14 +275,14 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q1",
       "calledFunctions": [
-        "Q09_SetRadamentRewardOnPartyMember",
+        "SetRadamentRewardOnPartyMember",
         "GetPlayerData",
         "GetQuestState",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
         "SetQuestState",
-        "QUEST_SendQuestInfoToUnit"
+        "SendQuestInfoToUnit"
       ],
       "usedTypes": [
         "D2BitBufferStrc",
@@ -310,7 +310,7 @@
       ]
     },
     {
-      "name": "Q09_SetCannotComplete",
+      "name": "SetCannotComplete",
       "address": "00598dc0",
       "lines": [
         {
@@ -320,11 +320,11 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q1",
       "calledFunctions": [
-        "Q09_SetCannotComplete",
+        "SetCannotComplete",
         "GetPlayerData",
         "GetQuestState",
         "SetQuestState",
-        "QUEST_SendQuestStatePacket"
+        "SendQuestStatePacket"
       ],
       "usedTypes": [
         "D2BitBufferStrc",
@@ -349,7 +349,7 @@
       ]
     },
     {
-      "name": "Q09_CheckRadamentKillAndReward",
+      "name": "CheckRadamentKillAndReward",
       "address": "00598e20",
       "lines": [
         {
@@ -359,7 +359,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q1",
       "calledFunctions": [
-        "Q09_CheckRadamentKillAndReward",
+        "CheckRadamentKillAndReward",
         "UnitGetRoom",
         "GetQuestDataByQuestNoInternal",
         "GetInstructionPointer",
@@ -369,7 +369,7 @@
         "GetPlayerData",
         "GetQuestState",
         "SetQuestState",
-        "QUEST_SendQuestInfoToUnit",
+        "SendQuestInfoToUnit",
         "GetPartyId",
         "ExecuteFunctionForEveryPartyMember"
       ],
@@ -401,7 +401,7 @@
       ]
     },
     {
-      "name": "Q09_OnEndCallback",
+      "name": "OnEndCallback",
       "address": "00598f70",
       "lines": [
         {
@@ -411,8 +411,8 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q1",
       "calledFunctions": [
-        "Q09_OnEndCallback",
-        "QUEST_SetStateAndBroadcast"
+        "OnEndCallback",
+        "SetStateAndBroadcast"
       ],
       "usedTypes": [
         "D2QuestDataA2Q1Strc",
@@ -433,7 +433,7 @@
       ]
     },
     {
-      "name": "Q09_CheckBookOfSkillAndSound",
+      "name": "CheckBookOfSkillAndSound",
       "address": "00598fa0",
       "lines": [
         {
@@ -443,7 +443,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q1",
       "calledFunctions": [
-        "Q09_CheckBookOfSkillAndSound",
+        "CheckBookOfSkillAndSound",
         "GetPlayerData",
         "GetQuestState",
         "GetQuestDataByQuestNoInternal",
@@ -474,7 +474,7 @@
       ]
     },
     {
-      "name": "Q09_Callback08_MonsterKilled",
+      "name": "MonsterKilledCallback",
       "address": "00599020",
       "lines": [
         {
@@ -484,13 +484,13 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q1",
       "calledFunctions": [
-        "Q09_CheckRadamentKillAndReward",
-        "Q09_SetCannotComplete",
-        "Q09_CheckBookOfSkillAndSound",
-        "Q09_Callback08_MonsterKilled",
-        "QUEST_DebugPrint",
-        "QUEST_SetStateFlag",
-        "QUEST_SetQuestRecordState",
+        "CheckRadamentKillAndReward",
+        "SetCannotComplete",
+        "CheckBookOfSkillAndSound",
+        "MonsterKilledCallback",
+        "DebugPrint",
+        "SetStateFlag",
+        "SetQuestRecordState",
         "UnitGetRoom",
         "IteratePlayerOrMonsterUnits",
         "AddQuestTimer",
@@ -515,7 +515,7 @@
       ]
     },
     {
-      "name": "Q09_Callback03_ChangedLevel",
+      "name": "ChangedLevelCallback",
       "address": "00599130",
       "lines": [
         {
@@ -525,11 +525,11 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q1",
       "calledFunctions": [
-        "Q09_Callback03_ChangedLevel",
-        "QUESTGUID_RemovePlayerFromQuest",
+        "ChangedLevelCallback",
+        "RemovePlayerFromQuest",
         "GetPlayerData",
         "GetQuestState",
-        "QUEST_SetStateFlag",
+        "SetStateFlag",
         "IteratePlayerOrMonsterUnits"
       ],
       "usedTypes": [
@@ -552,7 +552,7 @@
       ]
     },
     {
-      "name": "Q09_OnPlayerJoinNoop",
+      "name": "OnPlayerJoinNoop",
       "address": "005991b0",
       "lines": [
         {
@@ -562,7 +562,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q1",
       "calledFunctions": [
-        "Q09_OnPlayerJoinNoop"
+        "OnPlayerJoinNoop"
       ],
       "usedTypes": [
         "D2QuestDataStrc",
@@ -586,7 +586,7 @@
       ]
     },
     {
-      "name": "Q09_SequenceFilter",
+      "name": "SequenceFilter",
       "address": "005991c0",
       "lines": [
         {
@@ -596,7 +596,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q1",
       "calledFunctions": [
-        "Q09_SequenceFilter",
+        "SequenceFilter",
         "GetQuestDataByQuestNoInternal",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -615,7 +615,7 @@
       ]
     },
     {
-      "name": "Q09_Callback13_PlayerStartedGame",
+      "name": "PlayerStartedGameCallback",
       "address": "00599230",
       "lines": [
         {
@@ -625,12 +625,12 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q1",
       "calledFunctions": [
-        "Q09_Callback13_PlayerStartedGame",
+        "PlayerStartedGameCallback",
         "GetPlayerData",
         "GetQuestState",
         "HasQuestItem",
         "UnsetQuestState",
-        "QUEST_SetQuestRecordState"
+        "SetQuestRecordState"
       ],
       "usedTypes": [
         "D2BitBufferStrc",
@@ -653,7 +653,7 @@
       ]
     },
     {
-      "name": "Q09_InitData",
+      "name": "InitData",
       "address": "00599340",
       "lines": [
         {
@@ -663,7 +663,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q1",
       "calledFunctions": [
-        "Q09_InitData",
+        "InitData",
         "memset",
         "AllocServerMemory"
       ],

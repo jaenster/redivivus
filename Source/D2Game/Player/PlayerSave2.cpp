@@ -684,7 +684,7 @@ void __fastcall PLAYERSAVE_LinkPlayerToUnit(::SGAMEDATA * pGame, D2UnitStrc * pU
     pPlayerData->nAiState = 0;
 }
 
-// Bootstraps a brand-new player unit for a connecting client: creates the unit, links it to the client, sends the init packet, places starting items, sets default left/right skills to Attack, then selects the class-specific start skill from CharStats.txt if present. Fires QUEST_OnPlayerJoinGame for act-0 quests. Outputs the created unit pointer.
+// Bootstraps a brand-new player unit for a connecting client: creates the unit, links it to the client, sends the init packet, places starting items, sets default left/right skills to Attack, then selects the class-specific start skill from CharStats.txt if present. Fires OnPlayerJoinGame for act-0 quests. Outputs the created unit pointer.
 static int32_t __stdcall PLAYERSAVE_CreateNewCharacter(::SGAMEDATA * pGameStrc, D2ClientStrc * pSaveContext, D2UnitStrc * * dwArg1) {
     D2SkillStrc* pDVar1;
     uint32_t nActId;
@@ -713,7 +713,7 @@ static int32_t __stdcall PLAYERSAVE_CreateNewCharacter(::SGAMEDATA * pGameStrc, 
       }
     }
 
-    Quests::QUESTS::QUEST_OnPlayerJoinGame(pGameStrc, pUnit, 1);
+    Quests::QUESTS::OnPlayerJoinGame(pGameStrc, pUnit, 1);
     *dwArg1 = pUnit;
     return 0;
 }
@@ -1186,12 +1186,12 @@ D2UnitStrc * __fastcall LoadMerc(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Merc
     while (pHirelingTxt) {
       int32_t nNextLevel = nLevel + 1;
       if (nNextLevel > nMaxLevel || sMercSave.dwExperience < (uint32_t)D2Common::Merc::GetBaseExperience(nNextLevel, pHirelingTxt->expPerLvl)) {
-        Monster::MonsterAI::MERC_ApplyLevelStats(pGame, pUnit, pMerc, nLevel);
+        Monster::MonsterAI::MercApplyLevelStats(pGame, pUnit, pMerc, nLevel);
         if (bDead) {
           PlayerPets::SERVERUNIT_RemovePetFromUnit(pGame, pUnit, pMerc);
           pMerc->eUnitFlags |= UNITFLAG_ISDEAD;
           UNIT::SUnit::FreeCombatAndChangeAnimMode(pGame, pMerc, 0xc);
-          Monster::MONSTER_RemoveAiAndRegenTimers(pGame, pMerc);
+          Monster::RemoveAiAndRegenTimers(pGame, pMerc);
         }
         if (!pMerc->pInventory) {
           D2Common::INVENTORY::Inventory::CreatePlayerInventory(nullptr, pMerc);

@@ -102,7 +102,7 @@
         "EditItemDataItemFlag",
         "AllocStatListEx",
         "ItemsGetLine",
-        "QUEST_AttachToUnitByQuestId",
+        "AttachToUnitByQuestId",
         "EVENT_ClearTimerList"
       ],
       "usedTypes": [
@@ -2091,7 +2091,7 @@
         "ChangeAnimMode",
         "SetItemDataPage",
         "ITEM_CalculateDespawnTimer",
-        "QUEST_OnItemDropped"
+        "OnItemDropped"
       ],
       "usedTypes": [
         "D2RoomStrc",

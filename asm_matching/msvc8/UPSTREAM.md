@@ -60,7 +60,7 @@ functions annotated `.\ENGINE\Gfx.cpp` lie among Gfx's. The rule: file a
 function with the functions its convention binds it to - in the file the
 annotations around them name (an annotation names the object around its
 function: `.\MONSTER\MonsterMode.cpp` speaks for the Dispatch/Monster
-functions next to MONSTER_SetVelocityPercent, 005a6380), else with most of
+functions next to sSetVelocityPercent, 005a6380), else with most of
 them - at its address among them, and keep its namespace, which is its name;
 make static what only that file then calls. Name prefixes are no evidence:
 they are the database's, and sDrlgPathSetPathPosition (0064fb90) lies among
@@ -148,7 +148,7 @@ the memcpy.
 **Calls nested in argument lists** (`fix_nestcall.py`). VC8 pushes stack
 arguments right to left, so a nested call `G(F(x), y, 4)` evaluates `4` and
 `y` before calling F; the original shows it as a push ahead of the inner call
-(Q04_ActiveFilter, 00592fb0: `push 0x20736b62` before `call GetGamePointer`).
+(ActiveFilter, 00592fb0: `push 0x20736b62` before `call GetGamePointer`).
 The decompiler stores F's result in a temporary used once, which VC8
 compiles call first. Where the arguments right of the temporary are pushed
 before the inner call in the original, the generator can fold the temporary
@@ -244,7 +244,7 @@ Ghidra gives a parameter the type of what its function reads of it: a
 function testing only the low byte of an argument gets `uint8_t`. The
 original's callers show the type it had: for a `__fastcall` argument they
 load the whole register, `mov edx, 5` or `mov edx, dword ptr [...]`, where a
-byte parameter makes VC8 load DL (QUEST_SetStateAndBroadcast, 00544300,
+byte parameter makes VC8 load DL (SetStateAndBroadcast, 00544300,
 and its quest callers). The rule: a parameter the original's callers pass
 in a full register is an int - the type of a parameter is evidence at its
 call sites, not only in its function.

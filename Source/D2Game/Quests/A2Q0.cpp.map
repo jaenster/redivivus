@@ -4,7 +4,7 @@
   "file": "Source/D2Game/Quests/A2Q0.cpp",
   "functions": [
     {
-      "name": "Q08_Callback11_ScrollMessage",
+      "name": "ScrollMessageCallback",
       "address": "00598640",
       "lines": [
         {
@@ -14,11 +14,11 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q0",
       "calledFunctions": [
-        "Q08_Callback11_ScrollMessage",
+        "ScrollMessageCallback",
         "GetPlayerData",
         "SetQuestState",
-        "QUEST_SetQuestRecordState",
-        "QUESTGUID_AddPlayerToList"
+        "SetQuestRecordState",
+        "AddPlayerToList"
       ],
       "usedTypes": [
         "D2QuestArgStrc",
@@ -40,7 +40,7 @@
       ]
     },
     {
-      "name": "Q08_Callback00_NpcActivate",
+      "name": "NpcActivateCallback",
       "address": "005986b0",
       "lines": [
         {
@@ -50,12 +50,12 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q0",
       "calledFunctions": [
-        "Q08_Callback00_NpcActivate",
+        "NpcActivateCallback",
         "GetPlayerData",
         "GetQuestState",
         "AddGossipMessageOnMonster",
-        "QUESTGUID_SearchForValueInIntArray32",
-        "Q04_RemovePlayerFromList"
+        "SearchForValueInIntArray32",
+        "RemovePlayerFromList"
       ],
       "usedTypes": [
         "D2QuestArgStrc",
@@ -78,7 +78,7 @@
       ]
     },
     {
-      "name": "Q08_StatusFilter",
+      "name": "StatusFilter",
       "address": "00598770",
       "lines": [
         {
@@ -88,7 +88,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q0",
       "calledFunctions": [
-        "Q08_StatusFilter"
+        "StatusFilter"
       ],
       "usedTypes": [
         "D2BitBufferStrc",
@@ -120,7 +120,7 @@
       ]
     },
     {
-      "name": "Q08_ActiveFilter",
+      "name": "ActiveFilter",
       "address": "00598780",
       "lines": [
         {
@@ -130,7 +130,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q0",
       "calledFunctions": [
-        "Q08_ActiveFilter",
+        "ActiveFilter",
         "GetQuestState"
       ],
       "usedTypes": [
@@ -164,7 +164,7 @@
       ]
     },
     {
-      "name": "Q08_Callback10_PlayerLeavesGame",
+      "name": "PlayerLeavesGameCallback",
       "address": "005987b0",
       "lines": [
         {
@@ -174,8 +174,8 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q0",
       "calledFunctions": [
-        "Q08_Callback10_PlayerLeavesGame",
-        "QUESTGUID_RemovePlayerFromList"
+        "PlayerLeavesGameCallback",
+        "RemovePlayerFromList"
       ],
       "usedTypes": [
         "D2QuestArgStrc",
@@ -194,7 +194,7 @@
       ]
     },
     {
-      "name": "Q08_Callback13_PlayerStartedGame",
+      "name": "PlayerStartedGameCallback",
       "address": "005987d0",
       "lines": [
         {
@@ -204,10 +204,10 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q0",
       "calledFunctions": [
-        "Q08_Callback13_PlayerStartedGame",
+        "PlayerStartedGameCallback",
         "GetPlayerData",
         "GetQuestState",
-        "QUEST_SetQuestRecordState"
+        "SetQuestRecordState"
       ],
       "usedTypes": [
         "D2QuestArgStrc",
@@ -228,7 +228,7 @@
       ]
     },
     {
-      "name": "Q08_InitData",
+      "name": "InitData",
       "address": "00598810",
       "lines": [
         {
@@ -238,10 +238,10 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q0",
       "calledFunctions": [
-        "Q08_InitData",
+        "InitData",
         "memset",
         "AllocServerMemory",
-        "QUESTGUID_SetPlayerCountToZero"
+        "SetPlayerCountToZero"
       ],
       "usedTypes": [
         "D2QuestDataA2Q0Strc",

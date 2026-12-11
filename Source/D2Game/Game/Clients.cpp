@@ -662,7 +662,7 @@ void __fastcall UpdateSingleClient(::SGAMEDATA * pGame, D2ClientStrc * pClient) 
       eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pOldRoom);
       eLevelIdTwo = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
       if (eLevel != eLevelIdTwo) {
-        Quests::QUESTS::QUEST_OnPlayerEnteredArea(pGame, eLevel, eLevelIdTwo, pUnit);
+        Quests::QUESTS::OnPlayerEnteredArea(pGame, eLevel, eLevelIdTwo, pUnit);
         UNIT::sunitproxy::IterateNpcIntroUnits(pGame, pUnit, eLevel, eLevelIdTwo);
       }
 
@@ -1790,7 +1790,7 @@ int32_t __fastcall CLIENT_LoadCharacterAndSendGameData(D2ClientStrc * pClient, :
       PLAYER::PlayerMsg::NET_D2GS_SERVER_Send_LifeManaStaminaLocationUpdate(pPlayerUnitOut, pPlayerUnitOut, 1);
       UNIT::ITEM_ProcessInventoryUpdates(pGame, pPlayerUnitOut);
       if (pGame->bExpansion) {
-        Quests::QUESTS::A5Q3::CalculateBonusResistances(pGame, pPlayerUnitOut);
+        Quests::QUESTS::A5Q3::CalcBonusResistances(pGame, pPlayerUnitOut);
       }
 
       return 0;
@@ -2048,7 +2048,7 @@ void __fastcall CleanUpClient(::SGAMEDATA * pGame, uint32_t nClientId, int32_t b
       UNIT::Party::PARTY_RemoveUnitFromParty(pGame, pUnit);
       PLAYER::PlayerPets::FreePets(pGame, pUnit);
       UNIT::sunitproxy::SUNITPROXY_OnClientRemoved(pGame, pUnit);
-      Quests::QUESTS::QUEST_OnPlayerDisconnect(pGame, pUnit);
+      Quests::QUESTS::OnPlayerDisconnect(pGame, pUnit);
       PLAYER::PlayerTrade::PLRTRADE_AbortTrade(pGame, pUnit);
       D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
       if (pRoom) {
@@ -2259,7 +2259,7 @@ static inline void CLIENTS_ClearTargetIfMatch(::SGAMEDATA * pGame, D2UnitStrc * 
         }
       case UNIT_MONSTER:
         {
-          Monster::MONSTER_ClearTargetIfMatch(pGame, pRoomUnit, pUnit);
+          Monster::ClearTargetIfMatch(pGame, pRoomUnit, pUnit);
           break;
         }
     }

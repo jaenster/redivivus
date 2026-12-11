@@ -29,9 +29,9 @@ typedef BOOL (__fastcall *fpExecuteOnUnitFunction)(::SGAMEDATA * pGame, D2UnitSt
 
 namespace D2Game::Quests::QUESTS::A5Q4 {
 
-// Q34_NotifyQuestState (Betrayal of Harrogath / kill Nihlathak). Quest-update callback passed to QUEST_SetStateAndBroadcast. Sends quest-log update (msg 0x22) to the player only when the quest is in a finished/just-completed/cannot-complete terminal state (Completed | FinishedInPreviousGame), but NOT yet acknowledged via JustCompleted/CannotComplete. Gates client log refresh on real completion.
+// NotifyQuestState (Betrayal of Harrogath / kill Nihlathak). Quest-update callback passed to SetStateAndBroadcast. Sends quest-log update (msg 0x22) to the player only when the quest is in a finished/just-completed/cannot-complete terminal state (Completed | FinishedInPreviousGame), but NOT yet acknowledged via JustCompleted/CannotComplete. Gates client log refresh on real completion.
 // 1.14d mac: 002408bd
-int __fastcall Q34_NotifyQuestState(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+int __fastcall NotifyQuestState(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_BetrayalOfHaggorath, QUESTSTATE_Completed);
@@ -45,13 +45,13 @@ int __fastcall Q34_NotifyQuestState(::SGAMEDATA * pGame, D2UnitStrc * pUnit, voi
       }
     }
 
-    QUEST_SendQuestUpdateToPlayer(pGame, pUnit, 0x22);
+    SendQuestUpdateToPlayer(pGame, pUnit, 0x22);
     return 0;
 }
 
-// Q34_StatusFilter (Betrayal of Harrogath). Computes the quest-log icon/state byte (*nUnknown) shown to the client from the QuestRecord bits: 0=not-yet (intro), 0x0c=CannotComplete-in-this-game, else maps Step0x04 bit (+4) or the in-memory nStateFlagPrev. Read-only on quest state.
+// StatusFilter (Betrayal of Harrogath). Computes the quest-log icon/state byte (*nUnknown) shown to the client from the QuestRecord bits: 0=not-yet (intro), 0x0c=CannotComplete-in-this-game, else maps Step0x04 bit (+4) or the in-memory nStateFlagPrev. Read-only on quest state.
 // 1.14d mac: 00240671
-bool __fastcall Q34_StatusFilter(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode) {
+bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode) {
     *pbyStatusCode = '\0';
     BOOL BVar1 = D2Common::QuestRecord::GetQuestState(pBitBufferEx, QUEST_BetrayalOfHaggorath, QUESTSTATE_Completed);
     if (BVar1) {
@@ -87,7 +87,7 @@ bool __fastcall Q34_StatusFilter(D2QuestDataStrc * pQuestData, D2UnitStrc * pUni
 
 // A5Q4 (Betrayal of Harrogath) helper. On first call when bPortalSpawned==0, spawns the red portal object (classId 0x3c) at pUnit's tile position +(10,5) leading to LEVEL_NihlathaksTemple via SERVER_SpawnPortal. Sets bPortalSpawned=1 and clears bNotifiedCompletion on success. Gated by A5Q4 specific-data flags; no QuestRecord access.
 // 1.14d mac: 0023fc16
-static bool __stdcall Q34_SpawnNihlathakPortal(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit) {
+static bool __stdcall SpawnNihlathakPortal(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit) {
     int nPosY;
     int nPosX;
     D2QuestDataA5Q4Strc* pQuestSpecificData = pQuestData->pQuestSpecificData.pA5Q4;
@@ -129,9 +129,9 @@ static bool __stdcall Q34_SpawnNihlathakPortal(D2QuestDataStrc * pQuestData, D2U
     return false;
 }
 
-// A5Q4 (Betrayal of Harrogath) quest-state-2 NPC callback. Fires when the target is Nihlathak (classId 0x200). If group0 prisoners are freed: clears eFlags, calls QUEST_SetStateAndBroadcast to state 1 via Q34_NotifyQuestState, clears group0 flag. If group1 freed but group2 not: inlines Q34_SpawnNihlathakPortal — spawns a portal to LEVEL_NihlathaksTemple (objectClass 0x3c) near Nihlathak's position (+10x, +5y), and advances group1->group2 on success.
+// A5Q4 (Betrayal of Harrogath) quest-state-2 NPC callback. Fires when the target is Nihlathak (classId 0x200). If group0 prisoners are freed: clears eFlags, calls SetStateAndBroadcast to state 1 via NotifyQuestState, clears group0 flag. If group1 freed but group2 not: inlines SpawnNihlathakPortal — spawns a portal to LEVEL_NihlathaksTemple (objectClass 0x3c) near Nihlathak's position (+10x, +5y), and advances group1->group2 on success.
 // 1.14d mac: 0024029f
-void __fastcall Q34_Callback02_NpcDeactivate(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall NpcDeactivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     if ((uint16_t)(pQuestArgs->pTarget ? UnitGetClass(pQuestArgs->pTarget) : -1) != 0x200) {
       return;
     }
@@ -139,17 +139,17 @@ void __fastcall Q34_Callback02_NpcDeactivate(D2QuestDataStrc * pQuestData, D2Que
     D2QuestDataA5Q4Strc* pQuestA5Q4Data = pQuestData->pQuestSpecificData.pA5Q4;
     if (pQuestA5Q4Data->bAcceptedQuest == 1) {
       pQuestData->nQuestPacketFlags = '\0';
-      QUEST_SetStateAndBroadcast(pQuestData, 1, nullptr, (::fpExecuteOnUnitFunction)Q34_NotifyQuestState, 1);
+      SetStateAndBroadcast(pQuestData, 1, nullptr, (::fpExecuteOnUnitFunction)NotifyQuestState, 1);
       pQuestA5Q4Data->bAcceptedQuest = 0;
     }
 
     if (pQuestA5Q4Data->bNotifiedCompletion && !pQuestA5Q4Data->bPortalSpawned) {
-      Q34_SpawnNihlathakPortal(pQuestData, pQuestArgs->pTarget);
+      SpawnNihlathakPortal(pQuestData, pQuestArgs->pTarget);
     }
 }
 
 // A5Q4 (Betrayal of Harrogath) per-player iterator callback. Requires Prison of Ice completed or reward-pending as a prerequisite. If Betrayal is not yet completed/rewarded, mirrors the shared in-memory nStateFlag (2→Step0x02, 3→Step0x03) into each player's QuestRecord so their quest log tracks the current step.
-BOOL __fastcall Q34_UpdateQuestStep(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall UpdateQuestStep(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_PrisonOfIce, QUESTSTATE_Completed);
@@ -187,13 +187,13 @@ BOOL __fastcall Q34_UpdateQuestStep(::SGAMEDATA * pGame, D2UnitStrc * pUnit, voi
     return 0;
 }
 
-// Q34_SequenceFilter (Betrayal of Harrogath). Sequence/advance handler. If still in intro (nStateFlag<4) bumps nStateFlag 0->1. Otherwise chains to the predecessor quest's sequence filter (nSequenceQuestId = Siege on Harrogath / kill Shenk) to keep act-5 quest ordering. No QuestRecord access.
+// SequenceFilter (Betrayal of Harrogath). Sequence/advance handler. If still in intro (nStateFlag<4) bumps nStateFlag 0->1. Otherwise chains to the predecessor quest's sequence filter (nSequenceQuestId = Siege on Harrogath / kill Shenk) to keep act-5 quest ordering. No QuestRecord access.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a5q4.cpp
 // 1.14d mac: 0024073a
-bool __fastcall Q34_SequenceFilter(D2QuestDataStrc * pQuestData) {
+bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
     if (pQuestData->nStateFlag < 4 && pQuestData->bIsNotIntroduction != '\0') {
       if (!pQuestData->nStateFlag) {
-        QUEST_SetStateFlag(pQuestData, 1, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q4.cpp", 0xff);
+        SetStateFlag(pQuestData, 1, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q4.cpp", 0xff);
       }
 
       return true;
@@ -214,10 +214,10 @@ bool __fastcall Q34_SequenceFilter(D2QuestDataStrc * pQuestData) {
     return false;
 }
 
-// A5Q4 (Betrayal of Harrogath) NPC dialog callback for Nihlathak (classId 0x200). On accept-quest line 0x4ea9: advances nStateFlag to 2, marks bAcceptedQuest/bNotifiedCompletion, and iterates Q34_UpdateQuestStep for all players. On return-after-kill line 0x4eb4: broadcasts prev state, sets Step0x04 in the player's QuestRecord, and if JustCompleted already set advances to nStateFlag 5 and runs Q34_SequenceFilter.
+// A5Q4 (Betrayal of Harrogath) NPC dialog callback for Nihlathak (classId 0x200). On accept-quest line 0x4ea9: advances nStateFlag to 2, marks bAcceptedQuest/bNotifiedCompletion, and iterates UpdateQuestStep for all players. On return-after-kill line 0x4eb4: broadcasts prev state, sets Step0x04 in the player's QuestRecord, and if JustCompleted already set advances to nStateFlag 5 and runs SequenceFilter.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a5q4.cpp
 // 1.14d mac: 0024032b
-void __fastcall Q34_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     BOOL bQuestState;
     eD2Quests nQuestId;
     eD2QuestState eQuestState;
@@ -229,22 +229,22 @@ void __fastcall Q34_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
     }
     if (nMsgIndex == 0x4ea9) {
       if (pQuestData->bIsNotIntroduction != '\0') {
-        QUEST_SetStateFlag(pQuestData, 2, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q4.cpp", 0x11b);
+        SetStateFlag(pQuestData, 2, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q4.cpp", 0x11b);
         pPlayerData->bAcceptedQuest = 1;
         pPlayerData->bNotifiedCompletion = 1;
-        UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)Q34_UpdateQuestStep);
+        UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)UpdateQuestStep);
       }
     } else if (nMsgIndex == 0x4eb4) {
       pQuestData->nQuestPacketFlags = '\0';
-      QUEST_SetStateAndBroadcast(pQuestData, (uint32_t)pQuestData->nStateFlagPrev, nullptr, (::fpExecuteOnUnitFunction)Q34_NotifyQuestState, 1);
+      SetStateAndBroadcast(pQuestData, (uint32_t)pQuestData->nStateFlagPrev, nullptr, (::fpExecuteOnUnitFunction)NotifyQuestState, 1);
       /* SetQuestState(Betrayal q0x26, Step0x04=4): on Nihlathak "return after kill"
                          dialog (0x4eb4), mark talked-to-after-kill step */ D2Common::QuestRecord::SetQuestState(GetQuestBitBuffer(pQuestData->pGame, pQuestArgs->pPlayer), QUEST_BetrayalOfHaggorath, QUESTSTATE_Step0x04);
       /* GetQuestState(Betrayal q0x26, JustCompleted=0xd): if Nihlathak already dead,
                          jump straight to state-flag 5 (done) */ bQuestState = D2Common::QuestRecord::GetQuestState(GetQuestBitBuffer(pQuestData->pGame, pQuestArgs->pPlayer), QUEST_BetrayalOfHaggorath, QUESTSTATE_JustCompleted);
       if (bQuestState) {
         set_final_state:
-        QUEST_SetStateFlag(pQuestData, 5, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q4.cpp", 0x12a);
-        Q34_SequenceFilter(pQuestData);
+        SetStateFlag(pQuestData, 5, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q4.cpp", 0x12a);
+        SequenceFilter(pQuestData);
         return;
       }
       if (pQuestData->bIsNotIntroduction == '\0') {
@@ -261,9 +261,9 @@ void __fastcall Q34_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
 
 // Q34_Callback_00 (Betrayal of Harrogath). State-0 gossip dispatcher for Nihlathak (0x200). Requires Prison of Ice complete/reward. Picks the right Nihlathak gossip line: reward-awaits -> line 4 (if Step0x04) or 3; already-participated -> line 4; else intro lines via gdwQuestCallbackAddressQ34[nStateFlag]. Read-only on quest state (drives dialog only).
 // 1.14d mac: 0024007e
-void __fastcall Q34_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     // Static local variables (originally global data)
-    static int32_t gdwQuestCallbackAddressQ34[6] = { -0x1, 0x0, 0x1, 0x2, 0x3, 0x4 }; D2_STATIC_GUARD(gdwQuestCallbackAddressQ34, "D2Game::Quests::QUESTS::A5Q4::Q34_Callback00_NpcActivate::gdwQuestCallbackAddressQ34");
+    static int32_t gdwQuestCallbackAddressQ34[6] = { -0x1, 0x0, 0x1, 0x2, 0x3, 0x4 }; D2_STATIC_GUARD(gdwQuestCallbackAddressQ34, "D2Game::Quests::QUESTS::A5Q4::NpcActivateCallback::gdwQuestCallbackAddressQ34");
 
     int nTargetClassId;
     uint32_t nMessageIndex;
@@ -313,7 +313,7 @@ void __fastcall Q34_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
         nPlayerGUID = UnitGetId(pQuestArgs->pPlayer);
       }
 
-      bIsJustCompleted = QUEST_HasPlayerParticipated(pQuestData, nPlayerGUID);
+      bIsJustCompleted = HasPlayerParticipated(pQuestData, nPlayerGUID);
       if (bIsJustCompleted == 1) {
         AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nTargetClassId, 4);
         return;
@@ -329,16 +329,16 @@ void __fastcall Q34_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
 
 // Q34_Callback_10 (Betrayal of Harrogath). Player-leave cleanup. Removes the departing player's GUID from both the quest's GUID list and the A5Q4 specific-data GUID list. No QuestRecord access.
 // 1.14d mac: 0023fe1c
-void __fastcall Q34_Callback10_PlayerLeavesGame(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall PlayerLeavesGameCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     int32_t nPlayerGUID = !pQuestArgs->pPlayer ? -1 : UnitGetId(pQuestArgs->pPlayer);
-    QUESTGUID_RemovePlayerFromList(&pQuestData->sQuestGUID, nPlayerGUID);
+    RemovePlayerFromList(&pQuestData->sQuestGUID, nPlayerGUID);
     D2QuestDataA5Q4Strc* t2_c0 = pQuestData->pQuestSpecificData.pA5Q4;
-    QUESTGUID_RemovePlayerFromList(&t2_c0->sQuestGUID, !pQuestArgs->pPlayer ? -1 : UnitGetId(pQuestArgs->pPlayer));
+    RemovePlayerFromList(&t2_c0->sQuestGUID, !pQuestArgs->pPlayer ? -1 : UnitGetId(pQuestArgs->pPlayer));
 }
 
-// Q34_CheckNearNihlathak (Betrayal of Harrogath). Per-player proximity check: if the player's room (or an adjacent room) is the stored Nihlathak room AND Prison of Ice is done AND Betrayal not yet complete/reward, sets the player's RewardAwaits + JustCompleted bits — i.e. completes the quest when a player is near the dying/dead Nihlathak. Skipped if CannotComplete or already Completed.
+// CheckNearNihlathak (Betrayal of Harrogath). Per-player proximity check: if the player's room (or an adjacent room) is the stored Nihlathak room AND Prison of Ice is done AND Betrayal not yet complete/reward, sets the player's RewardAwaits + JustCompleted bits — i.e. completes the quest when a player is near the dying/dead Nihlathak. Skipped if CannotComplete or already Completed.
 // 1.14d mac: 00244a95
-BOOL __fastcall Q34_CheckNearNihlathak(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall CheckNearNihlathak(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2RoomStrc** ppAdjacentRooms;
     uint32_t nAdjacentRoomCount;
     D2UnitDataPlayerStrc* pA5Q4Data = D2Common::Units::GetPlayerData(pUnit);
@@ -402,9 +402,9 @@ BOOL __fastcall Q34_CheckNearNihlathak(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
     return 0;
 }
 
-// Q34_SetCompleteForPartyMember (Betrayal of Harrogath). Party-propagation worker (called by Q34_PropagateCompleteToParty for each member). Grants the kill to a party member who is in Act V and whose Betrayal isn't already Completed/CannotComplete/RewardAwaits/JustCompleted, provided Prison of Ice is done: sets their RewardAwaits + JustCompleted bits. Mirrors Q34_CheckNearNihlathak but keyed on party membership rather than room proximity.
+// SetCompleteForPartyMember (Betrayal of Harrogath). Party-propagation worker (called by PropagateCompleteToParty for each member). Grants the kill to a party member who is in Act V and whose Betrayal isn't already Completed/CannotComplete/RewardAwaits/JustCompleted, provided Prison of Ice is done: sets their RewardAwaits + JustCompleted bits. Mirrors CheckNearNihlathak but keyed on party membership rather than room proximity.
 // 1.14d mac: 0023f93b
-void __fastcall Q34_SetCompleteForPartyMember(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+void __fastcall SetCompleteForPartyMember(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bQuestStateResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_BetrayalOfHaggorath, QUESTSTATE_Completed);
@@ -466,25 +466,25 @@ void __fastcall Q34_SetCompleteForPartyMember(::SGAMEDATA * pGame, D2UnitStrc * 
                          FX/propagation for self party member */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_BetrayalOfHaggorath, QUESTSTATE_JustCompleted);
 }
 
-// Q34_PropagateCompleteToParty (Betrayal of Harrogath). Per-player: if this player has the Betrayal JustCompleted bit, propagates completion to every party member via Q34_SetCompleteForPartyMember. Shares the Nihlathak kill credit with the party.
+// PropagateCompleteToParty (Betrayal of Harrogath). Per-player: if this player has the Betrayal JustCompleted bit, propagates completion to every party member via SetCompleteForPartyMember. Shares the Nihlathak kill credit with the party.
 // 1.14d mac: 00244c1f
-BOOL __fastcall Q34_PropagateCompleteToParty(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall PropagateCompleteToParty(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2BitBufferStrc* pQuestRecord = GetQuestBitBuffer(pGame, pUnit);
     BOOL BVar2 = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_BetrayalOfHaggorath, QUESTSTATE_JustCompleted);
     if (BVar2) {
       uint16_t nPartyId;
       nPartyId = UNIT::SUnit::GetPartyId(pUnit);
       if (nPartyId != 0xffff) {
-        UNIT::Party::ExecuteFunctionForEveryPartyMember(pGame, nPartyId, (::fpExecuteOnUnitFunction)Q34_SetCompleteForPartyMember, nullptr);
+        UNIT::Party::ExecuteFunctionForEveryPartyMember(pGame, nPartyId, (::fpExecuteOnUnitFunction)SetCompleteForPartyMember, nullptr);
       }
     }
 
     return 0;
 }
 
-// Q34_SetCannotComplete (Betrayal of Harrogath). Per-player: for players NOT near Nihlathak at kill time (not Completed/RewardAwaits/JustCompleted), sets the CannotCompleteQuestInGame bit and notifies (msg 0x22). They must be present for the kill or forfeit completion this game.
+// SetCannotComplete (Betrayal of Harrogath). Per-player: for players NOT near Nihlathak at kill time (not Completed/RewardAwaits/JustCompleted), sets the CannotCompleteQuestInGame bit and notifies (msg 0x22). They must be present for the kill or forfeit completion this game.
 // 1.14d mac: 00244c9c
-BOOL __fastcall Q34_SetCannotComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall SetCannotComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_BetrayalOfHaggorath, QUESTSTATE_Completed);
@@ -495,7 +495,7 @@ BOOL __fastcall Q34_SetCannotComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, v
         if (bQuestState != 1) {
           /* SetQuestState(Betrayal q0x26, CannotCompleteQuestInGame=0xe): player absent
                          at Nihlathak kill forfeits self game */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_BetrayalOfHaggorath, QUESTSTATE_CannotCompleteQuestInGame);
-          QUEST_SendQuestStatePacket(pUnit, 0x22, 0);
+          SendQuestStatePacket(pUnit, 0x22, 0);
         }
       }
     }
@@ -503,9 +503,9 @@ BOOL __fastcall Q34_SetCannotComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, v
     return 0;
 }
 
-// Q34_PlayCompletionSound (Betrayal of Harrogath). Per-player: if player has Betrayal JustCompleted bit, attaches the quest-complete sound/event (id 0x52) to that player unit.
+// PlayCompletionSound (Betrayal of Harrogath). Per-player: if player has Betrayal JustCompleted bit, attaches the quest-complete sound/event (id 0x52) to that player unit.
 // 1.14d mac: 00244d4a
-BOOL __fastcall Q34_PlayCompletionSound(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall PlayCompletionSound(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2BitBufferStrc* pQuestRecord = D2Common::Units::GetPlayerData(pUnit)->pQuestRecord[pGame->nDifficulty];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_BetrayalOfHaggorath, QUESTSTATE_JustCompleted);
     if (bQuestState) {
@@ -515,23 +515,23 @@ BOOL __fastcall Q34_PlayCompletionSound(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
     return 0;
 }
 
-// Q34_OnNihlathakSpeak (Betrayal of Harrogath). Quest-timer callback (scheduled from Q34_Callback_08 after Nihlathak dies). If not already at nStateFlagPrev 4, broadcasts state-flag 4 (Q34_NotifyQuestState). Clears bEnteredDen. No QuestRecord access.
+// OnNihlathakSpeak (Betrayal of Harrogath). Quest-timer callback (scheduled from Q34_Callback_08 after Nihlathak dies). If not already at nStateFlagPrev 4, broadcasts state-flag 4 (NotifyQuestState). Clears bEnteredDen. No QuestRecord access.
 // 1.14d mac: 00244da1
-uint8_t __fastcall Q34_OnNihlathakSpeak(::SGAMEDATA * pGame, D2QuestDataStrc * pQuestData) {
+uint8_t __fastcall OnNihlathakSpeak(::SGAMEDATA * pGame, D2QuestDataStrc * pQuestData) {
     D2QuestDataA5Q4Strc* pA5Q4SpecificData = pQuestData->pQuestSpecificData.pA5Q4;
     if (pQuestData->nStateFlagPrev != 4) {
       pQuestData->nQuestPacketFlags = '\0';
-      QUEST_SetStateAndBroadcast(pQuestData, 4, nullptr, (::fpExecuteOnUnitFunction)Q34_NotifyQuestState, 1);
+      SetStateAndBroadcast(pQuestData, 4, nullptr, (::fpExecuteOnUnitFunction)NotifyQuestState, 1);
     }
 
     pA5Q4SpecificData->bNihlathakSpeakTimerAdded = 0;
     return '\x01';
 }
 
-// Q34_Callback_08 (Betrayal of Harrogath) — Nihlathak death handler. Fired when Nihlathak dies: stores his room, then runs the full completion sweep over all players — Q34_CheckNearNihlathak (set RewardAwaits/JustCompleted for nearby), Q34_PropagateCompleteToParty, Q34_SetCannotComplete (absent players forfeit), Q34_PlayCompletionSound. Sets the shared QuestRecord JustCompleted bit (QUEST_SetQuestRecordState), notifies players (event 0x11), sets state-flag 4, and schedules Q34_OnNihlathakSpeak timer. Core quest-completion entry point.
+// Q34_Callback_08 (Betrayal of Harrogath) — Nihlathak death handler. Fired when Nihlathak dies: stores his room, then runs the full completion sweep over all players — CheckNearNihlathak (set RewardAwaits/JustCompleted for nearby), PropagateCompleteToParty, SetCannotComplete (absent players forfeit), PlayCompletionSound. Sets the shared QuestRecord JustCompleted bit (SetQuestRecordState), notifies players (event 0x11), sets state-flag 4, and schedules OnNihlathakSpeak timer. Core quest-completion entry point.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a5q4.cpp
 // 1.14d mac: 0023ff2d
-void __fastcall Q34_Callback08_MonsterKilled(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     if (pQuestData->bIsNotIntroduction == '\0') {
       return;
     }
@@ -543,24 +543,24 @@ void __fastcall Q34_Callback08_MonsterKilled(D2QuestDataStrc * pQuestData, D2Que
 
     D2QuestDataA5Q4Strc* pDVar1 = pQuestData->pQuestSpecificData.pA5Q4;
     pDVar1->pRoomTarget = (uint8_t*)pDVar2;
-    UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)Q34_CheckNearNihlathak);
-    UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestArgs->pGame, 0, pQuestArgs->pTarget, (::fpExecuteOnUnitFunction)Q34_PropagateCompleteToParty);
-    UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestArgs->pGame, 0, pQuestArgs->pTarget, (::fpExecuteOnUnitFunction)Q34_SetCannotComplete);
-    UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestArgs->pGame, 0, pQuestArgs->pTarget, (::fpExecuteOnUnitFunction)Q34_PlayCompletionSound);
-    QUEST_SetQuestRecordState(pQuestData->pGame, QUEST_BetrayalOfHaggorath, QUESTSTATE_JustCompleted);
+    UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)CheckNearNihlathak);
+    UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestArgs->pGame, 0, pQuestArgs->pTarget, (::fpExecuteOnUnitFunction)PropagateCompleteToParty);
+    UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestArgs->pGame, 0, pQuestArgs->pTarget, (::fpExecuteOnUnitFunction)SetCannotComplete);
+    UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestArgs->pGame, 0, pQuestArgs->pTarget, (::fpExecuteOnUnitFunction)PlayCompletionSound);
+    SetQuestRecordState(pQuestData->pGame, QUEST_BetrayalOfHaggorath, QUESTSTATE_JustCompleted);
     NotifyPlayersAboutEvent(pQuestData->pGame, 0x11);
-    QUEST_SetStateFlag(pQuestData, 4, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q4.cpp", 0x247);
+    SetStateFlag(pQuestData, 4, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q4.cpp", 0x247);
     if (pDVar1->bNihlathakSpeakTimerAdded) {
       return;
     }
 
     pDVar1->bNihlathakSpeakTimerAdded = 1;
-    AddQuestTimer(pQuestData, Q34_OnNihlathakSpeak, 8);
+    AddQuestTimer(pQuestData, OnNihlathakSpeak, 8);
 }
 
 // A5Q4 (Betrayal of Harrogath) NPC active-filter predicate for Nihlathak (classId 0x200). When nStateFlag!=0: returns true if Prison of Ice is done and Betrayal is neither Completed nor RewardAwaits. When nStateFlag==0: returns true if JustCompleted is set and Step0x04 is NOT set. Read-only on QuestRecord; controls whether Nihlathak shows as an active quest NPC for this player.
 // 1.14d mac: 0023fab4
-bool __fastcall Q34_ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2UnitStrc * pUnitEx) {
+bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2UnitStrc * pUnitEx) {
     if (nTargetClassId == 0x200) {
       BOOL BVar1;
       if (pQuestData->nStateFlag == 1) {
@@ -594,9 +594,9 @@ bool __fastcall Q34_ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetCl
     return false;
 }
 
-// Q34_SetAnyaTimerEvent (Betrayal of Harrogath). If the quest's bNotifiedCompletion flag is set, schedules a delayed event (type 7, +0xc frames) on the unit — drives the post-kill follow-up (Anya's reward / personalized item + Larzuk arrival). No QuestRecord access.
+// SetAnyaTimerEvent (Betrayal of Harrogath). If the quest's bNotifiedCompletion flag is set, schedules a delayed event (type 7, +0xc frames) on the unit — drives the post-kill follow-up (Anya's reward / personalized item + Larzuk arrival). No QuestRecord access.
 // 1.14d mac: 0023e733
-void __fastcall Q34_SetAnyaTimerEvent(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+void __fastcall SetAnyaTimerEvent(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_BetrayalOfHaggorath);
     if (!(pQuestData && pQuestData->pQuestSpecificData.pA5Q4->bNotifiedCompletion)) {
       return;
@@ -607,14 +607,14 @@ void __fastcall Q34_SetAnyaTimerEvent(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 
 // A5Q4 (Betrayal of Harrogath) timer/event variant of the portal spawn. Only fires when bNotifiedCompletion is set and bPortalSpawned is 0. Spawns the LEVEL_NihlathaksTemple red portal (classId 0x3c) at unit +(10,5) via SERVER_SpawnPortal; on success sets bPortalSpawned and clears bNotifiedCompletion. No QuestRecord access.
 // 1.14d mac: 0023fba3
-void __fastcall Q34_SpawnNihlathakPortalTimer(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+void __fastcall SpawnNihlathakPortalTimer(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     D2QuestDataA5Q4Strc* pQuestSpecificData;
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_BetrayalOfHaggorath);
     if (!(pQuestData && pQuestData->pQuestSpecificData.pA5Q4->bNotifiedCompletion)) {
       return;
     }
 
-    bool bVar1 = Q34_SpawnNihlathakPortal(pQuestData, pUnit);
+    bool bVar1 = SpawnNihlathakPortal(pQuestData, pUnit);
     if (bVar1) {
       return;
     }
@@ -622,10 +622,10 @@ void __fastcall Q34_SpawnNihlathakPortalTimer(::SGAMEDATA * pGame, D2UnitStrc * 
     GAME::Event::SetEvent(pGame, pUnit, 7, pGame->dwGameFrame + 0xc, 0, 0);
 }
 
-// A5Q4 (Betrayal of Harrogath) quest-state-0xd handler. Intro path: forces nStateFlag=5 and, if the Halls of Pain waypoint is not yet found, flags field_0x89 for a deferred portal spawn. Active path: when not RewardAwaits, reads Step0x03/Step0x02 bits and advances group progression, broadcasting nStateFlag 2 or 3 via QUEST_SetStateAndBroadcast.
+// A5Q4 (Betrayal of Harrogath) quest-state-0xd handler. Intro path: forces nStateFlag=5 and, if the Halls of Pain waypoint is not yet found, flags field_0x89 for a deferred portal spawn. Active path: when not RewardAwaits, reads Step0x03/Step0x02 bits and advances group progression, broadcasting nStateFlag 2 or 3 via SetStateAndBroadcast.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a5q4.cpp
 // 1.14d mac: 002404cb
-void __fastcall Q34_Callback13_PlayerStartedGame(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     uint32_t _bHasWaypoint;
     ::SGAMEDATA* pSVar1;
     D2BitBufferStrc* pBitBuffer;
@@ -660,71 +660,71 @@ void __fastcall Q34_Callback13_PlayerStartedGame(D2QuestDataStrc * pQuestData, D
         bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_BetrayalOfHaggorath, QUESTSTATE_Step0x03);
         if (bQuestState) {
           pA5Q4Data->bNotifiedCompletion = 1;
-          QUEST_SetStateAndBroadcast(pQuestData, 2, nullptr, (::fpExecuteOnUnitFunction)Q34_NotifyQuestState, 1);
-          QUEST_SetStateFlag(pQuestData, 3, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q4.cpp", 0x2c1);
+          SetStateAndBroadcast(pQuestData, 2, nullptr, (::fpExecuteOnUnitFunction)NotifyQuestState, 1);
+          SetStateFlag(pQuestData, 3, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q4.cpp", 0x2c1);
           return;
         }
 
         bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Step0x02);
         if (bQuestState) {
           pA5Q4Data->bNotifiedCompletion = 1;
-          QUEST_SetStateAndBroadcast(pQuestData, 1, nullptr, (::fpExecuteOnUnitFunction)Q34_NotifyQuestState, 1);
-          QUEST_SetStateFlag(pQuestData, 2, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q4.cpp", 0x2c7);
+          SetStateAndBroadcast(pQuestData, 1, nullptr, (::fpExecuteOnUnitFunction)NotifyQuestState, 1);
+          SetStateFlag(pQuestData, 2, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q4.cpp", 0x2c7);
         }
       }
     }
 }
 
-// Q34_Callback_03 (Betrayal of Harrogath). Gossip/choice handler. On Nihlathak menu (textControl 0x6d) at state-flag 2: advances to state-flag 3 and iterates Q34_UpdateQuestStep. On choice index 0x79 (decline): broadcasts state-flag 2 and clears bAcceptedQuest. No direct QuestRecord access.
+// Q34_Callback_03 (Betrayal of Harrogath). Gossip/choice handler. On Nihlathak menu (textControl 0x6d) at state-flag 2: advances to state-flag 3 and iterates UpdateQuestStep. On choice index 0x79 (decline): broadcasts state-flag 2 and clears bAcceptedQuest. No direct QuestRecord access.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a5q4.cpp
 // 1.14d mac: 0023fe6f
-void __fastcall Q34_Callback03_ChangedLevel(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     int nChoiceIndex = pQuestArgs->sQuestArgs.sLevelChange.nNewLevel;
     D2QuestDataA5Q4Strc* pQuestSpecificData = pQuestData->pQuestSpecificData.pA5Q4;
     if (pQuestArgs->sQuestArgs.sLevelChange.nOldLevel == 0x6d && pQuestData->nStateFlag == 2) {
-      QUEST_SetStateFlag(pQuestData, 3, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q4.cpp", 0x2ec);
-      UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)Q34_UpdateQuestStep);
+      SetStateFlag(pQuestData, 3, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q4.cpp", 0x2ec);
+      UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)UpdateQuestStep);
     }
     if (!(nChoiceIndex == 0x79 && pQuestData->nStateFlagPrev == 1)) {
       return;
     }
 
     pQuestData->nQuestPacketFlags = '\0';
-    QUEST_SetStateAndBroadcast(pQuestData, 2, nullptr, (::fpExecuteOnUnitFunction)Q34_NotifyQuestState, 1);
+    SetStateAndBroadcast(pQuestData, 2, nullptr, (::fpExecuteOnUnitFunction)NotifyQuestState, 1);
     pQuestSpecificData->bAcceptedQuest = 0;
 }
 
-// Q34_InitData (Betrayal of Harrogath) — quest registration. Allocates the 0x90-byte A5Q4 specific data, wires the per-state handlers (0/2/3/8/10/11/13), the NPC gossip table (Nihlathak class 0x200, intro string 0x4ea9), and sets nQuestIdReal=QUEST_BetrayalOfHaggorath, nInitNo=4, status/active/sequence filters, nSequenceQuestId=Siege on Harrogath. Initializes GUID list. No quest-state reads/writes.
+// InitData (Betrayal of Harrogath) — quest registration. Allocates the 0x90-byte A5Q4 specific data, wires the per-state handlers (0/2/3/8/10/11/13), the NPC gossip table (Nihlathak class 0x200, intro string 0x4ea9), and sets nQuestIdReal=QUEST_BetrayalOfHaggorath, nInitNo=4, status/active/sequence filters, nSequenceQuestId=Siege on Harrogath. Initializes GUID list. No quest-state reads/writes.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a5q4.cpp
 // 1.14d mac: 0023fcfe
-void __fastcall Q34_InitData(D2QuestDataStrc * pQuestData) {
+void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     memset(&pQuestData->sStateFunctions, 0, sizeof(pQuestData->sStateFunctions));
     ::SGAMEDATA* pSVar1 = pQuestData->pGame;
-    pQuestData->sStateFunctions.fpQuestStateHandler[10] = Q34_Callback10_PlayerLeavesGame;
-    pQuestData->sStateFunctions.fpQuestStateHandler[3] = Q34_Callback03_ChangedLevel;
-    pQuestData->sStateFunctions.fpQuestStateHandler[8] = Q34_Callback08_MonsterKilled;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0] = Q34_Callback00_NpcActivate;
-    pQuestData->sStateFunctions.fpQuestStateHandler[2] = Q34_Callback02_NpcDeactivate;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xb] = Q34_Callback11_ScrollMessage;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xd] = Q34_Callback13_PlayerStartedGame;
+    pQuestData->sStateFunctions.fpQuestStateHandler[10] = PlayerLeavesGameCallback;
+    pQuestData->sStateFunctions.fpQuestStateHandler[3] = ChangedLevelCallback;
+    pQuestData->sStateFunctions.fpQuestStateHandler[8] = MonsterKilledCallback;
+    pQuestData->sStateFunctions.fpQuestStateHandler[0] = NpcActivateCallback;
+    pQuestData->sStateFunctions.fpQuestStateHandler[2] = NpcDeactivateCallback;
+    pQuestData->sStateFunctions.fpQuestStateHandler[0xb] = ScrollMessageCallback;
+    pQuestData->sStateFunctions.fpQuestStateHandler[0xd] = PlayerStartedGameCallback;
     pQuestData->pNpcMessages = A5Q4::aNpcGossipData;
     pQuestData->bIsActive = '\x01';
     pQuestData->nStateFlag = 0;
     D2QuestDataA5Q4Strc* pQuestSpecificData = D2_NEW_POOL_AT(pSVar1->pMemoryPool, D2QuestDataA5Q4Strc, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q4.cpp", 0x30d);
     pQuestData->pQuestSpecificData.pA5Q4 = pQuestSpecificData;
     pQuestData->nQuestIdReal = QUEST_BetrayalOfHaggorath;
-    pQuestData->fpStatusFilter = Q34_StatusFilter;
+    pQuestData->fpStatusFilter = StatusFilter;
     pQuestData->nInitNo = 4;
-    pQuestData->fpActiveFilter = Q34_ActiveFilter;
-    pQuestData->fpSequenceFilter = Q34_SequenceFilter;
+    pQuestData->fpActiveFilter = ActiveFilter;
+    pQuestData->fpSequenceFilter = SequenceFilter;
     pQuestData->nSequenceQuestId = QUEST_SiegeOnHaggorath;
     memset(pQuestSpecificData, 0, sizeof(*pQuestSpecificData));
-    QUESTGUID_SetPlayerCountToZero(&pQuestSpecificData->sQuestGUID);
+    SetPlayerCountToZero(&pQuestSpecificData->sQuestGUID);
 }
 
-// Q34_ClaimReward (Betrayal of Harrogath). Finalizes reward: sets the player's Completed bit and clears RewardAwaits for QUEST_BetrayalOfHaggorath (transition RewardAwaits -> Completed). Called when Anya's reward is collected.
+// ClaimReward (Betrayal of Harrogath). Finalizes reward: sets the player's Completed bit and clears RewardAwaits for QUEST_BetrayalOfHaggorath (transition RewardAwaits -> Completed). Called when Anya's reward is collected.
 // 1.14d mac: 002407ee
-void __fastcall Q34_ClaimReward(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+void __fastcall ClaimReward(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     /* SetQuestState(Betrayal q0x26, Completed=0): mark quest finished on reward
@@ -735,21 +735,21 @@ void __fastcall Q34_ClaimReward(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
                          (result unused) */ D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_BetrayalOfHaggorath, QUESTSTATE_FinishedInPreviousGame);
 }
 
-// Q34_OnNihlathakAI (Betrayal of Harrogath). Nihlathak AI hook: while in intro and prev-state < 3, broadcasts state-flag 3 (Q34_NotifyQuestState) — advances the quest when the player engages Nihlathak. No QuestRecord access.
+// OnNihlathakAI (Betrayal of Harrogath). Nihlathak AI hook: while in intro and prev-state < 3, broadcasts state-flag 3 (NotifyQuestState) — advances the quest when the player engages Nihlathak. No QuestRecord access.
 // 1.14d mac: 00240859
-void __fastcall Q34_OnNihlathakAI(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+void __fastcall OnNihlathakAI(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_BetrayalOfHaggorath);
     if (!(pQuestData && pQuestData->bIsNotIntroduction != '\0' && pQuestData->nStateFlagPrev < 3)) {
       return;
     }
 
     pQuestData->nQuestPacketFlags = '\0';
-    QUEST_SetStateAndBroadcast(pQuestData, 3, nullptr, (::fpExecuteOnUnitFunction)Q34_NotifyQuestState, 1);
+    SetStateAndBroadcast(pQuestData, 3, nullptr, (::fpExecuteOnUnitFunction)NotifyQuestState, 1);
 }
 
 // A5Q4 (Betrayal of Harrogath) deferred-portal spawner. If field_0x89 is set and the unit is currently in Act V, spawns the LEVEL_NihlathaksTemple portal (classId 0x3c) at unit +(10,5) and clears field_0x89 on success. Handles the case where the portal could not spawn earlier (e.g. Halls of Pain waypoint not yet found). No QuestRecord access.
 // 1.14d mac: 0024096a
-void __fastcall Q34_NpcSpawnPortalInAct5(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+void __fastcall NpcSpawnPortalInAct5(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     int nUnitPosY;
     int nUnitPosX;
     int nPortalSpawned;

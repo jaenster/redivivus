@@ -4,7 +4,7 @@
   "file": "Source/D2Game/Quests/Quests/Quest40.cpp",
   "functions": [
     {
-      "name": "TXT_SuperUniquesHardcoded_GetSuperUniqueIndex",
+      "name": "SuperUniquesHardcodedGetSuperUniqueIndex",
       "address": "00586b30",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::Quest40",
       "calledFunctions": [
-        "TXT_SuperUniquesHardcoded_GetSuperUniqueIndex"
+        "SuperUniquesHardcodedGetSuperUniqueIndex"
       ],
       "usedTypes": [
         "uint32_t"
@@ -28,7 +28,7 @@
       ]
     },
     {
-      "name": "Q40_Callback00_NpcActivate",
+      "name": "NpcActivateCallback",
       "address": "00586b50",
       "lines": [
         {
@@ -38,7 +38,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::Quest40",
       "calledFunctions": [
-        "Q40_Callback00_NpcActivate",
+        "NpcActivateCallback",
         "PLAYER_CheckIfSpokenWithNPC",
         "AddGossipMessageOnMonster"
       ],
@@ -61,7 +61,7 @@
       ]
     },
     {
-      "name": "Q40_StatusFilter",
+      "name": "StatusFilter",
       "address": "00586c40",
       "lines": [
         {
@@ -71,7 +71,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::Quest40",
       "calledFunctions": [
-        "Q40_StatusFilter"
+        "StatusFilter"
       ],
       "usedTypes": [
         "D2BitBufferStrc",
@@ -103,7 +103,7 @@
       ]
     },
     {
-      "name": "Q40_ActiveFilter",
+      "name": "ActiveFilter",
       "address": "00586c50",
       "lines": [
         {
@@ -113,7 +113,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::Quest40",
       "calledFunctions": [
-        "Q40_ActiveFilter",
+        "ActiveFilter",
         "PLAYER_CheckIfSpokenWithNPC"
       ],
       "usedTypes": [
@@ -147,7 +147,7 @@
       ]
     },
     {
-      "name": "Q40_Callback11_ScrollMessage",
+      "name": "ScrollMessageCallback",
       "address": "0058e990",
       "lines": [
         {
@@ -157,7 +157,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::Quest40",
       "calledFunctions": [
-        "Q40_Callback11_ScrollMessage",
+        "ScrollMessageCallback",
         "PLAYER_SetSpokenWithNPC",
         "GetQuestDataByQuestNoInternal"
       ],
@@ -180,7 +180,7 @@
       ]
     },
     {
-      "name": "Q40_InitData",
+      "name": "InitData",
       "address": "0058ea50",
       "lines": [
         {
@@ -190,7 +190,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::Quest40",
       "calledFunctions": [
-        "Q40_InitData",
+        "InitData",
         "memset"
       ],
       "usedTypes": [
@@ -205,7 +205,7 @@
       ]
     },
     {
-      "name": "Objects_InitFn66_DrehyaStartInTown",
+      "name": "InitFuncDrehyaStartInTown",
       "address": "0058eac0",
       "lines": [
         {
@@ -215,10 +215,10 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::Quest40",
       "calledFunctions": [
-        "Objects_InitFn66_DrehyaStartInTown",
+        "InitFuncDrehyaStartInTown",
         "GetQuestDataByQuestNoInternal",
-        "Q33_SequenceFilter",
-        "QUEST_SpawnMonsterNearCoords",
+        "SequenceFilter",
+        "SpawnMonsterNearCoords",
         "GetMonsterMapAi",
         "TransferMapAI",
         "SetEvent"

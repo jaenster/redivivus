@@ -394,7 +394,7 @@
       "lines": [],
       "namespace": "D2Game::PLAYER::PlayerTrade",
       "calledFunctions": [
-        "CUBE_SpecialOutput_CowPortal"
+        "CubeSpecialOutputCowPortal"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -417,7 +417,7 @@
       "lines": [],
       "namespace": "D2Game::PLAYER::PlayerTrade",
       "calledFunctions": [
-        "CUBE_SpecialOutput_Quest_Unused2"
+        "CubeSpecialOutputQuest"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -440,7 +440,7 @@
       "lines": [],
       "namespace": "D2Game::PLAYER::PlayerTrade",
       "calledFunctions": [
-        "CUBE_SpecialOutput_Quest_Unused3"
+        "CubeSpecialOutputQuest2"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -509,8 +509,8 @@
         "SERVER_ItemToInventory",
         "FreeServerUnit",
         "ItemsGetLine",
-        "Q10_OnStaffAssembledViaCube",
-        "Q19_OnPlayerCubeKhalimsWill"
+        "OnStaffAssembledViaCube",
+        "OnPlayerCubeKhalimsWill"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -902,7 +902,7 @@
       "calledFunctions": [
         "CheckIfCanStartTradeWithPlayer",
         "GetPlayerTradeTickOrBusy",
-        "Q27_IsClassicGameCompleted",
+        "IsClassicGameCompleted",
         "GetTickCount",
         "GetPlayerData",
         "SendEventMsg",
@@ -1348,7 +1348,7 @@
         "GetPlayerData",
         "GetInteractInfo",
         "FindUnitFromTable",
-        "Q27_IsClassicGameCompleted",
+        "IsClassicGameCompleted",
         "CheckFlagWithMask",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -1702,7 +1702,7 @@
         "GetPlayerData",
         "PLRTRADE_CancelTradeAndCleanup",
         "GetTickCount",
-        "Q27_IsClassicGameCompleted",
+        "IsClassicGameCompleted",
         "TRADE_SendTradeCompleteToPlayers",
         "InitCopyInventoryForTrade",
         "GetCharName",

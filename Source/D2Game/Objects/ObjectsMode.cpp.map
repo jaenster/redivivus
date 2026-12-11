@@ -237,7 +237,7 @@
         "ObjectsGetLine",
         "GetCoords",
         "GetCollisionDistance",
-        "MONSTERAI_CalculateCounterAttackDamage"
+        "CalcCounterAttackDamage"
       ],
       "usedTypes": [
         "D2ObjectsTxt",
@@ -349,7 +349,7 @@
         "GetCoords",
         "GetCollisionDistance",
         "SetupUpdateEvent_AttachEventSound",
-        "MONSTERAI_CalculateCounterAttackDamage",
+        "CalcCounterAttackDamage",
         "ChangeAnimMode",
         "ObjectsGetLine",
         "SetEvent"
@@ -383,7 +383,7 @@
       "lines": [],
       "namespace": "D2Game::Objects::ObjectsMode",
       "calledFunctions": [
-        "QUESTS_DispatchObjectEvent"
+        "DispatchObjectEvent"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -568,7 +568,7 @@
       "namespace": "D2Game::Objects::ObjectsMode",
       "calledFunctions": [
         "OBJOP_ExplodingTrap",
-        "MONSTERAI_CalculateCounterAttackDamage",
+        "CalcCounterAttackDamage",
         "ChangeAnimMode",
         "ObjectsGetLine",
         "SetEvent"
@@ -1767,7 +1767,7 @@
         "GetYPos",
         "GetXPos",
         "GetNearestTestedUnit",
-        "MONSTER_PromoteToUnique"
+        "PromoteToUnique"
       ],
       "usedTypes": [
         "D2ObjectOperateFnArg",
@@ -2497,7 +2497,7 @@
         "GetCoords",
         "UnitGetRoom",
         "IsUnitInRange",
-        "MONSTERAI_CalculateCounterAttackDamage",
+        "CalcCounterAttackDamage",
         "GetCollisionDistance",
         "OBJOP_DetonateExplosiveBarrel"
       ],
@@ -2761,7 +2761,7 @@
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
         "InitLevel",
-        "Q12_SetObjectOperateState",
+        "SetObjectOperateState",
         "ChangeAnimMode",
         "ObjectsGetLine",
         "SetEvent"
@@ -2797,7 +2797,7 @@
         "DrlgRoomGetLevelIdFromRoom",
         "GetPlayerData",
         "GetQuestState",
-        "QUEST_HellPortalActChange",
+        "HellPortalActChange",
         "FindWaypointIdByLevelId",
         "EnableWaypoint",
         "InitLevel"
@@ -2892,7 +2892,7 @@
         "SetObjectPortalFlags",
         "DrlgRoomIsRoomInTown",
         "DrlgRoomGetLevelIdFromRoom",
-        "QUEST_OnPlayerEnteredArea",
+        "OnPlayerEnteredArea",
         "GetUnitSizeX",
         "GetFreeCoordinatesWithNeighboorRooms",
         "SUNIT_RelocateUnit",
@@ -2907,7 +2907,7 @@
         "AllocDrlgDelete",
         "FreeServerUnit",
         "ToggleHasPortalFlagRoom",
-        "QUEST_OnPlayerLeaveArreatSummit",
+        "OnPlayerLeaveArreatSummit",
         "AllocStatList",
         "SetState",
         "SetExpireFunc",
@@ -3416,7 +3416,7 @@
         "ItemsGetLine",
         "OBJMODE_DispatchOperateFunction",
         "ObjectsGetLine",
-        "Q14_OnStaffUsedInOrifice",
+        "OnStaffUsedInOrifice",
         "SetEvent",
         "ITEMMODE_RemoveItemIfOnCursor"
       ],

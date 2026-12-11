@@ -4,7 +4,7 @@
   "file": "Source/D2Game/Quests/A4Q2.cpp",
   "functions": [
     {
-      "name": "Q26_NotifyIzualKilledToPlayers",
+      "name": "NotifyIzualKilledToPlayers",
       "address": "005b4390",
       "lines": [
         {
@@ -14,9 +14,9 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A4Q2",
       "calledFunctions": [
-        "Q26_NotifyIzualKilledToPlayers",
+        "NotifyIzualKilledToPlayers",
         "GetQuestDataByQuestNoInternal",
-        "QUEST_SetStateAndBroadcast"
+        "SetStateAndBroadcast"
       ],
       "usedTypes": [
         "SGAMEDATA"
@@ -30,7 +30,7 @@
       ]
     },
     {
-      "name": "Q26_CheckIzualProximity",
+      "name": "CheckIzualProximity",
       "address": "005b43d0",
       "lines": [
         {
@@ -40,7 +40,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A4Q2",
       "calledFunctions": [
-        "Q26_CheckIzualProximity",
+        "CheckIzualProximity",
         "GetCollisionDistance"
       ],
       "usedTypes": [
@@ -66,7 +66,7 @@
       ]
     },
     {
-      "name": "Q26_CheckIzualNearPlayer",
+      "name": "CheckIzualNearPlayer",
       "address": "005b43f0",
       "lines": [
         {
@@ -76,7 +76,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A4Q2",
       "calledFunctions": [
-        "Q26_CheckIzualNearPlayer",
+        "CheckIzualNearPlayer",
         "GetQuestDataByQuestNoInternal",
         "IterateAllUnits"
       ],
@@ -99,7 +99,7 @@
       ]
     },
     {
-      "name": "Q26_PlayIzualCompleteSoundToAll",
+      "name": "PlayIzualCompleteSoundToAll",
       "address": "005b4440",
       "lines": [
         {
@@ -109,7 +109,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A4Q2",
       "calledFunctions": [
-        "Q26_PlayIzualCompleteSoundToAll",
+        "PlayIzualCompleteSoundToAll",
         "IteratePlayerOrMonsterUnits"
       ],
       "usedTypes": [
@@ -124,7 +124,7 @@
       ]
     },
     {
-      "name": "Q27_ActiveFilter",
+      "name": "ActiveFilter",
       "address": "005b4450",
       "lines": [
         {
@@ -134,7 +134,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A4Q2",
       "calledFunctions": [
-        "Q27_ActiveFilter",
+        "ActiveFilter",
         "GetQuestState"
       ],
       "usedTypes": [
@@ -168,7 +168,7 @@
       ]
     },
     {
-      "name": "Q27_SequenceFilter",
+      "name": "SequenceFilter",
       "address": "005b4530",
       "lines": [
         {
@@ -178,8 +178,8 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A4Q2",
       "calledFunctions": [
-        "Q27_SequenceFilter",
-        "QUEST_SetStateFlag"
+        "SequenceFilter",
+        "SetStateFlag"
       ],
       "usedTypes": [
         "D2QuestDataStrc"
@@ -193,7 +193,7 @@
       ]
     },
     {
-      "name": "Q27_PlayerUpdateTerrorsEndState",
+      "name": "PlayerUpdateTerrorsEndState",
       "address": "005b4560",
       "lines": [
         {
@@ -203,7 +203,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A4Q2",
       "calledFunctions": [
-        "Q27_PlayerUpdateTerrorsEndState",
+        "PlayerUpdateTerrorsEndState",
         "GetPlayerData",
         "GetQuestState",
         "GetQuestDataByQuestNoInternal",
@@ -230,7 +230,7 @@
       ]
     },
     {
-      "name": "Q27_SpawnDiabloPortal",
+      "name": "SpawnDiabloPortal",
       "address": "005b45e0",
       "lines": [
         {
@@ -240,7 +240,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A4Q2",
       "calledFunctions": [
-        "Q27_SpawnDiabloPortal",
+        "SpawnDiabloPortal",
         "GetCoords",
         "UnitGetRoom",
         "FindSpawnableLocation",
@@ -267,7 +267,7 @@
       ]
     },
     {
-      "name": "Q27_Callback11_ScrollMessage",
+      "name": "ScrollMessageCallback",
       "address": "005b4670",
       "lines": [
         {
@@ -277,15 +277,15 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A4Q2",
       "calledFunctions": [
-        "Q27_Callback11_ScrollMessage",
-        "QUEST_SetStateFlag",
+        "ScrollMessageCallback",
+        "SetStateFlag",
         "IteratePlayerOrMonsterUnits",
-        "QUEST_SendNpcGossipPacket",
+        "SendNpcGossipPacket",
         "GetPlayerData",
         "UnsetQuestState",
         "GetQuestBitBuffer",
         "SetQuestState",
-        "Q27_SpawnDiabloPortal"
+        "SpawnDiabloPortal"
       ],
       "usedTypes": [
         "D2QuestArgStrc",
@@ -307,7 +307,7 @@
       ]
     },
     {
-      "name": "Q27_Callback00_NpcActivate",
+      "name": "NpcActivateCallback",
       "address": "005b4790",
       "lines": [
         {
@@ -317,7 +317,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A4Q2",
       "calledFunctions": [
-        "Q27_Callback00_NpcActivate",
+        "NpcActivateCallback",
         "GetPlayerData",
         "GetQuestState",
         "AddGossipMessageOnMonster"
@@ -344,7 +344,7 @@
       ]
     },
     {
-      "name": "Q27_PartyMember_SetCannotComplete",
+      "name": "PartyMemberSetCannotComplete",
       "address": "005b4970",
       "lines": [
         {
@@ -354,11 +354,11 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A4Q2",
       "calledFunctions": [
-        "Q27_PartyMember_SetCannotComplete",
+        "PartyMemberSetCannotComplete",
         "GetPlayerData",
         "GetQuestState",
         "SetQuestState",
-        "QUEST_SendQuestStatePacket"
+        "SendQuestStatePacket"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -381,7 +381,7 @@
       ]
     },
     {
-      "name": "Q27_PlayerCheckCompletionSendState",
+      "name": "PlayerCheckCompletionSendState",
       "address": "005b49c0",
       "lines": [
         {
@@ -391,7 +391,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A4Q2",
       "calledFunctions": [
-        "Q27_PlayerCheckCompletionSendState",
+        "PlayerCheckCompletionSendState",
         "GetPlayerData",
         "GetQuestState",
         "SUNIT_GetClient",
@@ -421,7 +421,7 @@
       ]
     },
     {
-      "name": "Q27_InitPandemoniumAndSendState",
+      "name": "InitPandemoniumAndSendState",
       "address": "005b4a30",
       "lines": [
         {
@@ -431,7 +431,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A4Q2",
       "calledFunctions": [
-        "Q27_InitPandemoniumAndSendState",
+        "InitPandemoniumAndSendState",
         "InitLevel",
         "SUNIT_GetClient",
         "NET_D2GS_SERVER_Send_0x5D_QuestState"
@@ -454,7 +454,7 @@
       ]
     },
     {
-      "name": "Q27_PlayerEnterGame",
+      "name": "PlayerEnterGame",
       "address": "005b4a80",
       "lines": [
         {
@@ -464,7 +464,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A4Q2",
       "calledFunctions": [
-        "Q27_PlayerEnterGame",
+        "PlayerEnterGame",
         "PLAYER_CancelInteraction",
         "GetPlayerData",
         "GetQuestDataByQuestNoInternal",
@@ -501,7 +501,7 @@
       ]
     },
     {
-      "name": "Q27_SpawnDiablo",
+      "name": "SpawnDiablo",
       "address": "005b4b60",
       "lines": [
         {
@@ -511,7 +511,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A4Q2",
       "calledFunctions": [
-        "Q27_SpawnDiablo",
+        "SpawnDiablo",
         "SpawnMonsterAtRoomPos"
       ],
       "usedTypes": [
@@ -564,7 +564,7 @@
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
         "UnitGetRoom",
-        "Q27_SpawnDiablo"
+        "SpawnDiablo"
       ],
       "usedTypes": [
         "D2QuestDataA4Q2Strc",
@@ -585,7 +585,7 @@
       ]
     },
     {
-      "name": "Q27_SetTerrorsEndCompleted",
+      "name": "SetTerrorsEndCompleted",
       "address": "005b4d20",
       "lines": [
         {
@@ -595,7 +595,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A4Q2",
       "calledFunctions": [
-        "Q27_SetTerrorsEndCompleted",
+        "SetTerrorsEndCompleted",
         "SetQuestState",
         "UnsetQuestStepStates",
         "SUNIT_GetClient",
@@ -625,7 +625,7 @@
       ]
     },
     {
-      "name": "Q27_PartyMember_SetCompleted",
+      "name": "PartyMemberSetCompleted",
       "address": "005b4da0",
       "lines": [
         {
@@ -635,13 +635,13 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A4Q2",
       "calledFunctions": [
-        "Q27_PartyMember_SetCompleted",
+        "PartyMemberSetCompleted",
         "GetPlayerData",
         "GetQuestState",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
-        "Q27_SetTerrorsEndCompleted"
+        "SetTerrorsEndCompleted"
       ],
       "usedTypes": [
         "D2UnitDataPlayerStrc",
@@ -666,7 +666,7 @@
       ]
     },
     {
-      "name": "Q27_PropagateCompletionToParty",
+      "name": "PropagateCompletionToParty",
       "address": "005b4df0",
       "lines": [
         {
@@ -676,7 +676,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A4Q2",
       "calledFunctions": [
-        "Q27_PropagateCompletionToParty",
+        "PropagateCompletionToParty",
         "GetPlayerData",
         "GetQuestState",
         "GetPartyId",
@@ -703,7 +703,7 @@
       ]
     },
     {
-      "name": "Q27_PlayerNotifyCompleted",
+      "name": "PlayerNotifyCompleted",
       "address": "005b4e40",
       "lines": [
         {
@@ -713,10 +713,10 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A4Q2",
       "calledFunctions": [
-        "Q27_PlayerNotifyCompleted",
+        "PlayerNotifyCompleted",
         "GetPlayerData",
         "GetQuestState",
-        "QUEST_SendQuestUpdateToPlayer"
+        "SendQuestUpdateToPlayer"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -739,7 +739,7 @@
       ]
     },
     {
-      "name": "Q27_Callback03_ChangedLevel",
+      "name": "ChangedLevelCallback",
       "address": "005b4ea0",
       "lines": [
         {
@@ -749,11 +749,11 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A4Q2",
       "calledFunctions": [
-        "Q27_Callback03_ChangedLevel",
+        "ChangedLevelCallback",
         "GetPlayerData",
         "GetQuestState",
-        "QUEST_SetStateFlag",
-        "QUEST_SetStateAndBroadcast",
+        "SetStateFlag",
+        "SetStateAndBroadcast",
         "IteratePlayerOrMonsterUnits"
       ],
       "usedTypes": [
@@ -773,7 +773,7 @@
       ]
     },
     {
-      "name": "Q27_Callback02_NpcDeactivate",
+      "name": "NpcDeactivateCallback",
       "address": "005b4f90",
       "lines": [
         {
@@ -783,9 +783,9 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A4Q2",
       "calledFunctions": [
-        "Q27_Callback02_NpcDeactivate",
-        "QUEST_SetStateAndBroadcast",
-        "Q27_SpawnDiabloPortal"
+        "NpcDeactivateCallback",
+        "SetStateAndBroadcast",
+        "SpawnDiabloPortal"
       ],
       "usedTypes": [
         "D2QuestArgStrc",
@@ -804,7 +804,7 @@
       ]
     },
     {
-      "name": "Q27_EnableHarrogathWaypoint",
+      "name": "EnableHarrogathWaypoint",
       "address": "005b4ff0",
       "lines": [
         {
@@ -814,7 +814,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A4Q2",
       "calledFunctions": [
-        "Q27_EnableHarrogathWaypoint",
+        "EnableHarrogathWaypoint",
         "FindWaypointIdByLevelId",
         "GetPlayerData",
         "EnableWaypoint"
@@ -837,7 +837,7 @@
       ]
     },
     {
-      "name": "Q27_Callback14_PlayerJoinedGame",
+      "name": "PlayerJoinedGameCallback",
       "address": "005b5030",
       "lines": [
         {
@@ -847,7 +847,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A4Q2",
       "calledFunctions": [
-        "Q27_Callback14_PlayerJoinedGame",
+        "PlayerJoinedGameCallback",
         "GetPlayerData",
         "GetQuestState",
         "UnsetQuestState"
@@ -871,7 +871,7 @@
       ]
     },
     {
-      "name": "Q27_Callback13_PlayerStartedGame",
+      "name": "PlayerStartedGameCallback",
       "address": "005b5080",
       "lines": [
         {
@@ -881,7 +881,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A4Q2",
       "calledFunctions": [
-        "Q27_Callback13_PlayerStartedGame",
+        "PlayerStartedGameCallback",
         "GetPlayerData",
         "GetQuestState",
         "UnsetQuestState"
@@ -905,7 +905,7 @@
       ]
     },
     {
-      "name": "Q27_PlayerCheckNearDiablo",
+      "name": "PlayerCheckNearDiablo",
       "address": "005b5140",
       "lines": [
         {
@@ -915,13 +915,13 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A4Q2",
       "calledFunctions": [
-        "Q27_PlayerCheckNearDiablo",
+        "PlayerCheckNearDiablo",
         "GetPlayerData",
         "GetQuestState",
         "UnitGetRoom",
         "GetQuestDataByQuestNoInternal",
         "DrlgRoomGetAdjacentRoomsList",
-        "Q27_SetTerrorsEndCompleted"
+        "SetTerrorsEndCompleted"
       ],
       "usedTypes": [
         "D2BitBufferStrc",
@@ -947,7 +947,7 @@
       ]
     },
     {
-      "name": "Q27_GetAllSealsActivated",
+      "name": "GetAllSealsActivated",
       "address": "005b5210",
       "lines": [
         {
@@ -957,7 +957,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A4Q2",
       "calledFunctions": [
-        "Q27_GetAllSealsActivated",
+        "GetAllSealsActivated",
         "GetQuestDataByQuestNoInternal"
       ],
       "usedTypes": [
@@ -973,7 +973,7 @@
       ]
     },
     {
-      "name": "Q27_ActivateAllSealsKillChaos",
+      "name": "ActivateAllSealsKillChaos",
       "address": "005b5230",
       "lines": [
         {
@@ -983,14 +983,14 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A4Q2",
       "calledFunctions": [
-        "Q27_ActivateAllSealsKillChaos",
+        "ActivateAllSealsKillChaos",
         "NotifyPlayersAboutEvent",
         "DrlgRoomGetRoomFromAct",
         "DrlgRoomGetLevelIdFromRoom",
         "CheckForModeZeroDeath",
         "StatsGetAlignment",
-        "MONMODE_InitModeChange",
-        "MONSTERAI_ExecuteLifecycleTransition"
+        "MonmodeInitModeChange",
+        "ExecuteLifecycleTransition"
       ],
       "usedTypes": [
         "D2ModeChangeStrc",
@@ -1013,7 +1013,7 @@
       ]
     },
     {
-      "name": "Q27_Callback_08_KillHandler",
+      "name": "KillHandlerCallback",
       "address": "005b52e0",
       "lines": [
         {
@@ -1023,17 +1023,17 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A4Q2",
       "calledFunctions": [
-        "Q27_Callback_08_KillHandler",
-        "Q27_ActivateAllSealsKillChaos",
+        "KillHandlerCallback",
+        "ActivateAllSealsKillChaos",
         "AddQuestTimer",
         "NotifyPlayersAboutEvent",
         "UnitGetRoom",
         "GetTickCount",
         "GetPlayerData",
         "GetQuestState",
-        "QUEST_SetStateAndBroadcast",
+        "SetStateAndBroadcast",
         "IteratePlayerOrMonsterUnits",
-        "QUEST_StubEmpty"
+        "StubEmpty"
       ],
       "usedTypes": [
         "D2QuestArgStrc",
@@ -1056,7 +1056,7 @@
       ]
     },
     {
-      "name": "Q27_InitData",
+      "name": "InitData",
       "address": "005b54c0",
       "lines": [
         {
@@ -1066,7 +1066,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A4Q2",
       "calledFunctions": [
-        "Q27_InitData",
+        "InitData",
         "memset",
         "AllocServerMemory"
       ],
@@ -1083,7 +1083,7 @@
       ]
     },
     {
-      "name": "Objects_InitFn55_DiabloStartPoint",
+      "name": "InitFuncDiabloStartPoint",
       "address": "005b5590",
       "lines": [
         {
@@ -1093,9 +1093,9 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A4Q2",
       "calledFunctions": [
-        "Objects_InitFn55_DiabloStartPoint",
+        "InitFuncDiabloStartPoint",
         "GetQuestDataByQuestNoInternal",
-        "Q27_ActivateAllSealsKillChaos",
+        "ActivateAllSealsKillChaos",
         "AddQuestTimer"
       ],
       "usedTypes": [
@@ -1110,7 +1110,7 @@
       ]
     },
     {
-      "name": "Objects_InitFn56_Seal",
+      "name": "InitFuncSeal",
       "address": "005b5620",
       "lines": [
         {
@@ -1120,7 +1120,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A4Q2",
       "calledFunctions": [
-        "Objects_InitFn56_Seal"
+        "InitFuncSeal"
       ],
       "usedTypes": [
         "D2ObjectInitFnArg"
@@ -1134,7 +1134,7 @@
       ]
     },
     {
-      "name": "OBJOP_A4Q2_DiabloSealActivateKillChaos",
+      "name": "ObjOpDiabloSealActivateKillChaos",
       "address": "005b5630",
       "lines": [
         {
@@ -1144,8 +1144,8 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A4Q2",
       "calledFunctions": [
-        "Q27_ActivateAllSealsKillChaos",
-        "OBJOP_A4Q2_DiabloSealActivateKillChaos",
+        "ActivateAllSealsKillChaos",
+        "ObjOpDiabloSealActivateKillChaos",
         "ChangeAnimMode",
         "ObjectsGetLine",
         "SetEvent",
@@ -1166,7 +1166,7 @@
       ]
     },
     {
-      "name": "Q27_IsDiabloSpawned",
+      "name": "IsDiabloSpawned",
       "address": "005b5730",
       "lines": [
         {
@@ -1176,7 +1176,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A4Q2",
       "calledFunctions": [
-        "Q27_IsDiabloSpawned",
+        "IsDiabloSpawned",
         "GetQuestDataByQuestNoInternal"
       ],
       "usedTypes": [
@@ -1193,7 +1193,7 @@
       ]
     },
     {
-      "name": "Q27_SpawnSealBoss",
+      "name": "SpawnSealBoss",
       "address": "005b5750",
       "lines": [
         {
@@ -1203,10 +1203,10 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A4Q3",
       "calledFunctions": [
-        "Q27_SpawnSealBoss",
+        "SpawnSealBoss",
         "GetCoords",
         "GetQuestDataByQuestNoInternal",
-        "QUEST_SpawnSuperUniqueAtPoint",
+        "SpawnSuperUniqueAtPoint",
         "SetEvent"
       ],
       "usedTypes": [
@@ -1229,7 +1229,7 @@
       ]
     },
     {
-      "name": "Q27_IsClassicGameCompleted",
+      "name": "IsClassicGameCompleted",
       "address": "005b5810",
       "lines": [
         {
@@ -1239,7 +1239,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A4Q3",
       "calledFunctions": [
-        "Q27_IsClassicGameCompleted",
+        "IsClassicGameCompleted",
         "GetQuestDataByQuestNoInternal"
       ],
       "usedTypes": [
@@ -1255,7 +1255,7 @@
       ]
     },
     {
-      "name": "Objects_InitFn78_LastLastPortal",
+      "name": "InitFuncLastLastPortal",
       "address": "005b5840",
       "lines": [
         {
@@ -1265,7 +1265,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A4Q3",
       "calledFunctions": [
-        "Objects_InitFn78_LastLastPortal",
+        "InitFuncLastLastPortal",
         "GetQuestDataByQuestNoInternal",
         "ChangeAnimMode"
       ],
@@ -1282,7 +1282,7 @@
       ]
     },
     {
-      "name": "OBJOP_A4Q2_PandemoniumFortressGate",
+      "name": "ObjOpPandemoniumFortressGate",
       "address": "005b5880",
       "lines": [
         {
@@ -1292,7 +1292,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A4Q2",
       "calledFunctions": [
-        "OBJOP_A4Q2_PandemoniumFortressGate",
+        "ObjOpPandemoniumFortressGate",
         "GetPlayerData",
         "GetQuestState",
         "SetupUpdateEvent_AttachEventSound",
@@ -1306,8 +1306,8 @@
         "NET_D2GS_SERVER_Send_0x5D_QuestState",
         "NET_D2GS_SERVER_Send_0x61_CanGoToAct",
         "LoadAreaOrSpawnPortal",
-        "QUEST_SendQuestInfoToUnit",
-        "Q27_EnableHarrogathWaypoint"
+        "SendQuestInfoToUnit",
+        "EnableHarrogathWaypoint"
       ],
       "usedTypes": [
         "D2BitBufferStrc",

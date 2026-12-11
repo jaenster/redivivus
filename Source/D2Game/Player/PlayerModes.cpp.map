@@ -846,7 +846,7 @@
         "EditItemDataD2ItemCmd",
         "UpsertToUpdateList",
         "RefreshInventory",
-        "QUEST_OnItemPickedUp",
+        "OnItemPickedUp",
         "GetItemAtBodyLoc",
         "SetBodyLoc",
         "GetCoords",

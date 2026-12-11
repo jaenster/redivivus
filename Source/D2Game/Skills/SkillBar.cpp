@@ -325,7 +325,7 @@ BOOL __fastcall SKILLBAR_Callback_FindTargetForTaunt(::SGAMEDATA * pGame, D2Unit
       return 0;
     }
 
-    Ai::AiGeneral::AIGENERAL_GetOwnerData(pUnit, &eMonsterQuestId, &eMonsterUnitType);
+    Ai::AiGeneral::GetOwnerData(pUnit, &eMonsterQuestId, &eMonsterUnitType);
     if (!(eMonsterQuestId == -1 || eMonsterUnitType)) {
       return 0;
     }
@@ -391,8 +391,8 @@ BOOL __fastcall Skills_SrvDoFunc_071_Taunt(::SGAMEDATA * pGame, D2UnitStrc * pUn
       pMonsterAi = 0;
     }
 
-    Monster::AI::SetDwArgsIfNotNeg0x29a(pMonsterAi, -0x29a, -0x29a, -0x29a);
-    Monster::AI::MONSTERAI_SetOwnerGUIDAndType(pTarget, nullptr);
+    Monster::AI::SetArgsIfNotNeg0x29a(pMonsterAi, -0x29a, -0x29a, -0x29a);
+    Monster::AI::SetOwnerGUIDAndType(pTarget, nullptr);
     GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pTarget, UNITEVENTCALLBACK_AITHINK, 0);
     GAME::Event::SetEvent(pGame, pTarget, 2, pGame->dwGameFrame + 1, 0, 0);
     D2Common::Units::SetTargetUnitForDynamicUnit(pTarget, pUnit);
@@ -1169,8 +1169,8 @@ static BOOL __stdcall SKILLBAR_InitChargeTarget(::SGAMEDATA * pGame, D2UnitStrc 
       return 0;
     }
 
-    Monsters::MONSTER_RecalculateCombatStats(pUnit, eD2MonsterAnimMode_ns::Attack1);
-    Monsters::MONSTER_AttackTarget(pUnit, pGame);
+    Monsters::RecalculateCombatStats(pUnit, eD2MonsterAnimMode_ns::Attack1);
+    Monsters::AttackTarget(pUnit, pGame);
     UNIT::SUnitDmg::DAMAGE_ProcessCombatQueueEntry(pGame, pUnit, pTarget, 0);
     D2Common::Skills::SetParam3(pSkill, !pTarget ? UNIT_COUNT : UnitGetType(pTarget));
     D2Common::Skills::SetParam4(pSkill, !pTarget ? -1 : UnitGetId(pTarget));

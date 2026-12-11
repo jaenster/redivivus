@@ -36,7 +36,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00543540",
+      "name": "GetPlayerInteractedNpcs",
       "address": "00543540",
       "lines": [
         {
@@ -46,7 +46,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "Unreferenced_00543540",
+        "GetPlayerInteractedNpcs",
         "GetPlayerData"
       ],
       "usedTypes": [
@@ -67,7 +67,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00543560",
+      "name": "GetSuperUniqueHcIdx",
       "address": "00543560",
       "lines": [
         {
@@ -77,7 +77,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "Unreferenced_00543560"
+        "GetSuperUniqueHcIdx"
       ],
       "dh": "dc5559e4",
       "paramStorage": [
@@ -118,7 +118,7 @@
       ]
     },
     {
-      "name": "QUEST_AttachToUnit",
+      "name": "sAttachToUnit",
       "address": "005435c0",
       "lines": [
         {
@@ -128,7 +128,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "QUEST_AttachToUnit",
+        "sAttachToUnit",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -192,7 +192,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00543690",
+      "name": "Unknown1",
       "address": "00543690",
       "lines": [
         {
@@ -202,7 +202,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "Unreferenced_00543690"
+        "Unknown1"
       ],
       "dh": "874a3b53",
       "paramStorage": [
@@ -217,7 +217,7 @@
       ]
     },
     {
-      "name": "QUEST_AttachToUnitByQuestId",
+      "name": "AttachToUnitByQuestId",
       "address": "005436b0",
       "lines": [
         {
@@ -227,15 +227,15 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "QUEST_AttachToUnitByQuestId",
+        "AttachToUnitByQuestId",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "GetQuestDataByQuestNoInternal",
-        "Q04_SetRescueTrigger",
-        "QUEST_AttachToUnit",
-        "Q09_OnPlayerJoinNoop",
-        "Q14_OnPlayerJoinNoop"
+        "SetRescueTrigger",
+        "sAttachToUnit",
+        "OnPlayerJoinNoop",
+        "OnPlayerJoinNoop"
       ],
       "usedTypes": [
         "D2QuestDataStrc",
@@ -360,7 +360,7 @@
       ]
     },
     {
-      "name": "QUEST_DispatchBroadcast",
+      "name": "sDispatchBroadcast",
       "address": "005438e0",
       "lines": [
         {
@@ -370,7 +370,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "QUEST_DispatchBroadcast",
+        "sDispatchBroadcast",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
@@ -404,7 +404,7 @@
       ]
     },
     {
-      "name": "QUEST_DispatchToUnit",
+      "name": "sDispatchToUnit",
       "address": "005439a0",
       "lines": [
         {
@@ -414,7 +414,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "QUEST_DispatchToUnit",
+        "sDispatchToUnit",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -439,7 +439,7 @@
       ]
     },
     {
-      "name": "QUEST_OnMonsterKilled",
+      "name": "OnMonsterKilled",
       "address": "00543a30",
       "lines": [
         {
@@ -449,14 +449,14 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "QUEST_OnMonsterKilled",
+        "OnMonsterKilled",
         "GetFirstClientOfGame",
         "CLIENTS_GetControlUnit",
-        "AIGENERAL_GetOwnerData",
+        "GetOwnerData",
         "FindUnitFromTable",
         "CheckMonsterType",
         "GetBossNo",
-        "QUEST_DispatchToUnit"
+        "sDispatchToUnit"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -483,7 +483,7 @@
       ]
     },
     {
-      "name": "QUEST_OnPlayerEnteredArea",
+      "name": "OnPlayerEnteredArea",
       "address": "00543b90",
       "lines": [
         {
@@ -493,8 +493,8 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "QUEST_OnPlayerEnteredArea",
-        "QUEST_DispatchBroadcast"
+        "OnPlayerEnteredArea",
+        "sDispatchBroadcast"
       ],
       "usedTypes": [
         "D2QuestArgStrc",
@@ -523,7 +523,7 @@
       ]
     },
     {
-      "name": "QUEST_OnPlayerDisconnect",
+      "name": "OnPlayerDisconnect",
       "address": "00543bd0",
       "lines": [
         {
@@ -533,9 +533,9 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "QUEST_OnPlayerDisconnect",
+        "OnPlayerDisconnect",
         "GetFirstItem",
-        "QUEST_DispatchBroadcast",
+        "sDispatchBroadcast",
         "GetNextItem",
         "GetCarriedItem",
         "ItemsGetLine",
@@ -566,7 +566,7 @@
       ]
     },
     {
-      "name": "QUEST_OnUnitInteraction_Unused",
+      "name": "OnUnitInteraction",
       "address": "00543ce0",
       "lines": [
         {
@@ -576,8 +576,8 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "QUEST_OnUnitInteraction_Unused",
-        "QUEST_DispatchToUnit"
+        "OnUnitInteraction",
+        "sDispatchToUnit"
       ],
       "usedTypes": [
         "D2QuestArgStrc",
@@ -601,7 +601,7 @@
       ]
     },
     {
-      "name": "QUEST_OnNpcInteraction",
+      "name": "OnNpcInteraction",
       "address": "00543d10",
       "lines": [
         {
@@ -611,9 +611,9 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "QUEST_OnNpcInteraction",
+        "OnNpcInteraction",
         "CLIENT_GetGame",
-        "QUEST_DispatchBroadcast"
+        "sDispatchBroadcast"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -642,7 +642,7 @@
       ]
     },
     {
-      "name": "QUEST_OnNpcDeactivate",
+      "name": "OnNpcDeactivate",
       "address": "00543d50",
       "lines": [
         {
@@ -652,8 +652,8 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "QUEST_OnNpcDeactivate",
-        "QUEST_DispatchBroadcast"
+        "OnNpcDeactivate",
+        "sDispatchBroadcast"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -676,7 +676,7 @@
       ]
     },
     {
-      "name": "QUEST_OnItemPickedUp",
+      "name": "OnItemPickedUp",
       "address": "00543d80",
       "lines": [
         {
@@ -686,8 +686,8 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "QUEST_OnItemPickedUp",
-        "QUEST_DispatchToUnit"
+        "OnItemPickedUp",
+        "sDispatchToUnit"
       ],
       "usedTypes": [
         "D2QuestArgStrc",
@@ -711,7 +711,7 @@
       ]
     },
     {
-      "name": "QUEST_OnItemDropped",
+      "name": "OnItemDropped",
       "address": "00543db0",
       "lines": [
         {
@@ -721,8 +721,8 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "QUEST_OnItemDropped",
-        "QUEST_DispatchToUnit"
+        "OnItemDropped",
+        "sDispatchToUnit"
       ],
       "usedTypes": [
         "D2QuestArgStrc",
@@ -746,7 +746,7 @@
       ]
     },
     {
-      "name": "QUEST_OnItemEvent_Unused",
+      "name": "OnItemEvent",
       "address": "00543de0",
       "lines": [
         {
@@ -756,8 +756,8 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "QUEST_OnItemEvent_Unused",
-        "QUEST_DispatchToUnit"
+        "OnItemEvent",
+        "sDispatchToUnit"
       ],
       "usedTypes": [
         "D2QuestArgStrc",
@@ -777,7 +777,7 @@
       ]
     },
     {
-      "name": "QUEST_ProcessQuestTimers",
+      "name": "ProcessQuestTimers",
       "address": "00543e10",
       "lines": [
         {
@@ -787,7 +787,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "QUEST_ProcessQuestTimers",
+        "ProcessQuestTimers",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -849,7 +849,7 @@
       ]
     },
     {
-      "name": "QUEST_GetQuestLogDisplayState",
+      "name": "GetQuestLogDisplayState",
       "address": "00543f90",
       "lines": [
         {
@@ -859,7 +859,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "QUEST_GetQuestLogDisplayState",
+        "GetQuestLogDisplayState",
         "GetQuestState",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -888,7 +888,7 @@
       ]
     },
     {
-      "name": "QUEST_DebugPrint",
+      "name": "DebugPrint",
       "address": "00544070",
       "lines": [
         {
@@ -898,7 +898,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "QUEST_DebugPrint",
+        "DebugPrint",
         "PrepareClientMessage"
       ],
       "usedTypes": [
@@ -926,7 +926,7 @@
       ]
     },
     {
-      "name": "QUEST_RemoveItemFromInventory",
+      "name": "sRemoveItemFromInventory",
       "address": "005440a0",
       "lines": [
         {
@@ -936,7 +936,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "QUEST_RemoveItemFromInventory",
+        "sRemoveItemFromInventory",
         "SUNIT_GetClient",
         "SetServerSideFlag",
         "GetContainingInventoryPage",
@@ -979,7 +979,7 @@
       ]
     },
     {
-      "name": "QUEST_RemoveQuestItemFromPlayer",
+      "name": "RemoveQuestItemFromPlayer",
       "address": "00544160",
       "lines": [
         {
@@ -989,9 +989,9 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "QUEST_RemoveQuestItemFromPlayer",
+        "RemoveQuestItemFromPlayer",
         "HasQuestItem",
-        "QUEST_RemoveItemFromInventory"
+        "sRemoveItemFromInventory"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1015,7 +1015,7 @@
       ]
     },
     {
-      "name": "QUEST_SendQuestUpdateToPlayer",
+      "name": "SendQuestUpdateToPlayer",
       "address": "00544190",
       "lines": [
         {
@@ -1025,7 +1025,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "QUEST_SendQuestUpdateToPlayer",
+        "SendQuestUpdateToPlayer",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -1034,10 +1034,10 @@
         "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
         "GetPlayerData",
-        "QUEST_GetQuestLogDisplayState",
+        "GetQuestLogDisplayState",
         "QUEST_SendQuestUpdateToPlayer_HaltTail",
         "GetDenMonstersLeftToKillCount",
-        "Q32_GetRemainingPrisonersCount",
+        "GetRemainingPrisonersCount",
         "NET_D2GS_SERVER_Send_0x5D_QuestState"
       ],
       "usedTypes": [
@@ -1095,7 +1095,7 @@
       ]
     },
     {
-      "name": "QUEST_SetStateAndBroadcast",
+      "name": "SetStateAndBroadcast",
       "address": "00544300",
       "lines": [
         {
@@ -1105,7 +1105,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "QUEST_SetStateAndBroadcast",
+        "SetStateAndBroadcast",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -1143,7 +1143,7 @@
       ]
     },
     {
-      "name": "QUEST_SetStateFlag",
+      "name": "SetStateFlag",
       "address": "00544350",
       "lines": [
         {
@@ -1153,7 +1153,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "QUEST_SetStateFlag",
+        "SetStateFlag",
         "PrepareClientMessage",
         "__security_check_cookie"
       ],
@@ -1183,7 +1183,7 @@
       ]
     },
     {
-      "name": "QUEST_OnNpcGossip",
+      "name": "OnNpcGossip",
       "address": "005443b0",
       "lines": [
         {
@@ -1193,9 +1193,9 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "QUEST_OnNpcGossip",
+        "OnNpcGossip",
         "FindUnitFromTable",
-        "QUEST_DispatchBroadcast"
+        "sDispatchBroadcast"
       ],
       "usedTypes": [
         "D2QuestArgStrc",
@@ -1225,7 +1225,7 @@
       ]
     },
     {
-      "name": "QUEST_ResetQuestDataForReconnect",
+      "name": "sResetQuestDataForReconnect",
       "address": "00544410",
       "lines": [
         {
@@ -1235,7 +1235,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "QUEST_ResetQuestDataForReconnect",
+        "sResetQuestDataForReconnect",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1259,7 +1259,7 @@
       ]
     },
     {
-      "name": "QUEST_GetQuestSpecificDataPtr",
+      "name": "GetQuestSpecificDataPtr",
       "address": "00544470",
       "lines": [
         {
@@ -1269,7 +1269,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "QUEST_GetQuestSpecificDataPtr",
+        "GetQuestSpecificDataPtr",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1322,7 +1322,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x29_GAMEQUESTRECORD_Prepare",
+      "name": "SendGameQuestRecordPrepare",
       "address": "00544520",
       "lines": [
         {
@@ -1332,7 +1332,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x29_GAMEQUESTRECORD_Prepare",
+        "SendGameQuestRecordPrepare",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -1359,7 +1359,7 @@
       ]
     },
     {
-      "name": "QUEST_NpcWantsInteract",
+      "name": "NpcWantsInteract",
       "address": "00544590",
       "lines": [
         {
@@ -1369,7 +1369,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "QUEST_NpcWantsInteract",
+        "NpcWantsInteract",
         "SUNIT_GetClient",
         "GetAct",
         "GetPlayerData",
@@ -1406,7 +1406,7 @@
       ]
     },
     {
-      "name": "QUEST_SetQuestRecordState",
+      "name": "SetQuestRecordState",
       "address": "00544720",
       "lines": [
         {
@@ -1416,7 +1416,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "QUEST_SetQuestRecordState",
+        "SetQuestRecordState",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -1445,7 +1445,7 @@
       ]
     },
     {
-      "name": "QUEST_GetQuestRecordState",
+      "name": "GetQuestRecordState",
       "address": "00544760",
       "lines": [
         {
@@ -1455,7 +1455,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "QUEST_GetQuestRecordState",
+        "GetQuestRecordState",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -1483,7 +1483,7 @@
       ]
     },
     {
-      "name": "QUEST_DispatchMonsterCreateToA2Q4",
+      "name": "DispatchMonsterCreateToA2Q4",
       "address": "005447a0",
       "lines": [
         {
@@ -1493,9 +1493,9 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "QUEST_DispatchMonsterCreateToA2Q4",
-        "A2Q4_OnJerhynCreated_NoOp",
-        "A2Q4_OnAct2Guard2Created_NoOp"
+        "DispatchMonsterCreateToA2Q4",
+        "OnJerhynCreatedNoOp",
+        "OnAct2Guard2CreatedNoOp"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -1527,7 +1527,7 @@
       ]
     },
     {
-      "name": "QUEST_GetSistersToTheSlaughterSpecificFlag",
+      "name": "GetSistersToTheSlaughterSpecificFlag",
       "address": "005447f0",
       "lines": [
         {
@@ -1537,8 +1537,8 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "QUEST_GetSistersToTheSlaughterSpecificFlag",
-        "Q06_GetQuestSpecificFlag",
+        "GetSistersToTheSlaughterSpecificFlag",
+        "GetQuestSpecificFlag",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1556,7 +1556,7 @@
       ]
     },
     {
-      "name": "QUEST_HandleClientQuestMessage",
+      "name": "HandleClientQuestMessage",
       "address": "00544840",
       "lines": [
         {
@@ -1566,12 +1566,12 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "QUEST_HandleClientQuestMessage",
+        "HandleClientQuestMessage",
         "FindUnitFromTable",
         "AlreadyHoldingItem",
         "ItemsGetLine",
-        "Q04_SendStonesOrderToClient",
-        "Q14_SendTombLevelInfo"
+        "SendStonesOrderToClient",
+        "SendTombLevelInfo"
       ],
       "usedTypes": [
         "D2ItemsTxt",
@@ -1595,7 +1595,7 @@
       ]
     },
     {
-      "name": "Objects_InitFn18_JerhynPosition",
+      "name": "InitFuncJerhynPosition",
       "address": "005448b0",
       "lines": [
         {
@@ -1605,7 +1605,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "Objects_InitFn18_JerhynPosition",
+        "InitFuncJerhynPosition",
         "PlaceJerhyn"
       ],
       "usedTypes": [
@@ -1622,7 +1622,7 @@
       ]
     },
     {
-      "name": "Objects_InitFn19_JerhynPosition",
+      "name": "InitFuncJerhynPosition2",
       "address": "005448e0",
       "lines": [
         {
@@ -1632,8 +1632,8 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "Objects_InitFn19_JerhynPosition",
-        "QUEST_PlaceGuardInFrontOfJerhyn"
+        "InitFuncJerhynPosition2",
+        "PlaceGuardInFrontOfJerhyn"
       ],
       "usedTypes": [
         "D2ObjectInitFnArg",
@@ -1649,7 +1649,7 @@
       ]
     },
     {
-      "name": "Objects_InitFn20_TaintedSunAltar",
+      "name": "InitFuncTaintedSunAltar",
       "address": "00544910",
       "lines": [
         {
@@ -1659,8 +1659,8 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "Objects_InitFn20_TaintedSunAltar",
-        "Q11_OnViperAmuletInit",
+        "InitFuncTaintedSunAltar",
+        "OnViperAmuletInit",
         "ChangeAnimMode"
       ],
       "usedTypes": [
@@ -1678,7 +1678,7 @@
       ]
     },
     {
-      "name": "Objects_InitFn15_Malus",
+      "name": "InitFuncMalus",
       "address": "00544950",
       "lines": [
         {
@@ -1688,8 +1688,8 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "Objects_InitFn15_Malus",
-        "Q04_UpdateCainNpcAnimState",
+        "InitFuncMalus",
+        "UpdateCainNpcAnimState",
         "ChangeAnimMode"
       ],
       "usedTypes": [
@@ -1707,7 +1707,7 @@
       ]
     },
     {
-      "name": "Objects_InitFn07_CainGibbet",
+      "name": "InitFuncCainGibbet",
       "address": "00544990",
       "lines": [
         {
@@ -1717,8 +1717,8 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "Objects_InitFn07_CainGibbet",
-        "Q04_InitializeCainGibbetObject",
+        "InitFuncCainGibbet",
+        "InitCainGibbetObject",
         "ChangeAnimMode"
       ],
       "usedTypes": [
@@ -1736,7 +1736,7 @@
       ]
     },
     {
-      "name": "QUESTS_DispatchObjectEvent",
+      "name": "DispatchObjectEvent",
       "address": "005449e0",
       "lines": [
         {
@@ -1746,27 +1746,27 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "QUESTS_DispatchObjectEvent",
+        "DispatchObjectEvent",
         "UnitGetRoom",
-        "Q19_UpdateSewerStairsObject",
+        "UpdateSewerStairsObject",
         "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
-        "Q04_UpdateCainPortalInTown",
-        "Q33_AnyaTimerCallback",
-        "Q32_PrisonerTimerCallback",
-        "MakeTownPortalFromScroolTree",
+        "UpdateCainPortalInTown",
+        "AnyaTimerCallback",
+        "PrisonerTimerCallback",
+        "CreateTownPortalFromScroolTree",
         "BlockHaremRoomForPlayerAccess",
         "ChangeAnimMode",
         "SpawnMonsterAtUnit",
-        "Q27_SpawnSealBoss",
-        "Q04_DropShieldRewards",
-        "Q23_TimerCallback_MephistoApproach",
-        "Q05_TriggerCountessDeathEffect",
-        "Q28_TimerCallback_DropForgeRunes",
-        "Q34_SpawnNihlathakPortalTimer",
+        "SpawnSealBoss",
+        "DropShieldRewards",
+        "TimerCallbackMephistoApproach",
+        "TriggerCountessDeathEffect",
+        "TimerCallbackDropForgeRunes",
+        "SpawnNihlathakPortalTimer",
         "SpawnFrozenAnya",
-        "Q33_KillAnyaMonsterTimer",
-        "Q35_SpawnAncientTimer"
+        "KillAnyaMonsterTimer",
+        "SpawnAncientTimer"
       ],
       "usedTypes": [
         "D2QuestDataStrc",
@@ -1789,7 +1789,7 @@
       ]
     },
     {
-      "name": "Objects_InitFn23_LamEsenTome",
+      "name": "InitFuncLamEsenTome",
       "address": "00544e30",
       "lines": [
         {
@@ -1799,8 +1799,8 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "Objects_InitFn23_LamEsenTome",
-        "Q18_InitObjectMode",
+        "InitFuncLamEsenTome",
+        "InitObjectMode",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1820,7 +1820,7 @@
       ]
     },
     {
-      "name": "QUEST_CheckGoldenBirdDrop",
+      "name": "CheckGoldenBirdDrop",
       "address": "00544e80",
       "lines": [
         {
@@ -1830,11 +1830,11 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "QUEST_CheckGoldenBirdDrop",
+        "CheckGoldenBirdDrop",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
-        "Q21_CheckGoldenBirdDropConditions"
+        "CheckGoldenBirdDropConditions"
       ],
       "usedTypes": [
         "D2QuestDataStrc",
@@ -1857,7 +1857,7 @@
       ]
     },
     {
-      "name": "QUEST_OnGoldenBirdCouncilKilled",
+      "name": "OnGoldenBirdCouncilKilled",
       "address": "00544f20",
       "lines": [
         {
@@ -1867,11 +1867,11 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "QUEST_OnGoldenBirdCouncilKilled",
+        "OnGoldenBirdCouncilKilled",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
-        "Q22_OnCouncilMemberKilled"
+        "OnCouncilMemberKilled"
       ],
       "usedTypes": [
         "D2QuestDataStrc",
@@ -1894,7 +1894,7 @@
       ]
     },
     {
-      "name": "QUEST_MarkNPCsAsIntroduced",
+      "name": "sMarkNPCsAsIntroduced",
       "address": "00544f60",
       "lines": [
         {
@@ -1904,7 +1904,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "QUEST_MarkNPCsAsIntroduced",
+        "sMarkNPCsAsIntroduced",
         "GetPlayerData",
         "INTRONPC_SetSpokenWithNPC_Intro2"
       ],
@@ -1936,7 +1936,7 @@
       ]
     },
     {
-      "name": "QUEST_SetActNpcIntroFlags",
+      "name": "sSetActNpcIntroFlags",
       "address": "00544fa0",
       "lines": [
         {
@@ -1946,7 +1946,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "QUEST_SetActNpcIntroFlags",
+        "sSetActNpcIntroFlags",
         "GetPlayerData",
         "INTRONPC_SetSpokenWithNPC_Intro2"
       ],
@@ -1974,7 +1974,7 @@
       ]
     },
     {
-      "name": "INTRONPC_FillInPacketWithIntroNpcIds",
+      "name": "sIntroNPCFillInPacketWithIntroNpcIds",
       "address": "00545090",
       "lines": [
         {
@@ -1984,7 +1984,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "INTRONPC_FillInPacketWithIntroNpcIds",
+        "sIntroNPCFillInPacketWithIntroNpcIds",
         "INTRONPC_CheckIfSpokenWithNPC_Intro2"
       ],
       "usedTypes": [
@@ -2013,7 +2013,7 @@
       ]
     },
     {
-      "name": "INTRONPC_FillInPacketWithIntroNpcIdsInAct",
+      "name": "IntroNPCFillInPacketWithIntroNpcIdsInAct",
       "address": "00545100",
       "lines": [
         {
@@ -2024,9 +2024,9 @@
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
         "IterateNpcIntroUnits",
-        "INTRONPC_FillInPacketWithIntroNpcIdsInAct",
+        "IntroNPCFillInPacketWithIntroNpcIdsInAct",
         "GetPlayerData",
-        "INTRONPC_FillInPacketWithIntroNpcIds",
+        "sIntroNPCFillInPacketWithIntroNpcIds",
         "SUNIT_GetClient",
         "NET_D2GS_SERVER_Send_0x91_WELCOME_BACK",
         "__security_check_cookie"
@@ -2057,7 +2057,7 @@
       ]
     },
     {
-      "name": "Unreferenced_005451b0",
+      "name": "Unknown2",
       "address": "005451b0",
       "lines": [
         {
@@ -2067,7 +2067,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "Unreferenced_005451b0",
+        "Unknown2",
         "GetFirstItem",
         "GetCarriedItem",
         "ItemsGetLine",
@@ -2086,7 +2086,7 @@
       ]
     },
     {
-      "name": "QUESTGUID_AddPlayerToList",
+      "name": "AddPlayerToList",
       "address": "00545200",
       "lines": [
         {
@@ -2096,7 +2096,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "QUESTGUID_AddPlayerToList"
+        "AddPlayerToList"
       ],
       "usedTypes": [
         "D2QuestGUIDStrc",
@@ -2116,7 +2116,7 @@
       ]
     },
     {
-      "name": "QUESTGUID_RemovePlayerFromList",
+      "name": "RemovePlayerFromList",
       "address": "00545240",
       "lines": [
         {
@@ -2126,7 +2126,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "QUESTGUID_RemovePlayerFromList"
+        "RemovePlayerFromList"
       ],
       "usedTypes": [
         "D2QuestGUIDStrc",
@@ -2146,7 +2146,7 @@
       ]
     },
     {
-      "name": "QUESTGUID_SearchForValueInIntArray32",
+      "name": "SearchForValueInIntArray32",
       "address": "00545290",
       "lines": [
         {
@@ -2156,7 +2156,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "QUESTGUID_SearchForValueInIntArray32"
+        "SearchForValueInIntArray32"
       ],
       "usedTypes": [
         "D2QuestGUIDStrc",
@@ -2175,7 +2175,7 @@
       ]
     },
     {
-      "name": "QUEST_HasPlayerParticipated",
+      "name": "HasPlayerParticipated",
       "address": "005452c0",
       "lines": [
         {
@@ -2185,7 +2185,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "QUEST_HasPlayerParticipated"
+        "HasPlayerParticipated"
       ],
       "usedTypes": [
         "D2QuestDataStrc",
@@ -2204,7 +2204,7 @@
       ]
     },
     {
-      "name": "Unreferenced_005452f0",
+      "name": "Unknown3",
       "address": "005452f0",
       "lines": [
         {
@@ -2214,7 +2214,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "Unreferenced_005452f0"
+        "Unknown3"
       ],
       "dh": "7926d4da",
       "paramStorage": [
@@ -2225,7 +2225,7 @@
       ]
     },
     {
-      "name": "QUESTGUID_SetPlayerCountToZero",
+      "name": "SetPlayerCountToZero",
       "address": "00545300",
       "lines": [
         {
@@ -2235,7 +2235,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "QUESTGUID_SetPlayerCountToZero"
+        "SetPlayerCountToZero"
       ],
       "usedTypes": [
         "D2QuestGUIDStrc"
@@ -2249,7 +2249,7 @@
       ]
     },
     {
-      "name": "QUESTGUID_RemovePlayerFromQuest",
+      "name": "RemovePlayerFromQuest",
       "address": "00545310",
       "lines": [
         {
@@ -2259,8 +2259,8 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "QUESTGUID_RemovePlayerFromQuest",
-        "QUESTGUID_RemovePlayerFromList"
+        "RemovePlayerFromQuest",
+        "RemovePlayerFromList"
       ],
       "usedTypes": [
         "D2QuestArgStrc",
@@ -2336,7 +2336,7 @@
       ]
     },
     {
-      "name": "Unreferenced_005454e0",
+      "name": "RemoveItemFromRoomAndDelete",
       "address": "005454e0",
       "lines": [
         {
@@ -2346,7 +2346,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "Unreferenced_005454e0",
+        "RemoveItemFromRoomAndDelete",
         "UnitGetRoom",
         "AllocDrlgDelete",
         "RemoveCollisionVector",
@@ -2383,7 +2383,7 @@
         "SetRewardAndFinishFlags",
         "GetPlayerData",
         "GetQuestState",
-        "QUESTGUID_RemovePlayerFromList"
+        "RemovePlayerFromList"
       ],
       "usedTypes": [
         "D2BitBufferStrc",
@@ -2405,7 +2405,7 @@
       ]
     },
     {
-      "name": "QUEST_SendQuestInfoToUnit",
+      "name": "SendQuestInfoToUnit",
       "address": "005455b0",
       "lines": [
         {
@@ -2415,7 +2415,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "QUEST_SendQuestInfoToUnit",
+        "SendQuestInfoToUnit",
         "GetPlayerData",
         "SUNIT_GetClient",
         "NET_D2GS_SERVER_Send_0x28_PlayerQuestInfo"
@@ -2442,7 +2442,7 @@
       ]
     },
     {
-      "name": "QUEST_SetSuccessFinishStates",
+      "name": "SetSuccessFinishStates",
       "address": "005455f0",
       "lines": [
         {
@@ -2452,7 +2452,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "QUEST_SetSuccessFinishStates",
+        "SetSuccessFinishStates",
         "FindUnitFromTable",
         "GetPlayerData",
         "GetQuestState",
@@ -2489,7 +2489,7 @@
       ]
     },
     {
-      "name": "QUEST_SendNpcInfoPacket",
+      "name": "SendNpcInfoPacket",
       "address": "005456a0",
       "lines": [
         {
@@ -2499,7 +2499,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "QUEST_SendNpcInfoPacket",
+        "SendNpcInfoPacket",
         "SUNIT_GetClient",
         "NET_D2GS_SERVER_Send_0x27_NpcInfo"
       ],
@@ -2525,7 +2525,7 @@
       ]
     },
     {
-      "name": "QUESTS_SendQuestInfoAndEventTrigger",
+      "name": "SendQuestInfoAndEventTrigger",
       "address": "005456f0",
       "lines": [
         {
@@ -2535,7 +2535,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "QUESTS_SendQuestInfoAndEventTrigger",
+        "SendQuestInfoAndEventTrigger",
         "GetPlayerData",
         "SUNIT_GetClient",
         "NET_D2GS_SERVER_Send_0x28_PlayerQuestInfo",
@@ -2597,7 +2597,7 @@
       ]
     },
     {
-      "name": "QUEST_SendNpcGossipPacket",
+      "name": "SendNpcGossipPacket",
       "address": "00545780",
       "lines": [
         {
@@ -2607,15 +2607,15 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "QUEST_SendNpcGossipPacket",
+        "SendNpcGossipPacket",
         "AllocTxtMessageForPacket0x27",
         "SUNIT_GetClient",
         "CLIENT_GetGame",
-        "QUEST_DispatchBroadcast",
+        "sDispatchBroadcast",
         "BuildPacket0x27Messages",
         "NET_D2GS_SERVER_Send_0x27_NpcInfo",
         "FreeTxtMessageForPacket0x27",
-        "NET_D2GS_SERVER_Send_0x29_GAMEQUESTRECORD_Prepare"
+        "SendGameQuestRecordPrepare"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -2653,7 +2653,7 @@
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
         "IsPortalFromDuriel",
-        "Q14_GetTyraelSpawnCoords"
+        "GetTyraelSpawnCoords"
       ],
       "usedTypes": [
         "D2RoomStrc *",
@@ -2682,7 +2682,7 @@
       ]
     },
     {
-      "name": "QUESTS_OpenQuestChest",
+      "name": "OpenQuestChest",
       "address": "00545850",
       "lines": [
         {
@@ -2692,7 +2692,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "QUESTS_OpenQuestChest",
+        "OpenQuestChest",
         "GetCoords",
         "ObjectsGetLine",
         "ChangeAnimMode",
@@ -2747,7 +2747,7 @@
       ]
     },
     {
-      "name": "QUEST_SendQuestStatePacket",
+      "name": "SendQuestStatePacket",
       "address": "00545920",
       "lines": [
         {
@@ -2757,7 +2757,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "QUEST_SendQuestStatePacket",
+        "SendQuestStatePacket",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
@@ -2790,7 +2790,7 @@
       ]
     },
     {
-      "name": "QUEST_StubEmpty",
+      "name": "StubEmpty",
       "address": "00545990",
       "lines": [
         {
@@ -2800,7 +2800,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "QUEST_StubEmpty"
+        "StubEmpty"
       ],
       "usedTypes": [
         "D2QuestArgStrc",
@@ -2823,7 +2823,7 @@
       ]
     },
     {
-      "name": "QUEST_SpawnMonsterNearCoords",
+      "name": "SpawnMonsterNearCoords",
       "address": "005459a0",
       "lines": [
         {
@@ -2833,7 +2833,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "QUEST_SpawnMonsterNearCoords",
+        "SpawnMonsterNearCoords",
         "DrlgRoomGetRoomCoordinates",
         "FindSpawnableLocation",
         "SpawnMonsterAtRoomPos",
@@ -2877,7 +2877,7 @@
       ]
     },
     {
-      "name": "QUEST_OnUniqueMonsterSpawned",
+      "name": "OnUniqueMonsterSpawned",
       "address": "00545b50",
       "lines": [
         {
@@ -2887,11 +2887,11 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "QUEST_OnUniqueMonsterSpawned",
+        "OnUniqueMonsterSpawned",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
-        "Q22_TrackCouncilKill",
-        "Q35_Noop"
+        "TrackCouncilKill",
+        "OnUniqueMonsterSpawned"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -2912,7 +2912,7 @@
       ]
     },
     {
-      "name": "QUEST_CheckSpecialLevelCondition",
+      "name": "CheckSpecialLevelCondition",
       "address": "00545b80",
       "lines": [
         {
@@ -2922,11 +2922,11 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "QUEST_CheckSpecialLevelCondition",
-        "Q14_IsPortalNotCreated",
-        "Q23_CheckDuranceOfHateLevel2",
-        "Q35_CheckQuestNotStarted",
-        "Q36_IsBaalAlive"
+        "CheckSpecialLevelCondition",
+        "IsPortalNotCreated",
+        "CheckDuranceOfHateLevel2",
+        "CheckQuestNotStarted",
+        "IsBaalAlive"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -2955,7 +2955,7 @@
       ]
     },
     {
-      "name": "QUEST_SpawnSuperUniqueAtPoint",
+      "name": "SpawnSuperUniqueAtPoint",
       "address": "00545c30",
       "lines": [
         {
@@ -2965,7 +2965,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "QUEST_SpawnSuperUniqueAtPoint",
+        "SpawnSuperUniqueAtPoint",
         "MapSuperUniqueId",
         "UnitGetRoom",
         "DungeonFindRoomGame",
@@ -3003,7 +3003,7 @@
       ]
     },
     {
-      "name": "QUEST_DispatchPresetObjectLoad",
+      "name": "DispatchPresetObjectLoad",
       "address": "00545c90",
       "lines": [
         {
@@ -3013,10 +3013,10 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "QUEST_DispatchPresetObjectLoad",
-        "Q33_OnPresetObjectLoad1",
-        "Q33_OnPresetObjectLoad2",
-        "Q31_OnPresetObjectLoad"
+        "DispatchPresetObjectLoad",
+        "OnPresetObjectLoad1",
+        "OnPresetObjectLoad2",
+        "OnPresetObjectLoad"
       ],
       "usedTypes": [
         "D2MapAIStrc",
@@ -3053,7 +3053,7 @@
         "AttachToUnit",
         "DrlgRoomGetLevelIdFromRoom",
         "LevelsGetLine",
-        "QUEST_AttachToUnitByQuestId",
+        "AttachToUnitByQuestId",
         "PrepareClientMessage"
       ],
       "usedTypes": [
@@ -3085,7 +3085,7 @@
       ]
     },
     {
-      "name": "QUEST_InitializeQuestDataStruct",
+      "name": "sInitQuestDataStruct",
       "address": "00545d40",
       "lines": [
         {
@@ -3095,7 +3095,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "QUEST_InitializeQuestDataStruct",
+        "sInitQuestDataStruct",
         "memset"
       ],
       "usedTypes": [
@@ -3222,9 +3222,9 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "QUEST_GetQuestLogDisplayState",
+        "GetQuestLogDisplayState",
         "GetDenMonstersLeftToKillCount",
-        "Q32_GetRemainingPrisonersCount",
+        "GetRemainingPrisonersCount",
         "GetQuestState",
         "GetHoradricStaffTombLevelId",
         "NET_D2GS_SERVER_Send_0x50_QuestSpecial",
@@ -3258,7 +3258,7 @@
       ]
     },
     {
-      "name": "QUEST_OnPlayerJoinGame",
+      "name": "OnPlayerJoinGame",
       "address": "00546270",
       "lines": [
         {
@@ -3268,17 +3268,17 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "QUEST_OnPlayerJoinGame",
+        "OnPlayerJoinGame",
         "SUNIT_GetClient",
         "NET_D2GS_SERVER_Send_0x5E_QUESTPICKS",
         "GetPlayerData",
         "NET_D2GS_SERVER_Send_0x28_PlayerQuestInfo",
-        "NET_D2GS_SERVER_Send_0x29_GAMEQUESTRECORD_Prepare",
+        "SendGameQuestRecordPrepare",
         "__security_check_cookie",
         "QuestDataBool",
         "NET_D2GS_SERVER_Send_0x89_QUESTEVENTTRIGGER",
         "GetQuestState",
-        "QUEST_ResetQuestDataForReconnect",
+        "sResetQuestDataForReconnect",
         "SetQuestState",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -3318,7 +3318,7 @@
       ]
     },
     {
-      "name": "ITEM_RewardItemInInventory",
+      "name": "ItemRewardItemInInventory",
       "address": "005466b0",
       "lines": [
         {
@@ -3328,7 +3328,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "ITEM_RewardItemInInventory",
+        "ItemRewardItemInInventory",
         "ConvertItemCodeToClassIdAndGetItemsTxtLine",
         "GetLevel",
         "ITEM_CreateFromTemplate",
@@ -3384,7 +3384,7 @@
       ]
     },
     {
-      "name": "QUEST_ProcessActTransition",
+      "name": "ProcessActTransition",
       "address": "005467e0",
       "lines": [
         {
@@ -3394,19 +3394,19 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "QUEST_ProcessActTransition",
+        "ProcessActTransition",
         "GetPlayerData",
         "GetQuestState",
         "SetQuestState",
-        "QUEST_SendQuestInfoToUnit",
+        "SendQuestInfoToUnit",
         "SUNIT_GetClient",
         "NET_D2GS_SERVER_Send_0x61_CanGoToAct",
-        "QUEST_SetActNpcIntroFlags",
+        "sSetActNpcIntroFlags",
         "ForceStartQuest",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "QUEST_RemoveQuestItemFromPlayer",
+        "RemoveQuestItemFromPlayer",
         "NET_D2GS_SERVER_Send_0x5D_QuestState"
       ],
       "usedTypes": [
@@ -3446,7 +3446,7 @@
       ]
     },
     {
-      "name": "QUEST_HellPortalActChange",
+      "name": "HellPortalActChange",
       "address": "00546ac0",
       "lines": [
         {
@@ -3456,14 +3456,14 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "Q24_HandleKhalimsWillCompletion",
-        "QUEST_HellPortalActChange",
+        "HandleKhalimsWillCompletion",
+        "HellPortalActChange",
         "GetPlayerData",
         "GetQuestState",
         "SetQuestState",
         "HasQuestItem",
-        "QUEST_RemoveItemFromInventory",
-        "QUEST_SetActNpcIntroFlags",
+        "sRemoveItemFromInventory",
+        "sSetActNpcIntroFlags",
         "SUNIT_GetClient",
         "NET_D2GS_SERVER_Send_0x28_PlayerQuestInfo",
         "NET_D2GS_SERVER_Send_0x61_CanGoToAct"
@@ -3499,7 +3499,7 @@
       ]
     },
     {
-      "name": "Q32_CheckNearbyPrisoners",
+      "name": "CheckNearbyPrisoners",
       "address": "00588e10",
       "lines": [
         {
@@ -3509,7 +3509,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "Q32_CheckNearbyPrisoners",
+        "CheckNearbyPrisoners",
         "GetFirstClientOfGame",
         "CLIENTS_GetControlUnit",
         "UnitGetRoom",
@@ -3540,7 +3540,7 @@
       ]
     },
     {
-      "name": "QUEST_AddPlayerGUIDToTrackingList",
+      "name": "sAddPlayerGUIDToTrackingList",
       "address": "00594700",
       "lines": [
         {
@@ -3550,7 +3550,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "QUEST_AddPlayerGUIDToTrackingList"
+        "sAddPlayerGUIDToTrackingList"
       ],
       "usedTypes": [
         "D2QuestDataA1Q5Strc",

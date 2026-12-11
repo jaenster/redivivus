@@ -4,7 +4,7 @@
   "file": "Source/D2Game/Quests/Quests/Quest38.cpp",
   "functions": [
     {
-      "name": "Q38_Callback11_ScrollMessage",
+      "name": "ScrollMessageCallback",
       "address": "005983e0",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::Quest38",
       "calledFunctions": [
-        "Q38_Callback11_ScrollMessage",
+        "ScrollMessageCallback",
         "PLAYER_SetSpokenWithNPC"
       ],
       "usedTypes": [
@@ -36,7 +36,7 @@
       ]
     },
     {
-      "name": "Q38_Callback00_NpcActivate",
+      "name": "NpcActivateCallback",
       "address": "005984c0",
       "lines": [
         {
@@ -46,7 +46,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::Quest38",
       "calledFunctions": [
-        "Q38_Callback00_NpcActivate",
+        "NpcActivateCallback",
         "PLAYER_CheckIfSpokenWithNPC",
         "AddGossipMessageOnMonster"
       ],
@@ -69,7 +69,7 @@
       ]
     },
     {
-      "name": "Q38_StatusFilter",
+      "name": "StatusFilter",
       "address": "005985b0",
       "lines": [
         {
@@ -79,7 +79,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::Quest38",
       "calledFunctions": [
-        "Q38_StatusFilter"
+        "StatusFilter"
       ],
       "usedTypes": [
         "D2BitBufferStrc",
@@ -111,7 +111,7 @@
       ]
     },
     {
-      "name": "Q38_ActiveFilter",
+      "name": "ActiveFilter",
       "address": "005985c0",
       "lines": [
         {
@@ -121,7 +121,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::Quest38",
       "calledFunctions": [
-        "Q38_ActiveFilter"
+        "ActiveFilter"
       ],
       "usedTypes": [
         "D2BitBufferStrc",
@@ -154,7 +154,7 @@
       ]
     },
     {
-      "name": "Q38_InitData",
+      "name": "InitData",
       "address": "005985d0",
       "lines": [
         {
@@ -164,7 +164,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::Quest38",
       "calledFunctions": [
-        "Q38_InitData",
+        "InitData",
         "memset"
       ],
       "usedTypes": [

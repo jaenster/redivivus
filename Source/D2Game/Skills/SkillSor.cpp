@@ -1233,7 +1233,7 @@ BOOL __fastcall Skills_SrvDoFunc_144_Hydra(::SGAMEDATA * pGame, D2UnitStrc * pUn
         bResult = 1;
         D2AiGeneralStrc* pSummonAi = UNIT::Monster::GetAiGeneral(pSummon);
         if (pSummonAi) {
-          Monster::AI::SetDwArgsIfNotNeg0x29a(pSummonAi, nExpireFrame, -0x29a, -0x29a);
+          Monster::AI::SetArgsIfNotNeg0x29a(pSummonAi, nExpireFrame, -0x29a, -0x29a);
         }
         if (D2Common::Units::GetType(pUnit) == UNIT_MONSTER) {
           UNIT::SUnit::SetAlignment(pSummon, (uint8_t)D2Common::Stats::StatsEx::StatsGetAlignment(pUnit), 1);

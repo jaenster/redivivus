@@ -38,7 +38,7 @@ namespace D2Game::Quests::QUESTS::A2Q7 {
 
 // Q14 predicate: true if The Seven Tombs is introduced and stateFlag != 0 (any progress made).
 // 1.14d mac: 0022722e
-uint8_t __fastcall Q14_IsSevenTombsAtState1(::SGAMEDATA * pGame) {
+uint8_t __fastcall IsSevenTombsAtState1(::SGAMEDATA * pGame) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheSevenTombs);
     if (pQuestData && pQuestData->bIsNotIntroduction != '\0' && pQuestData->nStateFlag == 1) {
       return '\x01';
@@ -48,7 +48,7 @@ uint8_t __fastcall Q14_IsSevenTombsAtState1(::SGAMEDATA * pGame) {
 }
 
 // Q14 predicate: returns false (0) whenever The Seven Tombs is introduced (the inner test is a decompiler tautology bVar1||!bVar1). Effectively: true (1) only if quest data missing or not introduced. Used as a "not active yet" gate.
-bool __fastcall Q14_IsSevenTombsProgressed(::SGAMEDATA * pGame) {
+bool __fastcall IsSevenTombsProgressed(::SGAMEDATA * pGame) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheSevenTombs);
     if (pQuestData && pQuestData->bIsNotIntroduction != '\0' && (pQuestData->nStateFlag == 1 || !pQuestData->nStateFlag)) {
       return false;
@@ -59,7 +59,7 @@ bool __fastcall Q14_IsSevenTombsProgressed(::SGAMEDATA * pGame) {
 
 // Q14 accessor: returns the "town/Duriel portal already created" flag from A2Q6 data (field_0x0B). Returns 1 (treat as created) if quest not introduced. Used to gate the stairs-to-tombs operate and portal creation.
 // 1.14d mac: 002299da
-uint8_t __fastcall Q14_GetPortalCreatedFlag(D2QuestArgStrc * pQuestArgs) {
+uint8_t __fastcall GetPortalCreatedFlag(D2QuestArgStrc * pQuestArgs) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pQuestArgs->pGame, QUESTINT_TheSevenTombs);
     if (pQuestData && pQuestData->bIsNotIntroduction != '\0') {
       return pQuestData->pQuestSpecificData.pA2Q6->bPortalCreated;
@@ -68,11 +68,11 @@ uint8_t __fastcall Q14_GetPortalCreatedFlag(D2QuestArgStrc * pQuestArgs) {
     return '\x01';
 }
 
-// IterateAllUnits callback for Q14_IsNpcStationary: if the player is within collision
+// IterateAllUnits callback for IsNpcStationary: if the player is within collision
 // distance < 0xC of pA2Q6Data->pTyraelSpawnAnchor (+0x40), sets
-// pA2Q6Data->bTyraelSpawnSpotOccupied (+0x44). Q14_IsNpcStationary passes its pA2Q6Data as pArgs.
+// pA2Q6Data->bTyraelSpawnSpotOccupied (+0x44). IsNpcStationary passes its pA2Q6Data as pArgs.
 // 1.14d mac: 0022a431
-void __fastcall Q14_CheckUnitDistanceToTyrael(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2QuestDataA2Q6Strc * pA2Q6Data) {
+void __fastcall CheckUnitDistanceToTyrael(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2QuestDataA2Q6Strc * pA2Q6Data) {
     int32_t nDistance = D2Common::Collision::GetCollisionDistance(pUnit, pA2Q6Data->pTyraelSpawnAnchor);
     if (nDistance >= 0xc) {
       return;
@@ -81,10 +81,10 @@ void __fastcall Q14_CheckUnitDistanceToTyrael(::SGAMEDATA * pGame, D2UnitStrc * 
     pA2Q6Data->bTyraelSpawnSpotOccupied = true;
 }
 
-// Q14 predicate: is the Tyrael spawn location clear/stationary? True if already-placed flag set; else, when seal[3] active, scans all units near the candidate spot (Q14_CheckUnitDistanceToTyrael) and returns true only if nothing is too close. Gates Tyrael spawning after Duriel.
+// Q14 predicate: is the Tyrael spawn location clear/stationary? True if already-placed flag set; else, when seal[3] active, scans all units near the candidate spot (CheckUnitDistanceToTyrael) and returns true only if nothing is too close. Gates Tyrael spawning after Duriel.
 // Returns a full 32-bit value: every return path writes all of EAX (MOV EAX,imm32 / XOR EAX,EAX / MOVZX EAX,<narrow>).
 // pNpc (EDX) is stored as D2QuestDataA2Q6Strc.pTyraelSpawnAnchor (+0x40) before the unit scan; the only caller passes its own unit.
-BOOL __fastcall Q14_IsNpcStationary(::SGAMEDATA * pGame, D2UnitStrc * pNpc) {
+BOOL __fastcall IsNpcStationary(::SGAMEDATA * pGame, D2UnitStrc * pNpc) {
     D2QuestDataStrc* pSevenTombsData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheSevenTombs);
     if (pSevenTombsData) {
       D2QuestDataA2Q6Strc* pA2Q6Data = pSevenTombsData->pQuestSpecificData.pA2Q6;
@@ -94,7 +94,7 @@ BOOL __fastcall Q14_IsNpcStationary(::SGAMEDATA * pGame, D2UnitStrc * pNpc) {
       if (pA2Q6Data->bTyraelPortalSpawnLock) {
         pA2Q6Data->bTyraelSpawnSpotOccupied = false;
         pA2Q6Data->pTyraelSpawnAnchor = pNpc;
-        UNIT::SUnit::IterateAllUnits(pGame, (fpSUnitIterateCallback)Q14_CheckUnitDistanceToTyrael, pA2Q6Data);
+        UNIT::SUnit::IterateAllUnits(pGame, (fpSUnitIterateCallback)CheckUnitDistanceToTyrael, pA2Q6Data);
         return (uint32_t)!pA2Q6Data->bTyraelSpawnSpotOccupied;
       }
     }
@@ -104,7 +104,7 @@ BOOL __fastcall Q14_IsNpcStationary(::SGAMEDATA * pGame, D2UnitStrc * pNpc) {
 
 // Q14 predicate: true if The Seven Tombs is introduced and stateFlag < 4 (not yet at the Duriel-killed/Tyrael step).
 // 1.14d mac: 0022a45c
-bool __fastcall Q14_IsSevenTombsLessThanState4(::SGAMEDATA * pGame) {
+bool __fastcall IsSevenTombsLessThanState4(::SGAMEDATA * pGame) {
     D2QuestDataStrc* pDVar1 = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheSevenTombs);
     if (pDVar1 && pDVar1->bIsNotIntroduction != '\0' && pDVar1->nStateFlag < 4) {
       return false;
@@ -115,7 +115,7 @@ bool __fastcall Q14_IsSevenTombsLessThanState4(::SGAMEDATA * pGame) {
 
 // Q14: compute Tyrael's post-Duriel spawn coordinates. Only if the portal-spawn-in-progress flag is set: picks a spot in Lut Gholein (LEVEL_LutGholein) near object class 0xc, finds free WARP-collision coords, writes x/y into pPoint and the room into *pdwParam. Returns 1 on success, 0 otherwise.
 // 1.14d mac: 0022a491
-BOOL __fastcall Q14_GetTyraelSpawnCoords(::SGAMEDATA * pGame, POINT * pPoint, D2RoomStrc * * ppSpawnRoom) {
+BOOL __fastcall GetTyraelSpawnCoords(::SGAMEDATA * pGame, POINT * pPoint, D2RoomStrc * * ppSpawnRoom) {
     LONG nSpawnY;
     LONG nSpawnX;
     D2QuestDataStrc* pSevenTombsData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheSevenTombs);
@@ -140,7 +140,7 @@ BOOL __fastcall Q14_GetTyraelSpawnCoords(::SGAMEDATA * pGame, POINT * pPoint, D2
 
 // Q14: set/clear the Izual(Tyrael) placement flag in A2Q6 data, only while the quest is introduced and field_0x0E unset. cParam==0 -> mark located (bIzualLocationSet=1) and set pIzualUnit sentinel (8 single-player / 9 multiplayer); cParam!=0 -> clear bIzualLocationSet. No quest-record state change.
 // 1.14d mac: 0022a556
-void __fastcall Q14_SetTyraelState(D2QuestDataStrc * pQuestData, char bClear) {
+void __fastcall SetTyraelState(D2QuestDataStrc * pQuestData, char bClear) {
     D2QuestDataStrc* pA4Q1Data = GetQuestDataByQuestNoInternal(pQuestData->pGame, QUESTINT_TheSevenTombs);
     if (!(pA4Q1Data && pA4Q1Data->bIsNotIntroduction != '\0')) {
       return;
@@ -167,7 +167,7 @@ void __fastcall Q14_SetTyraelState(D2QuestDataStrc * pQuestData, char bClear) {
 
 // Q15 (Act2Guard4Gossip / Jerhyn gossip pseudo-quest) state-2 handler. When the kill/target unit is Jerhyn (classId 0x179) and the one-shot bBloodRavenKilled-style flag is set, clears it and unhooks itself (handler[2]=null). One-time post-trigger cleanup; no quest-record write.
 // 1.14d mac: 0022abac
-void __fastcall Q15_Callback02_NpcDeactivate(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall NpcDeactivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     if (!(pQuestArgs->pTarget && (short int)UnitGetClass(pQuestArgs->pTarget) == 0x179 && pQuestData->pQuestSpecificData.pA2Q7->bGossipAwaits == '\x01')) {
       return;
     }
@@ -178,7 +178,7 @@ void __fastcall Q15_Callback02_NpcDeactivate(D2QuestDataStrc * pQuestData, D2Que
 
 // Q15 (Act2Guard4Gossip / Jerhyn gossip) message-handler. On a dialog with Jerhyn (NPC 0x179): for the special intro lines 0x3b/0x3c set the gossip record to JustCompleted and arm the state-2 cleanup handler; for any other line set it to Completed. This records "player has spoken to Jerhyn" in the quest-record bitbuffer.
 // 1.14d mac: 0022a675
-void __fastcall Q15_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     if (pQuestArgs->sQuestArgs.sNpcMessage.nNPCNo != 0x179) {
       return;
     }
@@ -193,12 +193,12 @@ void __fastcall Q15_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
     }
 
     D2Common::QuestRecord::SetQuestState(pQuestRecord, QUEST_Act2Guard4Gossip, QUESTSTATE_JustCompleted);
-    pQuestData->sStateFunctions.fpQuestStateHandler[2] = Q15_Callback02_NpcDeactivate;
+    pQuestData->sStateFunctions.fpQuestStateHandler[2] = NpcDeactivateCallback;
 }
 
 // Q15 (Act2Guard4Gossip / Jerhyn gossip) primary dialog-select handler for Jerhyn (NPC 0x179). Chooses which gossip text to play based on Radament's Lair progress: if the Jerhyn-spoke record is unset and Radament is done/in-progress it picks a "post-Radament" line; otherwise a generic seeded line. Read-only on quest records (only Gets); advances the player RNG seed when speaking. Drives Jerhyn's act-progression chatter, not a real quest.
 // 1.14d mac: 0022a700
-void __fastcall Q15_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     if (!pQuestArgs->pTarget || D2Common::Units::GetClassIdInline(pQuestArgs->pTarget) != 0x179) {
       return;
     }
@@ -216,7 +216,7 @@ void __fastcall Q15_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
       if (D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_RadamentsLair, QUESTSTATE_RewardAwaits)) {
         goto RollPostRadament;
       }
-      if (QUEST_GetQuestRecordState(pQuestArgs->pGame, QUEST_RadamentsLair, 0xd)) {
+      if (GetQuestRecordState(pQuestArgs->pGame, QUEST_RadamentsLair, 0xd)) {
 RollPostRadament:
         AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, 0x179, D2_SeedRoll(&pQuestArgs->pPlayer->sSeed) % 3 + 2);
         return;
@@ -239,19 +239,19 @@ RollPostRadament:
 
 // Q15 (Act2Guard4Gossip) state-8 handler: empty stub. No behavior.
 // 1.14d mac: 0022a882
-void __fastcall Q15_Callback08_MonsterKilled(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
 
 }
 
 // Q15 (Act2Guard4Gossip) status filter: always returns false. The Jerhyn gossip pseudo-quest never shows in the quest-log status pass.
 // 1.14d mac: 0022a887
-bool __fastcall Q15_StatusFilter(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode) {
+bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode) {
     return false;
 }
 
 // Q15 (Act2Guard4Gossip) active filter for Jerhyn (NPC 0x179): returns true (gossip is "active"/available) when the Jerhyn-spoke record is neither Completed nor JustCompleted, or when Radament's Lair just completed but Jerhyn not yet marked complete. Read-only on quest records. Decides whether Jerhyn currently has act-progress gossip to offer.
 // 1.14d mac: 0022a88e
-bool __fastcall Q15_ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2UnitStrc * pUnitEx) {
+bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2UnitStrc * pUnitEx) {
     BOOL bQuestState;
     ::SGAMEDATA* pGame;
     D2BitBufferStrc* pQuestRecord;
@@ -286,12 +286,12 @@ bool __fastcall Q15_ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetCl
 
 // Q15 (Act2Guard4Gossip) quest-init: registers this slot as the Jerhyn gossip pseudo-quest. Zeroes the state-handler table, installs handler[0]=Callback_00 (dialog select), handler[8]=Callback_08 (stub), handler[0xb]=Callback_11 (message), sets pNpcMessages to the 0x179/0x3b gossip table, allocates A2Q7 quest-specific data, marks bIsActive, and crucially sets nQuestIdReal = QUEST_Act2Guard4Gossip with the status/active filters. This is the "extra" Act2 slot: NOT a public quest but the Jerhyn spoke-to gossip tracker.
 // 1.14d mac: 0022a5b5
-void __fastcall Q15_InitData(D2QuestDataStrc * pQuestData) {
+void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     memset(&pQuestData->sStateFunctions, 0, sizeof(pQuestData->sStateFunctions));
     ::SGAMEDATA* pGame = pQuestData->pGame;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xb] = Q15_Callback11_ScrollMessage;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0] = Q15_Callback00_NpcActivate;
-    pQuestData->sStateFunctions.fpQuestStateHandler[8] = Q15_Callback08_MonsterKilled;
+    pQuestData->sStateFunctions.fpQuestStateHandler[0xb] = ScrollMessageCallback;
+    pQuestData->sStateFunctions.fpQuestStateHandler[0] = NpcActivateCallback;
+    pQuestData->sStateFunctions.fpQuestStateHandler[8] = MonsterKilledCallback;
     pQuestData->pNpcMessages = A2Q7::aNpcGossipData;
     pQuestData->bIsActive = '\x01';
     pQuestData->nStateFlag = 0;
@@ -300,8 +300,8 @@ void __fastcall Q15_InitData(D2QuestDataStrc * pQuestData) {
     pQuestData->pQuestSpecificData.pA2Q7 = pQuestSpecificData;
     pQuestSpecificData->bGossipAwaits = '\0';
     pQuestData->nQuestIdReal = QUEST_Act2Guard4Gossip;
-    pQuestData->fpStatusFilter = Q15_StatusFilter;
-    pQuestData->fpActiveFilter = Q15_ActiveFilter;
+    pQuestData->fpStatusFilter = StatusFilter;
+    pQuestData->fpActiveFilter = ActiveFilter;
 }
 
 } // namespace D2Game::Quests::QUESTS::A2Q7

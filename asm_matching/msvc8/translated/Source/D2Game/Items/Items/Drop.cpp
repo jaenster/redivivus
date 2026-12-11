@@ -101,7 +101,7 @@ void __fastcall ITEM_InitializeDroppedItem(D2UnitStrc * pUnit, ::SGAMEDATA * pGa
 
     D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(nItemClassId);
     if (pItemsTxt->bQuest) {
-      Quests::QUESTS::QUEST_AttachToUnitByQuestId(pGame, pUnit, pItemsTxt->bQuest - QUESTINT_DenOfEvil);
+      Quests::QUESTS::AttachToUnitByQuestId(pGame, pUnit, pItemsTxt->bQuest - QUESTINT_DenOfEvil);
     }
 
     GAME::Event::EVENT_ClearTimerList(pGame, pUnit);
@@ -2040,7 +2040,7 @@ void __fastcall DropItem(::SGAMEDATA * pGame, D2UnitStrc * pSourceUnit, D2UnitSt
       return;
     }
 
-    Quests::QUESTS::QUEST_OnItemDropped(pGame, pSourceUnit, pUnit);
+    Quests::QUESTS::OnItemDropped(pGame, pSourceUnit, pUnit);
 }
 
 // Takes a ground item out of its room, out of every unit's inventory, and frees it.

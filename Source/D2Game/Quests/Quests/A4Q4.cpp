@@ -28,7 +28,7 @@ using ::D2Common::Units::GetClassIdInline;
 // missing or its per-game flag field_0x14==0 (Diablo not yet slain / portal-to-Harrogath not opened) ->
 // show the post-forge "go kill Diablo / move to Act 5" gossip line (idx 1). Reads only; no state writes.
 // 1.14d mac: 002391df
-void __fastcall Q30_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     if (!(GetClassIdInline(pQuestArgs->pTarget) == 0x198)) {
       return;
     }
@@ -58,21 +58,21 @@ void __fastcall Q30_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
     AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, 0x198, 1);
 }
 
-// Q30_StatusFilter — stub, always returns false. Q30 (internal "Spoke to Malachai") contributes no
+// StatusFilter — stub, always returns false. Q30 (internal "Spoke to Malachai") contributes no
 // entry to the in-game Quest Log status panel; its dialog is driven purely via the active-filter gossip path.
 // 1.14d mac: 002392cb
-bool __fastcall Q30_StatusFilter(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode) {
+bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode) {
     return false;
 }
 
-// Q30_ActiveFilter — decides whether Tyrael (0x198) should currently offer the Q30 "Spoke to Malachai"
+// ActiveFilter — decides whether Tyrael (0x198) should currently offer the Q30 "Spoke to Malachai"
 // gossip option. Returns true (active/talkable) when EITHER:
 //  (a) Hell's Forge (Act4 Q3, id 0x1b) is NOT yet Completed/RewardAwaits/JustCompleted -> early pre-forge stage; OR
 //  (b) Terror's End (Act4 Q4 / Diablo, id 0x1a) is NOT yet JustCompleted AND NOT Completed -> Diablo not killed yet.
 // i.e. Tyrael keeps an active gossip line throughout Act 4 until Diablo is dead; once Diablo is slain AND forge
 // done, returns false (Q30 dialog no longer offered -> the Act4->Act5 move-on prompt takes over). Read-only.
 // 1.14d mac: 002392d2
-bool __fastcall Q30_ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2UnitStrc * pUnitEx) {
+bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2UnitStrc * pUnitEx) {
     D2UnitDataPlayerStrc* pPlayerData;
     BOOL bQuestState;
     ::SGAMEDATA* pGame;
@@ -107,24 +107,24 @@ bool __fastcall Q30_ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetCl
     return false;
 }
 
-// Q30_InitData — registers this slot's quest-data vtable at game start. Zeros sStateFunctions (0x3c),
+// InitData — registers this slot's quest-data vtable at game start. Zeros sStateFunctions (0x3c),
 // installs Q30_Callback_00 as state handler[0], points pNpcMessages at aNpcGossipData (Tyrael 0x198,
 // gossip string 0x29c, menu entry), marks bIsActive, clears state flags + per-quest union, and sets
 // nQuestIdReal=QUEST_SpokeToMalachai (internal Q30, the hidden Act-4 Tyrael Act4->Act5 transition slot;
-// NOT one of the 3 public Act-4 quests). Wires fpStatusFilter=Q30_StatusFilter, fpActiveFilter=Q30_ActiveFilter.
+// NOT one of the 3 public Act-4 quests). Wires fpStatusFilter=StatusFilter, fpActiveFilter=ActiveFilter.
 // No quest-state reads/writes here — pure registration.
 // 1.14d mac: 00239164
-void __fastcall Q30_InitData(D2QuestDataStrc * pQuestData) {
+void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     memset(&pQuestData->sStateFunctions, 0, sizeof(pQuestData->sStateFunctions));
-    pQuestData->sStateFunctions.fpQuestStateHandler[0] = Q30_Callback00_NpcActivate;
+    pQuestData->sStateFunctions.fpQuestStateHandler[0] = NpcActivateCallback;
     pQuestData->pNpcMessages = A4Q4::aNpcGossipData;
     pQuestData->bIsActive = '\x01';
     pQuestData->nStateFlag = 0;
     pQuestData->nStateFlagPrev = 0;
     pQuestData->pQuestSpecificData.pA4Q4 = 0;
     pQuestData->nQuestIdReal = QUEST_SpokeToMalachai;
-    pQuestData->fpStatusFilter = Q30_StatusFilter;
-    pQuestData->fpActiveFilter = Q30_ActiveFilter;
+    pQuestData->fpStatusFilter = StatusFilter;
+    pQuestData->fpActiveFilter = ActiveFilter;
 }
 
 } // namespace D2Game::Quests::QUESTS::A4Q4

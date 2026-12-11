@@ -996,7 +996,7 @@ eD2ServerIncomingStatus __fastcall PLRMSG_Cmd0x2E_ReturnOk(::SGAMEDATA * pGame, 
 eD2ServerIncomingStatus __fastcall SCMD_0x2F_NpcInteract(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x2F_NpcInteract * pPacket, uint32_t nSize);
 // C->S 0x30 NPC Cancel Dialog (9B). Packet: [op:1][pad:u32][npcGUID:u32]. Close NPC dialog, frees AI state, triggers quest callback.
 eD2ServerIncomingStatus __fastcall SCMD_0x30_NpcCancelDialog(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x30_NpcCancelDialog * pPacket, uint32_t nSize);
-// C->S 0x31 handler for NPC gossip interaction packet; validates length and forwards NPC GUID + gossip option id to QUEST_OnNpcGossip.
+// C->S 0x31 handler for NPC gossip interaction packet; validates length and forwards NPC GUID + gossip option id to OnNpcGossip.
 eD2ServerIncomingStatus __fastcall SCMD_0x31_NpcGossip(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x31_NpcGossip * pPacket, uint32_t nSize);
 // C->S 0x32 NPC Buy (17B). Packet: [op:1][npcGUID:u32][itemGUID:u32][flags:u32][cost:u32]. Bit-packed flags: bit31=special, high16=param1, low16=param2. SUNITNPC.CPP.
 eD2ServerIncomingStatus __fastcall SCMD_0x32_NpcBuyConfirm(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x32_NpcBuyConfirm * pPacket, uint32_t nSize);
@@ -1024,7 +1024,7 @@ eD2ServerIncomingStatus __fastcall SCMD_0x3B_AllocSkillPoint(::SGAMEDATA * pGame
 eD2ServerIncomingStatus __fastcall SCMD_0x3C_SelectSkill(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x3C_SelectSkill * pPacket, uint32_t nSize);
 // C2S packet 0x3D handler (5 bytes): [opcode:1][objectGUID:u32]. Activates interactive objects (doors, shrines, chests, waypoints, quest objects). Validates player is within 10 tiles via CloseEnoughToInteract, then calls OBJECT_UpdateCollisionOnModeChange to transition the object's state (door opens, chest unlocks, shrine triggers). Client sends this when left-clicking an interactable object.
 eD2ServerIncomingStatus __fastcall SCMD_0x3D_ActivateObject(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x3D_ActivateObject * pPacket, uint32_t nSize);
-// C->S 0x3E Quest Item Interact (5B). Packet: [op:1][unitGUID:u32]. Validates same act, range 10, calls QUEST_HandleClientQuestMessage.
+// C->S 0x3E Quest Item Interact (5B). Packet: [op:1][unitGUID:u32]. Validates same act, range 10, calls HandleClientQuestMessage.
 eD2ServerIncomingStatus __fastcall SCMD_0x3E_QuestItemPickup(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x3E_QuestItemPickup * pPacket, uint32_t nSize);
 // C->S 0x3F Play Emote (3B). Packet: [op:1][emoteId:u16]. Values 0x19-0x20 only. Blocked if unit has flag bit 10.
 eD2ServerIncomingStatus __fastcall SCMD_0x3F_PlayEmote(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x3F_PlayEmote * pPacket, uint32_t nSize);

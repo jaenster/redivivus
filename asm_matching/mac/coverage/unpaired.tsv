@@ -572,12 +572,12 @@ addr	class	win_addr	evidence
 00199a34	shared-unpaired	0060fe90	win TSExplicitList<StringEntryNode>::LinkNode, called from NewNode
 0019a270	shared-unpaired	00610630	win TSExplicitList<MappingEntryNode>::NewNode
 0019a50e	shared-unpaired	0060fe90	TSExplicitList<StringEntryNode>::NewNode: SMemAlloc(extra + 0x18), clear link and fields, LinkNode when a location is given
-0019f900	shared-unpaired	005fc830	AI_BAAL_CountLivingMinions: counts units other than self that are not in Death or Kick mode
-001a1132	shared-unpaired	005fc0c0	win AI_BAAL_HasPowerfulSkill: right skill then left skill through AI_BAAL_IsSkillPowerful
-001a116a	shared-unpaired	005fc130	win AI_BAAL_SelectWeightedAction: same weighted pick over the seed (count passed, 0x10 on Mac)
+0019f900	shared-unpaired	005fc830	CountLivingMinions: counts units other than self that are not in Death or Kick mode
+001a1132	shared-unpaired	005fc0c0	win sHasPowerfulSkill: right skill then left skill through sIsSkillPowerful
+001a116a	shared-unpaired	005fc130	win sSelectWeightedAction: same weighted pick over the seed (count passed, 0x10 on Mac)
 001a449c	shared-unpaired	005b0d60	ReturnFirstArgument: returns *pdwParam
 001a6c53	shared-unpaired	005dd0b0	ForEach: dispatches the record's function pointer until a result is set
-001a6c92	shared-unpaired	005dca70	AI_ForEachFn05_ScanTargetsByThreat and Fn11 (005dccc0) inline the hostile/can-be-attacked test their Mac versions call here
+001a6c92	shared-unpaired	005dca70	ScanTargetsByThreatCallback and Fn11 (005dccc0) inline the hostile/can-be-attacked test their Mac versions call here
 001a6f13	compiler		Empty void body; a call-target stub kept out of line, not a real function
 001a6f18	compiler		Empty void body; a call-target stub kept out of line, not a real function
 001a6f56	compiler		Empty void body with five arguments; no-op stub kept out of line, not a real function
@@ -604,45 +604,45 @@ addr	class	win_addr	evidence
 001d6e83	shared-unpaired	005734c0	Win 005734c0 SetAiState confirmed (size 20, D2Game::Monster); Mac adds unit-type and monster-data null checks
 001dd3f3	mac-only		Sets Skill1 then AI-think callback; body identical to FUN_001dd468; no win twin found
 001dd468	mac-only		Sets Skill1 then AI-think callback; body identical to FUN_001dd3f3; no win twin found
-001e6d3d	shared-unpaired	005a2100	UMOD_DispatchInitFunction: calls aUmodInitTable[umod] when set
+001e6d3d	shared-unpaired	005a2100	UmodDispatchInitFunc: calls aUmodInitTable[umod] when set
 001f82b8	mac-only		Stores player-count global when below 9; no win function of this name found
 001fb18b	shared-unpaired	00570d60	PLAYER_AssignStatPoint: Windows has no separate strength function; the statpts to strength move is inline (AddEnergy/AddVitality siblings are separate)
 001fb32c	shared-unpaired	00570d60	PLAYER_AssignStatPoint: same for dexterity
 00205604	mac-only		Clears a state via ItemStats SetState; no win function of this name found
 002056d0	shared-unpaired	0054b930	win SCMD_0x2F_NpcInteract/0x30 do the same lookup, AI, act and 10 tile checks through IsOtherAct and CheckIfCoordsAreInRange
-002151c9	shared-unpaired	005447a0	win QUEST_DispatchMonsterCreateToA2Q4 bounds the class id by nTxtMonStatsSize and forwards 0xc9 and 0x14b
-002163d0	shared-unpaired	00544fa0	win QUEST_SetActNpcIntroFlags switches on the act with the same NPCINTRO lists
-00219349	shared-unpaired	005912e0	Win 005912e0 Q03_NpcGossipHandler confirmed: 96 bytes, same A1Q3 namespace and gating logic
-0021abc1	shared-unpaired	005920d0	Win 005920d0 Q04_NotifyQuestStateToPlayer confirmed: same A1Q4 gating logic
-0021dfad	shared-unpaired	00594830	Win Q05_NotifyQuestStateToPlayer at 00594830 has the same name and signature (SGAMEDATA, unit, arg), size 82
-0022058c	shared-unpaired	00595b20	Win 00595b20 Q06_NotifyQuestStateToPlayer confirmed: same A1Q6 gating
-0022127a	shared-unpaired	00590830	Win 00590830 Q02_NotifyQuestStateToPlayer confirmed: same A1Q2 gating
+002151c9	shared-unpaired	005447a0	win DispatchMonsterCreateToA2Q4 bounds the class id by nTxtMonStatsSize and forwards 0xc9 and 0x14b
+002163d0	shared-unpaired	00544fa0	win sSetActNpcIntroFlags switches on the act with the same NPCINTRO lists
+00219349	shared-unpaired	005912e0	Win 005912e0 NpcGossipHandler confirmed: 96 bytes, same A1Q3 namespace and gating logic
+0021abc1	shared-unpaired	005920d0	Win 005920d0 NotifyQuestStateToPlayer confirmed: same A1Q4 gating logic
+0021dfad	shared-unpaired	00594830	Win NotifyQuestStateToPlayer at 00594830 has the same name and signature (SGAMEDATA, unit, arg), size 82
+0022058c	shared-unpaired	00595b20	Win 00595b20 NotifyQuestStateToPlayer confirmed: same A1Q6 gating
+0022127a	shared-unpaired	00590830	Win 00590830 NotifyQuestStateToPlayer confirmed: same A1Q2 gating
 002217dc	shared-unpaired	0058fbe0	Win 0058fbe0 MarkCompleteQuest confirmed: same A1Q1 DenOfEvil gating
-00222db2	shared-unpaired	005988b0	Win 005988b0 Q09_NotifyRadamentComplete confirmed: 96 bytes, same A2Q1 gating
-0022463a	shared-unpaired	00599f50	Win 00599f50 Q11_NotifyTaintedSunComplete confirmed: same A2Q3 gating
-00225acb	shared-unpaired	0059ad50	Win 0059ad50 Q12_NotifyArcaneComplete confirmed: same A2Q4 gating
+00222db2	shared-unpaired	005988b0	Win 005988b0 NotifyRadamentComplete confirmed: 96 bytes, same A2Q1 gating
+0022463a	shared-unpaired	00599f50	Win 00599f50 NotifyTaintedSunComplete confirmed: same A2Q3 gating
+00225acb	shared-unpaired	0059ad50	Win 0059ad50 NotifyArcaneComplete confirmed: same A2Q4 gating
 002267e4	compiler		empty void stub, return only; a2q4 placeholder callback
 002267e9	compiler		empty void stub, return only; a2q4 placeholder callback
-00227f33	shared-unpaired	0059bcb0	Win 0059bcb0 Q13_NotifySummonerComplete confirmed: same A2Q5 gating
+00227f33	shared-unpaired	0059bcb0	Win 0059bcb0 NotifySummonerComplete confirmed: same A2Q5 gating
 002299da	shared-unpaired	0059d850	Win Q14 accessor at 0059d850 (A2Q7 namespace, 32 bytes) returns the A2Q6 field_0x0B flag and treats a missing intro as created
-0022ad49	shared-unpaired	0059c650	Win 0059c650 Q14_NotifySevenTombsComplete confirmed: same A2Q6 gating
-0022b784	shared-unpaired	00599570	Win 00599570 Q10_NotifyHoradricStaffActive confirmed (stdcall on Win, same wrapper logic)
-0022c975	shared-unpaired	005b7340	Win 005b7340 Q18_PlayerNotifyCompleted confirmed: 96 bytes, same A3Q1 gating
-00231324	shared-unpaired	005baf70	Win 005baf70 Q22_PlayerNotifyCompleted confirmed: same A3Q5 gating
-00233838	shared-unpaired	005bc210	Win 005bc210 Q23_PlayerNotifyCompleted confirmed: same A3Q6 gating, packet 0x14
-00234830	shared-unpaired	005b9e70	Win 005b9e70 Q21_PlayerNotifyCompleted confirmed: same A3Q4 gating, packet 0x12
-00234c76	shared-unpaired	005b8bf0	Win 005b8bf0 Q20_PlayerNotifyCompleted confirmed: same A3Q3 gating, packet 0x11
-00234eca	shared-unpaired	005b7f90	Win 005b7f90 Q19_PlayerNotifyKhalimsWill confirmed: 68 bytes, same A3Q2 logic
-00236017	shared-unpaired	005b3940	Win 005b3940 Q26_PlayerNotifyCompleted confirmed: same A4Q1 gating
-00237d42	shared-unpaired	005b59c0	Win 005b59c0 Q28_PlayerNotifyCompletedForge confirmed: same A4Q3 gating
-002396e4	shared-unpaired	005b4e40	Win 005b4e40 Q27_PlayerNotifyCompleted confirmed: same A4Q2 gating
-0023af8a	shared-unpaired	00586c80	Win 00586c80 Q31_NpcGossipHandler confirmed: same A5Q1 gating
-0023c144	shared-unpaired	005879d0	Win 005879d0 Q32_NotifyQuestState confirmed: same A5Q2 gating
-0023f111	shared-unpaired	00588eb0	Win 00588eb0 Q33_NotifyQuestState confirmed: same A5Q3 gating
-002408bd	shared-unpaired	0058aea0	Win 0058aea0 Q34_NotifyQuestState confirmed: same A5Q4 gating
-00242547	shared-unpaired	0058be20	Win Q35_NotifyQuestState at 0058be20 (same name and args), per its Mac-side comment; same RiteOfPassage state test
+0022ad49	shared-unpaired	0059c650	Win 0059c650 NotifySevenTombsComplete confirmed: same A2Q6 gating
+0022b784	shared-unpaired	00599570	Win 00599570 NotifyHoradricStaffActive confirmed (stdcall on Win, same wrapper logic)
+0022c975	shared-unpaired	005b7340	Win 005b7340 PlayerNotifyCompleted confirmed: 96 bytes, same A3Q1 gating
+00231324	shared-unpaired	005baf70	Win 005baf70 PlayerNotifyCompleted confirmed: same A3Q5 gating
+00233838	shared-unpaired	005bc210	Win 005bc210 PlayerNotifyCompleted confirmed: same A3Q6 gating, packet 0x14
+00234830	shared-unpaired	005b9e70	Win 005b9e70 PlayerNotifyCompleted confirmed: same A3Q4 gating, packet 0x12
+00234c76	shared-unpaired	005b8bf0	Win 005b8bf0 PlayerNotifyCompleted confirmed: same A3Q3 gating, packet 0x11
+00234eca	shared-unpaired	005b7f90	Win 005b7f90 PlayerNotifyKhalimsWill confirmed: 68 bytes, same A3Q2 logic
+00236017	shared-unpaired	005b3940	Win 005b3940 PlayerNotifyCompleted confirmed: same A4Q1 gating
+00237d42	shared-unpaired	005b59c0	Win 005b59c0 PlayerNotifyCompletedForge confirmed: same A4Q3 gating
+002396e4	shared-unpaired	005b4e40	Win 005b4e40 PlayerNotifyCompleted confirmed: same A4Q2 gating
+0023af8a	shared-unpaired	00586c80	Win 00586c80 NpcGossipHandler confirmed: same A5Q1 gating
+0023c144	shared-unpaired	005879d0	Win 005879d0 NotifyQuestState confirmed: same A5Q2 gating
+0023f111	shared-unpaired	00588eb0	Win 00588eb0 NotifyQuestState confirmed: same A5Q3 gating
+002408bd	shared-unpaired	0058aea0	Win 0058aea0 NotifyQuestState confirmed: same A5Q4 gating
+00242547	shared-unpaired	0058be20	Win NotifyQuestState at 0058be20 (same name and args), per its Mac-side comment; same RiteOfPassage state test
 00243b98	shared-unpaired	0058d770	Win 0058d770 SendQuestBitsIfNeeded confirmed: same A5Q6 gating, packet 0x24
-00245256	shared-unpaired	00588880	Q32_IncrementWussieKillCount inlines the group lookup, kill counter and done flag at +0x54
+00245256	shared-unpaired	00588880	IncrementWussieKillCount inlines the group lookup, kill counter and done flag at +0x54
 00248873	mac-only		Clears a state via ItemStats SetState; no win function of this name found
 0024eba7	shared-unpaired	005d40f0	Win SKILLASS_SetupMissilePath at 005d40f0 has the same name and args (unit, seed); body not compared line by line
 002584aa	shared-unpaired	005d2b60	SKILLEMONST_ProcessBloodMana removes the blood_mana stat list inline (same GetStatsByState/RemoveAndRecalc/Free sequence)

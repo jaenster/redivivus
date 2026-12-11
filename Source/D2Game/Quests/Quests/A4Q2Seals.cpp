@@ -67,7 +67,7 @@ D2QuestDataStrc * __fastcall GetQuestDataByQuestNoInternal(::SGAMEDATA * pGame, 
 void __fastcall FindSpawnableLocation(struct D2RoomStrc * pRoom, POINT * pPoint, uint32_t nScanRadius, int32_t neCollisionFlags, struct D2RoomStrc * * pRoomsNear, int32_t nMaxTries, int32_t nSearchIterations);
 
 // 1.14d mac: 0023756f
-static void CreateSealGlow(D2ObjectOperateFnArg * pOperateArg, POINT * pPoint, int32_t nSealIndex) {
+static void sCreateSealGlow(D2ObjectOperateFnArg * pOperateArg, POINT * pPoint, int32_t nSealIndex) {
     D2RoomStrc* pVictimRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pOperateArg->sArg.pVictim), pPoint->x, pPoint->y);
     if (!pVictimRoom) {
       return;
@@ -84,11 +84,11 @@ static void CreateSealGlow(D2ObjectOperateFnArg * pOperateArg, POINT * pPoint, i
     }
 
     D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(pSpawnRoom, 0);
-    A4Q2::OBJOP_A4Q2_DiabloSealActivateKillChaos(pOperateArg);
+    A4Q2::ObjOpDiabloSealActivateKillChaos(pOperateArg);
 }
 
 // 1.14d mac: 00237509
-BOOL __fastcall OBJOP_A4Q2_DiabloSealCreateGlow1(D2ObjectOperateFnArg * pOperation) {
+BOOL __fastcall ObjOpA4Q2DiabloSealCreateGlow1(D2ObjectOperateFnArg * pOperation) {
     D2QuestDataA4Q2Strc* pA4Q2Data;
     POINT* pGlowCoord;
     D2UnitStrc* pVictim = pOperation->sArg.pVictim;
@@ -101,7 +101,7 @@ BOOL __fastcall OBJOP_A4Q2_DiabloSealCreateGlow1(D2ObjectOperateFnArg * pOperati
         D2Common::Units::GetCoords(pOperation->sArg.pVictim, pGlowCoord);
         pA4Q2Data->sInfectorCoords.y += -0x34;
         pGlowCoord->x += -0xc;
-        CreateSealGlow(pOperation, pGlowCoord, 1);
+        sCreateSealGlow(pOperation, pGlowCoord, 1);
       }
     }
 
@@ -109,7 +109,7 @@ BOOL __fastcall OBJOP_A4Q2_DiabloSealCreateGlow1(D2ObjectOperateFnArg * pOperati
 }
 
 // 1.14d mac: 002376ed
-BOOL __fastcall OBJOP_A4Q2_DiabloSealCreateGlow2(D2ObjectOperateFnArg * pOperation) {
+BOOL __fastcall ObjOpA4Q2DiabloSealCreateGlow2(D2ObjectOperateFnArg * pOperation) {
     D2QuestDataA4Q2Strc* pA4Q2Data;
     POINT* pCoord;
     D2UnitStrc* pVictim = pOperation->sArg.pVictim;
@@ -122,7 +122,7 @@ BOOL __fastcall OBJOP_A4Q2_DiabloSealCreateGlow2(D2ObjectOperateFnArg * pOperati
         D2Common::Units::GetCoords(pOperation->sArg.pVictim, pCoord);
         pA4Q2Data->sSeisCoords.y += 0x21;
         pCoord->x += -0x27;
-        CreateSealGlow(pOperation, pCoord, 3);
+        sCreateSealGlow(pOperation, pCoord, 3);
       }
     }
 
@@ -130,7 +130,7 @@ BOOL __fastcall OBJOP_A4Q2_DiabloSealCreateGlow2(D2ObjectOperateFnArg * pOperati
 }
 
 // 1.14d mac: 00237753
-BOOL __fastcall OBJOP_A4Q2_DiabloSealCreateGlow3(D2ObjectOperateFnArg * pOperation) {
+BOOL __fastcall ObjOpA4Q2DiabloSealCreateGlow3(D2ObjectOperateFnArg * pOperation) {
     D2QuestDataA4Q2Strc* pA4Q2Data;
     POINT* pCoord;
     D2UnitStrc* pVictim = pOperation->sArg.pVictim;
@@ -143,7 +143,7 @@ BOOL __fastcall OBJOP_A4Q2_DiabloSealCreateGlow3(D2ObjectOperateFnArg * pOperati
         D2Common::Units::GetCoords(pOperation->sArg.pVictim, pCoord);
         pA4Q2Data->sVisierCoords.y += 0x10;
         pCoord->x += 0x20;
-        CreateSealGlow(pOperation, pCoord, 5);
+        sCreateSealGlow(pOperation, pCoord, 5);
       }
     }
 

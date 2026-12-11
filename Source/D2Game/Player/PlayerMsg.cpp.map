@@ -746,7 +746,7 @@
         "SetEvent",
         "GetPlayerTradeTickOrBusy",
         "GetMonsterAI",
-        "NPC_BeginInteractionFromUnit",
+        "NPCBeginInteractionFromUnit",
         "ObjectsGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -4175,7 +4175,7 @@
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
         "CheckIfCoordsAreInRange",
-        "NpcState_MoveState0To1"
+        "NpcStateMoveState0To1"
       ],
       "usedTypes": [
         "D2GSPacketClt0x2F_NpcInteract",
@@ -4262,7 +4262,7 @@
       "namespace": "D2Game::PLAYER::PlayerMsg",
       "calledFunctions": [
         "SCMD_0x31_NpcGossip",
-        "QUEST_OnNpcGossip"
+        "OnNpcGossip"
       ],
       "usedTypes": [
         "D2GSPacketClt0x31_NpcGossip",
@@ -4869,7 +4869,7 @@
         "GetXPos",
         "GetYPos",
         "CheckIfCoordsAreInRange",
-        "QUEST_HandleClientQuestMessage"
+        "HandleClientQuestMessage"
       ],
       "usedTypes": [
         "D2GSPacketClt0x3E_QuestItemPickup",

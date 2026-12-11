@@ -552,7 +552,7 @@ using ::D2Common::Units::GetGUIDInline;
 
 static void __stdcall MONSTER_SendNpcHealthUpdate(D2ClientStrc * pClient, D2UnitStrc * pUnit) {
     uint8_t nHitClass = (uint8_t)pUnit->dwLastHitClass;
-    uint8_t byHpPct = Monsters::MONSTER_GetHpPercent128(pUnit);
+    uint8_t byHpPct = Monsters::GetHpPercent128(pUnit);
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_last_sent_hp_pct, (uint32_t)byHpPct, 0);
     if (byHpPct > 1) {
       byHpPct--;
@@ -636,7 +636,7 @@ void __fastcall PacketUpdateForClient(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
         SUnit::UNITS_UpdateRoomClientVisibility(pGame, pUnit, nullptr);
       }
       if (FlagBit_D2UnitStrc_eUnitFlags_0(pUnit)) {
-        D2Game::Monster::MonsterMsg::MONSTER_SendUpdateToClient(pGame, pUnit, pClient);
+        D2Game::Monster::MonsterMsg::SendUpdateToClient(pGame, pUnit, pClient);
       }
 
       pUnit->eUnitFlags &= ~UNITFLAG_MONMODEISCHANGING;

@@ -14,7 +14,7 @@
 namespace D2Game::Quests::QUESTS::A1Q0 {
 
 // Q00_Callback_11 (QUEST_SpokeToWarriv, state-handler slot 0x0b). On a dialog/gossip event from Warriv (NPC class 0x9b) with msg index 0 or 1, marks the "spoke to Warriv" flag SET. Sets QUESTSTATE_Completed on QUEST_SpokeToWarriv (used here as a one-shot "already greeted" bit, not a real player-quest completion). Pseudo-quest: Act 1 intro greeting, no reward/journal.
-void __fastcall Q00_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     uint16_t nMessageIndex = pQuestArgs->sQuestArgs.sNpcMessage.nMessageIndex;
     if (!(pQuestArgs->sQuestArgs.sNpcMessage.nNPCNo == 0x9b && (!nMessageIndex || nMessageIndex == 1))) {
       return;
@@ -31,7 +31,7 @@ void __fastcall Q00_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
 using ::D2Common::Units::GetClassIdInline;
 
 // Q00_Callback_00 (QUEST_SpokeToWarriv, state-handler slot 0x00). NPC-interact handler for Warriv (target class 0x9b). If the "spoke to Warriv" flag is NOT yet set, queues Warriv's first-greeting gossip line (Paladin gets a unique line, msg id 1; everyone else id 0). Reads but does not write quest state.
-void __fastcall Q00_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     /* 0x9b is Wariv1 class ID */ if (!(GetClassIdInline(pQuestArgs->pTarget) == 0x9b)) {
       return;
     }
@@ -51,15 +51,15 @@ void __fastcall Q00_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
     AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, 0x9b, 0);
 }
 
-// Q00_StatusFilter (QUEST_SpokeToWarriv). Always returns false — this pseudo-quest has no status/journal entry to display. Stub.
+// StatusFilter (QUEST_SpokeToWarriv). Always returns false — this pseudo-quest has no status/journal entry to display. Stub.
 // 1.14d mac: 002175f2
-bool __fastcall Q00_StatusFilter(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode) {
+bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode) {
     return false;
 }
 
-// Q00_ActiveFilter (QUEST_SpokeToWarriv). Returns true (gossip/quest active) only for Warriv (class 0x9b) while the "spoke to Warriv" flag is still unset; false once greeted or for any other NPC. Gates whether Warriv's intro gossip is offered.
+// ActiveFilter (QUEST_SpokeToWarriv). Returns true (gossip/quest active) only for Warriv (class 0x9b) while the "spoke to Warriv" flag is still unset; false once greeted or for any other NPC. Gates whether Warriv's intro gossip is offered.
 // 1.14d mac: 002175f9
-bool __fastcall Q00_ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2UnitStrc * pUnitEx) {
+bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2UnitStrc * pUnitEx) {
     /* If target is Wariv (Act 1) */ if (nTargetClassId == 0x9b) {
       BOOL bIsQuestInState;
       /* GetQuestState(QUEST_SpokeToWarriv, QUESTSTATE_Completed): Warriv's intro
@@ -72,20 +72,20 @@ bool __fastcall Q00_ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetCl
     /* Otherwise: inactive */ return false;
 }
 
-// Q00_InitData (QUEST_SpokeToWarriv, quest slot 0). Wires up the "spoke to Warriv" pseudo-quest: zeroes the state-handler table, installs Q00_Callback_00 at slot 0 (NPC interact) and Q00_Callback_11 at slot 0x0b (dialog complete), sets nQuestIdReal=QUEST_SpokeToWarriv, points pNpcMessages at the single-entry Warriv gossip table, marks active, and installs the status/active filters. NOT a numbered player quest — Act 1 intro greeting bookkeeping only (no reward, no journal).
+// InitData (QUEST_SpokeToWarriv, quest slot 0). Wires up the "spoke to Warriv" pseudo-quest: zeroes the state-handler table, installs Q00_Callback_00 at slot 0 (NPC interact) and Q00_Callback_11 at slot 0x0b (dialog complete), sets nQuestIdReal=QUEST_SpokeToWarriv, points pNpcMessages at the single-entry Warriv gossip table, marks active, and installs the status/active filters. NOT a numbered player quest — Act 1 intro greeting bookkeeping only (no reward, no journal).
 // 1.14d mac: 00217478
-void __fastcall Q00_InitData(D2QuestDataStrc * pQuestData) {
+void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     memset(&pQuestData->sStateFunctions, 0, sizeof(pQuestData->sStateFunctions));
-    pQuestData->sStateFunctions.fpQuestStateHandler[0] = Q00_Callback00_NpcActivate;
+    pQuestData->sStateFunctions.fpQuestStateHandler[0] = NpcActivateCallback;
     pQuestData->nStateFlag = 0;
     pQuestData->nStateFlagPrev = 0;
     pQuestData->pQuestSpecificData.pA1Q0 = 0;
     pQuestData->nQuestIdReal = QUEST_SpokeToWarriv;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xb] = Q00_Callback11_ScrollMessage;
+    pQuestData->sStateFunctions.fpQuestStateHandler[0xb] = ScrollMessageCallback;
     pQuestData->pNpcMessages = A1Q0::aNpcGossipData;
     pQuestData->bIsActive = '\x01';
-    pQuestData->fpStatusFilter = Q00_StatusFilter;
-    pQuestData->fpActiveFilter = Q00_ActiveFilter;
+    pQuestData->fpStatusFilter = StatusFilter;
+    pQuestData->fpActiveFilter = ActiveFilter;
 }
 
 } // namespace D2Game::Quests::QUESTS::A1Q0

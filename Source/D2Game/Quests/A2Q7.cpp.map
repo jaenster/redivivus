@@ -4,7 +4,7 @@
   "file": "Source/D2Game/Quests/A2Q7.cpp",
   "functions": [
     {
-      "name": "Q14_IsSevenTombsNotStarted",
+      "name": "IsSevenTombsNotStarted",
       "address": "0059d7c0",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q7",
       "calledFunctions": [
-        "Q14_IsSevenTombsNotStarted",
+        "IsSevenTombsNotStarted",
         "GetQuestDataByQuestNoInternal"
       ],
       "usedTypes": [
@@ -30,7 +30,7 @@
       ]
     },
     {
-      "name": "Q14_IsSevenTombsAtState1",
+      "name": "IsSevenTombsAtState1",
       "address": "0059d7e0",
       "lines": [
         {
@@ -40,7 +40,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q7",
       "calledFunctions": [
-        "Q14_IsSevenTombsAtState1",
+        "IsSevenTombsAtState1",
         "GetQuestDataByQuestNoInternal"
       ],
       "usedTypes": [
@@ -57,7 +57,7 @@
       ]
     },
     {
-      "name": "Q14_IsSevenTombsProgressed",
+      "name": "IsSevenTombsProgressed",
       "address": "0059d800",
       "lines": [
         {
@@ -67,7 +67,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q7",
       "calledFunctions": [
-        "Q14_IsSevenTombsProgressed",
+        "IsSevenTombsProgressed",
         "GetQuestDataByQuestNoInternal"
       ],
       "usedTypes": [
@@ -83,7 +83,7 @@
       ]
     },
     {
-      "name": "Q14_GetPortalCreatedFlag",
+      "name": "GetPortalCreatedFlag",
       "address": "0059d850",
       "lines": [
         {
@@ -93,7 +93,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q7",
       "calledFunctions": [
-        "Q14_GetPortalCreatedFlag",
+        "GetPortalCreatedFlag",
         "GetQuestDataByQuestNoInternal"
       ],
       "usedTypes": [
@@ -110,7 +110,7 @@
       ]
     },
     {
-      "name": "Q14_CheckUnitDistanceToTyrael",
+      "name": "CheckUnitDistanceToTyrael",
       "address": "0059df30",
       "lines": [
         {
@@ -120,7 +120,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q7",
       "calledFunctions": [
-        "Q14_CheckUnitDistanceToTyrael",
+        "CheckUnitDistanceToTyrael",
         "GetCollisionDistance"
       ],
       "usedTypes": [
@@ -146,7 +146,7 @@
       ]
     },
     {
-      "name": "Q14_IsNpcStationary",
+      "name": "IsNpcStationary",
       "address": "0059df50",
       "lines": [
         {
@@ -156,7 +156,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q7",
       "calledFunctions": [
-        "Q14_IsNpcStationary",
+        "IsNpcStationary",
         "GetQuestDataByQuestNoInternal",
         "IterateAllUnits"
       ],
@@ -179,7 +179,7 @@
       ]
     },
     {
-      "name": "Q14_IsSevenTombsLessThanState4",
+      "name": "IsSevenTombsLessThanState4",
       "address": "0059dfb0",
       "lines": [
         {
@@ -189,7 +189,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q7",
       "calledFunctions": [
-        "Q14_IsSevenTombsLessThanState4",
+        "IsSevenTombsLessThanState4",
         "GetQuestDataByQuestNoInternal"
       ],
       "usedTypes": [
@@ -204,7 +204,7 @@
       ]
     },
     {
-      "name": "Q14_GetTyraelSpawnCoords",
+      "name": "GetTyraelSpawnCoords",
       "address": "0059dfd0",
       "lines": [
         {
@@ -214,7 +214,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q7",
       "calledFunctions": [
-        "Q14_GetTyraelSpawnCoords",
+        "GetTyraelSpawnCoords",
         "GetQuestDataByQuestNoInternal",
         "SpawnUnit",
         "SetSomeRoomFlags",
@@ -244,7 +244,7 @@
       ]
     },
     {
-      "name": "Q14_SetTyraelState",
+      "name": "SetTyraelState",
       "address": "0059e060",
       "lines": [
         {
@@ -254,7 +254,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q7",
       "calledFunctions": [
-        "Q14_SetTyraelState",
+        "SetTyraelState",
         "GetQuestDataByQuestNoInternal"
       ],
       "usedTypes": [
@@ -275,7 +275,7 @@
       ]
     },
     {
-      "name": "Q15_Callback02_NpcDeactivate",
+      "name": "NpcDeactivateCallback",
       "address": "0059e0b0",
       "lines": [
         {
@@ -285,7 +285,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q7",
       "calledFunctions": [
-        "Q15_Callback02_NpcDeactivate"
+        "NpcDeactivateCallback"
       ],
       "usedTypes": [
         "D2QuestArgStrc",
@@ -304,7 +304,7 @@
       ]
     },
     {
-      "name": "Q15_Callback11_ScrollMessage",
+      "name": "ScrollMessageCallback",
       "address": "0059e0e0",
       "lines": [
         {
@@ -314,7 +314,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q7",
       "calledFunctions": [
-        "Q15_Callback11_ScrollMessage",
+        "ScrollMessageCallback",
         "GetPlayerData",
         "SetQuestState"
       ],
@@ -338,7 +338,7 @@
       ]
     },
     {
-      "name": "Q15_Callback00_NpcActivate",
+      "name": "NpcActivateCallback",
       "address": "0059e140",
       "lines": [
         {
@@ -348,10 +348,10 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q7",
       "calledFunctions": [
-        "Q15_Callback00_NpcActivate",
+        "NpcActivateCallback",
         "GetPlayerData",
         "GetQuestState",
-        "QUEST_GetQuestRecordState",
+        "GetQuestRecordState",
         "GetQuestDataByQuestNoInternal",
         "UnitGetModuloFromSeed",
         "AddGossipMessageOnMonster"
@@ -378,7 +378,7 @@
       ]
     },
     {
-      "name": "Q15_Callback08_MonsterKilled",
+      "name": "MonsterKilledCallback",
       "address": "0059e2a0",
       "lines": [
         {
@@ -388,7 +388,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q7",
       "calledFunctions": [
-        "Q15_Callback08_MonsterKilled"
+        "MonsterKilledCallback"
       ],
       "usedTypes": [
         "D2QuestArgStrc",
@@ -407,7 +407,7 @@
       ]
     },
     {
-      "name": "Q15_StatusFilter",
+      "name": "StatusFilter",
       "address": "0059e2b0",
       "lines": [
         {
@@ -417,7 +417,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q7",
       "calledFunctions": [
-        "Q15_StatusFilter"
+        "StatusFilter"
       ],
       "usedTypes": [
         "D2BitBufferStrc",
@@ -449,7 +449,7 @@
       ]
     },
     {
-      "name": "Q15_ActiveFilter",
+      "name": "ActiveFilter",
       "address": "0059e2c0",
       "lines": [
         {
@@ -459,7 +459,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q7",
       "calledFunctions": [
-        "Q15_ActiveFilter",
+        "ActiveFilter",
         "GetPlayerData",
         "GetQuestState"
       ],
@@ -496,7 +496,7 @@
       ]
     },
     {
-      "name": "Q15_InitData",
+      "name": "InitData",
       "address": "0059e330",
       "lines": [
         {
@@ -506,7 +506,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q7",
       "calledFunctions": [
-        "Q15_InitData",
+        "InitData",
         "memset",
         "AllocServerMemory"
       ],

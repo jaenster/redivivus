@@ -221,7 +221,7 @@
         "SetUnitStat",
         "GetFlags",
         "SetFlags",
-        "MONSTER_DispatchUModMissile"
+        "DispatchUModMissile"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",

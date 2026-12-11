@@ -4,7 +4,7 @@
   "file": "Source/D2Game/Quests/Quests/A1Q0.cpp",
   "functions": [
     {
-      "name": "Q00_Callback11_ScrollMessage",
+      "name": "ScrollMessageCallback",
       "address": "0058fa90",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q0",
       "calledFunctions": [
-        "Q00_Callback11_ScrollMessage",
+        "ScrollMessageCallback",
         "GetPlayerData",
         "SetQuestState"
       ],
@@ -38,7 +38,7 @@
       ]
     },
     {
-      "name": "Q00_Callback00_NpcActivate",
+      "name": "NpcActivateCallback",
       "address": "0058fad0",
       "lines": [
         {
@@ -48,7 +48,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q0",
       "calledFunctions": [
-        "Q00_Callback00_NpcActivate",
+        "NpcActivateCallback",
         "GetPlayerData",
         "GetQuestState",
         "AddGossipMessageOnMonster"
@@ -72,7 +72,7 @@
       ]
     },
     {
-      "name": "Q00_StatusFilter",
+      "name": "StatusFilter",
       "address": "0058fb40",
       "lines": [
         {
@@ -82,7 +82,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q0",
       "calledFunctions": [
-        "Q00_StatusFilter"
+        "StatusFilter"
       ],
       "usedTypes": [
         "D2BitBufferStrc",
@@ -114,7 +114,7 @@
       ]
     },
     {
-      "name": "Q00_ActiveFilter",
+      "name": "ActiveFilter",
       "address": "0058fb50",
       "lines": [
         {
@@ -124,7 +124,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q0",
       "calledFunctions": [
-        "Q00_ActiveFilter",
+        "ActiveFilter",
         "GetQuestState"
       ],
       "usedTypes": [
@@ -158,7 +158,7 @@
       ]
     },
     {
-      "name": "Q00_InitData",
+      "name": "InitData",
       "address": "0058fb80",
       "lines": [
         {
@@ -168,7 +168,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q0",
       "calledFunctions": [
-        "Q00_InitData",
+        "InitData",
         "memset"
       ],
       "usedTypes": [

@@ -141,7 +141,7 @@ void __fastcall MONMODE_UpdateHoverTextExpiry(::SGAMEDATA * pGame, D2UnitStrc * 
 
 // 1.14d mac: 001dbd60
 void __fastcall AI_ClearSwitchAiTargetParamsCallback(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nArg1, int32_t nArg2) {
-    D2Game::Monster::MonsterAI::AI_ClearSwitchAiTargetParams(pUnit);
+    D2Game::Monster::MonsterAI::AiClearSwitchAiTargetParams(pUnit);
 }
 
 // Server-side monster timer-event dispatcher. Routes a fired timer event (eTimerType) to the appropriate handler in pTimerMethods.fpFunctionExByType[]. For freeze-sensitive event types (STATREGEN, TRAP, ACTIVESTATE, PERIODICSKILLS, REMOVESTATE), dispatches unconditionally. For all other types, first checks that the monster is not frozen (STATE_freeze) or is in mode-zero-death before dispatching. Events beyond UNITEVENTCALLBACK_REMOVESKILLCOOLDOWN are silently ignored.
@@ -175,7 +175,7 @@ void __fastcall BarbFindItemSkill(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Uni
     D2ModeChangeStrc sModeChange;
     sModeChange.pTargetUnit = pAttacker;
     sModeChange.pUnit = pUnit;
-    D2Game::Monster::MonsterMode::SERVER_ITEM_DecideDrops(pGame, pUnit, 1, &sModeChange);
+    D2Game::Monster::MonsterMode::ItemDecideDrops(pGame, pUnit, 1, &sModeChange);
 }
 
 // END-OF-FRAME AI DISPATCHER:
@@ -273,10 +273,10 @@ void __fastcall MONSTER_EndOfFrameAiDispatch(::SGAMEDATA * pGame, D2UnitStrc * p
     sModeChange.pUnit = pUnit;
     sModeChange.nAnimatedMode2 = PATH_TYPE_NONE;
     sModeChange.pTargetUnit = UNIT::SUnit::GetTargetEx(pGame, pUnit);
-    D2Game::Monster::MonsterMode::MONSTERAI_ExecuteLifecycleTransition(pGame, &sModeChange, 1);
+    D2Game::Monster::MonsterMode::ExecuteLifecycleTransition(pGame, &sModeChange, 1);
 }
 
-// Kills a monster via a system-generated (non-player) kill. Clears the monster's current skill, builds a D2MonsterKillStrc (attacker from GetTargetEx, death anim mode 'e' for ghosts/non-solid else 'd'), and calls MONSTERAI_ExecuteLifecycleTransition. If the unit is frozen but not in mode-zero-death, returns early; otherwise triggers MONSTERAI_ExecuteAiFunction to process death AI.
+// Kills a monster via a system-generated (non-player) kill. Clears the monster's current skill, builds a D2MonsterKillStrc (attacker from GetTargetEx, death anim mode 'e' for ghosts/non-solid else 'd'), and calls ExecuteLifecycleTransition. If the unit is frozen but not in mode-zero-death, returns early; otherwise triggers ExecuteAiFunc to process death AI.
 void __fastcall MONMODE_EndTrappedSoulAttack(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     BOOL bIsModeZeroDeath;
     D2Common::Units::SetCurrentSkill(pUnit, nullptr);
@@ -295,7 +295,7 @@ void __fastcall MONMODE_EndTrappedSoulAttack(::SGAMEDATA * pGame, D2UnitStrc * p
 
     sMonsterKill.nAnimatedMode2 = byAnimMode2;
     sMonsterKill.pTargetUnit = UNIT::SUnit::GetTargetEx(pGame, pUnit);
-    D2Game::Monster::MonsterMode::MONSTERAI_ExecuteLifecycleTransition(pGame, &sMonsterKill, 1);
+    D2Game::Monster::MonsterMode::ExecuteLifecycleTransition(pGame, &sMonsterKill, 1);
     BOOL eState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_freeze);
     if (eState) {
       eState = UNIT::SUnit::CheckForModeZeroDeath(pUnit);
@@ -309,7 +309,7 @@ void __fastcall MONMODE_EndTrappedSoulAttack(::SGAMEDATA * pGame, D2UnitStrc * p
     }
 }
 
-// Handles a monster's death triggered by its attacker. Clears current skill, builds a D2MonsterKillStrc with victim/attacker (via GetTargetEx), selects death animation mode ('d' normal or 'e' for undead via MvFlags1), then calls MONSTERAI_ExecuteLifecycleTransition. If the monster is frozen and not in mode-0 death it returns early; otherwise drives the monster AI death function.
+// Handles a monster's death triggered by its attacker. Clears current skill, builds a D2MonsterKillStrc with victim/attacker (via GetTargetEx), selects death animation mode ('d' normal or 'e' for undead via MvFlags1), then calls ExecuteLifecycleTransition. If the monster is frozen and not in mode-0 death it returns early; otherwise drives the monster AI death function.
 void __fastcall MONMODE_EndTrappedSoulSkill(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     BOOL bIsModeZeroDeath;
     D2Common::Units::SetCurrentSkill(pUnit, nullptr);
@@ -328,7 +328,7 @@ void __fastcall MONMODE_EndTrappedSoulSkill(::SGAMEDATA * pGame, D2UnitStrc * pU
 
     sMonsterKill.nAnimatedMode2 = byAnimMode2;
     sMonsterKill.pTargetUnit = UNIT::SUnit::GetTargetEx(pGame, pUnit);
-    D2Game::Monster::MonsterMode::MONSTERAI_ExecuteLifecycleTransition(pGame, &sMonsterKill, 1);
+    D2Game::Monster::MonsterMode::ExecuteLifecycleTransition(pGame, &sMonsterKill, 1);
     BOOL eState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_freeze);
     if (eState) {
       eState = UNIT::SUnit::CheckForModeZeroDeath(pUnit);
@@ -374,7 +374,7 @@ BOOL __fastcall MONMODE_ProcessRunMovement(::SGAMEDATA * pGame, D2UnitStrc * pUn
     return 1;
 }
 
-// Processes the get-hit recovery event for a monster. Restores path velocity, checks monster's GetHit stat flag; if absent, schedules a delayed re-event instead. Special-cases monster base ID 0x4E (Diablo) with longer stun-dependent recovery delays. Otherwise clears current skill and transitions the monster to GetHit mode via MONSTERAI_ExecuteLifecycleTransition.
+// Processes the get-hit recovery event for a monster. Restores path velocity, checks monster's GetHit stat flag; if absent, schedules a delayed re-event instead. Special-cases monster base ID 0x4E (Diablo) with longer stun-dependent recovery delays. Otherwise clears current skill and transitions the monster to GetHit mode via ExecuteLifecycleTransition.
 // 1.14d mac: 001dcf53
 void __fastcall MONMODE_EndKnockback(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     D2Common::PATH::DynamicPath::RestoreVelocityAndPathType(pUnit->pPath.pDynamicPath);
@@ -404,7 +404,7 @@ void __fastcall MONMODE_EndKnockback(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     sModeChange.pUnit = pUnit;
     sModeChange.nAnimatedMode2 = PATH_TYPE_NONE;
     pUnit->dwLastHitClass = 0xa0;
-    D2Game::Monster::MonsterMode::MONSTERAI_ExecuteLifecycleTransition(pGame, &sModeChange, 1);
+    D2Game::Monster::MonsterMode::ExecuteLifecycleTransition(pGame, &sModeChange, 1);
 }
 
 // 1.14d mac: 001dcf06

@@ -36,13 +36,13 @@ typedef BOOL (__fastcall *fpExecuteOnUnitFunction)(::SGAMEDATA * pGame, D2UnitSt
 
 namespace D2Game::Quests::QUESTS::A5Q2 {
 
-// Q32_NotifyQuestState (A5Q2 = Rescue on Mount Arreat / free the barbarian prisoners, NPC Qual-Kehk=0x203).
-// Quest-state-change notifier passed to QUEST_SetStateAndBroadcast. Guard: only sends the 0x20 quest
+// NotifyQuestState (A5Q2 = Rescue on Mount Arreat / free the barbarian prisoners, NPC Qual-Kehk=0x203).
+// Quest-state-change notifier passed to SetStateAndBroadcast. Guard: only sends the 0x20 quest
 // update packet to the player when the quest has reached a terminal-ish state -- i.e. is Completed(0)
 // OR FinishedInPreviousGame(0xf), AND is NOT in the transient JustCompleted(0xd)/CannotComplete(0xe)
 // states. Otherwise no-op. Reads QuestRecord bits for QUEST_RescueOnMountArreat.
 // 1.14d mac: 0023c144
-BOOL __fastcall Q32_NotifyQuestState(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall NotifyQuestState(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_RescueOnMountArreat, QUESTSTATE_Completed);
@@ -56,16 +56,16 @@ BOOL __fastcall Q32_NotifyQuestState(::SGAMEDATA * pGame, D2UnitStrc * pUnit, vo
       }
     }
 
-    QUEST_SendQuestUpdateToPlayer(pGame, pUnit, 0x20);
+    SendQuestUpdateToPlayer(pGame, pUnit, 0x20);
     return 0;
 }
 
 // Q32_Callback_02 (A5Q2 Rescue on Mount Arreat) -- state-handler slot[2] ("in progress" tick).
 // Fires when the target is Qual-Kehk (classId 0x203) and prisoners-killed-by-monsters (nPrisonersKilledByMonsters)
 // is still < 5 and the in-progress flag (field_0x84) is set. Transitions quest stateFlag back to 1 ("log/active"),
-// clears field_0x84 and detaches itself (handler[2]=null) so it runs once. Broadcasts via Q32_NotifyQuestState.
+// clears field_0x84 and detaches itself (handler[2]=null) so it runs once. Broadcasts via NotifyQuestState.
 // 1.14d mac: 0023b9c5
-void __fastcall Q32_Callback02_NpcDeactivate(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall NpcDeactivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     if (!(pQuestArgs->pTarget && (short int)UnitGetClass(pQuestArgs->pTarget) == 0x203)) {
       return;
     }
@@ -76,18 +76,18 @@ void __fastcall Q32_Callback02_NpcDeactivate(D2QuestDataStrc * pQuestData, D2Que
     }
 
     pQuestData->nQuestPacketFlags = '\0';
-    QUEST_SetStateAndBroadcast(pQuestData, 1, nullptr, (::fpExecuteOnUnitFunction)Q32_NotifyQuestState, 1);
+    SetStateAndBroadcast(pQuestData, 1, nullptr, (::fpExecuteOnUnitFunction)NotifyQuestState, 1);
     pQuestSpecificData->bQuestCompleted = 0;
     pQuestData->sStateFunctions.fpQuestStateHandler[2] = (QUESTCALLBACKFN)0x0;
 }
 
-// Q32_UpdateQuestStep (A5Q2 Rescue on Mount Arreat) -- per-player QuestRecord sync.
+// UpdateQuestStep (A5Q2 Rescue on Mount Arreat) -- per-player QuestRecord sync.
 // Iterated over all players (IteratePlayerOrMonsterUnits). If quest not yet Completed(0) and not yet
 // RewardAwaits(1), copies the server quest stateFlag into the player's QuestRecord step bits:
 // stateFlag==2 -> set Step0x02, stateFlag==3 -> set Step0x03. These step bits let the client UI show
 // progress and let Q32_Callback_13 restore stateFlag on re-entry.
 // 1.14d mac: 002451b1
-BOOL __fastcall Q32_UpdateQuestStep(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall UpdateQuestStep(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_RescueOnMountArreat, QUESTSTATE_Completed);
@@ -117,16 +117,16 @@ BOOL __fastcall Q32_UpdateQuestStep(::SGAMEDATA * pGame, D2UnitStrc * pUnit, voi
 
 // Q32_Callback_11 (A5Q2 Rescue on Mount Arreat) -- state-handler slot[0xb], Qual-Kehk (0x203) dialog/reward handler.
 // On talk-completed gossip line 0x4e80 ("accept quest"): marks bQuestCompleted, bumps server stateFlag->2 and
-// syncs step bits (Q32_UpdateQuestStep). On line 0x4e8e ("claim reward"): only if RewardAwaits(1) set. If
+// syncs step bits (UpdateQuestStep). On line 0x4e8e ("claim reward"): only if RewardAwaits(1) set. If
 // JustCompleted(0xd) is set, advances stateFlag->5, runs the sequence filter, broadcasts JustCompleted(0xd) and
 // detaches handler[2]. Reward count depends on which completion step bit is set: Step0x06->2 items, Step0x07->1 item,
 // else 3 (the runner-up tiers of how many barbarians survived). Grants reward shield item(s) from aQ32RewardItemCodes;
 // on success sets Completed(0), clears RewardAwaits + all step bits, records player GUID, sends 0x5D quest-state packet.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a5q2.cpp
 // 1.14d mac: 0023ba46
-void __fastcall Q32_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     // Static local variables (originally global data)
-    static uint32_t aQ32RewardItemCodes[3] = { 0x20373072, 0x20383072, 0x20393072 }; D2_STATIC_GUARD(aQ32RewardItemCodes, "D2Game::Quests::QUESTS::A5Q2::Q32_Callback11_ScrollMessage::aQ32RewardItemCodes");
+    static uint32_t aQ32RewardItemCodes[3] = { 0x20373072, 0x20383072, 0x20393072 }; D2_STATIC_GUARD(aQ32RewardItemCodes, "D2Game::Quests::QUESTS::A5Q2::ScrollMessageCallback::aQ32RewardItemCodes");
 
     D2QuestDataA5Q2Strc* pA5Q2Data = pQuestData->pQuestSpecificData.pA5Q2;
     uint16_t nMsgIndex = pQuestArgs->sQuestArgs.sNpcMessage.nMessageIndex;
@@ -137,9 +137,9 @@ void __fastcall Q32_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
     D2BitBufferStrc* pBitBuffer = GetQuestBitBuffer(pQuestData->pGame, pQuestArgs->pPlayer);
     if (nMsgIndex == 0x4e80) {
       pA5Q2Data->bQuestCompleted = 1;
-      QUEST_SetStateFlag(pQuestData, 2, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q2.cpp", 0x100);
-      UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)Q32_UpdateQuestStep);
-      QUEST_SendNpcGossipPacket(pQuestArgs->pGame, pQuestArgs->pPlayer, pQuestArgs->pTarget);
+      SetStateFlag(pQuestData, 2, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q2.cpp", 0x100);
+      UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)UpdateQuestStep);
+      SendNpcGossipPacket(pQuestArgs->pGame, pQuestArgs->pPlayer, pQuestArgs->pTarget);
       return;
     } else {
       if (nMsgIndex != 0x4e8e) {
@@ -152,7 +152,7 @@ void __fastcall Q32_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
       bool bAnyRewardGiven = false;
       if (D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_JustCompleted)) {
         if (pQuestData->nStateFlag != 5) {
-          QUEST_SetStateFlag(pQuestData, 5, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q2.cpp", 0x128);
+          SetStateFlag(pQuestData, 5, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q2.cpp", 0x128);
           if (IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter)) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x129);
             exit(-1);
@@ -160,7 +160,7 @@ void __fastcall Q32_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
 
           pQuestData->fpSequenceFilter(pQuestData);
           pQuestData->nQuestPacketFlags = '\0';
-          QUEST_SetStateAndBroadcast(pQuestData, 0xd, nullptr, (::fpExecuteOnUnitFunction)Q32_NotifyQuestState, 0);
+          SetStateAndBroadcast(pQuestData, 0xd, nullptr, (::fpExecuteOnUnitFunction)NotifyQuestState, 0);
         }
 
         pQuestData->sStateFunctions.fpQuestStateHandler[2] = (QUESTCALLBACKFN)0x0;
@@ -174,7 +174,7 @@ void __fastcall Q32_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
       }
 
       for (int i = 0; i < nRewardCount; i++) {
-        if (ITEM_RewardItemInInventory(pQuestArgs->pGame, pQuestArgs->pPlayer, aQ32RewardItemCodes[i], 0, QUALITY_NORMAL, 1)) {
+        if (ItemRewardItemInInventory(pQuestArgs->pGame, pQuestArgs->pPlayer, aQ32RewardItemCodes[i], 0, QUALITY_NORMAL, 1)) {
           bAnyRewardGiven = true;
         }
       }
@@ -183,7 +183,7 @@ void __fastcall Q32_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
         D2Common::QuestRecord::SetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Completed);
         D2Common::QuestRecord::UnsetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_RewardAwaits);
         D2Common::QuestRecord::UnsetQuestStepStates(pBitBuffer, pQuestData->nQuestIdReal);
-        QUESTGUID_AddPlayerToList(&pQuestData->sQuestGUID, !pQuestArgs->pPlayer ? -1 : UnitGetId(pQuestArgs->pPlayer));
+        AddPlayerToList(&pQuestData->sQuestGUID, !pQuestArgs->pPlayer ? -1 : UnitGetId(pQuestArgs->pPlayer));
         D2GSPacketSrv0x5D sPacket;
         memset(&sPacket, 0, sizeof(sPacket));
         sPacket.nPacketId = ']';
@@ -193,7 +193,7 @@ void __fastcall Q32_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
       }
     }
 
-    QUEST_SendNpcGossipPacket(pQuestArgs->pGame, pQuestArgs->pPlayer, pQuestArgs->pTarget);
+    SendNpcGossipPacket(pQuestArgs->pGame, pQuestArgs->pPlayer, pQuestArgs->pTarget);
 }
 
 // Q32_Callback_00 (A5Q2 Rescue on Mount Arreat) -- state-handler slot[0], Qual-Kehk gossip-line selector.
@@ -203,7 +203,7 @@ void __fastcall Q32_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
 // to a line index; special-case: index 2 + target Qual-Kehk(0x203) + player has Step0x04 bit -> line 5
 // ("you freed them" branch). Emits via AddGossipMessageOnMonster.
 // 1.14d mac: 0023b832
-void __fastcall Q32_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     // Static local variables (originally global data)
     static uint32_t gdwQuestCallbackAddressQ32[37] = {
     0xffffffff,
@@ -243,7 +243,7 @@ void __fastcall Q32_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
     0x20393272,
     0x20303372,
     0x20313372
-}; D2_STATIC_GUARD(gdwQuestCallbackAddressQ32, "D2Game::Quests::QUESTS::A5Q2::Q32_Callback00_NpcActivate::gdwQuestCallbackAddressQ32");
+}; D2_STATIC_GUARD(gdwQuestCallbackAddressQ32, "D2Game::Quests::QUESTS::A5Q2::NpcActivateCallback::gdwQuestCallbackAddressQ32");
 
     ::SGAMEDATA* pGame = pQuestData->pGame;
     D2BitBufferStrc* pBitBuffer = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer)->pQuestRecord[pGame->nDifficulty];
@@ -254,7 +254,7 @@ void __fastcall Q32_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
       AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNPCClassId, 3);
       return;
     }
-    if (QUEST_HasPlayerParticipated(pQuestData, D2Common::Units::GetGUIDInline(pQuestArgs->pPlayer)) == 1) {
+    if (HasPlayerParticipated(pQuestData, D2Common::Units::GetGUIDInline(pQuestArgs->pPlayer)) == 1) {
       AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNPCClassId, 4);
       return;
     }
@@ -280,14 +280,14 @@ void __fastcall Q32_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
     AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNPCClassId, nGossipLineIdx);
 }
 
-// Q32_SetCompleteForPartyMember (A5Q2 Rescue on Mount Arreat) -- runs for each party member (via
-// Q32_PropagateCompleteToParty / ExecuteFunctionForEveryPartyMember). If that member hasn't already
+// SetCompleteForPartyMember (A5Q2 Rescue on Mount Arreat) -- runs for each party member (via
+// PropagateCompleteToParty / ExecuteFunctionForEveryPartyMember). If that member hasn't already
 // Completed(0) or RewardAwaits(1) and is physically in Act V, marks the quest done for them: sets
 // JustCompleted(0xd) + RewardAwaits(1), then records the survival tier as a step bit based on the quest's
 // field_0xAC counter: 0xf->Step0x05 (all/most freed), 0xe->Step0x06, else->Step0x07 (fewest freed).
 // This is how rescue credit (and the reward tier) propagates to nearby party members.
 // 1.14d mac: 0023b0cb
-void __fastcall Q32_SetCompleteForPartyMember(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+void __fastcall SetCompleteForPartyMember(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_RescueOnMountArreat, QUESTSTATE_Completed);
@@ -341,20 +341,20 @@ void __fastcall Q32_SetCompleteForPartyMember(::SGAMEDATA * pGame, D2UnitStrc * 
 // Removes the leaving player's GUID (or -1 sentinel for server/no-player) from both the quest's main
 // participant GUID list (sQuestGUID) and the A5Q2-specific GUID list. No QuestRecord changes.
 // 1.14d mac: 0023b42b
-void __fastcall Q32_Callback10_PlayerLeavesGame(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall PlayerLeavesGameCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     int32_t nPlayerGUID = !pQuestArgs->pPlayer ? -1 : UnitGetId(pQuestArgs->pPlayer);
-    QUESTGUID_RemovePlayerFromList(&pQuestData->sQuestGUID, nPlayerGUID);
+    RemovePlayerFromList(&pQuestData->sQuestGUID, nPlayerGUID);
     D2QuestDataA5Q2Strc* t2_c0 = pQuestData->pQuestSpecificData.pA5Q2;
-    QUESTGUID_RemovePlayerFromList(&t2_c0->sQuestGUID, !pQuestArgs->pPlayer ? -1 : UnitGetId(pQuestArgs->pPlayer));
+    RemovePlayerFromList(&t2_c0->sQuestGUID, !pQuestArgs->pPlayer ? -1 : UnitGetId(pQuestArgs->pPlayer));
 }
 
-// Q32_SetCannotComplete (A5Q2 Rescue on Mount Arreat) -- per-player marker, iterated over players.
+// SetCannotComplete (A5Q2 Rescue on Mount Arreat) -- per-player marker, iterated over players.
 // If the player's QuestRecord shows quest not Completed(0), not RewardAwaits(1) and not JustCompleted(0xd),
 // sets CannotCompleteQuestInGame(0xe) and pushes a 0x20 quest-state packet. Used when too many barbarian
 // prisoners were killed (>=5 lost) so the quest can no longer be completed this game session. nParam is the
 // player unit (byte[0x6d] = nDifficulty used to index pQuestRecordPool).
 // 1.14d mac: 0023c8d3
-BOOL __fastcall Q32_SetCannotComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall SetCannotComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_RescueOnMountArreat, QUESTSTATE_Completed);
@@ -364,7 +364,7 @@ BOOL __fastcall Q32_SetCannotComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, v
         bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_RescueOnMountArreat, QUESTSTATE_JustCompleted);
         if (bQuestState != 1) {
           D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_RescueOnMountArreat, QUESTSTATE_CannotCompleteQuestInGame);
-          QUEST_SendQuestStatePacket(pUnit, 0x20, 0);
+          SendQuestStatePacket(pUnit, 0x20, 0);
         }
       }
     }
@@ -372,12 +372,12 @@ BOOL __fastcall Q32_SetCannotComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, v
     return 0;
 }
 
-// Q32_FindBarricadeGroup (A5Q2 Rescue on Mount Arreat) -- pure lookup, no quest-state.
+// FindBarricadeGroup (A5Q2 Rescue on Mount Arreat) -- pure lookup, no quest-state.
 // There are 3 barricade groups, each holding up to 5 caged barbarian-prisoner unit GUIDs (a 3x5 table at
 // A5Q2-data+0xb0). Given a prisoner/barricade unit (nParam2, GUID at [0xc]), returns the group index 0..2
 // that contains its GUID, or -1 if not found. Used everywhere to map a unit back to its barricade group.
 // 1.14d mac: 0023b1e9
-int32_t __fastcall Q32_FindBarricadeGroup(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit) {
+int32_t __fastcall FindBarricadeGroup(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit) {
     int32_t* pPrisonerGUIDSlot;
     D2QuestDataA5Q2Strc* pA5Q2 = pQuestData->pQuestSpecificData.pA5Q2;
     int nUnitGUID = GetGUIDInline(pUnit);
@@ -404,9 +404,9 @@ int32_t __fastcall Q32_FindBarricadeGroup(D2QuestDataStrc * pQuestData, D2UnitSt
 }
 
 // Bumps the kill count of the barricade group holding pUnit; five kills mark the group's prisoners dead.
-// 00588010 is the out-of-line copy, with no callers; Q32_Callback08_MonsterKilled expands it (Mac 0023b67e calls it).
+// 00588010 is the out-of-line copy, with no callers; MonsterKilledCallback expands it (Mac 0023b67e calls it).
 static inline void Q32_IncrementBarricadeGroupKills(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit) {
-    const int32_t nGroupIndex = Q32_FindBarricadeGroup(pQuestData, pUnit);
+    const int32_t nGroupIndex = FindBarricadeGroup(pQuestData, pUnit);
     if (nGroupIndex >= 0) {
       D2QuestDataA5Q2Strc* pGroupData = pQuestData->pQuestSpecificData.pA5Q2;
       pGroupData->anWussieKillCount[nGroupIndex]++;
@@ -422,10 +422,10 @@ static inline void Q32_IncrementBarricadeGroupKills(D2QuestDataStrc * pQuestData
 // GUIDs into the group's prisoner list (field_0xAC++ per registered). Otherwise the dead unit is counted: if it
 // matches a tracked prisoner GUID, bump that barricade group's per-group kill count (>=5 marks the group's
 // 'all dead' byte at +0x54); if untracked, increment field_0xA8 = total prisoners-killed-by-monsters. When
-// field_0xA8 exceeds 4, broadcasts stateFlag 0xc ("failed/wussie" branch) and runs Q32_SetCannotComplete on
+// field_0xA8 exceeds 4, broadcasts stateFlag 0xc ("failed/wussie" branch) and runs SetCannotComplete on
 // all players (quest can no longer be completed -> state 0xe).
 // 1.14d mac: 0023b67e
-void __fastcall Q32_Callback08_MonsterKilled(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     D2QuestDataA5Q2Strc* pA5Q2Data = pQuestData->pQuestSpecificData.pA5Q2;
     if (!pQuestData->bIsNotIntroduction) {
       return;
@@ -461,9 +461,9 @@ void __fastcall Q32_Callback08_MonsterKilled(D2QuestDataStrc * pQuestData, D2Que
 
     if (pA5Q2Data->nPrisonersKilledByMonsters >= 5 && pQuestData->nStateFlagPrev != 12) {
       pQuestData->nQuestPacketFlags = 0;
-      QUEST_SetStateAndBroadcast(pQuestData, 12, nullptr, (::fpExecuteOnUnitFunction)Q32_NotifyQuestState, 1);
+      SetStateAndBroadcast(pQuestData, 12, nullptr, (::fpExecuteOnUnitFunction)NotifyQuestState, 1);
       pA5Q2Data->bQuestCompleted = 0;
-      UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, pQuestArgs->pPlayer, (::fpExecuteOnUnitFunction)Q32_SetCannotComplete);
+      UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, pQuestArgs->pPlayer, (::fpExecuteOnUnitFunction)SetCannotComplete);
     }
 
     Q32_IncrementBarricadeGroupKills(pQuestData, pQuestArgs->pTarget);
@@ -472,13 +472,13 @@ void __fastcall Q32_Callback08_MonsterKilled(D2QuestDataStrc * pQuestData, D2Que
 // Q32_Callback_03 (A5Q2 Rescue on Mount Arreat) -- state-handler slot[3], travel/dialog trigger.
 // Path A: when player enters one of the trigger areas (field0.nIndex in {0x6f,0x70}) and quest not failed
 // (field_0xA8 < 5): bumps server stateFlag->3 if it was 0 or 2, and if stateFlagPrev was 0 broadcasts
-// stateFlag 1 ("quest now in log"), then syncs step bits to all players via Q32_UpdateQuestStep.
+// stateFlag 1 ("quest now in log"), then syncs step bits to all players via UpdateQuestStep.
 // Path B: on the textControl==0x6d gossip event, if stateFlag==2 and the player's QuestRecord shows the quest
 // neither Completed(0) nor RewardAwaits(1), advances stateFlag->3, re-syncs step bits, and (if fresh) broadcasts
 // stateFlag 1. Drives progression from "talked to Qual-Kehk" toward "barricades reached".
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a5q2.cpp
 // 1.14d mac: 0023b47e
-void __fastcall Q32_Callback03_ChangedLevel(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     int32_t nOldLevel = pQuestArgs->sQuestArgs.sLevelChange.nOldLevel;
     switch (pQuestArgs->sQuestArgs.sLevelChange.nNewLevel) {
       case 0x6f:
@@ -490,25 +490,25 @@ void __fastcall Q32_Callback03_ChangedLevel(D2QuestDataStrc * pQuestData, D2Ques
 
           bool bStateFlagAdvanced = false;
           if (pQuestData->nStateFlag == 1 || pQuestData->nStateFlag == 2) {
-            QUEST_SetStateFlag(pQuestData, 3, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q2.cpp", 0x278);
+            SetStateFlag(pQuestData, 3, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q2.cpp", 0x278);
             bStateFlagAdvanced = true;
           }
 
           if (!pQuestData->nStateFlagPrev) {
             pQuestData->nQuestPacketFlags = '\0';
-            QUEST_SetStateAndBroadcast(pQuestData, 1, nullptr, (::fpExecuteOnUnitFunction)Q32_NotifyQuestState, 1);
+            SetStateAndBroadcast(pQuestData, 1, nullptr, (::fpExecuteOnUnitFunction)NotifyQuestState, 1);
             pQuestData->sStateFunctions.fpQuestStateHandler[2] = nullptr;
           } else if (!bStateFlagAdvanced) {
             return;
           }
 
-          UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)Q32_UpdateQuestStep);
+          UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)UpdateQuestStep);
           return;
         }
     }
 
     if (nOldLevel == 0x6d) {
-      QUESTGUID_RemovePlayerFromQuest(pQuestData, pQuestArgs);
+      RemovePlayerFromQuest(pQuestData, pQuestArgs);
       if (pQuestData->nStateFlag != 2) {
         return;
       }
@@ -520,25 +520,25 @@ void __fastcall Q32_Callback03_ChangedLevel(D2QuestDataStrc * pQuestData, D2Ques
         return;
       }
 
-      QUEST_SetStateFlag(pQuestData, 3, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q2.cpp", 0x294);
-      UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)Q32_UpdateQuestStep);
+      SetStateFlag(pQuestData, 3, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q2.cpp", 0x294);
+      UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)UpdateQuestStep);
       if (pQuestData->nStateFlagPrev || !pQuestData->bIsNotIntroduction || pQuestData->pQuestSpecificData.pA5Q2->nPrisonersKilledByMonsters >= 5) {
         return;
       }
 
       pQuestData->nQuestPacketFlags = '\0';
-      QUEST_SetStateAndBroadcast(pQuestData, 1, nullptr, (::fpExecuteOnUnitFunction)Q32_NotifyQuestState, 1);
+      SetStateAndBroadcast(pQuestData, 1, nullptr, (::fpExecuteOnUnitFunction)NotifyQuestState, 1);
       pQuestData->sStateFunctions.fpQuestStateHandler[2] = nullptr;
     }
 }
 
-// Q32_ActiveFilter (A5Q2 Rescue on Mount Arreat) -- fpActiveFilter: should this unit be quest-active for the player?
+// ActiveFilter (A5Q2 Rescue on Mount Arreat) -- fpActiveFilter: should this unit be quest-active for the player?
 // For Qual-Kehk (0x203): if quest underway (stateFlag!=0) returns true while quest is neither Completed(0) nor
 // RewardAwaits(1); if stateFlag==0 returns true only if RewardAwaits(1) (so he offers the reward dialog).
 // For caged barbarian prisoner (0x216): active (true) only while quest not Completed(0) and not RewardAwaits(1),
 // i.e. the prisoners exist/are interactable until the quest is essentially done. Reads player QuestRecord only.
 // 1.14d mac: 0023b234
-bool __fastcall Q32_ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2UnitStrc * pUnitEx) {
+bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2UnitStrc * pUnitEx) {
     BOOL bQuestState;
     if (nTargetClassId == 0x203) {
       if (pQuestData->nStateFlag == 1) {
@@ -564,13 +564,13 @@ bool __fastcall Q32_ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetCl
     return false;
 }
 
-// Q32_SequenceFilter (A5Q2 Rescue on Mount Arreat) -- fpSequenceFilter, chains quest unlock progression.
+// SequenceFilter (A5Q2 Rescue on Mount Arreat) -- fpSequenceFilter, chains quest unlock progression.
 // If this quest's server stateFlag isn't yet 5 (fully done) and it's in the log, ensures stateFlag is at least 1
 // and returns (don't unlock the next quest yet). Once done (stateFlag==5), looks up the next quest in the chain
 // (nSequenceQuestId) and invokes ITS sequence filter, propagating the "you may now start the next quest" unlock.
 // No direct QuestRecord writes here.
 // 1.14d mac: 0023be99
-bool __fastcall Q32_SequenceFilter(D2QuestDataStrc * pQuestData) {
+bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
     bool bBadPtr;
     if (pQuestData->nStateFlag != 5 && pQuestData->bIsNotIntroduction != '\0') {
       if (!pQuestData->nStateFlag) {
@@ -597,9 +597,9 @@ bool __fastcall Q32_SequenceFilter(D2QuestDataStrc * pQuestData) {
 
 // Q32_Callback_14 (A5Q2 Rescue on Mount Arreat) -- state-handler slot[0xe].
 // Clears the player's QuestRecord Step0x04 bit for QUEST_RescueOnMountArreat (resets the "barricade freed"
-// transient progress flag). Counterpart to where Step0x04 is set in Q32_OnBarricadeDestroyed.
+// transient progress flag). Counterpart to where Step0x04 is set in OnBarricadeDestroyed.
 // 1.14d mac: 0023be5c
-void __fastcall Q32_Callback14_PlayerJoinedGame(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall PlayerJoinedGameCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
     D2BitBufferStrc* pQuestRecord = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer)->pQuestRecord[pGame->nDifficulty];
     D2Common::QuestRecord::UnsetQuestState(pQuestRecord, QUEST_RescueOnMountArreat, QUESTSTATE_Step0x04);
@@ -607,7 +607,7 @@ void __fastcall Q32_Callback14_PlayerJoinedGame(D2QuestDataStrc * pQuestData, D2
 
 // A5Q2 (Rescue on Mount Arreat) state-handler slot 0xd — join/load state restore. On player (re)join: first clears the transient Step0x04 bit. Then, if quest is not Completed, FinishedInPreviousGame, or RewardAwaits, rehydrates server stateFlag from persisted step bits: Step0x03 set → stateFlag=3 (stateFlagPrev=1); Step0x02 set → stateFlag=2 (stateFlagPrev=1). Restores in-progress quest progression when a game is created or joined.
 // 1.14d mac: 0023bd6d
-void __fastcall Q32_Callback13_PlayerStartedGame(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
@@ -646,26 +646,26 @@ void __fastcall Q32_Callback13_PlayerStartedGame(D2QuestDataStrc * pQuestData, D
     pQuestData->nStateFlagPrev = 1;
 }
 
-// Q32_InitData (A5Q2 Rescue on Mount Arreat) -- quest init/registration.
+// InitData (A5Q2 Rescue on Mount Arreat) -- quest init/registration.
 // Allocates the 0x160-byte A5Q2-specific data block, zeroes the state-function table and wires the handler slots:
 // [0]=Callback_00 (gossip select), [2]=Callback_02, [3]=Callback_03, [8]=Callback_08 (deaths), [0xa]=Callback_10
 // (leave), [0xb]=Callback_11 (Qual-Kehk reward), [0xd]=Callback_13 (restore), [0xe]=Callback_14. Sets pNpcMessages
 // (line 0x4e80 for NPC 0x203 Qual-Kehk), bIsActive, stateFlag=0, nQuestIdReal=QUEST_RescueOnMountArreat, nInitNo=4,
-// fpActiveFilter=Q32_ActiveFilter, fpSequenceFilter=Q32_SequenceFilter, nSequenceQuestId=QUEST_SpokeToMalachai,
+// fpActiveFilter=ActiveFilter, fpSequenceFilter=SequenceFilter, nSequenceQuestId=QUEST_SpokeToMalachai,
 // and zeroes the participant GUID list.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a5q2.cpp
 // 1.14d mac: 0023b303
-void __fastcall Q32_InitData(D2QuestDataStrc * pQuestData) {
+void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     memset(&pQuestData->sStateFunctions, 0, sizeof(pQuestData->sStateFunctions));
     ::SGAMEDATA* pGame = pQuestData->pGame;
-    pQuestData->sStateFunctions.fpQuestStateHandler[10] = Q32_Callback10_PlayerLeavesGame;
-    pQuestData->sStateFunctions.fpQuestStateHandler[3] = Q32_Callback03_ChangedLevel;
-    pQuestData->sStateFunctions.fpQuestStateHandler[8] = Q32_Callback08_MonsterKilled;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0] = Q32_Callback00_NpcActivate;
-    pQuestData->sStateFunctions.fpQuestStateHandler[2] = Q32_Callback02_NpcDeactivate;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xb] = Q32_Callback11_ScrollMessage;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xd] = Q32_Callback13_PlayerStartedGame;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xe] = Q32_Callback14_PlayerJoinedGame;
+    pQuestData->sStateFunctions.fpQuestStateHandler[10] = PlayerLeavesGameCallback;
+    pQuestData->sStateFunctions.fpQuestStateHandler[3] = ChangedLevelCallback;
+    pQuestData->sStateFunctions.fpQuestStateHandler[8] = MonsterKilledCallback;
+    pQuestData->sStateFunctions.fpQuestStateHandler[0] = NpcActivateCallback;
+    pQuestData->sStateFunctions.fpQuestStateHandler[2] = NpcDeactivateCallback;
+    pQuestData->sStateFunctions.fpQuestStateHandler[0xb] = ScrollMessageCallback;
+    pQuestData->sStateFunctions.fpQuestStateHandler[0xd] = PlayerStartedGameCallback;
+    pQuestData->sStateFunctions.fpQuestStateHandler[0xe] = PlayerJoinedGameCallback;
     pQuestData->pNpcMessages = A5Q2::aNpcGossipData;
     pQuestData->bIsActive = '\x01';
     pQuestData->nStateFlag = 0;
@@ -674,20 +674,20 @@ void __fastcall Q32_InitData(D2QuestDataStrc * pQuestData) {
     pQuestData->nQuestIdReal = QUEST_RescueOnMountArreat;
     pQuestData->fpStatusFilter = 0;
     pQuestData->nInitNo = 4;
-    pQuestData->fpActiveFilter = Q32_ActiveFilter;
-    pQuestData->fpSequenceFilter = Q32_SequenceFilter;
+    pQuestData->fpActiveFilter = ActiveFilter;
+    pQuestData->fpSequenceFilter = SequenceFilter;
     pQuestData->nSequenceQuestId = QUEST_SpokeToMalachai;
     memset(pQuestSpecificData, 0, sizeof(*pQuestSpecificData));
-    QUESTGUID_SetPlayerCountToZero(&pQuestSpecificData->sQuestGUID);
+    SetPlayerCountToZero(&pQuestSpecificData->sQuestGUID);
 }
 
-// Q32_SpawnBarricadePrisoners (A5Q2 Rescue on Mount Arreat) -- spawns the caged barbarian prisoners.
+// SpawnBarricadePrisoners (A5Q2 Rescue on Mount Arreat) -- spawns the caged barbarian prisoners.
 // For a barricade group, tries up to 0x19 times to SpawnMonster classId 0x216 (the imprisoned barbarian) at the
 // object's room/coords, flagged ISRESURRECT|ISINIT (frozen-in-cage appearance). Stores each spawned GUID into the
 // 3x5 group GUID table (at A5Q2-data+0xb0, indexed by nBarricadeGroupIdx) and attaches the A5Q2 quest to the unit.
 // Stops at 5 prisoners per group. Returns count spawned. No QuestRecord access.
 // 1.14d mac: 0023bf24
-int32_t __fastcall Q32_SpawnBarricadePrisoners(D2QuestDataStrc * pQuestData, D2ObjectInitFnArg * nBarricadeObjPtr, int32_t nBarricadeGroupIdx) {
+int32_t __fastcall SpawnBarricadePrisoners(D2QuestDataStrc * pQuestData, D2ObjectInitFnArg * nBarricadeObjPtr, int32_t nBarricadeGroupIdx) {
     int32_t nSpawned = 0;
     if (pQuestData && pQuestData->bIsNotIntroduction) {
       for (int nAttempt = 0; nAttempt < 0x19; ++nAttempt) {
@@ -697,7 +697,7 @@ int32_t __fastcall Q32_SpawnBarricadePrisoners(D2QuestDataStrc * pQuestData, D2O
           D2QuestDataA5Q2Strc* pA5Q2Data = pQuestData->pQuestSpecificData.pA5Q2;
           pA5Q2Data->anBarricadeGUIDs[nBarricadeGroupIdx * 5 + nSpawned] = GetGUIDInline(pUnit);
           ++nSpawned;
-          QUEST_AttachToUnitByQuestId(pQuestData->pGame, pUnit, QUESTINT_RescueOnMountArreat);
+          AttachToUnitByQuestId(pQuestData->pGame, pUnit, QUESTINT_RescueOnMountArreat);
           if (nSpawned >= 5) {
             break;
           }
@@ -711,22 +711,22 @@ int32_t __fastcall Q32_SpawnBarricadePrisoners(D2QuestDataStrc * pQuestData, D2O
 // Objects_InitFn62 (A5Q2 Rescue on Mount Arreat) -- object init fn for the barricade object.
 // Runs when a barricade object is created in the level. If quest in log: bumps server stateFlag->2 if below 2, and
 // if stateFlagPrev==0 and quest not failed (field_0xA8 < 5) broadcasts stateFlag 1 ("in log"). De-dupes the
-// barricade (max 3 groups) by (game,object) pair, records the barricade object, then calls Q32_SpawnBarricadePrisoners
+// barricade (max 3 groups) by (game,object) pair, records the barricade object, then calls SpawnBarricadePrisoners
 // to populate that group with caged barbarians (field_0xA4 += spawned) and marks the group slot initialized.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a5q2.cpp
 // 1.14d mac: 0023bfe6
-void __fastcall Objects_InitFn62_CagedWussie(D2ObjectInitFnArg * pInitArg) {
+void __fastcall InitFuncCagedWussie(D2ObjectInitFnArg * pInitArg) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pInitArg->pGame, QUESTINT_RescueOnMountArreat);
     D2QuestDataA5Q2Strc* pA5Q2Data = pQuestData->pQuestSpecificData.pA5Q2;
     if (pQuestData->bIsNotIntroduction == '\0') {
       return;
     }
     if (pQuestData->nStateFlag < 2) {
-      QUEST_SetStateFlag(pQuestData, 2, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q2.cpp", 0x35c);
+      SetStateFlag(pQuestData, 2, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q2.cpp", 0x35c);
     }
     if (!pQuestData->nStateFlagPrev && pA5Q2Data->nPrisonersKilledByMonsters < 5) {
       pQuestData->nQuestPacketFlags = '\0';
-      QUEST_SetStateAndBroadcast(pQuestData, 1, nullptr, (::fpExecuteOnUnitFunction)Q32_NotifyQuestState, 1);
+      SetStateAndBroadcast(pQuestData, 1, nullptr, (::fpExecuteOnUnitFunction)NotifyQuestState, 1);
     }
 
     for (int nBarricadeIdx = 0; nBarricadeIdx < (int)(sizeof(pA5Q2Data->abGroupAllFreed) / sizeof(pA5Q2Data->abGroupAllFreed[0])); nBarricadeIdx++) {
@@ -739,7 +739,7 @@ void __fastcall Objects_InitFn62_CagedWussie(D2ObjectInitFnArg * pInitArg) {
 
         pA5Q2Data->aBarricadePos[nBarricadeIdx].x = pInitArg->nX;
         pA5Q2Data->aBarricadePos[nBarricadeIdx].y = pInitArg->nY;
-        pA5Q2Data->nTotalPrisonersToFree += Q32_SpawnBarricadePrisoners(pQuestData, pInitArg, nBarricadeIdx);
+        pA5Q2Data->nTotalPrisonersToFree += SpawnBarricadePrisoners(pQuestData, pInitArg, nBarricadeIdx);
         pA5Q2Data->abGroupAllFreed[nBarricadeIdx] = 1;
         pA5Q2Data->abBarricadeGroupComplete[nBarricadeIdx] = 0;
         return;
@@ -747,30 +747,30 @@ void __fastcall Objects_InitFn62_CagedWussie(D2ObjectInitFnArg * pInitArg) {
     }
 }
 
-// Q32_PropagateCompleteToParty (A5Q2 Rescue on Mount Arreat) -- iterated over players.
+// PropagateCompleteToParty (A5Q2 Rescue on Mount Arreat) -- iterated over players.
 // If this player's QuestRecord shows JustCompleted(0xd) for QUEST_RescueOnMountArreat and they're in a party,
-// runs Q32_SetCompleteForPartyMember for every party member -- spreading rescue completion + reward tier to the
+// runs SetCompleteForPartyMember for every party member -- spreading rescue completion + reward tier to the
 // whole party. No-op for solo/non-just-completed players.
 // 1.14d mac: 0023c856
-BOOL __fastcall Q32_PropagateCompleteToParty(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall PropagateCompleteToParty(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2BitBufferStrc* pQuestRecord = GetQuestBitBuffer(pGame, pUnit);
     BOOL bJustCompleted = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_RescueOnMountArreat, QUESTSTATE_JustCompleted);
     if (bJustCompleted) {
       uint16_t nPartyId;
       nPartyId = UNIT::SUnit::GetPartyId(pUnit);
       if (nPartyId != 0xffff) {
-        UNIT::Party::ExecuteFunctionForEveryPartyMember(pGame, nPartyId, (::fpExecuteOnUnitFunction)Q32_SetCompleteForPartyMember, nullptr);
+        UNIT::Party::ExecuteFunctionForEveryPartyMember(pGame, nPartyId, (::fpExecuteOnUnitFunction)SetCompleteForPartyMember, nullptr);
       }
     }
 
     return 0;
 }
 
-// Q32_PlayCompletionSound (A5Q2 Rescue on Mount Arreat) -- iterated over players.
+// PlayCompletionSound (A5Q2 Rescue on Mount Arreat) -- iterated over players.
 // If the player's QuestRecord shows JustCompleted(0xd), plays the quest-completion sound/event (event sound 0x51,
 // SetupUpdateEvent_AttachEventSound) on that player. nParam = player unit (byte[0x6d]=nDifficulty for pQuestRecordPool index).
 // 1.14d mac: 0023c981
-BOOL __fastcall Q32_PlayCompletionSound(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall PlayCompletionSound(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2BitBufferStrc* pQuestRecord = D2Common::Units::GetPlayerData(pUnit)->pQuestRecord[pGame->nDifficulty];
     BOOL bJustCompleted = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_RescueOnMountArreat, QUESTSTATE_JustCompleted);
     if (bJustCompleted) {
@@ -780,16 +780,16 @@ BOOL __fastcall Q32_PlayCompletionSound(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
     return 0;
 }
 
-// Q32_CheckWussieBarricade (A5Q2 Rescue on Mount Arreat) -- query helper, no quest-state writes.
+// CheckWussieBarricade (A5Q2 Rescue on Mount Arreat) -- query helper, no quest-state writes.
 // Returns 1 if the given unit (nParam) belongs to a barricade group whose 'all prisoners dead' kill-count byte
 // (group[+0x18] / +0x54) is set, i.e. that group's barbarians were slaughtered. Used by barricade/AI logic to
 // detect a botched ("wussie") group. Quest must be in log (bIsNotIntroduction).
 // 1.14d mac: 0023c1f1
-BOOL __fastcall Q32_CheckWussieBarricade(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+BOOL __fastcall CheckWussieBarricade(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_RescueOnMountArreat);
     if (pQuestData && pQuestData->bIsNotIntroduction != '\0') {
       int32_t nBarricadeGroup;
-      nBarricadeGroup = Q32_FindBarricadeGroup(pQuestData, pUnit);
+      nBarricadeGroup = FindBarricadeGroup(pQuestData, pUnit);
       if (nBarricadeGroup >= 0 && pQuestData->pQuestSpecificData.pA5Q2->anWussieKillCount[nBarricadeGroup]) {
         return 1;
       }
@@ -798,19 +798,19 @@ BOOL __fastcall Q32_CheckWussieBarricade(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     return 0;
 }
 
-// Q32_IncrementWussieKillCount (A5Q2 Rescue on Mount Arreat) -- bumps a barricade group's prisoner-kill count.
-// Maps nBarricadeGroupId to a group via Q32_FindBarricadeGroup, increments that group's kill count
+// IncrementWussieKillCount (A5Q2 Rescue on Mount Arreat) -- bumps a barricade group's prisoner-kill count.
+// Maps nBarricadeGroupId to a group via FindBarricadeGroup, increments that group's kill count
 // (group[+0x18]); when it exceeds 4 (>=5 = whole group of 5 barbarians dead) sets the group's 'all dead'
 // byte (+0x54). No QuestRecord access.
 // 1.14d mac: 0023c246
-void __fastcall Q32_IncrementWussieKillCount(::SGAMEDATA * pGame, int32_t nUnused, D2UnitStrc * pUnit) {
+void __fastcall IncrementWussieKillCount(::SGAMEDATA * pGame, int32_t nUnused, D2UnitStrc * pUnit) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_RescueOnMountArreat);
     if (!(pQuestData && pQuestData->bIsNotIntroduction != '\0')) {
       return;
     }
 
     D2QuestDataA5Q2Strc* pA5Q2Data = (D2QuestDataA5Q2Strc*)pQuestData->pQuestSpecificData.pA5Q2;
-    int32_t nGroupIndex = Q32_FindBarricadeGroup(pQuestData, pUnit);
+    int32_t nGroupIndex = FindBarricadeGroup(pQuestData, pUnit);
     if (nGroupIndex < 0) {
       return;
     }
@@ -823,25 +823,25 @@ void __fastcall Q32_IncrementWussieKillCount(::SGAMEDATA * pGame, int32_t nUnuse
     pA5Q2Data->abGroupWussiesKilled[nGroupIndex] = 1;
 }
 
-// Q32_OnBarricadeDestroyed (A5Q2 Rescue on Mount Arreat) -- core "free the prisoners" handler (the big one).
+// OnBarricadeDestroyed (A5Q2 Rescue on Mount Arreat) -- core "free the prisoners" handler (the big one).
 // When a barricade is destroyed, finds its group, scans adjacent rooms for a caged barbarian (classId 0x1b2 in Kick
 // anim) within range, then spawns a town-portal-like UNIT_OBJECT 0xbd (the escape portal) near it and schedules the
 // prisoner to walk out (Event type 7). Sets player QuestRecord Step0x04 ("a barricade was freed"). When the overall
 // freed/lost accounting (field_0x08 counts freed; cross-checked against the three group flags +0x72/+0x73/+0x1d) shows
-// the quest is satisfied: if too few freed (field_0x08 < 0xc) -> Q32_SetCannotComplete (state 0xe, quest failed);
+// the quest is satisfied: if too few freed (field_0x08 < 0xc) -> SetCannotComplete (state 0xe, quest failed);
 // otherwise broadcasts stateFlag 3 and, if not already Completed(0)/RewardAwaits(1), sets JustCompleted(0xd)+RewardAwaits(1)
 // plus the survival-tier step bit (field_0x08==0xf->Step0x05, ==0xe->Step0x06, else Step0x07), then propagates completion
-// to the party (Q32_PropagateCompleteToParty), marks others CannotComplete and plays the completion sound. The three
+// to the party (PropagateCompleteToParty), marks others CannotComplete and plays the completion sound. The three
 // near-identical blocks are CreateUnit-failure fallback retries with relocated portal coords.
 // 1.14d mac: 0023c2a2
-void __fastcall Q32_OnBarricadeDestroyed(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pBarricadeUnit) {
+void __fastcall OnBarricadeDestroyed(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pBarricadeUnit) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_RescueOnMountArreat);
     if (!pQuestData) {
       return;
     }
 
     D2QuestDataA5Q2Strc* pA5Q2Data = pQuestData->pQuestSpecificData.pA5Q2;
-    const int32_t nGroupIndex = Q32_FindBarricadeGroup(pQuestData, pBarricadeUnit);
+    const int32_t nGroupIndex = FindBarricadeGroup(pQuestData, pBarricadeUnit);
     if (nGroupIndex < 0 || pA5Q2Data->abBarricadeGroupComplete[nGroupIndex] == 1) {
       return;
     } else {
@@ -907,7 +907,7 @@ void __fastcall Q32_OnBarricadeDestroyed(::SGAMEDATA * pGame, D2UnitStrc * pUnit
       if (pA5Q2Data->nTotalPrisonersToFree == pA5Q2Data->nPrisonersKilledByMonsters + pA5Q2Data->nPrisonersFreed && pA5Q2Data->abGroupAllFreed[0] && pA5Q2Data->abGroupAllFreed[1] && pA5Q2Data->abGroupAllFreed[2]) {
         if (pA5Q2Data->nPrisonersFreed > 11) {
           pQuestData->nQuestPacketFlags = 0;
-          QUEST_SetStateAndBroadcast(pQuestData, 3, nullptr, (::fpExecuteOnUnitFunction)Q32_NotifyQuestState, 1);
+          SetStateAndBroadcast(pQuestData, 3, nullptr, (::fpExecuteOnUnitFunction)NotifyQuestState, 1);
           if (!D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_RescueOnMountArreat, QUESTSTATE_Completed) && !D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_RescueOnMountArreat, QUESTSTATE_RewardAwaits)) {
             D2Common::QuestRecord::SetQuestState(pQuestRecord, QUEST_RescueOnMountArreat, QUESTSTATE_JustCompleted);
             D2Common::QuestRecord::SetQuestState(pQuestRecord, QUEST_RescueOnMountArreat, QUESTSTATE_RewardAwaits);
@@ -920,17 +920,17 @@ void __fastcall Q32_OnBarricadeDestroyed(::SGAMEDATA * pGame, D2UnitStrc * pUnit
             }
           }
 
-          UNIT::SUnit::IteratePlayerOrMonsterUnits(pGame, 0, pUnit, (::fpExecuteOnUnitFunction)Q32_PropagateCompleteToParty);
-          UNIT::SUnit::IteratePlayerOrMonsterUnits(pGame, 0, pUnit, (::fpExecuteOnUnitFunction)Q32_SetCannotComplete);
-          UNIT::SUnit::IteratePlayerOrMonsterUnits(pGame, 0, pUnit, (::fpExecuteOnUnitFunction)Q32_PlayCompletionSound);
+          UNIT::SUnit::IteratePlayerOrMonsterUnits(pGame, 0, pUnit, (::fpExecuteOnUnitFunction)PropagateCompleteToParty);
+          UNIT::SUnit::IteratePlayerOrMonsterUnits(pGame, 0, pUnit, (::fpExecuteOnUnitFunction)SetCannotComplete);
+          UNIT::SUnit::IteratePlayerOrMonsterUnits(pGame, 0, pUnit, (::fpExecuteOnUnitFunction)PlayCompletionSound);
         } else {
-          UNIT::SUnit::IteratePlayerOrMonsterUnits(pGame, 0, pUnit, (::fpExecuteOnUnitFunction)Q32_SetCannotComplete);
+          UNIT::SUnit::IteratePlayerOrMonsterUnits(pGame, 0, pUnit, (::fpExecuteOnUnitFunction)SetCannotComplete);
         }
       } else {
         D2Common::QuestRecord::SetQuestState(pQuestRecord, QUEST_RescueOnMountArreat, QUESTSTATE_Step0x04);
         if (pA5Q2Data->nPrisonersKilledByMonsters < 5) {
           pQuestData->nQuestPacketFlags = 0x20;
-          QUEST_SetStateAndBroadcast(pQuestData, 2, nullptr, (::fpExecuteOnUnitFunction)Q32_NotifyQuestState, 1);
+          SetStateAndBroadcast(pQuestData, 2, nullptr, (::fpExecuteOnUnitFunction)NotifyQuestState, 1);
         }
 
         pA5Q2Data->bQuestCompleted = 0;
@@ -938,12 +938,12 @@ void __fastcall Q32_OnBarricadeDestroyed(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     }
 }
 
-// Q32_GetRemainingPrisonersCount (A5Q2 Rescue on Mount Arreat) -- accounting helper, no quest-state.
+// GetRemainingPrisonersCount (A5Q2 Rescue on Mount Arreat) -- accounting helper, no quest-state.
 // Computes prisoners still to be freed: spawned total (field_0xA4) minus registered (field_0xAC) minus
 // killed-by-monsters (field_0xA8), clamped to >=0. Also tallies +5 per barricade group not yet initialized
 // (bytes +0x86/0x87/0x88 == 0). Used to gauge quest progress / how many barbarians remain.
 // 1.14d mac: 0023c9d8
-int32_t __fastcall Q32_GetRemainingPrisonersCount(D2QuestDataStrc * pQuestData) {
+int32_t __fastcall GetRemainingPrisonersCount(D2QuestDataStrc * pQuestData) {
     D2QuestDataA5Q2Strc* pSpecificData = pQuestData->pQuestSpecificData.pA5Q2;
     int nCount = 0;
     if (!pSpecificData->abGroupAllFreed[0]) {
@@ -964,13 +964,13 @@ int32_t __fastcall Q32_GetRemainingPrisonersCount(D2QuestDataStrc * pQuestData) 
     return nCount;
 }
 
-// Q32_PrisonerTimerCallback (A5Q2 Rescue on Mount Arreat) -- per-frame timer (Event type 7) driving a freed barbarian.
+// PrisonerTimerCallback (A5Q2 Rescue on Mount Arreat) -- per-frame timer (Event type 7) driving a freed barbarian.
 // Matches pUnit's GUID to one of the 3 group prisoner-leader GUIDs (nKillCount_Grp0...). Based on the prisoner's
 // anim mode, advances its escort/escape behavior: Neutral->update mode 2 (stand), Walk->count walk ticks toward the
 // portal (>5 sets the 'arrived' flag field_0x10B) then update mode 3, Run->update mode 4. Re-arms the timer
 // (SetEvent +0x19 frames) until the prisoner reaches the portal. No QuestRecord access.
 // 1.14d mac: 0023ca14
-void __fastcall Q32_PrisonerTimerCallback(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit) {
+void __fastcall PrisonerTimerCallback(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit) {
     int nUnitGUID = GetGUIDInline(pUnit);
     int nPrisonerGroupIdx = 0;
     D2QuestDataA5Q2Strc* pA5Q2Data = pQuestData->pQuestSpecificData.pA5Q2;
@@ -1004,16 +1004,16 @@ void __fastcall Q32_PrisonerTimerCallback(D2QuestDataStrc * pQuestData, D2UnitSt
     }
 }
 
-// Q32_FindBarricadePortal (A5Q2 Rescue on Mount Arreat) -- lookup, no quest-state.
+// FindBarricadePortal (A5Q2 Rescue on Mount Arreat) -- lookup, no quest-state.
 // For the barricade group containing nParam, if its portal-spawned flag (group[+0x44]) is set, finds the escape
 // portal unit by GUID (group[+0xe]) and returns it via ppPortalOut (returns 1). Else returns 0. Used to locate
-// the prisoner-escape town portal created by Q32_OnBarricadeDestroyed.
+// the prisoner-escape town portal created by OnBarricadeDestroyed.
 // 1.14d mac: 0023caf7
-BOOL __fastcall Q32_FindBarricadePortal(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * * ppPortalOut) {
+BOOL __fastcall FindBarricadePortal(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * * ppPortalOut) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_RescueOnMountArreat);
     if (pQuestData) {
       D2QuestDataA5Q2Strc* pA5Q2Data = (D2QuestDataA5Q2Strc*)pQuestData->pQuestSpecificData.pA5Q2;
-      int32_t nGroupIndex = Q32_FindBarricadeGroup(pQuestData, pUnit);
+      int32_t nGroupIndex = FindBarricadeGroup(pQuestData, pUnit);
       if (!(nGroupIndex >= 0 && pA5Q2Data->abBarricadePortalSpawned[nGroupIndex])) {
         return 0;
       }
@@ -1028,19 +1028,19 @@ BOOL __fastcall Q32_FindBarricadePortal(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
     return 0;
 }
 
-// Q32_OnWussieAllPrisonersFreed (A5Q2 Rescue on Mount Arreat) -- broadcasts the "all freed cleanly" state.
+// OnWussieAllPrisonersFreed (A5Q2 Rescue on Mount Arreat) -- broadcasts the "all freed cleanly" state.
 // If quest in log, not already at stateFlagPrev 5, and quest not failed (field_0xA8 < 5), broadcasts server
-// stateFlag 5 (terminal "fully complete, top reward tier" state) via Q32_NotifyQuestState. Triggered when all
+// stateFlag 5 (terminal "fully complete, top reward tier" state) via NotifyQuestState. Triggered when all
 // barbarians were freed without losses.
 // 1.14d mac: 0023cb6c
-void __fastcall Q32_OnWussieAllPrisonersFreed(::SGAMEDATA * pGame, D2UnitStrc * pUnit1, D2UnitStrc * pUnit2) {
+void __fastcall OnWussieAllPrisonersFreed(::SGAMEDATA * pGame, D2UnitStrc * pUnit1, D2UnitStrc * pUnit2) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_RescueOnMountArreat);
     if (!(pQuestData && pQuestData->bIsNotIntroduction != '\0' && pQuestData->nStateFlagPrev != 5 && pQuestData->pQuestSpecificData.pA5Q2->nPrisonersKilledByMonsters < 5)) {
       return;
     }
 
     pQuestData->nQuestPacketFlags = '\0';
-    QUEST_SetStateAndBroadcast(pQuestData, 5, nullptr, (::fpExecuteOnUnitFunction)Q32_NotifyQuestState, 1);
+    SetStateAndBroadcast(pQuestData, 5, nullptr, (::fpExecuteOnUnitFunction)NotifyQuestState, 1);
 }
 
 static void * keep_00588010 = (0 ? (Q32_IncrementBarricadeGroupKills(*(D2QuestDataStrc * *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);

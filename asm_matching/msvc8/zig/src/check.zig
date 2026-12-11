@@ -51,8 +51,8 @@ const CARVE = [_]Extent{
     .{ .s = 0x006043a0, .e = 0x006043b0, .roots = &.{}, .name = "TSGrowableArray<CELLIST> constructor" },
     .{ .s = 0x006043b0, .e = 0x0060443a, .roots = &.{}, .name = "TSGrowableArray<CELLIST>::New" },
     // A callback held in data, right after its predecessor's ret with no padding.
-    .{ .s = 0x005ee040, .e = 0x005ee260, .roots = &.{}, .name = "AITHINK_Fn1_CatapultSpotter" },
-    .{ .s = 0x005ee260, .e = 0x005ee3b6, .roots = &.{}, .name = "AITHINK_Fn1_DeathMauler" },
+    .{ .s = 0x005ee040, .e = 0x005ee260, .roots = &.{}, .name = "ThinkCatapultSpotter" },
+    .{ .s = 0x005ee260, .e = 0x005ee3b6, .roots = &.{}, .name = "ThinkDeathMauler" },
     .{ .s = 0x0046a840, .e = 0x0046a940, .roots = &.{}, .name = "WindowsKeyPressedEvent" },
     .{ .s = 0x0046a940, .e = 0x0046aa1b, .roots = &.{}, .name = "INPUT_DispatchKeyCommand" },
     // SEH funclets the scope tables name stay roots, even on the 16-byte grid.

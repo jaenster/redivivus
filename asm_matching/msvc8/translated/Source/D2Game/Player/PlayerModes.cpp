@@ -727,7 +727,7 @@ D2UnitStrc * __fastcall PLRMODES_CreateDeadBody(::SGAMEDATA * pGame, D2UnitStrc 
           D2Common::ITEMS::Items::EditItemDataD2ItemCmd(pCorpseItem, ITEMCMD_INVENTORY_PUT_ITEM, 1);
           D2Common::INVENTORY::Inventory::UpsertToUpdateList(pCorpseInventory, pCorpseItem);
           D2Common::Units::RefreshInventory(pCorpse, 1);
-          Quests::QUESTS::QUEST_OnItemPickedUp(pGame, pCorpse, pCorpseItem);
+          Quests::QUESTS::OnItemPickedUp(pGame, pCorpse, pCorpseItem);
           continue;
         }
       } else if (D2Common::INVENTORY::Inventory::GetItemAtBodyLoc(pCorpseInventory, pCorpseItem, nBodyLoc)) {
@@ -751,7 +751,7 @@ D2UnitStrc * __fastcall PLRMODES_CreateDeadBody(::SGAMEDATA * pGame, D2UnitStrc 
 
           D2Common::INVENTORY::Inventory::UpsertToUpdateList(pCorpseInventory, pCorpseItem);
           D2Common::Units::RefreshInventory(pCorpse, 1);
-          Quests::QUESTS::QUEST_OnItemPickedUp(pGame, pCorpse, pCorpseItem);
+          Quests::QUESTS::OnItemPickedUp(pGame, pCorpse, pCorpseItem);
           continue;
         }
       }

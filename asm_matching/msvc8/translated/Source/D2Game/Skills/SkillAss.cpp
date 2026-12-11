@@ -1428,8 +1428,8 @@ D2UnitStrc * __fastcall SKILLASS_CreateSummon(::SGAMEDATA * pGame, D2UnitStrc * 
     SkillNec::SKILLNEC_ApplySummonBuffs(pGame, pUnit, pSummon, eSkill, nSkillLvl, 0);
     UNIT::SUnit::SetAlignment(pSummon, '\x02', 1);
     D2ModeChangeStrc sModeChange;
-    Monster::MonsterMode::MONMODE_InitModeChange(pSummon, eAnimMode, &sModeChange);
-    Monster::MonsterMode::MONSTERAI_ExecuteLifecycleTransition(pGame, &sModeChange, 1);
+    Monster::MonsterMode::MonmodeInitModeChange(pSummon, eAnimMode, &sModeChange);
+    Monster::MonsterMode::ExecuteLifecycleTransition(pGame, &sModeChange, 1);
     return pSummon;
 }
 
@@ -1678,7 +1678,7 @@ uint32_t __fastcall SKILL_ApplyTimedStateWithCurseExpiry(D2SkillCallbackContextS
           pAiGeneral = 0;
         }
 
-        Monster::AI::AttachCorrectAiFunctionToMonster(pContextSaved->pGame, pUnit, pAiGeneral, 10);
+        Monster::AI::AttachCorrectAiFuncToMonster(pContextSaved->pGame, pUnit, pAiGeneral, 10);
       }
     }
 
@@ -1865,7 +1865,7 @@ BOOL __fastcall SKILLASS_SrvStFn26_BladeFury(::SGAMEDATA * pGame, D2UnitStrc * p
     return bFired;
 }
 
-// Equips items onto a summoned monster unit (pUnit must be UNIT_MONSTER) from a monster-equipment table keyed by the monster class id (SKILLBAR_GetVelocityAndSpreadForMissile returns the table base). Walks the matching equip rows, and for each one with a valid body-loc range uses the summoner's RNG seed to pick a random equip slot. If that grid slot is empty it resolves an item code (a literal 4-char code, or for the "    " placeholder copies the corresponding item code from the owner unit's inventory at nParam1) and calls MONSTER_CreateAndEquipItem to spawn and equip it. __fastcall, no return. NOTE: many accesses go through raw offsets on the equip-table row (pUnit->unk0x19, +0x60 owner inventory) — the equip-table row type is unmodeled.
+// Equips items onto a summoned monster unit (pUnit must be UNIT_MONSTER) from a monster-equipment table keyed by the monster class id (SKILLBAR_GetVelocityAndSpreadForMissile returns the table base). Walks the matching equip rows, and for each one with a valid body-loc range uses the summoner's RNG seed to pick a random equip slot. If that grid slot is empty it resolves an item code (a literal 4-char code, or for the "    " placeholder copies the corresponding item code from the owner unit's inventory at nParam1) and calls CreateAndEquipItem to spawn and equip it. __fastcall, no return. NOTE: many accesses go through raw offsets on the equip-table row (pUnit->unk0x19, +0x60 owner inventory) — the equip-table row type is unmodeled.
 void __fastcall SKILLASS_EquipSummonItems(::SGAMEDATA * pGame, D2UnitStrc * pOwner, D2UnitStrc * pUnit, uint32_t eSkill, int32_t nLevel, int32_t nItemLevel, int32_t bOnInit) {
     D2MonEquipEntryStrc sEquipEntry;
     if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) != UNIT_MONSTER) {
@@ -1919,7 +1919,7 @@ void __fastcall SKILLASS_EquipSummonItems(::SGAMEDATA * pGame, D2UnitStrc * pOwn
           sEquipEntry.dwItemCode = dwItemCode;
           sEquipEntry.nBodyLoc = nBodyLoc;
           sEquipEntry.nFlag = 1;
-          Monster::MONSTER_CreateAndEquipItem(pGame, pUnit, &sEquipEntry, nItemLevel, (eD2ItemQuality)nQuality);
+          Monster::CreateAndEquipItem(pGame, pUnit, &sEquipEntry, nItemLevel, (eD2ItemQuality)nQuality);
         }
       }
     }

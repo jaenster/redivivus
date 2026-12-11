@@ -12,10 +12,10 @@
 namespace D2Game::Quests::QUESTS {
 
 // A superunique's hard-coded index (superuniques.txt hcIdx), -1 out of range. Forced inline: both
-// builds expand it at every site (QUEST_OnMonsterKilled, SPAWN_UniqueMonster; the Mac calls nothing),
+// builds expand it at every site (OnMonsterKilled, SpawnUniqueMonster; the Mac calls nothing),
 // and Windows keeps an uncalled __fastcall out-of-line copy at 00543560 (keep_00543560 in QUESTS.cpp).
 // In the header only its callers include.
-D2_FORCEINLINE int __fastcall Unreferenced_00543560(int nIndex) {
+D2_FORCEINLINE int __fastcall GetSuperUniqueHcIdx(int nIndex) {
     if (nIndex >= 0 && nIndex < D2Common::ITEMS::Items::sgptDataTable->nTxtSuperUniquesSize) {
       return D2Common::ITEMS::Items::sgptDataTable->pTxtSuperUniques[nIndex].hcIdx;
     }

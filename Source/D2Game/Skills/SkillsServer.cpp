@@ -2430,8 +2430,8 @@ D2UnitStrc * __fastcall SKILL_CreateSummon(::SGAMEDATA * pGame, D2MonsterCastPet
         pMonsterAiGeneral = pMonster->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
       }
 
-      Monster::AI::AttachCorrectAiFunctionToMonster(pGame, pMonster, pMonsterAiGeneral, pPetCreation->nFunctionId);
-      Monster::MONSTERAI_RescheduleThink(pGame, pMonster);
+      Monster::AI::AttachCorrectAiFuncToMonster(pGame, pMonster, pMonsterAiGeneral, pPetCreation->nFunctionId);
+      Monster::RescheduleThink(pGame, pMonster);
       GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pMonster, UNITEVENTCALLBACK_AITHINK, 0);
       GAME::Event::SetEvent(pGame, pMonster, 2, pGame->dwGameFrame + 0x19, 0, 0);
       return pMonster;
@@ -2798,9 +2798,9 @@ BOOL __fastcall SKILLS_ForceAttackTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit
           }
         case UNIT_MONSTER:
           {
-            Monster::MonsterMode::MONMODE_InitModeChange(pUnit, eD2MonsterAnimMode_ns::Attack1, &sKillData);
+            Monster::MonsterMode::MonmodeInitModeChange(pUnit, eD2MonsterAnimMode_ns::Attack1, &sKillData);
             sKillData.pTargetUnit = pTarget;
-            Monster::MonsterMode::MONSTERAI_ExecuteLifecycleTransition(pGame, &sKillData, 1);
+            Monster::MonsterMode::ExecuteLifecycleTransition(pGame, &sKillData, 1);
             return 1;
           }
       }
@@ -2829,7 +2829,7 @@ BOOL __fastcall SKILLS_CanSwitchAi(D2UnitStrc * pUnit, int32_t nAiSpecialState) 
       }
     }
 
-    return Monster::AI::MONSTERAI_CanSwitchAi(pUnit, nAiSpecialState) != 0;
+    return Monster::AI::CanSwitchAi2(pUnit, nAiSpecialState) != 0;
 }
 
 // 1.14d mac: 0026e931
@@ -2967,7 +2967,7 @@ int32_t __fastcall SKILLS_GetUnitWalkVelocity(D2UnitStrc * pUnit) {
 int32_t __fastcall SKILLS_GetSummonMonsterClassId(D2UnitStrc * pUnit, int32_t bUseMonsterSpawnData, int32_t nSkillId, int32_t nSummonParam, int * pPtr, int * pnSpawnX, int * pnSpawnY) {
     int32_t nMonsterClassId = D2Common::Monsters::MONSTERS::SummonOrSpawnMode(pUnit, bUseMonsterSpawnData, nSkillId, nSummonParam, pPtr, pnSpawnX, pnSpawnY);
     if (nMonsterClassId < 0 || nMonsterClassId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
-      nMonsterClassId = Ai::AiGeneral::MONSTER_GetUnitData_AiGeneral_Offset0x3C(pUnit);
+      nMonsterClassId = Ai::AiGeneral::MonsterGetUnitDataAiGeneralOffset0x3C(pUnit);
       if (nMonsterClassId <= 0 || nMonsterClassId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
         nMonsterClassId = -1;
       }
@@ -4306,7 +4306,7 @@ void __fastcall ClearSkills(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     ITEMS::ItemMode::UpdatePlayerItemState(pGame, pUnit, 1);
 }
 
-// Applies STATE_stunned to a non-boss, non-special monster unit. Skips if already STATE_uninterruptable. Allocates a stat list expiring in 100 game frames, attaches STATE_stunned state, schedules a game event, then interrupts the monster's current AI by calling SetCurrentSkill(Neutral) and MONSTERAI_ExecuteLifecycleTransition. Extends existing stun timeout if a stun statlist is already present.
+// Applies STATE_stunned to a non-boss, non-special monster unit. Skips if already STATE_uninterruptable. Allocates a stat list expiring in 100 game frames, attaches STATE_stunned state, schedules a game event, then interrupts the monster's current AI by calling SetCurrentSkill(Neutral) and ExecuteLifecycleTransition. Extends existing stun timeout if a stun statlist is already present.
 // 1.14d mac: 0026e447
 void __fastcall SKILL_ApplyStunState(::SGAMEDATA * pGame, D2UnitStrc * pAttacker, D2UnitStrc * pUnit, eD2States eState) {
     int pExtendedExpiryFrame;
@@ -4347,8 +4347,8 @@ void __fastcall SKILL_ApplyStunState(::SGAMEDATA * pGame, D2UnitStrc * pAttacker
       GAME::Event::SetEvent(pGame, pUnit, 0xc, pExtendedExpiryFrame, 0, 0);
     }
 
-    Monster::MonsterMode::MONMODE_InitModeChange(pUnit, eD2MonsterAnimMode_ns::Neutral, &sMonsterKill);
-    Monster::MonsterMode::MONSTERAI_ExecuteLifecycleTransition(pGame, &sMonsterKill, 1);
+    Monster::MonsterMode::MonmodeInitModeChange(pUnit, eD2MonsterAnimMode_ns::Neutral, &sMonsterKill);
+    Monster::MonsterMode::ExecuteLifecycleTransition(pGame, &sMonsterKill, 1);
     pUnit->eUnitFlags &= ~UNITFLAG_DOUPDATE;
 }
 
@@ -4367,7 +4367,7 @@ void __fastcall SKILL_StunExpireAndRestoreAi(D2UnitStrc * pUnit, eD2States eStat
     }
     if (GetTypeInline(pUnit) == UNIT_MONSTER) {
       D2AiGeneralStrc* pAiGeneral = GetMonsterDataInline(pUnit) ? GetMonsterDataInline(pUnit)->pAiGeneralOrClientFlags.pAiGeneral : nullptr;
-      Monster::AI::AttachCorrectAiFunctionToMonster(pGame, pUnit, pAiGeneral, 0);
+      Monster::AI::AttachCorrectAiFuncToMonster(pGame, pUnit, pAiGeneral, 0);
     }
 
     DefaultExpireFunction(pUnit, eState, pStatListEx);

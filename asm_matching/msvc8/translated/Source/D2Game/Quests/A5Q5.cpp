@@ -38,7 +38,7 @@ namespace D2Game { namespace Quests { namespace QUESTS { namespace A5Q5 {
 
 // A5Q5 (Rite of Passage) quest timer callback. Re-animates the three Ancient altar statues to anim mode 2 when the Ancients fight is abandoned or reset. Looks up each statue unit by GUID, schedules the re-animate event (FrameCnt-based delay), clears alive flags, and sets statue mode to 2. Returns success only when all three statues are found; no quest-state writes.
 // 1.14d mac: 002446ed
-uint8_t __fastcall Q35_ResetAncientsStatues(::SGAMEDATA * pGame, D2QuestDataStrc * pQuestData) {
+uint8_t __fastcall ResetAncientsStatues(::SGAMEDATA * pGame, D2QuestDataStrc * pQuestData) {
     D2ObjectsTxt* pObjectTxt;
     uint8_t* pAncientAliveFlag;
     int* pAncientMode;
@@ -80,9 +80,9 @@ uint8_t __fastcall Q35_ResetAncientsStatues(::SGAMEDATA * pGame, D2QuestDataStrc
     return '\x01';
 }
 
-// [A5Q5 = Rite of Passage] Q35_NotifyQuestState: per-player quest-update notifier (packet 0x23). Sends only if RiteOfPassage is in a finished/locked state: (Completed OR FinishedInPreviousGame) AND NOT JustCompleted AND NOT CannotCompleteQuestInGame. Otherwise no-op.
+// [A5Q5 = Rite of Passage] NotifyQuestState: per-player quest-update notifier (packet 0x23). Sends only if RiteOfPassage is in a finished/locked state: (Completed OR FinishedInPreviousGame) AND NOT JustCompleted AND NOT CannotCompleteQuestInGame. Otherwise no-op.
 // 1.14d mac: 00242547
-BOOL __fastcall Q35_NotifyQuestState(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall NotifyQuestState(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_RiteOfPassage, QUESTSTATE_Completed);
@@ -96,13 +96,13 @@ BOOL __fastcall Q35_NotifyQuestState(::SGAMEDATA * pGame, D2UnitStrc * pUnit, vo
       }
     }
 
-    QUEST_SendQuestUpdateToPlayer(pGame, pUnit, 0x23);
+    SendQuestUpdateToPlayer(pGame, pUnit, 0x23);
     return 0;
 }
 
-// [A5Q5 = Rite of Passage] Q35_Callback_02 (quest sub-handler idx 2): on interaction with the Ancients altar (classId 0x203) once bQuestCompleted is latched, broadcasts state via QUEST_SetStateAndBroadcast(1=RewardAwaits, Q35_NotifyQuestState) and clears the completed flag. Drives the "go claim reward" transition.
+// [A5Q5 = Rite of Passage] Q35_Callback_02 (quest sub-handler idx 2): on interaction with the Ancients altar (classId 0x203) once bQuestCompleted is latched, broadcasts state via SetStateAndBroadcast(1=RewardAwaits, NotifyQuestState) and clears the completed flag. Drives the "go claim reward" transition.
 // 1.14d mac: 00241a9c
-void __fastcall Q35_Callback02_NpcDeactivate(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall NpcDeactivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     if (!(pQuestArgs->pTarget && (short int)UnitGetClass(pQuestArgs->pTarget) == 0x203)) {
       return;
     }
@@ -113,12 +113,12 @@ void __fastcall Q35_Callback02_NpcDeactivate(D2QuestDataStrc * pQuestData, D2Que
     }
 
     pQuestData->nQuestPacketFlags = '\0';
-    QUEST_SetStateAndBroadcast(pQuestData, 1, nullptr, (::fpExecuteOnUnitFunction)Q35_NotifyQuestState, 1);
+    SetStateAndBroadcast(pQuestData, 1, nullptr, (::fpExecuteOnUnitFunction)NotifyQuestState, 1);
     pQuestSpecificData->bQualKehkTalked = 0;
 }
 
-// [A5Q5 = Rite of Passage] Q35_KillAndRemoveAncient: kills one Ancient super-unique (Talic/Korlic/Madawc) by GUID, runs its Dead lifecycle transition, and removes it from the room. Used by the arena reset path. No quest-state writes.
-static bool Q35_KillAndRemoveAncient(::SGAMEDATA * pGame, DWORD nUnitGUID) {
+// [A5Q5 = Rite of Passage] sKillAndRemoveAncient: kills one Ancient super-unique (Talic/Korlic/Madawc) by GUID, runs its Dead lifecycle transition, and removes it from the room. Used by the arena reset path. No quest-state writes.
+static bool sKillAndRemoveAncient(::SGAMEDATA * pGame, DWORD nUnitGUID) {
     bool dwKillSuccess;
     bool bKillResult;
     eD2UnitType eUnitType;
@@ -135,8 +135,8 @@ static bool Q35_KillAndRemoveAncient(::SGAMEDATA * pGame, DWORD nUnitGUID) {
     D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pAncientUnit);
     if (pRoom) {
       D2ModeChangeStrc sMonsterKill;
-      Monster::MonsterMode::MONMODE_InitModeChange(pAncientUnit, eD2MonsterAnimMode_ns::Dead, &sMonsterKill);
-      Monster::MonsterMode::MONSTERAI_ExecuteLifecycleTransition(pGame, &sMonsterKill, 1);
+      Monster::MonsterMode::MonmodeInitModeChange(pAncientUnit, eD2MonsterAnimMode_ns::Dead, &sMonsterKill);
+      Monster::MonsterMode::ExecuteLifecycleTransition(pGame, &sMonsterKill, 1);
       eUnitType = UNIT_MONSTER;
       D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UnitGetRoom(pAncientUnit), eUnitType, nUnitGUID);
       D2Common::Units::RemoveCollisionVector(pAncientUnit);
@@ -147,7 +147,7 @@ static bool Q35_KillAndRemoveAncient(::SGAMEDATA * pGame, DWORD nUnitGUID) {
 }
 
 // A5Q5 (Rite of Passage) arena-arming function. Finds the three altar statues by GUID, removes their room portal flag, fires the shatter animation event (mode 3) with a 20-frame delay, clears statue mode fields, and zeroes nSpawnedAncientCount and nAncientsAlive. Returns 0 if any statue is missing, 1 on success. No quest-state writes.
-BOOL __stdcall Q35_PrepareAncientsForBattle(D2QuestDataStrc * pQuestData, D2QuestDataA5Q5Strc * pQuestDataA5Q5) {
+BOOL __stdcall PrepareAncientsForBattle(D2QuestDataStrc * pQuestData, D2QuestDataA5Q5Strc * pQuestDataA5Q5) {
     D2UnitStrc* pStatue;
     D2UnitStrc* apStatues[3];
     int nStatueIdx = 0;
@@ -181,16 +181,16 @@ BOOL __stdcall Q35_PrepareAncientsForBattle(D2QuestDataStrc * pQuestData, D2Ques
     return 1;
 }
 
-// A5Q5 (Rite of Passage) full arena reset, called on player death or leaving during the fight. Iterates all three Ancient slots: kills and removes each spawned Ancient via Q35_KillAndRemoveAncient (or removes inactive unit if already dead), decrements alive/spawned counters, and restores all three altar statues to anim mode 0. Clears fight-active flags. No quest-state writes.
+// A5Q5 (Rite of Passage) full arena reset, called on player death or leaving during the fight. Iterates all three Ancient slots: kills and removes each spawned Ancient via sKillAndRemoveAncient (or removes inactive unit if already dead), decrements alive/spawned counters, and restores all three altar statues to anim mode 0. Clears fight-active flags. No quest-state writes.
 // 1.14d mac: 00240be3
-static void __stdcall Q35_ResetAncientsArena(::SGAMEDATA * pGame, D2QuestDataStrc * pQuestData, D2QuestDataA5Q5Strc * pA5Q5Data) {
+static void __stdcall sResetAncientsArena(::SGAMEDATA * pGame, D2QuestDataStrc * pQuestData, D2QuestDataA5Q5Strc * pA5Q5Data) {
     bool bKillSuccess;
     D2UnitStrc* pStatue;
     int nAncientIdx = 0;
     int* pAncientGUID = pA5Q5Data->anAncientMonsterGUID;
     do {
       if (pA5Q5Data->abAncientSpawned[nAncientIdx]) {
-        bKillSuccess = Q35_KillAndRemoveAncient(pGame, *pAncientGUID);
+        bKillSuccess = sKillAndRemoveAncient(pGame, *pAncientGUID);
         if (bKillSuccess) {
           pA5Q5Data->nSpawnedAncientCount--;
           pA5Q5Data->nAncientsAlive--;
@@ -233,7 +233,7 @@ using ::D2Common::Units::GetGUIDInline;
 
 // A5Q5 (Rite of Passage) timer that summons the three Ancients one per call. Maps statue classId to super-unique and slot: 0x1da→Madawc (superunique 0x2d, slot 1), 0x1db→Talic (0x2b, slot 0), 0x1dc→Korlic (0x2c, slot 2). If a player is already on the summit, resets the arena. On spawn failure reschedules the event 10 frames later. Tracks spawned GUIDs and increments alive/spawned counters; sets bFightActive on first spawn.
 // 1.14d mac: 00240a75
-void __fastcall Q35_SpawnAncientTimer(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit) {
+void __fastcall SpawnAncientTimer(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit) {
     int nClassId;
     uint32_t nSuperUniqueId;
     POINT sSpawnPos;
@@ -275,12 +275,12 @@ void __fastcall Q35_SpawnAncientTimer(D2QuestDataStrc * pQuestData, D2UnitStrc *
 
     D2QuestDataStrc* pQuestDataLocal = pQuestData;
     if (pQuestSpecificData->nResurrectionCount > 0) {
-      Q35_ResetAncientsArena(pQuestData->pGame, pQuestData, pQuestSpecificData);
+      sResetAncientsArena(pQuestData->pGame, pQuestData, pQuestSpecificData);
       return;
     }
 
     D2Common::Units::GetCoords(pUnit, &sSpawnPos);
-    D2UnitStrc* pSpawnedAncient = QUEST_SpawnSuperUniqueAtPoint(pQuestDataLocal->pGame, pUnit, &sSpawnPos, 2, nSuperUniqueId);
+    D2UnitStrc* pSpawnedAncient = SpawnSuperUniqueAtPoint(pQuestDataLocal->pGame, pUnit, &sSpawnPos, 2, nSuperUniqueId);
     if (!pSpawnedAncient) {
       GAME::Event::SetEvent(pQuestDataLocal->pGame, pUnit, 7, pQuestDataLocal->pGame->dwGameFrame + 10, 0, 0);
       return;
@@ -297,9 +297,9 @@ void __fastcall Q35_SpawnAncientTimer(D2QuestDataStrc * pQuestData, D2UnitStrc *
     pQuestSpecificData->bAncientsSpawned = 1;
 }
 
-// [A5Q5 = Rite of Passage] Q35_UpdateQuestStep: per-player record sync (run via IteratePlayerOrMonsterUnits). If not Completed and player level >= (diff+1)*20 (the lvl-gate to read the Ancients' scroll), mirrors the live nStateFlag into the saved quest record: nStateFlag 2 -> Step0x02, 3 -> Step0x03.
+// [A5Q5 = Rite of Passage] UpdateQuestStep: per-player record sync (run via IteratePlayerOrMonsterUnits). If not Completed and player level >= (diff+1)*20 (the lvl-gate to read the Ancients' scroll), mirrors the live nStateFlag into the saved quest record: nStateFlag 2 -> Step0x02, 3 -> Step0x03.
 // 1.14d mac: 0024463d
-BOOL __fastcall Q35_UpdateQuestStep(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall UpdateQuestStep(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bIsCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_RiteOfPassage, QUESTSTATE_Completed);
@@ -330,7 +330,7 @@ BOOL __fastcall Q35_UpdateQuestStep(::SGAMEDATA * pGame, D2UnitStrc * pUnit, voi
 // [A5Q5 = Rite of Passage] Q35_Callback_11 (sub-handler idx 0xb): NPC/altar dialog router by (msgIndex, npcId). msg 0x4eb9 from altar 0x203 = read scroll -> nStateFlag 2 + broadcast 1(RewardAwaits) + sync records. msg 0x4e22 (altar activate) -> broadcast 3 then PrepareAncientsForBattle. msg 0x4ec9 -> record Step0x04. Tail switch maps Larzuk(0x1ff)/Qual-Kehk(0x200)/Anya(0x201)/altar(0x203)/Malah(0x208) talk-flags to Step0x05..0x09.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a5q5.cpp
 // 1.14d mac: 00241b02
-void __fastcall Q35_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     BOOL BVar1;
     int* pStatueModeEntry;
     uint16_t nMessageIndex;
@@ -348,13 +348,13 @@ void __fastcall Q35_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
           return;
         }
 
-        QUEST_SetStateFlag(pQuestData, 2, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q5.cpp", 0x19d);
+        SetStateFlag(pQuestData, 2, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q5.cpp", 0x19d);
         if (pQuestData->nStateFlagPrev != 1) {
           pQuestData->nQuestPacketFlags = '\0';
-          QUEST_SetStateAndBroadcast(pQuestData, 1, nullptr, (::fpExecuteOnUnitFunction)Q35_NotifyQuestState, 1);
+          SetStateAndBroadcast(pQuestData, 1, nullptr, (::fpExecuteOnUnitFunction)NotifyQuestState, 1);
         }
 
-        UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)Q35_UpdateQuestStep);
+        UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)UpdateQuestStep);
         pQuestSpecificData->bQualKehkTalked = 1;
         return;
       }
@@ -363,7 +363,7 @@ void __fastcall Q35_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
       if (nMessageIndex == 0x4e22) {
         if (pQuestData->bIsNotIntroduction != '\0' && pQuestData->nStateFlag < 4 && pQuestData->nStateFlagPrev != 3) {
           pQuestData->nQuestPacketFlags = '\0';
-          QUEST_SetStateAndBroadcast(pQuestData, 3, nullptr, (::fpExecuteOnUnitFunction)Q35_NotifyQuestState, 1);
+          SetStateAndBroadcast(pQuestData, 3, nullptr, (::fpExecuteOnUnitFunction)NotifyQuestState, 1);
         }
         if (pQuestSpecificData->nResurrectionCount > 0) {
           return;
@@ -380,7 +380,7 @@ void __fastcall Q35_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
           pStatueModeEntry++;
         } while (nAncientIdx < 3);
 
-        BVar1 = Q35_PrepareAncientsForBattle(pQuestData, pQuestSpecificData);
+        BVar1 = PrepareAncientsForBattle(pQuestData, pQuestSpecificData);
         if (!BVar1) {
           return;
         }
@@ -428,9 +428,9 @@ void __fastcall Q35_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
 
 // A5Q5 (Rite of Passage) gossip/log driver, handler index 0. Pre-completion: if NPC is an Ancient (class 0x219–0x21b) and reward not pending, queues gossip line 4; then looks up a state-flag-indexed gossip line from gdwQuestCallbackAddressQ35 and queues it. Post-completion: per recognized NPC (Larzuk/Drehya/Malah/Qualkhek/Cain) checks a per-NPC talk step-flag; not yet talked → line 5, already talked + JustCompleted → line 3.
 // 1.14d mac: 00241762
-void __fastcall Q35_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     // Static local variables (originally global data)
-    static int32_t gdwQuestCallbackAddressQ35[7] = { -0x1, 0x0, 0x1, 0x2, 0x3, 0x4, 0x0 }; D2_STATIC_GUARD(gdwQuestCallbackAddressQ35, "D2Game::Quests::QUESTS::A5Q5::Q35_Callback00_NpcActivate::gdwQuestCallbackAddressQ35");
+    static int32_t gdwQuestCallbackAddressQ35[7] = { -0x1, 0x0, 0x1, 0x2, 0x3, 0x4, 0x0 }; D2_STATIC_GUARD(gdwQuestCallbackAddressQ35, "D2Game::Quests::QUESTS::A5Q5::NpcActivateCallback::gdwQuestCallbackAddressQ35");
 
     D2QuestDataA5Q5Strc* pA5Q5Data = pQuestData->pQuestSpecificData.pA5Q5;
     ::SGAMEDATA* pGame = pQuestData->pGame;
@@ -507,7 +507,7 @@ static void __stdcall RewardExperienceFromAncients(::SGAMEDATA * pQuestData, D2U
     int32_t nExpNeeded;
     uint32_t nValue;
     int32_t ePlayerClassId;
-    QUEST_SendQuestInfoToUnit(pQuestData, pUnit);
+    SendQuestInfoToUnit(pQuestData, pUnit);
     uint32_t nExpRemaining = 1400000;
     switch (pQuestData->nDifficulty) {
       case 1:
@@ -563,9 +563,9 @@ static void __stdcall RewardExperienceFromAncients(::SGAMEDATA * pQuestData, D2U
     } while (nLevel < pExpTxt);
 }
 
-// [A5Q5 = Rite of Passage] Q35_SetCompleteForPartyMember: party-completion callback. If member not Completed, is level-gated (>=(diff+1)*20) and physically in Act V, sets RiteOfPassage Completed + JustCompleted and awards XP. Shares the kill credit with the whole party.
+// [A5Q5 = Rite of Passage] SetCompleteForPartyMember: party-completion callback. If member not Completed, is level-gated (>=(diff+1)*20) and physically in Act V, sets RiteOfPassage Completed + JustCompleted and awards XP. Shares the kill credit with the whole party.
 // 1.14d mac: 00240d80
-void __fastcall Q35_SetCompleteForPartyMember(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+void __fastcall SetCompleteForPartyMember(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_RiteOfPassage, QUESTSTATE_Completed);
@@ -598,16 +598,16 @@ void __fastcall Q35_SetCompleteForPartyMember(::SGAMEDATA * pGame, D2UnitStrc * 
     RewardExperienceFromAncients(pGame, pUnit);
 }
 
-// Quest event 10 (player leaves game) for Q35: removes the leaving player's GUID (pQuestArgs->pPlayer->dwUnitId, or -1 with no player) from pQuestData->sQuestGUID via a tail jump to QUESTGUID_RemovePlayerFromList.
-// Evidence: Q35_InitData stores it at sStateFunctions slot 10 (+0xc8); the slot is a QUESTCALLBACK (fastcall ECX=pQuestData, EDX=pQuestArgs). Was the label SERVER_QUEST_Q35_Callback_10 (kept as a secondary label).
+// Quest event 10 (player leaves game) for Q35: removes the leaving player's GUID (pQuestArgs->pPlayer->dwUnitId, or -1 with no player) from pQuestData->sQuestGUID via a tail jump to RemovePlayerFromList.
+// Evidence: InitData stores it at sStateFunctions slot 10 (+0xc8); the slot is a QUESTCALLBACK (fastcall ECX=pQuestData, EDX=pQuestArgs). Was the label SERVER_QUEST_Q35_Callback_10 (kept as a secondary label).
 // 1.14d mac: 00241145
-void __fastcall Q35_Callback10_PlayerLeavesGame(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
-    QUESTGUID_RemovePlayerFromList(&pQuestData->sQuestGUID, !pQuestArgs->pPlayer ? -1 : UnitGetId(pQuestArgs->pPlayer));
+void __fastcall PlayerLeavesGameCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+    RemovePlayerFromList(&pQuestData->sQuestGUID, !pQuestArgs->pPlayer ? -1 : UnitGetId(pQuestArgs->pPlayer));
 }
 
-// [A5Q5 = Rite of Passage] Q35_SetCannotComplete: per-player callback run after the Ancients die. If a player is NOT Completed and NOT JustCompleted (e.g. under the level gate, so they missed credit), marks RiteOfPassage CannotCompleteQuestInGame and sends packet 0x23 — they must re-fight in a new game.
+// [A5Q5 = Rite of Passage] SetCannotComplete: per-player callback run after the Ancients die. If a player is NOT Completed and NOT JustCompleted (e.g. under the level gate, so they missed credit), marks RiteOfPassage CannotCompleteQuestInGame and sends packet 0x23 — they must re-fight in a new game.
 // 1.14d mac: 00244927
-BOOL __fastcall Q35_SetCannotComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall SetCannotComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_RiteOfPassage, QUESTSTATE_Completed);
@@ -618,16 +618,16 @@ BOOL __fastcall Q35_SetCannotComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, v
         /* SetQuestState(RiteOfPassage, 0xe=CannotCompleteQuestInGame): this player was
                          under the level gate when the Ancients died, so they get locked out and must
                          re-fight in a fresh game */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_RiteOfPassage, QUESTSTATE_CannotCompleteQuestInGame);
-        QUEST_SendQuestStatePacket(pUnit, 0x23, 0);
+        SendQuestStatePacket(pUnit, 0x23, 0);
       }
     }
 
     return 0;
 }
 
-// A5Q5 (Rite of Passage) per-player completion callback, called after all three Ancients are killed. For each eligible player (level ≥ (difficulty+1)*20, standing in LEVEL_ArreatSummit, not already Completed): sets JustCompleted and Completed in the QuestRecord, awards XP via RewardExperienceFromAncients, then propagates completion to all party members via Q35_SetCompleteForPartyMember.
+// A5Q5 (Rite of Passage) per-player completion callback, called after all three Ancients are killed. For each eligible player (level ≥ (difficulty+1)*20, standing in LEVEL_ArreatSummit, not already Completed): sets JustCompleted and Completed in the QuestRecord, awards XP via RewardExperienceFromAncients, then propagates completion to all party members via SetCompleteForPartyMember.
 // 1.14d mac: 002447d0
-BOOL __fastcall Q35_OnAncientsDefeated(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall OnAncientsDefeated(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2QuestDataStrc* pQuestData;
     eD2LevelId eLevelId;
     D2UnitDataPlayerStrc* pPlayerData;
@@ -660,7 +660,7 @@ BOOL __fastcall Q35_OnAncientsDefeated(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
             RewardExperienceFromAncients(pGame, pUnit);
             nPlayerPartyId = UNIT::SUnit::GetPartyId(pUnit);
             if (nPlayerPartyId != 0xffff) {
-              UNIT::Party::ExecuteFunctionForEveryPartyMember(pGame, nPlayerPartyId, (::fpExecuteOnUnitFunction)Q35_SetCompleteForPartyMember, nullptr);
+              UNIT::Party::ExecuteFunctionForEveryPartyMember(pGame, nPlayerPartyId, (::fpExecuteOnUnitFunction)SetCompleteForPartyMember, nullptr);
             }
           }
         }
@@ -670,8 +670,8 @@ BOOL __fastcall Q35_OnAncientsDefeated(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
     return 0;
 }
 
-// [A5Q5 = Rite of Passage] Q35_FireAncientDeathMissile: cosmetic — fires the MISSILE_AncientDeathCenter effect at a slain Ancient's position. No quest-state writes.
-static void __stdcall Q35_FireAncientDeathMissile(D2QuestArgStrc * pQuestArg, D2QuestDataStrc * pQuestData, DWORD dwStatueGUID) {
+// [A5Q5 = Rite of Passage] sFireAncientDeathMissile: cosmetic — fires the MISSILE_AncientDeathCenter effect at a slain Ancient's position. No quest-state writes.
+static void __stdcall sFireAncientDeathMissile(D2QuestArgStrc * pQuestArg, D2QuestDataStrc * pQuestData, DWORD dwStatueGUID) {
     D2SkillArgStrc sSkillArg;
     D2UnitStrc* pAncientUnit = UNIT::SUnit::FindUnitFromTable(pQuestData->pGame, UNIT_OBJECT, dwStatueGUID);
     if (!pAncientUnit) {
@@ -714,10 +714,10 @@ static void __stdcall Q35_FireAncientDeathMissile(D2QuestArgStrc * pQuestArg, D2
     D2Common::Units::Missile::SetTargetX(pAncientUnit, dwStatueGUID);
 }
 
-// [A5Q5 = Rite of Passage] Q35_Callback_08 (sub-handler idx 8, the kill handler): fires when an Ancient (classId 0x21c Talic / 0x21d Korlic / 0x21e Madawc) dies. Plays death missile, decrements alive count; when all 3 dead it grants the killer Completed+JustCompleted+XP, runs Q35_OnAncientsDefeated (party) and Q35_SetCannotComplete (under-level), spawns the Worldstone portal (obj 0x231), advances the next quest's sequence filter, then sets nStateFlag 5 and broadcasts state 0xd (JustCompleted).
+// [A5Q5 = Rite of Passage] Q35_Callback_08 (sub-handler idx 8, the kill handler): fires when an Ancient (classId 0x21c Talic / 0x21d Korlic / 0x21e Madawc) dies. Plays death missile, decrements alive count; when all 3 dead it grants the killer Completed+JustCompleted+XP, runs OnAncientsDefeated (party) and SetCannotComplete (under-level), spawns the Worldstone portal (obj 0x231), advances the next quest's sequence filter, then sets nStateFlag 5 and broadcasts state 0xd (JustCompleted).
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a5q5.cpp
 // 1.14d mac: 0024136c
-void __fastcall Q35_Callback08_MonsterKilled(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     int nKilledClassId;
     BOOL bIsCompleted;
     int32_t nPosYSpawn2;
@@ -728,7 +728,7 @@ void __fastcall Q35_Callback08_MonsterKilled(D2QuestDataStrc * pQuestData, D2Que
     }
     if (!pQuestSpecificData->bResetTimerAdded) {
       pQuestSpecificData->bResetTimerAdded = 1;
-      AddQuestTimer(pQuestData, Q35_ResetAncientsStatues, 2);
+      AddQuestTimer(pQuestData, ResetAncientsStatues, 2);
     }
     if (!pQuestArgs->pTarget) {
       nKilledClassId = -1;
@@ -761,7 +761,7 @@ void __fastcall Q35_Callback08_MonsterKilled(D2QuestDataStrc * pQuestData, D2Que
         }
     }
 
-    Q35_FireAncientDeathMissile(pQuestArgs, pQuestData, dwStatueGUID);
+    sFireAncientDeathMissile(pQuestArgs, pQuestData, dwStatueGUID);
     NotifyPlayersAboutEvent(pQuestData->pGame, 0x12);
     int* pnAncientsAliveCount = &pQuestSpecificData->nAncientsAlive;
     (*pnAncientsAliveCount)--;
@@ -787,9 +787,9 @@ void __fastcall Q35_Callback08_MonsterKilled(D2QuestDataStrc * pQuestData, D2Que
       }
     }
 
-    UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestArgs->pGame, 0, pQuestArgs->pTarget, (::fpExecuteOnUnitFunction)Q35_OnAncientsDefeated);
-    UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestArgs->pGame, 0, pQuestArgs->pTarget, (::fpExecuteOnUnitFunction)Q35_SetCannotComplete);
-    QUEST_SetStateFlag(pQuestData, 5, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q5.cpp", 0x34a);
+    UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestArgs->pGame, 0, pQuestArgs->pTarget, (::fpExecuteOnUnitFunction)OnAncientsDefeated);
+    UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestArgs->pGame, 0, pQuestArgs->pTarget, (::fpExecuteOnUnitFunction)SetCannotComplete);
+    SetStateFlag(pQuestData, 5, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q5.cpp", 0x34a);
     UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0x231, D2Common::Units::GetXPosFromDynamicPathUnit(pQuestArgs->pTarget), D2Common::Units::GetYPosFromDynamicPathUnit(pQuestArgs->pTarget), pQuestArgs->pGame, D2Common::Units::UnitGetRoom(pQuestArgs->pTarget), true, 0, 0);
     D2QuestDataStrc* pNextQuestData = GetQuestDataByQuestNoInternal(pQuestData->pGame, pQuestData->nSequenceQuestId);
     if (pNextQuestData) {
@@ -806,13 +806,13 @@ void __fastcall Q35_Callback08_MonsterKilled(D2QuestDataStrc * pQuestData, D2Que
     }
 
     pQuestData->nQuestPacketFlags = '\0';
-    QUEST_SetStateAndBroadcast(pQuestData, 0xd, nullptr, (::fpExecuteOnUnitFunction)Q35_NotifyQuestState, 1);
+    SetStateAndBroadcast(pQuestData, 0xd, nullptr, (::fpExecuteOnUnitFunction)NotifyQuestState, 1);
 }
 
 // [A5Q5 = Rite of Passage] Q35_Callback_03 (sub-handler idx 3): level-entry/intro handler for the Arreat Summit. On first scroll-read (text id 0x6d) and not Completed, sets nStateFlag 3 and broadcasts 1(RewardAwaits)+syncs records. On entering LEVEL_ArreatSummit advances nStateFlag to 2/3 with broadcasts and re-syncs the Ancients-statue display.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a5q5.cpp
 // 1.14d mac: 00241174
-void __fastcall Q35_Callback03_ChangedLevel(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     D2UnitStrc* pAncientAlive;
     ::SGAMEDATA* pGame;
     int nLevelId;
@@ -821,7 +821,7 @@ void __fastcall Q35_Callback03_ChangedLevel(D2QuestDataStrc * pQuestData, D2Ques
     pQuestSpecificData = pQuestData->pQuestSpecificData.pA5Q5;
     if (pQuestArgs->sQuestArgs.sLevelChange.nOldLevel == 0x6d) {
       BOOL bIsCompleted;
-      QUESTGUID_RemovePlayerFromQuest(pQuestData, pQuestArgs);
+      RemovePlayerFromQuest(pQuestData, pQuestArgs);
       if (pQuestData->bIsNotIntroduction == '\0') {
         return;
       }
@@ -834,13 +834,13 @@ void __fastcall Q35_Callback03_ChangedLevel(D2QuestDataStrc * pQuestData, D2Ques
           return;
         }
 
-        QUEST_SetStateFlag(pQuestData, 3, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q5.cpp", 899);
+        SetStateFlag(pQuestData, 3, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q5.cpp", 899);
         if (pQuestData->nStateFlagPrev != 1) {
           pQuestData->nQuestPacketFlags = '\0';
-          QUEST_SetStateAndBroadcast(pQuestData, 1, nullptr, (::fpExecuteOnUnitFunction)Q35_NotifyQuestState, 1);
+          SetStateAndBroadcast(pQuestData, 1, nullptr, (::fpExecuteOnUnitFunction)NotifyQuestState, 1);
         }
 
-        UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)Q35_UpdateQuestStep);
+        UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)UpdateQuestStep);
       }
     }
     if (nLevelId != LEVEL_ArreatSummit) {
@@ -851,16 +851,16 @@ void __fastcall Q35_Callback03_ChangedLevel(D2QuestDataStrc * pQuestData, D2Ques
     bDidBroadcast = false;
     if (pQuestData->nStateFlagPrev < 2 && pQuestData->nStateFlag > 2) {
       pQuestData->nQuestPacketFlags = '\0';
-      QUEST_SetStateAndBroadcast(pQuestData, 2, nullptr, (::fpExecuteOnUnitFunction)Q35_NotifyQuestState, 1);
+      SetStateAndBroadcast(pQuestData, 2, nullptr, (::fpExecuteOnUnitFunction)NotifyQuestState, 1);
       bDidBroadcast = true;
     }
     if (pQuestData->nStateFlag < 3) {
-      QUEST_SetStateFlag(pQuestData, 3, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q5.cpp", 0x397);
+      SetStateFlag(pQuestData, 3, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q5.cpp", 0x397);
     } else if (!bDidBroadcast) {
       goto set_quest_object_mode;
     }
 
-    UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)Q35_UpdateQuestStep);
+    UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)UpdateQuestStep);
     set_quest_object_mode:
     if (!pQuestSpecificData->bAncientsDefeated && pQuestSpecificData->bSummitDoorInitialized != '\0' && (pAncientAlive = UNIT::SUnit::FindUnitFromTable(pQuestData->pGame, UNIT_OBJECT, pQuestSpecificData->nSummitDoorGUID) , pAncientAlive != 0) && !pQuestSpecificData->nSummitDoorObjectMode) {
       pQuestSpecificData->nSummitDoorObjectMode = 2;
@@ -868,9 +868,9 @@ void __fastcall Q35_Callback03_ChangedLevel(D2QuestDataStrc * pQuestData, D2Ques
     }
 }
 
-// [A5Q5 = Rite of Passage] Q35_ActiveFilter: predicate for the Ancients altar (classId 0x203). Returns true (quest interactable) iff the altar is in-play (nStateFlag set) and RiteOfPassage is not yet Completed.
+// [A5Q5 = Rite of Passage] ActiveFilter: predicate for the Ancients altar (classId 0x203). Returns true (quest interactable) iff the altar is in-play (nStateFlag set) and RiteOfPassage is not yet Completed.
 // 1.14d mac: 00240ff1
-bool __fastcall Q35_ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2UnitStrc * pUnitEx) {
+bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2UnitStrc * pUnitEx) {
     if (nTargetClassId == 0x203 && pQuestData->nStateFlag == 1) {
       BOOL bIsCompleted;
       bIsCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Completed);
@@ -880,9 +880,9 @@ bool __fastcall Q35_ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetCl
     return false;
 }
 
-// [A5Q5 = Rite of Passage] Q35_SequenceFilter: quest-chain gate. While nStateFlag != 5 (Ancients not dead), parks the quest at nStateFlag 1; once finished, chains into the next quest (nSequenceQuestId = RescueOnMountArreat) sequence filter. No quest-record writes.
+// [A5Q5 = Rite of Passage] SequenceFilter: quest-chain gate. While nStateFlag != 5 (Ancients not dead), parks the quest at nStateFlag 1; once finished, chains into the next quest (nSequenceQuestId = RescueOnMountArreat) sequence filter. No quest-record writes.
 // 1.14d mac: 00241faf
-bool __fastcall Q35_SequenceFilter(D2QuestDataStrc * pQuestData) {
+bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
     if (pQuestData->nStateFlag != 5 && pQuestData->bIsNotIntroduction != '\0') {
       if (!pQuestData->nStateFlag) {
         pQuestData->nStateFlag = 1;
@@ -908,7 +908,7 @@ bool __fastcall Q35_SequenceFilter(D2QuestDataStrc * pQuestData) {
 
 // [A5Q5 = Rite of Passage] Q35_Callback_13 (sub-handler idx 0xd): on game load, reconstructs live nStateFlag/nStateFlagPrev from the saved quest record. Completed/FinishedInPreviousGame -> set field_0x4A (done). Step0x03 -> nStateFlag 3. Step0x02 -> nStateFlag 2. Read-only on records.
 // 1.14d mac: 00241ef4
-void __fastcall Q35_Callback13_PlayerStartedGame(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
@@ -937,19 +937,19 @@ void __fastcall Q35_Callback13_PlayerStartedGame(D2QuestDataStrc * pQuestData, D
     pQuestData->nStateFlag = 2;
 }
 
-// [A5Q5 = Rite of Passage] Q35_InitData: quest table init. Allocates A5Q5 quest-specific data, wires sub-handlers (00/02/03/08/0b/0d), sets nQuestIdReal=QUEST_RiteOfPassage, fpActiveFilter=Q35_ActiveFilter, fpSequenceFilter=Q35_SequenceFilter, nSequenceQuestId=RescueOnMountArreat, and the altar gossip table (npc 0x203 -> string 0x4eb9).
+// [A5Q5 = Rite of Passage] InitData: quest table init. Allocates A5Q5 quest-specific data, wires sub-handlers (00/02/03/08/0b/0d), sets nQuestIdReal=QUEST_RiteOfPassage, fpActiveFilter=ActiveFilter, fpSequenceFilter=SequenceFilter, nSequenceQuestId=RescueOnMountArreat, and the altar gossip table (npc 0x203 -> string 0x4eb9).
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a5q5.cpp
 // 1.14d mac: 00241035
-void __fastcall Q35_InitData(D2QuestDataStrc * pQuestData) {
+void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     memset(&pQuestData->sStateFunctions, 0, sizeof(pQuestData->sStateFunctions));
     ::SGAMEDATA* pGame = pQuestData->pGame;
-    pQuestData->sStateFunctions.fpQuestStateHandler[10] = Q35_Callback10_PlayerLeavesGame;
-    pQuestData->sStateFunctions.fpQuestStateHandler[3] = Q35_Callback03_ChangedLevel;
-    pQuestData->sStateFunctions.fpQuestStateHandler[8] = Q35_Callback08_MonsterKilled;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0] = Q35_Callback00_NpcActivate;
-    pQuestData->sStateFunctions.fpQuestStateHandler[2] = Q35_Callback02_NpcDeactivate;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xb] = Q35_Callback11_ScrollMessage;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xd] = Q35_Callback13_PlayerStartedGame;
+    pQuestData->sStateFunctions.fpQuestStateHandler[10] = PlayerLeavesGameCallback;
+    pQuestData->sStateFunctions.fpQuestStateHandler[3] = ChangedLevelCallback;
+    pQuestData->sStateFunctions.fpQuestStateHandler[8] = MonsterKilledCallback;
+    pQuestData->sStateFunctions.fpQuestStateHandler[0] = NpcActivateCallback;
+    pQuestData->sStateFunctions.fpQuestStateHandler[2] = NpcDeactivateCallback;
+    pQuestData->sStateFunctions.fpQuestStateHandler[0xb] = ScrollMessageCallback;
+    pQuestData->sStateFunctions.fpQuestStateHandler[0xd] = PlayerStartedGameCallback;
     pQuestData->pNpcMessages = A5Q5::aNpcGossipData;
     pQuestData->bIsActive = '\x01';
     pQuestData->nStateFlag = 0;
@@ -958,15 +958,15 @@ void __fastcall Q35_InitData(D2QuestDataStrc * pQuestData) {
     pQuestData->nQuestIdReal = QUEST_RiteOfPassage;
     pQuestData->fpStatusFilter = 0;
     pQuestData->nInitNo = 4;
-    pQuestData->fpActiveFilter = Q35_ActiveFilter;
-    pQuestData->fpSequenceFilter = Q35_SequenceFilter;
+    pQuestData->fpActiveFilter = ActiveFilter;
+    pQuestData->fpSequenceFilter = SequenceFilter;
     pQuestData->nSequenceQuestId = QUEST_RescueOnMountArreat;
     memset(pQuestSpecificData, 0, sizeof(*pQuestSpecificData));
 }
 
-// [A5Q5 = Rite of Passage] Q35_OnPlayerDeath: if a player dies on the Arreat Summit before the Ancients are beaten, bumps the resurrection counter and resets the arena (Q35_ResetAncientsArena) so the fight restarts. No quest-state writes.
+// [A5Q5 = Rite of Passage] OnPlayerDeath: if a player dies on the Arreat Summit before the Ancients are beaten, bumps the resurrection counter and resets the arena (sResetAncientsArena) so the fight restarts. No quest-state writes.
 // 1.14d mac: 0024203a
-void __fastcall Q35_OnPlayerDeath(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+void __fastcall OnPlayerDeath(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     if (eLevelId != LEVEL_ArreatSummit) {
@@ -981,12 +981,12 @@ void __fastcall Q35_OnPlayerDeath(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     pQuestData->pQuestSpecificData.pA5Q5->nResurrectionCount++;
     pQuestData->pQuestSpecificData.pA5Q5->bAncientsFightStarted = 0;
     pQuestData->pQuestSpecificData.pA5Q5->bAncientsActive = 0;
-    Q35_ResetAncientsArena(pGame, pQuestData, pQuestData->pQuestSpecificData.pA5Q5);
+    sResetAncientsArena(pGame, pQuestData, pQuestData->pQuestSpecificData.pA5Q5);
 }
 
-// [A5Q5 = Rite of Passage] QUEST_OnPlayerLeaveArreatSummit: decrements the on-summit player count when a player leaves; if reward not yet dropped, sets the "reset pending" flag. No quest-state writes.
+// [A5Q5 = Rite of Passage] OnPlayerLeaveArreatSummit: decrements the on-summit player count when a player leaves; if reward not yet dropped, sets the "reset pending" flag. No quest-state writes.
 // 1.14d mac: 0024208f
-void __fastcall QUEST_OnPlayerLeaveArreatSummit(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+void __fastcall OnPlayerLeaveArreatSummit(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     if (eLevelId != LEVEL_ArreatSummit) {
@@ -1009,20 +1009,20 @@ BOOL __fastcall GetQuestDataAncients(::SGAMEDATA * pGame) {
     return (uint32_t)!pQuestData->pQuestSpecificData.pA5Q5->bAncientsFightStarted;
 }
 
-// [A5Q5 = Rite of Passage] Q35_GetAncientsState: returns the on-summit player count (aPlayerGUID[3]). No quest-state writes.
-int __fastcall Q35_GetAncientsState(::SGAMEDATA * pGame) {
+// [A5Q5 = Rite of Passage] GetAncientsState: returns the on-summit player count (aPlayerGUID[3]). No quest-state writes.
+int __fastcall GetAncientsState(::SGAMEDATA * pGame) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_RiteOfPassage);
     return pQuestData->pQuestSpecificData.pA5Q5->nResurrectionCount;
 }
 
-// [A5Q5 = Rite of Passage] Q35_Noop: empty stub.
+// [A5Q5 = Rite of Passage] OnUniqueMonsterSpawned: empty stub.
 // 1.14d mac: 00242123
-void __fastcall Q35_Noop(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+void __fastcall OnUniqueMonsterSpawned(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 
 }
 
-// [A5Q5 = Rite of Passage] Q35_IsAncientsActive: returns 1 if the Ancients fight is currently engaged (field_0x11). No quest-state writes.
-BOOL __fastcall Q35_IsAncientsActive(::SGAMEDATA * pGame) {
+// [A5Q5 = Rite of Passage] IsAncientsActive: returns 1 if the Ancients fight is currently engaged (field_0x11). No quest-state writes.
+BOOL __fastcall IsAncientsActive(::SGAMEDATA * pGame) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_RiteOfPassage);
     if (pQuestData && pQuestData->pQuestSpecificData.pA5Q5->bAncientsFightStarted) {
       return 1;
@@ -1031,9 +1031,9 @@ BOOL __fastcall Q35_IsAncientsActive(::SGAMEDATA * pGame) {
     return 0;
 }
 
-// [A5Q5 = Rite of Passage] Q35_AreAncientsReadyToFight: returns 1 if Ancients were spawned but none remain alive (i.e. all defeated). No quest-state writes.
+// [A5Q5 = Rite of Passage] AreAncientsReadyToFight: returns 1 if Ancients were spawned but none remain alive (i.e. all defeated). No quest-state writes.
 // 1.14d mac: 0024215a
-BOOL __fastcall Q35_AreAncientsReadyToFight(::SGAMEDATA * pGame) {
+BOOL __fastcall AreAncientsReadyToFight(::SGAMEDATA * pGame) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_RiteOfPassage);
     if (pQuestData && pQuestData->pQuestSpecificData.pA5Q5->bAncientsSpawned && !pQuestData->pQuestSpecificData.pA5Q5->nAncientsAlive) {
       return 1;
@@ -1042,8 +1042,8 @@ BOOL __fastcall Q35_AreAncientsReadyToFight(::SGAMEDATA * pGame) {
     return 0;
 }
 
-// [A5Q5 = Rite of Passage] Q35_FindAncientByClassId: looks up a live spawned Ancient unit by classId among the tracked GUIDs. No quest-state writes.
-D2UnitStrc * __fastcall Q35_FindAncientByClassId(::SGAMEDATA * pGame, int32_t nClassId) {
+// [A5Q5 = Rite of Passage] FindAncientByClassId: looks up a live spawned Ancient unit by classId among the tracked GUIDs. No quest-state writes.
+D2UnitStrc * __fastcall FindAncientByClassId(::SGAMEDATA * pGame, int32_t nClassId) {
     int nAncientClassId;
     int i;
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_RiteOfPassage);
@@ -1064,8 +1064,8 @@ D2UnitStrc * __fastcall Q35_FindAncientByClassId(::SGAMEDATA * pGame, int32_t nC
     return nullptr;
 }
 
-// [A5Q5 = Rite of Passage] Q35_CheckQuestNotStarted: predicate (returns BOOL in EAX) — true if quest is active but the Ancients fight hasn't been started yet. No quest-state writes.
-BOOL __fastcall Q35_CheckQuestNotStarted(::SGAMEDATA * pGame, D2UnitStrc * pUnitStrc, uint32_t dwParam) {
+// [A5Q5 = Rite of Passage] CheckQuestNotStarted: predicate (returns BOOL in EAX) — true if quest is active but the Ancients fight hasn't been started yet. No quest-state writes.
+BOOL __fastcall CheckQuestNotStarted(::SGAMEDATA * pGame, D2UnitStrc * pUnitStrc, uint32_t dwParam) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_RiteOfPassage);
     if (pQuestData->bIsNotIntroduction == '\0') {
       return 0;
@@ -1074,9 +1074,9 @@ BOOL __fastcall Q35_CheckQuestNotStarted(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     return (uint32_t)!pQuestData->pQuestSpecificData.pA5Q5->bAncientsDefeated;
 }
 
-// [A5Q5 = Rite of Passage] Q35_SetStatueAnimMode: sets one altar statue's display/anim mode from the saved per-statue mode. classId 0x1da->slot[0x34], 0x1db->slot[0x30], 0x1dc->slot[0x38]. No quest-state writes.
+// [A5Q5 = Rite of Passage] sSetStatueAnimMode: sets one altar statue's display/anim mode from the saved per-statue mode. classId 0x1da->slot[0x34], 0x1db->slot[0x30], 0x1dc->slot[0x38]. No quest-state writes.
 // 1.14d mac: 00242200
-static void Q35_SetStatueAnimMode(D2QuestDataA5Q5Strc * pQuestData, D2ObjectInitFnArg * pInitArg) {
+static void sSetStatueAnimMode(D2QuestDataA5Q5Strc * pQuestData, D2ObjectInitFnArg * pInitArg) {
     int nClassId;
     D2UnitStrc* pUnit = pInitArg->pObject;
     if (!pUnit) {
@@ -1105,29 +1105,29 @@ static void Q35_SetStatueAnimMode(D2QuestDataA5Q5Strc * pQuestData, D2ObjectInit
 
 // [A5Q5 = Rite of Passage] Objects_InitFn65: object init for one Ancient altar statue — records its GUID (slot 5) and applies its anim mode. No quest-state writes.
 // 1.14d mac: 002421c3
-void __fastcall Objects_InitFn65_AncientStatue2(D2ObjectInitFnArg * pInitArg) {
+void __fastcall InitFuncAncientStatue2(D2ObjectInitFnArg * pInitArg) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pInitArg->pGame, QUESTINT_RiteOfPassage);
     D2QuestDataA5Q5Strc* pQuestSpecificData = pQuestData->pQuestSpecificData.pA5Q5;
     pQuestSpecificData->anStatueObjectGUID[0] = !pInitArg->pObject ? -1 : UnitGetId(pInitArg->pObject);
-    Q35_SetStatueAnimMode(pQuestSpecificData, pInitArg);
+    sSetStatueAnimMode(pQuestSpecificData, pInitArg);
 }
 
 // [A5Q5 = Rite of Passage] Objects_InitFn63: object init for one Ancient altar statue — records its GUID (slot 6) and applies its anim mode. No quest-state writes.
 // 1.14d mac: 0024224d
-void __fastcall Objects_InitFn63_AncientStatue3(D2ObjectInitFnArg * pInitArg) {
+void __fastcall InitFuncAncientStatue3(D2ObjectInitFnArg * pInitArg) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pInitArg->pGame, QUESTINT_RiteOfPassage);
     D2QuestDataA5Q5Strc* pQuestSpecificData = pQuestData->pQuestSpecificData.pA5Q5;
     pQuestSpecificData->anStatueObjectGUID[1] = !pInitArg->pObject ? -1 : UnitGetId(pInitArg->pObject);
-    Q35_SetStatueAnimMode(pQuestSpecificData, pInitArg);
+    sSetStatueAnimMode(pQuestSpecificData, pInitArg);
 }
 
 // [A5Q5 = Rite of Passage] Objects_InitFn64: object init for one Ancient altar statue — records its GUID (slot 7) and applies its anim mode. No quest-state writes.
 // 1.14d mac: 0024228a
-void __fastcall Objects_InitFn64_AncientStatue1(D2ObjectInitFnArg * pInitArg) {
+void __fastcall InitFuncAncientStatue1(D2ObjectInitFnArg * pInitArg) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pInitArg->pGame, QUESTINT_RiteOfPassage);
     D2QuestDataA5Q5Strc* pQuestSpecificData = pQuestData->pQuestSpecificData.pA5Q5;
     pQuestSpecificData->anStatueObjectGUID[2] = !pInitArg->pObject ? -1 : UnitGetId(pInitArg->pObject);
-    Q35_SetStatueAnimMode(pQuestSpecificData, pInitArg);
+    sSetStatueAnimMode(pQuestSpecificData, pInitArg);
 }
 
 // Plays the "locked" sound (update event 0x13) for the player operating an Arreat Summit object.
@@ -1135,30 +1135,30 @@ static inline void Q35_PlayLockedSound(D2ObjectOperateFnArg * pOperation) {
     UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pOperation->pAttacker, 0x13, pOperation->pAttacker);
 }
 
-// [A5Q5 = Rite of Passage] OBJOP_A5Q5_AncientsTriggerSound1: object-operate stub that plays the "locked" sound (event 0x13) on the altar. No quest-state writes.
+// [A5Q5 = Rite of Passage] ObjOpAncientsTriggerSound1: object-operate stub that plays the "locked" sound (event 0x13) on the altar. No quest-state writes.
 // 1.14d mac: 002422c7
-BOOL __fastcall OBJOP_A5Q5_AncientsTriggerSound1(D2ObjectOperateFnArg * pOperation) {
+BOOL __fastcall ObjOpAncientsTriggerSound1(D2ObjectOperateFnArg * pOperation) {
     Q35_PlayLockedSound(pOperation);
     return 0;
 }
 
-// [A5Q5 = Rite of Passage] OBJOP_A5Q5_AncientsTriggerSound2: object-operate stub that plays the "locked" sound (event 0x13). No quest-state writes.
+// [A5Q5 = Rite of Passage] ObjOpAncientsTriggerSound2: object-operate stub that plays the "locked" sound (event 0x13). No quest-state writes.
 // 1.14d mac: 002422ee
-BOOL __fastcall OBJOP_A5Q5_AncientsTriggerSound2(D2ObjectOperateFnArg * pOperation) {
+BOOL __fastcall ObjOpAncientsTriggerSound2(D2ObjectOperateFnArg * pOperation) {
     Q35_PlayLockedSound(pOperation);
     return 0;
 }
 
-// [A5Q5 = Rite of Passage] OBJOP_A5Q5_AncientsTriggerSound3: object-operate stub that plays the "locked" sound (event 0x13). No quest-state writes.
+// [A5Q5 = Rite of Passage] ObjOpAncientsTriggerSound3: object-operate stub that plays the "locked" sound (event 0x13). No quest-state writes.
 // 1.14d mac: 00242315
-BOOL __fastcall OBJOP_A5Q5_AncientsTriggerSound3(D2ObjectOperateFnArg * pOperation) {
+BOOL __fastcall ObjOpAncientsTriggerSound3(D2ObjectOperateFnArg * pOperation) {
     Q35_PlayLockedSound(pOperation);
     return 0;
 }
 
 // [A5Q5 = Rite of Passage] Objects_InitFn72: object init for the Ancients altar (records GUID slot 0x14, applies stored anim flag). No quest-state writes.
 // 1.14d mac: 0024233c
-void __fastcall Objects_InitFn72_AncientsAltar(D2ObjectInitFnArg * pInitArg) {
+void __fastcall InitFuncAncientsAltar(D2ObjectInitFnArg * pInitArg) {
     int nUnitGUID;
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pInitArg->pGame, QUESTINT_RiteOfPassage);
     if (!pQuestData) {
@@ -1176,7 +1176,7 @@ void __fastcall Objects_InitFn72_AncientsAltar(D2ObjectInitFnArg * pInitArg) {
 
 // [A5Q5 = Rite of Passage] Objects_InitFn73: object init for the Worldstone Keep entrance portal — shows it (anim 2) if field_0x4A (quest done) else hides (0). No quest-state writes.
 // 1.14d mac: 00242386
-void __fastcall Objects_InitFn73_AncientsDoor(D2ObjectInitFnArg * pInitArg) {
+void __fastcall InitFuncAncientsDoor(D2ObjectInitFnArg * pInitArg) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pInitArg->pGame, QUESTINT_RiteOfPassage);
     if (!pQuestData) {
       return;
@@ -1189,9 +1189,9 @@ void __fastcall Objects_InitFn73_AncientsDoor(D2ObjectInitFnArg * pInitArg) {
     D2Common::Units::ChangeAnimMode(pInitArg->pObject, 0);
 }
 
-// [A5Q5 = Rite of Passage] Q35_BootPlayerFromSummit: per-player callback — if the player is on the Arreat Summit, destroys their town-portal pair (kicks them out so they can't cheese the Ancients fight). No quest-state writes.
+// [A5Q5 = Rite of Passage] BootPlayerFromSummit: per-player callback — if the player is on the Arreat Summit, destroys their town-portal pair (kicks them out so they can't cheese the Ancients fight). No quest-state writes.
 // 1.14d mac: 002445e5
-BOOL __fastcall Q35_BootPlayerFromSummit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall BootPlayerFromSummit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     eD2LevelId eLevelId;
     uint32_t nUnitGUID = PLAYER::Player::GetPlayerUniqueId(pUnit);
     D2UnitStrc* pUnit_00 = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_OBJECT, nUnitGUID);
@@ -1207,15 +1207,15 @@ BOOL __fastcall Q35_BootPlayerFromSummit(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     return 0;
 }
 
-// [A5Q5 = Rite of Passage] Q35_BootAllPlayersFromSummit: iterates all players running Q35_BootPlayerFromSummit (clears everyone's portals to the summit). No quest-state writes.
-void __fastcall Q35_BootAllPlayersFromSummit(::SGAMEDATA * pGame) {
-    UNIT::SUnit::IteratePlayerOrMonsterUnits(pGame, 0, nullptr, (::fpExecuteOnUnitFunction)Q35_BootPlayerFromSummit);
+// [A5Q5 = Rite of Passage] BootAllPlayersFromSummit: iterates all players running BootPlayerFromSummit (clears everyone's portals to the summit). No quest-state writes.
+void __fastcall BootAllPlayersFromSummit(::SGAMEDATA * pGame) {
+    UNIT::SUnit::IteratePlayerOrMonsterUnits(pGame, 0, nullptr, (::fpExecuteOnUnitFunction)BootPlayerFromSummit);
 }
 
-// [A5Q5 = Rite of Passage] OBJOP_A5Q5_AncientsAltarActivate: player activates the Ancients altar. Boots TP'd players off the summit, sends the altar prompt (npc msg 0x4e22), and if quest not yet at the fight stage advances nStateFlag to 2 and broadcasts state 3 (the "Ancients challenge accepted" step). No quest-record writes (broadcast only).
+// [A5Q5 = Rite of Passage] ObjOpAncientsAltarActivate: player activates the Ancients altar. Boots TP'd players off the summit, sends the altar prompt (npc msg 0x4e22), and if quest not yet at the fight stage advances nStateFlag to 2 and broadcasts state 3 (the "Ancients challenge accepted" step). No quest-record writes (broadcast only).
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a5q5.cpp
 // 1.14d mac: 002423d5
-BOOL __fastcall OBJOP_A5Q5_AncientsAltarActivate(D2ObjectOperateFnArg * pOperation) {
+BOOL __fastcall ObjOpAncientsAltarActivate(D2ObjectOperateFnArg * pOperation) {
     D2UnitStrc* pUnit;
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pOperation->sArg.pGame, QUESTINT_RiteOfPassage);
     if (pQuestData) {
@@ -1228,21 +1228,21 @@ BOOL __fastcall OBJOP_A5Q5_AncientsAltarActivate(D2ObjectOperateFnArg * pOperati
 
       if (pQuestData->bIsNotIntroduction == '\0') {
         if (pQuestSpecificData->nResurrectionCount > 0) {
-          UNIT::SUnit::IteratePlayerOrMonsterUnits(pOperation->sArg.pGame, 0, nullptr, (::fpExecuteOnUnitFunction)Q35_BootPlayerFromSummit);
+          UNIT::SUnit::IteratePlayerOrMonsterUnits(pOperation->sArg.pGame, 0, nullptr, (::fpExecuteOnUnitFunction)BootPlayerFromSummit);
         }
 
-        QUEST_SendNpcInfoPacket(pOperation->pAttacker, pOperation->sArg.pVictim, 0x4e22);
+        SendNpcInfoPacket(pOperation->pAttacker, pOperation->sArg.pVictim, 0x4e22);
       } else if (pQuestData->nStateFlag < 4) {
         if (pQuestSpecificData->nResurrectionCount > 0) {
-          UNIT::SUnit::IteratePlayerOrMonsterUnits(pOperation->sArg.pGame, 0, nullptr, (::fpExecuteOnUnitFunction)Q35_BootPlayerFromSummit);
+          UNIT::SUnit::IteratePlayerOrMonsterUnits(pOperation->sArg.pGame, 0, nullptr, (::fpExecuteOnUnitFunction)BootPlayerFromSummit);
         }
 
-        QUEST_SendNpcInfoPacket(pOperation->pAttacker, pOperation->sArg.pVictim, 0x4e22);
+        SendNpcInfoPacket(pOperation->pAttacker, pOperation->sArg.pVictim, 0x4e22);
         if (pQuestData->nStateFlag < 2) {
-          QUEST_SetStateFlag(pQuestData, 2, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q5.cpp", 0x59f);
+          SetStateFlag(pQuestData, 2, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q5.cpp", 0x59f);
         }
         if (pQuestData->nStateFlagPrev != 3) {
-          QUEST_SetStateAndBroadcast(pQuestData, 3, nullptr, (::fpExecuteOnUnitFunction)Q35_NotifyQuestState, 1);
+          SetStateAndBroadcast(pQuestData, 3, nullptr, (::fpExecuteOnUnitFunction)NotifyQuestState, 1);
         }
       }
 
@@ -1256,9 +1256,9 @@ BOOL __fastcall OBJOP_A5Q5_AncientsAltarActivate(D2ObjectOperateFnArg * pOperati
     return 0;
 }
 
-// [A5Q5 = Rite of Passage] OBJOP_A5Q5_WorldstonePortalActivate: operate handler for the Worldstone Keep portal. Only opens (TakeStairs to next level) if RiteOfPassage is Completed or RewardAwaits AND the Ancients are dead; otherwise plays the locked sound. Read-only on quest record (GetQuestState only).
+// [A5Q5 = Rite of Passage] ObjOpWorldstonePortalActivate: operate handler for the Worldstone Keep portal. Only opens (TakeStairs to next level) if RiteOfPassage is Completed or RewardAwaits AND the Ancients are dead; otherwise plays the locked sound. Read-only on quest record (GetQuestState only).
 // 1.14d mac: 002425f4
-BOOL __fastcall OBJOP_A5Q5_WorldstonePortalActivate(D2ObjectOperateFnArg * pOperation) {
+BOOL __fastcall ObjOpWorldstonePortalActivate(D2ObjectOperateFnArg * pOperation) {
     eD2ObjectAnimMode eAnimMode;
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pOperation->sArg.pGame, QUESTINT_RiteOfPassage);
     if (pQuestData) {
@@ -1311,7 +1311,7 @@ BOOL __fastcall OBJOP_A5Q5_WorldstonePortalActivate(D2ObjectOperateFnArg * pOper
 
 // [A5Q5 = Rite of Passage] ResurrectAncients: per-player callback — counts living players still on the Arreat Summit (field_0x54). Used to decide whether to reset the arena when everyone leaves. No quest-state writes.
 // 1.14d mac: 00242819
-BOOL __fastcall Q35_CountLivingPlayersOnSummit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall CountLivingPlayersOnSummit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2QuestDataStrc* pQuestData;
     D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (pRoom) {
@@ -1326,9 +1326,9 @@ BOOL __fastcall Q35_CountLivingPlayersOnSummit(::SGAMEDATA * pGame, D2UnitStrc *
     return 0;
 }
 
-// [A5Q5 = Rite of Passage] Q35_OnPlayerLeavesSummit: when a player leaves the summit mid-fight, recounts players present (ResurrectAncients); if none remain, resets the Ancients arena so the fight restarts fresh next entry. No quest-state writes.
+// [A5Q5 = Rite of Passage] OnPlayerLeavesSummit: when a player leaves the summit mid-fight, recounts players present (ResurrectAncients); if none remain, resets the Ancients arena so the fight restarts fresh next entry. No quest-state writes.
 // 1.14d mac: 00242765
-void __fastcall Q35_OnPlayerLeavesSummit(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+void __fastcall OnPlayerLeavesSummit(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return;
@@ -1350,19 +1350,19 @@ void __fastcall Q35_OnPlayerLeavesSummit(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     }
 
     pA5Q5Specific->nPlayersOnSummit = 0;
-    UNIT::SUnit::IteratePlayerOrMonsterUnits(pGame, 0, nullptr, (::fpExecuteOnUnitFunction)Q35_CountLivingPlayersOnSummit);
+    UNIT::SUnit::IteratePlayerOrMonsterUnits(pGame, 0, nullptr, (::fpExecuteOnUnitFunction)CountLivingPlayersOnSummit);
     if (pA5Q5Specific->nPlayersOnSummit) {
       return;
     }
 
     pQuestData->pQuestSpecificData.pA5Q5->bAncientsFightStarted = 0;
     pQuestData->pQuestSpecificData.pA5Q5->bAncientsActive = 0;
-    Q35_ResetAncientsArena(pGame, pQuestData, pQuestData->pQuestSpecificData.pA5Q5);
+    sResetAncientsArena(pGame, pQuestData, pQuestData->pQuestSpecificData.pA5Q5);
 }
 
-// [A5Q5 = Rite of Passage] OBJOP_A5Q5_AncientsQuestStateQuery: on altar operate, if quest is Completed but record Step0x04 not yet set, sends npc info packet 0x4ec9 (which makes Q35_Callback_11 write Step0x04). Read-only on records itself.
+// [A5Q5 = Rite of Passage] ObjOpAncientsQuestStateQuery: on altar operate, if quest is Completed but record Step0x04 not yet set, sends npc info packet 0x4ec9 (which makes Q35_Callback_11 write Step0x04). Read-only on records itself.
 // 1.14d mac: 0024286d
-BOOL __fastcall OBJOP_A5Q5_AncientsQuestStateQuery(D2ObjectOperateFnArg * pOperation) {
+BOOL __fastcall ObjOpAncientsQuestStateQuery(D2ObjectOperateFnArg * pOperation) {
     BOOL _bQuestCompleted;
     bool bQuestCompleted;
     ::SGAMEDATA* pGame = pOperation->sArg.pGame;
@@ -1375,7 +1375,7 @@ BOOL __fastcall OBJOP_A5Q5_AncientsQuestStateQuery(D2ObjectOperateFnArg * pOpera
       D2BitBufferStrc* pQuestRecord2 = D2Common::Units::GetPlayerData(t2_c2)->pQuestRecord[pGame2->nDifficulty];
       _bQuestCompleted = D2Common::QuestRecord::GetQuestState(pQuestRecord2, QUEST_RiteOfPassage, QUESTSTATE_Step0x04);
       if (!_bQuestCompleted) {
-        QUEST_SendNpcInfoPacket(pOperation->pAttacker, pOperation->sArg.pVictim, 0x4ec9);
+        SendNpcInfoPacket(pOperation->pAttacker, pOperation->sArg.pVictim, 0x4ec9);
       }
     }
 
@@ -1384,7 +1384,7 @@ BOOL __fastcall OBJOP_A5Q5_AncientsQuestStateQuery(D2ObjectOperateFnArg * pOpera
 
 // [A5Q5 = Rite of Passage] Objects_InitFn76: object init for the Worldstone Keep stair/portal — records GUID, sets the in-play flag (0x11), and applies its display mode based on whether the Ancients are defeated. No quest-state writes.
 // 1.14d mac: 002428fd
-void __fastcall Objects_InitFn76_SummitDoor(D2ObjectInitFnArg * pInitArg) {
+void __fastcall InitFuncSummitDoor(D2ObjectInitFnArg * pInitArg) {
     int nUnitGUID;
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pInitArg->pGame, QUESTINT_RiteOfPassage);
     D2QuestDataA5Q5Strc* pA5Q5QuestSpecificData = pQuestData->pQuestSpecificData.pA5Q5;
@@ -1405,9 +1405,9 @@ void __fastcall Objects_InitFn76_SummitDoor(D2ObjectInitFnArg * pInitArg) {
     D2Common::Units::ChangeAnimMode(pInitArg->pObject, 1);
 }
 
-// [A5Q5 = Rite of Passage] OBJOP_A5Q5_WorldstoneStairPortal: operate handler for the Worldstone stairway. If the Ancients are dead (field_0x00) lets the player TakeStairs into the Worldstone Keep; otherwise plays the locked sound and keeps it sealed. No quest-record writes.
+// [A5Q5 = Rite of Passage] ObjOpWorldstoneStairPortal: operate handler for the Worldstone stairway. If the Ancients are dead (field_0x00) lets the player TakeStairs into the Worldstone Keep; otherwise plays the locked sound and keeps it sealed. No quest-record writes.
 // 1.14d mac: 0024296e
-BOOL __fastcall OBJOP_A5Q5_WorldstoneStairPortal(D2ObjectOperateFnArg * pOperation) {
+BOOL __fastcall ObjOpWorldstoneStairPortal(D2ObjectOperateFnArg * pOperation) {
     eD2ObjectAnimMode eAnimMode;
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pOperation->sArg.pGame, QUESTINT_RiteOfPassage);
     if (!pQuestData) {

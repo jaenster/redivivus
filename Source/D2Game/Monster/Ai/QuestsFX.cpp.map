@@ -4,7 +4,7 @@
   "file": "Source/D2Game/Monster/Ai/QuestsFX.cpp",
   "functions": [
     {
-      "name": "QUESTFX_KillMonstersAroundBoss",
+      "name": "sQuestFxKillMonstersAroundBoss",
       "address": "005dfbf0",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "QUESTFX_KillMonstersAroundBoss",
+        "sQuestFxKillMonstersAroundBoss",
         "UnitGetRoom",
         "GetXPos",
         "GetYPos",
@@ -70,7 +70,7 @@
       ]
     },
     {
-      "name": "QUESTFX_BloodRavenDeath",
+      "name": "QuestFxBloodRavenDeath",
       "address": "005dfd90",
       "lines": [
         {
@@ -80,8 +80,8 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "QUESTFX_BloodRavenDeath",
-        "QUESTFX_KillMonstersAroundBoss"
+        "QuestFxBloodRavenDeath",
+        "sQuestFxKillMonstersAroundBoss"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -100,7 +100,7 @@
       ]
     },
     {
-      "name": "AI_Mephisto_SpawnDeathMissile",
+      "name": "MephistoSpawnDeathMissile",
       "address": "005dfdb0",
       "lines": [
         {
@@ -110,7 +110,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AI_Mephisto_SpawnDeathMissile",
+        "MephistoSpawnDeathMissile",
         "memset",
         "CreatingMissile"
       ],
@@ -132,7 +132,7 @@
       ]
     },
     {
-      "name": "QUESTFX_AndarielDeath",
+      "name": "QuestFxAndarielDeath",
       "address": "005dfe00",
       "lines": [
         {
@@ -142,8 +142,8 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "QUESTFX_AndarielDeath",
-        "QUESTFX_KillMonstersAroundBoss"
+        "QuestFxAndarielDeath",
+        "sQuestFxKillMonstersAroundBoss"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -162,7 +162,7 @@
       ]
     },
     {
-      "name": "QUESTFX_RadamentDeath",
+      "name": "QuestFxRadamentDeath",
       "address": "005dfe20",
       "lines": [
         {
@@ -172,8 +172,8 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "QUESTFX_RadamentDeath",
-        "QUESTFX_KillMonstersAroundBoss",
+        "QuestFxRadamentDeath",
+        "sQuestFxKillMonstersAroundBoss",
         "GetYPos",
         "GetXPos",
         "SKILLS_CreateMissileAtTarget"
@@ -199,7 +199,7 @@
       ]
     },
     {
-      "name": "AI_Boss_LaunchOrbAtObject",
+      "name": "BossLaunchOrbAtObject",
       "address": "005dfee0",
       "lines": [
         {
@@ -209,7 +209,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AI_Boss_LaunchOrbAtObject",
+        "BossLaunchOrbAtObject",
         "UnitGetRoom",
         "FindUnitInNeighboredRooms",
         "GetInstructionPointer",
@@ -247,7 +247,7 @@
       ]
     },
     {
-      "name": "QUESTFX_IzualDeath",
+      "name": "QuestFxIzualDeath",
       "address": "005e0020",
       "lines": [
         {
@@ -257,8 +257,8 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "QUESTFX_IzualDeath",
-        "QUESTFX_KillMonstersAroundBoss"
+        "QuestFxIzualDeath",
+        "sQuestFxKillMonstersAroundBoss"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -277,7 +277,7 @@
       ]
     },
     {
-      "name": "QUESTFX_ShenkDeath",
+      "name": "QuestFxShenkDeath",
       "address": "005e0040",
       "lines": [
         {
@@ -287,8 +287,8 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "QUESTFX_ShenkDeath",
-        "QUESTFX_KillMonstersAroundBoss"
+        "QuestFxShenkDeath",
+        "sQuestFxKillMonstersAroundBoss"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -307,7 +307,7 @@
       ]
     },
     {
-      "name": "MONSTERAI_Noop",
+      "name": "QuestFxAncientsDeath",
       "address": "005e0060",
       "lines": [
         {
@@ -317,12 +317,12 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "MONSTERAI_Noop"
+        "QuestFxAncientsDeath"
       ],
       "dh": "320e5150"
     },
     {
-      "name": "AI_UberTristram_CheckDeathAndDropLoot",
+      "name": "UberTristramCheckDeathAndDropLoot",
       "address": "005e0070",
       "lines": [
         {
@@ -332,7 +332,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AI_UberTristram_CheckDeathAndDropLoot",
+        "UberTristramCheckDeathAndDropLoot",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",

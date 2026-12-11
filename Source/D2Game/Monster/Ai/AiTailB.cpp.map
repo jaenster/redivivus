@@ -4,7 +4,7 @@
   "file": "Source/D2Game/Monster/Ai/AiTailB.cpp",
   "functions": [
     {
-      "name": "MONSTERAI_FindRandomWalkPoint",
+      "name": "FindRandomWalkPoint",
       "address": "005fd850",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "MONSTERAI_FindRandomWalkPoint",
+        "FindRandomWalkPoint",
         "UnitGetRoom",
         "GetXPos",
         "GetYPos",
@@ -55,7 +55,7 @@
       ]
     },
     {
-      "name": "AI_Monster_FindAndTargetCorpse",
+      "name": "MonsterFindAndTargetCorpse",
       "address": "005fd9c0",
       "lines": [
         {
@@ -65,7 +65,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AI_Monster_FindAndTargetCorpse",
+        "MonsterFindAndTargetCorpse",
         "GetTargetEx",
         "SKILLS_FindNearbyCorpse",
         "SetTargetUnitForDynamicUnit"
@@ -105,7 +105,7 @@
       ]
     },
     {
-      "name": "AI_Monster_AcquireKillerAsTarget",
+      "name": "MonsterAcquireKillerAsTarget",
       "address": "005fda10",
       "lines": [
         {
@@ -115,7 +115,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AI_Monster_AcquireKillerAsTarget",
+        "MonsterAcquireKillerAsTarget",
         "GetTargetEx",
         "GetKillerUnit",
         "SetTargetUnitForDynamicUnit"
@@ -154,7 +154,7 @@
       ]
     },
     {
-      "name": "AI_Monster_CastItemEffectSkill",
+      "name": "MonsterCastItemEffectSkill",
       "address": "005fda80",
       "lines": [
         {
@@ -164,15 +164,15 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AI_Monster_CastItemEffectSkill",
+        "MonsterCastItemEffectSkill",
         "GetTargetEx",
         "GetXSP1",
         "GetYSP1",
         "SetSP1",
         "SetTargetUnitForDynamicUnit",
-        "MONSTERAI_FindRandomWalkPoint",
-        "AI_Monster_FindAndTargetCorpse",
-        "AI_Monster_AcquireKillerAsTarget",
+        "FindRandomWalkPoint",
+        "MonsterFindAndTargetCorpse",
+        "MonsterAcquireKillerAsTarget",
         "SKILLS_SrvStartSkill",
         "SKILL_SpawnMissileFunction"
       ],
@@ -240,7 +240,7 @@
       ]
     },
     {
-      "name": "SKILL_CastOnTargetUnit",
+      "name": "SkillCastOnTargetUnit",
       "address": "005fdca0",
       "lines": [
         {
@@ -250,10 +250,10 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "SKILL_CastOnTargetUnit",
+        "SkillCastOnTargetUnit",
         "GetGamePointer",
         "StatsGetState",
-        "AI_Monster_CastItemEffectSkill",
+        "MonsterCastItemEffectSkill",
         "UnitQueuePacket0x99"
       ],
       "usedTypes": [
@@ -289,7 +289,7 @@
       ]
     },
     {
-      "name": "MONSTERAI_CastItemEffectSkill",
+      "name": "CastItemEffectSkill",
       "address": "005fdd60",
       "lines": [
         {
@@ -299,10 +299,10 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "MONSTERAI_CastItemEffectSkill",
+        "CastItemEffectSkill",
         "GetGamePointer",
         "StatsGetState",
-        "AI_Monster_CastItemEffectSkill",
+        "MonsterCastItemEffectSkill",
         "UnitQueuePacket0x9A"
       ],
       "usedTypes": [

@@ -184,7 +184,7 @@
       "namespace": "D2Game::Objects::Objects",
       "calledFunctions": [
         "OBJECT_CreateTombPortal",
-        "A2Q6_GetNextFalseTombPortalClassIdForGame",
+        "GetNextFalseTombPortalClassIdForGame",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",

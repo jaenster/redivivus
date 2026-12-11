@@ -159,7 +159,7 @@
       ]
     },
     {
-      "name": "FreeAiCmds",
+      "name": "sFreeAiCmds",
       "address": "0058ed80",
       "lines": [
         {
@@ -169,7 +169,7 @@
       ],
       "namespace": "D2Game::Ai::AiGeneral",
       "calledFunctions": [
-        "FreeAiCmds",
+        "sFreeAiCmds",
         "FreeServerMemory"
       ],
       "usedTypes": [
@@ -248,7 +248,7 @@
       ]
     },
     {
-      "name": "AI_SetCurrentAiCommand",
+      "name": "SetCurrentAiCommand",
       "address": "0058eea0",
       "lines": [
         {
@@ -258,7 +258,7 @@
       ],
       "namespace": "D2Game::Ai::AiGeneral",
       "calledFunctions": [
-        "AI_SetCurrentAiCommand"
+        "SetCurrentAiCommand"
       ],
       "usedTypes": [
         "D2AiGeneralStrc",
@@ -355,7 +355,7 @@
       ]
     },
     {
-      "name": "AI_CreateCmdIfNotExists",
+      "name": "CreateCmdIfNotExists",
       "address": "0058efa0",
       "lines": [
         {
@@ -365,7 +365,7 @@
       ],
       "namespace": "D2Game::Ai::AiGeneral",
       "calledFunctions": [
-        "AI_CreateCmdIfNotExists",
+        "CreateCmdIfNotExists",
         "FindMonsterAiCmd",
         "CreateAiCmdAndFill"
       ],
@@ -471,7 +471,7 @@
       ]
     },
     {
-      "name": "AIGENERAL_GetOwnerData",
+      "name": "GetOwnerData",
       "address": "0058f090",
       "lines": [
         {
@@ -481,7 +481,7 @@
       ],
       "namespace": "D2Game::Ai::AiGeneral",
       "calledFunctions": [
-        "AIGENERAL_GetOwnerData"
+        "GetOwnerData"
       ],
       "usedTypes": [
         "D2AiGeneralStrc",
@@ -805,7 +805,7 @@
       ]
     },
     {
-      "name": "AddMinionToAi",
+      "name": "sAddMinionToAi",
       "address": "0058f530",
       "lines": [
         {
@@ -815,7 +815,7 @@
       ],
       "namespace": "D2Game::Ai::AiGeneral",
       "calledFunctions": [
-        "AddMinionToAi",
+        "sAddMinionToAi",
         "FindUnitFromTable",
         "SetUnsetAiFlag",
         "AddMinionToList"
@@ -852,7 +852,7 @@
         "RemoveMinionsFromAiIfFlag1Set2Not",
         "GetFlagBit",
         "FindUnitFromTable",
-        "AddMinionToAi"
+        "sAddMinionToAi"
       ],
       "usedTypes": [
         "D2AiGeneralStrc",
@@ -870,7 +870,7 @@
       ]
     },
     {
-      "name": "MONSTER_GetUnitData_AiGeneral_Offset0x3C",
+      "name": "MonsterGetUnitDataAiGeneralOffset0x3C",
       "address": "0058f710",
       "lines": [
         {
@@ -880,7 +880,7 @@
       ],
       "namespace": "D2Game::Ai::AiGeneral",
       "calledFunctions": [
-        "MONSTER_GetUnitData_AiGeneral_Offset0x3C"
+        "MonsterGetUnitDataAiGeneralOffset0x3C"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -947,7 +947,7 @@
         "FreeMonsterAi",
         "FreeSpawnPointList",
         "FreeServerMemory",
-        "FreeAiCmds"
+        "sFreeAiCmds"
       ],
       "usedTypes": [
         "D2AiGeneralStrc",

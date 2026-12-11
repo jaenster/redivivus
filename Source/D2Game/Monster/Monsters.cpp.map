@@ -29,7 +29,7 @@
       ]
     },
     {
-      "name": "Unreferenced_005a0030",
+      "name": "GetMonLvlTxtCount",
       "address": "005a0030",
       "lines": [
         {
@@ -39,12 +39,12 @@
       ],
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
-        "Unreferenced_005a0030"
+        "GetMonLvlTxtCount"
       ],
       "dh": "1003449f"
     },
     {
-      "name": "Unreferenced_005a0040",
+      "name": "GetMonUModTxtLine",
       "address": "005a0040",
       "lines": [
         {
@@ -54,7 +54,7 @@
       ],
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
-        "Unreferenced_005a0040"
+        "GetMonUModTxtLine"
       ],
       "usedTypes": [
         "D2MonUModTxt"
@@ -68,7 +68,7 @@
       ]
     },
     {
-      "name": "Unreferenced_005a0060",
+      "name": "GetMonUModTxtCount",
       "address": "005a0060",
       "lines": [
         {
@@ -78,12 +78,12 @@
       ],
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
-        "Unreferenced_005a0060"
+        "GetMonUModTxtCount"
       ],
       "dh": "656eb42e"
     },
     {
-      "name": "MONSTER_CheckMonTypeHasFlag",
+      "name": "CheckMonTypeHasFlag",
       "address": "005a0070",
       "lines": [
         {
@@ -93,7 +93,7 @@
       ],
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
-        "MONSTER_CheckMonTypeHasFlag"
+        "CheckMonTypeHasFlag"
       ],
       "usedTypes": [
         "D2MonStatsTxt",
@@ -218,7 +218,7 @@
       ]
     },
     {
-      "name": "MONSTER_SetMonsterDataFlags",
+      "name": "SetMonsterDataFlags",
       "address": "005a01b0",
       "lines": [
         {
@@ -228,7 +228,7 @@
       ],
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
-        "MONSTER_SetMonsterDataFlags"
+        "SetMonsterDataFlags"
       ],
       "usedTypes": [
         "D2UnitDataMonsterStrc",
@@ -278,7 +278,7 @@
       ]
     },
     {
-      "name": "MONSTER_SetMonsterDataField0x26",
+      "name": "SetMonsterDataField0x26",
       "address": "005a0200",
       "lines": [
         {
@@ -288,7 +288,7 @@
       ],
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
-        "MONSTER_SetMonsterDataField0x26"
+        "SetMonsterDataField0x26"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -396,7 +396,7 @@
       ]
     },
     {
-      "name": "MONSTER_AddEnchantmentToList",
+      "name": "sAddEnchantmentToList",
       "address": "005a02e0",
       "lines": [
         {
@@ -406,7 +406,7 @@
       ],
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
-        "MONSTER_AddEnchantmentToList"
+        "sAddEnchantmentToList"
       ],
       "usedTypes": [
         "D2UnitDataMonsterStrc",
@@ -426,7 +426,7 @@
       ]
     },
     {
-      "name": "SetUniqueMonsterType",
+      "name": "sSetUniqueMonsterType",
       "address": "005a0320",
       "lines": [
         {
@@ -436,7 +436,7 @@
       ],
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
-        "SetUniqueMonsterType",
+        "sSetUniqueMonsterType",
         "GetMonsterArea",
         "ReturnMonsterRegionEntryForLevel"
       ],
@@ -485,7 +485,7 @@
       ]
     },
     {
-      "name": "MONSTER_GetBossNo",
+      "name": "GetBossNo2",
       "address": "005a03a0",
       "lines": [
         {
@@ -495,7 +495,7 @@
       ],
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
-        "MONSTER_GetBossNo"
+        "GetBossNo2"
       ],
       "usedTypes": [
         "D2UnitDataMonsterStrc",
@@ -516,7 +516,7 @@
       ]
     },
     {
-      "name": "MONSTER_CanApplyUniqueModifier",
+      "name": "sCanApplyUniqueModifier",
       "address": "005a03e0",
       "lines": [
         {
@@ -526,8 +526,8 @@
       ],
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
-        "MONSTER_CanApplyUniqueModifier",
-        "MONSTER_CheckMonTypeHasFlag",
+        "sCanApplyUniqueModifier",
+        "CheckMonTypeHasFlag",
         "GetSomeMonsterStatFlag"
       ],
       "usedTypes": [
@@ -552,7 +552,7 @@
       ]
     },
     {
-      "name": "MONSTER_SelectChampionMod",
+      "name": "sSelectChampionMod",
       "address": "005a0500",
       "lines": [
         {
@@ -562,8 +562,8 @@
       ],
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
-        "MONSTER_SelectChampionMod",
-        "MONSTER_CanApplyUniqueModifier",
+        "sSelectChampionMod",
+        "sCanApplyUniqueModifier",
         "UnitGetModuloFromSeed"
       ],
       "usedTypes": [
@@ -587,7 +587,7 @@
       ]
     },
     {
-      "name": "MONUMOD_RollRandomModifier",
+      "name": "sMonumodRollRandomModifier",
       "address": "005a0600",
       "lines": [
         {
@@ -597,8 +597,8 @@
       ],
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
-        "MONUMOD_RollRandomModifier",
-        "MONSTER_CanApplyUniqueModifier"
+        "sMonumodRollRandomModifier",
+        "sCanApplyUniqueModifier"
       ],
       "usedTypes": [
         "D2MonUModTxt",
@@ -627,7 +627,7 @@
       ]
     },
     {
-      "name": "MONSTER_RollAndAssignUMods",
+      "name": "RollAndAssignUMods",
       "address": "005a0760",
       "lines": [
         {
@@ -637,14 +637,14 @@
       ],
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
-        "MONSTER_RollAndAssignUMods",
+        "RollAndAssignUMods",
         "CountActiveUMods",
         "UnitGetModuloFromSeed",
-        "MONSTER_SelectChampionMod",
-        "MONSTER_AddEnchantmentToList",
+        "sSelectChampionMod",
+        "sAddEnchantmentToList",
         "__security_check_cookie",
         "memset",
-        "MONUMOD_RollRandomModifier"
+        "sMonumodRollRandomModifier"
       ],
       "usedTypes": [
         "D2SeedStrc",
@@ -672,7 +672,7 @@
       ]
     },
     {
-      "name": "MONSTER_TransferEnchantments",
+      "name": "sTransferEnchantments",
       "address": "005a0930",
       "lines": [
         {
@@ -682,7 +682,7 @@
       ],
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
-        "MONSTER_TransferEnchantments"
+        "sTransferEnchantments"
       ],
       "usedTypes": [
         "D2DataTableTxtStrc",
@@ -706,7 +706,7 @@
       ]
     },
     {
-      "name": "SERVER_SpawnMonsterInternal",
+      "name": "sSpawnMonsterInternal",
       "address": "005a09e0",
       "lines": [
         {
@@ -716,14 +716,14 @@
       ],
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
-        "SERVER_SpawnMonsterInternal",
-        "SPAWN_FindRandomPositionForMonster",
+        "sSpawnMonsterInternal",
+        "FindRandomPositionForMonster",
         "SpawnMonsterAtRoomPos",
         "SpawnMonsterAtRoomPosGuid",
         "FindFreeCoordSpiral",
         "SpawnMonsterInRoomCoordList",
-        "SetUniqueMonsterType",
-        "QUEST_CheckGoldenBirdDrop",
+        "sSetUniqueMonsterType",
+        "CheckGoldenBirdDrop",
         "AssignMinionOwner"
       ],
       "usedTypes": [
@@ -772,7 +772,7 @@
       ]
     },
     {
-      "name": "MONSTER_GetMinion1MonstatId",
+      "name": "sGetMinion1MonstatId",
       "address": "005a0bb0",
       "lines": [
         {
@@ -782,7 +782,7 @@
       ],
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
-        "MONSTER_GetMinion1MonstatId"
+        "sGetMinion1MonstatId"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -797,7 +797,7 @@
       ]
     },
     {
-      "name": "MONSTER_SpawnMinionsForBoss",
+      "name": "sSpawnMinionsForBoss",
       "address": "005a0c00",
       "lines": [
         {
@@ -808,16 +808,16 @@
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
         "SpawnMonster",
-        "MONSTER_SpawnMinionsForBoss",
-        "MONSTER_GetMinion1MonstatId",
+        "sSpawnMinionsForBoss",
+        "sGetMinion1MonstatId",
         "RandomRandomNumberSelector",
         "SpawnMonsterAtUnit",
         "SpawnMonsterAtCoordList",
-        "MONSTER_TransferEnchantments",
+        "sTransferEnchantments",
         "GetGUID",
         "AssignMinionOwner",
         "AddMinionToList",
-        "MONSTERAI_SetOwnerGUIDAndType"
+        "SetOwnerGUIDAndType"
       ],
       "usedTypes": [
         "D2RoomCoordListStrc",
@@ -853,7 +853,7 @@
       ]
     },
     {
-      "name": "MONUMOD_RollNameSeed",
+      "name": "MonumodRollNameSeed",
       "address": "005a0ce0",
       "lines": [
         {
@@ -863,7 +863,7 @@
       ],
       "namespace": "D2Game::Monsters::Monsters::Umod",
       "calledFunctions": [
-        "MONUMOD_RollNameSeed"
+        "MonumodRollNameSeed"
       ],
       "usedTypes": [
         "D2SeedStrc",
@@ -887,7 +887,7 @@
       ]
     },
     {
-      "name": "UMOD_IncreaseMonsterHp",
+      "name": "sIncreaseMonsterHp",
       "address": "005a0d20",
       "lines": [
         {
@@ -897,7 +897,7 @@
       ],
       "namespace": "D2Game::Monsters::Monsters::Umod",
       "calledFunctions": [
-        "UMOD_IncreaseMonsterHp",
+        "sIncreaseMonsterHp",
         "GetMaxLifeFromUnit",
         "_alldiv",
         "SetUnitStat"
@@ -920,7 +920,7 @@
       ]
     },
     {
-      "name": "MONUMOD_ApplyHpBonus",
+      "name": "MonumodApplyHpBonus",
       "address": "005a0dc0",
       "lines": [
         {
@@ -930,10 +930,10 @@
       ],
       "namespace": "D2Game::Monsters::Monsters::Umod",
       "calledFunctions": [
-        "MONUMOD_ApplyHpBonus",
+        "MonumodApplyHpBonus",
         "GetGamePointer",
         "GetUmodConstant",
-        "UMOD_IncreaseMonsterHp",
+        "sIncreaseMonsterHp",
         "CheckMonsterType",
         "SetUnitStat"
       ],
@@ -961,7 +961,7 @@
       ]
     },
     {
-      "name": "MONUMOD_ApplyChampionLevelBonus",
+      "name": "MonumodApplyChampionLevelBonus",
       "address": "005a0e40",
       "lines": [
         {
@@ -971,7 +971,7 @@
       ],
       "namespace": "D2Game::Monsters::Monsters::Umod",
       "calledFunctions": [
-        "MONUMOD_ApplyChampionLevelBonus",
+        "MonumodApplyChampionLevelBonus",
         "StatsGetCurrentStat",
         "SetUnitStat",
         "GetUnitStat"
@@ -997,7 +997,7 @@
       ]
     },
     {
-      "name": "MONUMOD_ApplyChampionStats",
+      "name": "MonumodApplyChampionStats",
       "address": "005a0e80",
       "lines": [
         {
@@ -1007,7 +1007,7 @@
       ],
       "namespace": "D2Game::Monsters::Monsters::Umod",
       "calledFunctions": [
-        "MONUMOD_ApplyChampionStats",
+        "MonumodApplyChampionStats",
         "GetGamePointer",
         "StatsGetCurrentStat",
         "SetUnitStat",
@@ -1042,7 +1042,7 @@
       ]
     },
     {
-      "name": "MONUMOD_ApplyGhostly",
+      "name": "MonumodApplyGhostly",
       "address": "005a1080",
       "lines": [
         {
@@ -1053,10 +1053,10 @@
       "namespace": "D2Game::Monsters::Monsters::Umod",
       "calledFunctions": [
         "GetUmodConstant",
-        "MONUMOD_ApplyGhostly",
+        "MonumodApplyGhostly",
         "GetGamePointer",
         "SetUnitStat",
-        "MONUMOD_ApplyChampionStats",
+        "MonumodApplyChampionStats",
         "StatsGetCurrentStat",
         "GetMonLvlTxt",
         "AddUnitStat"
@@ -1087,7 +1087,7 @@
       ]
     },
     {
-      "name": "MONUMOD_ApplyFanatic",
+      "name": "MonumodApplyFanatic",
       "address": "005a11f0",
       "lines": [
         {
@@ -1097,9 +1097,9 @@
       ],
       "namespace": "D2Game::Monsters::Monsters::Umod",
       "calledFunctions": [
-        "MONUMOD_ApplyFanatic",
+        "MonumodApplyFanatic",
         "SetUnitStat",
-        "MONUMOD_ApplyChampionStats"
+        "MonumodApplyChampionStats"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1122,7 +1122,7 @@
       ]
     },
     {
-      "name": "MONUMOD_ApplyPossessed",
+      "name": "MonumodApplyPossessed",
       "address": "005a1230",
       "lines": [
         {
@@ -1132,9 +1132,9 @@
       ],
       "namespace": "D2Game::Monsters::Monsters::Umod",
       "calledFunctions": [
-        "MONUMOD_ApplyPossessed",
-        "UMOD_IncreaseMonsterHp",
-        "MONUMOD_ApplyChampionStats"
+        "MonumodApplyPossessed",
+        "sIncreaseMonsterHp",
+        "MonumodApplyChampionStats"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1158,7 +1158,7 @@
       ]
     },
     {
-      "name": "MONUMOD_ApplyBerserk",
+      "name": "MonumodApplyBerserk",
       "address": "005a1280",
       "lines": [
         {
@@ -1168,9 +1168,9 @@
       ],
       "namespace": "D2Game::Monsters::Monsters::Umod",
       "calledFunctions": [
-        "MONUMOD_ApplyBerserk",
+        "MonumodApplyBerserk",
         "GetGamePointer",
-        "UMOD_IncreaseMonsterHp",
+        "sIncreaseMonsterHp",
         "GetDifficultyLevels",
         "MonStatsGetBaseId",
         "CheckClassId",
@@ -1199,7 +1199,7 @@
       ]
     },
     {
-      "name": "MONUMOD_SetEventTimer",
+      "name": "MonumodSetEventTimer",
       "address": "005a1330",
       "lines": [
         {
@@ -1209,7 +1209,7 @@
       ],
       "namespace": "D2Game::Monsters::Monsters::Umod",
       "calledFunctions": [
-        "MONUMOD_SetEventTimer",
+        "MonumodSetEventTimer",
         "GetGamePointer",
         "SetEvent"
       ],
@@ -1628,7 +1628,7 @@
       ]
     },
     {
-      "name": "UMOD_DispatchInitFunction",
+      "name": "UmodDispatchInitFunc",
       "address": "005a2100",
       "lines": [
         {
@@ -1638,7 +1638,7 @@
       ],
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
-        "UMOD_DispatchInitFunction"
+        "UmodDispatchInitFunc"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1661,7 +1661,7 @@
       ]
     },
     {
-      "name": "UMOD_ApplyEnchantmentsToMonster",
+      "name": "sUmodApplyEnchantmentsToMonster",
       "address": "005a2120",
       "lines": [
         {
@@ -1671,8 +1671,8 @@
       ],
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
-        "UMOD_ApplyEnchantmentsToMonster",
-        "MONSTER_SpawnMinionsForBoss",
+        "sUmodApplyEnchantmentsToMonster",
+        "sSpawnMinionsForBoss",
         "CallForEachMinion"
       ],
       "usedTypes": [
@@ -1711,7 +1711,7 @@
       ]
     },
     {
-      "name": "MONSTER_SetElementalDamageFromLevel",
+      "name": "sSetElementalDamageFromLevel",
       "address": "005a21d0",
       "lines": [
         {
@@ -1722,7 +1722,7 @@
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
         "D2AddStatToStatsListEx",
-        "MONSTER_SetElementalDamageFromLevel",
+        "sSetElementalDamageFromLevel",
         "StatsGetCurrentStat",
         "SetUnitStat",
         "GetStatsByFlags"
@@ -1760,7 +1760,7 @@
       ]
     },
     {
-      "name": "MONSTER_ApplyAmplifyDamageCurse",
+      "name": "ApplyAmplifyDamageCurse",
       "address": "005a23d0",
       "lines": [
         {
@@ -1770,7 +1770,7 @@
       ],
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
-        "MONSTER_ApplyAmplifyDamageCurse",
+        "ApplyAmplifyDamageCurse",
         "UNITS_CheckIfCanAttackTarget",
         "D2GetSkillCalc",
         "SetStateWithExpiryTime",
@@ -1806,7 +1806,7 @@
       ]
     },
     {
-      "name": "MONSTER_CastAmplifyDamageOnHit",
+      "name": "CastAmplifyDamageOnHit",
       "address": "005a2530",
       "lines": [
         {
@@ -1816,7 +1816,7 @@
       ],
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
-        "MONSTER_CastAmplifyDamageOnHit",
+        "CastAmplifyDamageOnHit",
         "StatsGetCurrentStat",
         "D2GetSkillCalc",
         "SKILLS_ForEachUnitInRangeCallback"
@@ -1849,7 +1849,7 @@
       ]
     },
     {
-      "name": "MONSTER_OnDeathScheduleDelayed",
+      "name": "OnDeathScheduleDelayed",
       "address": "005a25f0",
       "lines": [
         {
@@ -1859,7 +1859,7 @@
       ],
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
-        "MONSTER_OnDeathScheduleDelayed",
+        "OnDeathScheduleDelayed",
         "SetEvent"
       ],
       "usedTypes": [
@@ -1889,7 +1889,7 @@
       ]
     },
     {
-      "name": "MONSTER_CorpseExplode",
+      "name": "CorpseExplode",
       "address": "005a2620",
       "lines": [
         {
@@ -1899,7 +1899,7 @@
       ],
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
-        "MONSTER_CorpseExplode",
+        "CorpseExplode",
         "GetXPos",
         "GetYPos",
         "CreatingAMissile",
@@ -1946,7 +1946,7 @@
       ]
     },
     {
-      "name": "MONSTER_CorpseExplodeFixed",
+      "name": "CorpseExplodeFixed",
       "address": "005a2840",
       "lines": [
         {
@@ -1956,7 +1956,7 @@
       ],
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
-        "MONSTER_CorpseExplodeFixed",
+        "CorpseExplodeFixed",
         "GetXPos",
         "GetYPos",
         "CreatingAMissile",
@@ -1992,7 +1992,7 @@
       ]
     },
     {
-      "name": "MONSTER_ShadowDeathNova",
+      "name": "ShadowDeathNova",
       "address": "005a2910",
       "lines": [
         {
@@ -2002,7 +2002,7 @@
       ],
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
-        "MONSTER_ShadowDeathNova",
+        "ShadowDeathNova",
         "GetOwnerUnit",
         "GetSkillByEnum",
         "GetSkillLevel",
@@ -2038,7 +2038,7 @@
       ]
     },
     {
-      "name": "MONSTER_CastLightningUniqueBolts",
+      "name": "CastLightningUniqueBolts",
       "address": "005a29a0",
       "lines": [
         {
@@ -2048,7 +2048,7 @@
       ],
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
-        "MONSTER_CastLightningUniqueBolts",
+        "CastLightningUniqueBolts",
         "StatsGetCurrentStat",
         "memset",
         "GetXPos",
@@ -2085,7 +2085,7 @@
       ]
     },
     {
-      "name": "MONSTER_CastLightningUniqueBoltsIfNotGetHit",
+      "name": "CastLightningUniqueBoltsIfNotGetHit",
       "address": "005a2ba0",
       "lines": [
         {
@@ -2095,8 +2095,8 @@
       ],
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
-        "MONSTER_CastLightningUniqueBoltsIfNotGetHit",
-        "MONSTER_CastLightningUniqueBolts"
+        "CastLightningUniqueBoltsIfNotGetHit",
+        "CastLightningUniqueBolts"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -2125,7 +2125,7 @@
       ]
     },
     {
-      "name": "MONSTER_DeathMissileRing",
+      "name": "DeathMissileRing",
       "address": "005a2bd0",
       "lines": [
         {
@@ -2135,7 +2135,7 @@
       ],
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
-        "MONSTER_DeathMissileRing",
+        "DeathMissileRing",
         "StatsGetCurrentStat",
         "CalcVelocity",
         "SKILLS_CreateMissileRing"
@@ -2167,7 +2167,7 @@
       ]
     },
     {
-      "name": "MONSTER_DeathPoisonCloud",
+      "name": "DeathPoisonCloud",
       "address": "005a2c20",
       "lines": [
         {
@@ -2177,7 +2177,7 @@
       ],
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
-        "MONSTER_DeathPoisonCloud",
+        "DeathPoisonCloud",
         "StatsGetCurrentStat",
         "GetYPos",
         "GetXPos",
@@ -2211,7 +2211,7 @@
       ]
     },
     {
-      "name": "MONSTER_KillWithMinions",
+      "name": "KillWithMinions",
       "address": "005a2cc0",
       "lines": [
         {
@@ -2221,11 +2221,11 @@
       ],
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
-        "MONSTER_KillWithMinions",
+        "KillWithMinions",
         "FreeAiOfMinions",
         "AssignMinionOwner",
-        "MONMODE_InitModeChange",
-        "MONSTERAI_ExecuteLifecycleTransition"
+        "MonmodeInitModeChange",
+        "ExecuteLifecycleTransition"
       ],
       "usedTypes": [
         "D2ModeChangeStrc",
@@ -2249,7 +2249,7 @@
       ]
     },
     {
-      "name": "MONSTER_OnDeathKillOwnerAndMinions",
+      "name": "OnDeathKillOwnerAndMinions",
       "address": "005a2d10",
       "lines": [
         {
@@ -2259,12 +2259,12 @@
       ],
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
-        "MONSTER_OnDeathKillOwnerAndMinions",
+        "OnDeathKillOwnerAndMinions",
         "GetOwnerUnit",
         "CallForEachMinion",
         "AssignMinionOwner",
-        "MONMODE_InitModeChange",
-        "MONSTERAI_ExecuteLifecycleTransition"
+        "MonmodeInitModeChange",
+        "ExecuteLifecycleTransition"
       ],
       "usedTypes": [
         "D2ModeChangeStrc",
@@ -2294,7 +2294,7 @@
       ]
     },
     {
-      "name": "UMOD_AddBaseDamageBonus",
+      "name": "UmodAddBaseDamageBonus",
       "address": "005a2d80",
       "lines": [
         {
@@ -2304,7 +2304,7 @@
       ],
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
-        "UMOD_AddBaseDamageBonus",
+        "UmodAddBaseDamageBonus",
         "StatsGetCurrentStat",
         "GetStatsByFlags",
         "D2AddStatToStatsListEx"
@@ -2337,7 +2337,7 @@
       ]
     },
     {
-      "name": "MONSTER_ScaleMissileDamageByOwner",
+      "name": "ScaleMissileDamageByOwner",
       "address": "005a2e00",
       "lines": [
         {
@@ -2347,7 +2347,7 @@
       ],
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
-        "MONSTER_ScaleMissileDamageByOwner",
+        "ScaleMissileDamageByOwner",
         "StatsGetCurrentStat",
         "GetOwnerUnit",
         "SetUnitStat"
@@ -2379,7 +2379,7 @@
       ]
     },
     {
-      "name": "MONSTER_BugLightningDeathBolts",
+      "name": "BugLightningDeathBolts",
       "address": "005a2ee0",
       "lines": [
         {
@@ -2389,7 +2389,7 @@
       ],
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
-        "MONSTER_BugLightningDeathBolts",
+        "BugLightningDeathBolts",
         "memset",
         "GetXPos",
         "GetYPos",
@@ -2425,7 +2425,7 @@
       ]
     },
     {
-      "name": "UMOD_SetRandomElementalDamage",
+      "name": "UmodSetRandomElementalDamage",
       "address": "005a3040",
       "lines": [
         {
@@ -2435,8 +2435,8 @@
       ],
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
-        "UMOD_SetRandomElementalDamage",
-        "MONSTER_SetElementalDamageFromLevel"
+        "UmodSetRandomElementalDamage",
+        "sSetElementalDamageFromLevel"
       ],
       "usedTypes": [
         "D2SeedStrc",
@@ -2466,7 +2466,7 @@
       ]
     },
     {
-      "name": "UMOD_SetRandomElementalForMissile",
+      "name": "UmodSetRandomElementalForMissile",
       "address": "005a30b0",
       "lines": [
         {
@@ -2476,8 +2476,8 @@
       ],
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
-        "UMOD_SetRandomElementalForMissile",
-        "UMOD_SetRandomElementalDamage"
+        "UmodSetRandomElementalForMissile",
+        "UmodSetRandomElementalDamage"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -2506,7 +2506,7 @@
       ]
     },
     {
-      "name": "MONSTER_StealPotionFromBelt",
+      "name": "StealPotionFromBelt",
       "address": "005a30e0",
       "lines": [
         {
@@ -2516,7 +2516,7 @@
       ],
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
-        "MONSTER_StealPotionFromBelt",
+        "StealPotionFromBelt",
         "GetTargetEx",
         "GetItemInBeltSlot",
         "INVENTORYGetHandItem",
@@ -2565,7 +2565,7 @@
       ]
     },
     {
-      "name": "MONSTER_DispatchSpecialDeath",
+      "name": "DispatchSpecialDeath",
       "address": "005a3250",
       "lines": [
         {
@@ -2575,15 +2575,15 @@
       ],
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
-        "MONSTER_DispatchSpecialDeath",
-        "QUESTFX_BloodRavenDeath",
-        "QUESTFX_RadamentDeath",
-        "AI_Mephisto_SpawnDeathMissile",
-        "QUESTFX_IzualDeath",
-        "QUESTFX_ShenkDeath",
-        "MONSTERAI_Noop",
-        "AI_UberTristram_CheckDeathAndDropLoot",
-        "QUESTFX_AndarielDeath"
+        "DispatchSpecialDeath",
+        "QuestFxBloodRavenDeath",
+        "QuestFxRadamentDeath",
+        "MephistoSpawnDeathMissile",
+        "QuestFxIzualDeath",
+        "QuestFxShenkDeath",
+        "QuestFxAncientsDeath",
+        "UberTristramCheckDeathAndDropLoot",
+        "QuestFxAndarielDeath"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -2613,7 +2613,7 @@
       ]
     },
     {
-      "name": "MONSTER_QueenPoisonCloudDeath",
+      "name": "QueenPoisonCloudDeath",
       "address": "005a3490",
       "lines": [
         {
@@ -2623,7 +2623,7 @@
       ],
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
-        "MONSTER_QueenPoisonCloudDeath",
+        "QueenPoisonCloudDeath",
         "memset",
         "GetXPos",
         "GetYPos",
@@ -2659,7 +2659,7 @@
       ]
     },
     {
-      "name": "MONSTER_MissileSplitOnHit",
+      "name": "MissileSplitOnHit",
       "address": "005a3610",
       "lines": [
         {
@@ -2669,7 +2669,7 @@
       ],
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
-        "MONSTER_MissileSplitOnHit",
+        "MissileSplitOnHit",
         "GetOwnerUnit",
         "CheckMonsterType",
         "GetTargetEx",
@@ -2715,7 +2715,7 @@
       ]
     },
     {
-      "name": "MONSTER_LightningEnchantedModeChange",
+      "name": "LightningEnchantedModeChange",
       "address": "005a37d0",
       "lines": [
         {
@@ -2725,7 +2725,7 @@
       ],
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
-        "MONSTER_LightningEnchantedModeChange",
+        "LightningEnchantedModeChange",
         "SetEvent"
       ],
       "usedTypes": [
@@ -2754,7 +2754,7 @@
       ]
     },
     {
-      "name": "MONSTER_ScheduleDeathEvent",
+      "name": "ScheduleDeathEvent",
       "address": "005a3800",
       "lines": [
         {
@@ -2764,7 +2764,7 @@
       ],
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
-        "MONSTER_ScheduleDeathEvent",
+        "ScheduleDeathEvent",
         "SetEvent"
       ],
       "usedTypes": [
@@ -2793,7 +2793,7 @@
       ]
     },
     {
-      "name": "MONSTER_OnDeathTryScheduleRevive",
+      "name": "OnDeathTryScheduleRevive",
       "address": "005a3840",
       "lines": [
         {
@@ -2803,7 +2803,7 @@
       ],
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
-        "MONSTER_OnDeathTryScheduleRevive",
+        "OnDeathTryScheduleRevive",
         "StatsGetAlignment",
         "EVENT_RemoveUnitTimersByType",
         "SetEvent"
@@ -2837,7 +2837,7 @@
       ]
     },
     {
-      "name": "MONSTER_SelfResurrect",
+      "name": "SelfResurrect",
       "address": "005a3910",
       "lines": [
         {
@@ -2847,7 +2847,7 @@
       ],
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
-        "MONSTER_SelfResurrect",
+        "SelfResurrect",
         "EVENT_RemoveUnitTimersByType",
         "CheckForModeZeroDeath",
         "StatesHasUdeadFlagState",
@@ -2859,7 +2859,7 @@
         "SetEvent",
         "GetAiArgument",
         "D2CheckIfCorpseIsConsumable",
-        "SERVER_UNIT_CastSkill",
+        "UnitCastSkill",
         "SetAiArgument"
       ],
       "usedTypes": [
@@ -2892,7 +2892,7 @@
       ]
     },
     {
-      "name": "MONSTER_ShatterOnDeath",
+      "name": "ShatterOnDeath",
       "address": "005a3a80",
       "lines": [
         {
@@ -2902,7 +2902,7 @@
       ],
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
-        "MONSTER_ShatterOnDeath",
+        "ShatterOnDeath",
         "SetState"
       ],
       "usedTypes": [
@@ -2932,7 +2932,7 @@
       ]
     },
     {
-      "name": "MONSTER_HandleMinionDeath",
+      "name": "HandleMinionDeath",
       "address": "005a3aa0",
       "lines": [
         {
@@ -2942,14 +2942,14 @@
       ],
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
-        "MONSTER_HandleMinionDeath",
+        "HandleMinionDeath",
         "CheckForModeZeroDeath",
         "StatsGetState",
         "SetEvent",
         "GetOwnerUnit",
         "RemovePetByGuidAndNotify",
-        "MONMODE_InitModeChange",
-        "MONSTERAI_ExecuteLifecycleTransition"
+        "MonmodeInitModeChange",
+        "ExecuteLifecycleTransition"
       ],
       "usedTypes": [
         "D2ModeChangeStrc",
@@ -2979,7 +2979,7 @@
       ]
     },
     {
-      "name": "UMOD_SetLevelAndAttackRating",
+      "name": "UmodSetLevelAndAttackRating",
       "address": "005a3b50",
       "lines": [
         {
@@ -2989,7 +2989,7 @@
       ],
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
-        "UMOD_SetLevelAndAttackRating",
+        "UmodSetLevelAndAttackRating",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
         "LevelsGetMonLvlForDifficulty",
@@ -3030,7 +3030,7 @@
       ]
     },
     {
-      "name": "MONSTER_AoEPhysicalDamage",
+      "name": "AoEPhysicalDamage",
       "address": "005a3d20",
       "lines": [
         {
@@ -3040,7 +3040,7 @@
       ],
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
-        "MONSTER_AoEPhysicalDamage",
+        "AoEPhysicalDamage",
         "StatsGetCurrentStat",
         "memset",
         "GetXPos",
@@ -3078,7 +3078,7 @@
       ]
     },
     {
-      "name": "MONSTER_HandleModeTransition",
+      "name": "HandleModeTransition",
       "address": "005a3e70",
       "lines": [
         {
@@ -3088,9 +3088,9 @@
       ],
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
-        "MONSTER_HandleModeTransition",
-        "MONMODE_InitModeChange",
-        "MONSTERAI_ExecuteLifecycleTransition",
+        "HandleModeTransition",
+        "MonmodeInitModeChange",
+        "ExecuteLifecycleTransition",
         "SetEvent"
       ],
       "usedTypes": [
@@ -3122,7 +3122,7 @@
       ]
     },
     {
-      "name": "MONSTER_SuicideExplosion",
+      "name": "SuicideExplosion",
       "address": "005a3ef0",
       "lines": [
         {
@@ -3132,7 +3132,7 @@
       ],
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
-        "MONSTER_SuicideExplosion",
+        "SuicideExplosion",
         "memset",
         "StatsGetCurrentStat",
         "CalcLevelScaledStats",
@@ -3175,7 +3175,7 @@
       ]
     },
     {
-      "name": "MONSTER_SpawnWormOnDeath",
+      "name": "SpawnWormOnDeath",
       "address": "005a4200",
       "lines": [
         {
@@ -3185,7 +3185,7 @@
       ],
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
-        "MONSTER_SpawnWormOnDeath",
+        "SpawnWormOnDeath",
         "SpawnMonsterBase",
         "SetState"
       ],
@@ -3216,7 +3216,7 @@
       ]
     },
     {
-      "name": "MONUMOD_TickAlwaysRunAi",
+      "name": "MonumodUpdateAlwaysRunAi",
       "address": "005a4230",
       "lines": [
         {
@@ -3226,9 +3226,9 @@
       ],
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
-        "MONUMOD_TickAlwaysRunAi",
+        "MonumodUpdateAlwaysRunAi",
         "CheckForModeZeroDeath",
-        "MONSTERAI_RescheduleThink",
+        "RescheduleThink",
         "SetEvent"
       ],
       "usedTypes": [
@@ -3258,7 +3258,7 @@
       ]
     },
     {
-      "name": "MONSTER_DispatchUniqueModifiers",
+      "name": "sDispatchUniqueModifiers",
       "address": "005a4270",
       "lines": [
         {
@@ -3268,7 +3268,7 @@
       ],
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
-        "MONSTER_DispatchUniqueModifiers"
+        "sDispatchUniqueModifiers"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -3298,7 +3298,7 @@
       ]
     },
     {
-      "name": "MONSTER_DispatchUModModeStart",
+      "name": "DispatchUModModeStart",
       "address": "005a4350",
       "lines": [
         {
@@ -3308,8 +3308,8 @@
       ],
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
-        "MONSTER_DispatchUModModeStart",
-        "MONSTER_DispatchUniqueModifiers"
+        "DispatchUModModeStart",
+        "sDispatchUniqueModifiers"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -3328,7 +3328,7 @@
       ]
     },
     {
-      "name": "MONSTER_DispatchUModModeChange",
+      "name": "DispatchUModModeChange",
       "address": "005a4360",
       "lines": [
         {
@@ -3338,8 +3338,8 @@
       ],
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
-        "MONSTER_DispatchUModModeChange",
-        "MONSTER_DispatchUniqueModifiers"
+        "DispatchUModModeChange",
+        "sDispatchUniqueModifiers"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -3358,7 +3358,7 @@
       ]
     },
     {
-      "name": "MONSTER_DispatchUModEvent",
+      "name": "DispatchUModEvent",
       "address": "005a4370",
       "lines": [
         {
@@ -3368,8 +3368,8 @@
       ],
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
-        "MONSTER_DispatchUModEvent",
-        "MONSTER_DispatchUniqueModifiers"
+        "DispatchUModEvent",
+        "sDispatchUniqueModifiers"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -3397,7 +3397,7 @@
       ]
     },
     {
-      "name": "MONSTER_DispatchUModOnAttack",
+      "name": "DispatchUModOnAttack",
       "address": "005a4390",
       "lines": [
         {
@@ -3407,8 +3407,8 @@
       ],
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
-        "MONSTER_DispatchUModOnAttack",
-        "MONSTER_DispatchUniqueModifiers"
+        "DispatchUModOnAttack",
+        "sDispatchUniqueModifiers"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -3427,7 +3427,7 @@
       ]
     },
     {
-      "name": "MONSTER_DispatchUModDamaged",
+      "name": "DispatchUModDamaged",
       "address": "005a43a0",
       "lines": [
         {
@@ -3437,8 +3437,8 @@
       ],
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
-        "MONSTER_DispatchUModDamaged",
-        "MONSTER_DispatchUniqueModifiers"
+        "DispatchUModDamaged",
+        "sDispatchUniqueModifiers"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -3457,7 +3457,7 @@
       ]
     },
     {
-      "name": "MONSTER_DispatchUModMissile",
+      "name": "DispatchUModMissile",
       "address": "005a43b0",
       "lines": [
         {
@@ -3467,8 +3467,8 @@
       ],
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
-        "MONSTER_DispatchUModMissile",
-        "MONSTER_DispatchUniqueModifiers"
+        "DispatchUModMissile",
+        "sDispatchUniqueModifiers"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -3502,9 +3502,9 @@
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
         "SpawnUniquePack",
-        "SERVER_SpawnMonsterInternal",
-        "MONSTER_RollAndAssignUMods",
-        "UMOD_ApplyEnchantmentsToMonster"
+        "sSpawnMonsterInternal",
+        "RollAndAssignUMods",
+        "sUmodApplyEnchantmentsToMonster"
       ],
       "usedTypes": [
         "D2RoomCoordListStrc",
@@ -3551,7 +3551,7 @@
       ]
     },
     {
-      "name": "SERVER_SpawnMonster",
+      "name": "SpawnMonster",
       "address": "005a4440",
       "lines": [
         {
@@ -3561,12 +3561,12 @@
       ],
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
-        "SERVER_SpawnMonster",
-        "SERVER_SpawnMonsterInternal",
-        "UMOD_ApplyEnchantmentsToMonster",
+        "SpawnMonster",
+        "sSpawnMonsterInternal",
+        "sUmodApplyEnchantmentsToMonster",
         "AuraEnchanted",
         "SetState",
-        "QUEST_AttachToUnitByQuestId"
+        "AttachToUnitByQuestId"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -3626,7 +3626,7 @@
       ]
     },
     {
-      "name": "MONSTER_SpawnWithUniqueModifiers",
+      "name": "SpawnWithUniqueModifiers",
       "address": "005a46e0",
       "lines": [
         {
@@ -3636,9 +3636,9 @@
       ],
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
-        "MONSTER_SpawnWithUniqueModifiers",
+        "SpawnWithUniqueModifiers",
         "SpawnMonsterAtRoomPosGuid",
-        "SPAWN_FindRandomPositionForMonster"
+        "FindRandomPositionForMonster"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -3692,7 +3692,7 @@
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
         "InitUmods",
-        "SetUniqueMonsterType"
+        "sSetUniqueMonsterType"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -3721,7 +3721,7 @@
       ]
     },
     {
-      "name": "MONSTER_AddUniqueModifier",
+      "name": "AddUniqueModifier",
       "address": "005a48c0",
       "lines": [
         {
@@ -3731,11 +3731,11 @@
       ],
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
-        "MONSTER_AddUniqueModifier",
-        "SetUniqueMonsterType",
+        "AddUniqueModifier",
+        "sSetUniqueMonsterType",
         "CountActiveUMods",
         "UnitGetRoom",
-        "UMOD_ApplyEnchantmentsToMonster"
+        "sUmodApplyEnchantmentsToMonster"
       ],
       "usedTypes": [
         "D2UnitDataMonsterStrc",
@@ -3761,7 +3761,7 @@
       ]
     },
     {
-      "name": "MONSTER_PromoteToUnique",
+      "name": "PromoteToUnique",
       "address": "005a4940",
       "lines": [
         {
@@ -3771,11 +3771,11 @@
       ],
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
-        "MONSTER_PromoteToUnique",
-        "SetUniqueMonsterType",
-        "MONSTER_RollAndAssignUMods",
+        "PromoteToUnique",
+        "sSetUniqueMonsterType",
+        "RollAndAssignUMods",
         "UnitGetRoom",
-        "UMOD_ApplyEnchantmentsToMonster",
+        "sUmodApplyEnchantmentsToMonster",
         "SetUnsetSummonerFlags"
       ],
       "usedTypes": [
@@ -3796,7 +3796,7 @@
       ]
     },
     {
-      "name": "SPAWN_UniqueMonster",
+      "name": "SpawnUniqueMonster",
       "address": "005a49b0",
       "lines": [
         {
@@ -3806,25 +3806,25 @@
       ],
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
-        "SPAWN_UniqueMonster",
+        "SpawnUniqueMonster",
         "__security_check_cookie",
         "SuperUniquesGetLine",
-        "SERVER_SpawnMonsterInternal",
+        "sSpawnMonsterInternal",
         "GetMonUModList",
-        "MONSTER_SetMonsterDataField0x26",
+        "SetMonsterDataField0x26",
         "memset",
         "CountActiveUMods",
-        "MONUMOD_RollRandomModifier",
-        "UMOD_ApplyEnchantmentsToMonster",
+        "sMonumodRollRandomModifier",
+        "sUmodApplyEnchantmentsToMonster",
         "AuraEnchanted",
         "SetState",
-        "QUEST_AttachToUnitByQuestId",
-        "AttachCorrectAiFunctionToMonster",
+        "AttachToUnitByQuestId",
+        "AttachCorrectAiFuncToMonster",
         "InitUmods",
         "UnitGetModuloFromSeed",
         "SpawnMonsterAtUnit",
-        "SpawnMinions_BySlot",
-        "QUEST_OnUniqueMonsterSpawned",
+        "SpawnMinionsBySlot",
+        "OnUniqueMonsterSpawned",
         "AssignMinionOwner",
         "UnitGetRoom",
         "GetMonsterBaseId"
@@ -3866,7 +3866,7 @@
       ]
     },
     {
-      "name": "MONSTER_IsMonsterUnit",
+      "name": "IsMonsterUnit",
       "address": "005a4ee0",
       "lines": [
         {
@@ -3876,7 +3876,7 @@
       ],
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
-        "MONSTER_IsMonsterUnit"
+        "IsMonsterUnit"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -3891,7 +3891,7 @@
       ]
     },
     {
-      "name": "SERVER_AwardKillExperience",
+      "name": "AwardKillExperience",
       "address": "005a4ef0",
       "lines": [
         {
@@ -3901,7 +3901,7 @@
       ],
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
-        "SERVER_AwardKillExperience",
+        "AwardKillExperience",
         "SERVER_KillExperience"
       ],
       "usedTypes": [
@@ -3925,7 +3925,7 @@
       ]
     },
     {
-      "name": "MONSTER_CalculateCorpseBombDamage",
+      "name": "CalcCorpseBombDamage",
       "address": "005a4f20",
       "lines": [
         {
@@ -3935,7 +3935,7 @@
       ],
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
-        "MONSTER_CalculateCorpseBombDamage"
+        "CalcCorpseBombDamage"
       ],
       "usedTypes": [
         "SGAMEDATA",
@@ -3954,7 +3954,7 @@
       ]
     },
     {
-      "name": "MONSTER_RecalculateCombatStats",
+      "name": "RecalculateCombatStats",
       "address": "005a4f50",
       "lines": [
         {
@@ -3964,14 +3964,14 @@
       ],
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
-        "MONSTER_RecalculateCombatStats",
+        "RecalculateCombatStats",
         "SKILLS_CalcPetSkillDamage",
         "GetStatsByFlags",
         "RemoveAllStats",
         "GetGamePointer",
         "StatsGetAlignment",
         "StatsGetCurrentStat",
-        "MONSTER_CalculateCorpseBombDamage",
+        "CalcCorpseBombDamage",
         "memset",
         "CalcLevelScaledStats",
         "D2AddStatToStatsListEx",
@@ -4004,7 +4004,7 @@
       ]
     },
     {
-      "name": "MONSTER_CalculateHitCheck",
+      "name": "CalcHitCheck",
       "address": "005a5470",
       "lines": [
         {
@@ -4014,7 +4014,7 @@
       ],
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
-        "MONSTER_CalculateHitCheck",
+        "CalcHitCheck",
         "DAMAGE_CalculateHitCheck"
       ],
       "usedTypes": [
@@ -4048,7 +4048,7 @@
       ]
     },
     {
-      "name": "MONSTER_AttackTarget",
+      "name": "AttackTarget",
       "address": "005a5490",
       "lines": [
         {
@@ -4058,7 +4058,7 @@
       ],
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
-        "MONSTER_AttackTarget",
+        "AttackTarget",
         "GetTargetEx",
         "memset",
         "DAMAGE_CalculateHitCheck",
@@ -4083,7 +4083,7 @@
       ]
     },
     {
-      "name": "MONSTER_SetSandLeaperHitResultFlag",
+      "name": "SetSandLeaperHitResultFlag",
       "address": "005a54f0",
       "lines": [
         {
@@ -4093,7 +4093,7 @@
       ],
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
-        "MONSTER_SetSandLeaperHitResultFlag",
+        "SetSandLeaperHitResultFlag",
         "StatsGetState"
       ],
       "usedTypes": [
@@ -4150,7 +4150,7 @@
       ]
     },
     {
-      "name": "MONSTER_GetHpPercent128",
+      "name": "GetHpPercent128",
       "address": "005a5650",
       "lines": [
         {
@@ -4160,7 +4160,7 @@
       ],
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
-        "MONSTER_GetHpPercent128",
+        "GetHpPercent128",
         "StatsGetCurrentStat",
         "GetMaxLifeFromUnit"
       ],

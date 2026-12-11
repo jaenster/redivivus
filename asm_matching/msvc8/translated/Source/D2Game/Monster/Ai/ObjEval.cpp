@@ -247,7 +247,7 @@ using ::D2Common::Units::GetXPosFromDynamicPathUnitInline;
 using ::D2Common::Units::GetYPosFromDynamicPathUnitInline;
 using ::D2Common::Units::GetAnimModeInline;
 
-static uint32_t MONSTERAI_CalculateTrapDamage(D2UnitStrc * pUnit, D2UnitStrc * pVictim, uint32_t nDamageMin, uint32_t nDamageMax, uint32_t nHitRoll) {
+static uint32_t sCalcTrapDamage(D2UnitStrc * pUnit, D2UnitStrc * pVictim, uint32_t nDamageMin, uint32_t nDamageMax, uint32_t nHitRoll) {
     if (nDamageMin > nDamageMax) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x14);
       exit(-1);
@@ -271,9 +271,9 @@ static uint32_t MONSTERAI_CalculateTrapDamage(D2UnitStrc * pUnit, D2UnitStrc * p
     return nResult;
 }
 
-// Computes and applies a retaliatory/trap-style damage hit from pUnit against pVictim. No-ops in town or when a wall/door blocks the line. Derives min/max damage from victim hitpoints (>>3 and >>5), rolls a to-hit/chance value from victim level/dexterity/AC and the unit RNG seed; on a hit rolls trap damage via MONSTERAI_CalculateTrapDamage and fills a D2DamageStrc whose element (fire/lightning/cold) is selected by nDmgType (1/2/3). Sets uninterruptable-aware result flags, applies defensive reduction and damage to the victim.
+// Computes and applies a retaliatory/trap-style damage hit from pUnit against pVictim. No-ops in town or when a wall/door blocks the line. Derives min/max damage from victim hitpoints (>>3 and >>5), rolls a to-hit/chance value from victim level/dexterity/AC and the unit RNG seed; on a hit rolls trap damage via sCalcTrapDamage and fills a D2DamageStrc whose element (fire/lightning/cold) is selected by nDmgType (1/2/3). Sets uninterruptable-aware result flags, applies defensive reduction and damage to the victim.
 // 1.14d mac: 001ee3f3
-void __fastcall MONSTERAI_CalculateCounterAttackDamage(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pVictim, int32_t nDmgType) {
+void __fastcall CalcCounterAttackDamage(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pVictim, int32_t nDmgType) {
     D2DamageStrc sDamage;
     D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pVictim);
     D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
@@ -315,7 +315,7 @@ void __fastcall MONSTERAI_CalculateCounterAttackDamage(::SGAMEDATA * pGame, D2Un
       return;
     }
 
-    nTrapDamageRoll = MONSTERAI_CalculateTrapDamage(pUnit, pVictim, nDmgMax, nDmgMin, nHitRoll);
+    nTrapDamageRoll = sCalcTrapDamage(pUnit, pVictim, nDmgMax, nDmgMin, nHitRoll);
     if (!nTrapDamageRoll) {
       return;
     }

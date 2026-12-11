@@ -206,7 +206,7 @@
       ],
       "namespace": "D2Common::Drlg::Drlg",
       "calledFunctions": [
-        "QUEST_OnNpcDeactivate",
+        "OnNpcDeactivate",
         "RollSeed",
         "CoordsRoomToWorld",
         "AllocRoom"

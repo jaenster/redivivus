@@ -42,7 +42,7 @@ namespace D2Game::Monster::MonsterAI {
 // Queues 0x9E stat-update packets for a player's hireable mercenary covering: level, strength, dexterity, maxhp, hitpoints, armorclass, experience, nextexp, min/max damage (primary+secondary combined), and all four resistances. No-ops if the player has no hireable pet.
 void __fastcall SendMercPackets(::SGAMEDATA * pGame, struct D2UnitStrc * pPlayer, int32_t nUnused);
 // Recomputes a hireling/mercenary's stats for a target level. Resolves the player's merc pet (PETTYPE_hireable) if pMerc is null; if nLevel==0 uses merc level+1. Sets UNITSTAT_level, looks up the hireling.txt row for the merc type/level, and derives nextexp/experience, str/dex (min 10), maxhp/hitpoints (min 0x2800), armorclass, secondary min/max damage, tohit, the four resistances, and hpregen by interpolating the txt base + per-level columns over (level - row.level). Finally grants up to 6 innate skills (clamped 1..0x20) gated by reqlevel/skill mode. Asserts pGame/pPlayer non-null and pPlayer is UNIT_PLAYER (halts otherwise).
-void __fastcall MERC_ApplyLevelStats(::SGAMEDATA * pGame, struct D2UnitStrc * pPlayer, struct D2UnitStrc * pMerc, int32_t nLevel);
+void __fastcall MercApplyLevelStats(::SGAMEDATA * pGame, struct D2UnitStrc * pPlayer, struct D2UnitStrc * pMerc, int32_t nLevel);
 // @sourcefile .\MONSTER\MonsterAI.cpp
 struct D2MonsterAiStrc * __fastcall AllocMonsterAI(::SGAMEDATA * pGame);
 // @sourcefile .\MONSTER\MonsterAI.cpp
@@ -52,25 +52,25 @@ BOOL __fastcall HasAiSub(struct D2MonsterAiStrc * pMonsterAi);
 BOOL __fastcall HasUnitInSubAi(struct D2MonsterAiStrc * pMonsterAiArg, struct D2UnitStrc * pUnit);
 // @sourcefile .\MONSTER\MonsterAI.cpp
 void __fastcall FreeSpecificAiForUnit(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2MonsterAiStrc * pAi);
-void __fastcall NpcState_MoveState0To1(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pTargetUnit, struct D2MonsterAiStrc * pMonsterAi);
-void __fastcall NpcState_MoveState1To2(struct D2UnitStrc * pNpc, struct D2UnitStrc * pUnit);
+void __fastcall NpcStateMoveState0To1(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pTargetUnit, struct D2MonsterAiStrc * pMonsterAi);
+void __fastcall NpcStateMoveState1To2(struct D2UnitStrc * pNpc, struct D2UnitStrc * pUnit);
 uint32_t __fastcall NpcStateIs2(struct D2UnitStrc * pNpc, struct D2UnitStrc * pPlayer);
-// Removes a specific unit (pUnit) from a monster's AI sub-list (pMonsterAi->pAiSub), frees the D2MonsterAiSubStrc from the game memory pool, and clears any interact-info on pUnit if it was targeting a monster. If the sub-list becomes empty after removal, also strips the player's proxy inventory via SUNITPROXY_RemovePlayerProxyInventory. Fires QUEST_OnNpcDeactivate on entry. Handles both active (nState > 0) and pending (nState == 0) sub-AI records.
+// Removes a specific unit (pUnit) from a monster's AI sub-list (pMonsterAi->pAiSub), frees the D2MonsterAiSubStrc from the game memory pool, and clears any interact-info on pUnit if it was targeting a monster. If the sub-list becomes empty after removal, also strips the player's proxy inventory via SUNITPROXY_RemovePlayerProxyInventory. Fires OnNpcDeactivate on entry. Handles both active (nState > 0) and pending (nState == 0) sub-AI records.
 // @sourcefile .\MONSTER\MonsterAI.cpp
 void __fastcall FreeAndResetAiSub(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pMonster, struct D2MonsterAiStrc * pMonsterAi);
-void __fastcall NPC_BeginInteractionFromUnit(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pMonster, struct D2MonsterAiStrc * pMonsterAi, uint8_t nQuestActionType);
+void __fastcall NPCBeginInteractionFromUnit(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pMonster, struct D2MonsterAiStrc * pMonsterAi, uint8_t nQuestActionType);
 // nParam arrives in EDX, survives the UnitHasSwitchAiSet call (that callee clobbers only EAX/ECX) and is stored to nAiRelated2.
-BOOL __fastcall AI_SetSwitchAiTargetParams(struct D2UnitStrc * pUnit, int32_t nSwitchAiMode, uint32_t nTargetGUID);
-int32_t __fastcall AI_GetSwitchAiParam1(struct D2UnitStrc * pUnit);
-uint32_t __fastcall AI_GetSwitchAiParam2(struct D2UnitStrc * pUnit);
-void __fastcall AI_ClearSwitchAiTargetParams(struct D2UnitStrc * pUnit);
+BOOL __fastcall AiSetSwitchAiTargetParams(struct D2UnitStrc * pUnit, int32_t nSwitchAiMode, uint32_t nTargetGUID);
+int32_t __fastcall AiGetSwitchAiParam1(struct D2UnitStrc * pUnit);
+uint32_t __fastcall AiGetSwitchAiParam2(struct D2UnitStrc * pUnit);
+void __fastcall AiClearSwitchAiTargetParams(struct D2UnitStrc * pUnit);
 uint32_t __fastcall NpcStateIsntZero(struct D2UnitStrc * pUnit, struct D2UnitStrc * pPlayer);
 // Tears down a monster's D2MonsterAiSubStrc list. For each sub-AI node: sends 0x62 MakeUnitTargetable packet to the interacting client, optionally clears that client's interact-info (if bClientSide and the client was interacting with this monster), calls an optional fpFunction cleanup callback, then frees the node. Sets pMonsterAi->pAiSub to NULL when done.
 // @sourcefile .\MONSTER\MonsterAI.cpp
 void __fastcall ClearAISub(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, fpAiClear fpFunction, bool bClientSide);
 // Hires a new mercenary unit for a player, replacing any existing one. Removes the current hired merc (fires 0x9B revive-cost packet, unassigns ownership, frees the unit), then rolls new merc stats via RollMercStats, assigns ownership and pet slot, applies level stats, and zeros name-record fields in the new merc's monster data. bSkipUnitNodeCreate skips adding the unit to the room node list (used during game-join restore).
 // @sourcefile .\MONSTER\MonsterAI.cpp
-void __fastcall MERC_HireAndReplaceMerc(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pMinion, uint16_t nMercLevelOverride, struct D2MercForHire * pHireInfo, BOOL bSkipUnitNodeCreate);
+void __fastcall MercHireAndReplaceMerc(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pMinion, uint16_t nMercLevelOverride, struct D2MercForHire * pHireInfo, BOOL bSkipUnitNodeCreate);
 #endif // D2_MODULE_D2Game
 // 2 internal functions (defined in .cpp)
 

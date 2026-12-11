@@ -56,7 +56,7 @@ struct D2MonsterPathParamStrc {
     /* 0x04 */ struct D2UnitStrc * pLastTarget; // DynamicPath target unit cached by GetPathCount
     /* 0x08 */ int32_t nLastTargetX;
     /* 0x0C */ int32_t nLastTargetY;
-    /* 0x10 */ int32_t nVelocity; // applied as UNITSTAT_velocitypercent by MONSTER_SetVelocityPercent
+    /* 0x10 */ int32_t nVelocity; // applied as UNITSTAT_velocitypercent by sSetVelocityPercent
     /* 0x14 */ int32_t nDistanceToTarget;
     /* 0x18 */ int32_t nPathTypeOverride; // one-shot override consumed and cleared by AddGamePathCount
     /* 0x1C */ int32_t nVelocityOverride; // one-shot; ApplyCombatAndMonStats halts unless -126..126
@@ -73,104 +73,104 @@ namespace D2Game { namespace Monsters {
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
 struct D2MonLvlTxt * __fastcall GetMonLvlTxt(int32_t nMonLvlId);
-int Unreferenced_005a0030();
-struct D2MonUModTxt * __fastcall Unreferenced_005a0040(int nIndex);
-int Unreferenced_005a0060();
-uint32_t __fastcall MONSTER_CheckMonTypeHasFlag(struct D2UnitStrc * pUnit, int32_t nMonTypeFlag);
+int GetMonLvlTxtCount();
+struct D2MonUModTxt * __fastcall GetMonUModTxtLine(int nIndex);
+int GetMonUModTxtCount();
+uint32_t __fastcall CheckMonTypeHasFlag(struct D2UnitStrc * pUnit, int32_t nMonTypeFlag);
 int32_t __fastcall GetUmodConstant(int32_t nUmodId);
 uint8_t * __fastcall GetMonUModList(struct D2UnitStrc * pUnit);
 // 2022.01.09 - dzik
 uint16_t __fastcall GetNameSeed(struct D2UnitStrc * pUnit);
 // 2022.01.09 - dzik
 uint32_t __fastcall CheckMonsterType(struct D2UnitStrc * pUnit, uint16_t eMonsterType);
-void __fastcall MONSTER_SetMonsterDataFlags(struct D2UnitStrc * pUnit, uint16_t nFlagMask, int32_t nFlagValue);
+void __fastcall SetMonsterDataFlags(struct D2UnitStrc * pUnit, uint16_t nFlagMask, int32_t nFlagValue);
 // 2022.01.09 - dzik
 int16_t __fastcall GetBossNo(struct D2UnitStrc * pUnit);
-void __fastcall MONSTER_SetMonsterDataField0x26(struct D2UnitStrc * pUnit, int16_t nBossNo);
+void __fastcall SetMonsterDataField0x26(struct D2UnitStrc * pUnit, int16_t nBossNo);
 int32_t __fastcall CountActiveUMods(uint8_t * pUModList);
 // 2022.01.09 - dzik
 uint32_t __fastcall CheckMonUModList(struct D2UnitStrc * pUnit);
-int32_t __fastcall MONSTER_GetBossNo(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
-// Rolls and assigns unique-modifier (UMod) enchantments to a newly spawned monster. If bResult is set, first rolls against the champion threshold (MonUMod.txt constants row 0) to potentially make the monster a champion instead; if champion, calls MONSTER_SelectChampionMod and returns. Otherwise rolls 1+difficulty extra UMod slots, calls MONUMOD_RollRandomModifier up to that count (avoiding already-assigned mods via a local dedup table), and appends each selected UMod ID to pUnitDataMonster->MonUModList. Guards against stack overflow via security cookie.
-static void __stdcall MONSTER_RollAndAssignUMods(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, BOOL bResult);
-void __fastcall UMOD_DispatchInitFunction(struct D2UnitStrc * pUnit, int32_t nUModId, BOOL bApply);
+int32_t __fastcall GetBossNo2(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
+// Rolls and assigns unique-modifier (UMod) enchantments to a newly spawned monster. If bResult is set, first rolls against the champion threshold (MonUMod.txt constants row 0) to potentially make the monster a champion instead; if champion, calls sSelectChampionMod and returns. Otherwise rolls 1+difficulty extra UMod slots, calls sMonumodRollRandomModifier up to that count (avoiding already-assigned mods via a local dedup table), and appends each selected UMod ID to pUnitDataMonster->MonUModList. Guards against stack overflow via security cookie.
+static void __stdcall RollAndAssignUMods(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, BOOL bResult);
+void __fastcall UmodDispatchInitFunc(struct D2UnitStrc * pUnit, int32_t nUModId, BOOL bApply);
 // Applies the Amplify Damage curse (skill 0x42) from pUnit onto pAttacker. Validates attack eligibility and skill table bounds, then builds a D2StateExArgStrc with duration and stat values derived from skills.txt aura columns, calls SetStateWithExpiryTime to attach the state, and iterates remaining aura stats to add them to the resulting stat list.
-void __fastcall MONSTER_ApplyAmplifyDamageCurse(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget, int32_t nSkillLevel);
-void __fastcall MONSTER_CastAmplifyDamageOnHit(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t dwUnused1, int32_t bShouldTrigger);
-void __fastcall MONSTER_OnDeathScheduleDelayed(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t dwUnused1, int32_t bShouldTrigger);
+void __fastcall ApplyAmplifyDamageCurse(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget, int32_t nSkillLevel);
+void __fastcall CastAmplifyDamageOnHit(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t dwUnused1, int32_t bShouldTrigger);
+void __fastcall OnDeathScheduleDelayed(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t dwUnused1, int32_t bShouldTrigger);
 // Server-side handler for a monster corpse explosion (Necromancer Corpse Explosion skill or similar). Spawns a MISSILE_Monstercorpseexplode at the corpse's position, scales damage from MonStats using difficulty-dependent CEDamagePercent (Normal -25%, Nightmare -33%, Hell -87.5% reduction), then applies AoE physical damage around the origin via DAMAGE_ApplyAreaOfEffectDamage.
-void __fastcall MONSTER_CorpseExplode(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t nUnused1, int32_t nUnused2);
-void __fastcall MONSTER_CorpseExplodeFixed(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t dwParam1, int32_t dwParam2);
+void __fastcall CorpseExplode(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t nUnused1, int32_t nUnused2);
+void __fastcall CorpseExplodeFixed(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t dwParam1, int32_t dwParam2);
 // Fires a Death Nova missile ring from a Shadow Warrior/Master minion when bShouldTrigger != 0. Selects the missile skill based on the owner's ShadowWarrior skill level (clamped to SKILL_Kick..SKILL_PoisonJavelin), then overrides to SKILL_Kick if the unit's life percentage exceeds 10%. Calls SKILLS_CreateMissileRing with missile id 0x5A at the calculated velocity.
-void __fastcall MONSTER_ShadowDeathNova(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t dwUnused1, int32_t bShouldTrigger);
-// Server-side: emits the radial lightning-bolt nova fired by a lightning-enchanted unique monster when it is hit (row 17 column 2, run by timer event 7 that MONSTER_LightningEnchantedModeChange schedules on GetHit; also called directly by MONSTER_CastLightningUniqueBoltsIfNotGetHit). When bShouldTrigger is set and at least 10 game frames have passed since the last burst (stored in the monster's data field), sets the monster's lightning-enchant flag bit, records the current game frame, computes skill level = unit level/2 (min 1), then builds a D2SkillArgStrc at the unit's position and spawns MISSILE_Lightunique charged bolts using SKILL_InitChargedBoltPath. Offsets are taken from the gnElementalDamageScale_LightningUnique / gnEnchantmentApplyScale_Lightning tables (4 directions x 2 bolts each). If <10 frames elapsed it instead clears the enchant flag bit and returns. No return value.
-void __fastcall MONSTER_CastLightningUniqueBolts(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t dwUnused1, int32_t bShouldTrigger);
-void __fastcall MONSTER_CastLightningUniqueBoltsIfNotGetHit(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t dwUnused1, int32_t bShouldTrigger);
-void __fastcall MONSTER_DeathMissileRing(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t dwUnused1, int32_t bShouldTrigger);
-void __fastcall MONSTER_DeathPoisonCloud(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t dwParam1, int32_t dwParam2);
-void __fastcall MONSTER_KillWithMinions(struct D2UnitStrc * pUnit, ::SGAMEDATA * pGame, void * dwParam);
-// Passes MONSTER_KillWithMinions by address.
-void __fastcall MONSTER_OnDeathKillOwnerAndMinions(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t dwUnused1, int32_t dwUnused2);
-void __fastcall UMOD_AddBaseDamageBonus(::SGAMEDATA * dwUnused1, struct D2UnitStrc * pUnit, uint32_t dwUnused2, int32_t dwUnused3);
-void __fastcall MONSTER_ScaleMissileDamageByOwner(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t dwUnused1, int32_t dwUnused2);
+void __fastcall ShadowDeathNova(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t dwUnused1, int32_t bShouldTrigger);
+// Server-side: emits the radial lightning-bolt nova fired by a lightning-enchanted unique monster when it is hit (row 17 column 2, run by timer event 7 that LightningEnchantedModeChange schedules on GetHit; also called directly by CastLightningUniqueBoltsIfNotGetHit). When bShouldTrigger is set and at least 10 game frames have passed since the last burst (stored in the monster's data field), sets the monster's lightning-enchant flag bit, records the current game frame, computes skill level = unit level/2 (min 1), then builds a D2SkillArgStrc at the unit's position and spawns MISSILE_Lightunique charged bolts using SKILL_InitChargedBoltPath. Offsets are taken from the gnElementalDamageScale_LightningUnique / gnEnchantmentApplyScale_Lightning tables (4 directions x 2 bolts each). If <10 frames elapsed it instead clears the enchant flag bit and returns. No return value.
+void __fastcall CastLightningUniqueBolts(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t dwUnused1, int32_t bShouldTrigger);
+void __fastcall CastLightningUniqueBoltsIfNotGetHit(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t dwUnused1, int32_t bShouldTrigger);
+void __fastcall DeathMissileRing(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t dwUnused1, int32_t bShouldTrigger);
+void __fastcall DeathPoisonCloud(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t dwParam1, int32_t dwParam2);
+void __fastcall KillWithMinions(struct D2UnitStrc * pUnit, ::SGAMEDATA * pGame, void * dwParam);
+// Passes KillWithMinions by address.
+void __fastcall OnDeathKillOwnerAndMinions(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t dwUnused1, int32_t dwUnused2);
+void __fastcall UmodAddBaseDamageBonus(::SGAMEDATA * dwUnused1, struct D2UnitStrc * pUnit, uint32_t dwUnused2, int32_t dwUnused3);
+void __fastcall ScaleMissileDamageByOwner(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t dwUnused1, int32_t dwUnused2);
 // Spawns the Burning Dead Archer / Afflicted bug-lightning death-bolt salvo on unit death. Fires 4 directional pairs (8 total) of MISSILE_Buglightning using offsets from gaMissileOffsets_BugLightningX/Y, with SKILL_InitChargedBoltPath as the init callback. Level is taken from UNITSTAT_level; dwUnused1/dwUnused2 are ignored (death-event signature padding).
-void __fastcall MONSTER_BugLightningDeathBolts(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t dwUnused1, int32_t dwUnused2);
-void __fastcall UMOD_SetRandomElementalDamage(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t dwUnused1, int32_t bShouldTrigger);
-void __fastcall UMOD_SetRandomElementalForMissile(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t dwUnused1, int32_t bShouldTrigger);
+void __fastcall BugLightningDeathBolts(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t dwUnused1, int32_t dwUnused2);
+void __fastcall UmodSetRandomElementalDamage(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t dwUnused1, int32_t bShouldTrigger);
+void __fastcall UmodSetRandomElementalForMissile(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t dwUnused1, int32_t bShouldTrigger);
 // Server-side tick handler: when bShouldTrigger is set, rolls the unit's seed for a chance (>29/100) to find a player target, picks the first occupied belt slot, clones the item via serialized data, finds a drop spot near the owner, drops the clone, then consumes and removes the original belt item and re-sorts the belt column.
-void __fastcall MONSTER_StealPotionFromBelt(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t dwUnused1, int32_t bShouldTrigger);
+void __fastcall StealPotionFromBelt(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t dwUnused1, int32_t bShouldTrigger);
 // Routes a monster's death event to its boss-specific handler based on nClassId. Handles Bloodraven (ranged special), Radament (ring attack), Mephisto (death missile), Izual (melee skill), Andariel (ranged short), Overseer (ranged normal), Uber Mephisto/Baal/Diablo (loot drop check), and no-op uber variants. Only triggers the handler if the unit is actually in Death anim mode (except Overseer/Uber which check null too).
-void __fastcall MONSTER_DispatchSpecialDeath(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t dwUnused1, int32_t dwUnused2);
+void __fastcall DispatchSpecialDeath(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t dwUnused1, int32_t dwUnused2);
 // Death handler for the Andariel Queen Bee / Spider Queen: spawns MISSILE_Queenpoisoncloud in four cardinal directions (±X, ±Y) from the unit's position. Each direction fires 2 missiles via CreatingMissile with SKILL_InitChargedBoltPath as the path function and the unit's level as the toHit value. Called as a fastcall death callback with pGame and pUnit.
-void __fastcall MONSTER_QueenPoisonCloudDeath(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t dwUnused1, int32_t dwUnused2);
+void __fastcall QueenPoisonCloudDeath(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t dwUnused1, int32_t dwUnused2);
 // Server-side missile hit handler that splits an Aura-Enchanted monster's missile into two diverging copies on impact. Validates the missile has the split flag set (flags2 & 0x10) and the owner is not aura-enchanted (type 0x80). Computes perpendicular offset directions from owner to target, spawns two child missiles via CreatingAMissile, and temporarily sets/clears the owner's 0x80 monster-type bit to prevent recursion.
-void __fastcall MONSTER_MissileSplitOnHit(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t dwUnused1, uint32_t nTargetX);
-void __fastcall MONSTER_LightningEnchantedModeChange(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t dwUnused1, int32_t bShouldTrigger);
-void __fastcall MONSTER_ScheduleDeathEvent(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nEventId, int32_t bShouldTrigger);
-void __fastcall MONSTER_OnDeathTryScheduleRevive(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t dwUnused1, int32_t dwUnused2);
+void __fastcall MissileSplitOnHit(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t dwUnused1, uint32_t nTargetX);
+void __fastcall LightningEnchantedModeChange(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t dwUnused1, int32_t bShouldTrigger);
+void __fastcall ScheduleDeathEvent(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nEventId, int32_t bShouldTrigger);
+void __fastcall OnDeathTryScheduleRevive(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t dwUnused1, int32_t dwUnused2);
 // AI callback that resurrects a monster that has just died via SKILL_SelfResurrect. Validates that the monster is dead, lacks a passive-state lock, is not a quest-flagged boss, is not Champion-aligned, and that its current tile is unblocked; if all checks pass, casts self-resurrection, clears the NOXP/NOTC flags, increments AI argument 1, and schedules the next think event.
-void __fastcall MONSTER_SelfResurrect(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t dwUnused1, int32_t dwUnused2);
+void __fastcall SelfResurrect(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t dwUnused1, int32_t dwUnused2);
 // MonUMod handler, only reached through g_MonsterUModHandlerTable row 35. On death (or no unit) sets STATE_shatter.
-void __fastcall MONSTER_ShatterOnDeath(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t nUModId, int32_t nUnused);
-void __fastcall MONSTER_HandleMinionDeath(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t dwUnused1, int32_t dwUnused2);
+void __fastcall ShatterOnDeath(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t nUModId, int32_t nUnused);
+void __fastcall HandleMinionDeath(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t dwUnused1, int32_t dwUnused2);
 // Initialises level and attack-rating stats for a monster unit spawned via a UMOD (unit-modifier) entry. Derives monster level from the room's level record and the game difficulty/expansion flags stored in the pUModEntry struct, clamped to minimum 1. Sets UNITSTAT_level and UNITSTAT_tohit (capped at 90). For specific monster class IDs 0x146-0x171 (elemental enchanted types), also adds elemental damage stats (fire, lightning, poison) scaled from the computed level. Halts with an internal error if pUnit is not a monster.
-void __fastcall UMOD_SetLevelAndAttackRating(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t dwUnused1, int32_t dwUnused2);
+void __fastcall UmodSetLevelAndAttackRating(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t dwUnused1, int32_t dwUnused2);
 // Server-side monster skill handler that deals physical AoE damage centered on the casting monster. Reads El1MinD/El1MaxD from MonStatsTxt for the damage range, rolls a random value using the unit's RNG seed, scales by unit level and a difficulty-dependent multiplier from MonStatsTxt, then calls DAMAGE_ApplyAreaOfEffectDamage with zero magic damage flags. dwUnused1/dwUnused2 are not consumed.
-void __fastcall MONSTER_AoEPhysicalDamage(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t dwUnused1, int32_t dwUnused2);
-void __fastcall MONSTER_HandleModeTransition(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t dwUnused1, int32_t dwUnused2);
+void __fastcall AoEPhysicalDamage(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t dwUnused1, int32_t dwUnused2);
+void __fastcall HandleModeTransition(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t dwUnused1, int32_t dwUnused2);
 // Trigger suicide monster explosion. Loads MonStats treasure class, rolls damage, chooses missile based on TC result (fire/corpse/ice), spawns missile at unit location and applies area damage.
-void __fastcall MONSTER_SuicideExplosion(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t nUnused1, uint32_t nUnused2);
+void __fastcall SuicideExplosion(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t nUnused1, uint32_t nUnused2);
 // MonUMod handler, only reached through g_MonsterUModHandlerTable row 40. On death (or no unit) spawns monster 0x227 and sets STATE_corpse_nodraw.
-void __fastcall MONSTER_SpawnWormOnDeath(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t nUModId, int32_t nParam2);
+void __fastcall SpawnWormOnDeath(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t nUModId, int32_t nParam2);
 // MonUMod handler, only reached through g_MonsterUModHandlerTable row 41. While alive: MONSTERAI_TriggerMageThink, then event 7 in 75 frames.
-void __fastcall MONUMOD_TickAlwaysRunAi(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t nUModId, int32_t bUnique);
-void __fastcall MONSTER_DispatchUModModeStart(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
-void __fastcall MONSTER_DispatchUModModeChange(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
-void __fastcall MONSTER_DispatchUModEvent(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nArg1, int32_t nArg2);
-void __fastcall MONSTER_DispatchUModOnAttack(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
-void __fastcall MONSTER_DispatchUModDamaged(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
-void __fastcall MONSTER_DispatchUModMissile(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pMissile);
+void __fastcall MonumodUpdateAlwaysRunAi(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t nUModId, int32_t bUnique);
+void __fastcall DispatchUModModeStart(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
+void __fastcall DispatchUModModeChange(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
+void __fastcall DispatchUModEvent(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nArg1, int32_t nArg2);
+void __fastcall DispatchUModOnAttack(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
+void __fastcall DispatchUModDamaged(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
+void __fastcall DispatchUModMissile(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pMissile);
 struct D2UnitStrc * __fastcall SpawnUniquePack(::SGAMEDATA * pGame, struct D2RoomStrc * pRoom, struct D2RoomCoordListStrc * pCoordList, uint32_t nClassId, BOOL bMostOfTimesTrue, uint16_t nX, uint16_t nY, BOOL bSetOrNotUnknown);
-// Server-side monster spawn with modifiers. Creates the unit via SERVER_SpawnMonsterInternal, then sets champion/super-unique type flags, copies the 9-byte MonUMod enchantment list from mods into the monster data, applies enchantments (UMOD_ApplyEnchantmentsToMonster), seeds the name (nNameSeed), and applies AuraEnchanted if any mod is 0x1e (aura-enchanted). For super uniques, stores nBossNo and attaches the appropriate quest to the unit by SuperUnique id (Countess->ForgottenTower, Council->BlackenedTemple, Chaos bosses->TerrorsEnd, Cow King, Siege boss, Ancients, Nihlathak, etc.). Returns the spawned unit or NULL.
-struct D2UnitStrc * __fastcall SERVER_SpawnMonster(::SGAMEDATA * pGame, struct D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t nClassId, int32_t nGUID, uint16_t nSeed, BOOL bIsChampion, BOOL bIsSuperUnique, int16_t nSuperUniqueId, char * mods);
-// Spawns a monster (class nClassId) at (nPosX,nPosY) in pRoom, retrying with alternate spawn flags and a random nearby position via SPAWN_FindRandomPositionForMonster if the first attempts fail; returns NULL if no spawn succeeds. Copies 9 unique-modifier ids from pUModListSrc into the monster's MonUModList, ORs the SuperUnique/champion bit (0x10) into eMonsterType, then runs the four base unique-modifier init callbacks (ids 1..4) followed by each of the 9 copied modifiers via the aUmodInitTable dispatch. Returns the spawned D2UnitStrc*.
-struct D2UnitStrc * __fastcall MONSTER_SpawnWithUniqueModifiers(::SGAMEDATA * pGame, struct D2RoomStrc * pRoom, int32_t nPosX, int32_t nPosY, int32_t nClassId, int32_t nUnitGUID, uint8_t * pUModListSrc);
+// Server-side monster spawn with modifiers. Creates the unit via sSpawnMonsterInternal, then sets champion/super-unique type flags, copies the 9-byte MonUMod enchantment list from mods into the monster data, applies enchantments (sUmodApplyEnchantmentsToMonster), seeds the name (nNameSeed), and applies AuraEnchanted if any mod is 0x1e (aura-enchanted). For super uniques, stores nBossNo and attaches the appropriate quest to the unit by SuperUnique id (Countess->ForgottenTower, Council->BlackenedTemple, Chaos bosses->TerrorsEnd, Cow King, Siege boss, Ancients, Nihlathak, etc.). Returns the spawned unit or NULL.
+struct D2UnitStrc * __fastcall SpawnMonster(::SGAMEDATA * pGame, struct D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t nClassId, int32_t nGUID, uint16_t nSeed, BOOL bIsChampion, BOOL bIsSuperUnique, int16_t nSuperUniqueId, char * mods);
+// Spawns a monster (class nClassId) at (nPosX,nPosY) in pRoom, retrying with alternate spawn flags and a random nearby position via FindRandomPositionForMonster if the first attempts fail; returns NULL if no spawn succeeds. Copies 9 unique-modifier ids from pUModListSrc into the monster's MonUModList, ORs the SuperUnique/champion bit (0x10) into eMonsterType, then runs the four base unique-modifier init callbacks (ids 1..4) followed by each of the 9 copied modifiers via the aUmodInitTable dispatch. Returns the spawned D2UnitStrc*.
+struct D2UnitStrc * __fastcall SpawnWithUniqueModifiers(::SGAMEDATA * pGame, struct D2RoomStrc * pRoom, int32_t nPosX, int32_t nPosY, int32_t nClassId, int32_t nUnitGUID, uint8_t * pUModListSrc);
 void __fastcall InitUmods(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nIndex, BOOL bInitType);
-void __fastcall MONSTER_AddUniqueModifier(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, char uMod);
-void __fastcall MONSTER_PromoteToUnique(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
-// Server-side spawner for SuperUnique (named boss) monsters from the superuniques.txt entry nClassId. Bails if already spawned (boss-flag bitset in pGame->nBossFlagList) unless Stacks allows; applies AutoPos. Creates the base monster via SERVER_SpawnMonsterInternal, marks it superunique, sets boss flags, and rolls its UMod (monster modifier) list: copies the txt's fixed Mod entries (noting aura-enchant 0x1e), then rolls difficulty-scaled random mods via MONUMOD_RollRandomModifier, and applies them with UMOD_ApplyEnchantmentsToMonster and group min/max minion counts. A switch on the superunique's hardcoded index drives quest hooks and special minion spawns (e.g. Countess/ForgottenTower, Diablo, Baal-act bosses). Wraps return in Fog stack guard; returns the spawned unit or 0.
-struct D2UnitStrc * __fastcall SPAWN_UniqueMonster(::SGAMEDATA * pGame, struct D2RoomStrc * pRoom, int32_t nPosX, int32_t nPosY, int nClassId);
-int32_t __fastcall MONSTER_IsMonsterUnit(struct D2UnitStrc * pUnit);
-void __fastcall SERVER_AwardKillExperience(struct D2UnitStrc * pUnit, struct D2UnitStrc * pVictim, ::SGAMEDATA * pGame);
-int32_t __fastcall MONSTER_CalculateCorpseBombDamage(::SGAMEDATA * pGame, int32_t nPlayerCount);
+void __fastcall AddUniqueModifier(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, char uMod);
+void __fastcall PromoteToUnique(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
+// Server-side spawner for SuperUnique (named boss) monsters from the superuniques.txt entry nClassId. Bails if already spawned (boss-flag bitset in pGame->nBossFlagList) unless Stacks allows; applies AutoPos. Creates the base monster via sSpawnMonsterInternal, marks it superunique, sets boss flags, and rolls its UMod (monster modifier) list: copies the txt's fixed Mod entries (noting aura-enchant 0x1e), then rolls difficulty-scaled random mods via sMonumodRollRandomModifier, and applies them with sUmodApplyEnchantmentsToMonster and group min/max minion counts. A switch on the superunique's hardcoded index drives quest hooks and special minion spawns (e.g. Countess/ForgottenTower, Diablo, Baal-act bosses). Wraps return in Fog stack guard; returns the spawned unit or 0.
+struct D2UnitStrc * __fastcall SpawnUniqueMonster(::SGAMEDATA * pGame, struct D2RoomStrc * pRoom, int32_t nPosX, int32_t nPosY, int nClassId);
+int32_t __fastcall IsMonsterUnit(struct D2UnitStrc * pUnit);
+void __fastcall AwardKillExperience(struct D2UnitStrc * pUnit, struct D2UnitStrc * pVictim, ::SGAMEDATA * pGame);
+int32_t __fastcall CalcCorpseBombDamage(::SGAMEDATA * pGame, int32_t nPlayerCount);
 // Recomputes a monster unit's combat damage/to-hit stats and elemental on-hit damage from monstats.txt, scaling by monster level, difficulty, multiplayer player-count, and the monster animation mode eMode (callers pass Attack1/Attack2/Skill1; it selects which damage/to-hit columns apply). Adds pet-skill damage bonuses, applies the classic (non-expansion) difficulty damage/to-hit penalty divisors, and an expansion corpse-bomb/playercount damage multiplier. Writes mindamage/maxdamage/tohit into the unit's flag-1 stat list, then iterates the three elemental damage slots (El1/El2/El3 mode/type/chance) rolling chance from the unit seed and adding the matching elemental min/max/length stats (fire, lightning, magic, cold, poison, drains, stun, burning). Server/common monster setup; no-op for non-monster units.
-void __fastcall MONSTER_RecalculateCombatStats(struct D2UnitStrc * pUnit, int32_t eMode);
-void __fastcall MONSTER_CalculateHitCheck(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, int32_t nToHitBonusExtra, uint32_t dwUnused);
-void __fastcall MONSTER_AttackTarget(struct D2UnitStrc * pUnit, ::SGAMEDATA * pGame);
-void __fastcall MONSTER_SetSandLeaperHitResultFlag(::SGAMEDATA * pGame, struct D2UnitStrc * pAttacker, struct D2UnitStrc * pUnit, struct D2DamageStrc * pDamage);
+void __fastcall RecalculateCombatStats(struct D2UnitStrc * pUnit, int32_t eMode);
+void __fastcall CalcHitCheck(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, int32_t nToHitBonusExtra, uint32_t dwUnused);
+void __fastcall AttackTarget(struct D2UnitStrc * pUnit, ::SGAMEDATA * pGame);
+void __fastcall SetSandLeaperHitResultFlag(::SGAMEDATA * pGame, struct D2UnitStrc * pAttacker, struct D2UnitStrc * pUnit, struct D2DamageStrc * pDamage);
 // Rolls a critical-hit check for a monster attack using the monster's MonStats Crit percentage. If pnParam[0]==1, the class id in pnParam[1] is valid, and the RNG roll (stored in pnParam[8/9]) is below the Crit threshold, all damage fields in pEvent are doubled and the critical-hit overlay (0x36) is shown on pUnit.
 void __fastcall ApplyDamageCritical(struct D2UnitStrc * pAttacker, struct D2UnitStrc * pUnit, struct D2DamageStrc * pEvent);
-uint8_t __fastcall MONSTER_GetHpPercent128(struct D2UnitStrc * pUnit);
+uint8_t __fastcall GetHpPercent128(struct D2UnitStrc * pUnit);
 #endif // D2_MODULE_D2Game
 // 12 internal functions (defined in .cpp)
 

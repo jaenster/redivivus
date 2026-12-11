@@ -1173,7 +1173,7 @@
         "StatesHasHideFlagState",
         "NET_D2GS_SERVER_Send_0xAC_AddMonster",
         "SetUnitStat",
-        "MONSTER_GetUnitData_AiGeneral_Offset0x3C",
+        "MonsterGetUnitDataAiGeneralOffset0x3C",
         "NET_D2GS_SERVER_Send_0x98_SETSPAWNERMONSTER",
         "MonStatsGetLine",
         "GetSkillByEnum",
@@ -1203,7 +1203,7 @@
         "NET_D2GS_SERVER_Send_0x74_SYNCHDEADBODY",
         "DispatchPlayerModeNetMsg",
         "PLAYER_SendHoverTextToClient",
-        "MONSTER_SendUpdateToClient",
+        "SendUpdateToClient",
         "SendDropItemPacket"
       ],
       "usedTypes": [

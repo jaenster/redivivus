@@ -416,7 +416,7 @@
         "StoreOwner",
         "EVENT_RemoveUnitTimersByType",
         "EVENT_TriggerImmediate",
-        "AttachCorrectAiFunctionToMonster"
+        "AttachCorrectAiFuncToMonster"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -467,7 +467,7 @@
         "SERVER_KillMonster",
         "EVENT_RemoveUnitTimersByType",
         "GetAiGeneral",
-        "AttachCorrectAiFunctionToMonster"
+        "AttachCorrectAiFuncToMonster"
       ],
       "usedTypes": [
         "D2AiGeneralStrc",
@@ -745,10 +745,10 @@
         "SKILLS_GetSummonMonsterClassId",
         "GetUpgradeDataByMonStatsId",
         "GetMonsterClassByDifficulty",
-        "MONSTER_TransformMonsterClass",
-        "AttachCorrectAiFunctionToMonster",
-        "MONMODE_InitModeChange",
-        "MONSTERAI_ExecuteLifecycleTransition",
+        "TransformMonsterClass",
+        "AttachCorrectAiFuncToMonster",
+        "MonmodeInitModeChange",
+        "ExecuteLifecycleTransition",
         "SetState",
         "AllocStatList",
         "AttachStatListToUnit",

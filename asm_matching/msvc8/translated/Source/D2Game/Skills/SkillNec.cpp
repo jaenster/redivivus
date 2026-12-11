@@ -270,7 +270,7 @@ void __fastcall SKILLNEC_OnCurseExpire(D2UnitStrc * pUnit, eD2States eState, D2S
     if (GetTypeInline(pUnit) == UNIT_MONSTER) {
       D2UnitDataMonsterStrc* pMonsterData = GetTypeInline(pUnit) == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : nullptr;
       D2AiGeneralStrc* pAiGeneral = pMonsterData ? pMonsterData->pAiGeneralOrClientFlags.pAiGeneral : nullptr;
-      Monster::AI::AttachCorrectAiFunctionToMonster(UNIT::SUnit::GetGamePointer(pUnit), pUnit, pAiGeneral, 0);
+      Monster::AI::AttachCorrectAiFuncToMonster(UNIT::SUnit::GetGamePointer(pUnit), pUnit, pAiGeneral, 0);
     }
 
     SkillsServer::DefaultExpireFunction(pUnit, eState, dwParam);
@@ -383,7 +383,7 @@ void __fastcall SKILLNEC_AssignCurseAiBehavior(::SGAMEDATA * pGame, D2UnitStrc *
         }
     }
 
-    Monster::AI::AttachCorrectAiFunctionToMonster(pGame, pUnit, pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster ? pUnit->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral : nullptr, nFunctionId);
+    Monster::AI::AttachCorrectAiFuncToMonster(pGame, pUnit, pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster ? pUnit->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral : nullptr, nFunctionId);
 }
 
 // 1.14d mac: 00262cfd
@@ -627,11 +627,11 @@ BOOL __fastcall SKILLNEC_CorpseTarget_ValidateAndScheduleEvent(D2UnitStrc * pUni
     if (pSkillData->nCorpseUnitType == '\0') {
       nTargetGUID = (uint32_t)pSkillData->nCorpseGUID;
       nSwitchAiMode = 1;
-      Monster::MonsterAI::AI_SetSwitchAiTargetParams(pUnit, nSwitchAiMode, nTargetGUID);
+      Monster::MonsterAI::AiSetSwitchAiTargetParams(pUnit, nSwitchAiMode, nTargetGUID);
     } else {
       nTargetGUID = (uint32_t)pSkillData->nCorpseGUID;
       nSwitchAiMode = 2;
-      Monster::MonsterAI::AI_SetSwitchAiTargetParams(pUnit, nSwitchAiMode, nTargetGUID);
+      Monster::MonsterAI::AiSetSwitchAiTargetParams(pUnit, nSwitchAiMode, nTargetGUID);
     }
 
     GAME::Event::SetEvent(pSkillData->pGame, pUnit, 10, pSkillData->pGame->dwGameFrame + pSkillData->nDuration, 0, 0);
@@ -770,7 +770,7 @@ int32_t __fastcall SKILLNEC_ApplyConvertToUnit(D2UnitStrc * pUnit, D2SkillAuraCt
 
     UNIT::SUnit::SetAlignment(pUnit, '\x01', 1);
     GAME::Targets::AddNodeToTable(pCtx->pGame, pUnit, nullptr, 9);
-    Monster::MonsterAI::AI_SetSwitchAiTargetParams(pUnit, 3, 0);
+    Monster::MonsterAI::AiSetSwitchAiTargetParams(pUnit, 3, 0);
     GAME::Event::SetEvent(pCtx->pGame, pUnit, 10, pCtx->pGame->dwGameFrame + pCtx->nDurationInFrames, 0, 0);
     return 1;
 }
@@ -908,7 +908,7 @@ static void __stdcall SKILLNEC_SetSkeletonComponentsByMasteryLvl(int32_t bHasShi
       const int nComponent = D2_SeedRoll(&pSeedUnit->sSeed) & 3;
       SKILLNEC_SetMonsterComponent(pSkeletonUnit, 0xb, nComponent);
       SKILLNEC_SetMonsterComponent(pSkeletonUnit, 0xc, nComponent);
-      Monster::AI::SetDwArgsIfNotNeg0x29a(pSkeletonUnit && UnitGetType(pSkeletonUnit) == UNIT_MONSTER && pSkeletonUnit->pUnitData.pUnitDataMonster ? pSkeletonUnit->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral : 0, 1, 0, -0x29a);
+      Monster::AI::SetArgsIfNotNeg0x29a(pSkeletonUnit && UnitGetType(pSkeletonUnit) == UNIT_MONSTER && pSkeletonUnit->pUnitData.pUnitDataMonster ? pSkeletonUnit->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral : 0, 1, 0, -0x29a);
     } else {
       const char nRightHand = gaSkeletonComponentsByMasteryLvl[nMasteryLvl][8];
       SKILLNEC_SetMonsterComponent(pSkeletonUnit, 5, nRightHand);
@@ -1452,11 +1452,11 @@ static BOOL __stdcall SKILLNEC_ReviveCorpse(::SGAMEDATA * pGame, D2UnitStrc * pU
     }
 
     pUnit->eUnitFlags |= UNITFLAG_NOXP | UNITFLAG_NOTC | UNITFLAG_ISVALIDTARGET | UNITFLAG_CANBEATTACKED | UNITFLAG_TARGETABLE;
-    Monster::MONSTERAI_RescheduleThink(pGame, pUnit);
+    Monster::RescheduleThink(pGame, pUnit);
     D2ModeChangeStrc sModeChange;
     memset(&sModeChange, 0, sizeof(sModeChange));
-    Monster::MonsterMode::MONMODE_InitModeChange(pUnit, eD2MonsterAnimMode_ns::Neutral, &sModeChange);
-    Monster::MonsterMode::MONSTERAI_ExecuteLifecycleTransition(pGame, &sModeChange, 1);
+    Monster::MonsterMode::MonmodeInitModeChange(pUnit, eD2MonsterAnimMode_ns::Neutral, &sModeChange);
+    Monster::MonsterMode::ExecuteLifecycleTransition(pGame, &sModeChange, 1);
     SkillsServer::SKILLS_FreeMonsterMinions(pUnit);
     GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_PERIODICSKILLS, 0);
     if (D2Common::Units::GetRightSkill(pUnit)) {
@@ -1474,11 +1474,11 @@ static void __stdcall SKILLNEC_ApplyReviveToCorpse(D2UnitStrc * pUnit, eD2Skills
     }
 
     Ai::AiGeneral::AssignMinionOwner(pGame, pUnit2, !pUnit ? -1 : UnitGetId(pUnit), !pUnit ? UNIT_COUNT : UnitGetType(pUnit), 0, 0);
-    Monster::AI::MONSTERAI_SetOwnerGUIDAndType(pUnit2, pUnit);
+    Monster::AI::SetOwnerGUIDAndType(pUnit2, pUnit);
     GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit2, UNITEVENTCALLBACK_AITHINK, 0);
     GAME::Event::SetEvent(pGame, pUnit2, 2, pGame->dwGameFrame + 0xf, 0, 0);
     UNIT::SUnit::SetAlignment(pUnit2, '\x02', 0);
-    Monster::MonsterAI::AI_ClearSwitchAiTargetParams(pUnit2);
+    Monster::MonsterAI::AiClearSwitchAiTargetParams(pUnit2);
     if (pUnit2) {
       pUnit2->eUnitFlags |= UNITFLAG_ISREVIVE;
     }

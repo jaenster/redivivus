@@ -1603,7 +1603,7 @@
         "GetSkilParam1",
         "GetSkillParam4",
         "MissileGetBoltSpeed",
-        "MONSTERAI_ApplyTerrorToMonster"
+        "ApplyTerrorToMonster"
       ],
       "usedTypes": [
         "D2SkillsTxt",
@@ -2085,7 +2085,7 @@
         "GetDistanceSquaredXY",
         "GetTxtSkillParam5",
         "GetSkillParam4",
-        "MONSTERAI_ApplyTerrorToMonster"
+        "ApplyTerrorToMonster"
       ],
       "usedTypes": [
         "D2UnitStrc",

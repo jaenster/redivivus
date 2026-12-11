@@ -4,7 +4,7 @@
   "file": "Source/D2Game/Quests/A2Q2.cpp",
   "functions": [
     {
-      "name": "Q09_AICallback_GreaterMummy",
+      "name": "AICallbackGreaterMummy",
       "address": "00599420",
       "lines": [
         {
@@ -14,12 +14,12 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q2",
       "calledFunctions": [
-        "Q09_AICallback_GreaterMummy",
+        "AICallbackGreaterMummy",
         "GetQuestDataByQuestNoInternal",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
-        "QUEST_SetStateFlag",
-        "QUEST_SetStateAndBroadcast",
+        "SetStateFlag",
+        "SetStateAndBroadcast",
         "IteratePlayerOrMonsterUnits"
       ],
       "usedTypes": [
@@ -40,7 +40,7 @@
       ]
     },
     {
-      "name": "Q10_IsRadamentCompleted",
+      "name": "IsRadamentCompleted",
       "address": "005994f0",
       "lines": [
         {
@@ -51,7 +51,7 @@
       "namespace": "D2Game::Quests::QUESTS::A2Q2",
       "calledFunctions": [
         "Lair",
-        "Q10_IsRadamentCompleted",
+        "IsRadamentCompleted",
         "GetQuestDataByQuestNoInternal"
       ],
       "usedTypes": [
@@ -67,7 +67,7 @@
       ]
     },
     {
-      "name": "Q10_CheckHoradricStaffState",
+      "name": "CheckHoradricStaffState",
       "address": "00599510",
       "lines": [
         {
@@ -77,7 +77,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q2",
       "calledFunctions": [
-        "Q10_CheckHoradricStaffState",
+        "CheckHoradricStaffState",
         "GetPlayerData",
         "GetQuestState"
       ],
@@ -98,7 +98,7 @@
       ]
     },
     {
-      "name": "Q10_NotifyHoradricStaffActive",
+      "name": "NotifyHoradricStaffActive",
       "address": "00599570",
       "lines": [
         {
@@ -108,9 +108,9 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q2",
       "calledFunctions": [
-        "Q10_NotifyHoradricStaffActive",
-        "Q10_CheckHoradricStaffState",
-        "QUEST_SendQuestUpdateToPlayer"
+        "NotifyHoradricStaffActive",
+        "CheckHoradricStaffState",
+        "SendQuestUpdateToPlayer"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -129,7 +129,7 @@
       ]
     },
     {
-      "name": "Q10_CheckQuestItemsForDialog",
+      "name": "CheckQuestItemsForDialog",
       "address": "00599590",
       "lines": [
         {
@@ -139,7 +139,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q2",
       "calledFunctions": [
-        "Q10_CheckQuestItemsForDialog",
+        "CheckQuestItemsForDialog",
         "GetPlayerData",
         "HasQuestItem",
         "GetQuestState"
@@ -168,7 +168,7 @@
       ]
     },
     {
-      "name": "Q10_ActiveFilter",
+      "name": "ActiveFilter",
       "address": "005996c0",
       "lines": [
         {
@@ -178,9 +178,9 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q2",
       "calledFunctions": [
-        "Q10_ActiveFilter",
+        "ActiveFilter",
         "GetQuestState",
-        "Q10_CheckQuestItemsForDialog"
+        "CheckQuestItemsForDialog"
       ],
       "usedTypes": [
         "D2BitBufferStrc",
@@ -213,7 +213,7 @@
       ]
     },
     {
-      "name": "Q10_CountPlayersNeedingScroll",
+      "name": "CountPlayersNeedingScroll",
       "address": "00599700",
       "lines": [
         {
@@ -223,7 +223,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q2",
       "calledFunctions": [
-        "Q10_CountPlayersNeedingScroll",
+        "CountPlayersNeedingScroll",
         "GetPlayerData",
         "GetQuestState",
         "GetQuestDataByQuestNoInternal"
@@ -252,7 +252,7 @@
       ]
     },
     {
-      "name": "Q10_CountPlayersNeedingStaff",
+      "name": "CountPlayersNeedingStaff",
       "address": "00599750",
       "lines": [
         {
@@ -262,7 +262,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q2",
       "calledFunctions": [
-        "Q10_CountPlayersNeedingStaff",
+        "CountPlayersNeedingStaff",
         "GetPlayerData",
         "GetQuestState",
         "HasQuestItem",
@@ -292,7 +292,7 @@
       ]
     },
     {
-      "name": "Q10_CountPlayersNeedingCube",
+      "name": "CountPlayersNeedingCube",
       "address": "005997c0",
       "lines": [
         {
@@ -302,7 +302,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q2",
       "calledFunctions": [
-        "Q10_CountPlayersNeedingCube",
+        "CountPlayersNeedingCube",
         "HasQuestItem",
         "GetQuestDataByQuestNoInternal"
       ],
@@ -329,7 +329,7 @@
       ]
     },
     {
-      "name": "Q10_Callback11_ScrollMessage",
+      "name": "ScrollMessageCallback",
       "address": "005997f0",
       "lines": [
         {
@@ -339,13 +339,13 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q2",
       "calledFunctions": [
-        "Q10_Callback11_ScrollMessage",
+        "ScrollMessageCallback",
         "GetPlayerData",
-        "QUEST_RemoveQuestItemFromPlayer",
+        "RemoveQuestItemFromPlayer",
         "SetQuestState",
         "UnsetQuestState",
-        "QUESTGUID_AddPlayerToList",
-        "QUEST_SendNpcGossipPacket"
+        "AddPlayerToList",
+        "SendNpcGossipPacket"
       ],
       "usedTypes": [
         "D2QuestArgStrc",
@@ -367,7 +367,7 @@
       ]
     },
     {
-      "name": "Q10_Callback00_NpcActivate",
+      "name": "NpcActivateCallback",
       "address": "00599910",
       "lines": [
         {
@@ -377,11 +377,11 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q2",
       "calledFunctions": [
-        "Q10_Callback00_NpcActivate",
+        "NpcActivateCallback",
         "GetPlayerData",
         "GetQuestState",
-        "Q10_CheckQuestItemsForDialog",
-        "QUEST_HasPlayerParticipated",
+        "CheckQuestItemsForDialog",
+        "HasPlayerParticipated",
         "AddGossipMessageOnMonster"
       ],
       "usedTypes": [
@@ -406,7 +406,7 @@
       ]
     },
     {
-      "name": "Q10_Callback03_ChangedLevel",
+      "name": "ChangedLevelCallback",
       "address": "00599a00",
       "lines": [
         {
@@ -416,8 +416,8 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q2",
       "calledFunctions": [
-        "Q10_Callback03_ChangedLevel",
-        "QUESTGUID_RemovePlayerFromQuest"
+        "ChangedLevelCallback",
+        "RemovePlayerFromQuest"
       ],
       "usedTypes": [
         "D2QuestArgStrc",
@@ -436,7 +436,7 @@
       ]
     },
     {
-      "name": "Q10_Callback10_PlayerLeavesGame",
+      "name": "PlayerLeavesGameCallback",
       "address": "00599a10",
       "lines": [],
       "namespace": "D2Game::Quests::QUESTS::A2Q2",
@@ -459,7 +459,7 @@
       ]
     },
     {
-      "name": "Q10_Callback08_MonsterKilled",
+      "name": "MonsterKilledCallback",
       "address": "00599a20",
       "lines": [
         {
@@ -469,7 +469,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q2",
       "calledFunctions": [
-        "Q10_Callback08_MonsterKilled"
+        "MonsterKilledCallback"
       ],
       "usedTypes": [
         "D2QuestArgStrc",
@@ -488,7 +488,7 @@
       ]
     },
     {
-      "name": "Q10_Callback04_ItemPickedUp",
+      "name": "ItemPickedUpCallback",
       "address": "00599a30",
       "lines": [
         {
@@ -498,16 +498,16 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q2",
       "calledFunctions": [
-        "Q10_Callback04_ItemPickedUp",
+        "ItemPickedUpCallback",
         "ItemsGetLine",
         "GetPlayerData",
         "GetQuestState",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
-        "Q10_CheckHoradricStaffState",
-        "Q10_NotifyHoradricStaffActive",
-        "QUEST_SendQuestUpdateToPlayer"
+        "CheckHoradricStaffState",
+        "NotifyHoradricStaffActive",
+        "SendQuestUpdateToPlayer"
       ],
       "usedTypes": [
         "D2ItemsTxt",
@@ -530,7 +530,7 @@
       ]
     },
     {
-      "name": "Q10_Callback05_ItemDropped",
+      "name": "ItemDroppedCallback",
       "address": "00599b30",
       "lines": [
         {
@@ -540,7 +540,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q2",
       "calledFunctions": [
-        "Q10_Callback05_ItemDropped",
+        "ItemDroppedCallback",
         "ItemsGetLine",
         "GetPlayerData",
         "GetQuestState",
@@ -566,7 +566,7 @@
       ]
     },
     {
-      "name": "Q10_AdjustStaffPieceCount",
+      "name": "AdjustStaffPieceCount",
       "address": "00599bd0",
       "lines": [
         {
@@ -576,7 +576,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q2",
       "calledFunctions": [
-        "Q10_AdjustStaffPieceCount",
+        "AdjustStaffPieceCount",
         "GetQuestDataByQuestNoInternal"
       ],
       "usedTypes": [
@@ -596,7 +596,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00599bf0",
+      "name": "LacksHoradricStaff",
       "address": "00599bf0",
       "lines": [
         {
@@ -606,7 +606,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q2",
       "calledFunctions": [
-        "Unreferenced_00599bf0",
+        "LacksHoradricStaff",
         "HasQuestItem"
       ],
       "usedTypes": [
@@ -626,7 +626,7 @@
       ]
     },
     {
-      "name": "OBJOP_A2Q2_OpenHoradricScrollChest",
+      "name": "ObjOpOpenHoradricScrollChest",
       "address": "00599c10",
       "lines": [
         {
@@ -636,8 +636,8 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q2",
       "calledFunctions": [
-        "OBJOP_A2Q2_OpenHoradricScrollChest",
-        "QUESTS_OpenQuestChest",
+        "ObjOpOpenHoradricScrollChest",
+        "OpenQuestChest",
         "GetQuestDataByQuestNoInternal",
         "IteratePlayerOrMonsterUnits",
         "ITEM_RewardItemToDrop",
@@ -660,7 +660,7 @@
       ]
     },
     {
-      "name": "OBJOP_A2Q2_OpenStaffOfKingsChest",
+      "name": "ObjOpOpenStaffOfKingsChest",
       "address": "00599cf0",
       "lines": [
         {
@@ -670,8 +670,8 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q2",
       "calledFunctions": [
-        "OBJOP_A2Q2_OpenStaffOfKingsChest",
-        "QUESTS_OpenQuestChest",
+        "ObjOpOpenStaffOfKingsChest",
+        "OpenQuestChest",
         "GetQuestDataByQuestNoInternal",
         "IteratePlayerOrMonsterUnits",
         "ITEM_RewardItemToDrop",
@@ -696,7 +696,7 @@
       ]
     },
     {
-      "name": "OBJOP_A2Q2_OpenHoradricCubeChest",
+      "name": "ObjOpOpenHoradricCubeChest",
       "address": "00599df0",
       "lines": [
         {
@@ -706,8 +706,8 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q2",
       "calledFunctions": [
-        "OBJOP_A2Q2_OpenHoradricCubeChest",
-        "QUESTS_OpenQuestChest",
+        "ObjOpOpenHoradricCubeChest",
+        "OpenQuestChest",
         "GetQuestDataByQuestNoInternal",
         "IteratePlayerOrMonsterUnits",
         "ITEM_RewardItemToDrop",
@@ -731,7 +731,7 @@
       ]
     },
     {
-      "name": "Objects_InitFn31",
+      "name": "InitFuncHoradricCubeChest",
       "address": "00599ee0",
       "lines": [
         {
@@ -741,7 +741,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q2",
       "calledFunctions": [
-        "Objects_InitFn31"
+        "InitFuncHoradricCubeChest"
       ],
       "usedTypes": [
         "D2ObjectInitFnArg"
@@ -755,7 +755,7 @@
       ]
     },
     {
-      "name": "Objects_InitFn33",
+      "name": "InitFuncStaffOfKingsChest",
       "address": "00599ef0",
       "lines": [
         {
@@ -765,7 +765,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q2",
       "calledFunctions": [
-        "Objects_InitFn33"
+        "InitFuncStaffOfKingsChest"
       ],
       "usedTypes": [
         "D2ObjectInitFnArg"
@@ -779,7 +779,7 @@
       ]
     },
     {
-      "name": "Objects_InitFn32_HoradricScrollChest",
+      "name": "InitFuncHoradricScrollChest",
       "address": "00599f00",
       "lines": [
         {
@@ -789,7 +789,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q2",
       "calledFunctions": [
-        "Objects_InitFn32_HoradricScrollChest"
+        "InitFuncHoradricScrollChest"
       ],
       "usedTypes": [
         "D2ObjectInitFnArg"
@@ -803,7 +803,7 @@
       ]
     },
     {
-      "name": "Q10_GetQuestInfo",
+      "name": "GetQuestInfo",
       "address": "00599f10",
       "lines": [
         {
@@ -813,7 +813,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q2",
       "calledFunctions": [
-        "Q10_GetQuestInfo",
+        "GetQuestInfo",
         "GetQuestDataByQuestNoInternal"
       ],
       "usedTypes": [
@@ -838,7 +838,7 @@
       ]
     },
     {
-      "name": "Q10_OnStaffAssembledViaCube",
+      "name": "OnStaffAssembledViaCube",
       "address": "0059e5c0",
       "lines": [
         {
@@ -848,12 +848,12 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q2",
       "calledFunctions": [
-        "Q10_OnStaffAssembledViaCube",
+        "OnStaffAssembledViaCube",
         "GetQuestDataByQuestNoInternal",
         "GetPlayerData",
-        "QUEST_SendQuestInfoToUnit",
+        "SendQuestInfoToUnit",
         "SetQuestState",
-        "Q12_OnHoradricStaffAssembled"
+        "OnHoradricStaffAssembled"
       ],
       "usedTypes": [
         "D2QuestDataA2Q2Strc",
@@ -876,7 +876,7 @@
       ]
     },
     {
-      "name": "Q10_StatusFilter",
+      "name": "StatusFilter",
       "address": "0059e630",
       "lines": [
         {
@@ -886,10 +886,10 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q2",
       "calledFunctions": [
-        "Q10_StatusFilter",
+        "StatusFilter",
         "GetQuestState",
         "HasQuestItem",
-        "Q11_GetTaintedSunFlag"
+        "GetTaintedSunFlag"
       ],
       "usedTypes": [
         "D2BitBufferStrc",
@@ -922,7 +922,7 @@
       ]
     },
     {
-      "name": "Q10_Callback13_PlayerStartedGame",
+      "name": "PlayerStartedGameCallback",
       "address": "0059e850",
       "lines": [
         {
@@ -932,7 +932,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q2",
       "calledFunctions": [
-        "Q10_Callback13_PlayerStartedGame",
+        "PlayerStartedGameCallback",
         "GetPlayerData",
         "HasQuestItem",
         "GetQuestState",
@@ -960,7 +960,7 @@
       ]
     },
     {
-      "name": "Q10_Callback14_PlayerJoinedGame",
+      "name": "PlayerJoinedGameCallback",
       "address": "0059e970",
       "lines": [
         {
@@ -970,7 +970,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q2",
       "calledFunctions": [
-        "Q10_Callback14_PlayerJoinedGame",
+        "PlayerJoinedGameCallback",
         "HasQuestItem",
         "GetQuestDataByQuestNoInternal"
       ],
@@ -993,7 +993,7 @@
       ]
     },
     {
-      "name": "Q10_Callback09_PlayerDroppedWithQuestItem",
+      "name": "PlayerDroppedWithQuestItemCallback",
       "address": "0059ea20",
       "lines": [
         {
@@ -1003,7 +1003,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q2",
       "calledFunctions": [
-        "Q10_Callback09_PlayerDroppedWithQuestItem",
+        "PlayerDroppedWithQuestItemCallback",
         "GetItemsTxtCode",
         "GetQuestDataByQuestNoInternal"
       ],
@@ -1028,7 +1028,7 @@
       ]
     },
     {
-      "name": "Q10_InitData",
+      "name": "InitData",
       "address": "0059eb00",
       "lines": [
         {
@@ -1038,7 +1038,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q2",
       "calledFunctions": [
-        "Q10_InitData",
+        "InitData",
         "memset",
         "AllocServerMemory"
       ],

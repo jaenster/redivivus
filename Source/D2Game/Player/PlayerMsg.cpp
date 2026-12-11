@@ -1215,7 +1215,7 @@ eD2ServerIncomingStatus __fastcall SERVER_InteractOrPick(D2UnitStrc * pUnit, eD2
 
         if (!Player::GetPlayerTradeTickOrBusy(pUnit)) {
           D2Common::PATH::DynamicPath::ZeroPathPointsSize(pUnit->pPath.pDynamicPath);
-          Monster::MonsterAI::NPC_BeginInteractionFromUnit(pGame, pUnit, pMonster, UNIT::sunitproxy::GetMonsterAI(pMonster), 0);
+          Monster::MonsterAI::NPCBeginInteractionFromUnit(pGame, pUnit, pMonster, UNIT::sunitproxy::GetMonsterAI(pMonster), 0);
         }
 
         return SERVERSTATUS_OK;
@@ -3429,7 +3429,7 @@ eD2ServerIncomingStatus __fastcall SCMD_0x2F_NpcInteract(::SGAMEDATA * pGame, D2
           pNpcAi = 0;
         }
 
-        Monster::MonsterAI::NpcState_MoveState0To1(pGame, pUnit, pNpc, pNpcAi);
+        Monster::MonsterAI::NpcStateMoveState0To1(pGame, pUnit, pNpc, pNpcAi);
         nRangeResult = SERVERSTATUS_OK;
       }
     }
@@ -3462,14 +3462,14 @@ eD2ServerIncomingStatus __fastcall SCMD_0x30_NpcCancelDialog(::SGAMEDATA * pGame
     return SERVERSTATUS_OK;
 }
 
-// C->S 0x31 handler for NPC gossip interaction packet; validates length and forwards NPC GUID + gossip option id to QUEST_OnNpcGossip.
+// C->S 0x31 handler for NPC gossip interaction packet; validates length and forwards NPC GUID + gossip option id to OnNpcGossip.
 // 1.14d mac: 002022e5
 eD2ServerIncomingStatus __fastcall SCMD_0x31_NpcGossip(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2GSPacketClt0x31_NpcGossip * pPacket, uint32_t nSize) {
     if (nSize != 9) {
       return SERVERSTATUS_BAD_PARAMS;
     }
 
-    Quests::QUESTS::QUEST_OnNpcGossip(pGame, pUnit, pPacket->dwNpcGUID, pPacket->nGossipId);
+    Quests::QUESTS::OnNpcGossip(pGame, pUnit, pPacket->dwNpcGUID, pPacket->nGossipId);
     return SERVERSTATUS_OK;
 }
 
@@ -3714,7 +3714,7 @@ eD2ServerIncomingStatus __fastcall SCMD_0x3D_ActivateObject(::SGAMEDATA * pGame,
     return (eD2ServerIncomingStatus)nInteractResult;
 }
 
-// C->S 0x3E Quest Item Interact (5B). Packet: [op:1][unitGUID:u32]. Validates same act, range 10, calls QUEST_HandleClientQuestMessage.
+// C->S 0x3E Quest Item Interact (5B). Packet: [op:1][unitGUID:u32]. Validates same act, range 10, calls HandleClientQuestMessage.
 // 1.14d mac: 00202b75
 eD2ServerIncomingStatus __fastcall SCMD_0x3E_QuestItemPickup(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2GSPacketClt0x3E_QuestItemPickup * pPacket, uint32_t nSize) {
     eAct eActItem;
@@ -3771,7 +3771,7 @@ eD2ServerIncomingStatus __fastcall SCMD_0x3E_QuestItemPickup(::SGAMEDATA * pGame
       }
     }
 
-    Quests::QUESTS::QUEST_HandleClientQuestMessage(pGame, pUnit, dwQuestUnitGUID);
+    Quests::QUESTS::HandleClientQuestMessage(pGame, pUnit, dwQuestUnitGUID);
     eVar1 = SERVERSTATUS_OK;
     return (eD2ServerIncomingStatus)eVar1;
 }

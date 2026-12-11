@@ -36,13 +36,13 @@ void __fastcall BarbFindItemSkill(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit
 // Executes AI at specific animation frames (SplEndGeneric flag)
 // Clears uninterruptable state and resets to neutral on completion
 void __fastcall MONSTER_EndOfFrameAiDispatch(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
-// Kills a monster via a system-generated (non-player) kill. Clears the monster's current skill, builds a D2MonsterKillStrc (attacker from GetTargetEx, death anim mode 'e' for ghosts/non-solid else 'd'), and calls MONSTERAI_ExecuteLifecycleTransition. If the unit is frozen but not in mode-zero-death, returns early; otherwise triggers MONSTERAI_ExecuteAiFunction to process death AI.
+// Kills a monster via a system-generated (non-player) kill. Clears the monster's current skill, builds a D2MonsterKillStrc (attacker from GetTargetEx, death anim mode 'e' for ghosts/non-solid else 'd'), and calls ExecuteLifecycleTransition. If the unit is frozen but not in mode-zero-death, returns early; otherwise triggers ExecuteAiFunc to process death AI.
 void __fastcall MONMODE_EndTrappedSoulAttack(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
-// Handles a monster's death triggered by its attacker. Clears current skill, builds a D2MonsterKillStrc with victim/attacker (via GetTargetEx), selects death animation mode ('d' normal or 'e' for undead via MvFlags1), then calls MONSTERAI_ExecuteLifecycleTransition. If the monster is frozen and not in mode-0 death it returns early; otherwise drives the monster AI death function.
+// Handles a monster's death triggered by its attacker. Clears current skill, builds a D2MonsterKillStrc with victim/attacker (via GetTargetEx), selects death animation mode ('d' normal or 'e' for undead via MvFlags1), then calls ExecuteLifecycleTransition. If the monster is frozen and not in mode-0 death it returns early; otherwise drives the monster AI death function.
 void __fastcall MONMODE_EndTrappedSoulSkill(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
 BOOL __fastcall MONMODE_ProcessWalkWithTrails(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
 BOOL __fastcall MONMODE_ProcessRunMovement(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
-// Processes the get-hit recovery event for a monster. Restores path velocity, checks monster's GetHit stat flag; if absent, schedules a delayed re-event instead. Special-cases monster base ID 0x4E (Diablo) with longer stun-dependent recovery delays. Otherwise clears current skill and transitions the monster to GetHit mode via MONSTERAI_ExecuteLifecycleTransition.
+// Processes the get-hit recovery event for a monster. Restores path velocity, checks monster's GetHit stat flag; if absent, schedules a delayed re-event instead. Special-cases monster base ID 0x4E (Diablo) with longer stun-dependent recovery delays. Otherwise clears current skill and transitions the monster to GetHit mode via ExecuteLifecycleTransition.
 void __fastcall MONMODE_EndKnockback(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
 BOOL __fastcall MONMODE_UpdateKnockback(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
 BOOL __fastcall MONSTER_UpdateSkillCastAnimation(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);

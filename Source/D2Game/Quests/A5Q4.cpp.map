@@ -4,7 +4,7 @@
   "file": "Source/D2Game/Quests/A5Q4.cpp",
   "functions": [
     {
-      "name": "Q34_NotifyQuestState",
+      "name": "NotifyQuestState",
       "address": "0058aea0",
       "lines": [
         {
@@ -14,10 +14,10 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q4",
       "calledFunctions": [
-        "Q34_NotifyQuestState",
+        "NotifyQuestState",
         "GetPlayerData",
         "GetQuestState",
-        "QUEST_SendQuestUpdateToPlayer"
+        "SendQuestUpdateToPlayer"
       ],
       "usedTypes": [
         "D2BitBufferStrc",
@@ -42,7 +42,7 @@
       ]
     },
     {
-      "name": "Q34_StatusFilter",
+      "name": "StatusFilter",
       "address": "0058af00",
       "lines": [
         {
@@ -52,7 +52,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q4",
       "calledFunctions": [
-        "Q34_StatusFilter",
+        "StatusFilter",
         "GetQuestState"
       ],
       "usedTypes": [
@@ -85,7 +85,7 @@
       ]
     },
     {
-      "name": "Q34_SpawnNihlathakPortal",
+      "name": "SpawnNihlathakPortal",
       "address": "0058af90",
       "lines": [
         {
@@ -95,7 +95,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q4",
       "calledFunctions": [
-        "Q34_SpawnNihlathakPortal",
+        "SpawnNihlathakPortal",
         "GetYPos",
         "GetXPos",
         "UnitGetRoom",
@@ -120,7 +120,7 @@
       ]
     },
     {
-      "name": "Q34_Callback02_NpcDeactivate",
+      "name": "NpcDeactivateCallback",
       "address": "0058b050",
       "lines": [
         {
@@ -130,9 +130,9 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q4",
       "calledFunctions": [
-        "Q34_Callback02_NpcDeactivate",
-        "QUEST_SetStateAndBroadcast",
-        "Q34_SpawnNihlathakPortal"
+        "NpcDeactivateCallback",
+        "SetStateAndBroadcast",
+        "SpawnNihlathakPortal"
       ],
       "usedTypes": [
         "D2QuestArgStrc",
@@ -152,7 +152,7 @@
       ]
     },
     {
-      "name": "Q34_UpdateQuestStep",
+      "name": "UpdateQuestStep",
       "address": "0058b0b0",
       "lines": [
         {
@@ -162,7 +162,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q4",
       "calledFunctions": [
-        "Q34_UpdateQuestStep",
+        "UpdateQuestStep",
         "GetPlayerData",
         "GetQuestState",
         "GetQuestDataByQuestNoInternal",
@@ -191,7 +191,7 @@
       ]
     },
     {
-      "name": "Q34_SequenceFilter",
+      "name": "SequenceFilter",
       "address": "0058b140",
       "lines": [
         {
@@ -201,8 +201,8 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q4",
       "calledFunctions": [
-        "Q34_SequenceFilter",
-        "QUEST_SetStateFlag",
+        "SequenceFilter",
+        "SetStateFlag",
         "GetQuestDataByQuestNoInternal",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -220,7 +220,7 @@
       ]
     },
     {
-      "name": "Q34_Callback11_ScrollMessage",
+      "name": "ScrollMessageCallback",
       "address": "0058b1c0",
       "lines": [
         {
@@ -230,14 +230,14 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q4",
       "calledFunctions": [
-        "Q34_Callback11_ScrollMessage",
-        "QUEST_SetStateFlag",
+        "ScrollMessageCallback",
+        "SetStateFlag",
         "IteratePlayerOrMonsterUnits",
-        "QUEST_SetStateAndBroadcast",
+        "SetStateAndBroadcast",
         "GetPlayerData",
         "SetQuestState",
         "GetQuestState",
-        "Q34_SequenceFilter",
+        "SequenceFilter",
         "GetQuestBitBuffer"
       ],
       "usedTypes": [
@@ -261,7 +261,7 @@
       ]
     },
     {
-      "name": "Q34_Callback00_NpcActivate",
+      "name": "NpcActivateCallback",
       "address": "0058b2c0",
       "lines": [
         {
@@ -271,11 +271,11 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q4",
       "calledFunctions": [
-        "Q34_Callback00_NpcActivate",
+        "NpcActivateCallback",
         "GetPlayerData",
         "GetQuestState",
         "AddGossipMessageOnMonster",
-        "QUEST_HasPlayerParticipated"
+        "HasPlayerParticipated"
       ],
       "usedTypes": [
         "D2QuestArgStrc",
@@ -298,7 +298,7 @@
       ]
     },
     {
-      "name": "Q34_Callback10_PlayerLeavesGame",
+      "name": "PlayerLeavesGameCallback",
       "address": "0058b460",
       "lines": [
         {
@@ -308,8 +308,8 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q4",
       "calledFunctions": [
-        "Q34_Callback10_PlayerLeavesGame",
-        "QUESTGUID_RemovePlayerFromList"
+        "PlayerLeavesGameCallback",
+        "RemovePlayerFromList"
       ],
       "usedTypes": [
         "D2QuestArgStrc",
@@ -328,7 +328,7 @@
       ]
     },
     {
-      "name": "Q34_CheckNearNihlathak",
+      "name": "CheckNearNihlathak",
       "address": "0058b4a0",
       "lines": [
         {
@@ -338,7 +338,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q4",
       "calledFunctions": [
-        "Q34_CheckNearNihlathak",
+        "CheckNearNihlathak",
         "GetPlayerData",
         "UnitGetRoom",
         "GetQuestState",
@@ -373,7 +373,7 @@
       ]
     },
     {
-      "name": "Q34_SetCompleteForPartyMember",
+      "name": "SetCompleteForPartyMember",
       "address": "0058b5b0",
       "lines": [
         {
@@ -383,7 +383,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q4",
       "calledFunctions": [
-        "Q34_SetCompleteForPartyMember",
+        "SetCompleteForPartyMember",
         "GetPlayerData",
         "GetQuestState",
         "UnitGetRoom",
@@ -414,7 +414,7 @@
       ]
     },
     {
-      "name": "Q34_PropagateCompleteToParty",
+      "name": "PropagateCompleteToParty",
       "address": "0058b680",
       "lines": [
         {
@@ -424,7 +424,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q4",
       "calledFunctions": [
-        "Q34_PropagateCompleteToParty",
+        "PropagateCompleteToParty",
         "GetPlayerData",
         "GetQuestState",
         "GetPartyId",
@@ -451,7 +451,7 @@
       ]
     },
     {
-      "name": "Q34_SetCannotComplete",
+      "name": "SetCannotComplete",
       "address": "0058b6d0",
       "lines": [
         {
@@ -461,11 +461,11 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q4",
       "calledFunctions": [
-        "Q34_SetCannotComplete",
+        "SetCannotComplete",
         "GetPlayerData",
         "GetQuestState",
         "SetQuestState",
-        "QUEST_SendQuestStatePacket"
+        "SendQuestStatePacket"
       ],
       "usedTypes": [
         "D2UnitDataPlayerStrc",
@@ -489,7 +489,7 @@
       ]
     },
     {
-      "name": "Q34_PlayCompletionSound",
+      "name": "PlayCompletionSound",
       "address": "0058b730",
       "lines": [
         {
@@ -499,7 +499,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q4",
       "calledFunctions": [
-        "Q34_PlayCompletionSound",
+        "PlayCompletionSound",
         "GetPlayerData",
         "GetQuestState",
         "SetupUpdateEvent_AttachEventSound"
@@ -526,7 +526,7 @@
       ]
     },
     {
-      "name": "Q34_OnNihlathakSpeak",
+      "name": "OnNihlathakSpeak",
       "address": "0058b770",
       "lines": [
         {
@@ -536,8 +536,8 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q4",
       "calledFunctions": [
-        "Q34_OnNihlathakSpeak",
-        "QUEST_SetStateAndBroadcast"
+        "OnNihlathakSpeak",
+        "SetStateAndBroadcast"
       ],
       "usedTypes": [
         "D2QuestDataA5Q4Strc",
@@ -558,7 +558,7 @@
       ]
     },
     {
-      "name": "Q34_Callback08_MonsterKilled",
+      "name": "MonsterKilledCallback",
       "address": "0058b7a0",
       "lines": [
         {
@@ -568,14 +568,14 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q4",
       "calledFunctions": [
-        "Q34_CheckNearNihlathak",
-        "Q34_SetCannotComplete",
-        "Q34_Callback08_MonsterKilled",
+        "CheckNearNihlathak",
+        "SetCannotComplete",
+        "MonsterKilledCallback",
         "UnitGetRoom",
         "IteratePlayerOrMonsterUnits",
-        "QUEST_SetQuestRecordState",
+        "SetQuestRecordState",
         "NotifyPlayersAboutEvent",
-        "QUEST_SetStateFlag",
+        "SetStateFlag",
         "AddQuestTimer"
       ],
       "usedTypes": [
@@ -595,7 +595,7 @@
       ]
     },
     {
-      "name": "Q34_ActiveFilter",
+      "name": "ActiveFilter",
       "address": "0058b870",
       "lines": [
         {
@@ -605,7 +605,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q4",
       "calledFunctions": [
-        "Q34_ActiveFilter",
+        "ActiveFilter",
         "GetQuestState"
       ],
       "usedTypes": [
@@ -639,7 +639,7 @@
       ]
     },
     {
-      "name": "Q34_SetAnyaTimerEvent",
+      "name": "SetAnyaTimerEvent",
       "address": "0058b900",
       "lines": [
         {
@@ -649,7 +649,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q4",
       "calledFunctions": [
-        "Q34_SetAnyaTimerEvent",
+        "SetAnyaTimerEvent",
         "GetQuestDataByQuestNoInternal",
         "SetEvent"
       ],
@@ -671,7 +671,7 @@
       ]
     },
     {
-      "name": "Q34_SpawnNihlathakPortalTimer",
+      "name": "SpawnNihlathakPortalTimer",
       "address": "0058b940",
       "lines": [
         {
@@ -681,9 +681,9 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q4",
       "calledFunctions": [
-        "Q34_SpawnNihlathakPortalTimer",
+        "SpawnNihlathakPortalTimer",
         "GetQuestDataByQuestNoInternal",
-        "Q34_SpawnNihlathakPortal",
+        "SpawnNihlathakPortal",
         "SetEvent"
       ],
       "usedTypes": [
@@ -705,7 +705,7 @@
       ]
     },
     {
-      "name": "Q34_Callback13_PlayerStartedGame",
+      "name": "PlayerStartedGameCallback",
       "address": "0058b990",
       "lines": [
         {
@@ -715,13 +715,13 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q4",
       "calledFunctions": [
-        "Q34_Callback13_PlayerStartedGame",
+        "PlayerStartedGameCallback",
         "GetPlayerData",
         "FindWaypointIdByLevelId",
         "CheckWaypoint",
         "GetQuestState",
-        "QUEST_SetStateAndBroadcast",
-        "QUEST_SetStateFlag"
+        "SetStateAndBroadcast",
+        "SetStateFlag"
       ],
       "usedTypes": [
         "D2QuestArgStrc",
@@ -744,7 +744,7 @@
       ]
     },
     {
-      "name": "Q34_Callback03_ChangedLevel",
+      "name": "ChangedLevelCallback",
       "address": "0058bab0",
       "lines": [
         {
@@ -754,10 +754,10 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q4",
       "calledFunctions": [
-        "Q34_Callback03_ChangedLevel",
-        "QUEST_SetStateFlag",
+        "ChangedLevelCallback",
+        "SetStateFlag",
         "IteratePlayerOrMonsterUnits",
-        "QUEST_SetStateAndBroadcast"
+        "SetStateAndBroadcast"
       ],
       "usedTypes": [
         "D2QuestArgStrc",
@@ -777,7 +777,7 @@
       ]
     },
     {
-      "name": "Q34_InitData",
+      "name": "InitData",
       "address": "0058bb20",
       "lines": [
         {
@@ -787,10 +787,10 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q4",
       "calledFunctions": [
-        "Q34_InitData",
+        "InitData",
         "memset",
         "AllocServerMemory",
-        "QUESTGUID_SetPlayerCountToZero"
+        "SetPlayerCountToZero"
       ],
       "usedTypes": [
         "D2QuestDataA5Q4Strc",
@@ -805,7 +805,7 @@
       ]
     },
     {
-      "name": "Q34_ClaimReward",
+      "name": "ClaimReward",
       "address": "0058bc00",
       "lines": [
         {
@@ -815,7 +815,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q4",
       "calledFunctions": [
-        "Q34_ClaimReward",
+        "ClaimReward",
         "GetPlayerData",
         "SetQuestState",
         "UnsetQuestState",
@@ -840,7 +840,7 @@
       ]
     },
     {
-      "name": "Q34_OnNihlathakAI",
+      "name": "OnNihlathakAI",
       "address": "0058bc40",
       "lines": [
         {
@@ -850,9 +850,9 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q4",
       "calledFunctions": [
-        "Q34_OnNihlathakAI",
+        "OnNihlathakAI",
         "GetQuestDataByQuestNoInternal",
-        "QUEST_SetStateAndBroadcast"
+        "SetStateAndBroadcast"
       ],
       "usedTypes": [
         "D2QuestDataStrc",
@@ -867,7 +867,7 @@
       ]
     },
     {
-      "name": "Q34_NpcSpawnPortalInAct5",
+      "name": "NpcSpawnPortalInAct5",
       "address": "0058bc80",
       "lines": [
         {
@@ -877,7 +877,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q4",
       "calledFunctions": [
-        "Q34_NpcSpawnPortalInAct5",
+        "NpcSpawnPortalInAct5",
         "GetQuestDataByQuestNoInternal",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",

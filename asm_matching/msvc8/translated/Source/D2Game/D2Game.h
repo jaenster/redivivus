@@ -859,7 +859,7 @@ struct D2MonsterPathParamStrc {
     /* 0x04 */ struct D2UnitStrc * pLastTarget; // DynamicPath target unit cached by GetPathCount
     /* 0x08 */ int32_t nLastTargetX;
     /* 0x0C */ int32_t nLastTargetY;
-    /* 0x10 */ int32_t nVelocity; // applied as UNITSTAT_velocitypercent by MONSTER_SetVelocityPercent
+    /* 0x10 */ int32_t nVelocity; // applied as UNITSTAT_velocitypercent by sSetVelocityPercent
     /* 0x14 */ int32_t nDistanceToTarget;
     /* 0x18 */ int32_t nPathTypeOverride; // one-shot override consumed and cleared by AddGamePathCount
     /* 0x1C */ int32_t nVelocityOverride; // one-shot; ApplyCombatAndMonStats halts unless -126..126
@@ -1341,7 +1341,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2QuestDataA1Q3Strc {
     /* 0x14 */ D2QuestGUIDStrc sQuestGUID; // Player tracking for quest item holders
     /* 0x98 */ int32_t nMalusMode; // Malus object mode/state
     /* 0x9C */ int32_t nQuestItemCount; // Counter for quest item tracking
-    /* 0xA0 */ bool bPartyHasMalus; // Set by Q03_CheckPlayerHasMalus when a party member carries the Horadric Malus; cleared+read by Q03_CheckPartyHasMalus
+    /* 0xA0 */ bool bPartyHasMalus; // Set by CheckPlayerHasMalus when a party member carries the Horadric Malus; cleared+read by sCheckPartyHasMalus
     /* 0xA1 */ uint8_t bSequenceReady; // Checked to trigger sequence filter for next quest
     /* 0xA2 */ uint8_t field_0xA2;
     /* 0xA3 */ uint8_t field_0xA3;
@@ -1381,8 +1381,8 @@ struct D2QuestDataA1Q4SubStrc {
     /* 0x3A */ uint8_t bPendingCairnActivation;
     /* 0x3B */ uint8_t bNpcDialogState2;
     /* 0x3C */ int32_t nCairnAnimState;
-    /* 0x40 */ uint32_t nStonesUnitGUID; // Cairn Stones object GUID used for red-portal placement; Q04_SpawnTristramPortal FindUnitFromTable(UNIT_OBJECT)
-    /* 0x44 */ uint8_t bPortalSpawnPending[5]; // Red Tristram portal spawn pending; cleared by Q04_SpawnTristramPortal on spawn/abort
+    /* 0x40 */ uint32_t nStonesUnitGUID; // Cairn Stones object GUID used for red-portal placement; SpawnTristramPortal FindUnitFromTable(UNIT_OBJECT)
+    /* 0x44 */ uint8_t bPortalSpawnPending[5]; // Red Tristram portal spawn pending; cleared by SpawnTristramPortal on spawn/abort
     /* 0x49 */ uint8_t bPortalArmed;
     /* 0x4A */ bool bStonesRolled;
     /* 0x4B */ uint8_t bRewardReady;
@@ -1401,7 +1401,7 @@ struct D2QuestDataA1Q4SubStrc {
     /* 0x61 */ uint8_t field_0x61;
     /* 0x62 */ uint8_t field_0x62;
     /* 0x63 */ uint8_t field_0x63;
-    /* 0x64 */ int nRewardRetryCount; // Anchor of a 4-byte counter (0x64-0x67). Q04_Callback_11 (0x592250) decrements *(int*)&field_0x64 when ITEM_RewardItemInInventory fails to grant the Deciphered scroll. Type left as byte; only the anchor is named.
+    /* 0x64 */ int nRewardRetryCount; // Anchor of a 4-byte counter (0x64-0x67). Q04_Callback_11 (0x592250) decrements *(int*)&field_0x64 when ItemRewardItemInInventory fails to grant the Deciphered scroll. Type left as byte; only the anchor is named.
     /* 0x68 */ uint8_t field_0x68;
     /* 0x69 */ uint8_t field_0x69;
     /* 0x6A */ uint8_t field_0x6A;
@@ -1444,13 +1444,13 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2QuestDataA1Q4Strc {
 #define D2_DEFINED_D2QuestDataA1Q5Strc
 D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2QuestDataA1Q5Strc {
     /* 0x000 */ int32_t aPlayersInTowerGUIDs[12]; // Player GUIDs in tower (secondary tracking list)
-    /* 0x030 */ uint16_t nPlayersInTowerCount; // Number of players in tower; unsigned word: every read is MOVZX (Q05_Callback00_NpcActivate 00594c50)
+    /* 0x030 */ uint16_t nPlayersInTowerCount; // Number of players in tower; unsigned word: every read is MOVZX (NpcActivateCallback 00594c50)
     /* 0x032 */ int16_t field_0x32;
     /* 0x034 */ int32_t aPlayersForRewardGUIDs[12]; // Player GUIDs eligible for reward (primary list)
-    /* 0x064 */ uint16_t nPlayersForRewardCount; // Number of players for reward; unsigned word: every read is MOVZX (Q05_Callback00_NpcActivate 00594c50)
+    /* 0x064 */ uint16_t nPlayersForRewardCount; // Number of players for reward; unsigned word: every read is MOVZX (NpcActivateCallback 00594c50)
     /* 0x066 */ int16_t field_0x66;
-    /* 0x068 */ int32_t nCountessChestGUID_0[8]; // Countess chest object GUID [0]; array base at +0x68 iterated by Q05_SpawnCountessDeathEffect
-    /* 0x088 */ uint16_t nCountessChestCount; // Count of valid chest GUIDs; checked as ushort gate in Q05_SpawnCountessDeathEffect
+    /* 0x068 */ int32_t nCountessChestGUID_0[8]; // Countess chest object GUID [0]; array base at +0x68 iterated by SpawnCountessDeathEffect
+    /* 0x088 */ uint16_t nCountessChestCount; // Count of valid chest GUIDs; checked as ushort gate in SpawnCountessDeathEffect
     /* 0x08A */ uint8_t field_0x8a;
     /* 0x08B */ uint8_t field_0x8b;
     /* 0x08C */ D2QuestGUIDStrc sQuestGUID; // Main quest player tracking
@@ -1459,7 +1459,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2QuestDataA1Q5Strc {
     /* 0x119 */ bool bDeathEffectPlayed; // Countess death visual effect played
     /* 0x11A */ bool bQuestCompleted; // Quest completion flag
     /* 0x11B */ uint8_t bTalkedToNPC; // NPC conversation triggered
-    /* 0x11C */ uint8_t field_0x11c; // only access: MOV byte ptr [ESI+0x11c],0 in Q05_TimerNotifyCompletion (005954e3)
+    /* 0x11C */ uint8_t field_0x11c; // only access: MOV byte ptr [ESI+0x11c],0 in TimerNotifyCompletion (005954e3)
     /* 0x11D */ uint8_t pad_0x11d[3];
 }; __pragma(pack(pop)) D2_PACKED_END
 #endif // D2_DEFINED_D2QuestDataA1Q5Strc
@@ -1494,7 +1494,7 @@ struct D2QuestDataA2Q1Strc {
     /* 0x04 */ struct D2RoomStrc * pRadamentRoom; // struct D2RoomStrc* where Radament was killed
     /* 0x08 */ uint8_t bSpokeToAtma; // Set when player talked to Atma after killing Radament
     /* 0x09 */ uint8_t bRadamentCompleteNotified;
-    /* 0x0A */ bool bEndCallbackScheduled; // Set when Q09_OnEndCallback timer is scheduled
+    /* 0x0A */ bool bEndCallbackScheduled; // Set when OnEndCallback timer is scheduled
     /* 0x0B */ uint8_t field_0xB;
     /* 0x0C */ int32_t nBookOfSkillDropCount; // Number of Book of Skill items to drop for party members
     /* 0x10 */ bool bRewardPending; // Set when quest reward is still awaiting from a previous game
@@ -1575,10 +1575,10 @@ struct D2QuestDataA2Q4Strc {
     /* 0x24 */ int32_t nHaremBlockerY;
     /* 0x28 */ int32_t nJerhynX;
     /* 0x2C */ int32_t nJerhynY;
-    /* 0x30 */ D2CoordStrc sSummonerCoords; // Summoner position, copied out whole by Q12_GetSummonerCoords
+    /* 0x30 */ D2CoordStrc sSummonerCoords; // Summoner position, copied out whole by GetSummonerCoords
     /* 0x38 */ int32_t nJerhynObjectGUID; // GUID of the Jerhyn object unit
     /* 0x3C */ int32_t nJerhynMonsterGUID; // GUID of the Jerhyn monster unit used for AI control
-    /* 0x40 */ uint16_t nPortalPlacedState; // Sanctuary entrance portal-placement state, always accessed as a word; 2 = placed (Q12_IsSanctuaryComplete)
+    /* 0x40 */ uint16_t nPortalPlacedState; // Sanctuary entrance portal-placement state, always accessed as a word; 2 = placed (IsSanctuaryComplete)
     /* 0x42 */ short nObjectOperateState1; // Object operate state for Harem entrance
     /* 0x44 */ short nObjectOperateState2; // Object operate state for Palace Cellar entrance
     /* 0x46 */ uint8_t bHaremBlockerNeutral;
@@ -1605,20 +1605,20 @@ struct D2QuestDataA2Q6Strc {
     /* 0x00 */ uint8_t field_0x0; // cleared in OnEndCallback
     /* 0x01 */ uint8_t bTombEntered; // set=1 in Callback_08 when player enters Duriel's chamber; gating Cain ActiveFilter
     /* 0x02 */ uint8_t field_0x2;
-    /* 0x03 */ uint8_t bPortalTimerArmed; // set=1 in OnStaffUsedInOrifice to prevent duplicate Q14_TimerCreatePortal
+    /* 0x03 */ uint8_t bPortalTimerArmed; // set=1 in OnStaffUsedInOrifice to prevent duplicate TimerCreatePortal
     /* 0x04 */ uint8_t bOrificeObjectPresent;
     /* 0x05 */ uint8_t bTyraelObjectPresent; // checked in Callback_08 for Tyrael anim
-    /* 0x06 */ uint8_t bChamberObjectPresent; // set=1 in Objects_InitFn37 when the Tal Rasha chamber quest object spawns
+    /* 0x06 */ uint8_t bChamberObjectPresent; // set=1 in InitFuncTombChamberObject when the Tal Rasha chamber quest object spawns
     /* 0x07 */ uint8_t field_0x7;
     /* 0x08 */ uint8_t bJerhynSpokeFlag; // set/cleared in Callback_02 for Jerhyn dialog
     /* 0x09 */ uint8_t bTyraelPortalFlag; // set in Callback_11 Tyrael portal spawn
     /* 0x0A */ uint8_t bDragoneyeSpokenFlag; // set in Callback_11 Drognan msg 0x1ba
-    /* 0x0B */ uint8_t bPortalCreated; // returned directly by Q14_GetPortalCreatedFlag / Q14_IsPortalNotCreated
+    /* 0x0B */ uint8_t bPortalCreated; // returned directly by GetPortalCreatedFlag / IsPortalNotCreated
     /* 0x0C */ uint8_t nStateResumeFlag; // set in Callback_13, checked in ActiveFilter
     /* 0x0D */ uint8_t field_0xD; // set in Callback_13
-    /* 0x0E */ uint8_t bStaffInserted; // set=1 in Q14_OnStaffUsedInOrifice; blocks Izual placement when set
+    /* 0x0E */ uint8_t bStaffInserted; // set=1 in OnStaffUsedInOrifice; blocks Izual placement when set
     /* 0x0F */ uint8_t bTyraelPortalSpawnLock; // lock flag for portal spawn in Callback_11
-    /* 0x10 */ uint8_t bIzualLocationSet; // set/cleared in Q14_SetTyraelState (aliased as A4Q1.bIzualLocationSet off +0x10); Izual/Tyrael placement located
+    /* 0x10 */ uint8_t bIzualLocationSet; // set/cleared in SetTyraelState (aliased as A4Q1.bIzualLocationSet off +0x10); Izual/Tyrael placement located
     /* 0x11 */ uint8_t field_0x11;
     /* 0x12 */ uint8_t field_0x12;
     /* 0x13 */ uint8_t field_0x13;
@@ -1627,7 +1627,7 @@ struct D2QuestDataA2Q6Strc {
     /* 0x1C */ int field_0x1C;
     /* 0x20 */ int nOrificeObjectGUID;
     /* 0x24 */ int field_0x24;
-    /* 0x28 */ int nChamberObjectGUID; // GUID of the Tal Rasha chamber quest object; set in Objects_InitFn37
+    /* 0x28 */ int nChamberObjectGUID; // GUID of the Tal Rasha chamber quest object; set in InitFuncTombChamberObject
     /* 0x2C */ int nTyraelObjectGUID; // FindUnitFromTable(OBJECT, guid) in Callback_08
     /* 0x30 */ int field_0x30;
     /* 0x34 */ int nHoradricStaffTombLevelId; // correct tomb levelId from GetHoradricStaffTombLevelId
@@ -1638,8 +1638,8 @@ struct D2QuestDataA2Q6Strc {
     /* 0x3D */ uint8_t bCompletedPlayerJoined; // set in Callback_13 for rejoining players
     /* 0x3E */ uint8_t field_0x3E;
     /* 0x3F */ uint8_t field_0x3F;
-    /* 0x40 */ struct D2UnitStrc * pTyraelSpawnAnchor; // candidate Tyrael spawn anchor unit; set in Q14_IsNpcStationary, distance-tested in Q14_CheckUnitDistanceToTyrael (off +0x40)
-    /* 0x44 */ bool bTyraelSpawnSpotOccupied; // Set to 1 by Q14_CheckUnitDistanceToTyrael when a player is within distance 0xC of pTyraelSpawnAnchor; cleared and tested by Q14_IsNpcStationary. Only ever accessed as a byte (0059df46/0059df85/0059df93).
+    /* 0x40 */ struct D2UnitStrc * pTyraelSpawnAnchor; // candidate Tyrael spawn anchor unit; set in IsNpcStationary, distance-tested in CheckUnitDistanceToTyrael (off +0x40)
+    /* 0x44 */ bool bTyraelSpawnSpotOccupied; // Set to 1 by CheckUnitDistanceToTyrael when a player is within distance 0xC of pTyraelSpawnAnchor; cleared and tested by IsNpcStationary. Only ever accessed as a byte (0059df46/0059df85/0059df93).
     /* 0x45 */ uint8_t field_0x45;
     /* 0x46 */ uint8_t field_0x46;
     /* 0x47 */ uint8_t field_0x47;
@@ -1708,11 +1708,11 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2QuestDataA3Q1Strc {
 #ifndef D2_DEFINED_D2QuestDataA3Q2Strc
 #define D2_DEFINED_D2QuestDataA3Q2Strc
 D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2QuestDataA3Q2Strc {
-    /* 0x00 */ uint8_t bSewerStairsInitialized; // Set to 1 by Objects_InitFn41_SewerStairs
+    /* 0x00 */ uint8_t bSewerStairsInitialized; // Set to 1 by InitFuncSewerStairs
     /* 0x01 */ uint8_t bQuestCompleted; // Set true in Q19_Callback_11 (dialog 0x21f) via pA1Q2 cast; checked in Q19_Callback_02 to trigger RewardAwaits broadcast
     /* 0x02 */ uint8_t field_0x2;
     /* 0x03 */ uint8_t field_0x3;
-    /* 0x04 */ int32_t nSewerStairsGUID; // GUID of the Kurast sewer stairs object (Objects_InitFn41_SewerStairs)
+    /* 0x04 */ int32_t nSewerStairsGUID; // GUID of the Kurast sewer stairs object (InitFuncSewerStairs)
     /* 0x08 */ int32_t nSewerStairsUpdateMode; // Update flag for the sewer stairs; set to 2 once the lever (OperateFn 45) opens them
     /* 0x0C */ int32_t nKhalimsEyeCount; // Incremented when player finds eye
     /* 0x10 */ int32_t nKhalimsFlailCount; // Khalim's Flail tracking
@@ -1739,10 +1739,10 @@ struct D2QuestDataA3Q3Strc {
     /* 0x05 */ uint8_t field_0x5;
     /* 0x06 */ uint8_t field_0x6;
     /* 0x07 */ uint8_t field_0x7;
-    /* 0x08 */ int32_t nGidbinnX; // X of the Gidbinn object (objects.txt InitFn 25, Objects_InitFn25_Gidbinn); Q20_QuestUpdate passes it as the X of FindRoomBySubtileCoordinates
-    /* 0x0C */ int32_t nGidbinnY; // Y of the Gidbinn object (InitFn 25); the Y of FindRoomBySubtileCoordinates in Q20_QuestUpdate
-    /* 0x10 */ int32_t nAltarX; // X of the Gidbinn altar object (InitFn 39, Objects_InitFn39_GidbinnAltar); Q20_GetSerpentLocation returns it as X
-    /* 0x14 */ int32_t nAltarY; // Y of the Gidbinn altar object (InitFn 39); Q20_GetSerpentLocation returns it as Y
+    /* 0x08 */ int32_t nGidbinnX; // X of the Gidbinn object (objects.txt InitFn 25, InitFuncGidbinn); QuestUpdate passes it as the X of FindRoomBySubtileCoordinates
+    /* 0x0C */ int32_t nGidbinnY; // Y of the Gidbinn object (InitFn 25); the Y of FindRoomBySubtileCoordinates in QuestUpdate
+    /* 0x10 */ int32_t nAltarX; // X of the Gidbinn altar object (InitFn 39, InitFuncGidbinnAltar); GetSerpentLocation returns it as X
+    /* 0x14 */ int32_t nAltarY; // Y of the Gidbinn altar object (InitFn 39); GetSerpentLocation returns it as Y
     /* 0x18 */ bool bSerpentLocationValid; // Checked in GetSerpentLocation and QuestUpdate (byte at +0x18)
     /* 0x19 */ uint8_t field_0x19;
     /* 0x1A */ uint8_t field_0x1A;
@@ -1752,7 +1752,7 @@ struct D2QuestDataA3Q3Strc {
     /* 0x21 */ uint8_t field_0x21;
     /* 0x22 */ uint8_t field_0x22;
     /* 0x23 */ uint8_t field_0x23;
-    /* 0x24 */ int32_t nSerpentUnitGUID; // Q20_SpawnUniqueSerpent (005b9930) writes pSerpentUnit->nUnitGUID here after spawning the unique serpent pack (monClass 0x197). Distinct from nSerpentObjectGUID (+0x28); write site is the only reference
+    /* 0x24 */ int32_t nSerpentUnitGUID; // sSpawnUniqueSerpent (005b9930) writes pSerpentUnit->nUnitGUID here after spawning the unique serpent pack (monClass 0x197). Distinct from nSerpentObjectGUID (+0x28); write site is the only reference
     /* 0x28 */ int32_t nSerpentObjectGUID; // GUID of serpent altar object (ActivateSerpentObject)
     /* 0x2C */ int32_t nQuestStage; // Quest progress stage (2=complete, used in Callback_13)
 };
@@ -1760,7 +1760,7 @@ struct D2QuestDataA3Q3Strc {
 #ifndef D2_DEFINED_D2QuestDataA3Q4Strc
 #define D2_DEFINED_D2QuestDataA3Q4Strc
 struct D2QuestDataA3Q4Strc {
-    /* 0x00 */ uint8_t bBirdDropped; // Set when golden bird has been dropped; checked by Q22_IsGoldenBirdQuestActive
+    /* 0x00 */ uint8_t bBirdDropped; // Set when golden bird has been dropped; checked by IsGoldenBirdQuestActive
     /* 0x01 */ uint8_t bCanDropBird; // Init to 1; enables bird drop in CheckGoldenBirdDropConditions
     /* 0x02 */ bool bBossKillTracking; // Boss kill tracking flag for Callback_08
     /* 0x03 */ uint8_t field_0x3;
@@ -1784,13 +1784,13 @@ struct D2QuestDataA3Q4Strc {
 #ifndef D2_DEFINED_D2QuestDataA3Q5Strc
 #define D2_DEFINED_D2QuestDataA3Q5Strc
 struct D2QuestDataA3Q5Strc {
-    /* 0x00 */ int32_t nLastKilledCouncilGUID; // GUID of the council member whose kill emptied the count; written by Q22_Callback08_MonsterKilled, read by Q22_PlayerCheckNearTravincal
+    /* 0x00 */ int32_t nLastKilledCouncilGUID; // GUID of the council member whose kill emptied the count; written by MonsterKilledCallback, read by PlayerCheckNearTravincal
     /* 0x04 */ uint8_t nTrackedCouncilByte0; // Byte 0 of tracked council GUID / notify flag from Callback_11
-    /* 0x05 */ bool bCouncilTrackingActive; // Council-kill / Compelling-Orb sequence active. Set in Q22_TrackCouncilKill; read (as bViperAmuletInitialized) by Q22_PlayerUpdateBlackenedTempleState to advance log to Step0x03
+    /* 0x05 */ bool bCouncilTrackingActive; // Council-kill / Compelling-Orb sequence active. Set in TrackCouncilKill; read (as bViperAmuletInitialized) by PlayerUpdateBlackenedTempleState to advance log to Step0x03
     /* 0x06 */ uint8_t field_0x6;
     /* 0x07 */ uint8_t field_0x7;
     /* 0x08 */ int32_t bLamEsenComplete; // Set from Lam Esen quest state
-    /* 0x0C */ bool bJerhynAiActive; // Jerhyn/Ormus quest AI active flag. Set in OBJOP altar after Khalim's Will used; read by Objects_InitFn53/Q22_ActiveFilter to gate post-completion appearance/gossip
+    /* 0x0C */ bool bJerhynAiActive; // Jerhyn/Ormus quest AI active flag. Set in OBJOP altar after Khalim's Will used; read by Objects_InitFn53/ActiveFilter to gate post-completion appearance/gossip
     /* 0x0D */ bool bFirstFlailDropped; // First Khalim's Flail dropped
     /* 0x0E */ bool bBoxDropped; // Box dropped from council
     /* 0x0F */ uint8_t field_0x0F;
@@ -1841,10 +1841,10 @@ struct D2QuestDataA3Q6Strc {
 #define D2_DEFINED_D2QuestDataA3Q7Strc
 struct D2QuestDataA3Q7Strc {
     /* 0x00 */ bool bHasSpawnCoords; // Set when Dark Wanderer spawn coords are valid
-    /* 0x01 */ bool bQuestCompleted; // Initialized true in Q24_InitData via pA1Q2 cast (A1Q2::bQuestCompleted offset 1); tracks transition-actor quest completion latch
+    /* 0x01 */ bool bQuestCompleted; // Initialized true in InitData via pA1Q2 cast (A1Q2::bQuestCompleted offset 1); tracks transition-actor quest completion latch
     /* 0x02 */ bool bCoordsAdjusted; // Set after coords adjusted in GetDarkWandererSpawnCoords
     /* 0x03 */ uint8_t field_0x3;
-    /* 0x04 */ D2CoordStrc tDarkWandererCoords; // Dark Wanderer spawn coordinates, copied to and from Q24_GetDarkWandererSpawnCoords's coord record
+    /* 0x04 */ D2CoordStrc tDarkWandererCoords; // Dark Wanderer spawn coordinates, copied to and from GetDarkWandererSpawnCoords's coord record
     /* 0x0C */ bool bPortalsSpawned; // Set after portals spawned in TimerCallback
     /* 0x0D */ bool bTimerStarted; // Set when portal timer started
     /* 0x0E */ uint8_t field_0x0E;
@@ -1907,7 +1907,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2QuestDataA4Q2Strc {
 #ifndef D2_DEFINED_D2QuestDataA4Q3Strc
 #define D2_DEFINED_D2QuestDataA4Q3Strc
 struct D2QuestDataA4Q3Strc {
-    /* 0x00 */ uint16_t nForgeStage; // Hellforge object stage: 0 untouched, 2 when the soulstone is placed, 3 when the 3rd hammer strike smashes it (OBJOP_A4Q3_HellforgeSmash 0x005b5c10)
+    /* 0x00 */ uint16_t nForgeStage; // Hellforge object stage: 0 untouched, 2 when the soulstone is placed, 3 when the 3rd hammer strike smashes it (ObjOpHellforgeSmash 0x005b5c10)
     /* 0x02 */ uint8_t bForgeQuestAccepted; // Cain talked - quest accepted
     /* 0x03 */ uint8_t bDropActive; // Forge rune drop sequence active
     /* 0x04 */ uint8_t bSetupUpdateFlag; // Unit setup update flag set
@@ -1915,7 +1915,7 @@ struct D2QuestDataA4Q3Strc {
     /* 0x06 */ uint8_t field_0x06; // padding
     /* 0x07 */ uint8_t field_0x07; // padding
     /* 0x08 */ int nGemQuality; // Gem quality level for drops (4->1)
-    /* 0x0C */ int nHammerStrikeCount; // Number of Hellforge Hammer strikes on the anvil; smash only fires on the 3rd (OBJOP_A4Q3_HellforgeSmash 0x005b5c10)
+    /* 0x0C */ int nHammerStrikeCount; // Number of Hellforge Hammer strikes on the anvil; smash only fires on the 3rd (ObjOpHellforgeSmash 0x005b5c10)
     /* 0x10 */ int nHammerDropCount; // Count of Hfh items dropped/held
     /* 0x14 */ int nItemsToDrop; // Items to drop per quality iteration
     /* 0x18 */ int field_0x18; // reserved
@@ -1928,18 +1928,18 @@ struct D2QuestDataA4Q3Strc {
 #ifndef D2_DEFINED_D2QuestDataA5Q1Strc
 #define D2_DEFINED_D2QuestDataA5Q1Strc
 struct D2QuestDataA5Q1Strc {
-    /* 0x00 */ struct D2MapAIStrc * pPresetDrlgFile; // Copied preset-object DRLG file (DRLGPRESET_CopyPresetObjects); see Q31_OnPresetObjectLoad map AI moved via TransferMapAI
-    /* 0x04 */ struct D2RoomStrc * pShenkRoom; // struct D2RoomStrc* room where Shenk died (read in Q31_CheckNearShenk, written via Callback_08)
+    /* 0x00 */ struct D2MapAIStrc * pPresetDrlgFile; // Copied preset-object DRLG file (DRLGPRESET_CopyPresetObjects); see OnPresetObjectLoad map AI moved via TransferMapAI
+    /* 0x04 */ struct D2RoomStrc * pShenkRoom; // struct D2RoomStrc* room where Shenk died (read in CheckNearShenk, written via Callback_08)
     /* 0x08 */ uint8_t bLarzukTalked; // Talked to Larzuk NPC 0x1FF msg 0x4E6D
     /* 0x09 */ uint8_t field_0x09; // padding
     /* 0x0A */ uint8_t field_0x0A; // padding
     /* 0x0B */ uint8_t field_0x0B; // padding
     /* 0x0C */ int field_0x0C; // reserved
-    /* 0x10 */ int nShenkMonsterGUID; // Shenk monster UnitGUID; FindUnitFromTable(UNIT_MONSTER) in Q31_OnPresetObjectLoad
+    /* 0x10 */ int nShenkMonsterGUID; // Shenk monster UnitGUID; FindUnitFromTable(UNIT_MONSTER) in OnPresetObjectLoad
     /* 0x14 */ uint8_t field_0x14; // reserved
-    /* 0x15 */ uint8_t bShenkSpawned; // Set when Shenk preset/monster spawned (gates DRLG-map re-attach in Q31_OnPresetObjectLoad)
+    /* 0x15 */ uint8_t bShenkSpawned; // Set when Shenk preset/monster spawned (gates DRLG-map re-attach in OnPresetObjectLoad)
     /* 0x16 */ uint8_t bRewardAccepted; // Larzuk reward accepted (msg 0x4E7A)
-    /* 0x17 */ uint8_t bDrlgMapTaken; // Guard: DRLG map already taken/attached to Shenk AI (Q31_OnPresetObjectLoad)
+    /* 0x17 */ uint8_t bDrlgMapTaken; // Guard: DRLG map already taken/attached to Shenk AI (OnPresetObjectLoad)
 };
 #endif // D2_DEFINED_D2QuestDataA5Q1Strc
 #ifndef D2_DEFINED_D2QuestDataA5Q2Strc
@@ -1967,7 +1967,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2QuestDataA5Q2Strc {
     /* 0x111 */ uint8_t field_0x111;
     /* 0x112 */ uint8_t field_0x112;
     /* 0x113 */ uint8_t field_0x113;
-    /* 0x114 */ int32_t anWussieKillCount[3]; // wussie kills per group; Q32_IncrementWussieKillCount ADD [ESI+EAX*4+0x114]
+    /* 0x114 */ int32_t anWussieKillCount[3]; // wussie kills per group; IncrementWussieKillCount ADD [ESI+EAX*4+0x114]
     /* 0x120 */ int32_t anWussieMonsterGUIDs[15]; // Q32_Callback08 stores [EDI+ECX*4+0x120] with ECX = nWussieMonsterCount
     /* 0x15C */ int32_t nWussieMonsterCount; // Count of wussie monsters tracked
 }; __pragma(pack(pop)) D2_PACKED_END
@@ -1995,13 +1995,13 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2QuestDataA5Q3Strc {
     /* 0x0AC */ uint8_t bMalachaiTalked; // Malah NPC dialog triggered
     /* 0x0AD */ uint8_t bAnyaReachable; // Non-Harrogath level reached
     /* 0x0AE */ uint8_t bAnyaCanRun; // Walk ticks > 5 or reachable
-    /* 0x0AF */ uint8_t bAnyaInTown; // Set when rescued Anya NPC reaches Harrogath town (Q33_IsAnyaInTown)
+    /* 0x0AF */ uint8_t bAnyaInTown; // Set when rescued Anya NPC reaches Harrogath town (IsAnyaInTown)
     /* 0x0B0 */ uint8_t field_0xB0;
     /* 0x0B1 */ uint8_t bAnyaPositionStored; // Stored Anya coords for portal
     /* 0x0B2 */ uint8_t bPortalSpawned; // Town portal spawned near Anya
     /* 0x0B3 */ uint8_t field_0xB3;
     /* 0x0B4 */ int32_t nPortalGUID; // GUID of portal object
-    /* 0x0B8 */ int32_t nPortalSpawnX; // X coord for town-portal spawned near Anya (Q33_SpawnPortalNearAnya)
+    /* 0x0B8 */ int32_t nPortalSpawnX; // X coord for town-portal spawned near Anya (SpawnPortalNearAnya)
     /* 0x0BC */ int32_t nPortalSpawnY; // Y coord for town-portal spawned near Anya
     /* 0x0C0 */ int32_t nAnyaPortalGUID;
     /* 0x0C4 */ POINT sAnyaPosition; // Stored Anya XY coords
@@ -2012,8 +2012,8 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2QuestDataA5Q3Strc {
     /* 0x0DC */ int32_t nWalkTickCount; // Anya walk timer counter
     /* 0x0E0 */ uint8_t bAnyaPositionValid; // Position stored successfully
     /* 0x0E1 */ uint8_t bObjectPresetLoaded; // Preset object found for spawn
-    /* 0x0E2 */ uint8_t bScrollOfResistanceFound; // Set when a party member holds the Scroll of Resistance quest item (Q33_CheckPlayerHasScrollOfResistance)
-    /* 0x0E3 */ uint8_t bFrozenAnyaDespawned; // Set to 1 by Q33_OnFrozenAnyaKilled after frozen-Anya placeholder monster is killed/despawned on reward
+    /* 0x0E2 */ uint8_t bScrollOfResistanceFound; // Set when a party member holds the Scroll of Resistance quest item (CheckPlayerHasScrollOfResistance)
+    /* 0x0E3 */ uint8_t bFrozenAnyaDespawned; // Set to 1 by OnFrozenAnyaKilled after frozen-Anya placeholder monster is killed/despawned on reward
     /* 0x0E4 */ int32_t nPresetObjectGUID; // Preset object GUID for spawn
     /* 0x0E8 */ int32_t field_0xE8;
     /* 0x0EC */ int32_t field_0xEC;
@@ -2026,7 +2026,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2QuestDataA5Q3Strc {
     /* 0x102 */ uint8_t bScrollOfResistanceUsed; // Resistance scroll used
     /* 0x103 */ uint8_t field_0x103;
     /* 0x104 */ struct D2MapAIStrc * pDrlgMap; // DS1 map file reference map AI moved via TransferMapAI
-    /* 0x108 */ struct D2MapAIStrc * pAnyaRescuedDrlgMap; // DS1 map reference for rescued-Anya escort path (Q33_OnPresetObjectLoad2) map AI moved via TransferMapAI
+    /* 0x108 */ struct D2MapAIStrc * pAnyaRescuedDrlgMap; // DS1 map reference for rescued-Anya escort path (OnPresetObjectLoad2) map AI moved via TransferMapAI
     /* 0x10C */ uint8_t bDrlgMapTaken; // DS1 map transferred to AI
     /* 0x10D */ uint8_t bAnyaRescuedMapTaken; // Set when DRLG map transferred to rescued-Anya monster AI (Load2 counterpart to bDrlgMapTaken)
     /* 0x10E */ uint8_t field_0x10E;
@@ -2096,11 +2096,11 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2QuestDataA5Q6Strc {
     /* 0x00 */ D2QuestGUIDStrc sQuestGUID;
     /* 0x84 */ uint8_t field_0x84;
     /* 0x85 */ uint8_t field_0x85;
-    /* 0x86 */ uint8_t bAcceptedQuest; // Set when quest accepted/Tyrael talked (Q36_IsBaalAlive checks this to gate Worldstone descent)
+    /* 0x86 */ uint8_t bAcceptedQuest; // Set when quest accepted/Tyrael talked (IsBaalAlive checks this to gate Worldstone descent)
     /* 0x87 */ uint8_t field_0x87;
     /* 0x88 */ int32_t nPlayersInWorldstone; // Count of players in Worldstone Chamber
     /* 0x8C */ uint8_t * pRoomTarget; // Room where Baal was killed
-    /* 0x90 */ uint8_t bAnyaTransformed; // Set when Anya-rescue prerequisite completes (Q36_SequenceFilter/Q36_Callback_13); gates Ancients-statue gossip and in-progress restore
+    /* 0x90 */ uint8_t bAnyaTransformed; // Set when Anya-rescue prerequisite completes (SequenceFilter/Q36_Callback_13); gates Ancients-statue gossip and in-progress restore
     /* 0x91 */ uint8_t field_0x91;
     /* 0x92 */ uint8_t field_0x92;
     /* 0x93 */ uint8_t field_0x93;
@@ -2114,7 +2114,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2QuestDataA5Q6Strc {
     /* 0xA1 */ uint8_t field_0xa1;
     /* 0xA2 */ uint8_t field_0xa2;
     /* 0xA3 */ uint8_t field_0xa3;
-    /* 0xA4 */ int32_t nQuestFlags; // Quest state flags bitmask sent to client in 0x50 QuestSpecial packet (Q36_SendQuestSpecialPacket)
+    /* 0xA4 */ int32_t nQuestFlags; // Quest state flags bitmask sent to client in 0x50 QuestSpecial packet (sSendQuestSpecialPacket)
 }; __pragma(pack(pop)) D2_PACKED_END
 #endif // D2_DEFINED_D2QuestDataA5Q6Strc
 #ifndef D2_DEFINED_QUESTCALLBACKFN
@@ -2694,7 +2694,7 @@ namespace D2Game { namespace PLAYER { namespace Player {
 void __fastcall COMMAND_playersX(DWORD count);
 }}} // namespace D2Game::PLAYER::Player
 namespace D2Game { namespace Quests { namespace QUESTS { namespace A1Q2 {
-void __fastcall fpExecuteOnUnitFunction(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+void __fastcall ExecuteOnUnitFunc(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
 }}}} // namespace D2Game::Quests::QUESTS::A1Q2
 namespace D2Game { namespace Seed {
 __declspec(noinline) inline int32_t __fastcall RollBetweenMinAndMax(struct D2SeedStrc * pSeed, int32_t nMin, uint32_t nMax);

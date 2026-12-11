@@ -4,7 +4,7 @@
   "file": "Source/D2Game/Monsters/Spawn.cpp",
   "functions": [
     {
-      "name": "GetRoomCorners",
+      "name": "sGetRoomCorners",
       "address": "0054dac0",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Game::Monsters::Monsters::Spawn",
       "calledFunctions": [
-        "GetRoomCorners",
+        "sGetRoomCorners",
         "DrlgRoomGetRoomCoordinates",
         "CoordsRoomToWorld"
       ],
@@ -52,7 +52,7 @@
       ]
     },
     {
-      "name": "CheckWarpSpawnCoords",
+      "name": "sCheckWarpSpawnCoords",
       "address": "0054db50",
       "lines": [
         {
@@ -62,7 +62,7 @@
       ],
       "namespace": "D2Game::Monsters::Monsters::Spawn",
       "calledFunctions": [
-        "CheckWarpSpawnCoords",
+        "sCheckWarpSpawnCoords",
         "DrlgRoomGetLevelIdFromRoom",
         "GetWarpCoordinatesFromRoom",
         "LevelsGetLine",
@@ -100,7 +100,7 @@
       ]
     },
     {
-      "name": "SPAWN_FindRandomPositionForMonster",
+      "name": "FindRandomPositionForMonster",
       "address": "0054dc40",
       "lines": [
         {
@@ -110,12 +110,12 @@
       ],
       "namespace": "D2Game::Monsters::Monsters::Spawn",
       "calledFunctions": [
-        "SPAWN_FindRandomPositionForMonster",
-        "GetRoomCorners",
+        "FindRandomPositionForMonster",
+        "sGetRoomCorners",
         "SpawnMonsterAtRoomPos",
         "GetGridIndex",
         "SpawnMonsterInRoomCoordList",
-        "CheckWarpSpawnCoords"
+        "sCheckWarpSpawnCoords"
       ],
       "usedTypes": [
         "D2RoomCoordListStrc",
@@ -159,7 +159,7 @@
       ]
     },
     {
-      "name": "SPAWN_SpawnMonsterGroupAtRandom",
+      "name": "SpawnMonsterGroupAtRandom",
       "address": "0054ddc0",
       "lines": [
         {
@@ -169,8 +169,8 @@
       ],
       "namespace": "D2Game::Monsters::Monsters::Spawn",
       "calledFunctions": [
-        "SPAWN_SpawnMonsterGroupAtRandom",
-        "GetRoomCorners",
+        "SpawnMonsterGroupAtRandom",
+        "sGetRoomCorners",
         "SpawnMonsterAtRoomPos",
         "GetGridIndex",
         "SpawnMonsterInRoomCoordList"
@@ -218,7 +218,7 @@
       ]
     },
     {
-      "name": "SPAWN_SpawnMonsterWithMinions",
+      "name": "sSpawnMonsterWithMinions",
       "address": "0054df80",
       "lines": [
         {
@@ -228,8 +228,8 @@
       ],
       "namespace": "D2Game::Monsters::Monsters::Spawn",
       "calledFunctions": [
-        "SPAWN_SpawnMonsterWithMinions",
-        "SPAWN_FindRandomPositionForMonster",
+        "sSpawnMonsterWithMinions",
+        "FindRandomPositionForMonster",
         "SpawnMonsterInRoomCoordList",
         "MonStatsMonStats2GetFlagsByBitOffset",
         "CheckClassId",
@@ -277,7 +277,7 @@
       ]
     },
     {
-      "name": "MONSTER_SpawnMonsterGroup",
+      "name": "sSpawnMonsterGroup",
       "address": "0054e090",
       "lines": [
         {
@@ -287,7 +287,7 @@
       ],
       "namespace": "D2Game::Monsters::Monsters::Spawn",
       "calledFunctions": [
-        "MONSTER_SpawnMonsterGroup",
+        "sSpawnMonsterGroup",
         "DrlgRoomGetCoordListFromSubtilePos",
         "SpawnMonsterInRoomCoordList",
         "RandomRandomNumberSelector",
@@ -328,7 +328,7 @@
       ]
     },
     {
-      "name": "SPAWN_SpawnMonsterFormation",
+      "name": "sSpawnMonsterFormation",
       "address": "0054e190",
       "lines": [
         {
@@ -338,8 +338,8 @@
       ],
       "namespace": "D2Game::Monsters::Monsters::Spawn",
       "calledFunctions": [
-        "SPAWN_SpawnMonsterFormation",
-        "SPAWN_SpawnMonsterGroupAtRandom",
+        "sSpawnMonsterFormation",
+        "SpawnMonsterGroupAtRandom",
         "SpawnMonsterAtUnitOffset"
       ],
       "usedTypes": [
@@ -368,7 +368,7 @@
       ]
     },
     {
-      "name": "MONSTER_SetMinionsForBoss",
+      "name": "sSetMinionsForBoss",
       "address": "0054e1e0",
       "lines": [
         {
@@ -378,10 +378,10 @@
       ],
       "namespace": "D2Game::Monsters::Monsters::Spawn",
       "calledFunctions": [
-        "MONSTER_SetMinionsForBoss",
+        "sSetMinionsForBoss",
         "CheckMonsterType",
         "SpawnMonsterAtCoordList",
-        "MONSTER_AddUniqueModifier"
+        "AddUniqueModifier"
       ],
       "usedTypes": [
         "D2RoomCoordListStrc",
@@ -411,7 +411,7 @@
       ]
     },
     {
-      "name": "MONSTER_SpawnUniquePackInRoom",
+      "name": "sSpawnUniquePackInRoom",
       "address": "0054e260",
       "lines": [
         {
@@ -421,9 +421,9 @@
       ],
       "namespace": "D2Game::Monsters::Monsters::Spawn",
       "calledFunctions": [
-        "MONSTER_SpawnUniquePackInRoom",
+        "sSpawnUniquePackInRoom",
         "SpawnUniquePack",
-        "MONSTER_SetMinionsForBoss"
+        "sSetMinionsForBoss"
       ],
       "usedTypes": [
         "D2RoomCoordListStrc",
@@ -453,7 +453,7 @@
       ]
     },
     {
-      "name": "MONSTER_ValidateSpawnForLevel",
+      "name": "sCheckSpawnForLevel",
       "address": "0054e2a0",
       "lines": [
         {
@@ -463,7 +463,7 @@
       ],
       "namespace": "D2Game::Monsters::Monsters::Spawn",
       "calledFunctions": [
-        "MONSTER_ValidateSpawnForLevel"
+        "sCheckSpawnForLevel"
       ],
       "usedTypes": [
         "eD2LevelId",
@@ -482,7 +482,7 @@
       ]
     },
     {
-      "name": "SPAWN_CanRetrySpawn",
+      "name": "sCanRetrySpawn",
       "address": "0054e3a0",
       "lines": [
         {
@@ -492,7 +492,7 @@
       ],
       "namespace": "D2Game::Monsters::Monsters::Spawn",
       "calledFunctions": [
-        "SPAWN_CanRetrySpawn"
+        "sCanRetrySpawn"
       ],
       "usedTypes": [
         "int32_t"
@@ -506,7 +506,7 @@
       ]
     },
     {
-      "name": "SPAWN_SpawnMonsterWithCollisionObj",
+      "name": "sSpawnMonsterWithCollisionObj",
       "address": "0054e490",
       "lines": [
         {
@@ -516,11 +516,11 @@
       ],
       "namespace": "D2Game::Monsters::Monsters::Spawn",
       "calledFunctions": [
-        "SPAWN_SpawnMonsterWithCollisionObj",
+        "sSpawnMonsterWithCollisionObj",
         "CheckIntroductionFlagByInternalQuestId",
         "MonStatsMonStats2GetFlagsByBitOffset",
         "SpawnMonsterAtRoomPos",
-        "SPAWN_CanRetrySpawn",
+        "sCanRetrySpawn",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
         "CreateUnit",
@@ -576,22 +576,22 @@
       "calledFunctions": [
         "SpawnMonster",
         "GetSuperUniquesTxtCount",
-        "SPAWN_UniqueMonster",
+        "SpawnUniqueMonster",
         "DrlgRoomGetLevelIdFromRoom",
         "CheckIntroductionFlagByInternalQuestId",
-        "SPAWN_SpawnMonsterWithCollisionObj",
+        "sSpawnMonsterWithCollisionObj",
         "GetLevelIdFromPopulatedRoom",
         "ReturnMonsterRegionEntryForLevel",
         "MONREGION_RollRandomMonsterType",
         "SpawnUniquePack",
         "SpawnMonsterAtRoomPos",
-        "MONSTER_AddUniqueModifier",
-        "MONSTER_SetMinionsForBoss",
+        "AddUniqueModifier",
+        "sSetMinionsForBoss",
         "GetMonsterClassByDifficulty",
         "CheckMonStatId",
         "GetMonsterBaseId",
-        "MONSTER_SpawnMonsterGroup",
-        "MONSTER_ValidateSpawnForLevel",
+        "sSpawnMonsterGroup",
+        "sCheckSpawnForLevel",
         "MonStatsGetLine",
         "CheckClassId",
         "UnitGetModuloFromSeed",
@@ -637,7 +637,7 @@
       ]
     },
     {
-      "name": "MONSTER_CanSpawnInRoom",
+      "name": "sCanSpawnInRoom",
       "address": "0054ebc0",
       "lines": [
         {
@@ -647,12 +647,12 @@
       ],
       "namespace": "D2Game::Monsters::Monsters::Spawn",
       "calledFunctions": [
-        "MONSTER_CanSpawnInRoom",
+        "sCanSpawnInRoom",
         "DrlgRoomGetLevelIdFromRoom",
         "ReturnMonsterRegionEntryForLevel",
         "GetLevelIdFromPopulatedRoom",
         "GetNumberOfPopulatedRoomsInLevel",
-        "Q27_GetAllSealsActivated"
+        "GetAllSealsActivated"
       ],
       "usedTypes": [
         "D2MonsterRegionStrc",
@@ -698,7 +698,7 @@
       ]
     },
     {
-      "name": "MONSTER_SpawnRoomMonsters",
+      "name": "SpawnRoomMonsters",
       "address": "0054ec90",
       "lines": [
         {
@@ -708,8 +708,8 @@
       ],
       "namespace": "D2Game::Monsters::Monsters::Spawn",
       "calledFunctions": [
-        "MONSTER_SpawnRoomMonsters",
-        "MONSTER_CanSpawnInRoom",
+        "SpawnRoomMonsters",
+        "sCanSpawnInRoom",
         "GetCoordList",
         "GetLevelIdFromPopulatedRoom",
         "ReturnMonsterRegionEntryForLevel",
@@ -717,11 +717,11 @@
         "MONREGION_RollRandomMonsterType",
         "MONSTERREGION_CheckSpawnDensity",
         "SpawnUniquePack",
-        "MONSTER_SetMinionsForBoss",
+        "sSetMinionsForBoss",
         "RollRoomSeed",
-        "SPAWN_SpawnMonsterFormation",
+        "sSpawnMonsterFormation",
         "CheckIfBaseIsFallenOrScarabAndSet",
-        "SPAWN_SpawnMonsterWithMinions"
+        "sSpawnMonsterWithMinions"
       ],
       "usedTypes": [
         "D2MonStatsTxt",
@@ -749,7 +749,7 @@
       ]
     },
     {
-      "name": "MONSTER_InitWanderingMonsterRegion",
+      "name": "sInitWanderingMonsterRegion",
       "address": "0054ef50",
       "lines": [
         {
@@ -759,9 +759,9 @@
       ],
       "namespace": "D2Game::Monsters::Monsters::Spawn",
       "calledFunctions": [
-        "MONSTER_InitWanderingMonsterRegion",
+        "sInitWanderingMonsterRegion",
         "UnitGetModuloFromSeed",
-        "SPAWN_FindRandomPositionForMonster",
+        "FindRandomPositionForMonster",
         "SpawnMonsterAtRoomPos",
         "AddNodeToTable"
       ],
@@ -797,7 +797,7 @@
       ]
     },
     {
-      "name": "MONSTER_InitWanderingForLevel",
+      "name": "sInitWanderingForLevel",
       "address": "0054eff0",
       "lines": [
         {
@@ -807,9 +807,9 @@
       ],
       "namespace": "D2Game::Monsters::Monsters::Spawn",
       "calledFunctions": [
-        "MONSTER_InitWanderingForLevel",
+        "sInitWanderingForLevel",
         "ReturnMonsterRegionEntryForLevel",
-        "MONSTER_InitWanderingMonsterRegion"
+        "sInitWanderingMonsterRegion"
       ],
       "usedTypes": [
         "D2LevelsTxt",
@@ -840,7 +840,7 @@
       ]
     },
     {
-      "name": "MONSTER_TrySpawnWanderingMonster",
+      "name": "TrySpawnWanderingMonster",
       "address": "0054f060",
       "lines": [
         {
@@ -850,10 +850,10 @@
       ],
       "namespace": "D2Game::Monsters::Monsters::Spawn",
       "calledFunctions": [
-        "MONSTER_TrySpawnWanderingMonster",
+        "TrySpawnWanderingMonster",
         "DrlgRoomGetLevelIdFromRoom",
         "LevelsGetLine",
-        "MONSTER_InitWanderingForLevel"
+        "sInitWanderingForLevel"
       ],
       "usedTypes": [
         "D2LevelsTxt",

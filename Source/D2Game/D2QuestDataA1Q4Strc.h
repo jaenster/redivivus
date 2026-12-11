@@ -52,8 +52,8 @@ struct D2QuestDataA1Q4SubStrc {
     /* 0x3A */ uint8_t bPendingCairnActivation;
     /* 0x3B */ uint8_t bNpcDialogState2;
     /* 0x3C */ int32_t nCairnAnimState;
-    /* 0x40 */ uint32_t nStonesUnitGUID; // Cairn Stones object GUID used for red-portal placement; Q04_SpawnTristramPortal FindUnitFromTable(UNIT_OBJECT)
-    /* 0x44 */ uint8_t bPortalSpawnPending[5]; // Red Tristram portal spawn pending; cleared by Q04_SpawnTristramPortal on spawn/abort
+    /* 0x40 */ uint32_t nStonesUnitGUID; // Cairn Stones object GUID used for red-portal placement; SpawnTristramPortal FindUnitFromTable(UNIT_OBJECT)
+    /* 0x44 */ uint8_t bPortalSpawnPending[5]; // Red Tristram portal spawn pending; cleared by SpawnTristramPortal on spawn/abort
     /* 0x49 */ uint8_t bPortalArmed;
     /* 0x4A */ bool bStonesRolled;
     /* 0x4B */ uint8_t bRewardReady;
@@ -72,7 +72,7 @@ struct D2QuestDataA1Q4SubStrc {
     /* 0x61 */ uint8_t field_0x61;
     /* 0x62 */ uint8_t field_0x62;
     /* 0x63 */ uint8_t field_0x63;
-    /* 0x64 */ int nRewardRetryCount; // Anchor of a 4-byte counter (0x64-0x67). Q04_Callback_11 (0x592250) decrements *(int*)&field_0x64 when ITEM_RewardItemInInventory fails to grant the Deciphered scroll. Type left as byte; only the anchor is named.
+    /* 0x64 */ int nRewardRetryCount; // Anchor of a 4-byte counter (0x64-0x67). Q04_Callback_11 (0x592250) decrements *(int*)&field_0x64 when ItemRewardItemInInventory fails to grant the Deciphered scroll. Type left as byte; only the anchor is named.
     /* 0x68 */ uint8_t field_0x68;
     /* 0x69 */ uint8_t field_0x69;
     /* 0x6A */ uint8_t field_0x6A;

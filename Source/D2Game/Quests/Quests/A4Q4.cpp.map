@@ -4,7 +4,7 @@
   "file": "Source/D2Game/Quests/Quests/A4Q4.cpp",
   "functions": [
     {
-      "name": "Q30_Callback00_NpcActivate",
+      "name": "NpcActivateCallback",
       "address": "005b6940",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A4Q4",
       "calledFunctions": [
-        "Q30_Callback00_NpcActivate",
+        "NpcActivateCallback",
         "GetPlayerData",
         "GetQuestState",
         "AddGossipMessageOnMonster",
@@ -39,7 +39,7 @@
       ]
     },
     {
-      "name": "Q30_StatusFilter",
+      "name": "StatusFilter",
       "address": "005b69e0",
       "lines": [
         {
@@ -49,7 +49,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A4Q4",
       "calledFunctions": [
-        "Q30_StatusFilter"
+        "StatusFilter"
       ],
       "usedTypes": [
         "D2BitBufferStrc",
@@ -81,7 +81,7 @@
       ]
     },
     {
-      "name": "Q30_ActiveFilter",
+      "name": "ActiveFilter",
       "address": "005b69f0",
       "lines": [
         {
@@ -91,7 +91,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A4Q4",
       "calledFunctions": [
-        "Q30_ActiveFilter",
+        "ActiveFilter",
         "GetPlayerData",
         "GetQuestState"
       ],
@@ -128,7 +128,7 @@
       ]
     },
     {
-      "name": "Q30_InitData",
+      "name": "InitData",
       "address": "005b6a70",
       "lines": [
         {
@@ -138,7 +138,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A4Q4",
       "calledFunctions": [
-        "Q30_InitData",
+        "InitData",
         "memset"
       ],
       "usedTypes": [

@@ -917,7 +917,7 @@
         "IterateNpcIntroUnits",
         "IterateAllUnits",
         "SUNITPROXY_UpdateNpcProxiesForAct",
-        "INTRONPC_FillInPacketWithIntroNpcIdsInAct",
+        "IntroNPCFillInPacketWithIntroNpcIdsInAct",
         "ForceStartQuest"
       ],
       "usedTypes": [

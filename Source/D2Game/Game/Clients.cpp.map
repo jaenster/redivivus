@@ -627,7 +627,7 @@
         "ITEMS_RecalcAndRefreshInventory",
         "ITEMMODE_ReturnZero3",
         "DrlgRoomGetLevelIdFromRoom",
-        "QUEST_OnPlayerEnteredArea",
+        "OnPlayerEnteredArea",
         "IterateNpcIntroUnits",
         "GAME_OnClientRoomChange",
         "ARENA_UpdatePlayerKillState",
@@ -3056,7 +3056,7 @@
         "NET_D2GS_SERVER_Send_0x23_SetSkill",
         "NET_D2GS_SERVER_Send_LifeManaStaminaLocationUpdate",
         "ITEM_ProcessInventoryUpdates",
-        "CalculateBonusResistances",
+        "CalcBonusResistances",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -3235,7 +3235,7 @@
         "PARTY_RemoveUnitFromParty",
         "FreePets",
         "SUNITPROXY_OnClientRemoved",
-        "QUEST_OnPlayerDisconnect",
+        "OnPlayerDisconnect",
         "PLRTRADE_AbortTrade",
         "UnitGetRoom",
         "AllocDrlgDelete",
@@ -3543,7 +3543,7 @@
         "UnrecoverableInternalErrorHalt",
         "exit",
         "PLAYER_ClearTargetIfMatch",
-        "MONSTER_ClearTargetIfMatch"
+        "ClearTargetIfMatch"
       ],
       "usedTypes": [
         "D2RoomStrc *",

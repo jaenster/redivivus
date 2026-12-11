@@ -4,7 +4,7 @@
   "file": "Source/D2Game/Quests/A2Q4.cpp",
   "functions": [
     {
-      "name": "Q12_ActiveFilter",
+      "name": "ActiveFilter",
       "address": "0059aca0",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q4",
       "calledFunctions": [
-        "Q12_ActiveFilter",
+        "ActiveFilter",
         "GetQuestState"
       ],
       "usedTypes": [
@@ -49,7 +49,7 @@
       ]
     },
     {
-      "name": "Q12_Callback10_PlayerLeavesGame",
+      "name": "PlayerLeavesGameCallback",
       "address": "0059ad40",
       "lines": [],
       "namespace": "D2Game::Quests::QUESTS::A2Q4",
@@ -72,7 +72,7 @@
       ]
     },
     {
-      "name": "Q12_NotifyArcaneComplete",
+      "name": "NotifyArcaneComplete",
       "address": "0059ad50",
       "lines": [
         {
@@ -82,10 +82,10 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q4",
       "calledFunctions": [
-        "Q12_NotifyArcaneComplete",
+        "NotifyArcaneComplete",
         "GetPlayerData",
         "GetQuestState",
-        "QUEST_SendQuestUpdateToPlayer"
+        "SendQuestUpdateToPlayer"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -108,7 +108,7 @@
       ]
     },
     {
-      "name": "Q12_UpdateQuestRecord",
+      "name": "UpdateQuestRecord",
       "address": "0059adb0",
       "lines": [
         {
@@ -118,7 +118,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q4",
       "calledFunctions": [
-        "Q12_UpdateQuestRecord",
+        "UpdateQuestRecord",
         "GetPlayerData",
         "GetQuestState",
         "GetQuestDataByQuestNoInternal",
@@ -148,7 +148,7 @@
       ]
     },
     {
-      "name": "Q12_Callback02_NpcDeactivate",
+      "name": "NpcDeactivateCallback",
       "address": "0059ae60",
       "lines": [
         {
@@ -158,8 +158,8 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q4",
       "calledFunctions": [
-        "QUEST_SetStateAndBroadcast",
-        "Q12_Callback02_NpcDeactivate",
+        "SetStateAndBroadcast",
+        "NpcDeactivateCallback",
         "IteratePlayerOrMonsterUnits"
       ],
       "usedTypes": [
@@ -180,7 +180,7 @@
       ]
     },
     {
-      "name": "Q12_CheckJournalState",
+      "name": "CheckJournalState",
       "address": "0059aec0",
       "lines": [
         {
@@ -190,7 +190,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q4",
       "calledFunctions": [
-        "Q12_CheckJournalState",
+        "CheckJournalState",
         "GetQuestDataByQuestNoInternal"
       ],
       "usedTypes": [
@@ -206,7 +206,7 @@
       ]
     },
     {
-      "name": "Q12_OnJournalActivate",
+      "name": "OnJournalActivate",
       "address": "0059aef0",
       "lines": [
         {
@@ -216,7 +216,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q4",
       "calledFunctions": [
-        "Q12_OnJournalActivate",
+        "OnJournalActivate",
         "IteratePlayerOrMonsterUnits",
         "FindUnitFromTable",
         "ChangeAnimMode",
@@ -239,7 +239,7 @@
       ]
     },
     {
-      "name": "Q12_Callback11_ScrollMessage",
+      "name": "ScrollMessageCallback",
       "address": "0059af50",
       "lines": [
         {
@@ -249,21 +249,21 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q4",
       "calledFunctions": [
-        "Q12_Callback11_ScrollMessage",
+        "ScrollMessageCallback",
         "GetPlayerData",
         "SetQuestState",
-        "QUEST_SendNpcGossipPacket",
+        "SendNpcGossipPacket",
         "GetQuestState",
         "UnsetQuestState",
-        "QUESTGUID_AddPlayerToList",
-        "QUEST_SetStateAndBroadcast",
+        "AddPlayerToList",
+        "SetStateAndBroadcast",
         "UnitGetRoom",
         "GetCoords",
         "FindSpawnableLocation",
         "SERVER_SpawnPortal",
-        "QUEST_SetQuestRecordState",
-        "QUEST_SetStateFlag",
-        "Q12_OnJournalActivate",
+        "SetQuestRecordState",
+        "SetStateFlag",
+        "OnJournalActivate",
         "IteratePlayerOrMonsterUnits"
       ],
       "usedTypes": [
@@ -286,7 +286,7 @@
       ]
     },
     {
-      "name": "Q12_Callback00_NpcActivate",
+      "name": "NpcActivateCallback",
       "address": "0059b1c0",
       "lines": [
         {
@@ -296,12 +296,12 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q4",
       "calledFunctions": [
-        "Q12_Callback00_NpcActivate",
+        "NpcActivateCallback",
         "GetPlayerData",
         "GetQuestControlSeed",
         "AddGossipMessageOnMonster",
         "GetQuestState",
-        "QUEST_HasPlayerParticipated"
+        "HasPlayerParticipated"
       ],
       "usedTypes": [
         "D2QuestArgStrc",
@@ -325,7 +325,7 @@
       ]
     },
     {
-      "name": "Q12_SetCannotComplete",
+      "name": "SetCannotComplete",
       "address": "0059b320",
       "lines": [
         {
@@ -335,7 +335,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q4",
       "calledFunctions": [
-        "Q12_SetCannotComplete",
+        "SetCannotComplete",
         "GetPlayerData",
         "GetQuestState",
         "SetQuestState"
@@ -403,7 +403,7 @@
       ]
     },
     {
-      "name": "Q12_CheckArcaneAndReward",
+      "name": "CheckArcaneAndReward",
       "address": "0059b3f0",
       "lines": [
         {
@@ -413,7 +413,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q4",
       "calledFunctions": [
-        "Q12_CheckArcaneAndReward",
+        "CheckArcaneAndReward",
         "GetPlayerData",
         "GetQuestState",
         "UnitGetRoom",
@@ -446,7 +446,7 @@
       ]
     },
     {
-      "name": "Q12_SequenceFilterInlined",
+      "name": "SequenceFilterInlined",
       "address": "0059b4a0",
       "lines": [
         {
@@ -456,7 +456,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q4",
       "calledFunctions": [
-        "Q12_SequenceFilterInlined",
+        "SequenceFilterInlined",
         "GetQuestDataByQuestNoInternal",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -474,7 +474,7 @@
       ]
     },
     {
-      "name": "Q12_SequenceFilter",
+      "name": "SequenceFilter",
       "address": "0059b500",
       "lines": [
         {
@@ -484,9 +484,9 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q4",
       "calledFunctions": [
-        "Q12_SequenceFilter",
-        "QUEST_SetStateFlag",
-        "Q12_SequenceFilterInlined"
+        "SequenceFilter",
+        "SetStateFlag",
+        "SequenceFilterInlined"
       ],
       "usedTypes": [
         "D2QuestDataStrc"
@@ -500,7 +500,7 @@
       ]
     },
     {
-      "name": "Q12_Callback13_PlayerStartedGame",
+      "name": "PlayerStartedGameCallback",
       "address": "0059b530",
       "lines": [
         {
@@ -510,10 +510,10 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q4",
       "calledFunctions": [
-        "Q12_Callback13_PlayerStartedGame",
+        "PlayerStartedGameCallback",
         "GetPlayerData",
         "GetQuestState",
-        "QUEST_SetQuestRecordState",
+        "SetQuestRecordState",
         "HasQuestItem"
       ],
       "usedTypes": [
@@ -537,7 +537,7 @@
       ]
     },
     {
-      "name": "Q12_OnHoradricStaffAssembled",
+      "name": "OnHoradricStaffAssembled",
       "address": "0059b660",
       "lines": [
         {
@@ -547,11 +547,11 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q4",
       "calledFunctions": [
-        "QUEST_SetStateAndBroadcast",
-        "Q12_OnHoradricStaffAssembled",
+        "SetStateAndBroadcast",
+        "OnHoradricStaffAssembled",
         "GetQuestDataByQuestNoInternal",
-        "Q12_OnJournalActivate",
-        "QUEST_SetStateFlag"
+        "OnJournalActivate",
+        "SetStateFlag"
       ],
       "usedTypes": [
         "SGAMEDATA"
@@ -565,7 +565,7 @@
       ]
     },
     {
-      "name": "A2Q4_OnJerhynCreated_NoOp",
+      "name": "OnJerhynCreatedNoOp",
       "address": "0059b6c0",
       "lines": [
         {
@@ -575,7 +575,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q4",
       "calledFunctions": [
-        "A2Q4_OnJerhynCreated_NoOp"
+        "OnJerhynCreatedNoOp"
       ],
       "dh": "a4395a80",
       "paramStorage": [
@@ -590,7 +590,7 @@
       ]
     },
     {
-      "name": "A2Q4_OnAct2Guard2Created_NoOp",
+      "name": "OnAct2Guard2CreatedNoOp",
       "address": "0059b6d0",
       "lines": [
         {
@@ -600,7 +600,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q4",
       "calledFunctions": [
-        "A2Q4_OnAct2Guard2Created_NoOp"
+        "OnAct2Guard2CreatedNoOp"
       ],
       "dh": "45e69b40",
       "paramStorage": [
@@ -615,7 +615,7 @@
       ]
     },
     {
-      "name": "Q12_CheckJerhynGateOpen",
+      "name": "CheckJerhynGateOpen",
       "address": "0059b6e0",
       "lines": [
         {
@@ -625,7 +625,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q4",
       "calledFunctions": [
-        "Q12_CheckJerhynGateOpen",
+        "CheckJerhynGateOpen",
         "GetQuestDataByQuestNoInternal"
       ],
       "usedTypes": [
@@ -678,7 +678,7 @@
       ]
     },
     {
-      "name": "Objects_InitFn30_HaremBlocker",
+      "name": "InitFuncHaremBlocker",
       "address": "0059b7d0",
       "lines": [
         {
@@ -688,7 +688,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q4",
       "calledFunctions": [
-        "Objects_InitFn30_HaremBlocker",
+        "InitFuncHaremBlocker",
         "GetQuestDataByQuestNoInternal",
         "ChangeAnimMode",
         "RemoveCollisionVector"
@@ -706,7 +706,7 @@
       ]
     },
     {
-      "name": "Q12_CheckDistanceToHaremBlocker",
+      "name": "CheckDistanceToHaremBlocker",
       "address": "0059b820",
       "lines": [
         {
@@ -716,11 +716,11 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q4",
       "calledFunctions": [
-        "Q12_CheckDistanceToHaremBlocker",
+        "CheckDistanceToHaremBlocker",
         "GetPlayerData",
         "GetQuestState",
         "GetQuestDataByQuestNoInternal",
-        "MONSTERAI_GetDistanceToCoords"
+        "GetDistanceToCoords"
       ],
       "usedTypes": [
         "D2QuestDataA2Q4Strc",
@@ -747,7 +747,7 @@
       ]
     },
     {
-      "name": "Q12_IsSanctuaryComplete",
+      "name": "IsSanctuaryComplete",
       "address": "0059b8b0",
       "lines": [
         {
@@ -757,7 +757,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q4",
       "calledFunctions": [
-        "Q12_IsSanctuaryComplete",
+        "IsSanctuaryComplete",
         "GetQuestDataByQuestNoInternal"
       ],
       "usedTypes": [
@@ -772,7 +772,7 @@
       ]
     },
     {
-      "name": "Q12_GetSummonerCoords",
+      "name": "GetSummonerCoords",
       "address": "0059b8f0",
       "lines": [
         {
@@ -782,7 +782,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q4",
       "calledFunctions": [
-        "Q12_GetSummonerCoords",
+        "GetSummonerCoords",
         "GetQuestDataByQuestNoInternal"
       ],
       "usedTypes": [
@@ -802,7 +802,7 @@
       ]
     },
     {
-      "name": "Q12_CheckJustCompleted",
+      "name": "CheckJustCompleted",
       "address": "0059b940",
       "lines": [
         {
@@ -812,7 +812,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q4",
       "calledFunctions": [
-        "Q12_CheckJustCompleted",
+        "CheckJustCompleted",
         "GetPlayerData",
         "GetQuestState"
       ],
@@ -837,7 +837,7 @@
       ]
     },
     {
-      "name": "OBJOP_A2Q4_ReadHorazonsJournal",
+      "name": "ObjOpReadHorazonsJournal",
       "address": "0059b970",
       "lines": [
         {
@@ -847,14 +847,14 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q4",
       "calledFunctions": [
-        "OBJOP_A2Q4_ReadHorazonsJournal",
+        "ObjOpReadHorazonsJournal",
         "ChangeAnimMode",
         "ObjectsGetLine",
         "SetEvent",
         "GetQuestDataByQuestNoInternal",
-        "QUEST_SendNpcInfoPacket",
+        "SendNpcInfoPacket",
         "UnitGetRoom",
-        "QUEST_SetStateFlag",
+        "SetStateFlag",
         "IteratePlayerOrMonsterUnits"
       ],
       "usedTypes": [
@@ -872,7 +872,7 @@
       ]
     },
     {
-      "name": "Objects_InitFn29_ArcaneSanctuaryPortal",
+      "name": "InitFuncArcaneSanctuaryPortal",
       "address": "0059ba40",
       "lines": [
         {
@@ -882,7 +882,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q4",
       "calledFunctions": [
-        "Objects_InitFn29_ArcaneSanctuaryPortal",
+        "InitFuncArcaneSanctuaryPortal",
         "GetQuestDataByQuestNoInternal",
         "DrlgRoomGetLevelIdFromRoom",
         "ChangeAnimMode",
@@ -906,7 +906,7 @@
       ]
     },
     {
-      "name": "Q12_SetObjectOperateState",
+      "name": "SetObjectOperateState",
       "address": "0059baf0",
       "lines": [
         {
@@ -916,7 +916,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q4",
       "calledFunctions": [
-        "Q12_SetObjectOperateState",
+        "SetObjectOperateState",
         "GetQuestDataByQuestNoInternal"
       ],
       "usedTypes": [
@@ -936,7 +936,7 @@
       ]
     },
     {
-      "name": "ReplaceJerhyn",
+      "name": "sReplaceJerhyn",
       "address": "0059ef70",
       "lines": [
         {
@@ -946,7 +946,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "ReplaceJerhyn",
+        "sReplaceJerhyn",
         "FindUnitFromTable",
         "HasAiSub",
         "ClearAISub",
@@ -980,7 +980,7 @@
       ]
     },
     {
-      "name": "Q12_Callback03_ChangedLevel",
+      "name": "ChangedLevelCallback",
       "address": "0059f0c0",
       "lines": [
         {
@@ -990,7 +990,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "Q12_Callback03_ChangedLevel",
+        "ChangedLevelCallback",
         "GetPlayerData",
         "SetQuestState",
         "FindUnitFromTable",
@@ -999,12 +999,12 @@
         "ClearAISub",
         "GetCoords",
         "UnitGetRoom",
-        "ReplaceJerhyn",
-        "QUESTGUID_RemovePlayerFromQuest",
+        "sReplaceJerhyn",
+        "RemovePlayerFromQuest",
         "GetQuestState",
-        "QUEST_SetStateFlag",
+        "SetStateFlag",
         "IteratePlayerOrMonsterUnits",
-        "QUEST_SetStateAndBroadcast"
+        "SetStateAndBroadcast"
       ],
       "usedTypes": [
         "D2QuestArgStrc",
@@ -1027,7 +1027,7 @@
       ]
     },
     {
-      "name": "Q12_InitData",
+      "name": "InitData",
       "address": "0059f2a0",
       "lines": [
         {
@@ -1037,10 +1037,10 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "Q12_InitData",
+        "InitData",
         "memset",
         "AllocServerMemory",
-        "QUESTGUID_SetPlayerCountToZero"
+        "SetPlayerCountToZero"
       ],
       "usedTypes": [
         "D2QuestDataA2Q4Strc",
@@ -1067,7 +1067,7 @@
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
         "PlaceJerhyn",
-        "QUEST_GetQuestRecordState",
+        "GetQuestRecordState",
         "GetQuestDataByQuestNoInternal",
         "FindSpawnableLocation",
         "SpawnMonsterAtRoomPos"
@@ -1093,7 +1093,7 @@
       ]
     },
     {
-      "name": "QUEST_PlaceGuardInFrontOfJerhyn",
+      "name": "PlaceGuardInFrontOfJerhyn",
       "address": "0059f440",
       "lines": [
         {
@@ -1103,12 +1103,12 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "QUEST_PlaceGuardInFrontOfJerhyn",
-        "QUEST_GetQuestRecordState",
+        "PlaceGuardInFrontOfJerhyn",
+        "GetQuestRecordState",
         "SpawnMonsterAtRoomPosSimple",
         "SetEvent",
         "GetQuestDataByQuestNoInternal",
-        "ReplaceJerhyn"
+        "sReplaceJerhyn"
       ],
       "usedTypes": [
         "D2ObjectInitFnArg",
@@ -1129,7 +1129,7 @@
       ]
     },
     {
-      "name": "QUEST_CheckJerhynShouldBlock",
+      "name": "CheckJerhynShouldBlock",
       "address": "0059f510",
       "lines": [
         {
@@ -1139,9 +1139,9 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "QUEST_CheckJerhynShouldBlock",
+        "CheckJerhynShouldBlock",
         "GetQuestDataByQuestNoInternal",
-        "Q14_IsSevenTombsLessThanState4"
+        "IsSevenTombsLessThanState4"
       ],
       "usedTypes": [
         "D2QuestDataStrc",
@@ -1156,7 +1156,7 @@
       ]
     },
     {
-      "name": "QUEST_ShouldBlockJerhyn",
+      "name": "ShouldBlockJerhyn",
       "address": "0059f570",
       "lines": [
         {
@@ -1166,8 +1166,8 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "QUEST_ShouldBlockJerhyn",
-        "QUEST_CheckJerhynShouldBlock"
+        "ShouldBlockJerhyn",
+        "CheckJerhynShouldBlock"
       ],
       "usedTypes": [
         "SGAMEDATA"
@@ -1181,7 +1181,7 @@
       ]
     },
     {
-      "name": "QUEST_JerhynNpcAILogic",
+      "name": "JerhynNpcAILogic",
       "address": "0059f580",
       "lines": [
         {
@@ -1191,14 +1191,14 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "QUEST_JerhynNpcAILogic",
+        "JerhynNpcAILogic",
         "GetQuestDataByQuestNoInternal",
-        "QUEST_GetQuestRecordState",
-        "Q14_IsSevenTombsNotStarted",
-        "Q14_IsSevenTombsAtState1",
+        "GetQuestRecordState",
+        "IsSevenTombsNotStarted",
+        "IsSevenTombsAtState1",
         "IteratePlayerOrMonsterUnits",
         "WalkToCoords",
-        "MONSTERAI_GetDistanceToCoords",
+        "GetDistanceToCoords",
         "FindUnitFromTable",
         "GetCoords",
         "UnitGetRoom",

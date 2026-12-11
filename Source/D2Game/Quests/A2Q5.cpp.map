@@ -4,7 +4,7 @@
   "file": "Source/D2Game/Quests/A2Q5.cpp",
   "functions": [
     {
-      "name": "Q13_ActiveFilter",
+      "name": "ActiveFilter",
       "address": "0059bb40",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q5",
       "calledFunctions": [
-        "Q13_ActiveFilter",
+        "ActiveFilter",
         "GetQuestState"
       ],
       "usedTypes": [
@@ -48,7 +48,7 @@
       ]
     },
     {
-      "name": "Q13_Callback00_NpcActivate",
+      "name": "NpcActivateCallback",
       "address": "0059bbc0",
       "lines": [
         {
@@ -58,10 +58,10 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q5",
       "calledFunctions": [
-        "Q13_Callback00_NpcActivate",
+        "NpcActivateCallback",
         "GetPlayerData",
         "GetQuestState",
-        "QUEST_HasPlayerParticipated",
+        "HasPlayerParticipated",
         "AddGossipMessageOnMonster"
       ],
       "usedTypes": [
@@ -84,7 +84,7 @@
       ]
     },
     {
-      "name": "Q13_NotifySummonerComplete",
+      "name": "NotifySummonerComplete",
       "address": "0059bcb0",
       "lines": [
         {
@@ -94,10 +94,10 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q5",
       "calledFunctions": [
-        "Q13_NotifySummonerComplete",
+        "NotifySummonerComplete",
         "GetPlayerData",
         "GetQuestState",
-        "QUEST_SendQuestUpdateToPlayer"
+        "SendQuestUpdateToPlayer"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -120,7 +120,7 @@
       ]
     },
     {
-      "name": "Q13_UpdateQuestRecord",
+      "name": "UpdateQuestRecord",
       "address": "0059bd10",
       "lines": [
         {
@@ -130,7 +130,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q5",
       "calledFunctions": [
-        "Q13_UpdateQuestRecord",
+        "UpdateQuestRecord",
         "GetPlayerData",
         "GetQuestState",
         "GetQuestDataByQuestNoInternal",
@@ -159,7 +159,7 @@
       ]
     },
     {
-      "name": "Q13_Callback11_ScrollMessage",
+      "name": "ScrollMessageCallback",
       "address": "0059bd70",
       "lines": [
         {
@@ -169,16 +169,16 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q5",
       "calledFunctions": [
-        "QUEST_SetStateAndBroadcast",
-        "Q13_Callback11_ScrollMessage",
+        "SetStateAndBroadcast",
+        "ScrollMessageCallback",
         "GetPlayerData",
         "GetQuestState",
-        "QUEST_SetQuestRecordState",
-        "QUEST_SetStateFlag",
-        "QUESTGUID_AddPlayerToList",
+        "SetQuestRecordState",
+        "SetStateFlag",
+        "AddPlayerToList",
         "SetQuestState",
         "UnsetQuestState",
-        "QUEST_SendNpcGossipPacket"
+        "SendNpcGossipPacket"
       ],
       "usedTypes": [
         "D2QuestArgStrc",
@@ -200,7 +200,7 @@
       ]
     },
     {
-      "name": "Q13_CheckSummonerKillAndReward",
+      "name": "CheckSummonerKillAndReward",
       "address": "0059be70",
       "lines": [
         {
@@ -210,7 +210,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q5",
       "calledFunctions": [
-        "Q13_CheckSummonerKillAndReward",
+        "CheckSummonerKillAndReward",
         "GetPlayerData",
         "UnitGetRoom",
         "GetQuestDataByQuestNoInternal",
@@ -245,7 +245,7 @@
       ]
     },
     {
-      "name": "Q13_Callback10_PlayerLeavesGame",
+      "name": "PlayerLeavesGameCallback",
       "address": "0059bf70",
       "lines": [],
       "namespace": "D2Game::Quests::QUESTS::A2Q5",
@@ -268,7 +268,7 @@
       ]
     },
     {
-      "name": "Q13_PlayCompletionSound",
+      "name": "PlayCompletionSound",
       "address": "0059bf80",
       "lines": [
         {
@@ -278,7 +278,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q5",
       "calledFunctions": [
-        "Q13_PlayCompletionSound",
+        "PlayCompletionSound",
         "GetPlayerData",
         "GetQuestState",
         "UnitGetRoom",
@@ -309,7 +309,7 @@
       ]
     },
     {
-      "name": "Q13_OnEndCallbackAndNotify",
+      "name": "OnEndCallbackAndNotify",
       "address": "0059bfd0",
       "lines": [
         {
@@ -319,10 +319,10 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q5",
       "calledFunctions": [
-        "Q13_PlayCompletionSound",
-        "Q13_OnEndCallbackAndNotify",
+        "PlayCompletionSound",
+        "OnEndCallbackAndNotify",
         "IteratePlayerOrMonsterUnits",
-        "QUEST_SetStateAndBroadcast"
+        "SetStateAndBroadcast"
       ],
       "usedTypes": [
         "D2QuestDataA2Q5Strc",
@@ -343,7 +343,7 @@
       ]
     },
     {
-      "name": "Q13_SetSummonerRewardOnPartyMember",
+      "name": "SetSummonerRewardOnPartyMember",
       "address": "0059c020",
       "lines": [
         {
@@ -353,7 +353,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q5",
       "calledFunctions": [
-        "Q13_SetSummonerRewardOnPartyMember",
+        "SetSummonerRewardOnPartyMember",
         "GetQuestDataByQuestNoInternal",
         "GetPlayerData",
         "GetQuestState",
@@ -386,7 +386,7 @@
       ]
     },
     {
-      "name": "Q13_PropagateRewardToParty",
+      "name": "PropagateRewardToParty",
       "address": "0059c0a0",
       "lines": [
         {
@@ -396,7 +396,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q5",
       "calledFunctions": [
-        "Q13_PropagateRewardToParty",
+        "PropagateRewardToParty",
         "GetPlayerData",
         "GetQuestState",
         "GetPartyId",
@@ -423,7 +423,7 @@
       ]
     },
     {
-      "name": "Q13_SetCannotComplete",
+      "name": "SetCannotComplete",
       "address": "0059c0f0",
       "lines": [
         {
@@ -433,11 +433,11 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q5",
       "calledFunctions": [
-        "Q13_SetCannotComplete",
+        "SetCannotComplete",
         "GetPlayerData",
         "GetQuestState",
         "SetQuestState",
-        "QUEST_SendQuestStatePacket"
+        "SendQuestStatePacket"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -460,7 +460,7 @@
       ]
     },
     {
-      "name": "Q13_Callback08_MonsterKilled",
+      "name": "MonsterKilledCallback",
       "address": "0059c150",
       "lines": [
         {
@@ -470,12 +470,12 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q5",
       "calledFunctions": [
-        "Q13_CheckSummonerKillAndReward",
-        "Q13_PropagateRewardToParty",
-        "Q13_SetCannotComplete",
-        "Q13_Callback08_MonsterKilled",
-        "QUEST_DebugPrint",
-        "QUEST_SetStateFlag",
+        "CheckSummonerKillAndReward",
+        "PropagateRewardToParty",
+        "SetCannotComplete",
+        "MonsterKilledCallback",
+        "DebugPrint",
+        "SetStateFlag",
         "AddQuestTimer",
         "UnitGetRoom",
         "IteratePlayerOrMonsterUnits",
@@ -498,7 +498,7 @@
       ]
     },
     {
-      "name": "Q13_Callback03_ChangedLevel",
+      "name": "ChangedLevelCallback",
       "address": "0059c200",
       "lines": [
         {
@@ -508,8 +508,8 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q5",
       "calledFunctions": [
-        "Q13_Callback03_ChangedLevel",
-        "QUESTGUID_RemovePlayerFromQuest"
+        "ChangedLevelCallback",
+        "RemovePlayerFromQuest"
       ],
       "usedTypes": [
         "D2QuestArgStrc",
@@ -528,7 +528,7 @@
       ]
     },
     {
-      "name": "Q13_Callback13_PlayerStartedGame",
+      "name": "PlayerStartedGameCallback",
       "address": "0059c220",
       "lines": [
         {
@@ -538,7 +538,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q5",
       "calledFunctions": [
-        "Q13_Callback13_PlayerStartedGame",
+        "PlayerStartedGameCallback",
         "GetPlayerData",
         "GetQuestState"
       ],
@@ -561,7 +561,7 @@
       ]
     },
     {
-      "name": "Q13_InitData",
+      "name": "InitData",
       "address": "0059c280",
       "lines": [
         {
@@ -571,7 +571,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q5",
       "calledFunctions": [
-        "Q13_InitData",
+        "InitData",
         "memset",
         "AllocServerMemory"
       ],

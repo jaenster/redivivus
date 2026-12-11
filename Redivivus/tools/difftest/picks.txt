@@ -43,7 +43,7 @@
 00526f70 other  UNISYS::WideToMultiByte
 00568d80 other  PlayerSave2::FindEndOfString
 0045d8c0 other  SCmd::SCMD_DecodeRelativeCoordinates
-005a0ce0 other  Umod::MONUMOD_RollNameSeed
+005a0ce0 other  Umod::MonumodRollNameSeed
 00611830 other  DataTbls::TXT_Experience_GetLine
 00619da0 other  Dungeon::FindRoomBySubtileCoordinates
 0061dca0 other  LvlTbls::LevelsGetMonLvlForDifficulty

@@ -170,8 +170,8 @@ could still roll differently from 1.14d, it is in one of these:
 |`00553060`|D2Game::UNIT::SUnit::UNITS_InsertUnitIntoHashTable|OUR-2|137|
 |`005416b0`|D2Game::GAME::Event::SetEventInternal|INSN_COUNT_MATCH|276|
 |`005b2a00`|D2Game::Monster::Create::CreateMonster|OUR+9|1300|
-|`005739d0`|D2Game::Monster::MONSTER_RollComponentAppearance|OUR-4|260|
-|`005475e0`|D2Game::Monster::MonsterRegion::MONREGION_PopulateMonsterTypes|OUR+8|991|
+|`005739d0`|D2Game::Monster::RollComponentAppearance|OUR-4|260|
+|`005475e0`|D2Game::Monster::MonsterRegion::sMonRegionPopulateMonsterTypes|OUR+8|991|
 |`00536070`|D2Game::UNIT::sunitproxy::SUNITPROXY_AllocNpcControl|OUR+1|1176|
 |`00623f50`|D2Common::Units::UpdateAnimSpeed|OUR-4|1086|
 |`0061bb80`|D2Common::Environment::sDrlgEnvUpdateLightIntensity|OUR+1|344|
@@ -291,7 +291,7 @@ not MATCH:
 |`00681630`|D2Common::Drlg::PathSearchStep|OUR+1|406|
 |`0061bb80`|D2Common::Environment::sDrlgEnvUpdateLightIntensity|OUR+1|344|
 |`00536070`|D2Game::UNIT::sunitproxy::SUNITPROXY_AllocNpcControl|OUR+1|1176|
-|`005475e0`|D2Game::Monster::MonsterRegion::MONREGION_PopulateMonsterTypes|OUR+8|991|
+|`005475e0`|D2Game::Monster::MonsterRegion::sMonRegionPopulateMonsterTypes|OUR+8|991|
 |`004107d0`|Fog::Src::LogManager::Atomic64Load|OUR+5|20|
 |`00413800`|Storm::Source::SSTR::SStrPack|OUR-4|502|
 |`0041aad0`|Storm::Source::SFile::SFileReadFileEx2|OUR-8|1165|

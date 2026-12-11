@@ -919,7 +919,7 @@
         "GetPlayerData",
         "GetSkillByEnum",
         "Server_SelectSkill",
-        "QUEST_OnPlayerJoinGame"
+        "OnPlayerJoinGame"
       ],
       "usedTypes": [
         "D2CharStatsTxt",
@@ -1494,10 +1494,10 @@
         "SetUnitStat",
         "UnitQueuePacket0x9E",
         "GetBaseExperience",
-        "MERC_ApplyLevelStats",
+        "MercApplyLevelStats",
         "SERVERUNIT_RemovePetFromUnit",
         "FreeCombatAndChangeAnimMode",
-        "MONSTER_RemoveAiAndRegenTimers",
+        "RemoveAiAndRegenTimers",
         "CreatePlayerInventory",
         "FreeServerUnit"
       ],

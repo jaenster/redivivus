@@ -37,14 +37,14 @@ namespace D2Game { namespace Quests { namespace QUESTS { namespace A3Q1 {
 // NOTE: despite the A3Q1 namespace this whole file is Lam Esen's Tome (QUEST_LamEsensTome / publicly "A3Q2"); only the first few fns (InitFn49/50, Q17_*) belong to SpokeToHratli and merely share this TU.
 // Role: if SpokeToHratli quest data exists and its record state 0xd (JustCompleted) is NOT yet set, lazily spawn the unique Q17 monster (monstats 0xfd, Neutral) and cache its GUID in the quest-specific struct so it is only spawned once.
 // 1.14d mac: 0022c0d0
-void __fastcall Objects_InitFn49_HratliStart(D2ObjectInitFnArg * pInitArg) {
+void __fastcall InitFuncHratliStart(D2ObjectInitFnArg * pInitArg) {
     D2UnitStrc* pSpawnedMonster;
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pInitArg->pGame, QUESTINT_SpokeToHratli);
     if (!pQuestData) {
       return;
     }
 
-    int nJustCompleted = QUEST_GetQuestRecordState(pInitArg->pGame, QUEST_SpokeToHratli, 0xd);
+    int nJustCompleted = GetQuestRecordState(pInitArg->pGame, QUEST_SpokeToHratli, 0xd);
     if (nJustCompleted) {
       return;
     }
@@ -66,8 +66,8 @@ void __fastcall Objects_InitFn49_HratliStart(D2ObjectInitFnArg * pInitArg) {
     pA1Q3Data->bHratliSpawned = true;
 }
 
-// Q17_GetHratliCoords — (QUEST_SpokeToHratli helper, not Lam Esen). Reads SpokeToHratli quest-specific data and, if the reward was given and the quest accepted, exports two values (notify-completion flag + cached monster/Blood-Raven GUID) through the out param. Returns 1 on success, 0 otherwise. Pure read; no quest-state mutation.
-BOOL __fastcall Q17_GetHratliCoords(::SGAMEDATA * pGame, int32_t * pnCoords) {
+// GetHratliCoords — (QUEST_SpokeToHratli helper, not Lam Esen). Reads SpokeToHratli quest-specific data and, if the reward was given and the quest accepted, exports two values (notify-completion flag + cached monster/Blood-Raven GUID) through the out param. Returns 1 on success, 0 otherwise. Pure read; no quest-state mutation.
+BOOL __fastcall GetHratliCoords(::SGAMEDATA * pGame, int32_t * pnCoords) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_SpokeToHratli);
     if (pQuestData) {
       D2QuestDataA3Q0Strc* pA1Q2Data;
@@ -86,7 +86,7 @@ using ::D2Common::Units::GetGUIDInline;
 
 // Objects_InitFn50 — (QUEST_SpokeToHratli helper, not Lam Esen). Second-stage init for the Q17 monster: records Charsi-notified flag + monster GUIDs, then — only if record state 0xd (JustCompleted) IS set and the monster was not yet taken — spawns the unique monster (monstats 0xfd), flags it ISRESURRECT|ISINIT, and transplants the DRLG preset map-AI file onto it. Reads SpokeToHratli record state; writes only the quest-specific struct, not the player quest record.
 // 1.14d mac: 0022c18d
-void __fastcall Objects_InitFn50_HratliEnd(D2ObjectInitFnArg * pInitArg) {
+void __fastcall InitFuncHratliEnd(D2ObjectInitFnArg * pInitArg) {
     D2UnitStrc* pMonster;
     D2MapAIStrc** ppMonsterMapAi;
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pInitArg->pGame, QUESTINT_SpokeToHratli);
@@ -98,7 +98,7 @@ void __fastcall Objects_InitFn50_HratliEnd(D2ObjectInitFnArg * pInitArg) {
     pA1Q3Data->bHratliCoordsValid = '\x01';
     pA1Q3Data->nHratliX = pInitArg->nX;
     pA1Q3Data->nHratliY = pInitArg->nY;
-    int bIsJustCompleted = QUEST_GetQuestRecordState(pInitArg->pGame, QUEST_SpokeToHratli, 0xd);
+    int bIsJustCompleted = GetQuestRecordState(pInitArg->pGame, QUEST_SpokeToHratli, 0xd);
     if (!(bIsJustCompleted && !pA1Q3Data->bHratliMapAiSet)) {
       return;
     }
@@ -127,8 +127,8 @@ void __fastcall Objects_InitFn50_HratliEnd(D2ObjectInitFnArg * pInitArg) {
     pA1Q3Data->bDrlgMapTaken = true;
 }
 
-// Q17_SetupHratliMapAi — (QUEST_SpokeToHratli helper, not Lam Esen). Stores a DRLG map pointer into the SpokeToHratli quest-specific data and, if Hratli's map-AI is flagged and his unit + map file are valid and not yet transplanted, moves the DRLG preset file onto Hratli's monster map-AI (one-shot via bDrlgMapTaken). No player quest-record state touched.
-void __fastcall Q17_SetupHratliMapAi(void * pThis, int, D2MapAIStrc * pMapAI) {
+// InitHratliMapAi — (QUEST_SpokeToHratli helper, not Lam Esen). Stores a DRLG map pointer into the SpokeToHratli quest-specific data and, if Hratli's map-AI is flagged and his unit + map file are valid and not yet transplanted, moves the DRLG preset file onto Hratli's monster map-AI (one-shot via bDrlgMapTaken). No player quest-record state touched.
+void __fastcall InitHratliMapAi(void * pThis, int, D2MapAIStrc * pMapAI) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal((::SGAMEDATA*)pThis, QUESTINT_SpokeToHratli);
     if (!pQuestData) {
       return;
@@ -150,9 +150,9 @@ void __fastcall Q17_SetupHratliMapAi(void * pThis, int, D2MapAIStrc * pMapAI) {
     pA3Q0Data->bDrlgMapTaken = true;
 }
 
-// Q18_ActiveFilter — Lam Esen's Tome (QUEST_LamEsensTome). Decides whether the quest is "active" for gossip on Alkor (target monstats 0xfe = Alkor). Returns true if: quest in-progress (nStateFlag==1) and the player's record shows the quest NOT Completed and NOT FinishedInPreviousGame; OR the player currently carries Lam Esen's Tome item (code 0x20626262). Read-only.
+// ActiveFilter — Lam Esen's Tome (QUEST_LamEsensTome). Decides whether the quest is "active" for gossip on Alkor (target monstats 0xfe = Alkor). Returns true if: quest in-progress (nStateFlag==1) and the player's record shows the quest NOT Completed and NOT FinishedInPreviousGame; OR the player currently carries Lam Esen's Tome item (code 0x20626262). Read-only.
 // 1.14d mac: 0022c2a6
-bool __fastcall Q18_ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2UnitStrc * pUnitEx) {
+bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2UnitStrc * pUnitEx) {
     D2UnitStrc* pTomeItem;
     if (nTargetClassId == 0xfe) {
       BOOL bIsQuestCompleted;
@@ -177,9 +177,9 @@ bool __fastcall Q18_ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetCl
     return false;
 }
 
-// Q18_InitObjectMode — Lam Esen's Tome. Sets the render/update mode of the associated object: default mode 2 when a flag byte is clear, otherwise a mode read from the quest data table. No quest-state record access.
+// InitObjectMode — Lam Esen's Tome. Sets the render/update mode of the associated object: default mode 2 when a flag byte is clear, otherwise a mode read from the quest data table. No quest-state record access.
 // 1.14d mac: 0022c329
-void __fastcall Q18_InitObjectMode(D2QuestDataStrc * pQuestData, D2ObjectInitFnArg * pObjectInitFnArg) {
+void __fastcall InitObjectMode(D2QuestDataStrc * pQuestData, D2ObjectInitFnArg * pObjectInitFnArg) {
     if (!pQuestData) {
       return;
     }
@@ -191,9 +191,9 @@ void __fastcall Q18_InitObjectMode(D2QuestDataStrc * pQuestData, D2ObjectInitFnA
     D2Common::Units::ChangeAnimMode(pObjectInitFnArg->pObject, pQuestData->pQuestSpecificData.pA3Q1->nTomeObjectMode);
 }
 
-// Q18_PlayerNotifyCompleted — Lam Esen's Tome. Broadcast callback (passed to QUEST_SetStateAndBroadcast). For the given player, if the quest is Completed/FinishedInPreviousGame AND it has the JustCompleted or CannotCompleteQuestInGame transient flag set, push a quest update (msg 0xf) to that player; otherwise no-op. Read-only on the record.
+// PlayerNotifyCompleted — Lam Esen's Tome. Broadcast callback (passed to SetStateAndBroadcast). For the given player, if the quest is Completed/FinishedInPreviousGame AND it has the JustCompleted or CannotCompleteQuestInGame transient flag set, push a quest update (msg 0xf) to that player; otherwise no-op. Read-only on the record.
 // 1.14d mac: 0022c975
-BOOL __fastcall Q18_PlayerNotifyCompleted(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall PlayerNotifyCompleted(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_LamEsensTome, QUESTSTATE_Completed);
@@ -210,13 +210,13 @@ BOOL __fastcall Q18_PlayerNotifyCompleted(::SGAMEDATA * pGame, D2UnitStrc * pUni
       }
     }
 
-    QUEST_SendQuestUpdateToPlayer(pGame, pUnit, 0xf);
+    SendQuestUpdateToPlayer(pGame, pUnit, 0xf);
     return 0;
 }
 
-// Q18_PlayerUpdateTomeState — Lam Esen's Tome. Per-player sync callback (run via IteratePlayerOrMonsterUnits). If the player has neither Completed nor RewardAwaits set, and the live quest data nStateFlag is 2 or 3 (tome found / returning), persist QUESTSTATE_Step0x02 into that player's record so the journal/UI reflects in-progress.
+// PlayerUpdateTomeState — Lam Esen's Tome. Per-player sync callback (run via IteratePlayerOrMonsterUnits). If the player has neither Completed nor RewardAwaits set, and the live quest data nStateFlag is 2 or 3 (tome found / returning), persist QUESTSTATE_Step0x02 into that player's record so the journal/UI reflects in-progress.
 // 1.14d mac: 00234f3f
-BOOL __fastcall Q18_PlayerUpdateTomeState(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall PlayerUpdateTomeState(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2BitBufferStrc* pBitBuffer = GetQuestBitBuffer(pGame, pUnit);
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_LamEsensTome, QUESTSTATE_Completed);
     if (bQuestState != 1) {
@@ -244,9 +244,9 @@ BOOL __fastcall Q18_PlayerUpdateTomeState(::SGAMEDATA * pGame, D2UnitStrc * pUni
 
 // Q18_Callback_00 — Lam Esen's Tome, state-0 gossip handler. Chooses which Alkor gossip line to show: if quest Completed and NOT JustCompleted, bail (already done). If player carries the Tome -> line 3 ("bring it to me"). Else if Completed and player participated -> line 4 (thanks). Else (intro active) -> line indexed by nStateFlag via gdwQ16QuestStateMessages. Emits the line via AddGossipMessageOnMonster. Read-only on record.
 // 1.14d mac: 0022c508
-void __fastcall Q18_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     // Static local variables (originally global data)
-    static int32_t gdwQ16QuestStateMessages[6] = { -0x1, 0x0, 0x1, 0x2, 0x3, 0x4 }; D2_STATIC_GUARD(gdwQ16QuestStateMessages, "D2Game::Quests::QUESTS::A3Q1::Q18_Callback00_NpcActivate::gdwQ16QuestStateMessages");
+    static int32_t gdwQ16QuestStateMessages[6] = { -0x1, 0x0, 0x1, 0x2, 0x3, 0x4 }; D2_STATIC_GUARD(gdwQ16QuestStateMessages, "D2Game::Quests::QUESTS::A3Q1::NpcActivateCallback::gdwQ16QuestStateMessages");
 
     int32_t nTargetClassId;
     uint32_t nGossipIndex;
@@ -277,7 +277,7 @@ void __fastcall Q18_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
           nPlayerGUID = UnitGetId(pQuestArgs->pPlayer);
         }
 
-        bIsCompleted = QUEST_HasPlayerParticipated(pQuestData, nPlayerGUID);
+        bIsCompleted = HasPlayerParticipated(pQuestData, nPlayerGUID);
         if (!bIsCompleted) {
           return;
         }
@@ -337,7 +337,7 @@ BOOL __fastcall CompleteQuestStates(::SGAMEDATA * pGame, D2UnitStrc * pUnit, voi
                          done */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_LamEsensTome, QUESTSTATE_Completed);
         /* SetQuestState(LamEsensTome, state 1=RewardAwaits) — arm the +5 stat-point
                          reward for RewardStatPoints */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_LamEsensTome, QUESTSTATE_RewardAwaits);
-        QUEST_SendQuestInfoToUnit(pGame, pUnit);
+        SendQuestInfoToUnit(pGame, pUnit);
       }
 
       return 0;
@@ -382,14 +382,14 @@ BOOL __fastcall LockCompletingQuest(::SGAMEDATA * pGame, D2UnitStrc * pUnit, voi
 
 // JMP thunk
 // 1.14d mac: 0022d15e
-void __fastcall Q18_Callback10_PlayerLeavesGame(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall PlayerLeavesGameCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     ::D2Game::Quests::QUESTS::SetRewardAndFinishFlags(pQuestData, pQuestArgs);
 }
 
-// Q18_Callback_03 — Lam Esen's Tome, state-3 handler (Alkor dialog progression). On gossip index 0x4f during intro with nStateFlag==0, bumps nStateFlag to 1 (quest started). On text-control 0x4b: removes the player from the GUID list and, if nStateFlag==2 and the player record is not yet Completed, broadcasts state 1, sets live state flag to 3 (a3q1.cpp:0x166), and re-syncs every player via Q18_PlayerUpdateTomeState. Reads record (Completed); writes only nStateFlag + GUID list.
+// Q18_Callback_03 — Lam Esen's Tome, state-3 handler (Alkor dialog progression). On gossip index 0x4f during intro with nStateFlag==0, bumps nStateFlag to 1 (quest started). On text-control 0x4b: removes the player from the GUID list and, if nStateFlag==2 and the player record is not yet Completed, broadcasts state 1, sets live state flag to 3 (a3q1.cpp:0x166), and re-syncs every player via PlayerUpdateTomeState. Reads record (Completed); writes only nStateFlag + GUID list.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a3q1.cpp
 // 1.14d mac: 0022cea1
-void __fastcall Q18_Callback03_ChangedLevel(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     int32_t nOldLevel = pQuestArgs->sQuestArgs.sLevelChange.nOldLevel;
     if (pQuestArgs->sQuestArgs.sLevelChange.nNewLevel == 0x4f && pQuestData->bIsNotIntroduction != '\0' && pQuestData->nStateFlag < 1) {
       pQuestData->nStateFlag = 1;
@@ -398,7 +398,7 @@ void __fastcall Q18_Callback03_ChangedLevel(D2QuestDataStrc * pQuestData, D2Ques
       return;
     }
 
-    QUESTGUID_RemovePlayerFromQuest(pQuestData, pQuestArgs);
+    RemovePlayerFromQuest(pQuestData, pQuestArgs);
     if (pQuestData->nStateFlag != 2) {
       return;
     }
@@ -420,14 +420,14 @@ void __fastcall Q18_Callback03_ChangedLevel(D2QuestDataStrc * pQuestData, D2Ques
     }
     if (pQuestData->nStateFlagPrev != 1) {
       pQuestData->nQuestPacketFlags = '\0';
-      QUEST_SetStateAndBroadcast(pQuestData, 1, nullptr, (::fpExecuteOnUnitFunction)Q18_PlayerNotifyCompleted, 1);
+      SetStateAndBroadcast(pQuestData, 1, nullptr, (::fpExecuteOnUnitFunction)PlayerNotifyCompleted, 1);
     }
 
-    QUEST_SetStateFlag(pQuestData, 3, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a3q1.cpp", 0x166);
-    UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)Q18_PlayerUpdateTomeState);
+    SetStateFlag(pQuestData, 3, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a3q1.cpp", 0x166);
+    UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)PlayerUpdateTomeState);
 }
 
-void __fastcall QUEST_StateHandler_PlayTomeHandInSound(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall StateHandlerPlayTomeHandInSound(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     int nPlayerGUID;
     if (!(pQuestArgs->pTarget && (short int)UnitGetClass(pQuestArgs->pTarget) == 0xfe)) {
       return;
@@ -454,10 +454,10 @@ void __fastcall QUEST_StateHandler_PlayTomeHandInSound(D2QuestDataStrc * pQuestD
     pA3Q1Data->bTomePickedUp = '\0';
 }
 
-// Q18_Callback_11 — Lam Esen's Tome, NPC-message handler for Alkor (monstats 0xfe). Only runs if record not yet Completed. msg 0x225: accept quest -> set live state 2 (a3q1.cpp:0x1a1), broadcast state 1, sync all players. msg 0x234 (hand in tome): if not Completed and player carries the Tome, remove it, mark bTomePickedUp + install the QUEST_StateHandler_PlayTomeHandInSound handler; then if bCanComplete run the completion pipeline over all players (CompleteQuestStates -> RewardStatPoints -> LockCompletingQuest), broadcast state 0xd (JustCompleted), add player to GUID list; if JustCompleted now set, advance to live state 5 and fire the sequence filter to unlock the next quest. The quest's terminal/commit path.
+// Q18_Callback_11 — Lam Esen's Tome, NPC-message handler for Alkor (monstats 0xfe). Only runs if record not yet Completed. msg 0x225: accept quest -> set live state 2 (a3q1.cpp:0x1a1), broadcast state 1, sync all players. msg 0x234 (hand in tome): if not Completed and player carries the Tome, remove it, mark bTomePickedUp + install the StateHandlerPlayTomeHandInSound handler; then if bCanComplete run the completion pipeline over all players (CompleteQuestStates -> RewardStatPoints -> LockCompletingQuest), broadcast state 0xd (JustCompleted), add player to GUID list; if JustCompleted now set, advance to live state 5 and fire the sequence filter to unlock the next quest. The quest's terminal/commit path.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a3q1.cpp
 // 1.14d mac: 0022c636
-void __fastcall Q18_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     D2QuestDataA3Q1Strc* pA3Q1Data = pQuestData->pQuestSpecificData.pA3Q1;
     short int nNPCNo = pQuestArgs->sQuestArgs.sNpcMessage.nNPCNo;
     uint16_t nMessageIndex = pQuestArgs->sQuestArgs.sNpcMessage.nMessageIndex;
@@ -467,18 +467,18 @@ void __fastcall Q18_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
       return;
     }
     if (nMessageIndex == 0x225) {
-      QUEST_SetStateFlag(pQuestData, 2, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a3q1.cpp", 0x1a1);
+      SetStateFlag(pQuestData, 2, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a3q1.cpp", 0x1a1);
       pQuestData->nQuestPacketFlags = '\0';
-      QUEST_SetStateAndBroadcast(pQuestData, 1, nullptr, (::fpExecuteOnUnitFunction)Q18_PlayerNotifyCompleted, 1);
-      UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)Q18_PlayerUpdateTomeState);
-      QUEST_SendNpcGossipPacket(pQuestArgs->pGame, pQuestArgs->pPlayer, pQuestArgs->pTarget);
+      SetStateAndBroadcast(pQuestData, 1, nullptr, (::fpExecuteOnUnitFunction)PlayerNotifyCompleted, 1);
+      UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)PlayerUpdateTomeState);
+      SendNpcGossipPacket(pQuestArgs->pGame, pQuestArgs->pPlayer, pQuestArgs->pTarget);
       return;
     }
     if (nMessageIndex != 0x234) {
       return;
     }
 
-    QUEST_SendNpcGossipPacket(pQuestArgs->pGame, pQuestArgs->pPlayer, pQuestArgs->pTarget);
+    SendNpcGossipPacket(pQuestArgs->pGame, pQuestArgs->pPlayer, pQuestArgs->pTarget);
     /* GetQuestState(LamEsensTome, state 0=Completed) — re-check before consuming
                          tome on hand-in (msg 0x234) */ bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_LamEsensTome, QUESTSTATE_Completed);
     if (bQuestState) {
@@ -487,10 +487,10 @@ void __fastcall Q18_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
 
     D2UnitStrc* pTomeItem = ITEMS::Items::Drop::HasQuestItem(pQuestArgs->pGame, pQuestArgs->pPlayer, 0x20626262);
     if (pTomeItem) {
-      QUEST_RemoveQuestItemFromPlayer(pQuestArgs->pGame, pQuestArgs->pPlayer, 0x20626262);
+      RemoveQuestItemFromPlayer(pQuestArgs->pGame, pQuestArgs->pPlayer, 0x20626262);
       pA3Q1Data->bTomePickedUp = '\x01';
       pA3Q1Data->nTomePickerGUID = !pQuestArgs->pPlayer ? -1 : UnitGetId(pQuestArgs->pPlayer);
-      pQuestData->sStateFunctions.fpQuestStateHandler[2] = QUEST_StateHandler_PlayTomeHandInSound;
+      pQuestData->sStateFunctions.fpQuestStateHandler[2] = StateHandlerPlayTomeHandInSound;
     }
     if (pA3Q1Data->bCanComplete == '\x01') {
       UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestArgs->pGame, 0, pQuestArgs->pTarget, (::fpExecuteOnUnitFunction)CompleteQuestStates);
@@ -500,8 +500,8 @@ void __fastcall Q18_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
     }
 
     pQuestData->nQuestPacketFlags = '\0';
-    QUEST_SetStateAndBroadcast(pQuestData, 0xd, nullptr, (::fpExecuteOnUnitFunction)Q18_PlayerNotifyCompleted, 0);
-    QUESTGUID_AddPlayerToList(&pQuestData->sQuestGUID, !pQuestArgs->pPlayer ? -1 : UnitGetId(pQuestArgs->pPlayer));
+    SetStateAndBroadcast(pQuestData, 0xd, nullptr, (::fpExecuteOnUnitFunction)PlayerNotifyCompleted, 0);
+    AddPlayerToList(&pQuestData->sQuestGUID, !pQuestArgs->pPlayer ? -1 : UnitGetId(pQuestArgs->pPlayer));
     /* GetQuestState(LamEsensTome[q0x11], state 0xd=JustCompleted) — only fire
                          sequence if completed self game */ bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_LamEsensTome, QUESTSTATE_JustCompleted);
     /* SetQuestRecordState(0x544720)(game, LamEsensTome, 0xd=JustCompleted) —
@@ -510,12 +510,12 @@ void __fastcall Q18_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
       return;
     }
 
-    QUEST_SetQuestRecordState(pQuestArgs->pGame, QUEST_LamEsensTome, QUESTSTATE_JustCompleted);
+    SetQuestRecordState(pQuestArgs->pGame, QUEST_LamEsensTome, QUESTSTATE_JustCompleted);
     if (pQuestData->nStateFlag == 5) {
       return;
     }
 
-    QUEST_SetStateFlag(pQuestData, 5, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a3q1.cpp", 0x1c9);
+    SetStateFlag(pQuestData, 5, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a3q1.cpp", 0x1c9);
     /* FARPROC lpfn for IsBadCodePtr */ bQuestState = IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter);
     if (bQuestState) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1ca);
@@ -528,40 +528,40 @@ void __fastcall Q18_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
 // Q18_Callback_04 — Lam Esen's Tome, state-4 handler ("tome acquired"). On the tome being picked up during an active (non-intro) quest: debug-print "tome acquired", broadcast state 2, set live state flag to 4 (a3q1.cpp:0x26c), and add the picking player to the quest GUID sub-list. No player quest-record bits touched.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a3q1.cpp
 // 1.14d mac: 0022cd50
-void __fastcall Q18_Callback04_ItemPickedUp(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall ItemPickedUpCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     D2QuestDataA3Q1Strc* pA3Q1Data = pQuestData->pQuestSpecificData.pA3Q1;
     if (pQuestData->bIsNotIntroduction == '\0') {
       return;
     }
 
-    QUEST_DebugPrint(pQuestData->pGame, "tome acquired", "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a3q1.cpp", 0x261);
+    DebugPrint(pQuestData->pGame, "tome acquired", "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a3q1.cpp", 0x261);
     pQuestData->nQuestPacketFlags = '\0';
-    QUEST_SetStateAndBroadcast(pQuestData, 2, nullptr, (::fpExecuteOnUnitFunction)Q18_PlayerNotifyCompleted, 1);
-    QUEST_SetStateFlag(pQuestData, 4, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a3q1.cpp", 0x26c);
-    QUESTGUID_AddPlayerToList(&pA3Q1Data->sQuestGUID, !pQuestArgs->pPlayer ? -1 : UnitGetId(pQuestArgs->pPlayer));
+    SetStateAndBroadcast(pQuestData, 2, nullptr, (::fpExecuteOnUnitFunction)PlayerNotifyCompleted, 1);
+    SetStateFlag(pQuestData, 4, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a3q1.cpp", 0x26c);
+    AddPlayerToList(&pA3Q1Data->sQuestGUID, !pQuestArgs->pPlayer ? -1 : UnitGetId(pQuestArgs->pPlayer));
 }
 
 // Q18_Callback_05 — Lam Esen's Tome, state-5 handler (counterpart to _04). Removes the player from the quest GUID sub-list (e.g. tome dropped/left) and, if active, sets live state flag back to 3 (a3q1.cpp:0x281) and broadcasts state 1. No record-bit writes.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a3q1.cpp
 // 1.14d mac: 0022ce0f
-void __fastcall Q18_Callback05_ItemDropped(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall ItemDroppedCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     D2QuestSpecificDataUnion t2_c3 = pQuestData->pQuestSpecificData;
     int32_t nPlayerGUID = !pQuestArgs->pPlayer ? -1 : UnitGetId(pQuestArgs->pPlayer);
-    QUESTGUID_RemovePlayerFromList(&t2_c3.pA3Q1->sQuestGUID, nPlayerGUID);
+    RemovePlayerFromList(&t2_c3.pA3Q1->sQuestGUID, nPlayerGUID);
     if (pQuestData->bIsNotIntroduction == '\0') {
       return;
     }
 
-    QUEST_SetStateFlag(pQuestData, 3, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a3q1.cpp", 0x281);
+    SetStateFlag(pQuestData, 3, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a3q1.cpp", 0x281);
     pQuestData->nQuestPacketFlags = '\0';
-    QUEST_SetStateAndBroadcast(pQuestData, 1, nullptr, (::fpExecuteOnUnitFunction)Q18_PlayerNotifyCompleted, 1);
+    SetStateAndBroadcast(pQuestData, 1, nullptr, (::fpExecuteOnUnitFunction)PlayerNotifyCompleted, 1);
 }
 
 // A3Q1 Lam Esen's Tome operate fn (OperateFn 28). When the source unit is dead/absent and the attacker has not completed the quest, drops the tome (item code 0x20626262) via ITEM_RewardItemToDrop, installs the gossip/NPC handlers (Q18_Callback_00/_11), advances the state flag to 3 and broadcasts state 1. If already completed it only plays a sound.
 // Slot from objects.txt OperateFn 28.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a3q1.cpp
 // 1.14d mac: 0022c369
-BOOL __fastcall OBJOP_A3Q1_ActivateLamEsensTome(D2ObjectOperateFnArg * pOperation) {
+BOOL __fastcall ObjOpActivateLamEsensTome(D2ObjectOperateFnArg * pOperation) {
     D2ObjectOperateFnArg* pDropCountOut;
     D2QuestDataA3Q1Strc* pA1Q3Data;
     uint8_t nPrevStateFlag;
@@ -599,14 +599,14 @@ BOOL __fastcall OBJOP_A3Q1_ActivateLamEsensTome(D2ObjectOperateFnArg * pOperatio
 
         pA1Q3Data->nTomeObjectGUID = nVictimGUID;
         nPrevStateFlag = pQuestData->nStateFlag;
-        pQuestData->sStateFunctions.fpQuestStateHandler[0] = Q18_Callback00_NpcActivate;
-        pQuestData->sStateFunctions.fpQuestStateHandler[0xb] = Q18_Callback11_ScrollMessage;
+        pQuestData->sStateFunctions.fpQuestStateHandler[0] = NpcActivateCallback;
+        pQuestData->sStateFunctions.fpQuestStateHandler[0xb] = ScrollMessageCallback;
         if (nPrevStateFlag != 3) {
-          QUEST_SetStateFlag(pQuestData, 3, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a3q1.cpp", 699);
+          SetStateFlag(pQuestData, 3, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a3q1.cpp", 699);
         }
         if (pQuestData->nStateFlagPrev != 1) {
           pQuestData->nQuestPacketFlags = '\0';
-          QUEST_SetStateAndBroadcast(pQuestData, 1, nullptr, (::fpExecuteOnUnitFunction)Q18_PlayerNotifyCompleted, 0);
+          SetStateAndBroadcast(pQuestData, 1, nullptr, (::fpExecuteOnUnitFunction)PlayerNotifyCompleted, 0);
         }
       }
     }
@@ -616,7 +616,7 @@ BOOL __fastcall OBJOP_A3Q1_ActivateLamEsensTome(D2ObjectOperateFnArg * pOperatio
 
 // Q18_Callback_09 — Lam Esen's Tome, state-9 handler. Decrements a pending-update counter (nViperAmuletUpdateFlag, reused field) and, when it reaches 0 during an active quest with bSunDarkened set and live state < 4, marks initialized and broadcasts state 8. No quest-record bits. (Field names inherited from a sibling quest struct; here they gate a deferred object-update.)
 // 1.14d mac: 0022d167
-void __fastcall Q18_Callback09_PlayerDroppedWithQuestItem(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall PlayerDroppedWithQuestItemCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     D2QuestDataA3Q1Strc* pA2Q3Data = pQuestData->pQuestSpecificData.pA3Q1;
     int32_t* pnPlayersInArea = &pA2Q3Data->nPlayersInArea;
     (*pnPlayersInArea)--;
@@ -626,12 +626,12 @@ void __fastcall Q18_Callback09_PlayerDroppedWithQuestItem(D2QuestDataStrc * pQue
 
     pA2Q3Data->bAllPlayersLeft = true;
     pQuestData->nQuestPacketFlags = '\0';
-    QUEST_SetStateAndBroadcast(pQuestData, 8, nullptr, (::fpExecuteOnUnitFunction)Q18_PlayerNotifyCompleted, 1);
+    SetStateAndBroadcast(pQuestData, 8, nullptr, (::fpExecuteOnUnitFunction)PlayerNotifyCompleted, 1);
 }
 
 // Q18_Callback_14 — Lam Esen's Tome, state-0xe handler (counterpart to _09). If the player carries the Tome, increments the pending-update counter; on the first increment during an active quest that was initialized, clears the flag and broadcasts state 2. No quest-record bits.
 // 1.14d mac: 0022d0d6
-void __fastcall Q18_Callback14_PlayerJoinedGame(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall PlayerJoinedGameCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     D2QuestDataA3Q1Strc* pA2Q3Data = pQuestData->pQuestSpecificData.pA3Q1;
     D2UnitStrc* pTomeItem = ITEMS::Items::Drop::HasQuestItem(pQuestArgs->pGame, pQuestArgs->pPlayer, 0x20626262);
     if (!pTomeItem) {
@@ -645,19 +645,19 @@ void __fastcall Q18_Callback14_PlayerJoinedGame(D2QuestDataStrc * pQuestData, D2
 
     pA2Q3Data->bAllPlayersLeft = false;
     pQuestData->nQuestPacketFlags = '\0';
-    QUEST_SetStateAndBroadcast(pQuestData, 2, nullptr, (::fpExecuteOnUnitFunction)Q18_PlayerNotifyCompleted, 1);
+    SetStateAndBroadcast(pQuestData, 2, nullptr, (::fpExecuteOnUnitFunction)PlayerNotifyCompleted, 1);
 }
 
 // A3Q1 Lam Esen's Tome, state-0xd (load/join reconcile) handler. Reads the player's quest record: if Completed, sets JustCompleted transient and returns. If player carries the Tome (0x20626262), sets nStateFlag=4/prev=2 and registers the player in the GUID list. Otherwise restores nStateFlag from record bits: Step0x03 -> 3, Step0x02 -> 2 (prev=1). Writes only in-memory state and the one transient JustCompleted bit.
 // 1.14d mac: 0022cfd1
-void __fastcall Q18_Callback13_PlayerStartedGame(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_LamEsensTome, QUESTSTATE_Completed);
     if (bQuestState == 1) {
       /* SetQuestRecordState(0x544720)(game, LamEsensTome, 0xd=JustCompleted) — flag
-                         fresh completion on reconcile */ QUEST_SetQuestRecordState(pQuestData->pGame, QUEST_LamEsensTome, QUESTSTATE_JustCompleted);
+                         fresh completion on reconcile */ SetQuestRecordState(pQuestData->pGame, QUEST_LamEsensTome, QUESTSTATE_JustCompleted);
       return;
     }
 
@@ -670,7 +670,7 @@ void __fastcall Q18_Callback13_PlayerStartedGame(D2QuestDataStrc * pQuestData, D
       pA1Q3Data->nPlayersInArea++;
       pA1Q3Data->nTomeObjectMode = 2;
       pA1Q3Data->bNotifiedPlayers = '\x01';
-      QUESTGUID_AddPlayerToList(&pA1Q3Data->sQuestGUID, !pQuestArgs->pPlayer ? -1 : UnitGetId(pQuestArgs->pPlayer));
+      AddPlayerToList(&pA1Q3Data->sQuestGUID, !pQuestArgs->pPlayer ? -1 : UnitGetId(pQuestArgs->pPlayer));
       return;
     }
 
@@ -692,9 +692,9 @@ void __fastcall Q18_Callback13_PlayerStartedGame(D2QuestDataStrc * pQuestData, D
     pQuestData->nStateFlagPrev = 1;
 }
 
-// Q18_SequenceFilter — Lam Esen's Tome quest-chain link. Once this quest is fully complete (live nStateFlag==5, or not in intro), looks up the next quest (nSequenceQuestId = QUEST_BladeOfTheOldReligion) and invokes its sequence filter, propagating quest unlock down the chain. Halts via Fog ErrorManager if the next filter pointer is bad. No quest-record bits.
+// SequenceFilter — Lam Esen's Tome quest-chain link. Once this quest is fully complete (live nStateFlag==5, or not in intro), looks up the next quest (nSequenceQuestId = QUEST_BladeOfTheOldReligion) and invokes its sequence filter, propagating quest unlock down the chain. Halts via Fog ErrorManager if the next filter pointer is bad. No quest-record bits.
 // 1.14d mac: 0022ccd1
-bool __fastcall Q18_SequenceFilter(D2QuestDataStrc * pQuestData) {
+bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
     if (pQuestData->nStateFlag != 5 && pQuestData->bIsNotIntroduction != '\0') {
       return true;
     }
@@ -714,9 +714,9 @@ bool __fastcall Q18_SequenceFilter(D2QuestDataStrc * pQuestData) {
     return false;
 }
 
-// Q18_CheckPlayerHasTome — Lam Esen's Tome, per-party-member predicate (called by ExecuteFunctionForEveryPartyMember from Q18_StatusFilter). If this party member carries the Tome item (0x20626262), set the shared bTaintedSunStartedFailed flag (reused as "someone in party has the tome") in the Lam Esen quest data. Read-only on quest record.
+// CheckPlayerHasTome — Lam Esen's Tome, per-party-member predicate (called by ExecuteFunctionForEveryPartyMember from StatusFilter). If this party member carries the Tome item (0x20626262), set the shared bTaintedSunStartedFailed flag (reused as "someone in party has the tome") in the Lam Esen quest data. Read-only on quest record.
 // 1.14d mac: 00234fda
-void __fastcall Q18_CheckPlayerHasTome(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+void __fastcall CheckPlayerHasTome(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2UnitStrc* pTomeItem = ITEMS::Items::Drop::HasQuestItem(pGame, pUnit, 0x20626262);
     if (!pTomeItem) {
       return;
@@ -726,9 +726,9 @@ void __fastcall Q18_CheckPlayerHasTome(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
     pLamEsenQuestData->pQuestSpecificData.pA3Q1->nPlayersWithTome = true;
 }
 
-// Q18_StatusFilter — Lam Esen's Tome, journal/log status resolver. Computes the quest log icon/state byte (*nUnknown) for a player: 0 if Act III not yet reachable (QUEST_AbleGoToAct3 not Completed) or not started; if Completed -> 0xb, +2 if JustCompleted; 2 if the player or any party member holds the Tome; during an active quest -> 1 (in progress), or 8/9 when the special condition is met, or 0xc/1 in the late stage based on act. Reads the record extensively (AbleGoToAct3, LamEsensTome Completed/JustCompleted); no writes.
+// StatusFilter — Lam Esen's Tome, journal/log status resolver. Computes the quest log icon/state byte (*nUnknown) for a player: 0 if Act III not yet reachable (QUEST_AbleGoToAct3 not Completed) or not started; if Completed -> 0xb, +2 if JustCompleted; 2 if the player or any party member holds the Tome; during an active quest -> 1 (in progress), or 8/9 when the special condition is met, or 0xc/1 in the late stage based on act. Reads the record extensively (AbleGoToAct3, LamEsensTome Completed/JustCompleted); no writes.
 // 1.14d mac: 0022cb64
-bool __fastcall Q18_StatusFilter(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode) {
+bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode) {
     if (!D2Common::QuestRecord::GetQuestState(pBitBufferEx, QUEST_AbleGoToAct3, QUESTSTATE_Completed)) {
       *pbyStatusCode = 0;
       return true;
@@ -749,7 +749,7 @@ bool __fastcall Q18_StatusFilter(D2QuestDataStrc * pQuestData, D2UnitStrc * pUni
     uint16_t nPartyId = UNIT::SUnit::GetPartyId(pUnit);
     if (nPartyId != 0xffff) {
       pLamEsenData->nPlayersWithTome = false;
-      UNIT::Party::ExecuteFunctionForEveryPartyMember(pQuestData->pGame, nPartyId, (::fpExecuteOnUnitFunction)Q18_CheckPlayerHasTome, nullptr);
+      UNIT::Party::ExecuteFunctionForEveryPartyMember(pQuestData->pGame, nPartyId, (::fpExecuteOnUnitFunction)CheckPlayerHasTome, nullptr);
       if (pLamEsenData->nPlayersWithTome) {
         *pbyStatusCode = 2;
         return true;
@@ -775,36 +775,36 @@ bool __fastcall Q18_StatusFilter(D2QuestDataStrc * pQuestData, D2UnitStrc * pUni
     return true;
 }
 
-// Q18_InitData — Lam Esen's Tome constructor. Zeroes the state-handler table, wires NPC gossip table, sets nQuestIdReal=QUEST_LamEsensTome, nInitNo=4, the status/active/sequence filters, nSequenceQuestId=QUEST_BladeOfTheOldReligion, allocates the 0xA0 quest-specific struct, and registers the state-handler callbacks (idx 0,3,4,5,9,0xb,0xd,0xe,10 -> Q18_Callback_*). Defaults bCanComplete=true. No quest-record access.
+// InitData — Lam Esen's Tome constructor. Zeroes the state-handler table, wires NPC gossip table, sets nQuestIdReal=QUEST_LamEsensTome, nInitNo=4, the status/active/sequence filters, nSequenceQuestId=QUEST_BladeOfTheOldReligion, allocates the 0xA0 quest-specific struct, and registers the state-handler callbacks (idx 0,3,4,5,9,0xb,0xd,0xe,10 -> Q18_Callback_*). Defaults bCanComplete=true. No quest-record access.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a3q1.cpp
 // 1.14d mac: 0022ca22
-void __fastcall Q18_InitData(D2QuestDataStrc * pQuestData) {
+void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     memset(&pQuestData->sStateFunctions, 0, sizeof(pQuestData->sStateFunctions));
     pQuestData->pNpcMessages = A3Q1::aNpcGossipData;
     pQuestData->bIsActive = '\x01';
     pQuestData->nStateFlag = 0;
     pQuestData->nQuestIdReal = QUEST_LamEsensTome;
     pQuestData->nInitNo = 4;
-    pQuestData->fpStatusFilter = Q18_StatusFilter;
-    pQuestData->fpActiveFilter = Q18_ActiveFilter;
-    pQuestData->fpSequenceFilter = Q18_SequenceFilter;
+    pQuestData->fpStatusFilter = StatusFilter;
+    pQuestData->fpActiveFilter = ActiveFilter;
+    pQuestData->fpSequenceFilter = SequenceFilter;
     pQuestData->nSequenceQuestId = QUEST_BladeOfTheOldReligion;
     D2QuestDataA3Q1Strc* pQuestSpecificData = D2_NEW_POOL_AT(pQuestData->pGame->pMemoryPool, D2QuestDataA3Q1Strc, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a3q1.cpp", 0x3ad);
     pQuestData->pQuestSpecificData.pA3Q1 = pQuestSpecificData;
-    pQuestData->sStateFunctions.fpQuestStateHandler[4] = Q18_Callback04_ItemPickedUp;
-    pQuestData->sStateFunctions.fpQuestStateHandler[5] = Q18_Callback05_ItemDropped;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0] = Q18_Callback00_NpcActivate;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xb] = Q18_Callback11_ScrollMessage;
-    pQuestData->sStateFunctions.fpQuestStateHandler[3] = Q18_Callback03_ChangedLevel;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xd] = Q18_Callback13_PlayerStartedGame;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xe] = Q18_Callback14_PlayerJoinedGame;
-    pQuestData->sStateFunctions.fpQuestStateHandler[10] = Q18_Callback10_PlayerLeavesGame;
-    pQuestData->sStateFunctions.fpQuestStateHandler[9] = Q18_Callback09_PlayerDroppedWithQuestItem;
+    pQuestData->sStateFunctions.fpQuestStateHandler[4] = ItemPickedUpCallback;
+    pQuestData->sStateFunctions.fpQuestStateHandler[5] = ItemDroppedCallback;
+    pQuestData->sStateFunctions.fpQuestStateHandler[0] = NpcActivateCallback;
+    pQuestData->sStateFunctions.fpQuestStateHandler[0xb] = ScrollMessageCallback;
+    pQuestData->sStateFunctions.fpQuestStateHandler[3] = ChangedLevelCallback;
+    pQuestData->sStateFunctions.fpQuestStateHandler[0xd] = PlayerStartedGameCallback;
+    pQuestData->sStateFunctions.fpQuestStateHandler[0xe] = PlayerJoinedGameCallback;
+    pQuestData->sStateFunctions.fpQuestStateHandler[10] = PlayerLeavesGameCallback;
+    pQuestData->sStateFunctions.fpQuestStateHandler[9] = PlayerDroppedWithQuestItemCallback;
     memset(pQuestSpecificData, 0, sizeof(*pQuestSpecificData));
     pQuestSpecificData->bCheckPartyForTome = false;
     pQuestSpecificData->bNotifiedPlayers = '\0';
     pQuestSpecificData->bCanComplete = '\x01';
-    QUESTGUID_SetPlayerCountToZero(&pQuestSpecificData->sQuestGUID);
+    SetPlayerCountToZero(&pQuestSpecificData->sQuestGUID);
 }
 
 }}}} // namespace D2Game::Quests::QUESTS::A3Q1

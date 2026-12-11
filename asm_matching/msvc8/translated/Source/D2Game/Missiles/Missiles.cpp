@@ -319,7 +319,7 @@ D2UnitStrc * __fastcall CreatingMissile(::SGAMEDATA * pGame, D2SkillArgStrc * pA
       D2Common::Units::Missile::SetFlags(pUnit, D2Common::Units::Missile::GetFlags(pUnit) | 2);
     }
 
-    Monsters::MONSTER_DispatchUModMissile(pGame, pArgs->pOwner, pUnit);
+    Monsters::DispatchUModMissile(pGame, pArgs->pOwner, pUnit);
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_damage_framerate, pMissileTxt->DamageRate, 0);
     return pUnit;
 }

@@ -984,17 +984,17 @@ static void __stdcall SERVER_PopulateRoom(::SGAMEDATA * pGameStrc, D2RoomStrc * 
     UNIT::SUnit::SUNIT_SpawnPresetUnitsForRoom(pGameStrc, pRoomStrc);
     UNIT::SUnitInactive::SUNITINACTIVE_RoomInit(pGameStrc, pRoomStrc);
     Objects::OBJECT_PopulateRoomObjects(pGameStrc, pRoomStrc);
-    Monsters::Spawn::MONSTER_SpawnRoomMonsters(pGameStrc, pRoomStrc);
+    Monsters::Spawn::SpawnRoomMonsters(pGameStrc, pRoomStrc);
 }
 
 // 1.14d mac: 001adeb9
 void __fastcall SetSomeRoomFlags(::SGAMEDATA * pGame, D2RoomStrc * pRoom) {
-    Monsters::Spawn::MONSTER_TrySpawnWanderingMonster(pGame, pRoom);
+    Monsters::Spawn::TrySpawnWanderingMonster(pGame, pRoom);
     if (!(pRoom->eFlags & 1)) {
       UNIT::SUnit::SUNIT_SpawnPresetUnitsForRoom(pGame, pRoom);
       UNIT::SUnitInactive::SUNITINACTIVE_RoomInit(pGame, pRoom);
       Objects::OBJECT_PopulateRoomObjects(pGame, pRoom);
-      Monsters::Spawn::MONSTER_SpawnRoomMonsters(pGame, pRoom);
+      Monsters::Spawn::SpawnRoomMonsters(pGame, pRoom);
       pRoom->eFlags |= 1;
       D2Common::DUNGEON::Dungeon::DrlgRoomSetUnitInactiveProcessed(pRoom, 1);
       return;
@@ -1025,12 +1025,12 @@ static void InitNewRooms(::SGAMEDATA * pGame) {
       pAct = *ppActLoop;
       if (pAct && pAct->bRoomDirty) {
         for (pRoomLoop = D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomFromAct(pAct); pRoomLoop; pRoomLoop = pRoomLoop->pDrlgRoomNext) {
-          Monsters::Spawn::MONSTER_TrySpawnWanderingMonster(pGame, pRoomLoop);
+          Monsters::Spawn::TrySpawnWanderingMonster(pGame, pRoomLoop);
           if (!(pRoomLoop->eFlags & 1)) {
             UNIT::SUnit::SUNIT_SpawnPresetUnitsForRoom(pGame, pRoomLoop);
             UNIT::SUnitInactive::SUNITINACTIVE_RoomInit(pGame, pRoomLoop);
             Objects::OBJECT_PopulateRoomObjects(pGame, pRoomLoop);
-            Monsters::Spawn::MONSTER_SpawnRoomMonsters(pGame, pRoomLoop);
+            Monsters::Spawn::SpawnRoomMonsters(pGame, pRoomLoop);
             pRoomLoop->eFlags |= 1;
             D2Common::DUNGEON::Dungeon::DrlgRoomSetUnitInactiveProcessed(pRoomLoop, 1);
           } else {
@@ -1333,7 +1333,7 @@ void __fastcall ServerGameLoop(::SGAMEDATA * pGame) {
     Level::ProcessUnitUpdateFlags(pGame);
     Clients::FreePendingDrlgDeletes(pGame);
     /* Every 20th frame */ if (!(pGame->dwGameFrame % 0x14)) {
-      Quests::QUESTS::QUEST_ProcessQuestTimers(pGame);
+      Quests::QUESTS::ProcessQuestTimers(pGame);
     }
     /* Every 12 frames */ if (!(pGame->dwGameFrame % 0xc)) {
       CleanupIdleRooms(pGame);

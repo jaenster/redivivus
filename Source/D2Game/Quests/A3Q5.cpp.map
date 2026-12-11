@@ -4,7 +4,7 @@
   "file": "Source/D2Game/Quests/A3Q5.cpp",
   "functions": [
     {
-      "name": "Q21_CheckGoldenBirdDropConditions",
+      "name": "CheckGoldenBirdDropConditions",
       "address": "005bac70",
       "lines": [
         {
@@ -14,9 +14,9 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q5",
       "calledFunctions": [
-        "Q21_CheckGoldenBirdDropConditions",
+        "CheckGoldenBirdDropConditions",
         "GetQuestDataByQuestNoInternal",
-        "QUEST_AttachToUnitByQuestId"
+        "AttachToUnitByQuestId"
       ],
       "usedTypes": [
         "D2QuestDataA3Q4Strc",
@@ -36,7 +36,7 @@
       ]
     },
     {
-      "name": "Q22_OnCouncilMemberKilled",
+      "name": "OnCouncilMemberKilled",
       "address": "005bacf0",
       "lines": [
         {
@@ -46,7 +46,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q5",
       "calledFunctions": [
-        "Q22_OnCouncilMemberKilled"
+        "OnCouncilMemberKilled"
       ],
       "usedTypes": [
         "D2QuestDataA3Q5Strc",
@@ -66,7 +66,7 @@
       ]
     },
     {
-      "name": "Q22_IsGoldenBirdQuestActive",
+      "name": "IsGoldenBirdQuestActive",
       "address": "005bad20",
       "lines": [
         {
@@ -76,7 +76,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q5",
       "calledFunctions": [
-        "Q22_IsGoldenBirdQuestActive",
+        "IsGoldenBirdQuestActive",
         "GetQuestDataByQuestNoInternal"
       ],
       "usedTypes": [
@@ -92,7 +92,7 @@
       ]
     },
     {
-      "name": "Q21_ClearGoldenBirdQuestFlag",
+      "name": "ClearGoldenBirdQuestFlag",
       "address": "005bad40",
       "lines": [
         {
@@ -102,7 +102,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q5",
       "calledFunctions": [
-        "Q21_ClearGoldenBirdQuestFlag",
+        "ClearGoldenBirdQuestFlag",
         "GetQuestDataByQuestNoInternal"
       ],
       "usedTypes": [
@@ -118,7 +118,7 @@
       ]
     },
     {
-      "name": "Q22_ActiveFilter",
+      "name": "ActiveFilter",
       "address": "005bad60",
       "lines": [
         {
@@ -128,7 +128,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q5",
       "calledFunctions": [
-        "Q22_ActiveFilter",
+        "ActiveFilter",
         "GetQuestState"
       ],
       "usedTypes": [
@@ -162,7 +162,7 @@
       ]
     },
     {
-      "name": "Q22_PlayerUpdateBlackenedTempleState",
+      "name": "PlayerUpdateBlackenedTempleState",
       "address": "005badc0",
       "lines": [
         {
@@ -172,7 +172,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q5",
       "calledFunctions": [
-        "Q22_PlayerUpdateBlackenedTempleState",
+        "PlayerUpdateBlackenedTempleState",
         "GetPlayerData",
         "GetQuestState",
         "GetQuestDataByQuestNoInternal",
@@ -201,7 +201,7 @@
       ]
     },
     {
-      "name": "Q22_PlayerCheckNearTravincal",
+      "name": "PlayerCheckNearTravincal",
       "address": "005bae20",
       "lines": [
         {
@@ -211,7 +211,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q5",
       "calledFunctions": [
-        "Q22_PlayerCheckNearTravincal",
+        "PlayerCheckNearTravincal",
         "GetPlayerData",
         "UnitGetRoom",
         "GetQuestState",
@@ -256,7 +256,7 @@
       ]
     },
     {
-      "name": "Q22_PlayerNotifyCompleted",
+      "name": "PlayerNotifyCompleted",
       "address": "005baf70",
       "lines": [
         {
@@ -266,10 +266,10 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q5",
       "calledFunctions": [
-        "Q22_PlayerNotifyCompleted",
+        "PlayerNotifyCompleted",
         "GetPlayerData",
         "GetQuestState",
-        "QUEST_SendQuestUpdateToPlayer"
+        "SendQuestUpdateToPlayer"
       ],
       "usedTypes": [
         "D2UnitDataPlayerStrc",
@@ -293,7 +293,7 @@
       ]
     },
     {
-      "name": "Q22_Callback00_NpcActivate",
+      "name": "NpcActivateCallback",
       "address": "005bafd0",
       "lines": [
         {
@@ -303,10 +303,10 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q5",
       "calledFunctions": [
-        "Q22_Callback00_NpcActivate",
+        "NpcActivateCallback",
         "GetPlayerData",
         "GetQuestState",
-        "QUEST_HasPlayerParticipated",
+        "HasPlayerParticipated",
         "AddGossipMessageOnMonster"
       ],
       "usedTypes": [
@@ -331,7 +331,7 @@
       ]
     },
     {
-      "name": "Q22_Callback02_NpcDeactivate",
+      "name": "NpcDeactivateCallback",
       "address": "005bb0c0",
       "lines": [
         {
@@ -341,8 +341,8 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q5",
       "calledFunctions": [
-        "Q22_Callback02_NpcDeactivate",
-        "QUEST_SetStateAndBroadcast",
+        "NpcDeactivateCallback",
+        "SetStateAndBroadcast",
         "IteratePlayerOrMonsterUnits"
       ],
       "usedTypes": [
@@ -363,7 +363,7 @@
       ]
     },
     {
-      "name": "Q22_Callback03_ChangedLevel",
+      "name": "ChangedLevelCallback",
       "address": "005bb120",
       "lines": [
         {
@@ -373,13 +373,13 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q5",
       "calledFunctions": [
-        "Q22_Callback03_ChangedLevel",
-        "QUESTGUID_RemovePlayerFromQuest",
+        "ChangedLevelCallback",
+        "RemovePlayerFromQuest",
         "GetPlayerData",
         "GetQuestState",
-        "QUEST_SetStateAndBroadcast",
-        "QUEST_GetQuestRecordState",
-        "QUEST_SetStateFlag",
+        "SetStateAndBroadcast",
+        "GetQuestRecordState",
+        "SetStateFlag",
         "IteratePlayerOrMonsterUnits"
       ],
       "usedTypes": [
@@ -400,7 +400,7 @@
       ]
     },
     {
-      "name": "Q22_Callback11_ScrollMessage",
+      "name": "ScrollMessageCallback",
       "address": "005bb210",
       "lines": [
         {
@@ -410,21 +410,21 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q5",
       "calledFunctions": [
-        "Q22_Callback11_ScrollMessage",
+        "ScrollMessageCallback",
         "GetPlayerData",
         "GetQuestState",
-        "QUEST_GetQuestRecordState",
-        "QUEST_SetStateFlag",
-        "QUEST_RemoveQuestItemFromPlayer",
-        "QUEST_SetQuestRecordState",
-        "QUEST_SetStateAndBroadcast",
+        "GetQuestRecordState",
+        "SetStateFlag",
+        "RemoveQuestItemFromPlayer",
+        "SetQuestRecordState",
+        "SetStateAndBroadcast",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "SetQuestState",
         "UnsetQuestState",
-        "QUESTGUID_AddPlayerToList",
-        "QUEST_SendNpcGossipPacket"
+        "AddPlayerToList",
+        "SendNpcGossipPacket"
       ],
       "usedTypes": [
         "D2QuestArgStrc",
@@ -449,7 +449,7 @@
       ]
     },
     {
-      "name": "Q22_Callback10_PlayerLeavesGame",
+      "name": "PlayerLeavesGameCallback",
       "address": "005bb400",
       "lines": [],
       "namespace": "D2Game::Quests::QUESTS::A3Q5",
@@ -472,7 +472,7 @@
       ]
     },
     {
-      "name": "Q22_SequenceFilter",
+      "name": "SequenceFilter",
       "address": "005bb410",
       "lines": [
         {
@@ -482,7 +482,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q5",
       "calledFunctions": [
-        "Q22_SequenceFilter",
+        "SequenceFilter",
         "GetQuestDataByQuestNoInternal",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -500,7 +500,7 @@
       ]
     },
     {
-      "name": "Q22_Callback13_PlayerStartedGame",
+      "name": "PlayerStartedGameCallback",
       "address": "005bb480",
       "lines": [
         {
@@ -510,10 +510,10 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q5",
       "calledFunctions": [
-        "Q22_Callback13_PlayerStartedGame",
+        "PlayerStartedGameCallback",
         "GetPlayerData",
         "GetQuestState",
-        "QUEST_SetQuestRecordState"
+        "SetQuestRecordState"
       ],
       "usedTypes": [
         "D2QuestArgStrc",
@@ -535,7 +535,7 @@
       ]
     },
     {
-      "name": "Q22_TrackCouncilKill",
+      "name": "TrackCouncilKill",
       "address": "005bb550",
       "lines": [
         {
@@ -545,11 +545,11 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q5",
       "calledFunctions": [
-        "Q22_TrackCouncilKill",
+        "TrackCouncilKill",
         "GetQuestDataByQuestNoInternal",
-        "QUEST_SetStateAndBroadcast",
-        "QUEST_GetQuestRecordState",
-        "QUEST_SetStateFlag",
+        "SetStateAndBroadcast",
+        "GetQuestRecordState",
+        "SetStateFlag",
         "IteratePlayerOrMonsterUnits"
       ],
       "usedTypes": [
@@ -573,7 +573,7 @@
       ]
     },
     {
-      "name": "Q22_PartyMember_SetCompleted",
+      "name": "PartyMemberSetCompleted",
       "address": "005bb640",
       "lines": [
         {
@@ -583,7 +583,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q5",
       "calledFunctions": [
-        "Q22_PartyMember_SetCompleted",
+        "PartyMemberSetCompleted",
         "GetPlayerData",
         "GetQuestState",
         "UnitGetRoom",
@@ -614,7 +614,7 @@
       ]
     },
     {
-      "name": "Q22_PropagateCompletionToParty",
+      "name": "PropagateCompletionToParty",
       "address": "005bb6c0",
       "lines": [
         {
@@ -624,7 +624,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q5",
       "calledFunctions": [
-        "Q22_PropagateCompletionToParty",
+        "PropagateCompletionToParty",
         "GetPlayerData",
         "GetQuestState",
         "GetPartyId",
@@ -651,7 +651,7 @@
       ]
     },
     {
-      "name": "Q22_PartyMember_SetCannotComplete",
+      "name": "PartyMemberSetCannotComplete",
       "address": "005bb710",
       "lines": [
         {
@@ -661,11 +661,11 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q5",
       "calledFunctions": [
-        "Q22_PartyMember_SetCannotComplete",
+        "PartyMemberSetCannotComplete",
         "GetPlayerData",
         "GetQuestState",
         "SetQuestState",
-        "QUEST_SendQuestStatePacket"
+        "SendQuestStatePacket"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -688,7 +688,7 @@
       ]
     },
     {
-      "name": "Q22_PartyMember_PlayCompleteSound",
+      "name": "PartyMemberPlayCompleteSound",
       "address": "005bb770",
       "lines": [
         {
@@ -698,7 +698,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q5",
       "calledFunctions": [
-        "Q22_PartyMember_PlayCompleteSound",
+        "PartyMemberPlayCompleteSound",
         "GetPlayerData",
         "GetQuestState",
         "SetupUpdateEvent_AttachEventSound"
@@ -724,7 +724,7 @@
       ]
     },
     {
-      "name": "Q22_PlayerCheckKhalimsWillItems",
+      "name": "PlayerCheckKhalimsWillItems",
       "address": "005bb7b0",
       "lines": [
         {
@@ -734,7 +734,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q5",
       "calledFunctions": [
-        "Q22_PlayerCheckKhalimsWillItems",
+        "PlayerCheckKhalimsWillItems",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
@@ -768,7 +768,7 @@
       ]
     },
     {
-      "name": "Q22_PlayerCompleteKhalimsWill",
+      "name": "PlayerCompleteKhalimsWill",
       "address": "005bb850",
       "lines": [
         {
@@ -778,10 +778,10 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q5",
       "calledFunctions": [
-        "Q22_PlayerCompleteKhalimsWill",
+        "PlayerCompleteKhalimsWill",
         "GetPlayerData",
         "GetQuestState",
-        "QUEST_RemoveQuestItemFromPlayer",
+        "RemoveQuestItemFromPlayer",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
@@ -811,7 +811,7 @@
       ]
     },
     {
-      "name": "OBJOP_A3Q5_SmashCompellingOrb",
+      "name": "ObjOpSmashCompellingOrb",
       "address": "005bb980",
       "lines": [
         {
@@ -821,18 +821,18 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q5",
       "calledFunctions": [
-        "OBJOP_A3Q5_SmashCompellingOrb",
+        "ObjOpSmashCompellingOrb",
         "GetEquipedWeapon",
         "GetItemsTxtCode",
         "GetQuestDataByQuestNoInternal",
         "GetPlayerData",
         "SetQuestState",
-        "QUEST_RemoveQuestItemFromPlayer",
+        "RemoveQuestItemFromPlayer",
         "GetQuestState",
         "GetQuestBitBuffer",
         "FindUnitFromTable",
-        "MONSTERAI_CommandSkillAtPosition",
-        "AI_Boss_LaunchOrbAtObject",
+        "CommandSkillAtPosition",
+        "BossLaunchOrbAtObject",
         "ChangeAnimMode",
         "ObjectsGetLine",
         "SetEvent",
@@ -866,7 +866,7 @@
       ]
     },
     {
-      "name": "Objects_InitFn53_MephistoDoor",
+      "name": "InitFuncMephistoDoor",
       "address": "005bbb70",
       "lines": [
         {
@@ -876,7 +876,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q5",
       "calledFunctions": [
-        "Objects_InitFn53_MephistoDoor",
+        "InitFuncMephistoDoor",
         "GetQuestDataByQuestNoInternal",
         "ChangeAnimMode"
       ],
@@ -893,7 +893,7 @@
       ]
     },
     {
-      "name": "Objects_InitFn60_CompellingOrb",
+      "name": "InitFuncCompellingOrb",
       "address": "005bbba0",
       "lines": [
         {
@@ -903,7 +903,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q5",
       "calledFunctions": [
-        "Objects_InitFn60_CompellingOrb",
+        "InitFuncCompellingOrb",
         "GetQuestDataByQuestNoInternal",
         "ChangeAnimMode",
         "SpawnMonsterAtRoomPosSimple"
@@ -923,7 +923,7 @@
       ]
     },
     {
-      "name": "Q22_Callback08_MonsterKilled",
+      "name": "MonsterKilledCallback",
       "address": "005bbc00",
       "lines": [
         {
@@ -933,14 +933,14 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q5",
       "calledFunctions": [
-        "Q22_Callback08_MonsterKilled",
-        "QUEST_DebugPrint",
+        "MonsterKilledCallback",
+        "DebugPrint",
         "IteratePlayerOrMonsterUnits",
         "ITEM_RewardItemToDrop",
         "GetQuestDataByQuestNoInternal",
-        "QUEST_SetStateFlag",
-        "QUEST_SetStateAndBroadcast",
-        "QUEST_SetQuestRecordState"
+        "SetStateFlag",
+        "SetStateAndBroadcast",
+        "SetQuestRecordState"
       ],
       "usedTypes": [
         "D2QuestArgStrc",
@@ -963,7 +963,7 @@
       ]
     },
     {
-      "name": "Q22_StatusFilter",
+      "name": "StatusFilter",
       "address": "005bbe20",
       "lines": [
         {
@@ -973,7 +973,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q5",
       "calledFunctions": [
-        "Q22_StatusFilter",
+        "StatusFilter",
         "GetQuestState"
       ],
       "usedTypes": [
@@ -1002,7 +1002,7 @@
       ]
     },
     {
-      "name": "Q22_InitData",
+      "name": "InitData",
       "address": "005bbeb0",
       "lines": [
         {
@@ -1012,7 +1012,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q5",
       "calledFunctions": [
-        "Q22_InitData",
+        "InitData",
         "memset",
         "AllocServerMemory"
       ],

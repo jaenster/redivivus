@@ -29,9 +29,9 @@ typedef BOOL (__fastcall *fpExecuteOnUnitFunction)(::SGAMEDATA * pGame, D2UnitSt
 
 namespace D2Game::Quests::QUESTS::A4Q1 {
 
-// Q26_ActiveFilter (Fallen Angel / kill-Izual quest) — decides if a target NPC should show the quest as "active" / offer quest gossip. Only while quest not yet Completed. Jerhyn (classId 0x16f): active when RewardAwaits OR introduction stateflag==1. Izual (classId 0x196): active until Step0x05 (talked-to-Izual-spirit) is set. Returns false otherwise / before introduction.
+// ActiveFilter (Fallen Angel / kill-Izual quest) — decides if a target NPC should show the quest as "active" / offer quest gossip. Only while quest not yet Completed. Jerhyn (classId 0x16f): active when RewardAwaits OR introduction stateflag==1. Izual (classId 0x196): active until Step0x05 (talked-to-Izual-spirit) is set. Returns false otherwise / before introduction.
 // 1.14d mac: 0023540b
-bool __fastcall Q26_ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2UnitStrc * pUnitEx) {
+bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2UnitStrc * pUnitEx) {
     if (pQuestData->bIsNotIntroduction != '\0') {
       BOOL BVar1 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheFallenAngel, QUESTSTATE_Completed);
       if (BVar1) {
@@ -53,8 +53,8 @@ bool __fastcall Q26_ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetCl
     return false;
 }
 
-// Q26_PlayerUpdateFallenAngelState — per-player record sync (run via IteratePlayerOrMonsterUnits). Mirrors the global quest stateflag into each player's QuestRecord bit-buffer while quest not Completed: stateflag 2 -> Step0x02; stateflag 3 -> Step0x04 if Jerhyn AI active else Step0x03. Keeps individual players' progress markers aligned with shared quest state.
-BOOL __fastcall Q26_PlayerUpdateFallenAngelState(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+// PlayerUpdateFallenAngelState — per-player record sync (run via IteratePlayerOrMonsterUnits). Mirrors the global quest stateflag into each player's QuestRecord bit-buffer while quest not Completed: stateflag 2 -> Step0x02; stateflag 3 -> Step0x04 if Jerhyn AI active else Step0x03. Keeps individual players' progress markers aligned with shared quest state.
+BOOL __fastcall PlayerUpdateFallenAngelState(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pDVar1 = D2Common::Units::GetPlayerData(pUnit);
     D2BitBufferStrc* pBitBuffer = pDVar1->pQuestRecord[pGame->nDifficulty];
     BOOL BVar2 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheFallenAngel, QUESTSTATE_Completed);
@@ -87,9 +87,9 @@ BOOL __fastcall Q26_PlayerUpdateFallenAngelState(::SGAMEDATA * pGame, D2UnitStrc
     return 0;
 }
 
-// Q26_SequenceFilter — chains to the prerequisite quest's filter (nSequenceQuestId = QUEST_SpokeToTyrael). Runs only when this quest's stateflag==5 (finalized) or post-introduction; validates the linked quest's fpSequenceFilter ptr (halts on bad ptr) then invokes it. Propagates Fallen Angel completion into the Act 4 quest sequence/Tyrael dialog gating.
+// SequenceFilter — chains to the prerequisite quest's filter (nSequenceQuestId = QUEST_SpokeToTyrael). Runs only when this quest's stateflag==5 (finalized) or post-introduction; validates the linked quest's fpSequenceFilter ptr (halts on bad ptr) then invokes it. Propagates Fallen Angel completion into the Act 4 quest sequence/Tyrael dialog gating.
 // 1.14d mac: 00235f36
-bool __fastcall Q26_SequenceFilter(D2QuestDataStrc * pQuestData) {
+bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
     if (pQuestData->nStateFlag != 5 && pQuestData->bIsNotIntroduction != '\0') {
       return true;
     }
@@ -109,9 +109,9 @@ bool __fastcall Q26_SequenceFilter(D2QuestDataStrc * pQuestData) {
     return false;
 }
 
-// Q26_PlayerNotifyCompleted — completion-notify predicate+send (callback for QUEST_SetStateAndBroadcast). Sends quest-update packet 0x16 to a player only if the Fallen Angel quest is Completed-or-FinishedInPreviousGame AND not (JustCompleted) AND not (CannotCompleteQuestInGame); otherwise no-op. Pushes the finished UI update to relevant players.
+// PlayerNotifyCompleted — completion-notify predicate+send (callback for SetStateAndBroadcast). Sends quest-update packet 0x16 to a player only if the Fallen Angel quest is Completed-or-FinishedInPreviousGame AND not (JustCompleted) AND not (CannotCompleteQuestInGame); otherwise no-op. Pushes the finished UI update to relevant players.
 // 1.14d mac: 00236017
-BOOL __fastcall Q26_PlayerNotifyCompleted(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall PlayerNotifyCompleted(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pDVar1 = D2Common::Units::GetPlayerData(pUnit);
     D2BitBufferStrc* pBitBuffer = pDVar1->pQuestRecord[pGame->nDifficulty];
     BOOL BVar2 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheFallenAngel, QUESTSTATE_Completed);
@@ -125,14 +125,14 @@ BOOL __fastcall Q26_PlayerNotifyCompleted(::SGAMEDATA * pGame, D2UnitStrc * pUni
       }
     }
 
-    QUEST_SendQuestUpdateToPlayer(pGame, pUnit, 0x16);
+    SendQuestUpdateToPlayer(pGame, pUnit, 0x16);
     return 0;
 }
 
 // A4Q1 (Fallen Angel / Izual) NPC dialog handler, handler index 0xb. Jerhyn msg 0x29e: sets bPortalJerhynSpawned, advances stateflag to 2, resyncs all players, sends gossip. Jerhyn msg 0x2a4 (turn-in): if RewardAwaits+JustCompleted, finalizes quest (stateflag 5, sequence filter, broadcast, set Completed, clear step states, award +2 skill points). Izual-spirit msg 0x2a3: marks talked, sets Step0x05, broadcasts stateflag 4.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a4q1.cpp
 // 1.14d mac: 00235b5a
-void __fastcall Q26_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     BOOL _bRewardOrCompletion;
     bool bRewardOrCompletion;
     bool bBadCodePtr;
@@ -149,9 +149,9 @@ void __fastcall Q26_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
       eD2Quests eQuest;
       if (sMsgIdx == 0x29e) {
         pA2Q4Data->bTalkedToTyrael = 1;
-        QUEST_SetStateFlag(pQuestData, 2, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a4q1.cpp", 0xd3);
-        UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)Q26_PlayerUpdateFallenAngelState);
-        QUEST_SendNpcGossipPacket(pQuestArgs->pGame, pQuestArgs->pPlayer, pQuestArgs->pTarget);
+        SetStateFlag(pQuestData, 2, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a4q1.cpp", 0xd3);
+        UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)PlayerUpdateFallenAngelState);
+        SendNpcGossipPacket(pQuestArgs->pGame, pQuestArgs->pPlayer, pQuestArgs->pTarget);
         return;
       }
       if (sMsgIdx == 0x2a4) {
@@ -160,7 +160,7 @@ void __fastcall Q26_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
           _bRewardOrCompletion = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_JustCompleted);
           if (_bRewardOrCompletion) {
             if (pQuestData->nStateFlag != 5) {
-              QUEST_SetStateFlag(pQuestData, 5, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a4q1.cpp", 0xde);
+              SetStateFlag(pQuestData, 5, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a4q1.cpp", 0xde);
               /* FARPROC lpfn for IsBadCodePtr */ _bRewardOrCompletion = IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter);
               if (_bRewardOrCompletion) {
                 Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xdf);
@@ -169,13 +169,13 @@ void __fastcall Q26_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
 
               pQuestData->fpSequenceFilter(pQuestData);
               pQuestData->nQuestPacketFlags = '\0';
-              QUEST_SetStateAndBroadcast(pQuestData, 0xd, nullptr, (::fpExecuteOnUnitFunction)Q26_PlayerNotifyCompleted, 0);
+              SetStateAndBroadcast(pQuestData, 0xd, nullptr, (::fpExecuteOnUnitFunction)PlayerNotifyCompleted, 0);
             }
 
             eQuest = pQuestData->nQuestIdReal;
             pQuestData->sStateFunctions.fpQuestStateHandler[2] = (QUESTCALLBACKFN)0x0;
             /* SetQuestRecordState(quest, JustCompleted=0xd) — turn-in: broadcast "just
-                         finished now" so the completion fanfare/UI fires self game */ QUEST_SetQuestRecordState(pQuestArgs->pGame, eQuest, QUESTSTATE_JustCompleted);
+                         finished now" so the completion fanfare/UI fires self game */ SetQuestRecordState(pQuestArgs->pGame, eQuest, QUESTSTATE_JustCompleted);
           }
 
           /* SetQuestState(rec=0x19 FallenAngel, Completed=0) — turn-in: permanently
@@ -191,8 +191,8 @@ void __fastcall Q26_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
             nErrorLine = UnitGetId(pQuestArgs->pPlayer);
           }
 
-          QUESTGUID_AddPlayerToList(&pQuestData->sQuestGUID, nErrorLine);
-          QUEST_SendNpcGossipPacket(pQuestArgs->pGame, pQuestArgs->pPlayer, pQuestArgs->pTarget);
+          AddPlayerToList(&pQuestData->sQuestGUID, nErrorLine);
+          SendNpcGossipPacket(pQuestArgs->pGame, pQuestArgs->pPlayer, pQuestArgs->pTarget);
           return;
         }
       }
@@ -203,16 +203,16 @@ void __fastcall Q26_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
                          (msg 0x2a3); ActiveFilter then stops offering Izual gossip */ D2Common::QuestRecord::SetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Step0x05);
       if (pQuestData->nStateFlagPrev != 4) {
         pQuestData->nQuestPacketFlags = '\0';
-        QUEST_SetStateAndBroadcast(pQuestData, 4, nullptr, (::fpExecuteOnUnitFunction)Q26_PlayerNotifyCompleted, 1);
+        SetStateAndBroadcast(pQuestData, 4, nullptr, (::fpExecuteOnUnitFunction)PlayerNotifyCompleted, 1);
       }
     }
 }
 
 // Q26_Callback_00 — gossip-text selector (handler[0]). Chooses which Fallen Angel gossip line an NPC speaks based on quest state. Izual-spirit (0x196) before Step0x05 -> msg 3. RewardAwaits -> msg 3. Already-participated player -> msg 4. Else, before completion/intro, picks msg from gdwQ15QuestStateMessages[stateflag] (0xFFFFFFFF = stay silent). Emits via AddGossipMessageOnMonster.
 // 1.14d mac: 00235960
-void __fastcall Q26_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     // Static local variables (originally global data)
-    static int32_t gdwQ15QuestStateMessages[6] = { -0x1, 0x0, 0x1, 0x2, 0x3, 0x4 }; D2_STATIC_GUARD(gdwQ15QuestStateMessages, "D2Game::Quests::QUESTS::A4Q1::Q26_Callback00_NpcActivate::gdwQ15QuestStateMessages");
+    static int32_t gdwQ15QuestStateMessages[6] = { -0x1, 0x0, 0x1, 0x2, 0x3, 0x4 }; D2_STATIC_GUARD(gdwQ15QuestStateMessages, "D2Game::Quests::QUESTS::A4Q1::NpcActivateCallback::gdwQ15QuestStateMessages");
 
     BOOL bJustCompleted;
     BOOL bStep0x05;
@@ -243,7 +243,7 @@ void __fastcall Q26_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
       AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nTargetClassId, nGossipMsgIdx);
     } else {
       int32_t nPlayerGUID = !pQuestArgs->pPlayer ? -1 : UnitGetId(pQuestArgs->pPlayer);
-      bJustCompleted = QUEST_HasPlayerParticipated(pQuestData, nPlayerGUID);
+      bJustCompleted = HasPlayerParticipated(pQuestData, nPlayerGUID);
       if (bJustCompleted == 1) {
         AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nTargetClassId, 4);
         return;
@@ -271,7 +271,7 @@ void __fastcall Q26_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
 }
 
 // 1.14d mac: 00239cc1
-BOOL __fastcall Q26_PartyMember_SetCannotComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall PartyMemberSetCannotComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pDVar1 = D2Common::Units::GetPlayerData(pUnit);
     D2BitBufferStrc* pBitBuffer = pDVar1->pQuestRecord[pGame->nDifficulty];
     BOOL BVar2 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheFallenAngel, QUESTSTATE_Completed);
@@ -279,7 +279,7 @@ BOOL __fastcall Q26_PartyMember_SetCannotComplete(::SGAMEDATA * pGame, D2UnitStr
       BVar2 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheFallenAngel, QUESTSTATE_RewardAwaits);
       if (BVar2 != 1) {
         D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_TheFallenAngel, QUESTSTATE_CannotCompleteQuestInGame);
-        QUEST_SendQuestStatePacket(pUnit, 0x16, 0);
+        SendQuestStatePacket(pUnit, 0x16, 0);
       }
     }
 
@@ -287,7 +287,7 @@ BOOL __fastcall Q26_PartyMember_SetCannotComplete(::SGAMEDATA * pGame, D2UnitStr
 }
 
 // 1.14d mac: 00236187
-BOOL __fastcall Q26_PartyMember_PlayCompleteSound(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall PartyMemberPlayCompleteSound(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2BitBufferStrc* pQuestRecord = D2Common::Units::GetPlayerData(pUnit)->pQuestRecord[pGame->nDifficulty];
     BOOL BVar2 = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_TheFallenAngel, QUESTSTATE_JustCompleted);
     if (BVar2) {
@@ -298,7 +298,7 @@ BOOL __fastcall Q26_PartyMember_PlayCompleteSound(::SGAMEDATA * pGame, D2UnitStr
 }
 
 // 1.14d mac: 0023549d
-void __fastcall Q26_PartyMember_SetCompleted(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+void __fastcall PartyMemberSetCompleted(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL BVar1 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheFallenAngel, QUESTSTATE_Completed);
@@ -332,14 +332,14 @@ void __fastcall Q26_PartyMember_SetCompleted(::SGAMEDATA * pGame, D2UnitStrc * p
 }
 
 // 1.14d mac: 00239c44
-BOOL __fastcall Q26_PropagateCompletionToParty(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall PropagateCompletionToParty(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2BitBufferStrc* pQuestRecord = GetQuestBitBuffer(pGame, pUnit);
     BOOL BVar2 = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_TheFallenAngel, QUESTSTATE_JustCompleted);
     if (BVar2) {
       uint16_t nPartyId;
       nPartyId = UNIT::SUnit::GetPartyId(pUnit);
       if (nPartyId != 0xffff) {
-        UNIT::Party::ExecuteFunctionForEveryPartyMember(pGame, nPartyId, (::fpExecuteOnUnitFunction)Q26_PartyMember_SetCompleted, nullptr);
+        UNIT::Party::ExecuteFunctionForEveryPartyMember(pGame, nPartyId, (::fpExecuteOnUnitFunction)PartyMemberSetCompleted, nullptr);
       }
     }
 
@@ -348,19 +348,19 @@ BOOL __fastcall Q26_PropagateCompletionToParty(::SGAMEDATA * pGame, D2UnitStrc *
 
 // Q26_Callback_10 — player-leave handler (handler[10]). Removes the departing player's GUID from this quest's participation list (sQuestGUID); uses -1 when no player. Cleans up party-participation tracking so reward/credit logic stays correct.
 // 1.14d mac: 00235673
-void __fastcall Q26_Callback10_PlayerLeavesGame(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
-    QUESTGUID_RemovePlayerFromList(&pQuestData->sQuestGUID, !pQuestArgs->pPlayer ? -1 : UnitGetId(pQuestArgs->pPlayer));
+void __fastcall PlayerLeavesGameCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+    RemovePlayerFromList(&pQuestData->sQuestGUID, !pQuestArgs->pPlayer ? -1 : UnitGetId(pQuestArgs->pPlayer));
 }
 
-// Q26_QuestUpdate_SpawnIzual — deferred quest timer (added in Callback_08). If stateflag just reached 4 (and prev wasn't 4/0xd), broadcast stateflag 3. Then, if a spawn was queued, spawn Izual's monster (classId 0x196) at the recorded subtile coords in Act4 (pAct[3]); tries skill-variant ids 1/3/5. Materializes the actual Izual demon unit for the kill.
+// QuestUpdateSpawnIzual — deferred quest timer (added in Callback_08). If stateflag just reached 4 (and prev wasn't 4/0xd), broadcast stateflag 3. Then, if a spawn was queued, spawn Izual's monster (classId 0x196) at the recorded subtile coords in Act4 (pAct[3]); tries skill-variant ids 1/3/5. Materializes the actual Izual demon unit for the kill.
 // 1.14d mac: 00239d52
-uint8_t __fastcall Q26_QuestUpdate_SpawnIzual(::SGAMEDATA * pGame, D2QuestDataStrc * pQuestData) {
+uint8_t __fastcall QuestUpdateSpawnIzual(::SGAMEDATA * pGame, D2QuestDataStrc * pQuestData) {
     D2RoomStrc* pRoom;
     D2UnitStrc* pIzualUnit;
     D2QuestDataA4Q1Strc* pQuestSpecificData = pQuestData->pQuestSpecificData.pA4Q1;
     if (pQuestData->nStateFlag == 4 && pQuestData->nStateFlagPrev != 4 && pQuestData->nStateFlagPrev != 0xd) {
       pQuestData->nQuestPacketFlags = '\0';
-      QUEST_SetStateAndBroadcast(pQuestData, 3, nullptr, (::fpExecuteOnUnitFunction)Q26_PlayerNotifyCompleted, 1);
+      SetStateAndBroadcast(pQuestData, 3, nullptr, (::fpExecuteOnUnitFunction)PlayerNotifyCompleted, 1);
     }
     if (pQuestSpecificData->bIzualLocationSet) {
       pQuestSpecificData->bIzualLocationSet = 0;
@@ -380,9 +380,9 @@ uint8_t __fastcall Q26_QuestUpdate_SpawnIzual(::SGAMEDATA * pGame, D2QuestDataSt
     return '\x01';
 }
 
-// Q26_PlayerCheckNearIzual — per-player proximity completion check (run via IteratePlayerOrMonsterUnits on Izual death). If the player's room == Izual's room or an adjacent room, and quest not Completed/RewardAwaits, marks that player's record JustCompleted + RewardAwaits. Grants kill credit to players near Izual when he dies.
+// PlayerCheckNearIzual — per-player proximity completion check (run via IteratePlayerOrMonsterUnits on Izual death). If the player's room == Izual's room or an adjacent room, and quest not Completed/RewardAwaits, marks that player's record JustCompleted + RewardAwaits. Grants kill credit to players near Izual when he dies.
 // 1.14d mac: 00239ad1
-BOOL __fastcall Q26_PlayerCheckNearIzual(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall PlayerCheckNearIzual(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     BOOL _bQuestState;
     bool bQuestState;
     uint32_t nRoomIdx;
@@ -437,18 +437,18 @@ BOOL __fastcall Q26_PlayerCheckNearIzual(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     return 0;
 }
 
-// Q26_Callback_08 — Izual-death handler (handler[8], fires when Izual monster dies). Logs "Finished quest", clears handler[2]/[8], sets stateflag 4, stores Izual unit + death coords. Marks killer/nearby players JustCompleted+RewardAwaits (if not already done), then iterates party: proximity credit (CheckNearIzual), propagate completion, and mark out-of-act members CannotComplete. Queues Q26_QuestUpdate_SpawnIzual timer.
+// Q26_Callback_08 — Izual-death handler (handler[8], fires when Izual monster dies). Logs "Finished quest", clears handler[2]/[8], sets stateflag 4, stores Izual unit + death coords. Marks killer/nearby players JustCompleted+RewardAwaits (if not already done), then iterates party: proximity credit (CheckNearIzual), propagate completion, and mark out-of-act members CannotComplete. Queues QuestUpdateSpawnIzual timer.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a4q1.cpp
 // 1.14d mac: 00235790
-void __fastcall Q26_Callback08_MonsterKilled(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     BOOL _bQuestState;
     bool bQuestState;
     D2UnitDataPlayerStrc* pGame;
     ::SGAMEDATA* pPlayerData;
     D2QuestDataA4Q1Strc* pA4Q1Data = pQuestData->pQuestSpecificData.pA4Q1;
-    QUEST_DebugPrint(pQuestData->pGame, "Finished quest", "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a4q1.cpp", 0x1ff);
+    DebugPrint(pQuestData->pGame, "Finished quest", "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a4q1.cpp", 0x1ff);
     pQuestData->sStateFunctions.fpQuestStateHandler[2] = (QUESTCALLBACKFN)0x0;
-    QUEST_SetStateFlag(pQuestData, 4, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a4q1.cpp", 0x201);
+    SetStateFlag(pQuestData, 4, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a4q1.cpp", 0x201);
     pQuestData->sStateFunctions.fpQuestStateHandler[8] = (QUESTCALLBACKFN)0x0;
     pA4Q1Data->pIzualUnit = pQuestArgs->pTarget;
     if (pQuestData->bIsNotIntroduction != '\0') {
@@ -473,27 +473,27 @@ void __fastcall Q26_Callback08_MonsterKilled(D2QuestDataStrc * pQuestData, D2Que
 
       pA4Q1Data->bIzualLocationSet = 1;
       D2Common::Units::GetCoords(pQuestArgs->pTarget, &pA4Q1Data->ptIzualDeath);
-      UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestArgs->pGame, 0, pQuestArgs->pTarget, (::fpExecuteOnUnitFunction)Q26_PlayerCheckNearIzual);
-      UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestArgs->pGame, 0, pQuestArgs->pTarget, (::fpExecuteOnUnitFunction)Q26_PropagateCompletionToParty);
-      UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestArgs->pGame, 0, pQuestArgs->pTarget, (::fpExecuteOnUnitFunction)Q26_PartyMember_SetCannotComplete);
+      UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestArgs->pGame, 0, pQuestArgs->pTarget, (::fpExecuteOnUnitFunction)PlayerCheckNearIzual);
+      UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestArgs->pGame, 0, pQuestArgs->pTarget, (::fpExecuteOnUnitFunction)PropagateCompletionToParty);
+      UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestArgs->pGame, 0, pQuestArgs->pTarget, (::fpExecuteOnUnitFunction)PartyMemberSetCannotComplete);
     }
     if (pA4Q1Data->bSpawnTimerAdded) {
       return;
     }
 
     pA4Q1Data->bSpawnTimerAdded = 1;
-    AddQuestTimer(pQuestData, Q26_QuestUpdate_SpawnIzual, 3);
+    AddQuestTimer(pQuestData, QuestUpdateSpawnIzual, 3);
 }
 
 // Q26_Callback_03 — object/portal interaction handler (handler[3]). On the relevant object (id 0x67), remove player from list; if stateflag==2 and quest not Completed, advance stateflag->3 (Jerhyn portal opened path), resync all players, and if first time (prev stateflag 0) broadcast stateflag 1. Drives progression after the Jerhyn red-portal step.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a4q1.cpp
 // 1.14d mac: 002356a2
-void __fastcall Q26_Callback03_ChangedLevel(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     if (pQuestArgs->sQuestArgs.sLevelChange.nOldLevel != 0x67) {
       return;
     }
 
-    QUESTGUID_RemovePlayerFromQuest(pQuestData, pQuestArgs);
+    RemovePlayerFromQuest(pQuestData, pQuestArgs);
     if (pQuestData->nStateFlag != 2) {
       return;
     }
@@ -506,19 +506,19 @@ void __fastcall Q26_Callback03_ChangedLevel(D2QuestDataStrc * pQuestData, D2Ques
       return;
     }
 
-    QUEST_SetStateFlag(pQuestData, 3, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a4q1.cpp", 0x23b);
-    UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)Q26_PlayerUpdateFallenAngelState);
+    SetStateFlag(pQuestData, 3, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a4q1.cpp", 0x23b);
+    UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)PlayerUpdateFallenAngelState);
     if (pQuestData->nStateFlagPrev) {
       return;
     }
 
     pQuestData->nQuestPacketFlags = '\0';
-    QUEST_SetStateAndBroadcast(pQuestData, 1, nullptr, (::fpExecuteOnUnitFunction)Q26_PlayerNotifyCompleted, 0);
+    SetStateAndBroadcast(pQuestData, 1, nullptr, (::fpExecuteOnUnitFunction)PlayerNotifyCompleted, 0);
 }
 
 // Q26_Callback_02 — Jerhyn first-talk handler (handler[2]). When target is Jerhyn (0x16f) and the pending-intro flag (field_0x11) is set, broadcast stateflag 1 (quest introduced/log entry), clear the flag, and detach handler[2] so this fires once. Kicks off the quest after the player first speaks to Jerhyn.
 // 1.14d mac: 00235ae8
-void __fastcall Q26_Callback02_NpcDeactivate(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall NpcDeactivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     if (!(pQuestArgs->pTarget && (short int)UnitGetClass(pQuestArgs->pTarget) == 0x16f)) {
       return;
     }
@@ -529,14 +529,14 @@ void __fastcall Q26_Callback02_NpcDeactivate(D2QuestDataStrc * pQuestData, D2Que
     }
 
     pQuestData->nQuestPacketFlags = '\0';
-    QUEST_SetStateAndBroadcast(pQuestData, 1, nullptr, (::fpExecuteOnUnitFunction)Q26_PlayerNotifyCompleted, 1);
+    SetStateAndBroadcast(pQuestData, 1, nullptr, (::fpExecuteOnUnitFunction)PlayerNotifyCompleted, 1);
     pA2Q1Data->bTalkedToTyrael = 0;
     pQuestData->sStateFunctions.fpQuestStateHandler[2] = (QUESTCALLBACKFN)0x0;
 }
 
 // Q26_Callback_13 — load/init-from-record handler (handler[0xd], reconstructs in-memory stateflag from saved QuestRecord on game load). If quest not Completed/FinishedInPreviousGame: Step0x04 -> stateflag 3 + bJerhynAiActive (prev 2); Step0x03 -> stateflag 3 (prev 1); Step0x02 -> stateflag 2 (prev 1). Restores Fallen Angel progress when a game (re)starts.
 // 1.14d mac: 00235e58
-void __fastcall Q26_Callback13_PlayerStartedGame(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
@@ -577,29 +577,29 @@ void __fastcall Q26_Callback13_PlayerStartedGame(D2QuestDataStrc * pQuestData, D
     pQuestData->nStateFlagPrev = 1;
 }
 
-// Q26_InitData — quest constructor for The Fallen Angel (QUEST_TheFallenAngel, internal QUESTINT, init order 4). Allocates A4Q1 specific data (0x1c bytes), zeroes state-function table, sets initial stateflag 1, registers handlers (0=gossip,2=Jerhyn-first-talk,3=portal-object,8=Izual-death,10=player-leave,0xb=NPC-menu,0xd=load), sets nQuestIdReal, ActiveFilter, SequenceFilter, sequence prereq QUEST_SpokeToTyrael, Jerhyn NPC gossip table (mon 0x16f / string 0x29e), and clears Izual-tracking fields.
+// InitData — quest constructor for The Fallen Angel (QUEST_TheFallenAngel, internal QUESTINT, init order 4). Allocates A4Q1 specific data (0x1c bytes), zeroes state-function table, sets initial stateflag 1, registers handlers (0=gossip,2=Jerhyn-first-talk,3=portal-object,8=Izual-death,10=player-leave,0xb=NPC-menu,0xd=load), sets nQuestIdReal, ActiveFilter, SequenceFilter, sequence prereq QUEST_SpokeToTyrael, Jerhyn NPC gossip table (mon 0x16f / string 0x29e), and clears Izual-tracking fields.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a4q1.cpp
 // 1.14d mac: 00235563
-void __fastcall Q26_InitData(D2QuestDataStrc * pQuestData) {
+void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     memset(&pQuestData->sStateFunctions, 0, sizeof(pQuestData->sStateFunctions));
     pQuestData->bIsActive = '\x01';
     pQuestData->nStateFlag = 1;
     ::SGAMEDATA* pGame = pQuestData->pGame;
     pQuestData->pNpcMessages = A4Q1::aNpcGossipData;
-    pQuestData->sStateFunctions.fpQuestStateHandler[10] = Q26_Callback10_PlayerLeavesGame;
-    pQuestData->sStateFunctions.fpQuestStateHandler[3] = Q26_Callback03_ChangedLevel;
-    pQuestData->sStateFunctions.fpQuestStateHandler[8] = Q26_Callback08_MonsterKilled;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0] = Q26_Callback00_NpcActivate;
-    pQuestData->sStateFunctions.fpQuestStateHandler[2] = Q26_Callback02_NpcDeactivate;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xb] = Q26_Callback11_ScrollMessage;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xd] = Q26_Callback13_PlayerStartedGame;
+    pQuestData->sStateFunctions.fpQuestStateHandler[10] = PlayerLeavesGameCallback;
+    pQuestData->sStateFunctions.fpQuestStateHandler[3] = ChangedLevelCallback;
+    pQuestData->sStateFunctions.fpQuestStateHandler[8] = MonsterKilledCallback;
+    pQuestData->sStateFunctions.fpQuestStateHandler[0] = NpcActivateCallback;
+    pQuestData->sStateFunctions.fpQuestStateHandler[2] = NpcDeactivateCallback;
+    pQuestData->sStateFunctions.fpQuestStateHandler[0xb] = ScrollMessageCallback;
+    pQuestData->sStateFunctions.fpQuestStateHandler[0xd] = PlayerStartedGameCallback;
     pQuestData->nQuestIdReal = QUEST_TheFallenAngel;
     pQuestData->nInitNo = 4;
     pQuestData->fpStatusFilter = 0;
-    pQuestData->fpActiveFilter = Q26_ActiveFilter;
+    pQuestData->fpActiveFilter = ActiveFilter;
     D2QuestDataA4Q1Strc* pQuestSpecificData = D2_NEW_POOL_AT(pGame->pMemoryPool, D2QuestDataA4Q1Strc, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a4q1.cpp", 0x2a0);
     pQuestData->pQuestSpecificData.pA4Q1 = pQuestSpecificData;
-    pQuestData->fpSequenceFilter = Q26_SequenceFilter;
+    pQuestData->fpSequenceFilter = SequenceFilter;
     pQuestData->nSequenceQuestId = QUEST_SpokeToTyrael;
     memset(pQuestSpecificData, 0, sizeof(*pQuestSpecificData));
 }

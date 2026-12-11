@@ -924,7 +924,7 @@ void __fastcall ResetNpcHireListIfEmpty(::SGAMEDATA * pGame, int32_t nNpcClassId
     }
 }
 
-// Server-side handler for hiring a mercenary from a town NPC. Validates the NPC and that quest gates are met (Qualkehk/0x203 requires RescueOnMountArreat; Akara/0x96 requires SistersBurialGrounds before higher-cost mercs). Looks up the game NPC record and the requested merc by name id (range-checked against GetHirelingNamesAndSize), rolls the merc's stats/cost (RollMercStats), checks the player can afford it (CheckIfPlayerCanAffordCost), then spawns the merc monster (SpawnMonster) and binds it to the player (MERC_HireAndReplaceMerc). On success marks the hire slot taken, refreshes the for-hire list, and sends an NPC-transaction result (0x2A, code 5). On any failure sends 0x2A with an error code (9/0xb/0xc/0xf) and current gold. Side effects: spawns a unit, mutates NPC hire slots, sends packets to the player's client.
+// Server-side handler for hiring a mercenary from a town NPC. Validates the NPC and that quest gates are met (Qualkehk/0x203 requires RescueOnMountArreat; Akara/0x96 requires SistersBurialGrounds before higher-cost mercs). Looks up the game NPC record and the requested merc by name id (range-checked against GetHirelingNamesAndSize), rolls the merc's stats/cost (RollMercStats), checks the player can afford it (CheckIfPlayerCanAffordCost), then spawns the merc monster (SpawnMonster) and binds it to the player (MercHireAndReplaceMerc). On success marks the hire slot taken, refreshes the for-hire list, and sends an NPC-transaction result (0x2A, code 5). On any failure sends 0x2A with an error code (9/0xb/0xc/0xf) and current gold. Side effects: spawns a unit, mutates NPC hire slots, sends packets to the player's client.
 // @sourcefile .\UNIT\SUNITNPC.CPP
 // 1.14d mac: 0028748e
 void __fastcall NPC_ProcessMercHire(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pNPC, uint16_t nMarcNameId) {
@@ -1002,7 +1002,7 @@ void __fastcall NPC_ProcessMercHire(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2U
     }
 
     pHireSlot->bActive = 1;
-    D2Game::Monster::MonsterAI::MERC_HireAndReplaceMerc(pGame, pUnit, pMerc, 0xffff, pHireSlot, 0);
+    D2Game::Monster::MonsterAI::MercHireAndReplaceMerc(pGame, pUnit, pMerc, 0xffff, pHireSlot, 0);
     SendMercForHireList(pGame, SUnit::SUNIT_GetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x6c5), pNPC, D2Game::Monster::MonsterAI::CountMonstersByAi(sunitproxy::GetMonsterAI(pNPC)) <= 1);
     GAME::SCmd::NET_D2GS_SERVER_Send_0x2A_NpcTransaction(SUnit::SUNIT_GetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x6c6), 0x2a, 5, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_gold, 0), !pMerc ? -1 : UnitGetId(pMerc), 0);
     ResetNpcHireListIfEmpty(pGame, nNpcClassId, pGameNpc);
@@ -1061,7 +1061,7 @@ BOOL __fastcall SUNITNPC_RefreshHirelingItemStats(D2UnitStrc * pHireling) {
     return 1;
 }
 
-// Creates and hires a mercenary unit for player pUnit. Validates act/expansion eligibility, resolves the HirelingTxt row (by nNameIdOverride or the act/difficulty table), clamps nMercNameId to the valid name range, marks the seller NPC slot, spawns a UNIT_MONSTER via CreateUnit, then finalises hiring via MERC_HireAndReplaceMerc. Returns the new merc unit or null on failure.
+// Creates and hires a mercenary unit for player pUnit. Validates act/expansion eligibility, resolves the HirelingTxt row (by nNameIdOverride or the act/difficulty table), clamps nMercNameId to the valid name range, marks the seller NPC slot, spawns a UNIT_MONSTER via CreateUnit, then finalises hiring via MercHireAndReplaceMerc. Returns the new merc unit or null on failure.
 // @sourcefile .\UNIT\SUNITNPC.CPP
 // 1.14d mac: 00287cec
 D2UnitStrc * __fastcall CreateMerc(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint16_t nMercNameId, uint32_t dwHireFlags, uint16_t nNameIdOverride, int32_t nClassIdOverride, int32_t nReplaceFlag) {
@@ -1117,7 +1117,7 @@ D2UnitStrc * __fastcall CreateMerc(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint
 
     sHireInfo.nSeed = dwHireFlags;
     sHireInfo.nNameStringId = nMercNameId;
-    D2Game::Monster::MonsterAI::MERC_HireAndReplaceMerc(pGame, pUnitSave, pNewMerc, nNameIdOverride, &sHireInfo, nReplaceFlag);
+    D2Game::Monster::MonsterAI::MercHireAndReplaceMerc(pGame, pUnitSave, pNewMerc, nNameIdOverride, &sHireInfo, nReplaceFlag);
     return pNewMerc;
 }
 
@@ -2085,7 +2085,7 @@ void __fastcall SUNITNPC_CloseNpcInteraction(::SGAMEDATA * pGame, D2UnitStrc * p
     D2Game::Monster::MonsterAI::FreeSpecificAiForUnit(pGame, pUnit, pAi);
 }
 
-// Server-side mercenary hiring from a town NPC (e.g. Greiz/Asheara). Looks up the NPC's per-game hire-list state by class id; bails if the player already owns a hireable pet. For each available, not-yet-hired list slot in the hireling name range, marks the slot taken, sends a 0x50 quest-special packet to the player's client to confirm, spawns the merc monster (trying placement modes 4/6/0xC), and calls MERC_HireAndReplaceMerc to attach it as the player's hireling. Resets the NPC hire list if it becomes empty. Halts (error 0xFA2) if no hireling.txt entry exists.
+// Server-side mercenary hiring from a town NPC (e.g. Greiz/Asheara). Looks up the NPC's per-game hire-list state by class id; bails if the player already owns a hireable pet. For each available, not-yet-hired list slot in the hireling name range, marks the slot taken, sends a 0x50 quest-special packet to the player's client to confirm, spawns the merc monster (trying placement modes 4/6/0xC), and calls MercHireAndReplaceMerc to attach it as the player's hireling. Resets the NPC hire list if it becomes empty. Halts (error 0xFA2) if no hireling.txt entry exists.
 // @sourcefile .\UNIT\SUNITNPC.CPP
 // 1.14d mac: 0028b5dd
 void __fastcall HireMercFromNpc(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, int32_t nNpcClassId) {
@@ -2150,7 +2150,7 @@ void __fastcall HireMercFromNpc(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, int32
           }
         }
 
-        D2Game::Monster::MonsterAI::MERC_HireAndReplaceMerc(pGame, pPlayer, pMerc, 0xffff, &pHirelingSlots[nSlot], 0);
+        D2Game::Monster::MonsterAI::MercHireAndReplaceMerc(pGame, pPlayer, pMerc, 0xffff, &pHirelingSlots[nSlot], 0);
         break;
       }
 
@@ -2485,7 +2485,7 @@ void __fastcall SUNITNPC_ResurrectMerc(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
     GAME::SCmd::NET_D2GS_SERVER_Send_0x2A_NpcTransaction(SUnit::SUNIT_GetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x99e), 0x2a, 5, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_gold, 0), GetGUIDInline(pMerc), 0);
 }
 
-// Server-side NPC "use/talk" dispatcher: given the interacted NPC monster GUID and quest-state selector, performs the right NPC menu action and replies with a 0x58 OpenUI packet. Validates the monster (monstats interact flag, UNIT_MONSTER, has AI) then branches: trade-reward states route to NpcState_MoveState1To2 + SUNITNPC_HandleTradeAction for the appropriate vendor set; mercenary state sends the for-hire list. Handles act-specific quest actions by NPC class: Charsi imbue (A1Q3 ToolsOfTheTrade), Akara respec/skill-clear (A1Q1 Respec), Larzuk socketing (A5Q1), Anya personalize (A5Q4), and travel NPCs (Warriv/Meshif/Tyrael/Cain) loading the destination act level and enabling its waypoint. The imbue/socket/personalize branches create the reward item, place it in inventory or drop it at FindBestSpotToSpawnItem, and send OpenUI menu code 6 (success) or 7 (fail/drop). __fastcall: pGame(ECX), pUnit(EDX); pQState, item GUID, target-item GUID on stack.
+// Server-side NPC "use/talk" dispatcher: given the interacted NPC monster GUID and quest-state selector, performs the right NPC menu action and replies with a 0x58 OpenUI packet. Validates the monster (monstats interact flag, UNIT_MONSTER, has AI) then branches: trade-reward states route to NpcStateMoveState1To2 + SUNITNPC_HandleTradeAction for the appropriate vendor set; mercenary state sends the for-hire list. Handles act-specific quest actions by NPC class: Charsi imbue (A1Q3 ToolsOfTheTrade), Akara respec/skill-clear (A1Q1 Respec), Larzuk socketing (A5Q1), Anya personalize (A5Q4), and travel NPCs (Warriv/Meshif/Tyrael/Cain) loading the destination act level and enabling its waypoint. The imbue/socket/personalize branches create the reward item, place it in inventory or drop it at FindBestSpotToSpawnItem, and send OpenUI menu code 6 (success) or 7 (fail/drop). __fastcall: pGame(ECX), pUnit(EDX); pQState, item GUID, target-item GUID on stack.
 // @sourcefile .\UNIT\SUNITNPC.CPP
 // 1.14d mac: 00289b3d
 // One monstats flag bit of a monster class; 0 for a class outside the table.
@@ -2540,7 +2540,7 @@ int __fastcall UseMenu(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2QuestState pQ
         case 0x1ff:
         case 0x200:
         case 0x201:
-          D2Game::Monster::MonsterAI::NpcState_MoveState1To2(pNpc, pUnit);
+          D2Game::Monster::MonsterAI::NpcStateMoveState1To2(pNpc, pUnit);
           SUNITNPC_HandleTradeAction(pGame, pUnit, pNpc, (D2ClientStrc*)(intptr_t)bSingleInteract, 0);
           break;
       }
@@ -2555,7 +2555,7 @@ int __fastcall UseMenu(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2QuestState pQ
         case 0x195:
         case 0x200:
         case 0x202:
-          D2Game::Monster::MonsterAI::NpcState_MoveState1To2(pNpc, pUnit);
+          D2Game::Monster::MonsterAI::NpcStateMoveState1To2(pNpc, pUnit);
           SUNITNPC_HandleTradeAction(pGame, pUnit, pNpc, (D2ClientStrc*)(intptr_t)bSingleInteract, 1);
           break;
       }
@@ -2659,7 +2659,7 @@ int __fastcall UseMenu(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2QuestState pQ
           && D2Common::QuestRecord::GetQuestState(Quests::QUESTS::GetQuestBitBuffer(pGame, pUnit), QUEST_DenOfEvil, QUESTSTATE_Completed) == 1
           && !D2Common::QuestRecord::GetQuestState(Quests::QUESTS::GetQuestBitBuffer(pGame, pUnit), QUEST_Respec, QUESTSTATE_RewardAwaits)
           && !D2Common::QuestRecord::GetQuestState(Quests::QUESTS::GetQuestBitBuffer(pGame, pUnit), QUEST_Respec, QUESTSTATE_Completed)) {
-        Quests::QUESTS::A1Q1::RESPEC_GrantRespecReward(pGame, pUnit);
+        Quests::QUESTS::A1Q1::RespecGrantRespecReward(pGame, pUnit);
       }
 
       if (D2Common::QuestRecord::GetQuestState(Quests::QUESTS::GetQuestBitBuffer(pGame, pUnit), QUEST_Respec, QUESTSTATE_RewardAwaits)) {
@@ -2744,7 +2744,7 @@ int __fastcall UseMenu(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2QuestState pQ
           ITEMS::Items::Drop::DropItem(pGame, nullptr, pSocketed, pDropRoom, ptDrop.x, ptDrop.y);
         }
 
-        Quests::QUESTS::A5Q1::Q31_ClaimReward(pGame, pUnit);
+        Quests::QUESTS::A5Q1::ClaimReward(pGame, pUnit);
         sPacket.nUIType = 6;
         GAME::SCmd::NET_D2GS_SERVER_Send_0x58_ITEMACCEPT(pClient, &sPacket);
         return 0;
@@ -2808,7 +2808,7 @@ int __fastcall UseMenu(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2QuestState pQ
 
         D2Common::ITEMS::Items::EditItemDataItemFlag(pNamed, ITEMFLAG_PLAYERNAME, 1);
         D2Common::ITEMS::Items::SetPlayerName(pNamed, D2Common::Units::GetPlayerData(pUnit)->szCharName);
-        Quests::QUESTS::A5Q4::Q34_ClaimReward(pGame, pUnit);
+        Quests::QUESTS::A5Q4::ClaimReward(pGame, pUnit);
         sPacket.nUIType = 6;
         GAME::SCmd::NET_D2GS_SERVER_Send_0x58_ITEMACCEPT(pClient, &sPacket);
         return 0;
@@ -2825,7 +2825,7 @@ int __fastcall UseMenu(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2QuestState pQ
       }
 
       PLAYER::PlayerMsg::LoadAreaOrSpawnPortal(pGame, pUnit, LEVEL_LutGholein, 0);
-      Quests::QUESTS::QUEST_ProcessActTransition(pGame, pUnit, pNpc, LEVEL_LutGholein, LEVEL_RogueEncampment);
+      Quests::QUESTS::ProcessActTransition(pGame, pUnit, pNpc, LEVEL_LutGholein, LEVEL_RogueEncampment);
       if (D2Common::Waypoints::FindWaypointIdByLevelId(LEVEL_LutGholein, (int16_t*)&nWaypointId)) {
         D2Common::Waypoints::EnableWaypoint(PLAYER::PlayerMsg::GetWaypointsForCurrentDifficulty(pGame, pUnit), nWaypointId);
       }
@@ -2841,7 +2841,7 @@ int __fastcall UseMenu(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2QuestState pQ
       }
 
       PLAYER::PlayerMsg::LoadAreaOrSpawnPortal(pGame, pUnit, LEVEL_KurastDocktown, 0);
-      Quests::QUESTS::QUEST_ProcessActTransition(pGame, pUnit, pNpc, LEVEL_KurastDocktown, LEVEL_LutGholein);
+      Quests::QUESTS::ProcessActTransition(pGame, pUnit, pNpc, LEVEL_KurastDocktown, LEVEL_LutGholein);
       if (D2Common::Waypoints::FindWaypointIdByLevelId(LEVEL_KurastDocktown, (int16_t*)&nWaypointId)) {
         D2Common::Waypoints::EnableWaypoint(PLAYER::PlayerMsg::GetWaypointsForCurrentDifficulty(pGame, pUnit), nWaypointId);
       }
@@ -2859,7 +2859,7 @@ int __fastcall UseMenu(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2QuestState pQ
       }
 
       PLAYER::PlayerMsg::LoadAreaOrSpawnPortal(pGame, pUnit, LEVEL_Harrogath, 0);
-      Quests::QUESTS::QUEST_ProcessActTransition(pGame, pUnit, pNpc, LEVEL_Harrogath, LEVEL_ThePandemoniumFortress);
+      Quests::QUESTS::ProcessActTransition(pGame, pUnit, pNpc, LEVEL_Harrogath, LEVEL_ThePandemoniumFortress);
       if (D2Common::Waypoints::FindWaypointIdByLevelId(LEVEL_Harrogath, (int16_t*)&nWaypointId)) {
         D2Common::Waypoints::EnableWaypoint(PLAYER::PlayerMsg::GetWaypointsForCurrentDifficulty(pGame, pUnit), nWaypointId);
       }

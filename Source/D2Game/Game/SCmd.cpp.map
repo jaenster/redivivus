@@ -5584,7 +5584,7 @@
         "NET_D2GS_SERVER_Send_0xAC_AddMonster",
         "GetXPos",
         "GetYPos",
-        "MONSTER_GetHpPercent128",
+        "GetHpPercent128",
         "InitBitBuffer",
         "WriteValueToBitBuffer",
         "CheckComponents",

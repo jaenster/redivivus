@@ -232,13 +232,13 @@ static D2ObjectOperateFnFunc OBJECTSOPERATEFN[101] = {
     &D2Game::Objects::ObjectsMode::OBJOP_OpenChestNoMonster,
     &D2Game::Objects::ObjectsMode::OBJOP_OpenSparklyChest,
     &D2Game::Objects::ObjectsMode::OBJOP_OpenTrapChestSkillTrigger,
-    &D2Game::Quests::QUESTS::A1Q5::OBJOP_A1Q5_ReadTowerTome,
+    &D2Game::Quests::QUESTS::A1Q5::ObjOpReadTowerTome,
     &D2Game::Objects::ObjectsMode::OBJOP_DetonateExplosiveBarrel,
     &D2Game::Objects::ObjectsMode::OBJOP_ToggleDoor,
-    &D2Game::Quests::QUESTS::A1Q4::OBJOP_A1Q4_ActivateCairnStone,
-    &D2Game::Quests::QUESTS::A1Q4::OBJOP_A1Q4_OpenCainGibbet,
+    &D2Game::Quests::QUESTS::A1Q4::ObjOpActivateCairnStone,
+    &D2Game::Quests::QUESTS::A1Q4::ObjOpOpenCainGibbet,
     &D2Game::Objects::ObjectsMode::OBJOP_OperateFunction11,
-    &D2Game::Quests::QUESTS::A1Q4::OBJOP_A1Q4_ActivateInifussTree,
+    &D2Game::Quests::QUESTS::A1Q4::ObjOpActivateInifussTree,
     &D2Game::Objects::ObjectsMode::OBJOP_ActivateSimple,
     &D2Game::Objects::ObjectsMode::OBJOP_OpenContainer,
     &D2Game::Objects::ObjectsMode::Objects_OperateFn15_Portal,
@@ -247,17 +247,17 @@ static D2ObjectOperateFnFunc OBJECTSOPERATEFN[101] = {
     &D2Game::Objects::ObjectsMode::OBJOP_OpenSecretDoor,
     &D2Game::Objects::ObjectsMode::OBJOP_SpawnArmorDrop,
     &D2Game::Objects::ObjectsMode::OBJOP_SpawnWeaponDrop,
-    &D2Game::Quests::QUESTS::A1Q3::OBJOP_A1Q3_UseMalus,
+    &D2Game::Quests::QUESTS::A1Q3::ObjOpUseMalus,
     &D2Game::Objects::ObjectsMode::OBJOP_ActivateHealingWell,
     &D2Game::Objects::ObjectsMode::OBJOP_ActivateWaypoint,
-    &D2Game::Quests::QUESTS::A2Q3::OBJOP_A2Q3_ActivateTaintedSunAltar,
-    &D2Game::Quests::QUESTS::A2Q6::OBJOP_A2Q6_UseHoradricOrifice,
+    &D2Game::Quests::QUESTS::A2Q3::ObjOpActivateTaintedSunAltar,
+    &D2Game::Quests::QUESTS::A2Q6::ObjOpUseHoradricOrifice,
     &D2Game::Objects::ObjectsMode::OBJOP_SearchBookshelf,
     &D2Game::Objects::ObjectsMode::OBJOP_UseTeleportPad,
-    &D2Game::Quests::QUESTS::A3Q1::OBJOP_A3Q1_ActivateLamEsensTome,
+    &D2Game::Quests::QUESTS::A3Q1::ObjOpActivateLamEsensTome,
     &D2Game::Objects::ObjectsMode::OBJOP_OpenSlimeDoor,
     &D2Game::Objects::ObjectsMode::OBJOP_ExplodingTrap,
-    &D2Game::Quests::QUESTS::A3Q3::OBJOP_A3Q3_ActivateGidbinn,
+    &D2Game::Quests::QUESTS::A3Q3::ObjOpActivateGidbinn,
     &D2Game::PLAYER::PlayerTrade::Objects_OperateFn32_OpenStash,
     &D2Game::Objects::ObjectsMode::OBJOP_SpawnRewardItem,
     &D2Game::Objects::ObjectsMode::OBJOP_A2Q4_ArcaneSanctuaryPortal,
@@ -265,41 +265,41 @@ static D2ObjectOperateFnFunc OBJECTSOPERATEFN[101] = {
     nullptr,
     nullptr,
     nullptr,
-    &D2Game::Quests::QUESTS::A2Q2::OBJOP_A2Q2_OpenHoradricCubeChest,
-    &D2Game::Quests::QUESTS::A2Q2::OBJOP_A2Q2_OpenHoradricScrollChest,
-    &D2Game::Quests::QUESTS::A2Q2::OBJOP_A2Q2_OpenStaffOfKingsChest,
-    &D2Game::Quests::QUESTS::A2Q4::OBJOP_A2Q4_ReadHorazonsJournal,
+    &D2Game::Quests::QUESTS::A2Q2::ObjOpOpenHoradricCubeChest,
+    &D2Game::Quests::QUESTS::A2Q2::ObjOpOpenHoradricScrollChest,
+    &D2Game::Quests::QUESTS::A2Q2::ObjOpOpenStaffOfKingsChest,
+    &D2Game::Quests::QUESTS::A2Q4::ObjOpReadHorazonsJournal,
     &D2Game::Objects::ObjectsMode::OBJOP_ActivatePortalObject,
-    &D2Game::Quests::QUESTS::A3Q2::OBJOP_UseStairDirect,
-    &D2Game::Quests::QUESTS::A3Q2::OBJOP_A3Q2_PullSewerLever,
+    &D2Game::Quests::QUESTS::A3Q2::ObjOpUseStairDirect,
+    &D2Game::Quests::QUESTS::A3Q2::ObjOpPullSewerLever,
     &D2Game::Objects::ObjectsMode::Objects_OperateFn46_PortalToAct4,
     &D2Game::Objects::ObjectsMode::OBJOP_UseWaygate,
     &D2Game::Objects::ObjectsMode::OBJOP_OpenUnlockedChest,
-    &D2Game::Quests::QUESTS::A4Q3::OBJOP_A4Q3_HellforgeSmash,
+    &D2Game::Quests::QUESTS::A4Q3::ObjOpHellforgeSmash,
     &D2Game::Objects::ObjectsMode::OBJOP_UseStairAlias,
     &D2Game::Objects::ObjectsMode::OBJOP_TimedDestructible,
-    &D2Game::Quests::QUESTS::A4Q2::OBJOP_A4Q2_DiabloSealActivateKillChaos,
-    &D2Game::Quests::QUESTS::A3Q5::OBJOP_A3Q5_SmashCompellingOrb,
-    &D2Game::Quests::QUESTS::OBJOP_A4Q2_DiabloSealCreateGlow1,
-    &D2Game::Quests::QUESTS::OBJOP_A4Q2_DiabloSealCreateGlow2,
-    &D2Game::Quests::QUESTS::OBJOP_A4Q2_DiabloSealCreateGlow3,
-    &D2Game::Quests::QUESTS::A3Q2::OBJOP_A3Q2_KhalimsRelicPortalDrop1,
-    &D2Game::Quests::QUESTS::A3Q2::OBJOP_A3Q2_KhalimsRelicPortalDrop2,
-    &D2Game::Quests::QUESTS::A3Q2::OBJOP_A3Q2_KhalimsRelicPortalDrop3,
+    &D2Game::Quests::QUESTS::A4Q2::ObjOpDiabloSealActivateKillChaos,
+    &D2Game::Quests::QUESTS::A3Q5::ObjOpSmashCompellingOrb,
+    &D2Game::Quests::QUESTS::ObjOpA4Q2DiabloSealCreateGlow1,
+    &D2Game::Quests::QUESTS::ObjOpA4Q2DiabloSealCreateGlow2,
+    &D2Game::Quests::QUESTS::ObjOpA4Q2DiabloSealCreateGlow3,
+    &D2Game::Quests::QUESTS::A3Q2::ObjOpKhalimsRelicPortalDrop1,
+    &D2Game::Quests::QUESTS::A3Q2::ObjOpKhalimsRelicPortalDrop2,
+    &D2Game::Quests::QUESTS::A3Q2::ObjOpKhalimsRelicPortalDrop3,
     nullptr,
     &D2Game::Objects::ObjectsMode::OBJOP_OpenTimedDoor,
-    &D2Game::Quests::QUESTS::A5Q5::OBJOP_A5Q5_AncientsTriggerSound1,
-    &D2Game::Quests::QUESTS::A5Q5::OBJOP_A5Q5_AncientsTriggerSound2,
-    &D2Game::Quests::QUESTS::A5Q5::OBJOP_A5Q5_AncientsTriggerSound3,
-    &D2Game::Quests::QUESTS::A5Q5::OBJOP_A5Q5_AncientsAltarActivate,
-    &D2Game::Quests::QUESTS::A5Q5::OBJOP_A5Q5_WorldstonePortalActivate,
-    &D2Game::Quests::QUESTS::A5Q3::OBJOP_A5Q3_RescueAnyaFromPortal,
+    &D2Game::Quests::QUESTS::A5Q5::ObjOpAncientsTriggerSound1,
+    &D2Game::Quests::QUESTS::A5Q5::ObjOpAncientsTriggerSound2,
+    &D2Game::Quests::QUESTS::A5Q5::ObjOpAncientsTriggerSound3,
+    &D2Game::Quests::QUESTS::A5Q5::ObjOpAncientsAltarActivate,
+    &D2Game::Quests::QUESTS::A5Q5::ObjOpWorldstonePortalActivate,
+    &D2Game::Quests::QUESTS::A5Q3::ObjOpRescueAnyaFromPortal,
     &D2Game::Objects::ObjectsMode::OBJOP_OpenBossChestSpawnUniques,
-    &D2Game::Quests::QUESTS::A5Q5::OBJOP_A5Q5_AncientsQuestStateQuery,
-    &D2Game::Quests::QUESTS::A5Q6::OBJOP_A5Q6_WorldstoneLevelTransition,
-    &D2Game::Quests::QUESTS::A5Q5::OBJOP_A5Q5_WorldstoneStairPortal,
-    &D2Game::Quests::QUESTS::A5Q6::OBJOP_A5Q6_TyraelPortalToEnd,
-    &D2Game::Quests::QUESTS::A4Q2::OBJOP_A4Q2_PandemoniumFortressGate,
+    &D2Game::Quests::QUESTS::A5Q5::ObjOpAncientsQuestStateQuery,
+    &D2Game::Quests::QUESTS::A5Q6::ObjOpWorldstoneLevelTransition,
+    &D2Game::Quests::QUESTS::A5Q5::ObjOpWorldstoneStairPortal,
+    &D2Game::Quests::QUESTS::A5Q6::ObjOpTyraelPortalToEnd,
+    &D2Game::Quests::QUESTS::A4Q2::ObjOpPandemoniumFortressGate,
     nullptr,
     nullptr,
     nullptr,
@@ -517,7 +517,7 @@ static void __stdcall OBJMODE_TriggerProximityEffect(::SGAMEDATA * pGame, D2Unit
       const eD2UnitType eType = pTarget ? UnitGetType(pTarget) : UNIT_COUNT;
       const int nMode = pTarget ? (int)pTarget->eAnimMode.ePlayerMode : 0;
       if (eType == UNIT_PLAYER && nMode != eD2PlayerAnimMode_ns::Dead && D2Common::Collision::GetCollisionDistance(pUnit, pTarget) <= pObjTxt->Parm[0] + 1) {
-        Monster::AI::MONSTERAI_CalculateCounterAttackDamage(pGame, pUnit, pTarget, 1);
+        Monster::AI::CalcCounterAttackDamage(pGame, pUnit, pTarget, 1);
       }
     }
 }
@@ -589,7 +589,7 @@ void __fastcall OBJMODE_DispatchChestType(::SGAMEDATA * pGame, D2UnitStrc * pUni
     return;
 }
 
-// Per-frame server update for a proximity-triggered object (e.g. trap/shrine reacting to nearby players), driven by a 3-state machine stored in the object's data byte at szCharName[4] (0=idle,1=armed,2=fired). Scans the object's room for live players within collision range: in idle/armed it either plays the activation event (REFRESHVENDOR sound, -> mark armed) or, when already activated, runs MONSTERAI_CalculateCounterAttackDamage against the player (the trap's hit) and transitions to fired+update-flag; state 2 clears the update flag and returns to idle. Reschedules its own update event (event 3) using the object's txt FrameCnt timing (~0x19 frames when active, ~0xf otherwise).
+// Per-frame server update for a proximity-triggered object (e.g. trap/shrine reacting to nearby players), driven by a 3-state machine stored in the object's data byte at szCharName[4] (0=idle,1=armed,2=fired). Scans the object's room for live players within collision range: in idle/armed it either plays the activation event (REFRESHVENDOR sound, -> mark armed) or, when already activated, runs CalcCounterAttackDamage against the player (the trap's hit) and transitions to fired+update-flag; state 2 clears the update flag and returns to idle. Reschedules its own update event (event 3) using the object's txt FrameCnt timing (~0x19 frames when active, ~0xf otherwise).
 // 1.14d mac: 001eea02
 void __fastcall OBJMODE_UpdateProximityStateMachine(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     const eD2ObjectAnimMode eAnimMode = GetAnimModeInline(pUnit);
@@ -614,7 +614,7 @@ void __fastcall OBJMODE_UpdateProximityStateMachine(::SGAMEDATA * pGame, D2UnitS
               const eD2PlayerAnimMode eTargetMode = GetAnimModeInline(pTarget);
               if (eTargetType == UNIT_PLAYER && eTargetMode != eD2PlayerAnimMode_ns::Dead && D2Common::Collision::GetCollisionDistance(pUnit, pTarget) <= 0) {
                 if (bArmed) {
-                  Monster::AI::MONSTERAI_CalculateCounterAttackDamage(pGame, pUnit, pTarget, 0);
+                  Monster::AI::CalcCounterAttackDamage(pGame, pUnit, pTarget, 0);
                   bDamageTriggered = 1;
                 } else {
                   UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pUnit, UNITEVENTCALLBACK_REFRESHVENDOR, nullptr);
@@ -661,7 +661,7 @@ void __fastcall OBJMODE_UpdateProximityStateMachine(::SGAMEDATA * pGame, D2UnitS
 // JMP thunk
 // 1.14d mac: 001eedf4
 void __fastcall QUEST_DispatchObjectActivation(::SGAMEDATA * pGame, D2UnitStrc * pObject) {
-    ::D2Game::Quests::QUESTS::QUESTS_DispatchObjectEvent(pGame, pObject);
+    ::D2Game::Quests::QUESTS::DispatchObjectEvent(pGame, pObject);
 }
 
 // Sends the current server-side object state to a single client. Emits SCMD 0x0E (ObjectState) with the object's GUID, active flag (bit 1 of eUnitFlags), and current anim mode. For shrine-subclass objects in Neutral mode also sends SCMD 0x4D (UnitCastSkill) carrying the shrine code and the last activating player GUID. For portal-subclass objects sends SCMD 0x60 (TownPortalState).
@@ -819,8 +819,8 @@ BOOL __fastcall OBJOP_ExplodingTrap(D2ObjectOperateFnArg * pOperation) {
     D2UnitStrc* pUnit = pOperation->sArg.pVictim;
     if (!pUnit || pUnit->eAnimMode.ePlayerMode == Death) {
       ::SGAMEDATA* pGame;
-      Monster::AI::MONSTERAI_CalculateCounterAttackDamage(pOperation->sArg.pGame, pUnit, pOperation->pAttacker, 0);
-      Monster::AI::MONSTERAI_CalculateCounterAttackDamage(pOperation->sArg.pGame, pOperation->sArg.pVictim, pOperation->pAttacker, 1);
+      Monster::AI::CalcCounterAttackDamage(pOperation->sArg.pGame, pUnit, pOperation->pAttacker, 0);
+      Monster::AI::CalcCounterAttackDamage(pOperation->sArg.pGame, pOperation->sArg.pVictim, pOperation->pAttacker, 1);
       D2Common::Units::ChangeAnimMode(pOperation->sArg.pVictim, 1);
       pObjectTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(pOperation->nObjectClassId);
       pGame = pOperation->sArg.pGame;
@@ -1769,7 +1769,7 @@ void __fastcall Shrines_WarpingShrineFunction(D2ObjectOperateFnArg * pArguments,
       return;
     }
 
-    Monsters::MONSTER_PromoteToUnique(pArguments->sArg.pGame, pUnit);
+    Monsters::PromoteToUnique(pArguments->sArg.pGame, pUnit);
 }
 
 // Operate handler for an exploding/gizzard shrine (D2ObjectOperateFnArg + D2ShrinesTxt). Uses the shrine victim's RNG seed to roll a count between dwArg0..dwArg1, then spawns that many "opm " (mana potion) items near the attacker via FindBestSpotToSpawnItem + ITEM_CreateItemInstance (quantity 1, mode 3), linking each to the room update list. Then fires a fixed ring of 6 missiles (CreatingMissile) at offsets (+/-6,-6) around the shrine's position, with skill level = clamp(attacker level/5, 1..8). Server-side object operate effect; no return.
@@ -2412,7 +2412,7 @@ BOOL __fastcall OBJOP_SpawnWeaponDrop(D2ObjectOperateFnArg * pOperation) {
     return 1;
 }
 
-// Iterator callback (EDI = SGAMEDATA**) that applies counter-attack damage from a source object to all nearby units in its room. For each unit in the room: players not in Dead mode within range 3 take MONSTERAI_CalculateCounterAttackDamage; monsters not in Kick mode within range 3 take the same; explosive-barrel objects (pHashLink1==0xb, Death mode) within collision distance 3 are detonated via OBJOP_DetonateExplosiveBarrel. Passes the constructed sOperation for barrel detonation.
+// Iterator callback (EDI = SGAMEDATA**) that applies counter-attack damage from a source object to all nearby units in its room. For each unit in the room: players not in Dead mode within range 3 take CalcCounterAttackDamage; monsters not in Kick mode within range 3 take the same; explosive-barrel objects (pHashLink1==0xb, Death mode) within collision distance 3 are detonated via OBJOP_DetonateExplosiveBarrel. Passes the constructed sOperation for barrel detonation.
 static int OBJMODE_ApplyCounterAttackToNearbyUnits(D2ObjectOperateFnArg * ppGame) {
     D2ObjectOperateFnArg sOperation = *ppGame;
     POINT ptPos;
@@ -2423,11 +2423,11 @@ static int OBJMODE_ApplyCounterAttackToNearbyUnits(D2ObjectOperateFnArg * ppGame
       if (pTarget != ppGame->sArg.pVictim && eUnitType != UNIT_WARP) {
         if (eUnitType == UNIT_PLAYER) {
           if (nAnimMode != eD2PlayerAnimMode_ns::Dead && D2Common::Collision::IsUnitInRange(pTarget, (int*)&ptPos.x, 3)) {
-            Monster::AI::MONSTERAI_CalculateCounterAttackDamage(ppGame->sArg.pGame, ppGame->sArg.pVictim, pTarget, 0);
+            Monster::AI::CalcCounterAttackDamage(ppGame->sArg.pGame, ppGame->sArg.pVictim, pTarget, 0);
           }
         } else if (eUnitType == UNIT_MONSTER) {
           if (nAnimMode != eD2MonsterAnimMode_ns::Dead && D2Common::Collision::IsUnitInRange(pTarget, (int*)&ptPos.x, 3)) {
-            Monster::AI::MONSTERAI_CalculateCounterAttackDamage(ppGame->sArg.pGame, ppGame->sArg.pVictim, pTarget, 0);
+            Monster::AI::CalcCounterAttackDamage(ppGame->sArg.pGame, ppGame->sArg.pVictim, pTarget, 0);
           }
         } else if (eUnitType == UNIT_OBJECT) {
           if (GetClassIdInline(pTarget) == 0xb && GetAnimModeInline(pTarget) == eD2ObjectAnimMode_ns::Neutral && D2Common::Collision::GetCollisionDistance(ppGame->sArg.pVictim, pTarget) <= 2) {
@@ -2626,12 +2626,12 @@ BOOL __fastcall OBJOP_A2Q4_ArcaneSanctuaryPortal(D2ObjectOperateFnArg * pOperati
     }
     if (eLevelId == LEVEL_ArcaneSanctuary) {
       GAME::Level::InitLevel(pOperation->sArg.pGame, pOperation->pAttacker, LEVEL_PalaceCellarLevel3, 0);
-      Quests::QUESTS::A2Q4::Q12_SetObjectOperateState(pOperation->sArg.pGame, 0x4a);
+      Quests::QUESTS::A2Q4::SetObjectOperateState(pOperation->sArg.pGame, 0x4a);
       return 0;
     }
     if (eLevelId == LEVEL_PalaceCellarLevel3) {
       GAME::Level::InitLevel(pOperation->sArg.pGame, pOperation->pAttacker, LEVEL_ArcaneSanctuary, 0xb);
-      Quests::QUESTS::A2Q4::Q12_SetObjectOperateState(pOperation->sArg.pGame, 0x36);
+      Quests::QUESTS::A2Q4::SetObjectOperateState(pOperation->sArg.pGame, 0x36);
     }
 
     return 0;
@@ -2652,7 +2652,7 @@ BOOL __fastcall Objects_OperateFn46_PortalToAct4(D2ObjectOperateFnArg * pOperati
       return 0;
     }
 
-    Quests::QUESTS::QUEST_HellPortalActChange(pOperation->sArg.pGame, pOperation->pAttacker, eLevelId, pOperation->sArg.pVictim);
+    Quests::QUESTS::HellPortalActChange(pOperation->sArg.pGame, pOperation->pAttacker, eLevelId, pOperation->sArg.pVictim);
     if (eLevelId == LEVEL_DuranceOfHateLevel3) {
       D2WaypointStrc* pWaypoint = PLAYER::PlayerMsg::GetWaypointsForCurrentDifficulty(pOperation->sArg.pGame, pOperation->pAttacker);
       if (D2Common::Waypoints::FindWaypointIdByLevelId(LEVEL_ThePandemoniumFortress, (int16_t*)&nWaypointId)) {
@@ -2771,7 +2771,7 @@ BOOL __fastcall Objects_OperateFn15_Portal(D2ObjectOperateFnArg * pOperation) {
     uint8_t nPortalFlags = D2Common::Units::GetObjectPortalFlags(pOperation->sArg.pVictim) | 5;
     D2Common::Units::SetObjectPortalFlags(pOperation->sArg.pVictim, nPortalFlags);
     if (D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(D2Common::Units::UnitGetRoom(pOperation->pAttacker))) {
-      Quests::QUESTS::QUEST_OnPlayerEnteredArea(pOperation->sArg.pGame, D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(D2Common::Units::UnitGetRoom(pOperation->pAttacker)), D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom), pOperation->pAttacker);
+      Quests::QUESTS::OnPlayerEnteredArea(pOperation->sArg.pGame, D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(D2Common::Units::UnitGetRoom(pOperation->pAttacker)), D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom), pOperation->pAttacker);
     }
 
     pRoom = D2Common::Collision::GetFreeCoordinatesWithNeighboorRooms(pRoom, &ptDest, D2Common::Units::GetUnitSizeX(pOperation->pAttacker), 0x1c09, 0);
@@ -2798,7 +2798,7 @@ BOOL __fastcall Objects_OperateFn15_Portal(D2ObjectOperateFnArg * pOperation) {
         D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, UNIT_OBJECT, GetGUIDInline(pOperation->sArg.pVictim));
         UNIT::SUnit::FreeServerUnit(pOperation->sArg.pGame, pOperation->sArg.pVictim);
         D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(pRoom, 1);
-        Quests::QUESTS::A5Q5::QUEST_OnPlayerLeaveArreatSummit(pOperation->sArg.pGame, pPairedPortal);
+        Quests::QUESTS::A5Q5::OnPlayerLeaveArreatSummit(pOperation->sArg.pGame, pPairedPortal);
         pRoom = D2Common::Units::UnitGetRoom(pPairedPortal);
         D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, UNIT_OBJECT, UnitGetId(pPairedPortal));
         UNIT::SUnit::FreeServerUnit(pOperation->sArg.pGame, pPairedPortal);
@@ -3157,7 +3157,7 @@ static uint32_t __stdcall OBJMODE_DispatchOperateFunction(::SGAMEDATA * pGame, u
     return 0;
 }
 
-// Server-side handler for the 0x44 object-interaction packet (well/Horadric-orifice/quest container). Resolves the player, object and item units by GUID. For nParam==2 sends the 0x58 OpenUI response (result 1) and clears interaction. For nParam==3 it tries to consume an item: special-cases the Horadric Orifice object (classId 0x98) requiring the "tsh " (Horadric Staff) item code, otherwise moves the item to the player's cursor; on success dispatches the object's operate function (or the orifice's Q14_OnStaffUsedInOrifice for A2Q7), sends OpenUI result 5 and schedules the object anim event; on failure sends result 4. Returns 1.
+// Server-side handler for the 0x44 object-interaction packet (well/Horadric-orifice/quest container). Resolves the player, object and item units by GUID. For nParam==2 sends the 0x58 OpenUI response (result 1) and clears interaction. For nParam==3 it tries to consume an item: special-cases the Horadric Orifice object (classId 0x98) requiring the "tsh " (Horadric Staff) item code, otherwise moves the item to the player's cursor; on success dispatches the object's operate function (or the orifice's OnStaffUsedInOrifice for A2Q7), sends OpenUI result 5 and schedules the object anim event; on failure sends result 4. Returns 1.
 // @sourcefile .\OBJECTS\ObjMode.cpp
 int __fastcall _x44PacketHandler(::SGAMEDATA * pGame, DWORD dwPlayerGUID, DWORD dwObjectGUID, DWORD dwItemGUID, uint16_t nParam) {
     D2GSPacketSrv0x58 sPacket;
@@ -3217,7 +3217,7 @@ int __fastcall _x44PacketHandler(::SGAMEDATA * pGame, DWORD dwPlayerGUID, DWORD 
             D2ObjectsTxt* pTxtObjects = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(GetClassIdInline(pObject));
             if (UnitGetClass(pObject) == 0x98) {
               D2Common::Units::ChangeAnimMode(pObject, 2);
-              Quests::QUESTS::A2Q6::Q14_OnStaffUsedInOrifice(pGame, pPlayer, pObject);
+              Quests::QUESTS::A2Q6::OnStaffUsedInOrifice(pGame, pPlayer, pObject);
               return 1;
             }
 

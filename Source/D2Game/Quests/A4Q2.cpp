@@ -45,21 +45,21 @@ typedef BOOL (__fastcall *fpExecuteOnUnitFunction)(::SGAMEDATA * pGame, D2UnitSt
 
 namespace D2Game::Quests::QUESTS::A4Q2 {
 
-// [A4Q3 Terror's End — kill Diablo] Q26 Izual-kill notify (shared A4Q1 helper reused here): on Izual death, if The Fallen Angel quest is in intro state and step<2, advance its internal nStateFlag to 2 and broadcast via Q26_PlayerNotifyCompleted. NOTE: Q26_* belong to A4Q1 (Izual); they live here because A4Q2.cpp bundles the Act4 Diablo questline.
+// [A4Q3 Terror's End — kill Diablo] Q26 Izual-kill notify (shared A4Q1 helper reused here): on Izual death, if The Fallen Angel quest is in intro state and step<2, advance its internal nStateFlag to 2 and broadcast via PlayerNotifyCompleted. NOTE: Q26_* belong to A4Q1 (Izual); they live here because A4Q2.cpp bundles the Act4 Diablo questline.
 // 1.14d mac: 00235fb3
-void __fastcall Q26_NotifyIzualKilledToPlayers(::SGAMEDATA * pGame) {
+void __fastcall NotifyIzualKilledToPlayers(::SGAMEDATA * pGame) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheFallenAngel);
     if (!(pQuestData && pQuestData->bIsNotIntroduction != '\0' && pQuestData->nStateFlagPrev < 2)) {
       return;
     }
 
     pQuestData->nQuestPacketFlags = '\0';
-    QUEST_SetStateAndBroadcast(pQuestData, 2, nullptr, (::fpExecuteOnUnitFunction)A4Q1::Q26_PlayerNotifyCompleted, 1);
+    SetStateAndBroadcast(pQuestData, 2, nullptr, (::fpExecuteOnUnitFunction)A4Q1::PlayerNotifyCompleted, 1);
 }
 
 // [A4Q1 Izual helper] Per-unit IterateAllUnits callback: if this unit is within collision-distance 5 of the tracked target (Izual), set the "near" flag in the iteration context.
 // 1.14d mac: 00236126
-void __fastcall Q26_CheckIzualProximity(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2QuestDataA4Q1Strc * pQuestSpecificData) {
+void __fastcall CheckIzualProximity(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2QuestDataA4Q1Strc * pQuestSpecificData) {
     int32_t nCollisionDist = D2Common::Collision::GetCollisionDistance(pUnit, pQuestSpecificData->pIzualUnit);
     if (nCollisionDist >= 5) {
       return;
@@ -68,9 +68,9 @@ void __fastcall Q26_CheckIzualProximity(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
     *(uint8_t*)&pQuestSpecificData->field_0x18 = 1;
 }
 
-// [A4Q1 Izual helper] Returns true if NO player is near Izual: looks up The Fallen Angel quest data, then iterates all units via Q26_CheckIzualProximity to test proximity.
+// [A4Q1 Izual helper] Returns true if NO player is near Izual: looks up The Fallen Angel quest data, then iterates all units via CheckIzualProximity to test proximity.
 // Returns a full 32-bit value: every return path writes all of EAX (MOV EAX,imm32 / XOR EAX,EAX / MOVZX EAX,<narrow>).
-BOOL __fastcall Q26_CheckIzualNearPlayer(::SGAMEDATA * pGame, D2UnitStrc * pIzual) {
+BOOL __fastcall CheckIzualNearPlayer(::SGAMEDATA * pGame, D2UnitStrc * pIzual) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheFallenAngel);
     if (pQuestData) {
       D2QuestDataA4Q1Strc* pQuestSpecificData;
@@ -78,7 +78,7 @@ BOOL __fastcall Q26_CheckIzualNearPlayer(::SGAMEDATA * pGame, D2UnitStrc * pIzua
       if (pQuestSpecificData->bTalkedToIzualNpc != '\0') {
         *(uint8_t*)&pQuestSpecificData->field_0x18 = 0;
         pQuestSpecificData->pIzualUnit = pIzual;
-        UNIT::SUnit::IterateAllUnits(pGame, (fpSUnitIterateCallback)Q26_CheckIzualProximity, pQuestSpecificData);
+        UNIT::SUnit::IterateAllUnits(pGame, (fpSUnitIterateCallback)CheckIzualProximity, pQuestSpecificData);
         return (uint32_t)!*(uint8_t*)&pQuestSpecificData->field_0x18;
       }
     }
@@ -88,13 +88,13 @@ BOOL __fastcall Q26_CheckIzualNearPlayer(::SGAMEDATA * pGame, D2UnitStrc * pIzua
 
 // [A4Q1 Izual helper] Plays the Izual-complete sound to every player/monster unit in the game.
 // 1.14d mac: 00236151
-void __fastcall Q26_PlayIzualCompleteSoundToAll(::SGAMEDATA * pGame) {
-    UNIT::SUnit::IteratePlayerOrMonsterUnits(pGame, 0, nullptr, (::fpExecuteOnUnitFunction)A4Q1::Q26_PartyMember_PlayCompleteSound);
+void __fastcall PlayIzualCompleteSoundToAll(::SGAMEDATA * pGame) {
+    UNIT::SUnit::IteratePlayerOrMonsterUnits(pGame, 0, nullptr, (::fpExecuteOnUnitFunction)A4Q1::PartyMemberPlayCompleteSound);
 }
 
 // [A4Q3 Terror's End] ActiveFilter for the Tyrael/Hadriel gossip NPCs (classId 0x16f=Tyrael, 0xf6=Hadriel/Hand-of-Justice angel). Decides whether a quest gossip entry is currently "active" for the NPC, gated on QUEST_TerrorsEnd states: Completed/FinishedInPreviousGame plus the per-NPC dialog-tracking steps 0x06/0x07 (classic) and 0x08/0x09 (expansion).
 // 1.14d mac: 002361de
-bool __fastcall Q27_ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2UnitStrc * pUnitEx) {
+bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2UnitStrc * pUnitEx) {
     if (nTargetClassId == 0x16f) {
       if (!D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TerrorsEnd, QUESTSTATE_Completed) && !D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TerrorsEnd, QUESTSTATE_FinishedInPreviousGame) && pQuestData->nStateFlag == 1) {
         return true;
@@ -123,9 +123,9 @@ bool __fastcall Q27_ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetCl
 // [A4Q3 Terror's End] SequenceFilter: when the quest log is first opened and quest not yet started (nStateFlag==0) but introduced, bump internal nStateFlag to 1 (quest now in-progress / step0x02 displayable).
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a4q2.cpp
 // 1.14d mac: 00237153
-bool __fastcall Q27_SequenceFilter(D2QuestDataStrc * pQuestData) {
+bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
     if (!pQuestData->nStateFlag && pQuestData->bIsNotIntroduction == '\x01') {
-      QUEST_SetStateFlag(pQuestData, 1, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a4q2.cpp", 0x91);
+      SetStateFlag(pQuestData, 1, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a4q2.cpp", 0x91);
     }
 
     return true;
@@ -133,7 +133,7 @@ bool __fastcall Q27_SequenceFilter(D2QuestDataStrc * pQuestData) {
 
 // [A4Q3 Terror's End] Per-player: mirror the internal nStateFlag progress into the persisted QUEST_TerrorsEnd record. nStateFlag 2 -> set Step0x02; nStateFlag 3 -> Step0x03 (if prev set) else Step0x04. No-op once quest Completed.
 // 1.14d mac: 00239574
-BOOL __fastcall Q27_PlayerUpdateTerrorsEndState(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall PlayerUpdateTerrorsEndState(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pDVar1 = D2Common::Units::GetPlayerData(pUnit);
     D2BitBufferStrc* pBitBuffer = pDVar1->pQuestRecord[pGame->nDifficulty];
     BOOL BVar2 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TerrorsEnd, QUESTSTATE_Completed);
@@ -166,7 +166,7 @@ BOOL __fastcall Q27_PlayerUpdateTerrorsEndState(::SGAMEDATA * pGame, D2UnitStrc 
 
 // [A4Q3 Terror's End — expansion] Spawn the red Pandemonium town portal (object class 0x236) next to Diablo's corpse / Tyrael: find a spawnable tile +5x from target, CreateUnit the portal, clear bExpansionPortalCheck and set bPortalSpawned. This is the portal back to the Pandemonium Fortress shown after Diablo dies in LoD.
 // 1.14d mac: 00239611
-static void __stdcall Q27_SpawnDiabloPortal(D2QuestArgStrc * pQuestArgs, D2QuestDataA4Q2Strc * pQuestSpecificData) {
+static void __stdcall SpawnDiabloPortal(D2QuestArgStrc * pQuestArgs, D2QuestDataA4Q2Strc * pQuestSpecificData) {
     D2UnitStrc* pPortalUnit;
     D2RoomStrc** pRoomsNear;
     int32_t nSearchIterations;
@@ -194,10 +194,10 @@ static void __stdcall Q27_SpawnDiabloPortal(D2QuestArgStrc * pQuestArgs, D2Quest
     pPortalUnit->eUnitFlags |= UNITFLAG_ISRESURRECT | UNITFLAG_ISINIT;
 }
 
-// A4Q2 \"Terror's End\" — NPC gossip dispatch (callback slot 0x0b). Routes Tyrael (NPC 0x16f) and Hadriel (0xf6) dialog string IDs to quest effects: Tyrael str 0x2a9 sets bTyraelTalked, bumps nStateFlag=2, updates all players; str 0x2ac clears Step0x07; str 20000 (expansion) sets Step0x09 and spawns the Pandemonium portal via Q27_SpawnDiabloPortal. Hadriel str 0x2ad clears Step0x06; str 0x4e21 sets Step0x08.
+// A4Q2 \"Terror's End\" — NPC gossip dispatch (callback slot 0x0b). Routes Tyrael (NPC 0x16f) and Hadriel (0xf6) dialog string IDs to quest effects: Tyrael str 0x2a9 sets bTyraelTalked, bumps nStateFlag=2, updates all players; str 0x2ac clears Step0x07; str 20000 (expansion) sets Step0x09 and spawns the Pandemonium portal via SpawnDiabloPortal. Hadriel str 0x2ad clears Step0x06; str 0x4e21 sets Step0x08.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a4q2.cpp
 // 1.14d mac: 00236e00
-void __fastcall Q27_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     eD2QuestState eQuestState;
     ::SGAMEDATA* pGame;
     short int nNpcId = pQuestArgs->sQuestArgs.sNpcMessage.nNPCNo;
@@ -207,9 +207,9 @@ void __fastcall Q27_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
       eD2Quests nQuestId;
       if (nMessageId == 0x2a9) {
         pQuestSpecificData->bTyraelTalked = 1;
-        QUEST_SetStateFlag(pQuestData, 2, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a4q2.cpp", 0xe1);
-        UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)Q27_PlayerUpdateTerrorsEndState);
-        QUEST_SendNpcGossipPacket(pQuestArgs->pGame, pQuestArgs->pPlayer, pQuestArgs->pTarget);
+        SetStateFlag(pQuestData, 2, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a4q2.cpp", 0xe1);
+        UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)PlayerUpdateTerrorsEndState);
+        SendNpcGossipPacket(pQuestArgs->pGame, pQuestArgs->pPlayer, pQuestArgs->pTarget);
         return;
       }
       if (nMessageId == 0x2ac) {
@@ -224,7 +224,7 @@ void __fastcall Q27_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
         /* SetQuestState(TerrorsEnd, Step0x09) — Tyrael str 0x4e20 (expansion): grant
                          go-to-Act5 / spawn Pandemonium portal flag */ D2Common::QuestRecord::SetQuestState(GetQuestBitBuffer(pQuestData->pGame, pQuestArgs->pPlayer), nQuestId, eQuestState);
         if (!pQuestSpecificData->bPortalSpawned) {
-          Q27_SpawnDiabloPortal(pQuestArgs, pQuestSpecificData);
+          SpawnDiabloPortal(pQuestArgs, pQuestSpecificData);
           return;
         }
       }
@@ -243,9 +243,9 @@ void __fastcall Q27_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
 
 // [A4Q3 Terror's End] Gossip-text builder (callback slot 0x00). Reads QUEST_TerrorsEnd states (Completed/JustCompleted + per-NPC steps 0x06-0x09) plus internal nStateFlag and emits the appropriate Tyrael(0x16f)/Hadriel(0xf6) gossip line for the current quest stage. Classic vs expansion paths differ.
 // 1.14d mac: 00236adb
-void __fastcall Q27_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     // Static local variables (originally global data)
-    static int32_t gdwQ14QuestStateMessages[5] = { -0x1, 0x0, 0x1, -0x1, -0x1 }; D2_STATIC_GUARD(gdwQ14QuestStateMessages, "D2Game::Quests::QUESTS::A4Q2::Q27_Callback00_NpcActivate::gdwQ14QuestStateMessages");
+    static int32_t gdwQ14QuestStateMessages[5] = { -0x1, 0x0, 0x1, -0x1, -0x1 }; D2_STATIC_GUARD(gdwQ14QuestStateMessages, "D2Game::Quests::QUESTS::A4Q2::NpcActivateCallback::gdwQ14QuestStateMessages");
 
     int nTargetClassId;
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
@@ -332,14 +332,14 @@ void __fastcall Q27_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
 
 // [A4Q3 Terror's End] Per-player: if QUEST_TerrorsEnd not yet Completed, mark it CannotCompleteQuestInGame (you joined after Diablo was already killed) and send quest-state packet 0x17. Iterated over party on Diablo death.
 // 1.14d mac: 00239917
-BOOL __fastcall Q27_PartyMember_SetCannotComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall PartyMemberSetCannotComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pDVar1 = D2Common::Units::GetPlayerData(pUnit);
     D2BitBufferStrc* pBitBuffer = pDVar1->pQuestRecord[pGame->nDifficulty];
     BOOL BVar2 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TerrorsEnd, QUESTSTATE_Completed);
     if (BVar2 != 1) {
       /* SetQuestState(TerrorsEnd, CannotCompleteQuestInGame=0xe) — joined after
                          Diablo died */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_TerrorsEnd, QUESTSTATE_CannotCompleteQuestInGame);
-      QUEST_SendQuestStatePacket(pUnit, 0x17, 0);
+      SendQuestStatePacket(pUnit, 0x17, 0);
     }
 
     return 0;
@@ -348,7 +348,7 @@ BOOL __fastcall Q27_PartyMember_SetCannotComplete(::SGAMEDATA * pGame, D2UnitStr
 // [A4Q3 Terror's End] Per-player: if QUEST_TerrorsEnd is JustCompleted, send 0x5D quest-state update (quest 0x17, state 2) to that client and queue the completion sound/event. nParam is the SGAMEDATA (nDifficulty at +0x6d).
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a4q2.cpp
 // 1.14d mac: 0023998b
-BOOL __fastcall Q27_PlayerCheckCompletionSendState(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall PlayerCheckCompletionSendState(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2BitBufferStrc* pQuestRecord = D2Common::Units::GetPlayerData(pUnit)->pQuestRecord[pGame->nDifficulty];
     BOOL bJustCompleted = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_TerrorsEnd, QUESTSTATE_JustCompleted);
     if (bJustCompleted) {
@@ -366,9 +366,9 @@ BOOL __fastcall Q27_PlayerCheckCompletionSendState(::SGAMEDATA * pGame, D2UnitSt
     return 0;
 }
 
-// [A4Q3 Terror's End — expansion] Warp player into the Pandemonium Fortress (LEVEL_ThePandemoniumFortress) and send 0x5D quest-state packet (quest 0x17, state 1). Standalone variant of the JustCompleted branch in Q27_PlayerEnterGame.
+// [A4Q3 Terror's End — expansion] Warp player into the Pandemonium Fortress (LEVEL_ThePandemoniumFortress) and send 0x5D quest-state packet (quest 0x17, state 1). Standalone variant of the JustCompleted branch in PlayerEnterGame.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a4q2.cpp
-static void __fastcall Q27_InitPandemoniumAndSendState(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+static void __fastcall InitPandemoniumAndSendState(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     GAME::Level::InitLevel(pGame, pUnit, LEVEL_ThePandemoniumFortress, 0);
     D2ClientStrc* pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a4q2.cpp", 0x1b8);
     D2GSPacketSrv0x5D aQuestStatePacket;
@@ -382,7 +382,7 @@ static void __fastcall Q27_InitPandemoniumAndSendState(::SGAMEDATA * pGame, D2Un
 // [A4Q3 Terror's End] Player-enters-game handler. Cancels interaction, stores pPlayerUnit into the A4Q2 quest-specific struct. If QUEST_TerrorsEnd is JustCompleted -> warp to Pandemonium Fortress + send 0x5D state packet (Diablo already dead this game). Otherwise send 0x50 quest-special packet (quest 0x17). Stack-cookie guarded (DEFAULT_SECURITY_COOKIE).
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a4q2.cpp
 // 1.14d mac: 00239457
-BOOL __fastcall Q27_PlayerEnterGame(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall PlayerEnterGame(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2ClientStrc* pClient;
     D2GSPacketSrv0x50 sPacket50;
     PLAYER::Player::PLAYER_CancelInteraction(pGame, pUnit);
@@ -411,7 +411,7 @@ BOOL __fastcall Q27_PlayerEnterGame(::SGAMEDATA * pGame, D2UnitStrc * pUnit, voi
 }
 
 // [A4Q3 Terror's End] Spawn Diablo (monster class 0xf3) at the given room/pos; retries with monster-level params -1/5/10. Marks the unit resurrect+init and sets the "Diablo spawned" flag in quest data.
-D2UnitStrc * __fastcall Q27_SpawnDiablo(::SGAMEDATA * pGame, D2RoomStrc * pRoom, int nX, int nY, D2QuestDataA4Q2Strc * pQuestData) {
+D2UnitStrc * __fastcall SpawnDiablo(::SGAMEDATA * pGame, D2RoomStrc * pRoom, int nX, int nY, D2QuestDataA4Q2Strc * pQuestData) {
     D2UnitStrc* pDVar1 = Monster::Create::SpawnMonsterAtRoomPos(pGame, pRoom, nX, nY, 0xf3, eD2MonsterAnimMode_ns::Neutral, -1, 0);
     if (!pDVar1) {
       pDVar1 = Monster::Create::SpawnMonsterAtRoomPos(pGame, pRoom, nX, nY, 0xf3, eD2MonsterAnimMode_ns::Neutral, 5, 0);
@@ -428,7 +428,7 @@ D2UnitStrc * __fastcall Q27_SpawnDiablo(::SGAMEDATA * pGame, D2RoomStrc * pRoom,
     return pDVar1;
 }
 
-// Already documented: [A4Q3 Terror's End] Quest timer tick after Diablo's death. Two phases: (a) spawn-Diablo retry loop once seals are active; (b) post-kill teardown — after ~75s sends savefile to client, after ~90s re-runs Q27_PlayerEnterGame on the party, after ~95s leaves the server (classic D2 auto-quits ~roll-credits).
+// Already documented: [A4Q3 Terror's End] Quest timer tick after Diablo's death. Two phases: (a) spawn-Diablo retry loop once seals are active; (b) post-kill teardown — after ~75s sends savefile to client, after ~90s re-runs PlayerEnterGame on the party, after ~95s leaves the server (classic D2 auto-quits ~roll-credits).
 uint8_t __fastcall QuitGameAfterDia(::SGAMEDATA * pGame, D2QuestDataStrc * pQuestData) {
     DWORD dwNowTick;
     int* pnSpawnRetryCount;
@@ -440,7 +440,7 @@ uint8_t __fastcall QuitGameAfterDia(::SGAMEDATA * pGame, D2QuestDataStrc * pQues
       if ((uint32_t)pDVar1->nDiabloKillTick >= 10 && pDVar1->bWaitingForSealSpawn != '\0') {
         pDVar2 = UNIT::SUnit::FindUnitFromTable(pQuestData->pGame, UNIT_OBJECT, pDVar1->nSealObjectGUID);
         if (pDVar2) {
-          pDVar2 = Q27_SpawnDiablo(pQuestData->pGame, D2Common::Units::UnitGetRoom(pDVar2), D2Common::Units::GetXPosFromDynamicPathUnit(pDVar2), D2Common::Units::GetYPosFromDynamicPathUnit(pDVar2), pDVar1);
+          pDVar2 = SpawnDiablo(pQuestData->pGame, D2Common::Units::UnitGetRoom(pDVar2), D2Common::Units::GetXPosFromDynamicPathUnit(pDVar2), D2Common::Units::GetYPosFromDynamicPathUnit(pDVar2), pDVar1);
           if (pDVar2) {
             pDVar1->bWaitingForDiabloSpawn = 0;
             pDVar1->bDiabloSpawnStarted = 0;
@@ -469,7 +469,7 @@ uint8_t __fastcall QuitGameAfterDia(::SGAMEDATA * pGame, D2QuestDataStrc * pQues
         if (pDVar1->nDiabloKillTick + 90000U < dwNowTick) {
           if (pDVar1->bDiabloDeathNotified != '\0') {
             if (!pQuestData->pGame->bExpansion) {
-              UNIT::SUnit::IteratePlayerOrMonsterUnits(pGame, 0, nullptr, (::fpExecuteOnUnitFunction)Q27_PlayerEnterGame);
+              UNIT::SUnit::IteratePlayerOrMonsterUnits(pGame, 0, nullptr, (::fpExecuteOnUnitFunction)PlayerEnterGame);
             }
 
             pDVar1->bDiabloDeathNotified = 0;
@@ -494,7 +494,7 @@ uint8_t __fastcall QuitGameAfterDia(::SGAMEDATA * pGame, D2QuestDataStrc * pQues
 // [A4Q3 Terror's End] Mark QUEST_TerrorsEnd done for one player's record: set JustCompleted + Completed, clear step states. Classic (non-expansion): also set steps 0x06/0x07 and bump client status to 4 (act complete / go-to-credits). Increments a counter in the A4Q2 quest struct.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a4q2.cpp
 // 1.14d mac: 002364ae
-static void __stdcall Q27_SetTerrorsEndCompleted(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer) {
+static void __stdcall SetTerrorsEndCompleted(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer) {
     /* SetQuestState(TerrorsEnd, JustCompleted=0xd) — Diablo just died self game
                           */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_TerrorsEnd, QUESTSTATE_JustCompleted);
     /* SetQuestState(TerrorsEnd, Completed=0) — quest done permanently */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_TerrorsEnd, QUESTSTATE_Completed);
@@ -518,9 +518,9 @@ static void __stdcall Q27_SetTerrorsEndCompleted(::SGAMEDATA * pGame, D2UnitStrc
     pQuestData->pQuestSpecificData.pA4Q2->nPlayerCompletionCount++;
 }
 
-// [A4Q3 Terror's End] Party-member callback: if QUEST_TerrorsEnd not Completed for this player and they are physically in Act IV, complete the quest via Q27_SetTerrorsEndCompleted. nParam is the SGAMEDATA.
+// [A4Q3 Terror's End] Party-member callback: if QUEST_TerrorsEnd not Completed for this player and they are physically in Act IV, complete the quest via SetTerrorsEndCompleted. nParam is the SGAMEDATA.
 // 1.14d mac: 0023643e
-void __fastcall Q27_PartyMember_SetCompleted(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+void __fastcall PartyMemberSetCompleted(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL BVar1 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TerrorsEnd, QUESTSTATE_Completed);
@@ -539,28 +539,28 @@ void __fastcall Q27_PartyMember_SetCompleted(::SGAMEDATA * pGame, D2UnitStrc * p
       return;
     }
 
-    Q27_SetTerrorsEndCompleted(pGame, pUnit, pBitBuffer);
+    SetTerrorsEndCompleted(pGame, pUnit, pBitBuffer);
 }
 
-// [A4Q3 Terror's End] If this player has QUEST_TerrorsEnd JustCompleted, propagate completion to every party member (ExecuteFunctionForEveryPartyMember -> Q27_PartyMember_SetCompleted).
+// [A4Q3 Terror's End] If this player has QUEST_TerrorsEnd JustCompleted, propagate completion to every party member (ExecuteFunctionForEveryPartyMember -> PartyMemberSetCompleted).
 // 1.14d mac: 0023989a
-BOOL __fastcall Q27_PropagateCompletionToParty(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall PropagateCompletionToParty(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2BitBufferStrc* pQuestRecord = GetQuestBitBuffer(pGame, pUnit);
     BOOL BVar2 = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_TerrorsEnd, QUESTSTATE_JustCompleted);
     if (BVar2) {
       uint16_t nPartyId;
       nPartyId = UNIT::SUnit::GetPartyId(pUnit);
       if (nPartyId != 0xffff) {
-        UNIT::Party::ExecuteFunctionForEveryPartyMember(pGame, nPartyId, (::fpExecuteOnUnitFunction)Q27_PartyMember_SetCompleted, nullptr);
+        UNIT::Party::ExecuteFunctionForEveryPartyMember(pGame, nPartyId, (::fpExecuteOnUnitFunction)PartyMemberSetCompleted, nullptr);
       }
     }
 
     return 0;
 }
 
-// [A4Q3 Terror's End] Per-player notify: send quest-update packet (quest 0x17) only when the quest is Completed/FinishedInPreviousGame AND freshly transitioned (JustCompleted or CannotCompleteQuestInGame); otherwise no-op. Used as the broadcast callback for QUEST_SetStateAndBroadcast.
+// [A4Q3 Terror's End] Per-player notify: send quest-update packet (quest 0x17) only when the quest is Completed/FinishedInPreviousGame AND freshly transitioned (JustCompleted or CannotCompleteQuestInGame); otherwise no-op. Used as the broadcast callback for SetStateAndBroadcast.
 // 1.14d mac: 002396e4
-BOOL __fastcall Q27_PlayerNotifyCompleted(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall PlayerNotifyCompleted(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pDVar1 = D2Common::Units::GetPlayerData(pUnit);
     D2BitBufferStrc* pBitBuffer = pDVar1->pQuestRecord[pGame->nDifficulty];
     BOOL BVar2 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TerrorsEnd, QUESTSTATE_Completed);
@@ -574,14 +574,14 @@ BOOL __fastcall Q27_PlayerNotifyCompleted(::SGAMEDATA * pGame, D2UnitStrc * pUni
       }
     }
 
-    QUEST_SendQuestUpdateToPlayer(pGame, pUnit, 0x17);
+    SendQuestUpdateToPlayer(pGame, pUnit, 0x17);
     return 0;
 }
 
-// [A4Q3 Terror's End] Gossip-choice handler (callback slot 0x03). On dialog index 0x67 (when nStateFlag==2) or 0x6c: if not yet Completed, bump internal nStateFlag to 3 and, if step not previously set, transition to RewardAwaits (state 1) broadcasting Q27_PlayerNotifyCompleted; then push record states via Q27_PlayerUpdateTerrorsEndState. This is Tyrael describing/accepting the kill-Diablo task.
+// [A4Q3 Terror's End] Gossip-choice handler (callback slot 0x03). On dialog index 0x67 (when nStateFlag==2) or 0x6c: if not yet Completed, bump internal nStateFlag to 3 and, if step not previously set, transition to RewardAwaits (state 1) broadcasting PlayerNotifyCompleted; then push record states via PlayerUpdateTerrorsEndState. This is Tyrael describing/accepting the kill-Diablo task.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a4q2.cpp
 // 1.14d mac: 00236954
-void __fastcall Q27_Callback03_ChangedLevel(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     BOOL BVar3;
     int nDialogIndex = pQuestArgs->sQuestArgs.sLevelChange.nNewLevel;
     if (pQuestArgs->sQuestArgs.sLevelChange.nOldLevel == 0x67 && pQuestData->nStateFlag == 2) {
@@ -593,32 +593,32 @@ void __fastcall Q27_Callback03_ChangedLevel(D2QuestDataStrc * pQuestData, D2Ques
         return;
       }
       if (pQuestData->nStateFlag < 3) {
-        QUEST_SetStateFlag(pQuestData, 3, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a4q2.cpp", 0x2af);
+        SetStateFlag(pQuestData, 3, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a4q2.cpp", 0x2af);
       }
       if (pQuestData->nStateFlagPrev < 1) {
         pQuestData->nQuestPacketFlags = '\0';
-        QUEST_SetStateAndBroadcast(pQuestData, 1, nullptr, (::fpExecuteOnUnitFunction)Q27_PlayerNotifyCompleted, 0);
+        SetStateAndBroadcast(pQuestData, 1, nullptr, (::fpExecuteOnUnitFunction)PlayerNotifyCompleted, 0);
       }
 
-      UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)Q27_PlayerUpdateTerrorsEndState);
+      UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)PlayerUpdateTerrorsEndState);
     }
     if (!(nDialogIndex == 0x6c && pQuestData->bIsNotIntroduction != '\0')) {
       return;
     }
     if (pQuestData->nStateFlag < 3) {
-      QUEST_SetStateFlag(pQuestData, 3, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a4q2.cpp", 0x2bf);
+      SetStateFlag(pQuestData, 3, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a4q2.cpp", 0x2bf);
     }
     if (pQuestData->nStateFlagPrev < 1) {
       pQuestData->nQuestPacketFlags = '\0';
-      QUEST_SetStateAndBroadcast(pQuestData, 1, nullptr, (::fpExecuteOnUnitFunction)Q27_PlayerNotifyCompleted, 1);
+      SetStateAndBroadcast(pQuestData, 1, nullptr, (::fpExecuteOnUnitFunction)PlayerNotifyCompleted, 1);
     }
 
-    UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)Q27_PlayerUpdateTerrorsEndState);
+    UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)PlayerUpdateTerrorsEndState);
 }
 
 // [A4Q3 Terror's End] Talk-to-Tyrael handler (callback slot 0x02). When talking to Tyrael (0x16f): if bTyraelTalked, transition quest to RewardAwaits (state 1) via broadcast and clear the flag; in expansion, if bExpansionPortalCheck set and portal not yet spawned, spawn the Pandemonium portal.
 // 1.14d mac: 00236d73
-void __fastcall Q27_Callback02_NpcDeactivate(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall NpcDeactivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     if (!(pQuestArgs->pTarget && (short int)UnitGetClass(pQuestArgs->pTarget) == 0x16f)) {
       return;
     }
@@ -626,18 +626,18 @@ void __fastcall Q27_Callback02_NpcDeactivate(D2QuestDataStrc * pQuestData, D2Que
     D2QuestDataA4Q2Strc* pQuestSpecificData = pQuestData->pQuestSpecificData.pA4Q2;
     if (pQuestSpecificData->bTyraelTalked == 1) {
       pQuestData->nQuestPacketFlags = '\0';
-      QUEST_SetStateAndBroadcast(pQuestData, 1, nullptr, (::fpExecuteOnUnitFunction)Q27_PlayerNotifyCompleted, 1);
+      SetStateAndBroadcast(pQuestData, 1, nullptr, (::fpExecuteOnUnitFunction)PlayerNotifyCompleted, 1);
       pQuestSpecificData->bTyraelTalked = 0;
     }
     if (!(pQuestData->pGame->bExpansion && pQuestSpecificData->bExpansionPortalCheck && !pQuestSpecificData->bPortalSpawned)) {
       return;
     }
 
-    Q27_SpawnDiabloPortal(pQuestArgs, pQuestSpecificData);
+    SpawnDiabloPortal(pQuestArgs, pQuestSpecificData);
 }
 
 // [A5 helper, lives in A4Q2.cpp] Enable the Harrogath (Act 5 town) waypoint for the player: resolve waypoint id from LEVEL_Harrogath and call EnableWaypoint. Fired when the Pandemonium portal grants Act5 access.
-void __stdcall Q27_EnableHarrogathWaypoint(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+void __stdcall EnableHarrogathWaypoint(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     int16_t nWaypointId;
     BOOL bWaypointFound = D2Common::Waypoints::FindWaypointIdByLevelId(LEVEL_Harrogath, &nWaypointId);
     if (!bWaypointFound) {
@@ -650,7 +650,7 @@ void __stdcall Q27_EnableHarrogathWaypoint(::SGAMEDATA * pGame, D2UnitStrc * pUn
 
 // [A4Q3 Terror's End — expansion] Callback slot 0x0e. Cleanup: if Step0x09 (Diablo portal/go-to-act5 flag) is set but QUEST_AbleGoToAct5 not yet Completed, clear Step0x09. Keeps the portal-state flag consistent.
 // 1.14d mac: 002370d8
-void __fastcall Q27_Callback14_PlayerJoinedGame(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall PlayerJoinedGameCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
     if (!pGame->bExpansion) {
       return;
@@ -673,7 +673,7 @@ void __fastcall Q27_Callback14_PlayerJoinedGame(D2QuestDataStrc * pQuestData, D2
 
 // [A4Q3 Terror's End] Load/restore handler (callback slot 0x0d). Expansion: same Step0x09 vs QUEST_AbleGoToAct5 cleanup as slot 0x0e. Then, if quest not Completed/FinishedInPreviousGame, rebuild the in-memory nStateFlag/nStateFlagPrev from persisted record steps: Step0x04 -> (3,prev2); Step0x03 -> (3,prev1); Step0x02 -> (2,prev1).
 // 1.14d mac: 00236fa9
-void __fastcall Q27_Callback13_PlayerStartedGame(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     BOOL bQuestStateFlag;
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer);
@@ -725,9 +725,9 @@ void __fastcall Q27_Callback13_PlayerStartedGame(D2QuestDataStrc * pQuestData, D
     pQuestData->nStateFlagPrev = 1;
 }
 
-// [A4Q3 Terror's End] Per-player: if QUEST_TerrorsEnd not Completed and the player's room is the room (or adjacent to the room) where Diablo died, and quest is not Completed/RewardAwaits, complete it via Q27_SetTerrorsEndCompleted. Credits the kill only to players near the corpse.
+// [A4Q3 Terror's End] Per-player: if QUEST_TerrorsEnd not Completed and the player's room is the room (or adjacent to the room) where Diablo died, and quest is not Completed/RewardAwaits, complete it via SetTerrorsEndCompleted. Credits the kill only to players near the corpse.
 // 1.14d mac: 00239791
-BOOL __fastcall Q27_PlayerCheckNearDiablo(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall PlayerCheckNearDiablo(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2RoomStrc** ppAdjacentRooms;
     uint32_t nAdjacentRoomCount;
     D2UnitDataPlayerStrc* pDVar2 = D2Common::Units::GetPlayerData(pUnit);
@@ -772,13 +772,13 @@ BOOL __fastcall Q27_PlayerCheckNearDiablo(::SGAMEDATA * pGame, D2UnitStrc * pUni
       return 0;
     }
 
-    Q27_SetTerrorsEndCompleted(pGame, pUnit, pBitBuffer);
+    SetTerrorsEndCompleted(pGame, pUnit, pBitBuffer);
     return 0;
 }
 
 // [A4Q3 Terror's End] Getter: returns the "all five Chaos Sanctuary seals activated" flag (field_0x13) from the A4Q2 quest-specific struct.
 // 1.14d mac: 00236592
-BOOL __fastcall Q27_GetAllSealsActivated(::SGAMEDATA * pGame) {
+BOOL __fastcall GetAllSealsActivated(::SGAMEDATA * pGame) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TerrorsEnd);
     if (pQuestData) {
       return (uint32_t)pQuestData->pQuestSpecificData.pA4Q2->bAllSealsActivated;
@@ -789,7 +789,7 @@ BOOL __fastcall Q27_GetAllSealsActivated(::SGAMEDATA * pGame) {
 
 // [A4Q3 Terror's End] All-seals-activated trigger. Sets the seals-done flag, notifies players (event 0xc), then walks every room of Act IV's Chaos Sanctuary and force-kills all neutral living monsters (except Diablo 0xf3) — i.e. clears the seal bosses' minions when the final seal is hit, summoning Diablo.
 // 1.14d mac: 00237244
-static void __stdcall Q27_ActivateAllSealsKillChaos(D2QuestDataA4Q2Strc * pQuestSpecificData, ::SGAMEDATA * pGame) {
+static void __stdcall ActivateAllSealsKillChaos(D2QuestDataA4Q2Strc * pQuestSpecificData, ::SGAMEDATA * pGame) {
     D2UnitStrc* pUnit;
     D2RoomStrc* pRoom;
     BOOL bMonDead;
@@ -814,8 +814,8 @@ static void __stdcall Q27_ActivateAllSealsKillChaos(D2QuestDataA4Q2Strc * pQuest
             if (!bMonDead) {
               nMonAlignment = D2Common::Stats::StatsEx::StatsGetAlignment(pUnit);
               if (!nMonAlignment) {
-                Monster::MonsterMode::MONMODE_InitModeChange(pUnit, Death, &sMonsterKill);
-                Monster::MonsterMode::MONSTERAI_ExecuteLifecycleTransition(pGame, &sMonsterKill, 1);
+                Monster::MonsterMode::MonmodeInitModeChange(pUnit, Death, &sMonsterKill);
+                Monster::MonsterMode::ExecuteLifecycleTransition(pGame, &sMonsterKill, 1);
               }
             }
           }
@@ -825,9 +825,9 @@ static void __stdcall Q27_ActivateAllSealsKillChaos(D2QuestDataA4Q2Strc * pQuest
 }
 
 using ::D2Common::Units::GetClassIdInline;
-// [A4Q3 Terror's End] Monster-kill handler (callback slot 0x08). If the killed unit is Diablo (0xf3): notify (classic), record Diablo's room, mark quest completed in the A4Q2 struct, set state 0xd (JustCompleted) & broadcast, then iterate players to credit/propagate completion and send state (Q27_PlayerCheckNearDiablo / PropagateCompletionToParty / SetCannotComplete / CheckCompletionSendState), and arm the QuitGameAfterDia timer. If a non-Diablo seal-boss dies: count it; once 3 bosses + all 5 seals are down, trigger Q27_ActivateAllSealsKillChaos and arm the spawn-Diablo timer.
+// [A4Q3 Terror's End] Monster-kill handler (callback slot 0x08). If the killed unit is Diablo (0xf3): notify (classic), record Diablo's room, mark quest completed in the A4Q2 struct, set state 0xd (JustCompleted) & broadcast, then iterate players to credit/propagate completion and send state (PlayerCheckNearDiablo / PropagateCompletionToParty / SetCannotComplete / CheckCompletionSendState), and arm the QuitGameAfterDia timer. If a non-Diablo seal-boss dies: count it; once 3 bosses + all 5 seals are down, trigger ActivateAllSealsKillChaos and arm the spawn-Diablo timer.
 // 1.14d mac: 002366c8
-void __fastcall Q27_Callback_08_KillHandler(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall KillHandlerCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     D2RoomStrc* pDiabloRoom;
     DWORD dwKillTick;
     BOOL bKillerCompleted;
@@ -847,7 +847,7 @@ void __fastcall Q27_Callback_08_KillHandler(D2QuestDataStrc * pQuestData, D2Ques
           iSealIdx++;
         } while (iSealIdx < 5);
 
-        Q27_ActivateAllSealsKillChaos(pQuestSpecificData, pQuestData->pGame);
+        ActivateAllSealsKillChaos(pQuestSpecificData, pQuestData->pGame);
         if (!pQuestSpecificData->bDiabloSpawnStarted) {
           pQuestSpecificData->nDiabloKillTick = 0;
           pQuestSpecificData->bWaitingForDiabloSpawn = 1;
@@ -890,16 +890,16 @@ void __fastcall Q27_Callback_08_KillHandler(D2QuestDataStrc * pQuestData, D2Ques
         }
         if (pQuestData->bIsNotIntroduction != '\0') {
           pQuestSpecificData->nPlayerCompletionCount = 0;
-          QUEST_SetStateAndBroadcast(pQuestData, 0xd, nullptr, (::fpExecuteOnUnitFunction)Q27_PlayerNotifyCompleted, 1);
-          UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestArgs->pGame, 0, pQuestArgs->pTarget, (::fpExecuteOnUnitFunction)Q27_PlayerCheckNearDiablo);
-          UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestArgs->pGame, 0, pQuestArgs->pTarget, (::fpExecuteOnUnitFunction)Q27_PropagateCompletionToParty);
-          UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestArgs->pGame, 0, pQuestArgs->pTarget, (::fpExecuteOnUnitFunction)Q27_PartyMember_SetCannotComplete);
-          UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestArgs->pGame, 0, pQuestArgs->pTarget, (::fpExecuteOnUnitFunction)Q27_PlayerCheckCompletionSendState);
+          SetStateAndBroadcast(pQuestData, 0xd, nullptr, (::fpExecuteOnUnitFunction)PlayerNotifyCompleted, 1);
+          UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestArgs->pGame, 0, pQuestArgs->pTarget, (::fpExecuteOnUnitFunction)PlayerCheckNearDiablo);
+          UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestArgs->pGame, 0, pQuestArgs->pTarget, (::fpExecuteOnUnitFunction)PropagateCompletionToParty);
+          UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestArgs->pGame, 0, pQuestArgs->pTarget, (::fpExecuteOnUnitFunction)PartyMemberSetCannotComplete);
+          UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestArgs->pGame, 0, pQuestArgs->pTarget, (::fpExecuteOnUnitFunction)PlayerCheckCompletionSendState);
           if (bKillerNotCompleted) {
             iNotify = 0;
             if (pQuestSpecificData->nPlayerCompletionCount > 0) {
               do {
-                QUEST_StubEmpty(pQuestData, pQuestArgs, 0x40);
+                StubEmpty(pQuestData, pQuestArgs, 0x40);
                 iNotify++;
               } while (iNotify < pQuestSpecificData->nPlayerCompletionCount);
             }
@@ -909,35 +909,35 @@ void __fastcall Q27_Callback_08_KillHandler(D2QuestDataStrc * pQuestData, D2Ques
     }
 }
 
-// [A4Q3 Terror's End] Quest init. Allocates the 0x4c-byte A4Q2 quest-specific struct, wires callback slots (0x00 gossip-text, 0x02 talk-Tyrael, 0x03 gossip-choice, 0x08 monster-kill, 0x0b NPC-gossip, 0x0d load, 0x0e cleanup), installs NPC gossip table (Tyrael 0x16f / string 0x2a9), sets nQuestIdReal=QUEST_TerrorsEnd, nInitNo=4, ActiveFilter=Q27_ActiveFilter, SequenceFilter=Q27_SequenceFilter.
+// [A4Q3 Terror's End] Quest init. Allocates the 0x4c-byte A4Q2 quest-specific struct, wires callback slots (0x00 gossip-text, 0x02 talk-Tyrael, 0x03 gossip-choice, 0x08 monster-kill, 0x0b NPC-gossip, 0x0d load, 0x0e cleanup), installs NPC gossip table (Tyrael 0x16f / string 0x2a9), sets nQuestIdReal=QUEST_TerrorsEnd, nInitNo=4, ActiveFilter=ActiveFilter, SequenceFilter=SequenceFilter.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a4q2.cpp
 // 1.14d mac: 002365bf
-void __fastcall Q27_InitData(D2QuestDataStrc * pQuestData) {
+void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     memset(&pQuestData->sStateFunctions, 0, sizeof(pQuestData->sStateFunctions));
     ::SGAMEDATA* pSVar1 = pQuestData->pGame;
-    pQuestData->sStateFunctions.fpQuestStateHandler[8] = Q27_Callback_08_KillHandler;
-    pQuestData->sStateFunctions.fpQuestStateHandler[3] = Q27_Callback03_ChangedLevel;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0] = Q27_Callback00_NpcActivate;
-    pQuestData->sStateFunctions.fpQuestStateHandler[2] = Q27_Callback02_NpcDeactivate;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xb] = Q27_Callback11_ScrollMessage;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xd] = Q27_Callback13_PlayerStartedGame;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xe] = Q27_Callback14_PlayerJoinedGame;
+    pQuestData->sStateFunctions.fpQuestStateHandler[8] = KillHandlerCallback;
+    pQuestData->sStateFunctions.fpQuestStateHandler[3] = ChangedLevelCallback;
+    pQuestData->sStateFunctions.fpQuestStateHandler[0] = NpcActivateCallback;
+    pQuestData->sStateFunctions.fpQuestStateHandler[2] = NpcDeactivateCallback;
+    pQuestData->sStateFunctions.fpQuestStateHandler[0xb] = ScrollMessageCallback;
+    pQuestData->sStateFunctions.fpQuestStateHandler[0xd] = PlayerStartedGameCallback;
+    pQuestData->sStateFunctions.fpQuestStateHandler[0xe] = PlayerJoinedGameCallback;
     pQuestData->pNpcMessages = A4Q2::aNpcGossipData;
     pQuestData->bIsActive = '\x01';
     pQuestData->nStateFlag = 0;
     pQuestData->nQuestIdReal = QUEST_TerrorsEnd;
     pQuestData->nInitNo = 4;
     pQuestData->fpStatusFilter = 0;
-    pQuestData->fpActiveFilter = Q27_ActiveFilter;
+    pQuestData->fpActiveFilter = ActiveFilter;
     D2QuestDataA4Q2Strc* pQuestSpecificData = D2_NEW_POOL_AT(pSVar1->pMemoryPool, D2QuestDataA4Q2Strc, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a4q2.cpp", 0x418);
     pQuestData->pQuestSpecificData.pA4Q2 = pQuestSpecificData;
-    pQuestData->fpSequenceFilter = Q27_SequenceFilter;
+    pQuestData->fpSequenceFilter = SequenceFilter;
     memset(pQuestSpecificData, 0, sizeof(*pQuestSpecificData));
 }
 
-// [A4Q3 Terror's End] Object init-fn (seal object): records which seal/lever was touched into the A4Q2 struct; if all 5 seals + 3 bosses are accounted for, triggers Q27_ActivateAllSealsKillChaos and arms the spawn-Diablo timer (QuitGameAfterDia).
+// [A4Q3 Terror's End] Object init-fn (seal object): records which seal/lever was touched into the A4Q2 struct; if all 5 seals + 3 bosses are accounted for, triggers ActivateAllSealsKillChaos and arms the spawn-Diablo timer (QuitGameAfterDia).
 // 1.14d mac: 0023719a
-void __fastcall Objects_InitFn55_DiabloStartPoint(D2ObjectInitFnArg * pInitArg) {
+void __fastcall InitFuncDiabloStartPoint(D2ObjectInitFnArg * pInitArg) {
     int nSealObjectId;
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pInitArg->pGame, QUESTINT_TerrorsEnd);
     if (!pQuestData) {
@@ -970,7 +970,7 @@ void __fastcall Objects_InitFn55_DiabloStartPoint(D2ObjectInitFnArg * pInitArg) 
       return;
     }
 
-    Q27_ActivateAllSealsKillChaos(pQuestSpecificData, pInitArg->pGame);
+    ActivateAllSealsKillChaos(pQuestSpecificData, pInitArg->pGame);
     if (pQuestSpecificData->bDiabloSpawnStarted) {
       return;
     }
@@ -983,13 +983,13 @@ void __fastcall Objects_InitFn55_DiabloStartPoint(D2ObjectInitFnArg * pInitArg) 
 }
 
 // 1.14d mac: 00237504
-void __fastcall Objects_InitFn56_Seal(D2ObjectInitFnArg * pInitArg) {
+void __fastcall InitFuncSeal(D2ObjectInitFnArg * pInitArg) {
 
 }
 
-// [A4Q3 Terror's End] Object operate-fn for the 5 Chaos Sanctuary seal objects (class 0x188-0x18c). On activation sets the corresponding per-seal flag in the A4Q2 struct; once all 5 seals + 3 seal-bosses are done, calls Q27_ActivateAllSealsKillChaos (summon Diablo) and arms the spawn timer.
+// [A4Q3 Terror's End] Object operate-fn for the 5 Chaos Sanctuary seal objects (class 0x188-0x18c). On activation sets the corresponding per-seal flag in the A4Q2 struct; once all 5 seals + 3 seal-bosses are done, calls ActivateAllSealsKillChaos (summon Diablo) and arms the spawn timer.
 // 1.14d mac: 002377b9
-BOOL __fastcall OBJOP_A4Q2_DiabloSealActivateKillChaos(D2ObjectOperateFnArg * pOperation) {
+BOOL __fastcall ObjOpDiabloSealActivateKillChaos(D2ObjectOperateFnArg * pOperation) {
     D2UnitStrc* pVictim = pOperation->sArg.pVictim;
     if (!pVictim || pVictim->eAnimMode.ePlayerMode == Death) {
       D2Common::Units::ChangeAnimMode(pVictim, 1);
@@ -1027,7 +1027,7 @@ BOOL __fastcall OBJOP_A4Q2_DiabloSealActivateKillChaos(D2ObjectOperateFnArg * pO
         } while (nSeal < 5);
 
         if (pQuestSpecificData->nSealBossKillCount == 3) {
-          Q27_ActivateAllSealsKillChaos(pQuestSpecificData, pOperation->sArg.pGame);
+          ActivateAllSealsKillChaos(pQuestSpecificData, pOperation->sArg.pGame);
           if (!pQuestSpecificData->bDiabloSpawnStarted) {
             pQuestSpecificData->nDiabloKillTick = 0;
             pQuestSpecificData->bWaitingForDiabloSpawn = 1;
@@ -1043,7 +1043,7 @@ BOOL __fastcall OBJOP_A4Q2_DiabloSealActivateKillChaos(D2ObjectOperateFnArg * pO
 }
 
 // [A4Q3 Terror's End] Getter: returns the "Diablo currently spawned" flag (field_0x14) from the A4Q2 quest-specific struct.
-uint8_t __fastcall Q27_IsDiabloSpawned(::SGAMEDATA * pGame) {
+uint8_t __fastcall IsDiabloSpawned(::SGAMEDATA * pGame) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TerrorsEnd);
     if (pQuestData) {
       return pQuestData->pQuestSpecificData.pA4Q2->bDiabloKilledBroadcast;
@@ -1058,7 +1058,7 @@ namespace D2Game::Quests::QUESTS::A4Q3 {
 
 // A4Q3 / TerrorsEnd — spawns the Chaos Sanctuary seal boss for whichever of the three seals (Infector of Souls 0x24, Lord De Seis 0x25, Grand Vizier of Chaos 0x26) the triggering unit is standing on, matching the unit's coordinates against the three cached seal-boss spawn points in the TerrorsEnd quest-specific data. On spawn failure schedules a retry event 10 frames later. No quest-state writes.
 // 1.14d mac: 00237909
-void __fastcall Q27_SpawnSealBoss(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+void __fastcall SpawnSealBoss(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     POINT sUnitCoords;
     D2Common::Units::GetCoords(pUnit, &sUnitCoords);
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TerrorsEnd);
@@ -1070,13 +1070,13 @@ void __fastcall Q27_SpawnSealBoss(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     D2UnitStrc* pBoss;
     // codegen-chosen: the original tests the second seal's x alone and repeats the third seal's arm and the retry under it.
     if (sUnitCoords.x == pQuestSpecificData->sInfectorCoords.x && sUnitCoords.y == pQuestSpecificData->sInfectorCoords.y) {
-      pBoss = QUEST_SpawnSuperUniqueAtPoint(pGame, pUnit, &pQuestSpecificData->sInfectorCoords, 2, D2Common::ITEMS::Items::sgptDataTable->aTxtSuperUniquesHardcoded[0x24]);
+      pBoss = SpawnSuperUniqueAtPoint(pGame, pUnit, &pQuestSpecificData->sInfectorCoords, 2, D2Common::ITEMS::Items::sgptDataTable->aTxtSuperUniquesHardcoded[0x24]);
     } else if (sUnitCoords.x == pQuestSpecificData->sSeisCoords.x) {
       if (sUnitCoords.y == pQuestSpecificData->sSeisCoords.y) {
-        pBoss = QUEST_SpawnSuperUniqueAtPoint(pGame, pUnit, &pQuestSpecificData->sSeisCoords, 2, D2Common::ITEMS::Items::sgptDataTable->aTxtSuperUniquesHardcoded[0x25]);
+        pBoss = SpawnSuperUniqueAtPoint(pGame, pUnit, &pQuestSpecificData->sSeisCoords, 2, D2Common::ITEMS::Items::sgptDataTable->aTxtSuperUniquesHardcoded[0x25]);
       } else if (sUnitCoords.x == pQuestSpecificData->sVisierCoords.x && sUnitCoords.y == pQuestSpecificData->sVisierCoords.y) {
         const int nSuperUniqueId = D2Common::ITEMS::Items::sgptDataTable->aTxtSuperUniquesHardcoded[0x26];
-        pBoss = QUEST_SpawnSuperUniqueAtPoint(pGame, pUnit, &pQuestSpecificData->sVisierCoords, 2, nSuperUniqueId);
+        pBoss = SpawnSuperUniqueAtPoint(pGame, pUnit, &pQuestSpecificData->sVisierCoords, 2, nSuperUniqueId);
       } else {
         return;
       }
@@ -1088,7 +1088,7 @@ void __fastcall Q27_SpawnSealBoss(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
       return;
     } else if (sUnitCoords.x == pQuestSpecificData->sVisierCoords.x && sUnitCoords.y == pQuestSpecificData->sVisierCoords.y) {
       const int nSuperUniqueId = D2Common::ITEMS::Items::sgptDataTable->aTxtSuperUniquesHardcoded[0x26];
-      pBoss = QUEST_SpawnSuperUniqueAtPoint(pGame, pUnit, &pQuestSpecificData->sVisierCoords, 2, nSuperUniqueId);
+      pBoss = SpawnSuperUniqueAtPoint(pGame, pUnit, &pQuestSpecificData->sVisierCoords, 2, nSuperUniqueId);
     } else {
       return;
     }
@@ -1098,9 +1098,9 @@ void __fastcall Q27_SpawnSealBoss(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     }
 }
 
-// A4Q3 Hell's Forge — Q27_IsClassicGameCompleted: returns 1 only in a CLASSIC (non-expansion) game once Terror's End (Diablo killed) is done, i.e. the game's victory condition for classic D2. Reads TerrorsEnd quest data field_0x14 (Diablo-killed flag). No quest-state writes; pure predicate.
+// A4Q3 Hell's Forge — IsClassicGameCompleted: returns 1 only in a CLASSIC (non-expansion) game once Terror's End (Diablo killed) is done, i.e. the game's victory condition for classic D2. Reads TerrorsEnd quest data field_0x14 (Diablo-killed flag). No quest-state writes; pure predicate.
 // 1.14d mac: 00237a05
-BOOL __fastcall Q27_IsClassicGameCompleted(::SGAMEDATA * pGame) {
+BOOL __fastcall IsClassicGameCompleted(::SGAMEDATA * pGame) {
     if (pGame->bExpansion) {
       return 0;
     }
@@ -1115,7 +1115,7 @@ BOOL __fastcall Q27_IsClassicGameCompleted(::SGAMEDATA * pGame) {
 
 // A4Q3 Hell's Forge — Objects_InitFn78: object init for an Act4 quest object keyed off TerrorsEnd (Diablo) quest data. First touch sets the object's per-quest marker to 2 and update-flag 1 (un-touched/active visual); subsequent touches set update-flag 2 (completed/depleted visual). State stored in pA4Q3 quest-specific GUID scratch, not in the QuestRecord bitfield.
 // 1.14d mac: 00237a41
-void __fastcall Objects_InitFn78_LastLastPortal(D2ObjectInitFnArg * pInitArg) {
+void __fastcall InitFuncLastLastPortal(D2ObjectInitFnArg * pInitArg) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pInitArg->pGame, QUESTINT_TerrorsEnd);
     if (!pQuestData) {
       return;
@@ -1133,10 +1133,10 @@ void __fastcall Objects_InitFn78_LastLastPortal(D2ObjectInitFnArg * pInitArg) {
 
 namespace D2Game::Quests::QUESTS::A4Q2 {
 
-// A4Q3 — OBJOP_A4Q2_PandemoniumFortressGate: operate handler for the Act4 Pandemonium Fortress gate to Act5. Gate is locked until Terror's End (QUEST_TerrorsEnd: Diablo dead) is Completed or JustCompleted; else plays the locked "can't" sound and returns. Once unlocked AND player is in Act IV: sets QUEST_AbleGoToAct5 Completed+JustCompleted (first time only), sends the 0x5D quest-state and 0x61 can-go-to-act packets, loads/portals the player to Harrogath (LEVEL_Harrogath, act 5), resyncs quest info, and unlocks the Harrogath waypoint. Expansion-only.
+// A4Q3 — ObjOpPandemoniumFortressGate: operate handler for the Act4 Pandemonium Fortress gate to Act5. Gate is locked until Terror's End (QUEST_TerrorsEnd: Diablo dead) is Completed or JustCompleted; else plays the locked "can't" sound and returns. Once unlocked AND player is in Act IV: sets QUEST_AbleGoToAct5 Completed+JustCompleted (first time only), sends the 0x5D quest-state and 0x61 can-go-to-act packets, loads/portals the player to Harrogath (LEVEL_Harrogath, act 5), resyncs quest info, and unlocks the Harrogath waypoint. Expansion-only.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a4q2.cpp
 // 1.14d mac: 00237a9a
-BOOL __fastcall OBJOP_A4Q2_PandemoniumFortressGate(D2ObjectOperateFnArg * pOperation) {
+BOOL __fastcall ObjOpPandemoniumFortressGate(D2ObjectOperateFnArg * pOperation) {
     int32_t nTradeTick;
     ::SGAMEDATA* pGame = pOperation->sArg.pGame;
     if (!pGame->bExpansion) {
@@ -1192,11 +1192,11 @@ BOOL __fastcall OBJOP_A4Q2_PandemoniumFortressGate(D2ObjectOperateFnArg * pOpera
     }
 
     PLAYER::PlayerMsg::LoadAreaOrSpawnPortal(pOperation->sArg.pGame, pOperation->pAttacker, LEVEL_Harrogath, 5);
-    QUEST_SendQuestInfoToUnit(pOperation->sArg.pGame, pOperation->pAttacker);
-    Q27_EnableHarrogathWaypoint(pOperation->sArg.pGame, pOperation->pAttacker);
+    SendQuestInfoToUnit(pOperation->sArg.pGame, pOperation->pAttacker);
+    EnableHarrogathWaypoint(pOperation->sArg.pGame, pOperation->pAttacker);
     return 0;
 }
 
-static void * keep_005b4a30 = (0 ? (Q27_InitPandemoniumAndSendState(*(::SGAMEDATA * *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
+static void * keep_005b4a30 = (0 ? (InitPandemoniumAndSendState(*(::SGAMEDATA * *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Game::Quests::QUESTS::A4Q2

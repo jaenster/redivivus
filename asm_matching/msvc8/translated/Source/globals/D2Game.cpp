@@ -438,14 +438,14 @@ namespace D2Game { namespace GAME { namespace Event { namespace Dispatch { names
 
 D2TimerTypeMethodsExStrc pTimerMethods = {
     /* .fpFunctionExByType = */ {
-        (fpTimerFunctionEx)&D2Game::Monster::MonsterMode::MONMODE_EventModeUpdate,
-        (fpTimerFunctionEx)&D2Game::Monster::MonsterMode::MONMODE_EventEndAnimation,
-        (fpTimerFunctionEx)&D2Game::Monster::AI::MONSTERAI_ExecuteAiFunction,
+        (fpTimerFunctionEx)&D2Game::Monster::MonsterMode::MonmodeEventModeUpdate,
+        (fpTimerFunctionEx)&D2Game::Monster::MonsterMode::MonmodeEventEndAnimation,
+        (fpTimerFunctionEx)&D2Game::Monster::AI::ExecuteAiFunc,
         (fpTimerFunctionEx)&D2Game::Monster::MonsterMode::RegenAndPsnDecreaser,
         nullptr,
         (fpTimerFunctionEx)&D2Game::SKILLS::SkillsServer::SKILLS_DispatchStateActiveFunc,
         (fpTimerFunctionEx)&D2Game::GAME::Event::Dispatch::Monster::MONMODE_UpdateHoverTextExpiry,
-        (fpTimerFunctionEx)&D2Game::Monsters::MONSTER_DispatchUModEvent,
+        (fpTimerFunctionEx)&D2Game::Monsters::DispatchUModEvent,
         (fpTimerFunctionEx)&D2Game::SKILLS::SkillsServer::SKILLS_PeriodicSkillsCallback,
         (fpTimerFunctionEx)&D2Game::SKILLS::SkillsServer::SKILLS_PeriodicStatsCallback,
         (fpTimerFunctionEx)&D2Game::GAME::Event::Dispatch::Monster::AI_ClearSwitchAiTargetParamsCallback,

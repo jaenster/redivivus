@@ -360,7 +360,7 @@
         "PLAYER_SetUniqueId",
         "OBJECTS_SetUnitIdInTimerArg",
         "UNITS_FindPortalOwnerUnit",
-        "Q35_OnPlayerDeath",
+        "OnPlayerDeath",
         "SUNIT_GetClient",
         "NET_D2GS_SERVER_Send_CMD_BYTE_INT"
       ],
@@ -911,10 +911,10 @@
         "ITEM_CastFireballOnTarget",
         "ItemsGetLine",
         "GetTargetEx",
-        "SKILL_CastOnTargetUnit",
+        "SkillCastOnTargetUnit",
         "GetYSP1",
         "GetXSP1",
-        "MONSTERAI_CastItemEffectSkill"
+        "CastItemEffectSkill"
       ],
       "usedTypes": [
         "D2ItemsTxt",
@@ -969,7 +969,7 @@
       "calledFunctions": [
         "SKILLITEM_CastExplosivePotionSkill",
         "ItemsGetLine",
-        "MONSTERAI_CastItemEffectSkill"
+        "CastItemEffectSkill"
       ],
       "usedTypes": [
         "D2ItemsTxt",
@@ -1511,7 +1511,7 @@
         "CheckMonsterType",
         "UnitGetStatValueUnchecked",
         "RngGetRandomInRange",
-        "MONSTERAI_ApplyTerrorToMonster"
+        "ApplyTerrorToMonster"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -2116,10 +2116,10 @@
         "ITEMEVENT_CastOnAttack",
         "UnitGetStatValueUnchecked",
         "SkillsGetLine",
-        "SKILL_CastOnTargetUnit",
+        "SkillCastOnTargetUnit",
         "GetYSP1",
         "GetXSP1",
-        "MONSTERAI_CastItemEffectSkill"
+        "CastItemEffectSkill"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -2179,8 +2179,8 @@
         "SkillsGetLine",
         "GetYSP1",
         "GetXSP1",
-        "MONSTERAI_CastItemEffectSkill",
-        "SKILL_CastOnTargetUnit"
+        "CastItemEffectSkill",
+        "SkillCastOnTargetUnit"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -2238,8 +2238,8 @@
         "UnitGetStatValueUnchecked",
         "GetYSP1",
         "GetXSP1",
-        "MONSTERAI_CastItemEffectSkill",
-        "SKILL_CastOnTargetUnit"
+        "CastItemEffectSkill",
+        "SkillCastOnTargetUnit"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -2358,10 +2358,10 @@
         "RemoveCollisionType",
         "SpawnMonsterAtRoomPos",
         "GetAiGeneral",
-        "AttachCorrectAiFunctionToMonster",
-        "MONSTERAI_RescheduleThink",
+        "AttachCorrectAiFuncToMonster",
+        "RescheduleThink",
         "AssignMinionOwner",
-        "MONSTERAI_SetOwnerGUIDAndType",
+        "SetOwnerGUIDAndType",
         "EVENT_RemoveUnitTimersByType",
         "SetEvent",
         "SetAlignment",
@@ -2369,11 +2369,11 @@
         "InitUmods",
         "CreateUnitNode",
         "UpdateCollisionWidth",
-        "MONMODE_InitModeChange",
+        "MonmodeInitModeChange",
         "GetSkillByIdAndOwner",
         "SetCurrentSkill",
         "SetStepNum",
-        "MONSTERAI_ExecuteLifecycleTransition"
+        "ExecuteLifecycleTransition"
       ],
       "usedTypes": [
         "D2AiGeneralStrc",

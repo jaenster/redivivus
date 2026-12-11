@@ -973,7 +973,7 @@ void __fastcall SERVER_SendInitUnitPacket(::SGAMEDATA * pGame, D2UnitStrc * pUni
           GAME::SCmd::NET_D2GS_SERVER_Send_0xAC_AddMonster(pClient, pUnit);
           D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_pierce_idx, (uint16_t)(ptCoords.x + ptCoords.y), 0);
           if (UnitGetClass(pUnit) == MonsterUnitHut) {
-            GAME::SCmd::NET_D2GS_SERVER_Send_0x98_SETSPAWNERMONSTER(pClient, UnitGetId(pUnit), Ai::AiGeneral::MONSTER_GetUnitData_AiGeneral_Offset0x3C(pUnit));
+            GAME::SCmd::NET_D2GS_SERVER_Send_0x98_SETSPAWNERMONSTER(pClient, UnitGetId(pUnit), Ai::AiGeneral::MonsterGetUnitDataAiGeneralOffset0x3C(pUnit));
           }
 
           D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(UnitGetClass(pUnit));
@@ -1027,7 +1027,7 @@ void __fastcall SERVER_SendInitUnitPacket(::SGAMEDATA * pGame, D2UnitStrc * pUni
         PLAYER_SendHoverTextToClient(pUnit, pClient);
         break;
       case UNIT_MONSTER:
-        D2Game::Monster::MonsterMsg::MONSTER_SendUpdateToClient(pGame, pUnit, pClient);
+        D2Game::Monster::MonsterMsg::SendUpdateToClient(pGame, pUnit, pClient);
         if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_valkyrie) || UnitGetClass(pUnit) == MonsterUnitIronGolem || UnitGetClass(pUnit) == MonsterUnitWarrior || UnitGetClass(pUnit) == MonsterUnitMaster) {
           PLAYER::Player::PLAYER_SendAllItemsToClient(pUnit, pClient);
         }

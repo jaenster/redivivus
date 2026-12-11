@@ -4,7 +4,7 @@
   "file": "Source/D2Game/Monster/Ai/ObjEval.cpp",
   "functions": [
     {
-      "name": "MONSTERAI_CalculateTrapDamage",
+      "name": "sCalcTrapDamage",
       "address": "005df990",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "MONSTERAI_CalculateTrapDamage",
+        "sCalcTrapDamage",
         "RandomRandomNumberSelector",
         "ObjectsGetLine",
         "GetInstructionPointer",
@@ -51,7 +51,7 @@
       ]
     },
     {
-      "name": "MONSTERAI_CalculateCounterAttackDamage",
+      "name": "CalcCounterAttackDamage",
       "address": "005dfa00",
       "lines": [
         {
@@ -61,7 +61,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "MONSTERAI_CalculateCounterAttackDamage",
+        "CalcCounterAttackDamage",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
         "DrlgRoomIsRoomInTown",
@@ -71,7 +71,7 @@
         "exit",
         "StatsGetCurrentStat",
         "RandomRandomNumberSelector",
-        "MONSTERAI_CalculateTrapDamage",
+        "sCalcTrapDamage",
         "memset",
         "StatsGetState",
         "DAMAGE_ApplyDefensiveReduction",

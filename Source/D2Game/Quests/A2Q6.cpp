@@ -43,7 +43,7 @@ namespace D2Game::Quests::QUESTS::A2Q6 {
 
 // a2q5.cpp - AI callback for The Summoner. When Summoner is killed, advances quest state and notifies players.
 // 1.14d mac: 00227e69
-void __fastcall Q13_AICallback_Summoner(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+void __fastcall AICallbackSummoner(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheSummoner);
     if (!(pQuestData && pQuestData->bIsNotIntroduction == '\x01')) {
       return;
@@ -52,27 +52,27 @@ void __fastcall Q13_AICallback_Summoner(::SGAMEDATA * pGame, D2UnitStrc * pUnit)
       pQuestData->pQuestSpecificData.pA2Q5->bSummonerAiActivated = 1;
     }
     if (!pQuestData->nStateFlag) {
-      QUEST_SetStateFlag(pQuestData, 1, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q5.cpp", 0x238);
+      SetStateFlag(pQuestData, 1, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q5.cpp", 0x238);
     }
     if (pQuestData->nStateFlagPrev >= 2) {
       return;
     }
 
     pQuestData->nQuestPacketFlags = '\0';
-    QUEST_SetStateAndBroadcast(pQuestData, 2, nullptr, (::fpExecuteOnUnitFunction)A2Q5::Q13_NotifySummonerComplete, 1);
-    UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)A2Q5::Q13_UpdateQuestRecord);
+    SetStateAndBroadcast(pQuestData, 2, nullptr, (::fpExecuteOnUnitFunction)A2Q5::NotifySummonerComplete, 1);
+    UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)A2Q5::UpdateQuestRecord);
 }
 
 // 1.14d mac: 00228073
-void __fastcall Q14_OnPlayerJoinNoop(::SGAMEDATA * pGame, D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit) {
+void __fastcall OnPlayerJoinNoop(::SGAMEDATA * pGame, D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit) {
 
 }
 
 // A2Q6 "The Seven Tombs" — gossip/talk callback (state 0). Builds the NPC dialogue line shown when the player talks to Atma(0xc9)/Drognan(0xd2)/Cain(0xfb)/Tyrael(0xb1) etc. Reads the player's TheSevenTombs quest-record bits (JustCompleted/Step0x03/0x04 + per-NPC Step0x06..0x11 "already-talked" flags) plus nStateFlag to pick which gossip message index to display. Read-only w.r.t. quest state (only GetQuestState + GetQuestRecordState for TheArcaneSanctuary). Quest flow: TheSevenTombs is the Act2 finale — talk Jerhyn, kill Duriel, free Tyrael; completing opens Act3.
 // 1.14d mac: 0022890e
-void __fastcall Q14_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     // Static local variables (originally global data)
-    static uint32_t gdwQ12QuestStateMessages[6] = { 0xffffffff, 0x0, 0x1, 0x2, 0x3, 0x4 }; D2_STATIC_GUARD(gdwQ12QuestStateMessages, "D2Game::Quests::QUESTS::A2Q6::Q14_Callback00_NpcActivate::gdwQ12QuestStateMessages");
+    static uint32_t gdwQ12QuestStateMessages[6] = { 0xffffffff, 0x0, 0x1, 0x2, 0x3, 0x4 }; D2_STATIC_GUARD(gdwQ12QuestStateMessages, "D2Game::Quests::QUESTS::A2Q6::NpcActivateCallback::gdwQ12QuestStateMessages");
 
     D2BitBufferStrc* pQuestRecord = GetQuestBitBuffer(pQuestArgs->pGame, pQuestArgs->pPlayer);
     const int nNpcClassId = D2Common::Units::GetClassIdInline(pQuestArgs->pTarget);
@@ -124,7 +124,7 @@ void __fastcall Q14_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
       return;
     }
 
-    if (QUEST_HasPlayerParticipated(pQuestData, D2Common::Units::GetGUIDInline(pQuestArgs->pPlayer))) {
+    if (HasPlayerParticipated(pQuestData, D2Common::Units::GetGUIDInline(pQuestArgs->pPlayer))) {
       AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNpcClassId, 4);
       return;
     }
@@ -146,7 +146,7 @@ void __fastcall Q14_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
 
     const uint32_t nMessageIndex = gdwQ12QuestStateMessages[nStateFlag];
     if (nMessageIndex == 1 && nNpcClassId == 0xb1) {
-      if (QUEST_GetQuestRecordState(pQuestData->pGame, QUEST_TheArcaneSanctuary, QUESTSTATE_JustCompleted) == 1) {
+      if (GetQuestRecordState(pQuestData->pGame, QUEST_TheArcaneSanctuary, QUESTSTATE_JustCompleted) == 1) {
         return;
       }
     } else if (gdwQ12QuestStateMessages[nStateFlag] == -1 || gdwQ12QuestStateMessages[nStateFlag] >= 8) {
@@ -156,9 +156,9 @@ void __fastcall Q14_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
     AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNpcClassId, nMessageIndex);
 }
 
-// A2Q6 "The Seven Tombs" — per-player notify helper. If the player's TheSevenTombs record is Completed OR FinishedInPreviousGame, AND not JustCompleted AND not CannotComplete, returns early (nothing to announce); otherwise pushes a quest-update packet (state 0xd=JustCompleted) to that player so the journal/UI refreshes. Used as the broadcast callback by QUEST_SetStateAndBroadcast throughout this quest.
+// A2Q6 "The Seven Tombs" — per-player notify helper. If the player's TheSevenTombs record is Completed OR FinishedInPreviousGame, AND not JustCompleted AND not CannotComplete, returns early (nothing to announce); otherwise pushes a quest-update packet (state 0xd=JustCompleted) to that player so the journal/UI refreshes. Used as the broadcast callback by SetStateAndBroadcast throughout this quest.
 // 1.14d mac: 0022ad49
-BOOL __fastcall Q14_NotifySevenTombsComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall NotifySevenTombsComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pDVar1 = D2Common::Units::GetPlayerData(pUnit);
     D2BitBufferStrc* pBitBuffer = pDVar1->pQuestRecord[pGame->nDifficulty];
     BOOL BVar2 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_Completed);
@@ -173,19 +173,19 @@ BOOL __fastcall Q14_NotifySevenTombsComplete(::SGAMEDATA * pGame, D2UnitStrc * p
       }
     }
 
-    QUEST_SendQuestUpdateToPlayer(pGame, pUnit, 0xd);
+    SendQuestUpdateToPlayer(pGame, pUnit, 0xd);
     return 0;
 }
 
 // JMP thunk
 // 1.14d mac: 002292e4
-void __fastcall Q14_Callback10_PlayerLeavesGame(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall PlayerLeavesGameCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     ::D2Game::Quests::QUESTS::SetRewardAndFinishFlags(pQuestData, pQuestArgs);
 }
 
 // A2Q6 "The Seven Tombs" — per-player quest-record step advance. If the player's record is NOT yet RewardAwaits(1), and the live quest nStateFlag > 1 (player has reached the staff-tomb stage), stamps the record to Step0x02 so the journal shows the quest started/in-progress. Iterated over players to keep records in sync.
 // 1.14d mac: 0022adf6
-BOOL __fastcall Q14_UpdateQuestRecordStep(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall UpdateQuestRecordStep(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_Completed);
@@ -203,7 +203,7 @@ BOOL __fastcall Q14_UpdateQuestRecordStep(::SGAMEDATA * pGame, D2UnitStrc * pUni
 
 // A2Q6 "The Seven Tombs" — per-player completion-sound callback. If the player's TheSevenTombs record is JustCompleted(0xd), attaches/plays the quest-complete sound event (id 0x36) on that unit. Read-only on quest state.
 // 1.14d mac: 002280ae
-BOOL __fastcall Q14_PlayCompletionSound(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall PlayCompletionSound(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     /* GetQuestState(TheSevenTombs, 0xd=JustCompleted) — play complete sound only
                          for just-completed */ D2BitBufferStrc* pQuestRecord = D2Common::Units::GetPlayerData(pUnit)->pQuestRecord[pGame->nDifficulty];
     BOOL BVar2 = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_TheSevenTombs, QUESTSTATE_JustCompleted);
@@ -214,22 +214,22 @@ BOOL __fastcall Q14_PlayCompletionSound(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
     return 0;
 }
 
-// A2Q6 "The Seven Tombs" — fan out Q14_PlayCompletionSound across all player/monster units in the game so every player who has JustCompleted hears the quest-done sting.
+// A2Q6 "The Seven Tombs" — fan out PlayCompletionSound across all player/monster units in the game so every player who has JustCompleted hears the quest-done sting.
 // 1.14d mac: 00228078
-void __fastcall Q14_PlayCompletionSoundAll(::SGAMEDATA * pGame) {
-    UNIT::SUnit::IteratePlayerOrMonsterUnits(pGame, 0, nullptr, (::fpExecuteOnUnitFunction)Q14_PlayCompletionSound);
+void __fastcall PlayCompletionSoundAll(::SGAMEDATA * pGame) {
+    UNIT::SUnit::IteratePlayerOrMonsterUnits(pGame, 0, nullptr, (::fpExecuteOnUnitFunction)PlayCompletionSound);
 }
 
-// A2Q6 "The Seven Tombs" — talk callback for state 2 (slot fpQuestStateHandler[2]). On talking to Cain(0xfb): if bCainSaved, broadcasts quest state 4 then clears the slot. On talking to Jerhyn(0xc9): if field_0x08 set, broadcasts state 1; else if field_0x0A set, broadcasts state 6; then clears the slot and re-syncs every player's quest record via Q14_UpdateQuestRecordStep. Drives the post-Duriel Jerhyn/Cain dialogue that gates the reward & Act3 travel. (eFlags zeroed before each broadcast.)
+// A2Q6 "The Seven Tombs" — talk callback for state 2 (slot fpQuestStateHandler[2]). On talking to Cain(0xfb): if bCainSaved, broadcasts quest state 4 then clears the slot. On talking to Jerhyn(0xc9): if field_0x08 set, broadcasts state 1; else if field_0x0A set, broadcasts state 6; then clears the slot and re-syncs every player's quest record via UpdateQuestRecordStep. Drives the post-Duriel Jerhyn/Cain dialogue that gates the reward & Act3 travel. (eFlags zeroed before each broadcast.)
 // 1.14d mac: 002292ed
-void __fastcall Q14_Callback02_NpcDeactivate(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall NpcDeactivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     ::SGAMEDATA* pGame;
     int32_t nNpcClassId = !pQuestArgs->pTarget ? -1 : UnitGetClass(pQuestArgs->pTarget);
     D2QuestDataA2Q6Strc* pDVar1 = pQuestData->pQuestSpecificData.pA2Q6;
     if ((short int)nNpcClassId == 0xfb) {
       if (pDVar1->bTyraelPortalFlag == 1) {
         pQuestData->nQuestPacketFlags = '\0';
-        QUEST_SetStateAndBroadcast(pQuestData, 4, nullptr, (::fpExecuteOnUnitFunction)Q14_NotifySevenTombsComplete, 1);
+        SetStateAndBroadcast(pQuestData, 4, nullptr, (::fpExecuteOnUnitFunction)NotifySevenTombsComplete, 1);
         pDVar1->bTyraelPortalFlag = 0;
         pQuestData->sStateFunctions.fpQuestStateHandler[2] = (QUESTCALLBACKFN)0x0;
         return;
@@ -237,7 +237,7 @@ void __fastcall Q14_Callback02_NpcDeactivate(D2QuestDataStrc * pQuestData, D2Que
     } else if ((short int)nNpcClassId == 0xc9) {
       if (pDVar1->bJerhynSpokeFlag == 1) {
         pQuestData->nQuestPacketFlags = '\0';
-        QUEST_SetStateAndBroadcast(pQuestData, 1, nullptr, (::fpExecuteOnUnitFunction)Q14_NotifySevenTombsComplete, 1);
+        SetStateAndBroadcast(pQuestData, 1, nullptr, (::fpExecuteOnUnitFunction)NotifySevenTombsComplete, 1);
         pDVar1->bJerhynSpokeFlag = 0;
       } else {
         if (pDVar1->bDragoneyeSpokenFlag != 1) {
@@ -245,28 +245,28 @@ void __fastcall Q14_Callback02_NpcDeactivate(D2QuestDataStrc * pQuestData, D2Que
         }
 
         pQuestData->nQuestPacketFlags = '\0';
-        QUEST_SetStateAndBroadcast(pQuestData, 6, nullptr, (::fpExecuteOnUnitFunction)Q14_NotifySevenTombsComplete, 1);
+        SetStateAndBroadcast(pQuestData, 6, nullptr, (::fpExecuteOnUnitFunction)NotifySevenTombsComplete, 1);
         pDVar1->bDragoneyeSpokenFlag = 0;
       }
 
       pGame = pQuestData->pGame;
       pQuestData->sStateFunctions.fpQuestStateHandler[2] = (QUESTCALLBACKFN)0x0;
-      UNIT::SUnit::IteratePlayerOrMonsterUnits(pGame, 0, nullptr, (::fpExecuteOnUnitFunction)Q14_UpdateQuestRecordStep);
+      UNIT::SUnit::IteratePlayerOrMonsterUnits(pGame, 0, nullptr, (::fpExecuteOnUnitFunction)UpdateQuestRecordStep);
     }
 }
 
 // A2Q6 "The Seven Tombs" — mark Duriel dead / quest just-completed for one player's record. Sets TheSevenTombs Step0x03 + JustCompleted(0xd) on the player's quest-record bitbuffer, then bumps that client's status to 2 (act-progress) for the current difficulty. This is the core "Duriel killed" record stamp; called per qualifying player in Duriel's Lair.
 // 1.14d mac: 002281c7
-static void __stdcall Q14_SetDurielComplete(::SGAMEDATA * pQuestControl, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer) {
+static void __stdcall SetDurielComplete(::SGAMEDATA * pQuestControl, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer) {
     /* SetQuestState(TheSevenTombs, 0xd=JustCompleted) — Duriel killed self game
                           */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_JustCompleted);
     /* SetQuestState(TheSevenTombs, 3=Step0x03) — Duriel-dead progress bit */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_Step0x03);
     GAME::Clients::SetClientStatus(UNIT::SUnit::SUNIT_GetClient(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q6.cpp", 0x182), 2, (uint32_t)pQuestControl->nDifficulty);
 }
 
-// A2Q6 "The Seven Tombs" — per-player check: if this player is standing in Duriel's Lair and their record has none of JustCompleted/Step0x03/Step0x04 set yet, stamp completion via Q14_SetDurielComplete. Iterated after Duriel dies so anyone present in the lair gets credit. Asserts the quest-data pointer is non-null.
+// A2Q6 "The Seven Tombs" — per-player check: if this player is standing in Duriel's Lair and their record has none of JustCompleted/Step0x03/Step0x04 set yet, stamp completion via SetDurielComplete. Iterated after Duriel dies so anyone present in the lair gets credit. Asserts the quest-data pointer is non-null.
 // 1.14d mac: 0022ae6c
-BOOL __fastcall Q14_CheckDurielLairAndComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall CheckDurielLairAndComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2BitBufferStrc* pQuestRecord = GetQuestBitBuffer(pGame, pUnit);
     // codegen-chosen: the room and the quest data share one local struct, which fixes their frame slots.
     struct {
@@ -290,15 +290,15 @@ BOOL __fastcall Q14_CheckDurielLairAndComplete(::SGAMEDATA * pGame, D2UnitStrc *
     }
 
     if (!D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_TheSevenTombs, QUESTSTATE_JustCompleted) && !D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_TheSevenTombs, QUESTSTATE_Step0x03) && !D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_TheSevenTombs, QUESTSTATE_Step0x04) && bInDurielsLair) {
-      Q14_SetDurielComplete(pGame, pUnit, pQuestRecord);
+      SetDurielComplete(pGame, pUnit, pQuestRecord);
     }
 
     return 0;
 }
 
-// A2Q6 "The Seven Tombs" — party-propagation variant of the Duriel-complete stamp. For a party member: if their record has none of Completed(0)/Step0x03/Step0x04 and they are anywhere in Act II, stamp completion via Q14_SetDurielComplete. Lets party members not standing in the lair still get Duriel credit.
+// A2Q6 "The Seven Tombs" — party-propagation variant of the Duriel-complete stamp. For a party member: if their record has none of Completed(0)/Step0x03/Step0x04 and they are anywhere in Act II, stamp completion via SetDurielComplete. Lets party members not standing in the lair still get Duriel credit.
 // 1.14d mac: 00228105
-void __fastcall Q14_SetDurielCompleteOnPartyMember(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+void __fastcall SetDurielCompleteOnPartyMember(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2QuestDataStrc* pPlayerData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheSevenTombs);
     if (!pPlayerData) {
       return;
@@ -333,12 +333,12 @@ void __fastcall Q14_SetDurielCompleteOnPartyMember(::SGAMEDATA * pGame, D2UnitSt
       return;
     }
 
-    Q14_SetDurielComplete(pGame, pUnit, pBitBuffer);
+    SetDurielComplete(pGame, pUnit, pBitBuffer);
 }
 
-// A2Q6 "The Seven Tombs" — if this player's record is JustCompleted(0xd), propagate Duriel-kill credit to their whole party by running Q14_SetDurielCompleteOnPartyMember for every party member. The reward fan-out trigger after a player completes.
+// A2Q6 "The Seven Tombs" — if this player's record is JustCompleted(0xd), propagate Duriel-kill credit to their whole party by running SetDurielCompleteOnPartyMember for every party member. The reward fan-out trigger after a player completes.
 // 1.14d mac: 0022af56
-BOOL __fastcall Q14_PropagateRewardToParty(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall PropagateRewardToParty(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     BOOL BVar2 = D2Common::QuestRecord::GetQuestState(GetQuestBitBuffer(pGame, pUnit), QUEST_TheSevenTombs, QUESTSTATE_JustCompleted);
     if (!BVar2) {
       return 0;
@@ -349,13 +349,13 @@ BOOL __fastcall Q14_PropagateRewardToParty(::SGAMEDATA * pGame, D2UnitStrc * pUn
       return 0;
     }
 
-    UNIT::Party::ExecuteFunctionForEveryPartyMember(pGame, nPartyId, (::fpExecuteOnUnitFunction)Q14_SetDurielCompleteOnPartyMember, nullptr);
+    UNIT::Party::ExecuteFunctionForEveryPartyMember(pGame, nPartyId, (::fpExecuteOnUnitFunction)SetDurielCompleteOnPartyMember, nullptr);
     return 0;
 }
 
 // A2Q6 "The Seven Tombs" — per-player "you missed your chance" stamp. If the player's record has none of Completed/Step0x03/Step0x04 (i.e. they never got Duriel credit) at the moment completion is being finalized, sets CannotCompleteQuestInGame(0xe) and pushes a state-0xd packet. Marks latecomers as unable to finish this quest in the current game.
 // 1.14d mac: 0022afd3
-BOOL __fastcall Q14_SetCannotComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall SetCannotComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pDVar1 = D2Common::Units::GetPlayerData(pUnit);
     D2BitBufferStrc* pBitBuffer = pDVar1->pQuestRecord[pGame->nDifficulty];
     BOOL BVar2 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_Completed);
@@ -367,7 +367,7 @@ BOOL __fastcall Q14_SetCannotComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, v
         if (BVar2 != 1) {
           /* SetQuestState(TheSevenTombs, 0xe=CannotCompleteQuestInGame) — latecomer
                          locked out self game */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_CannotCompleteQuestInGame);
-          QUEST_SendQuestStatePacket(pUnit, 0xd, 0);
+          SendQuestStatePacket(pUnit, 0xd, 0);
         }
       }
     }
@@ -377,7 +377,7 @@ BOOL __fastcall Q14_SetCannotComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, v
 
 // A2Q6 "The Seven Tombs" — fpStatusFilter: computes the journal status code (*nUnknown) shown for this quest. Gated on QUEST_AbleGoToAct2 Completed. If Jerhyn's gate already opened, uses cached code; else derives from TheSevenTombs record: Step0x03 -> 5, Step0x04 -> 6, Step0x05 -> nStateFlagPrev, nStateFlag<3 -> nStateFlagPrev, else 0xc. Read-only on quest state.
 // 1.14d mac: 0022824b
-bool __fastcall Q14_StatusFilter(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode) {
+bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode) {
     BOOL BVar1 = D2Common::QuestRecord::GetQuestState(pBitBufferEx, QUEST_AbleGoToAct2, QUESTSTATE_Completed);
     if (!BVar1) {
       *pbyStatusCode = '\0';
@@ -426,7 +426,7 @@ bool __fastcall Q14_StatusFilter(D2QuestDataStrc * pQuestData, D2UnitStrc * pUni
 
 // A2Q6 "The Seven Tombs" — main NPC-dialogue (state 0xb) driver, the quest's spine. Cain(0xfb)/msg 0x12e: spawns the Lut Gholein town portal (Tyrael's), sets nStateFlag 4, then runs CheckDurielLairAndComplete+PropagateRewardToParty+SetCannotComplete to finalize. Jerhyn(0xc9): msg 0x1ae sets flag 2 and kicks TheTaintedSun's sequence filter (opens the seven tombs storyline); msg 0x1ba (requires record Step0x03) advances record Step0x03->Step0x04 and sets flag 5. Drognan(0xd2)/msg 0x1c2 (requires Step0x04 + TheHoradricStaff Completed): strips the staff/viper/shaft quest items, and if JustCompleted writes the game-wide TheSevenTombs record + broadcasts state 0xd + marks record Completed + clears Step0x04 + records the finishing player GUID. switch(msg): 0x1bc/0x1bd/0x1be/0x1bf/0x1c1/0x1c4 set the per-NPC "talked" record bits Step0x09/06/07/0x11/08/0x10.
 // 1.14d mac: 00228cfc
-void __fastcall Q14_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     BOOL bPortalSpawned;
     D2QuestDataStrc* pTaintedSunData;
     eD2LevelId eLevel;
@@ -447,13 +447,13 @@ void __fastcall Q14_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
         eLevel = LEVEL_LutGholein;
         bPortalSpawned = SKILLS::SkillsServer::SERVER_SpawnPortal(pQuestData->pGame, pQuestArgs->pPlayer, D2Common::Units::UnitGetRoom(pQuestArgs->pPlayer), D2Common::Units::GetXPosFromDynamicPathUnit(pQuestArgs->pPlayer), D2Common::Units::GetYPosFromDynamicPathUnit(pQuestArgs->pPlayer), eLevel, ppSpawnedPortal, nPortalClassId, bPortalSpawned);
         if (bPortalSpawned) {
-          QUEST_SetStateFlag(pQuestData, 4, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q6.cpp", 0x241);
-          UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestArgs->pGame, 0, pQuestArgs->pTarget, (::fpExecuteOnUnitFunction)Q14_CheckDurielLairAndComplete);
-          UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestArgs->pGame, 0, pQuestArgs->pTarget, (::fpExecuteOnUnitFunction)Q14_PropagateRewardToParty);
-          UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestArgs->pGame, 0, pQuestArgs->pTarget, (::fpExecuteOnUnitFunction)Q14_SetCannotComplete);
+          SetStateFlag(pQuestData, 4, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q6.cpp", 0x241);
+          UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestArgs->pGame, 0, pQuestArgs->pTarget, (::fpExecuteOnUnitFunction)CheckDurielLairAndComplete);
+          UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestArgs->pGame, 0, pQuestArgs->pTarget, (::fpExecuteOnUnitFunction)PropagateRewardToParty);
+          UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestArgs->pGame, 0, pQuestArgs->pTarget, (::fpExecuteOnUnitFunction)SetCannotComplete);
           pSpecificData->bTyraelPortalSpawnLock = 1;
           pSpecificData->bTyraelPortalFlag = 1;
-          pQuestData->sStateFunctions.fpQuestStateHandler[2] = Q14_Callback02_NpcDeactivate;
+          pQuestData->sStateFunctions.fpQuestStateHandler[2] = NpcDeactivateCallback;
         }
 
         pSpecificData->bPortalSpawnInProgress = 0;
@@ -461,11 +461,11 @@ void __fastcall Q14_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
     } else {
       if (nNpcNo == 0xc9) {
         if (nMessageIndex == 0x1ae) {
-          QUEST_SendNpcGossipPacket(pQuestArgs->pGame, pQuestArgs->pPlayer, pQuestArgs->pTarget);
-          QUEST_SetStateFlag(pQuestData, 2, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q6.cpp", 0x254);
+          SendNpcGossipPacket(pQuestArgs->pGame, pQuestArgs->pPlayer, pQuestArgs->pTarget);
+          SetStateFlag(pQuestData, 2, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q6.cpp", 0x254);
           pTaintedSunData = GetQuestDataByQuestNoInternal(pQuestData->pGame, QUESTINT_TheTaintedSun);
           pSpecificData->bJerhynSpokeFlag = 1;
-          pQuestData->sStateFunctions.fpQuestStateHandler[2] = Q14_Callback02_NpcDeactivate;
+          pQuestData->sStateFunctions.fpQuestStateHandler[2] = NpcDeactivateCallback;
           if (!pTaintedSunData) {
             return;
           }
@@ -492,16 +492,16 @@ void __fastcall Q14_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
         /* GetQuestState(TheSevenTombs, 0xd=JustCompleted) — if so, set live
                          nStateFlag 5 */ bPortalSpawned = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_JustCompleted);
         if (bPortalSpawned) {
-          QUEST_SetStateFlag(pQuestData, 5, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q6.cpp", 0x26c);
+          SetStateFlag(pQuestData, 5, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q6.cpp", 0x26c);
         }
 
         pSpecificData->bDragoneyeSpokenFlag = 1;
-        pQuestData->sStateFunctions.fpQuestStateHandler[2] = Q14_Callback02_NpcDeactivate;
+        pQuestData->sStateFunctions.fpQuestStateHandler[2] = NpcDeactivateCallback;
         /* SetQuestState(TheSevenTombs, 4=Step0x04) — Jerhyn post-Duriel: advance
                          Step0x03 -> Step0x04 */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_Step0x04);
         /* UnsetQuestState(TheSevenTombs, 3=Step0x03) — clear old Duriel-dead bit
                          after promoting to Step0x04 */ D2Common::QuestRecord::UnsetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_Step0x03);
-        QUEST_SendNpcGossipPacket(pQuestArgs->pGame, pQuestArgs->pPlayer, pQuestArgs->pTarget);
+        SendNpcGossipPacket(pQuestArgs->pGame, pQuestArgs->pPlayer, pQuestArgs->pTarget);
         return;
       }
       if (nNpcNo == 0xd2) {
@@ -518,27 +518,27 @@ void __fastcall Q14_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
         /* GetQuestState(TheHoradricStaff=0xa, 0=Completed) — if staff quest done,
                          strip the staff/viper/shaft quest items */ bPortalSpawned = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheHoradricStaff, QUESTSTATE_Completed);
         if (bPortalSpawned) {
-          QUEST_RemoveQuestItemFromPlayer(pQuestArgs->pGame, pQuestArgs->pPlayer, 0x20747368);
-          QUEST_RemoveQuestItemFromPlayer(pQuestArgs->pGame, pQuestArgs->pPlayer, 0x20706976);
-          QUEST_RemoveQuestItemFromPlayer(pQuestArgs->pGame, pQuestArgs->pPlayer, 0x2066736d);
+          RemoveQuestItemFromPlayer(pQuestArgs->pGame, pQuestArgs->pPlayer, 0x20747368);
+          RemoveQuestItemFromPlayer(pQuestArgs->pGame, pQuestArgs->pPlayer, 0x20706976);
+          RemoveQuestItemFromPlayer(pQuestArgs->pGame, pQuestArgs->pPlayer, 0x2066736d);
         }
 
         /* GetQuestState(TheSevenTombs, 0xd=JustCompleted) — if so, finalize
                          completion below */ bPortalSpawned = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_JustCompleted);
         if (bPortalSpawned) {
-          /* QUEST_SetQuestRecordState(TheSevenTombs, 0xd=JustCompleted) — write
-                         game-wide quest record */ QUEST_SetQuestRecordState(pQuestData->pGame, QUEST_TheSevenTombs, QUESTSTATE_JustCompleted);
-          QUEST_SetStateFlag(pQuestData, 5, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q6.cpp", 0x284);
+          /* SetQuestRecordState(TheSevenTombs, 0xd=JustCompleted) — write
+                         game-wide quest record */ SetQuestRecordState(pQuestData->pGame, QUEST_TheSevenTombs, QUESTSTATE_JustCompleted);
+          SetStateFlag(pQuestData, 5, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q6.cpp", 0x284);
           pQuestData->nQuestPacketFlags = '\0';
-          QUEST_SetStateAndBroadcast(pQuestData, 0xd, nullptr, (::fpExecuteOnUnitFunction)Q14_NotifySevenTombsComplete, 1);
+          SetStateAndBroadcast(pQuestData, 0xd, nullptr, (::fpExecuteOnUnitFunction)NotifySevenTombsComplete, 1);
         }
 
         /* SetQuestState(TheSevenTombs, 0=Completed) — quest fully done (Tyrael freed,
                          Act3 travel opens) */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_Completed);
-        QUEST_SendQuestInfoToUnit(pQuestData->pGame, pQuestArgs->pPlayer);
+        SendQuestInfoToUnit(pQuestData->pGame, pQuestArgs->pPlayer);
         /* UnsetQuestState(TheSevenTombs, 4=Step0x04) — clear in-progress bit now that
                          quest is Completed */ D2Common::QuestRecord::UnsetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_Step0x04);
-        QUESTGUID_AddPlayerToList(&pQuestData->sQuestGUID, !pQuestArgs->pPlayer ? -1 : UnitGetId(pQuestArgs->pPlayer));
+        AddPlayerToList(&pQuestData->sQuestGUID, !pQuestArgs->pPlayer ? -1 : UnitGetId(pQuestArgs->pPlayer));
         return;
       }
     }
@@ -573,12 +573,12 @@ void __fastcall Q14_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
 
 // A2Q6 "The Seven Tombs" — quest timer callback armed by Q14_Callback_08 (8 frames after entering Duriel's chamber). If nStateFlagPrev is not already 3/4/5, broadcasts quest state 3 (Duriel-encounter reached). Clears the bBloodRavenKilled-aliased flag. Returns 1 to indicate the timer is done.
 // 1.14d mac: 0022abdd
-uint8_t __fastcall Q14_OnEndCallback(::SGAMEDATA * pGame, D2QuestDataStrc * pQuestData) {
+uint8_t __fastcall OnEndCallback(::SGAMEDATA * pGame, D2QuestDataStrc * pQuestData) {
     uint8_t bPrevFlag = pQuestData->nStateFlagPrev;
     D2QuestDataA2Q6Strc* pBloodRavenData = pQuestData->pQuestSpecificData.pA2Q6;
     if (bPrevFlag != 5 && bPrevFlag != 4 && bPrevFlag != 3) {
       pQuestData->nQuestPacketFlags = '\0';
-      QUEST_SetStateAndBroadcast(pQuestData, 3, nullptr, (::fpExecuteOnUnitFunction)Q14_NotifySevenTombsComplete, 1);
+      SetStateAndBroadcast(pQuestData, 3, nullptr, (::fpExecuteOnUnitFunction)NotifySevenTombsComplete, 1);
     }
 
     pBloodRavenData->field_0x0 = 0;
@@ -587,7 +587,7 @@ uint8_t __fastcall Q14_OnEndCallback(::SGAMEDATA * pGame, D2QuestDataStrc * pQue
 
 // A2Q6 "The Seven Tombs" — party variant: for a party member whose record has none of Completed/Step0x03/Step0x04/Step0x05, if they are in Act II, set record Step0x05 (entered the true tomb / Duriel's antechamber). Propagates "tomb entered" credit across the party.
 // 1.14d mac: 00228337
-void __fastcall Q14_SetTombEntryOnPartyMember(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+void __fastcall SetTombEntryOnPartyMember(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2QuestDataStrc* pPlayerData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheSevenTombs);
     if (!pPlayerData) {
       return;
@@ -631,9 +631,9 @@ void __fastcall Q14_SetTombEntryOnPartyMember(::SGAMEDATA * pGame, D2UnitStrc * 
                          true tomb" (if in Act II) */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_Step0x05);
 }
 
-// A2Q6 "The Seven Tombs" — per-player: if standing in Duriel's Lair and record has none of Completed/Step0x03/Step0x04/Step0x05, set record Step0x05 (true tomb entered) and propagate it to the whole party via Q14_SetTombEntryOnPartyMember. The "entered Duriel's chamber" record trigger.
+// A2Q6 "The Seven Tombs" — per-player: if standing in Duriel's Lair and record has none of Completed/Step0x03/Step0x04/Step0x05, set record Step0x05 (true tomb entered) and propagate it to the whole party via SetTombEntryOnPartyMember. The "entered Duriel's chamber" record trigger.
 // 1.14d mac: 0022ac37
-BOOL __fastcall Q14_CheckTombEntryAndPropagate(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall CheckTombEntryAndPropagate(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     eD2LevelId eLevelId;
     BOOL bQuestState;
     D2BitBufferStrc* pBitBuffer = GetQuestBitBuffer(pGame, pUnit);
@@ -655,7 +655,7 @@ BOOL __fastcall Q14_CheckTombEntryAndPropagate(::SGAMEDATA * pGame, D2UnitStrc *
                          0x49): mark tomb-entered, then propagate to party */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_Step0x05);
                 nPartyId = UNIT::SUnit::GetPartyId(pUnit);
                 if (nPartyId != 0xffff) {
-                  UNIT::Party::ExecuteFunctionForEveryPartyMember(pGame, nPartyId, (::fpExecuteOnUnitFunction)Q14_SetTombEntryOnPartyMember, nullptr);
+                  UNIT::Party::ExecuteFunctionForEveryPartyMember(pGame, nPartyId, (::fpExecuteOnUnitFunction)SetTombEntryOnPartyMember, nullptr);
                 }
               }
             }
@@ -667,20 +667,20 @@ BOOL __fastcall Q14_CheckTombEntryAndPropagate(::SGAMEDATA * pGame, D2UnitStrc *
     return 0;
 }
 
-// A2Q6 "The Seven Tombs" — state-8 callback: fired when a player enters Duriel's chamber (the true tomb). Sets nStateFlag 3 and arms the Q14_OnEndCallback quest timer (8). For the triggering player, if record lacks Completed/Step0x03/Step0x04/Step0x05, sets record Step0x05 and propagates to party (Q14_SetTombEntryOnPartyMember). Clears handler slots [2] and [8], flags field_0x01, stores the room ptr, notifies players of event 8, fans out CheckTombEntryAndPropagate, and (if viper-amulet object initialized) re-enables the chamber object event. Sets specific-data byte[1]=2.
+// A2Q6 "The Seven Tombs" — state-8 callback: fired when a player enters Duriel's chamber (the true tomb). Sets nStateFlag 3 and arms the OnEndCallback quest timer (8). For the triggering player, if record lacks Completed/Step0x03/Step0x04/Step0x05, sets record Step0x05 and propagates to party (SetTombEntryOnPartyMember). Clears handler slots [2] and [8], flags field_0x01, stores the room ptr, notifies players of event 8, fans out CheckTombEntryAndPropagate, and (if viper-amulet object initialized) re-enables the chamber object event. Sets specific-data byte[1]=2.
 // 1.14d mac: 00229574
-void __fastcall Q14_Callback08_MonsterKilled(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     uint16_t nPartyId;
     D2UnitDataPlayerStrc* pQuestSpecificData;
     BOOL bQuestState;
     D2UnitStrc* pUnit;
     D2ObjectsTxt* pObjectsTxt;
     ::SGAMEDATA* pGame;
-    QUEST_DebugPrint(pQuestData->pGame, "killed duriel for quest", "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q6.cpp", 0x305);
+    DebugPrint(pQuestData->pGame, "killed duriel for quest", "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q6.cpp", 0x305);
     if (pQuestData->bIsNotIntroduction != '\0') {
       D2BitBufferStrc* pBitBuffer;
-      QUEST_SetStateFlag(pQuestData, 3, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q6.cpp", 0x308);
-      AddQuestTimer(pQuestData, Q14_OnEndCallback, 8);
+      SetStateFlag(pQuestData, 3, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q6.cpp", 0x308);
+      AddQuestTimer(pQuestData, OnEndCallback, 8);
       if (pQuestArgs->pPlayer) {
         pGame = pQuestArgs->pGame;
         pQuestSpecificData = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer);
@@ -698,10 +698,10 @@ void __fastcall Q14_Callback08_MonsterKilled(D2QuestDataStrc * pQuestData, D2Que
                          mark tomb-entered, then propagate to party */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_Step0x05);
                 nPartyId = UNIT::SUnit::GetPartyId(pQuestArgs->pPlayer);
                 if (nPartyId != 0xffff) {
-                  UNIT::Party::ExecuteFunctionForEveryPartyMember(pQuestArgs->pGame, nPartyId, (::fpExecuteOnUnitFunction)Q14_SetTombEntryOnPartyMember, nullptr);
+                  UNIT::Party::ExecuteFunctionForEveryPartyMember(pQuestArgs->pGame, nPartyId, (::fpExecuteOnUnitFunction)SetTombEntryOnPartyMember, nullptr);
                 }
 
-                QUEST_StubEmpty(pQuestData, pQuestArgs, 0x3d);
+                StubEmpty(pQuestData, pQuestArgs, 0x3d);
               }
             }
           }
@@ -716,7 +716,7 @@ void __fastcall Q14_Callback08_MonsterKilled(D2QuestDataStrc * pQuestData, D2Que
     D2RoomStrc* pPlayerData = D2Common::Units::UnitGetRoom(pQuestArgs->pTarget);
     pDurielRoom->pDurielKillRoom = pPlayerData;
     NotifyPlayersAboutEvent(pQuestData->pGame, 8);
-    UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)Q14_CheckTombEntryAndPropagate);
+    UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)CheckTombEntryAndPropagate);
     if (pDurielRoom->bTyraelObjectPresent) {
       pUnit = UNIT::SUnit::FindUnitFromTable(pQuestData->pGame, UNIT_OBJECT, pDurielRoom->nTyraelObjectGUID);
       if (pUnit) {
@@ -730,15 +730,15 @@ void __fastcall Q14_Callback08_MonsterKilled(D2QuestDataStrc * pQuestData, D2Que
     pDurielRoom->nDurielState = 2;
 }
 
-// A2Q6 "The Seven Tombs" — state-3 callback: level-transition handler keyed on level id (nIndex). Caches the Horadric-staff tomb level id (the randomly-chosen true tomb) on first use. When the player enters the staff tomb (iVar1==tomb id): if nStateFlag!=2 sets flag 2 and, if prev>1, advances the record (Q14_UpdateQuestRecordStep). Entering Duriel's Lair (0x2e): sets flag 2 + record step, then broadcasts state 1 (reward awaits) if prev==0. Entering Lut Gholein (0x49): sets flag 2 if flag<=1. Tail broadcasts state 2 (in-progress) + syncs record. Read/writes nStateFlag, not the bitbuffer record directly.
+// A2Q6 "The Seven Tombs" — state-3 callback: level-transition handler keyed on level id (nIndex). Caches the Horadric-staff tomb level id (the randomly-chosen true tomb) on first use. When the player enters the staff tomb (iVar1==tomb id): if nStateFlag!=2 sets flag 2 and, if prev>1, advances the record (UpdateQuestRecordStep). Entering Duriel's Lair (0x2e): sets flag 2 + record step, then broadcasts state 1 (reward awaits) if prev==0. Entering Lut Gholein (0x49): sets flag 2 if flag<=1. Tail broadcasts state 2 (in-progress) + syncs record. Read/writes nStateFlag, not the bitbuffer record directly.
 // 1.14d mac: 00228730
-void __fastcall Q14_Callback03_ChangedLevel(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     int nLevelId = pQuestArgs->sQuestArgs.sLevelChange.nNewLevel;
     if (nLevelId - 0x28U > 0x22) {
       return;
     }
     if (pQuestArgs->sQuestArgs.sLevelChange.nOldLevel == 0x28) {
-      QUESTGUID_RemovePlayerFromQuest(pQuestData, pQuestArgs);
+      RemovePlayerFromQuest(pQuestData, pQuestArgs);
     }
     if (pQuestData->bIsNotIntroduction == '\0') {
       return;
@@ -757,27 +757,27 @@ void __fastcall Q14_Callback03_ChangedLevel(D2QuestDataStrc * pQuestData, D2Ques
           return;
         }
 
-        QUEST_SetStateFlag(pQuestData, 2, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q6.cpp", 0x371);
+        SetStateFlag(pQuestData, 2, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q6.cpp", 0x371);
         if (pQuestData->nStateFlagPrev > 1) {
           goto record_player_step;
         }
 
         pQuestData->nQuestPacketFlags = '\0';
-        QUEST_SetStateAndBroadcast(pQuestData, 2, nullptr, (::fpExecuteOnUnitFunction)Q14_NotifySevenTombsComplete, 0);
-        Q14_UpdateQuestRecordStep(pQuestArgs->pGame, pQuestArgs->pPlayer, nullptr);
+        SetStateAndBroadcast(pQuestData, 2, nullptr, (::fpExecuteOnUnitFunction)NotifySevenTombsComplete, 0);
+        UpdateQuestRecordStep(pQuestArgs->pGame, pQuestArgs->pPlayer, nullptr);
         return;
       }
       if (nLevelId == 0x2e) {
         if (!pQuestData->nStateFlag) {
-          QUEST_SetStateFlag(pQuestData, 2, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q6.cpp", 0x381);
-          Q14_UpdateQuestRecordStep(pQuestArgs->pGame, pQuestArgs->pPlayer, nullptr);
+          SetStateFlag(pQuestData, 2, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q6.cpp", 0x381);
+          UpdateQuestRecordStep(pQuestArgs->pGame, pQuestArgs->pPlayer, nullptr);
         }
         if (pQuestData->nStateFlagPrev) {
           return;
         }
 
         pQuestData->nQuestPacketFlags = '\0';
-        QUEST_SetStateAndBroadcast(pQuestData, 1, nullptr, (::fpExecuteOnUnitFunction)Q14_NotifySevenTombsComplete, 1);
+        SetStateAndBroadcast(pQuestData, 1, nullptr, (::fpExecuteOnUnitFunction)NotifySevenTombsComplete, 1);
         return;
       }
     }
@@ -789,20 +789,20 @@ void __fastcall Q14_Callback03_ChangedLevel(D2QuestDataStrc * pQuestData, D2Ques
       return;
     }
 
-    QUEST_SetStateFlag(pQuestData, 2, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q6.cpp", 0x390);
+    SetStateFlag(pQuestData, 2, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q6.cpp", 0x390);
     if (pQuestData->nStateFlagPrev > 1) {
       return;
     }
 
     pQuestData->nQuestPacketFlags = '\0';
-    QUEST_SetStateAndBroadcast(pQuestData, 2, nullptr, (::fpExecuteOnUnitFunction)Q14_NotifySevenTombsComplete, 0);
+    SetStateAndBroadcast(pQuestData, 2, nullptr, (::fpExecuteOnUnitFunction)NotifySevenTombsComplete, 0);
     record_player_step:
-    Q14_UpdateQuestRecordStep(pQuestArgs->pGame, pQuestArgs->pPlayer, nullptr);
+    UpdateQuestRecordStep(pQuestArgs->pGame, pQuestArgs->pPlayer, nullptr);
 }
 
 // A2Q6 "The Seven Tombs" — fpActiveFilter: decides whether a given NPC currently has active quest dialogue. Jerhyn(0xc9): active only while not Completed and (flag set & not Step0x03 & not Step0x04) OR record Step0x03. Drognan(0xd2): active iff record Step0x04. Cain(0xfb): active iff bIsNotIntroduction & specific-data field_0x01 & !bJerhynInitial. Other NPCs (Tyrael 0xb1, Meshif 0xb0, Geglash 0xaf, Warriv 0xca, Lysander 0xf4, Fara 0xb2): active only post-JustCompleted and only if their per-NPC "talked" record bit (Step0x06..0x11) is NOT yet set. Read-only on quest state.
 // 1.14d mac: 00228424
-bool __fastcall Q14_ActiveFilter(D2QuestDataStrc * pQuestData, eD2MonsterClassId nTargetClassId, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2UnitStrc * pUnitEx) {
+bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, eD2MonsterClassId nTargetClassId, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2UnitStrc * pUnitEx) {
     if (nTargetClassId == MonsterUnitJerhyn) {
       if (D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_Completed) != 1) {
         if (pQuestData->nStateFlag == 1 && !D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_Step0x03) && !D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_Step0x04)) {
@@ -855,10 +855,10 @@ bool __fastcall Q14_ActiveFilter(D2QuestDataStrc * pQuestData, eD2MonsterClassId
 
 // A2Q6 "The Seven Tombs" — fpSequenceFilter: if quest not yet started (nStateFlag==0) and introduced, sets nStateFlag 1 (quest visible/started). Then chains into TheTaintedSun's sequence filter (the two Act2 quests are linked). No bitbuffer record changes.
 // 1.14d mac: 002297de
-bool __fastcall Q14_SequenceFilter(D2QuestDataStrc * pQuestData) {
+bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
     BOOL BVar1;
     if (!pQuestData->nStateFlag && pQuestData->bIsNotIntroduction == '\x01') {
-      QUEST_SetStateFlag(pQuestData, 1, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q6.cpp", 0x3e9);
+      SetStateFlag(pQuestData, 1, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q6.cpp", 0x3e9);
     }
 
     D2QuestDataStrc* pQuestData_00 = GetQuestDataByQuestNoInternal(pQuestData->pGame, QUESTINT_TheTaintedSun);
@@ -879,7 +879,7 @@ bool __fastcall Q14_SequenceFilter(D2QuestDataStrc * pQuestData) {
 
 // A2Q6 "The Seven Tombs" — handler slot 0xe: on this event, clears the player's TheHoradricStaff record Step0x09 bit (cross-quest cleanup tying staff completion into the tombs quest).
 // 1.14d mac: 00229537
-void __fastcall Q14_Callback14_PlayerJoinedGame(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall PlayerJoinedGameCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
     /* UnsetQuestState(TheHoradricStaff=0xa, 9=Step0x09) — cross-quest cleanup:
                          clear staff sub-step */ D2BitBufferStrc* pQuestRecord = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer)->pQuestRecord[pGame->nDifficulty];
@@ -888,7 +888,7 @@ void __fastcall Q14_Callback14_PlayerJoinedGame(D2QuestDataStrc * pQuestData, D2
 
 // A2Q6 "The Seven Tombs" — handler slot 0xd: on-player-join state reconstruction. Clears TheHoradricStaff Step0x09; if staff Completed, arms Jerhyn AI + spawn flags. If TheSevenTombs record is Completed or FinishedInPreviousGame -> mark bCompletedPlayerJoined and bail. Else rebuild live nStateFlag/nStateFlagPrev from the record: Step0x02 -> (prev1,flag2); Step0x03 -> (prev5,flag5); Step0x04 -> (prev6,flag5). Restores in-progress quest state for a joining player from their saved record.
 // 1.14d mac: 0022941e
-void __fastcall Q14_Callback13_PlayerStartedGame(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
@@ -935,29 +935,29 @@ void __fastcall Q14_Callback13_PlayerStartedGame(D2QuestDataStrc * pQuestData, D
     return;
 }
 
-// A2Q6 "The Seven Tombs" — Q14_InitData: per-game quest init. Allocates the 0x68-byte A2Q6 specific-data block, wires the state-handler table (slot0=Callback_00 gossip, 2=Callback_02, 3=Callback_03, 8=Callback_08 chamber-enter, 0xa=Callback_10 participation, 0xb=Callback_11 main dialogue, 0xd=Callback_13 join, 0xe=Callback_14 staff-cleanup), sets fpStatusFilter/fpActiveFilter/fpSequenceFilter, nQuestIdReal=QUEST_TheSevenTombs, nInitNo=4, the NPC gossip table (Jerhyn 0xc9 / string 0x1ae), zeroes the block, nStateFlag=0. No record reads/writes here.
+// A2Q6 "The Seven Tombs" — InitData: per-game quest init. Allocates the 0x68-byte A2Q6 specific-data block, wires the state-handler table (slot0=Callback_00 gossip, 2=Callback_02, 3=Callback_03, 8=Callback_08 chamber-enter, 0xa=Callback_10 participation, 0xb=Callback_11 main dialogue, 0xd=Callback_13 join, 0xe=Callback_14 staff-cleanup), sets fpStatusFilter/fpActiveFilter/fpSequenceFilter, nQuestIdReal=QUEST_TheSevenTombs, nInitNo=4, the NPC gossip table (Jerhyn 0xc9 / string 0x1ae), zeroes the block, nStateFlag=0. No record reads/writes here.
 // 1.14d mac: 002285f4
-void __fastcall Q14_InitData(D2QuestDataStrc * pQuestData) {
+void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     memset(&pQuestData->sStateFunctions, 0, sizeof(pQuestData->sStateFunctions));
     ::SGAMEDATA* pGame = pQuestData->pGame;
-    pQuestData->sStateFunctions.fpQuestStateHandler[3] = Q14_Callback03_ChangedLevel;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0] = Q14_Callback00_NpcActivate;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xb] = Q14_Callback11_ScrollMessage;
-    pQuestData->sStateFunctions.fpQuestStateHandler[10] = Q14_Callback10_PlayerLeavesGame;
-    pQuestData->sStateFunctions.fpQuestStateHandler[2] = Q14_Callback02_NpcDeactivate;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xd] = Q14_Callback13_PlayerStartedGame;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xe] = Q14_Callback14_PlayerJoinedGame;
-    pQuestData->sStateFunctions.fpQuestStateHandler[8] = Q14_Callback08_MonsterKilled;
+    pQuestData->sStateFunctions.fpQuestStateHandler[3] = ChangedLevelCallback;
+    pQuestData->sStateFunctions.fpQuestStateHandler[0] = NpcActivateCallback;
+    pQuestData->sStateFunctions.fpQuestStateHandler[0xb] = ScrollMessageCallback;
+    pQuestData->sStateFunctions.fpQuestStateHandler[10] = PlayerLeavesGameCallback;
+    pQuestData->sStateFunctions.fpQuestStateHandler[2] = NpcDeactivateCallback;
+    pQuestData->sStateFunctions.fpQuestStateHandler[0xd] = PlayerStartedGameCallback;
+    pQuestData->sStateFunctions.fpQuestStateHandler[0xe] = PlayerJoinedGameCallback;
+    pQuestData->sStateFunctions.fpQuestStateHandler[8] = MonsterKilledCallback;
     pQuestData->pNpcMessages = A2Q6::aNpcGossipData;
     pQuestData->bIsActive = '\x01';
     pQuestData->nStateFlag = 0;
     D2QuestDataA2Q6Strc* pQuestSpecificData = D2_NEW_POOL_AT(pGame->pMemoryPool, D2QuestDataA2Q6Strc, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q6.cpp", 0x442);
     pQuestData->pQuestSpecificData.pA2Q6 = pQuestSpecificData;
     pQuestData->nQuestIdReal = QUEST_TheSevenTombs;
-    pQuestData->fpStatusFilter = Q14_StatusFilter;
+    pQuestData->fpStatusFilter = StatusFilter;
     pQuestData->nInitNo = 4;
-    pQuestData->fpActiveFilter = (QUESTACTIVE)Q14_ActiveFilter;
-    pQuestData->fpSequenceFilter = Q14_SequenceFilter;
+    pQuestData->fpActiveFilter = (QUESTACTIVE)ActiveFilter;
+    pQuestData->fpSequenceFilter = SequenceFilter;
     memset(pQuestSpecificData, 0, sizeof(*pQuestSpecificData));
     pQuestSpecificData->bTombEntered = 0;
     pQuestSpecificData->field_0x2 = 0;
@@ -969,7 +969,7 @@ void __fastcall Q14_InitData(D2QuestDataStrc * pQuestData) {
 
 // Q14 (The Seven Tombs / Act2 Q6). Sends packet 0x50 QuestSpecial type 0xd to the operating player's client: the offset (Tal Rasha tomb levelId - 0x42) of the true Horadric-orifice tomb, so the client can mark the correct tomb symbol on the map. Caches the chosen tombLevelId into A2Q6 quest-specific data. No quest-state transition.
 // 1.14d mac: 0022987e
-void __fastcall Q14_SendTombLevelInfo(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+void __fastcall SendTombLevelInfo(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     D2GSPacketSrv0x50 sPacket;
     D2QuestDataStrc* pSevenTombsData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheSevenTombs);
     sPacket.nPacketId = 'P';
@@ -988,9 +988,9 @@ void __fastcall Q14_SendTombLevelInfo(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 
 // Q14 helper: returns the next "arcane" object classId to spawn (Tal Rasha sarcophagus/orifice decoy set: 0x133..0x139). On first call lazily fills a 6-entry ring (skipping the index matching the real tomb level), then cycles through it round-robin. Returns 0x133 if no tomb level is set yet. No quest-state transition.
 // 1.14d mac: 0022990c
-uint32_t __fastcall A2Q6_GetNextFalseTombPortalClassId(D2QuestDataStrc * pQuestData) {
+uint32_t __fastcall GetNextFalseTombPortalClassId(D2QuestDataStrc * pQuestData) {
     // Static local variables (originally global data)
-    static uint32_t gaArkaneThingIdTable[7] = { 0x139, 0x138, 0x134, 0x136, 0x137, 0x135, 0x133 }; D2_STATIC_GUARD(gaArkaneThingIdTable, "D2Game::Quests::QUESTS::A2Q6::A2Q6_GetNextFalseTombPortalClassId::gaArkaneThingIdTable");
+    static uint32_t gaArkaneThingIdTable[7] = { 0x139, 0x138, 0x134, 0x136, 0x137, 0x135, 0x133 }; D2_STATIC_GUARD(gaArkaneThingIdTable, "D2Game::Quests::QUESTS::A2Q6::GetNextFalseTombPortalClassId::gaArkaneThingIdTable");
 
     eD2LevelId eTombLevel = D2Common::DUNGEON::Dungeon::GetHoradricStaffTombLevelId(pQuestData->pGame->pAct[1]);
     if (eTombLevel != LEVEL_None) {
@@ -1027,11 +1027,11 @@ uint32_t __fastcall A2Q6_GetNextFalseTombPortalClassId(D2QuestDataStrc * pQuestD
 // @wasnamed SelectUnkownArkaneThingId - one name on two different functions.
 // @evidence Calls GetQuestDataByQuestNoInternal(QUESTINT_TheSevenTombs)
 // and then 0059d720. A wrapper that supplies the quest record.
-uint32_t __fastcall A2Q6_GetNextFalseTombPortalClassIdForGame(::SGAMEDATA * pGame) {
+uint32_t __fastcall GetNextFalseTombPortalClassIdForGame(::SGAMEDATA * pGame) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheSevenTombs);
     if (pQuestData) {
       uint32_t nPortalClassId;
-      nPortalClassId = A2Q6_GetNextFalseTombPortalClassId(pQuestData);
+      nPortalClassId = GetNextFalseTombPortalClassId(pQuestData);
       return nPortalClassId;
     }
 
@@ -1041,7 +1041,7 @@ uint32_t __fastcall A2Q6_GetNextFalseTombPortalClassIdForGame(::SGAMEDATA * pGam
 using ::D2Common::Units::GetClassIdInline;
 // A2Q7 (The Tainted Sun) timer callback that creates the two warp portals after the Horadric Staff is placed. If the pending-create flag (offset +0xd) is set: waits for the orifice object to reach Death/open anim and fires its open event; spawns the red town-portal object (class 100) in a nearby room and toggles HasPortal flags on both rooms. On success sets portal-created flag (+0xb=1) and clears the pending flag. No quest-record state change.
 // 1.14d mac: 00229bff
-uint8_t __fastcall Q14_TimerCreatePortal(::SGAMEDATA * pGame, D2QuestDataStrc * pQuestData) {
+uint8_t __fastcall TimerCreatePortal(::SGAMEDATA * pGame, D2QuestDataStrc * pQuestData) {
     D2ObjectsTxt* pOrificeTxt;
     int32_t nOrificeX;
     int32_t nOrificeY;
@@ -1112,7 +1112,7 @@ void __fastcall TakeStairs(D2ObjectOperateFnArg * pOperateArg) {
 }
 
 // Q14 object OperateFn: stairs/warp into the Tal Rasha tombs. Allows traversal only if The Seven Tombs isn't introduced yet OR the Duriel-area portal has already been created (field_0x0B), and the warp object is in Walk (open) anim. Calls TakeStairs. No quest-state transition.
-uint32_t __fastcall Q14_OperateStairsToTombs(D2ObjectOperateFnArg * pOperateArg) {
+uint32_t __fastcall OperateStairsToTombs(D2ObjectOperateFnArg * pOperateArg) {
     D2QuestDataStrc* pDVar2 = GetQuestDataByQuestNoInternal(pOperateArg->sArg.pGame, QUESTINT_TheSevenTombs);
     if (!(!pDVar2 || pDVar2->bIsNotIntroduction != '\x01' || pDVar2->pQuestSpecificData.pA2Q6->bPortalCreated)) {
       return 0;
@@ -1127,9 +1127,9 @@ uint32_t __fastcall Q14_OperateStairsToTombs(D2ObjectOperateFnArg * pOperateArg)
     return 0;
 }
 
-// Q14 object InitFn (Objects_InitFn37): on spawn of a Q14 quest object, records its GUID into A2Q6 data (field_0x28) and marks it present (field_0x6=1). Sets the object's client visibility/update mode: hidden(2) if quest not introduced or already-portal-created flag set, else visible(0). No quest-record state change.
+// Q14 object InitFn (InitFuncTombChamberObject): on spawn of a Q14 quest object, records its GUID into A2Q6 data (field_0x28) and marks it present (field_0x6=1). Sets the object's client visibility/update mode: hidden(2) if quest not introduced or already-portal-created flag set, else visible(0). No quest-record state change.
 // 1.14d mac: 00229a5b
-void __fastcall Objects_InitFn37(D2ObjectInitFnArg * pInitArg) {
+void __fastcall InitFuncTombChamberObject(D2ObjectInitFnArg * pInitArg) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pInitArg->pGame, QUESTINT_TheSevenTombs);
     if (pQuestData) {
       D2QuestDataA2Q6Strc* pA2Q6Data = pQuestData->pQuestSpecificData.pA2Q6;
@@ -1151,7 +1151,7 @@ void __fastcall Objects_InitFn37(D2ObjectInitFnArg * pInitArg) {
 
 // Q14 object InitFn (Objects_InitFn38): records this object's GUID into A2Q6 data and sets bAllPlayersLeft. Update mode = hidden(2) if quest not introduced, else field_0x18. No quest-record state change.
 // 1.14d mac: 00229ad1
-void __fastcall Objects_InitFn38_TyraelsDoor(D2ObjectInitFnArg * pInitArg) {
+void __fastcall InitFuncTyraelsDoor(D2ObjectInitFnArg * pInitArg) {
     int nObjectGUID;
     D2QuestDataStrc* pDVar2 = GetQuestDataByQuestNoInternal(pInitArg->pGame, QUESTINT_TheSevenTombs);
     if (!pDVar2) {
@@ -1175,9 +1175,9 @@ void __fastcall Objects_InitFn38_TyraelsDoor(D2ObjectInitFnArg * pInitArg) {
     D2Common::Units::ChangeAnimMode(pInitArg->pObject, pDVar1->nDurielState);
 }
 
-// Q14 predicate: true if The Seven Tombs is introduced AND the Duriel/town portal has NOT yet been created (!field_0x0B). Inverse of Q14_GetPortalCreatedFlag.
+// Q14 predicate: true if The Seven Tombs is introduced AND the Duriel/town portal has NOT yet been created (!field_0x0B). Inverse of GetPortalCreatedFlag.
 // 1.14d mac: 00229b32
-BOOL __fastcall Q14_IsPortalNotCreated(::SGAMEDATA * pGame) {
+BOOL __fastcall IsPortalNotCreated(::SGAMEDATA * pGame) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheSevenTombs);
     if (pQuestData && pQuestData->bIsNotIntroduction != '\0') {
       return (uint32_t)!pQuestData->pQuestSpecificData.pA2Q6->bPortalCreated;
@@ -1186,9 +1186,9 @@ BOOL __fastcall Q14_IsPortalNotCreated(::SGAMEDATA * pGame) {
     return 0;
 }
 
-// Q14 object InitFn (Objects_InitFn21): orifice/Tal Rasha chamber object init. Records GUID, marks present. If the staff has been used (state byte [3]) but portal not yet created ([0xb]==0), schedules the Q14_TimerCreatePortal timer to spawn the portals and marks timer-armed. Sets object hidden(2). No quest-record state change.
+// Q14 object InitFn (Objects_InitFn21): orifice/Tal Rasha chamber object init. Records GUID, marks present. If the staff has been used (state byte [3]) but portal not yet created ([0xb]==0), schedules the TimerCreatePortal timer to spawn the portals and marks timer-armed. Sets object hidden(2). No quest-record state change.
 // 1.14d mac: 00229b68
-void __fastcall Objects_InitFn21_HoradricOrifice(D2ObjectInitFnArg * pInitArg) {
+void __fastcall InitFuncHoradricOrifice(D2ObjectInitFnArg * pInitArg) {
     int nStaffUsedFlag;
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pInitArg->pGame, QUESTINT_TheSevenTombs);
     if (!pQuestData) {
@@ -1209,7 +1209,7 @@ void __fastcall Objects_InitFn21_HoradricOrifice(D2ObjectInitFnArg * pInitArg) {
         return;
       }
     } else if (!pQuestSpecificData->bPortalCreated) {
-      AddQuestTimer(pQuestData, Q14_TimerCreatePortal, 1);
+      AddQuestTimer(pQuestData, TimerCreatePortal, 1);
       pQuestSpecificData->bPortalTimerArmed = 1;
       D2Common::Units::ChangeAnimMode(pInitArg->pObject, 2);
       return;
@@ -1220,7 +1220,7 @@ void __fastcall Objects_InitFn21_HoradricOrifice(D2ObjectInitFnArg * pInitArg) {
 
 // Q14 per-party-member callback: completes The Horadric Staff quest record for one player if not already complete and the player is in Act II. Sets Completed+JustCompleted and (unless mid-trade) strips the 3 staff component quest items (hsu/vip/msf). Invoked for every party member when the staff is placed in the orifice.
 // 1.14d mac: 00229eb5
-void __fastcall Q14_CompleteHoradricStaffOnPartyMember(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+void __fastcall CompleteHoradricStaffOnPartyMember(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bIsTrading = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheHoradricStaff, QUESTSTATE_Completed);
@@ -1248,15 +1248,15 @@ void __fastcall Q14_CompleteHoradricStaffOnPartyMember(::SGAMEDATA * pGame, D2Un
       return;
     }
 
-    QUEST_RemoveQuestItemFromPlayer(pGame, pUnit, 0x20747368);
-    QUEST_RemoveQuestItemFromPlayer(pGame, pUnit, 0x20706976);
-    QUEST_RemoveQuestItemFromPlayer(pGame, pUnit, 0x2066736d);
+    RemoveQuestItemFromPlayer(pGame, pUnit, 0x20747368);
+    RemoveQuestItemFromPlayer(pGame, pUnit, 0x20706976);
+    RemoveQuestItemFromPlayer(pGame, pUnit, 0x2066736d);
 }
 
-// A2Q6 Horadric orifice operate fn (OperateFn 25, Tal Rasha's tomb). If the object is closed and the player is not trading: with the assembled Horadric Staff ('hsu ') it sets the interact target and sends 0x58 to open the staff-insert UI, otherwise it plays the "can't do that" sound. Closes the interaction when the object returns to Neutral; the quest record changes in Q14_OnStaffUsedInOrifice.
+// A2Q6 Horadric orifice operate fn (OperateFn 25, Tal Rasha's tomb). If the object is closed and the player is not trading: with the assembled Horadric Staff ('hsu ') it sets the interact target and sends 0x58 to open the staff-insert UI, otherwise it plays the "can't do that" sound. Closes the interaction when the object returns to Neutral; the quest record changes in OnStaffUsedInOrifice.
 // Slot from objects.txt OperateFn 25.
 // 1.14d mac: 00229fa9
-BOOL __fastcall OBJOP_A2Q6_UseHoradricOrifice(D2ObjectOperateFnArg * pOperation) {
+BOOL __fastcall ObjOpUseHoradricOrifice(D2ObjectOperateFnArg * pOperation) {
     uint32_t nOrificeGUID;
     eD2ObjectAnimMode eOrificeAnimMode;
     D2GSPacketSrv0x58 sPacket;
@@ -1322,9 +1322,9 @@ BOOL __fastcall OBJOP_A2Q6_UseHoradricOrifice(D2ObjectOperateFnArg * pOperation)
     return 0;
 }
 
-// Q14 core event: the Horadric Staff has been placed in the orifice. Completes The Horadric Staff quest record (Completed+JustCompleted) for the acting player and every party member, strips the staff component items, broadcasts event 3 (cinematic/quest log), flags Jerhyn to spawn (bShouldSpawnJerhyn) + field_0x0E, arms Q14_TimerCreatePortal (delay derived from missile 0x152 Range), and toggles HasPortal flags on the chamber rooms. This is the Seven Tombs / Tal Rasha chamber opening trigger.
+// Q14 core event: the Horadric Staff has been placed in the orifice. Completes The Horadric Staff quest record (Completed+JustCompleted) for the acting player and every party member, strips the staff component items, broadcasts event 3 (cinematic/quest log), flags Jerhyn to spawn (bShouldSpawnJerhyn) + field_0x0E, arms TimerCreatePortal (delay derived from missile 0x152 Range), and toggles HasPortal flags on the chamber rooms. This is the Seven Tombs / Tal Rasha chamber opening trigger.
 // 1.14d mac: 0022a10b
-void __fastcall Q14_OnStaffUsedInOrifice(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
+void __fastcall OnStaffUsedInOrifice(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
     D2MissilesTxt* pMissileTxt;
     int nPosY;
     int nPosX;
@@ -1332,12 +1332,12 @@ void __fastcall Q14_OnStaffUsedInOrifice(::SGAMEDATA * pGame, D2UnitStrc * pUnit
                          orifice: complete for acting player */ D2Common::QuestRecord::SetQuestState(GetQuestBitBuffer(pGame, pUnit), QUEST_TheHoradricStaff, QUESTSTATE_Completed);
     /* SetQuestState(QUEST_TheHoradricStaff=0xa, JustCompleted=0xd) -> fire
                          just-completed FX for acting player */ D2Common::QuestRecord::SetQuestState(GetQuestBitBuffer(pGame, pUnit), QUEST_TheHoradricStaff, QUESTSTATE_JustCompleted);
-    QUEST_RemoveQuestItemFromPlayer(pGame, pUnit, 0x20747368);
-    QUEST_RemoveQuestItemFromPlayer(pGame, pUnit, 0x20706976);
-    QUEST_RemoveQuestItemFromPlayer(pGame, pUnit, 0x2066736d);
+    RemoveQuestItemFromPlayer(pGame, pUnit, 0x20747368);
+    RemoveQuestItemFromPlayer(pGame, pUnit, 0x20706976);
+    RemoveQuestItemFromPlayer(pGame, pUnit, 0x2066736d);
     uint16_t nPartyId = UNIT::SUnit::GetPartyId(pUnit);
     if (nPartyId != 0xffff) {
-      UNIT::Party::ExecuteFunctionForEveryPartyMember(pGame, nPartyId, (::fpExecuteOnUnitFunction)Q14_CompleteHoradricStaffOnPartyMember, nullptr);
+      UNIT::Party::ExecuteFunctionForEveryPartyMember(pGame, nPartyId, (::fpExecuteOnUnitFunction)CompleteHoradricStaffOnPartyMember, nullptr);
     }
 
     NotifyPlayersAboutEvent(pGame, 3);
@@ -1353,7 +1353,7 @@ void __fastcall Q14_OnStaffUsedInOrifice(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     pA2Q4Data->field_0xD = 1;
     pA2Q4Data->bStaffInserted = 1;
     if (!pA2Q4Data->bPortalTimerArmed) {
-      AddQuestTimer(pQuestData, Q14_TimerCreatePortal, nPortalDelay);
+      AddQuestTimer(pQuestData, TimerCreatePortal, nPortalDelay);
       pA2Q4Data->bPortalTimerArmed = 1;
     }
 

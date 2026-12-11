@@ -12,7 +12,7 @@
 namespace D2Game::Quests::QUESTS::A4Q0 {
 
 // Q25_Callback_11 (state-0xb handler) — fires when player picks Tyrael's quest-completing dialog: if NPC==0x16f (Tyrael) and message==0x298, mark QUEST_SpokeToTyrael Completed on the player's per-difficulty QuestRecord (pQuestRecordPool[nDifficulty+1]). This is the only state transition that closes the quest.
-void __fastcall Q25_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     if (!(pQuestArgs->sQuestArgs.sNpcMessage.nNPCNo == 0x16f && pQuestArgs->sQuestArgs.sNpcMessage.nMessageIndex == 0x298)) {
       return;
     }
@@ -24,7 +24,7 @@ void __fastcall Q25_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
 }
 
 // Q25_Callback_00 (state-0 handler) — on interaction with Tyrael (pTarget->nClassId==0x16f): if QUEST_SpokeToTyrael not yet Completed, queue the gossip/quest dialog on the monster (AddGossipMessageOnMonster). No state change here; completion happens in Q25_Callback_11 when the player selects the dialog option.
-void __fastcall Q25_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     if (!(pQuestArgs->pTarget && UnitGetClass(pQuestArgs->pTarget) == 0x16f)) {
       return;
     }
@@ -40,15 +40,15 @@ void __fastcall Q25_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
     AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, !pQuestArgs->pTarget ? -1 : UnitGetClass(pQuestArgs->pTarget), 0);
 }
 
-// Q25_StatusFilter — stub: always returns false. QUEST_SpokeToTyrael has no status-bar/visibility logic of its own.
+// StatusFilter — stub: always returns false. QUEST_SpokeToTyrael has no status-bar/visibility logic of its own.
 // 1.14d mac: 002353ca
-bool __fastcall Q25_StatusFilter(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode) {
+bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode) {
     return false;
 }
 
-// Q25_ActiveFilter — returns true (quest interaction active) only for target class 0x16f (Tyrael) while QUEST_SpokeToTyrael is not yet Completed; false otherwise. Governs whether the quest icon/interaction shows on Tyrael.
+// ActiveFilter — returns true (quest interaction active) only for target class 0x16f (Tyrael) while QUEST_SpokeToTyrael is not yet Completed; false otherwise. Governs whether the quest icon/interaction shows on Tyrael.
 // 1.14d mac: 002353d1
-bool __fastcall Q25_ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2UnitStrc * pUnitEx) {
+bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2UnitStrc * pUnitEx) {
     if (nTargetClassId == 0x16f) {
       BOOL BVar1;
       /* GetQuestState(record, 0x18=QUEST_SpokeToTyrael, 0=QUESTSTATE_Completed):
@@ -63,18 +63,18 @@ bool __fastcall Q25_ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetCl
 
 // A4Q0 / internal Q25 = QUEST_SpokeToTyrael (Act 4 Pandemonium Fortress "Speak to Tyrael" pseudo-quest, the act-intro talk gate). InitData for the quest slot: zeroes the 0x3c state-fn table, installs state-0 handler Q25_Callback_00 (gossip while not yet done) and state-0xb handler Q25_Callback_11 (Tyrael dialog -> complete), points pNpcMessages at aNpcGossipData (single entry: MonStat 0x16f=Tyrael, string 0x298, menu), marks the quest active, sets nQuestIdReal=QUEST_SpokeToTyrael, and wires StatusFilter/ActiveFilter. NPC id 0x16f throughout = Tyrael; record-state slot pushed to QuestRecord fns is 0x18.
 // 1.14d mac: 00235270
-void __fastcall Q25_InitData(D2QuestDataStrc * pQuestData) {
+void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     memset(&pQuestData->sStateFunctions, 0, sizeof(pQuestData->sStateFunctions));
-    pQuestData->sStateFunctions.fpQuestStateHandler[0] = Q25_Callback00_NpcActivate;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xb] = Q25_Callback11_ScrollMessage;
+    pQuestData->sStateFunctions.fpQuestStateHandler[0] = NpcActivateCallback;
+    pQuestData->sStateFunctions.fpQuestStateHandler[0xb] = ScrollMessageCallback;
     pQuestData->pNpcMessages = A4Q0::aNpcGossipData;
     pQuestData->bIsActive = '\x01';
     pQuestData->nStateFlag = 0;
     pQuestData->nStateFlagPrev = 0;
     pQuestData->pQuestSpecificData.pA4Q0 = 0;
     pQuestData->nQuestIdReal = QUEST_SpokeToTyrael;
-    pQuestData->fpStatusFilter = Q25_StatusFilter;
-    pQuestData->fpActiveFilter = Q25_ActiveFilter;
+    pQuestData->fpStatusFilter = StatusFilter;
+    pQuestData->fpActiveFilter = ActiveFilter;
 }
 
 } // namespace D2Game::Quests::QUESTS::A4Q0

@@ -1323,7 +1323,7 @@ BOOL __fastcall UNITS_CheckSkillTargetAlignment(::SGAMEDATA * pGameStrc, D2UnitS
       D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? &D2Common::ITEMS::Items::sgptDataTable->pTxtSkills[eSkill] : nullptr;
       if (pSkillsTxt && pSkillsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1]) {
         // The owner type is written as an int into the low half of the pTarget slot; test only that half.
-        Ai::AiGeneral::AIGENERAL_GetOwnerData(pTarget, &eSkill, (int*)&pTarget);
+        Ai::AiGeneral::GetOwnerData(pTarget, &eSkill, (int*)&pTarget);
         if (!(int)(intptr_t)pTarget && eSkill == GetGUIDInline(pUnit)) {
           return 1;
         }
@@ -1625,10 +1625,10 @@ void __fastcall UNITS_PlaceUnitInRoom(D2UnitStrc * pUnit, int32_t nX, int32_t nY
       break;
       case UNIT_MONSTER:
         D2Common::PATH::DynamicPath::AllocDynamicPath(pGame->pMemoryPool, pRoom, nX, nY, pUnit, 0);
-      D2Game::Monster::MONSTER_SetVelocityAndTransition(pGame, pUnit, nX, nY, nInitMode);
+      D2Game::Monster::SetVelocityAndTransition(pGame, pUnit, nX, nY, nInitMode);
       iVar1 = IsRoomOccupied(pUnit);
       if (iVar1) {
-        D2Game::Monster::MONSTERAI_RescheduleThink(pGame, pUnit);
+        D2Game::Monster::RescheduleThink(pGame, pUnit);
       } else {
         UNITS_ClearUpdateData(pGame, pUnit);
       }
@@ -1718,9 +1718,9 @@ void __fastcall UNITS_RelocateUnitToRoom(::SGAMEDATA * pGame, D2UnitStrc * pUnit
         D2Common::PATH::DynamicPath::FreePath(pGame->pMemoryPool, pUnit->pPath.pStaticPath);
         pUnit->pPath.pStaticPath = nullptr;
         D2Common::PATH::DynamicPath::AllocDynamicPath(pGame->pMemoryPool, pRoom, nX, nY, pUnit, 0);
-        D2Game::Monster::MONSTER_SetVelocityAndTransition(pGame, pUnit, nX, nY, 0);
+        D2Game::Monster::SetVelocityAndTransition(pGame, pUnit, nX, nY, 0);
         if (IsRoomOccupied(pUnit)) {
-          D2Game::Monster::MONSTERAI_RescheduleThink(pGame, pUnit);
+          D2Game::Monster::RescheduleThink(pGame, pUnit);
         } else {
           UNITS_ClearUpdateData(pGame, pUnit);
         }
@@ -1822,7 +1822,7 @@ uint32_t __fastcall UNITS_CanUseSkillOnTarget(::SGAMEDATA * pGame, D2UnitStrc * 
 
     uint32_t nTarget = (uint32_t)UnitGetId(pTargetUnit);
     if (eTargetUnitType == UNIT_MONSTER) {
-      Ai::AiGeneral::AIGENERAL_GetOwnerData(pTargetUnit, &nTarget, (int*)&eMonsterOwnerType);
+      Ai::AiGeneral::GetOwnerData(pTargetUnit, &nTarget, (int*)&eMonsterOwnerType);
       if (nTarget == 0xffffffff) {
         return 0;
       }
@@ -2025,7 +2025,7 @@ void __fastcall TakeStairs(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc *
 
     eSourceLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     eDestLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pFreeRoom);
-    if (!(eDestLevelId != LEVEL_DurielsLair && eDestLevelId != LEVEL_TheWorldstoneKeepLevel1 && eDestLevelId != LEVEL_TheWorldstoneChamber && eDestLevelId != LEVEL_AncientsWay && eDestLevelId != LEVEL_DuranceOfHateLevel1 || (bRelocated = Quests::QUESTS::QUEST_CheckSpecialLevelCondition(sD2SUnitStairs.pGame, pUnit, eSourceLevelId, eDestLevelId) , !bRelocated))) {
+    if (!(eDestLevelId != LEVEL_DurielsLair && eDestLevelId != LEVEL_TheWorldstoneKeepLevel1 && eDestLevelId != LEVEL_TheWorldstoneChamber && eDestLevelId != LEVEL_AncientsWay && eDestLevelId != LEVEL_DuranceOfHateLevel1 || (bRelocated = Quests::QUESTS::CheckSpecialLevelCondition(sD2SUnitStairs.pGame, pUnit, eSourceLevelId, eDestLevelId) , !bRelocated))) {
       return;
     }
 
@@ -2133,10 +2133,10 @@ D2UnitStrc * __fastcall CreateUnit(eD2UnitType eUnitType, int32_t nClassId, int3
         case UNIT_MONSTER:
           /* Jump-table branch of CreateUnit for UNIT_MONSTER (dispatched via
                          UNIT_FillFunctions[eUnitType]). Sets initial anim mode from pMonsterData,
-                         calls STRUCT_FillDataMonster, then conditionally places the unit in the room
+                         calls FillDataMonster, then conditionally places the unit in the room
                          and assigns COLLIDE_CORPSE for dead monsters whose MonStats2 deadCol flag is
                          clear. */ pAllocUnit->eAnimMode.ePlayerMode = nInitialMode;
-        D2Game::Monster::STRUCT_FillDataMonster(pGame, pRoom, pAllocUnit, nUnitGUID);
+        D2Game::Monster::FillDataMonster(pGame, pRoom, pAllocUnit, nUnitGUID);
         break;
         case UNIT_OBJECT:
           /* Jump-table branch of CreateUnit for UNIT_OBJECT: allocates the 0x38-byte
@@ -2311,7 +2311,7 @@ void __fastcall FreeServerUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
           pUnit->pPath.pStaticPath = 0;
         }
 
-        D2Game::Monster::MONSTER_FreeAllResources(pGame, pUnit);
+        D2Game::Monster::FreeAllResources(pGame, pUnit);
         break;
         case UNIT_OBJECT:
           Objects::OBJECT_FreeObjectData(pGame, pUnit);
@@ -2413,7 +2413,7 @@ void __fastcall SUNIT_SpawnPresetUnit(::SGAMEDATA * pGame, D2RoomStrc * pRoom, D
         return;
       }
     } else if (pPresetUnit->eType == UNIT_OBJECT) {
-      Quests::QUESTS::QUEST_DispatchPresetObjectLoad(pGame, pUnit, pPresetUnit->pMapAI);
+      Quests::QUESTS::DispatchPresetObjectLoad(pGame, pUnit, pPresetUnit->pMapAI);
     }
 }
 

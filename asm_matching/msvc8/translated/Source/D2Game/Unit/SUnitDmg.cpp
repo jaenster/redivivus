@@ -1526,7 +1526,7 @@ void __fastcall DAMAGE_ApplyDamageToUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     pDamage->dwPhysDamage = nPhysDamage < D2Common::Stats::StatsEx::StatsGetCurrentStat(pVictim, UNITSTAT_hitpoints, 0) ? nPhysDamage : D2Common::Stats::StatsEx::StatsGetCurrentStat(pVictim, UNITSTAT_hitpoints, 0);
     DAMAGE_ApplyLifeAndManaLeech(pGame, pVictim, pUnit, pDamage);
     if (eAttackerType == UNIT_MONSTER && pDamage->wResultFlags & 1) {
-      Monsters::MONSTER_DispatchUModOnAttack(pGame, pUnit);
+      Monsters::DispatchUModOnAttack(pGame, pUnit);
     }
 
     DAMAGE_ApplyHealingToUnit(pDamage->dwAbsLife, pVictim);
@@ -1809,7 +1809,7 @@ void __fastcall SERVER_KillMonster(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Un
     }
 
     if (pAttacker) {
-      Monsters::SERVER_AwardKillExperience(pAttacker, pUnit, pGame);
+      Monsters::AwardKillExperience(pAttacker, pUnit, pGame);
       GAME::Arena::SERVER_ARENA_KillHandler(pGame, pAttacker, pUnit);
       if ((uint32_t)UnitGetClass(pUnit) < (uint32_t)D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize && UnitGetType(pAttacker) == UNIT_PLAYER) {
         D2Common::Txt::Cube::nullsub(pAttacker, UnitGetClass(pUnit));
@@ -1819,7 +1819,7 @@ void __fastcall SERVER_KillMonster(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Un
       return;
     }
 
-    D2Game::Monster::MonsterMode::MONMODE_InitModeChange(pUnit, Death, &pMonsterKill);
+    D2Game::Monster::MonsterMode::MonmodeInitModeChange(pUnit, Death, &pMonsterKill);
     if (pAttacker) {
       int32_t nAttackerYPos;
       nAttackerYPos = D2Common::Units::GetYPosFromDynamicPathUnit(pAttacker);
@@ -1830,9 +1830,9 @@ void __fastcall SERVER_KillMonster(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Un
 
     pMonsterKill.nAnimatedMode1 = nDirection;
     pMonsterKill.pTargetUnit = pAttacker;
-    D2Game::Monster::MonsterMode::MONSTERAI_ExecuteLifecycleTransition(pGame, &pMonsterKill, 1);
+    D2Game::Monster::MonsterMode::ExecuteLifecycleTransition(pGame, &pMonsterKill, 1);
     if (!FlagBit_D2UnitStrc_eUnitFlags_31(pUnit)) {
-      Quests::QUESTS::QUEST_OnMonsterKilled(pGame, pUnit, pAttacker);
+      Quests::QUESTS::OnMonsterKilled(pGame, pUnit, pAttacker);
     }
 
     int32_t nMonStatsId = UnitGetClass(pUnit);
@@ -1925,7 +1925,7 @@ static inline void DAMAGE_SetElementalHitClass(D2DamageStrc * pDamage) {
     }
 }
 
-// Server-side post-hit reaction dispatcher: given the resolved D2DamageStrc result flags, drives the victim's response. Early-outs if the victim is in town (unless attacker is an inTown monster) or has STATE_uninterruptable (only setting death_delay if the hit was lethal). For players, maps result flags to dodge/avoid/evade/block/gethit/knockback: sets the corresponding state, plays the avoid/evade skill sound, and starts the matching player mode (PLRMODES_StartModeID/MoveToLocation), honoring faster-block-rate timing. For monsters, kills the victim on a lethal flag (SERVER_KillMonster), or dispatches Knockback/GetHit/Block/death-special transitions through the monster AI lifecycle (SetCurrentSkill + MONSTERAI_ExecuteLifecycleTransition) and flags HP-percent resync. __fastcall(pGame,pUnit attacker,pVictim,pDamage); no return value, all effects are side-effects on pVictim.
+// Server-side post-hit reaction dispatcher: given the resolved D2DamageStrc result flags, drives the victim's response. Early-outs if the victim is in town (unless attacker is an inTown monster) or has STATE_uninterruptable (only setting death_delay if the hit was lethal). For players, maps result flags to dodge/avoid/evade/block/gethit/knockback: sets the corresponding state, plays the avoid/evade skill sound, and starts the matching player mode (PLRMODES_StartModeID/MoveToLocation), honoring faster-block-rate timing. For monsters, kills the victim on a lethal flag (SERVER_KillMonster), or dispatches Knockback/GetHit/Block/death-special transitions through the monster AI lifecycle (SetCurrentSkill + ExecuteLifecycleTransition) and flags HP-percent resync. __fastcall(pGame,pUnit attacker,pVictim,pDamage); no return value, all effects are side-effects on pVictim.
 void __fastcall SERVER_GetHitCalculation(::SGAMEDATA * pGameIn, D2UnitStrc * pUnit, D2UnitStrc * pVictim, D2DamageStrc * pDamage) {
     // pUnit is the attacker.
     if (D2Common::Units::UnitGetRoom(pVictim) && D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(D2Common::Units::UnitGetRoom(pVictim))) {
@@ -2071,7 +2071,7 @@ void __fastcall SERVER_GetHitCalculation(::SGAMEDATA * pGameIn, D2UnitStrc * pUn
           pDamage->wResultFlags = wFlags & 0xfff7 | 4;
         }
 
-        Monsters::MONSTER_SetSandLeaperHitResultFlag(pGameIn, pUnit, pVictim, pDamage);
+        Monsters::SetSandLeaperHitResultFlag(pGameIn, pUnit, pVictim, pDamage);
         wFlags = pDamage->wResultFlags;
         if (wFlags & 2) {
           SERVER_KillMonster(pGameIn, pVictim, pUnit, 1);
@@ -2080,9 +2080,9 @@ void __fastcall SERVER_GetHitCalculation(::SGAMEDATA * pGameIn, D2UnitStrc * pUn
 
         D2ModeChangeStrc sModeChange;
         if (wFlags & 8) {
-          D2Game::Monster::MonsterMode::MONMODE_InitModeChange(pVictim, eD2MonsterAnimMode_ns::Knockback, &sModeChange);
+          D2Game::Monster::MonsterMode::MonmodeInitModeChange(pVictim, eD2MonsterAnimMode_ns::Knockback, &sModeChange);
           sModeChange.pTargetUnit = pUnit;
-          D2Game::Monster::MonsterMode::MONSTERAI_ExecuteLifecycleTransition(pGameIn, &sModeChange, 1);
+          D2Game::Monster::MonsterMode::ExecuteLifecycleTransition(pGameIn, &sModeChange, 1);
           return;
         }
 
@@ -2100,23 +2100,23 @@ void __fastcall SERVER_GetHitCalculation(::SGAMEDATA * pGameIn, D2UnitStrc * pUn
             return;
           }
 
-          D2Game::Monster::MonsterMode::MONMODE_InitModeChange(pVictim, eD2MonsterAnimMode_ns::Block, &sModeChange);
-          D2Game::Monster::MonsterMode::MONSTERAI_ExecuteLifecycleTransition(pGameIn, &sModeChange, 1);
+          D2Game::Monster::MonsterMode::MonmodeInitModeChange(pVictim, eD2MonsterAnimMode_ns::Block, &sModeChange);
+          D2Game::Monster::MonsterMode::ExecuteLifecycleTransition(pGameIn, &sModeChange, 1);
           return;
         }
 
         if (wFlags & 4) {
           if (D2Common::Stats::StatsEx::GetStatsByState(pVictim, STATE_stunned) || !DAMAGE_ShouldSkipHitRecovery(pVictim, pDamage, pDamage->dwHitClass)) {
-            D2Game::Monster::MonsterMode::MONMODE_InitModeChange(pVictim, eD2MonsterAnimMode_ns::GetHit, &sModeChange);
-            D2Game::Monster::MonsterMode::MONSTERAI_ExecuteLifecycleTransition(pGameIn, &sModeChange, 1);
-            Monsters::MONSTER_DispatchUModDamaged(pGameIn, pVictim);
+            D2Game::Monster::MonsterMode::MonmodeInitModeChange(pVictim, eD2MonsterAnimMode_ns::GetHit, &sModeChange);
+            D2Game::Monster::MonsterMode::ExecuteLifecycleTransition(pGameIn, &sModeChange, 1);
+            Monsters::DispatchUModDamaged(pGameIn, pVictim);
             return;
           }
 
           D2Common::Unit::RoomLinkUnitToUpdateList(pVictim);
           pVictim->eUnitFlags |= UNITFLAG_UPGRLIFENHITCLASS;
           D2Game::Monster::SetAiState(pVictim, 0x13);
-          Monsters::MONSTER_DispatchUModDamaged(pGameIn, pVictim);
+          Monsters::DispatchUModDamaged(pGameIn, pVictim);
           return;
         }
 
@@ -2124,7 +2124,7 @@ void __fastcall SERVER_GetHitCalculation(::SGAMEDATA * pGameIn, D2UnitStrc * pUn
           D2Common::Unit::RoomLinkUnitToUpdateList(pVictim);
           pVictim->eUnitFlags |= UNITFLAG_UPGRLIFENHITCLASS;
           D2Game::Monster::SetAiState(pVictim, 0x13);
-          Monsters::MONSTER_DispatchUModDamaged(pGameIn, pVictim);
+          Monsters::DispatchUModDamaged(pGameIn, pVictim);
           return;
         }
 
@@ -2134,7 +2134,7 @@ void __fastcall SERVER_GetHitCalculation(::SGAMEDATA * pGameIn, D2UnitStrc * pUn
 
         // Only resend the life bar when it moved by more than four 128ths.
         uint8_t nLastHpPct = D2Common::Stats::StatsEx::StatsGetCurrentStat(pVictim, UNITSTAT_last_sent_hp_pct, 0);
-        int nDelta = nLastHpPct - Monsters::MONSTER_GetHpPercent128(pVictim);
+        int nDelta = nLastHpPct - Monsters::GetHpPercent128(pVictim);
         if (nDelta < 0) {
           nDelta = -nDelta;
         }
@@ -3180,7 +3180,7 @@ static void __stdcall SERVER_SEND_MercExperience(::SGAMEDATA * pGame, D2UnitStrc
     }
 
     if (nLevel > nMercLevel) {
-      D2Game::Monster::MonsterAI::MERC_ApplyLevelStats(pGame, pUnit, pUnit2, nLevel);
+      D2Game::Monster::MonsterAI::MercApplyLevelStats(pGame, pUnit, pUnit2, nLevel);
       D2Game::Monster::MonsterAI::SendMercPackets(pGame, pUnit, 0);
       SUnit::SetupUpdateEvent_AttachEventSound(pUnit2, 0x5b, pUnit);
       SUnitEvent::UNITEVENT_DispatchEventsByType(pGame, 0xc, pUnit2, nullptr, nullptr);
@@ -3315,7 +3315,7 @@ uint16_t __fastcall DAMAGE_CalculateHitCheck(::SGAMEDATA * pGame, D2UnitStrc * p
         }
       case UNIT_MONSTER:
         {
-          nMeleeRange = Monsters::MONSTER_IsMonsterUnit(pUnit2);
+          nMeleeRange = Monsters::IsMonsterUnit(pUnit2);
           if (!nMeleeRange) {
             return 0;
           }

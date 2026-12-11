@@ -1198,7 +1198,7 @@ BOOL __fastcall SERVER_CheckIfPickable(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
     return 1;
 }
 
-// Server-side item pick-up handler: moves a ground item (identified by nItemGUID) onto the player's cursor. Validates pGame/pUnit/inventory non-null, checks cursor is empty and player not trade-busy, calls SERVER_CheckIfPickable, then either calls PickingGold for gold stacks or removes the item from the room, sets ITEMCMD_CURSOR_PICKUP_ITEM, clears its page, refreshes inventory, and fires QUEST_OnItemPickedUp. Sets pbResult=1 if item was already being picked (anim mode). Returns immediately on failure; halts on null pGame/pUnit/inventory.
+// Server-side item pick-up handler: moves a ground item (identified by nItemGUID) onto the player's cursor. Validates pGame/pUnit/inventory non-null, checks cursor is empty and player not trade-busy, calls SERVER_CheckIfPickable, then either calls PickingGold for gold stacks or removes the item from the room, sets ITEMCMD_CURSOR_PICKUP_ITEM, clears its page, refreshes inventory, and fires OnItemPickedUp. Sets pbResult=1 if item was already being picked (anim mode). Returns immediately on failure; halts on null pGame/pUnit/inventory.
 // @sourcefile .\ITEMS\ItemMode.cpp
 // 1.14d mac: 001b73f1
 void __fastcall SERVER_PickToCursor(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nItemGUID, uint32_t * pbResult) {
@@ -1266,7 +1266,7 @@ void __fastcall SERVER_PickToCursor(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWO
         D2Common::Units::RefreshInventory(pUnit, 1);
         pItem->eUnitFlags &= ~UNITFLAG_ISRESURRECT;
         D2Common::INVENTORY::Inventory::UpsertToUpdateList(pInventory, pItem);
-        Quests::QUESTS::QUEST_OnItemPickedUp(pGame, pUnit, pItem);
+        Quests::QUESTS::OnItemPickedUp(pGame, pUnit, pItem);
       }
 
       UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pUnit, UNITEVENTCALLBACK_ENDANIM, pUnit);
@@ -2173,7 +2173,7 @@ BOOL __fastcall SpecialItemsBonuses(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWO
       SERVER_ITEM_SendStackableUsagePackets(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x10f8);
       if (D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_PrisonOfIce, QUESTSTATE_Step0x08) && !D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_PrisonOfIce, QUESTSTATE_Step0x07)) {
         D2Common::QuestRecord::SetQuestState(pQuestRecord, QUEST_PrisonOfIce, QUESTSTATE_Step0x07);
-        Quests::QUESTS::A5Q3::CalculateBonusResistances(pGame, pUnit);
+        Quests::QUESTS::A5Q3::CalcBonusResistances(pGame, pUnit);
         Quests::QUESTS::SendQuestState(pUnit, 0x21);
         ITEMMODE_ConsumeItem(pGame, pUnit, pItem);
         return 1;
@@ -3431,7 +3431,7 @@ static BOOL ITEMMODE_CheckInventorySpace(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     return 0;
 }
 
-// Places an item into a unit's inventory grid at the given page, applies it to the owner, sets its page, fires QUEST_OnItemPickedUp and refreshes inventory.
+// Places an item into a unit's inventory grid at the given page, applies it to the owner, sets its page, fires OnItemPickedUp and refreshes inventory.
 // 1.14d mac: 001b8bc6
 static BOOL __stdcall ITEMMODE_PlaceItemInInventoryPage(::SGAMEDATA * pGame, int32_t bRemoveFromRoom, int32_t nInvPage, D2UnitStrc * pUnit, D2UnitStrc * pUnit2, char * szSourceFile, int32_t nLine) {
     BOOL bPutResult;
@@ -3481,7 +3481,7 @@ static BOOL __stdcall ITEMMODE_PlaceItemInInventoryPage(::SGAMEDATA * pGame, int
             }
 
             D2Common::ITEMS::Items::SetItemDataPage(pUnit2, (eInventoryPage)nInvPage);
-            Quests::QUESTS::QUEST_OnItemPickedUp(pGame, pUnit, pUnit2);
+            Quests::QUESTS::OnItemPickedUp(pGame, pUnit, pUnit2);
             bIsActiveCharm = D2Common::ITEMS::Items::IsActiveCharm(pUnit2, pUnit);
             if (bIsActiveCharm) {
               ITEMS_RecalcEquippedItemStates(pGame, pUnit, 0);
@@ -5439,7 +5439,7 @@ int32_t __fastcall ITEMMODE_EquipCorpseItems(::SGAMEDATA * pGame, D2UnitStrc * p
                 ITEMMODE_ValidateWeaponSkills(pUnit);
               }
 
-              Quests::QUESTS::QUEST_OnItemPickedUp(pGame, pUnit, pCorpseItem);
+              Quests::QUESTS::OnItemPickedUp(pGame, pUnit, pCorpseItem);
               Items::Drop::RefreshDurability(pGame, pCorpseItem);
               Items::Drop::RefreshQuantity(pGame, pCorpseItem);
               bMoved = TRUE;
@@ -5680,7 +5680,7 @@ BOOL __fastcall SERVER_PickToInventory(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
           }
 
           if (ITEMMODE_EquipItemAtBestBodyLoc(pGame, pUnit, pItem, 0)) {
-            Quests::QUESTS::QUEST_OnItemPickedUp(pGame, pUnit, pItem);
+            Quests::QUESTS::OnItemPickedUp(pGame, pUnit, pItem);
             return 1;
           }
         } else if (D2Common::ITEMS::Items::GetTxtItemTypesBeltable(pItem) && D2Common::ITEMS::Items::InventoryCheckIfItemCanBeAutoBelted(pPlayerInv, pItem) && D2Common::INVENTORY::Inventory::PlacePotionInBelt(pPlayerInv, pItem)) {

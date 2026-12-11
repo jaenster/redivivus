@@ -52,14 +52,14 @@ void __fastcall FreeAi(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
 // @sourcefile .\Ai\AiGeneral.cpp
 void __fastcall ResetAiGeneralStrc(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
 struct D2MonsterAiCmdStrc * __fastcall GetAiCmd(struct D2UnitStrc * pUnit);
-void __fastcall AI_SetCurrentAiCommand(struct D2UnitStrc * pUnit, int32_t nStepDelta, struct D2MonsterAiCmdStrc * pAiCmd);
+void __fastcall SetCurrentAiCommand(struct D2UnitStrc * pUnit, int32_t nStepDelta, struct D2MonsterAiCmdStrc * pAiCmd);
 // Searches a monster's AI command ring for a node whose first arg (nCmdArg[0]) matches nParam. Starts from pCmdCurrent->pNext and wraps around. If bSetCurrent is non-zero, advances pCmdCurrent to the found node. Returns the matching D2MonsterAiCmdStrc* or NULL if not found or unit invalid.
 struct D2MonsterAiCmdStrc * __fastcall FindMonsterAiCmd(struct D2UnitStrc * pUnit, int nCmdArg0, int32_t bSetCurrent);
 void __fastcall CreateAiCmdAndFill(::SGAMEDATA * pGame, struct D2UnitStrc * pMonster, struct D2MonsterAiCmdStrc * pArgs);
-struct D2MonsterAiCmdStrc * __fastcall AI_CreateCmdIfNotExists(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int nId, int32_t nId2);
+struct D2MonsterAiCmdStrc * __fastcall CreateCmdIfNotExists(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int nId, int32_t nId2);
 struct D2MapAIStrc * * __stdcall GetMonsterMapAi(struct D2UnitStrc * pMonster);
 void __fastcall AssignMinionOwner(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nOwnerGUID, eD2UnitType eOwnerType, int32_t nParam, BOOL bTransferBoss);
-void __fastcall AIGENERAL_GetOwnerData(struct D2UnitStrc * pUnit, uint32_t * pnOwnerGUID, int * peOwnerType);
+void __fastcall GetOwnerData(struct D2UnitStrc * pUnit, uint32_t * pnOwnerGUID, int * peOwnerType);
 // Returns the owner unit for a monster. Walks pMonsterData->pAiGeneralOrClientFlags.pAiGeneral->pGame to call FindUnitFromTable with the owner's type and GUID.
 struct D2UnitStrc * __fastcall GetOwnerUnit(struct D2UnitStrc * pUnit);
 // @sourcefile .\Ai\AiGeneral.cpp
@@ -78,7 +78,7 @@ void __fastcall GetAndRemoveMinionList(struct D2UnitStrc * pUnit, int * pOwnerId
 void __fastcall ReplaceMinionList(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nUnitGUID, eD2UnitType eUnitType, int32_t nParam, BOOL bTransferBoss, struct D2MonsterDataMinionList * pMinionList);
 // Conditionally manages minion ownership based on AI flags 1 and 2. If flag 1 is set and flag 2 is NOT set, detaches all minions from the owner (resets their nOwnerGUIDEx to -1). If both flags are set, calls AddMinionToAi instead. No-ops when flag 1 is clear.
 void __fastcall RemoveMinionsFromAiIfFlag1Set2Not(struct D2UnitStrc * pUnit);
-int32_t __fastcall MONSTER_GetUnitData_AiGeneral_Offset0x3C(struct D2UnitStrc * pUnit);
+int32_t __fastcall MonsterGetUnitDataAiGeneralOffset0x3C(struct D2UnitStrc * pUnit);
 // Propagates an AI command (from pAiArguments) to every minion in pOwner's owner's pMinionList. For each resolved minion, allocates a D2MonsterAiCmdStrc via CreateAiCmdStrc, copies the 5 command args from pAiArguments, and sets the minion's pCmdCurrent to the new node. Effectively issues a coordinated AI command to all minions of the owner chain.
 void __fastcall CreateMinion(::SGAMEDATA * pGame, struct D2UnitStrc * pOwner, struct D2MonsterAiCmdStrc * pAiArguments);
 // @sourcefile .\Ai\AiGeneral.cpp

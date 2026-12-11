@@ -34,7 +34,7 @@ namespace D2Game::Quests::QUESTS::A1Q6 {
 
 // A1Q6 object init-fn 47. Registers this object's GUID into the A1Q6 quest-specific GUID list (dedup, max 8 entries), bumps the count, runs A1Q5 Countess death-effect, then fires game event 7 (delayed +10 frames) if the recorded flags warrant it. List/event bookkeeping; no GetQuestState/SetQuestState.
 // 1.14d mac: 0021f2ac
-void __fastcall Objects_InitFn47_CountessChest(D2ObjectInitFnArg * pInitArg) {
+void __fastcall InitFuncCountessChest(D2ObjectInitFnArg * pInitArg) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pInitArg->pGame, QUESTINT_ForgottenTower);
     if (!pQuestData) {
       return;
@@ -53,7 +53,7 @@ void __fastcall Objects_InitFn47_CountessChest(D2ObjectInitFnArg * pInitArg) {
       ++pQuestSpecific->nCountessChestCount;
     }
 
-    A1Q5::Q05_SpawnCountessDeathEffect(pQuestData, pQuestSpecific);
+    A1Q5::SpawnCountessDeathEffect(pQuestData, pQuestSpecific);
     if (pQuestSpecific->bRewardDistributed && !pQuestSpecific->bDeathEffectPlayed) {
       GAME::Event::SetEvent(pQuestData->pGame, pInitArg->pObject, 7, pQuestData->pGame->dwGameFrame + 10, 0, 0);
     }
@@ -61,7 +61,7 @@ void __fastcall Objects_InitFn47_CountessChest(D2ObjectInitFnArg * pInitArg) {
 
 // A1Q6 per-player notifier (IteratePlayerOrMonsterUnits callback). Reads the player's quest record: if quest is Completed-or-FinishedInPreviousGame AND not JustCompleted AND not CannotComplete, sends quest-update packet (quest idx 6) to that player; otherwise no-op. Pure read of quest-state flags to gate the client update.
 // 1.14d mac: 0022058c
-BOOL __fastcall Q06_NotifyQuestStateToPlayer(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall NotifyQuestStateToPlayer(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_SistersToTheSlaughter, QUESTSTATE_Completed);
@@ -75,13 +75,13 @@ BOOL __fastcall Q06_NotifyQuestStateToPlayer(::SGAMEDATA * pGame, D2UnitStrc * p
       }
     }
 
-    QUEST_SendQuestUpdateToPlayer(pGame, pUnit, 6);
+    SendQuestUpdateToPlayer(pGame, pUnit, 6);
     return 0;
 }
 
-// A1Q6 state-callback 02 ("quest accepted"). When target is Cain (classId 0x109) and bQuestAccepted set: advances quest stateFlag to 1 via QUEST_SetStateAndBroadcast (broadcasts Q06_NotifyQuestStateToPlayer to all), clears bQuestAccepted, and unhooks itself (handler slot 2 = null) so it fires once.
+// A1Q6 state-callback 02 ("quest accepted"). When target is Cain (classId 0x109) and bQuestAccepted set: advances quest stateFlag to 1 via SetStateAndBroadcast (broadcasts NotifyQuestStateToPlayer to all), clears bQuestAccepted, and unhooks itself (handler slot 2 = null) so it fires once.
 // 1.14d mac: 0022011f
-void __fastcall Q06_Callback02_NpcDeactivate(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall NpcDeactivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     if (!(pQuestArgs->pTarget && (short int)UnitGetClass(pQuestArgs->pTarget) == 0x109)) {
       return;
     }
@@ -92,13 +92,13 @@ void __fastcall Q06_Callback02_NpcDeactivate(D2QuestDataStrc * pQuestData, D2Que
     }
 
     pQuestData->nQuestPacketFlags = '\0';
-    QUEST_SetStateAndBroadcast(pQuestData, 1, nullptr, (::fpExecuteOnUnitFunction)Q06_NotifyQuestStateToPlayer, 1);
+    SetStateAndBroadcast(pQuestData, 1, nullptr, (::fpExecuteOnUnitFunction)NotifyQuestStateToPlayer, 1);
     pA1Q6Data->bQuestAccepted = '\0';
     pQuestData->sStateFunctions.fpQuestStateHandler[2] = (QUESTCALLBACKFN)0x0;
 }
 
 // A1Q6 per-player record-sync (IteratePlayerOrMonsterUnits callback). Mirrors the server quest stateFlag into each player's persisted quest record. If not already Completed/RewardAwaits: stateFlag 2 -> Step0x02; stateFlag 3 -> Step0x03 (if prev set) else Step0x04. Keeps client save bits in step with server progress.
-BOOL __fastcall Q06_SyncQuestStepToPlayer(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall SyncQuestStepToPlayer(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pDVar1 = D2Common::Units::GetPlayerData(pUnit);
     D2BitBufferStrc* pBitBuffer = pDVar1->pQuestRecord[pGame->nDifficulty];
     BOOL BVar2 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_SistersToTheSlaughter, QUESTSTATE_Completed);
@@ -136,7 +136,7 @@ BOOL __fastcall Q06_SyncQuestStepToPlayer(::SGAMEDATA * pGame, D2UnitStrc * pUni
 // A1Q6 NPC-gossip dispatch callback (state slot 0xb). Routes by NPC classId/message: Cain(0x109)+msg0xa6 = accept quest (stateFlag 2, bQuestAccepted, sync all players, gossip); Cain+0xb8 / Akara(0x94)+0xb3 / Kashya(0x96)+0xb5 = remove player from that NPC's GUID list; Warriv(0x9b)+0xb7 = collect Act2-travel reward: if RewardAwaits&JustCompleted set stateFlag 0xd (JustCompleted) + flag 5 + SetQuestRecordState JustCompleted, then clear RewardAwaits / set Completed in player record and register player as participant.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a1q6.cpp
 // 1.14d mac: 0021feab
-void __fastcall Q06_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     D2BitBufferStrc* pBitBuffer;
     D2UnitDataPlayerStrc* pPlayerData;
     BOOL bQuestState;
@@ -155,19 +155,19 @@ void __fastcall Q06_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
     D2QuestDataA1Q6Strc* pQuestGUID = pQuestData->pQuestSpecificData.pA1Q6;
     if (nNPCClassId == 0x109) {
       if (nMessageIndex == 0xa6) {
-        QUEST_SetStateFlag(pQuestData, 2, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q6.cpp", 0xc0);
+        SetStateFlag(pQuestData, 2, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q6.cpp", 0xc0);
         pQuestGUID->bQuestAccepted = '\x01';
-        UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)Q06_SyncQuestStepToPlayer);
-        QUEST_SendNpcGossipPacket(pQuestArgs->pGame, pQuestArgs->pPlayer, pQuestArgs->pTarget);
+        UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)SyncQuestStepToPlayer);
+        SendNpcGossipPacket(pQuestArgs->pGame, pQuestArgs->pPlayer, pQuestArgs->pTarget);
         return;
       }
       if (nMessageIndex == 0xb8) {
-        QUESTGUID_RemovePlayerFromList(&pQuestGUID->sQuestGUIDCain, nPlayerGUIDLocal);
+        RemovePlayerFromList(&pQuestGUID->sQuestGUIDCain, nPlayerGUIDLocal);
         return;
       }
     } else if (nNPCClassId == 0x9b) {
       if (nMessageIndex == 0xb7) {
-        QUEST_SendNpcGossipPacket(pQuestArgs->pGame, pUnit, pQuestArgs->pTarget);
+        SendNpcGossipPacket(pQuestArgs->pGame, pUnit, pQuestArgs->pTarget);
         struct D2UnitStrc* t2_c0 = pQuestArgs->pPlayer;
         pGame = pQuestArgs->pGame;
         pPlayerData = D2Common::Units::GetPlayerData(t2_c0);
@@ -177,10 +177,10 @@ void __fastcall Q06_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
           bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_SistersToTheSlaughter, QUESTSTATE_JustCompleted);
           if (bQuestState) {
             pQuestData->nQuestPacketFlags = '\0';
-            QUEST_SetStateAndBroadcast(pQuestData, 0xd, nullptr, (::fpExecuteOnUnitFunction)Q06_NotifyQuestStateToPlayer, 0);
-            QUEST_SetStateFlag(pQuestData, 5, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q6.cpp", 0xd6);
+            SetStateAndBroadcast(pQuestData, 0xd, nullptr, (::fpExecuteOnUnitFunction)NotifyQuestStateToPlayer, 0);
+            SetStateFlag(pQuestData, 5, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q6.cpp", 0xd6);
             /* SetQuestRecordState(JustCompleted): stamp JustCompleted into the server-side
-                         quest record (all players) — Warriv reward turn-in (Act2 travel granted) */ QUEST_SetQuestRecordState(pQuestData->pGame, QUEST_SistersToTheSlaughter, QUESTSTATE_JustCompleted);
+                         quest record (all players) — Warriv reward turn-in (Act2 travel granted) */ SetQuestRecordState(pQuestData->pGame, QUEST_SistersToTheSlaughter, QUESTSTATE_JustCompleted);
           }
 
           /* UnsetQuestState(RewardAwaits): clear the "reward awaits" bit now that the
@@ -192,26 +192,26 @@ void __fastcall Q06_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
             nPlayerGUID = UnitGetId(pQuestArgs->pPlayer);
           }
 
-          QUESTGUID_AddPlayerToList(&pQuestData->sQuestGUID, nPlayerGUID);
-          QUEST_SendQuestInfoToUnit(pQuestData->pGame, pQuestArgs->pPlayer);
+          AddPlayerToList(&pQuestData->sQuestGUID, nPlayerGUID);
+          SendQuestInfoToUnit(pQuestData->pGame, pQuestArgs->pPlayer);
           return;
         }
       }
     } else if (nNPCClassId == 0x94) {
       if (nMessageIndex == 0xb3) {
-        QUESTGUID_RemovePlayerFromList(&pQuestGUID->sQuestGUIDAkara, nPlayerGUIDLocal);
+        RemovePlayerFromList(&pQuestGUID->sQuestGUIDAkara, nPlayerGUIDLocal);
         return;
       }
     } else if (nNPCClassId == 0x96 && nMessageIndex == 0xb5) {
-      QUESTGUID_RemovePlayerFromList(&pQuestGUID->sQuestGUIDKashya, nPlayerGUIDLocal);
+      RemovePlayerFromList(&pQuestGUID->sQuestGUIDKashya, nPlayerGUIDLocal);
     }
 }
 
 // A1Q6 gossip-text builder (state slot 0). Reads player quest record (Completed/JustCompleted/RewardAwaits) and target NPC (Cain 0x109 / Akara 0x94 / Kashya 0x96), then picks which gossip line to queue via AddGossipMessageOnMonster: msg 3 if player already in that NPC's done-list, msg 4 if quest finished/participated, else maps server stateFlag through gdwQuestCallbackAddressQ41[] to a line index. Read-only on quest state; chooses dialogue.
 // 1.14d mac: 0021fc5e
-void __fastcall Q06_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     // Static local variables (originally global data)
-    static int32_t gdwQuestCallbackAddressQ41[7] = { -0x1, 0x0, 0x1, 0x2, 0x3, 0x4, 0x0 }; D2_STATIC_GUARD(gdwQuestCallbackAddressQ41, "D2Game::Quests::QUESTS::A1Q6::Q06_Callback00_NpcActivate::gdwQuestCallbackAddressQ41");
+    static int32_t gdwQuestCallbackAddressQ41[7] = { -0x1, 0x0, 0x1, 0x2, 0x3, 0x4, 0x0 }; D2_STATIC_GUARD(gdwQuestCallbackAddressQ41, "D2Game::Quests::QUESTS::A1Q6::NpcActivateCallback::gdwQuestCallbackAddressQ41");
 
     BOOL bFound;
     int nPlayerGUIDLocal;
@@ -239,7 +239,7 @@ void __fastcall Q06_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
     switch (nNPCClassId) {
       case 0x94:
         {
-          bFound = QUESTGUID_SearchForValueInIntArray32(&pQuestSpecific->sQuestGUIDAkara, nPlayerGUIDLocal);
+          bFound = SearchForValueInIntArray32(&pQuestSpecific->sQuestGUIDAkara, nPlayerGUIDLocal);
           if (bFound) {
             AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, 0x94, 3);
             return;
@@ -249,7 +249,7 @@ void __fastcall Q06_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
         }
       case 0x96:
         {
-          bFound = QUESTGUID_SearchForValueInIntArray32(&pQuestSpecific->sQuestGUIDKashya, nPlayerGUIDLocal);
+          bFound = SearchForValueInIntArray32(&pQuestSpecific->sQuestGUIDKashya, nPlayerGUIDLocal);
           if (bFound) {
             AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, 0x96, 3);
             return;
@@ -259,7 +259,7 @@ void __fastcall Q06_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
         }
       case 0x109:
         {
-          bFound = QUESTGUID_SearchForValueInIntArray32(&pQuestSpecific->sQuestGUIDCain, nPlayerGUIDLocal);
+          bFound = SearchForValueInIntArray32(&pQuestSpecific->sQuestGUIDCain, nPlayerGUIDLocal);
           if (bFound) {
             AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, 0x109, 3);
             return;
@@ -280,7 +280,7 @@ void __fastcall Q06_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
     }
 
     int32_t nPlayerGUID = !pQuestArgs->pPlayer ? -1 : UnitGetId(pQuestArgs->pPlayer);
-    bRewardAwaits = QUEST_HasPlayerParticipated(pQuestData, nPlayerGUID);
+    bRewardAwaits = HasPlayerParticipated(pQuestData, nPlayerGUID);
     if (bRewardAwaits == 1) {
       AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNPCClassId, 4);
       return;
@@ -302,46 +302,46 @@ void __fastcall Q06_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
     return;
 }
 
-// A1Q6 "entered level" / area-trigger callback (state slot 3). On entering the relevant area (index field): if first time, bumps stateFlag to 3, and broadcasts state 2 (started, idx 0x25) or state 1 via QUEST_SetStateAndBroadcast(Q06_NotifyQuestStateToPlayer), then syncs all players. Also handles re-entry (textControl==1): removes player from list and, if stateFlag==2 and player record not Completed/RewardAwaits, advances to flag 3 and re-syncs. Drives quest start from walking into the Catacombs.
+// A1Q6 "entered level" / area-trigger callback (state slot 3). On entering the relevant area (index field): if first time, bumps stateFlag to 3, and broadcasts state 2 (started, idx 0x25) or state 1 via SetStateAndBroadcast(NotifyQuestStateToPlayer), then syncs all players. Also handles re-entry (textControl==1): removes player from list and, if stateFlag==2 and player record not Completed/RewardAwaits, advances to flag 3 and re-syncs. Drives quest start from walking into the Catacombs.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a1q6.cpp
 // 1.14d mac: 0021f73e
-void __fastcall Q06_Callback03_ChangedLevel(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     int nNewLevel = pQuestArgs->sQuestArgs.sLevelChange.nNewLevel;
     int nOldLevel = pQuestArgs->sQuestArgs.sLevelChange.nOldLevel;
     if (nNewLevel - 0x22U <= 3 && pQuestData->bIsNotIntroduction != '\0') {
       bool bAdvanced = false;
       if (pQuestData->nStateFlag < 3) {
-        QUEST_SetStateFlag(pQuestData, 3, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q6.cpp", 0x166);
+        SetStateFlag(pQuestData, 3, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q6.cpp", 0x166);
         bAdvanced = true;
       }
       if (nNewLevel == 0x25) {
         if (pQuestData->nStateFlagPrev < 2) {
           pQuestData->nQuestPacketFlags = '\0';
-          QUEST_SetStateAndBroadcast(pQuestData, 2, nullptr, (::fpExecuteOnUnitFunction)Q06_NotifyQuestStateToPlayer, 1);
-          UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)Q06_SyncQuestStepToPlayer);
+          SetStateAndBroadcast(pQuestData, 2, nullptr, (::fpExecuteOnUnitFunction)NotifyQuestStateToPlayer, 1);
+          UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)SyncQuestStepToPlayer);
         } else if (bAdvanced) {
-          UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)Q06_SyncQuestStepToPlayer);
+          UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)SyncQuestStepToPlayer);
         }
       } else if (!pQuestData->nStateFlagPrev) {
         pQuestData->nQuestPacketFlags = '\0';
-        QUEST_SetStateAndBroadcast(pQuestData, 1, nullptr, (::fpExecuteOnUnitFunction)Q06_NotifyQuestStateToPlayer, 0);
-        UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)Q06_SyncQuestStepToPlayer);
+        SetStateAndBroadcast(pQuestData, 1, nullptr, (::fpExecuteOnUnitFunction)NotifyQuestStateToPlayer, 0);
+        UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)SyncQuestStepToPlayer);
       } else if (bAdvanced) {
-        UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)Q06_SyncQuestStepToPlayer);
+        UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)SyncQuestStepToPlayer);
       }
 
-      QUEST_DebugPrint(pQuestArgs->pGame, "started quest by jumping to level", "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q6.cpp", 0x180);
+      DebugPrint(pQuestArgs->pGame, "started quest by jumping to level", "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q6.cpp", 0x180);
       return;
     }
     if (pQuestData->nStateFlag == 4 && nNewLevel == 0x28) {
-      QUEST_SetStateFlag(pQuestData, 5, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q6.cpp", 0x187);
+      SetStateFlag(pQuestData, 5, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q6.cpp", 0x187);
       return;
     }
     if (nOldLevel != 1) {
       return;
     }
 
-    QUESTGUID_RemovePlayerFromQuest(pQuestData, pQuestArgs);
+    RemovePlayerFromQuest(pQuestData, pQuestArgs);
     if (pQuestData->nStateFlag != 2) {
       return;
     }
@@ -354,13 +354,13 @@ void __fastcall Q06_Callback03_ChangedLevel(D2QuestDataStrc * pQuestData, D2Ques
       return;
     }
 
-    QUEST_SetStateFlag(pQuestData, 3, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q6.cpp", 0x195);
-    UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)Q06_SyncQuestStepToPlayer);
+    SetStateFlag(pQuestData, 3, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q6.cpp", 0x195);
+    UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)SyncQuestStepToPlayer);
 }
 
 // A1Q6 completion-sound callback (IteratePlayerOrMonsterUnits). If player record has both RewardAwaits and JustCompleted set, plays the quest-complete sound/event (event sound 0x21) on that player. Read-only on quest state.
 // 1.14d mac: 002209a6
-BOOL __fastcall Q06_PlayCompletionSound(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall PlayCompletionSound(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_SistersToTheSlaughter, QUESTSTATE_RewardAwaits);
@@ -375,7 +375,7 @@ BOOL __fastcall Q06_PlayCompletionSound(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
 }
 
 // 1.14d mac: 00220a19
-void __fastcall Q06_Callback10_PlayerLeavesGame(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArg) {
+void __fastcall PlayerLeavesGameCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArg) {
     int nPlayerGUID;
     SetRewardAndFinishFlags(pQuestData, pQuestArg);
     D2QuestDataA1Q6Strc* pQuestGUID = pQuestData->pQuestSpecificData.pA1Q6;
@@ -385,15 +385,15 @@ void __fastcall Q06_Callback10_PlayerLeavesGame(D2QuestDataStrc * pQuestData, D2
       nPlayerGUID = UnitGetId(pQuestArg->pPlayer);
     }
 
-    QUESTGUID_RemovePlayerFromList(&pQuestGUID->sQuestGUIDCain, nPlayerGUID);
-    QUESTGUID_RemovePlayerFromList(&pQuestGUID->sQuestGUIDAkara, nPlayerGUID);
-    QUESTGUID_RemovePlayerFromList(&pQuestGUID->sQuestGUIDKashya, nPlayerGUID);
+    RemovePlayerFromList(&pQuestGUID->sQuestGUIDCain, nPlayerGUID);
+    RemovePlayerFromList(&pQuestGUID->sQuestGUIDAkara, nPlayerGUID);
+    RemovePlayerFromList(&pQuestGUID->sQuestGUIDKashya, nPlayerGUID);
 }
 
 // A1Q6 helper: mark Sisters-to-the-Slaughter complete + grant reward for one player. Sets JustCompleted and RewardAwaits in the player's quest record, then SetClientStatus(1, difficulty) to flag the act-progress/Act2-unlock client state. Called from Andariel-death and L4-entry paths.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a1q6.cpp
 // 1.14d mac: 0021f45e
-static void __stdcall Q06_SetQuestCompletedAndReward(D2BitBufferStrc * pBitBuffer, ::SGAMEDATA * pQuestControl, D2UnitStrc * pUnit) {
+static void __stdcall SetQuestCompletedAndReward(D2BitBufferStrc * pBitBuffer, ::SGAMEDATA * pQuestControl, D2UnitStrc * pUnit) {
     /* SetQuestState(JustCompleted): mark quest just-completed for self player
                          (drives completion sound + UI) */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_SistersToTheSlaughter, QUESTSTATE_JustCompleted);
     /* SetQuestState(RewardAwaits): flag reward pending so Warriv offers Act2
@@ -401,9 +401,9 @@ static void __stdcall Q06_SetQuestCompletedAndReward(D2BitBufferStrc * pBitBuffe
     GAME::Clients::SetClientStatus(UNIT::SUnit::SUNIT_GetClient(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q6.cpp", 0x1c3), 1, (uint32_t)pQuestControl->nDifficulty);
 }
 
-// A1Q6 per-player callback: if player record not Completed/FinishedInPreviousGame and player is in Catacombs Level 4, register them on all three NPC GUID lists (Cain/Akara/Kashya) and call Q06_SetQuestCompletedAndReward. Credits players present in the boss room when Andariel dies.
+// A1Q6 per-player callback: if player record not Completed/FinishedInPreviousGame and player is in Catacombs Level 4, register them on all three NPC GUID lists (Cain/Akara/Kashya) and call SetQuestCompletedAndReward. Credits players present in the boss room when Andariel dies.
 // 1.14d mac: 002206f3
-BOOL __fastcall Q06_OnPlayerEnterCatacombsL4(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall OnPlayerEnterCatacombsL4(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     eD2LevelId eLevelId;
     D2QuestDataStrc* pA1Q6QuestData;
     int32_t nUnitGUID;
@@ -425,10 +425,10 @@ BOOL __fastcall Q06_OnPlayerEnterCatacombsL4(::SGAMEDATA * pGame, D2UnitStrc * p
             nUnitGUID = UnitGetId(pUnit);
           }
 
-          QUESTGUID_AddPlayerToList(&pQuestGUID->sQuestGUIDCain, nUnitGUID);
-          QUESTGUID_AddPlayerToList(&pQuestGUID->sQuestGUIDAkara, nUnitGUID);
-          QUESTGUID_AddPlayerToList(&pQuestGUID->sQuestGUIDKashya, nUnitGUID);
-          Q06_SetQuestCompletedAndReward(pBitBuffer, pGame, pUnit);
+          AddPlayerToList(&pQuestGUID->sQuestGUIDCain, nUnitGUID);
+          AddPlayerToList(&pQuestGUID->sQuestGUIDAkara, nUnitGUID);
+          AddPlayerToList(&pQuestGUID->sQuestGUIDKashya, nUnitGUID);
+          SetQuestCompletedAndReward(pBitBuffer, pGame, pUnit);
         }
       }
     }
@@ -436,9 +436,9 @@ BOOL __fastcall Q06_OnPlayerEnterCatacombsL4(::SGAMEDATA * pGame, D2UnitStrc * p
     return 0;
 }
 
-// A1Q6 per-party-member callback: if record not Completed/RewardAwaits and member is anywhere in Act I, register them on all three NPC GUID lists and Q06_SetQuestCompletedAndReward. Spreads quest credit/reward to party members in Act I (invoked via Q06_PropagateRewardToParty).
+// A1Q6 per-party-member callback: if record not Completed/RewardAwaits and member is anywhere in Act I, register them on all three NPC GUID lists and SetQuestCompletedAndReward. Spreads quest credit/reward to party members in Act I (invoked via PropagateRewardToParty).
 // 1.14d mac: 0021f36f
-void __fastcall Q06_RegisterActIPlayerForCompletion(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+void __fastcall RegisterActIPlayerForCompletion(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     int nPlayerGUID;
     D2BitBufferStrc* pBitBuffer = GetQuestBitBuffer(pGame, pUnit);
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_SistersToTheSlaughter, QUESTSTATE_Completed);
@@ -474,15 +474,15 @@ void __fastcall Q06_RegisterActIPlayerForCompletion(::SGAMEDATA * pGame, D2UnitS
       nPlayerGUID = UnitGetId(pUnit);
     }
 
-    QUESTGUID_AddPlayerToList(&pQuestGUID->sQuestGUIDCain, nPlayerGUID);
-    QUESTGUID_AddPlayerToList(&pQuestGUID->sQuestGUIDAkara, nPlayerGUID);
-    QUESTGUID_AddPlayerToList(&pQuestGUID->sQuestGUIDKashya, nPlayerGUID);
-    Q06_SetQuestCompletedAndReward(pBitBuffer, pGame, pUnit);
+    AddPlayerToList(&pQuestGUID->sQuestGUIDCain, nPlayerGUID);
+    AddPlayerToList(&pQuestGUID->sQuestGUIDAkara, nPlayerGUID);
+    AddPlayerToList(&pQuestGUID->sQuestGUIDKashya, nPlayerGUID);
+    SetQuestCompletedAndReward(pBitBuffer, pGame, pUnit);
 }
 
 // A1Q6 per-player callback: for players who did NOT get credit (record not Completed/RewardAwaits) when Andariel died, set CannotCompleteQuestInGame in their record and send quest-state packet (idx 6). Locks the quest as un-completable in this game for absent players.
 // 1.14d mac: 0022085c
-BOOL __fastcall Q06_SetCannotCompleteInGame(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall SetCannotCompleteInGame(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_SistersToTheSlaughter, QUESTSTATE_Completed);
@@ -490,23 +490,23 @@ BOOL __fastcall Q06_SetCannotCompleteInGame(::SGAMEDATA * pGame, D2UnitStrc * pU
       bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_SistersToTheSlaughter, QUESTSTATE_RewardAwaits);
       if (bQuestState != 1) {
         D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_SistersToTheSlaughter, QUESTSTATE_CannotCompleteQuestInGame);
-        QUEST_SendQuestStatePacket(pUnit, 6, 0);
+        SendQuestStatePacket(pUnit, 6, 0);
       }
     }
 
     return 0;
 }
 
-// A1Q6 per-player callback: if this player's record has JustCompleted set and they are in a party, runs Q06_RegisterActIPlayerForCompletion over every party member to propagate quest credit/reward across the party. Read-only on quest state (gate); writes happen in the per-member callback.
+// A1Q6 per-player callback: if this player's record has JustCompleted set and they are in a party, runs RegisterActIPlayerForCompletion over every party member to propagate quest credit/reward across the party. Read-only on quest state (gate); writes happen in the per-member callback.
 // 1.14d mac: 002207df
-BOOL __fastcall Q06_PropagateRewardToParty(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall PropagateRewardToParty(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2BitBufferStrc* pQuestRecord = GetQuestBitBuffer(pGame, pUnit);
     BOOL bJustCompleted = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_SistersToTheSlaughter, QUESTSTATE_JustCompleted);
     if (bJustCompleted) {
       uint16_t nPartyId;
       nPartyId = UNIT::SUnit::GetPartyId(pUnit);
       if (nPartyId != 0xffff) {
-        UNIT::Party::ExecuteFunctionForEveryPartyMember(pGame, nPartyId, (::fpExecuteOnUnitFunction)Q06_RegisterActIPlayerForCompletion, nullptr);
+        UNIT::Party::ExecuteFunctionForEveryPartyMember(pGame, nPartyId, (::fpExecuteOnUnitFunction)RegisterActIPlayerForCompletion, nullptr);
       }
     }
 
@@ -515,7 +515,7 @@ BOOL __fastcall Q06_PropagateRewardToParty(::SGAMEDATA * pGame, D2UnitStrc * pUn
 
 // A1Q6 per-player callback: if player is in Catacombs Level 4, spawns a return Town Portal (SERVER_SpawnPortal -> Rogue Encampment) at their coords. Fired from the death timer at tick 10. No quest-state access.
 // 1.14d mac: 00220a7c
-BOOL __fastcall Q06_SpawnReturnPortal(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall SpawnReturnPortal(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return 0;
@@ -532,21 +532,21 @@ BOOL __fastcall Q06_SpawnReturnPortal(::SGAMEDATA * pGame, D2UnitStrc * pUnit, v
     return 0;
 }
 
-// A1Q6 post-Andariel-death quest timer. Increments nDeathEventCounter each tick: at 10, spawns return portals for all players in L4 (Q06_SpawnReturnPortal); at 12, if stateFlag not already 3/0xd, broadcasts state 3 (final) via QUEST_SetStateAndBroadcast(Q06_NotifyQuestStateToPlayer) and ends the timer. Drives the celebratory portal + completion broadcast.
+// A1Q6 post-Andariel-death quest timer. Increments nDeathEventCounter each tick: at 10, spawns return portals for all players in L4 (SpawnReturnPortal); at 12, if stateFlag not already 3/0xd, broadcasts state 3 (final) via SetStateAndBroadcast(NotifyQuestStateToPlayer) and ends the timer. Drives the celebratory portal + completion broadcast.
 // 1.14d mac: 002208ed
-uint8_t __fastcall Q06_TimerSpawnPortalAndNotify(::SGAMEDATA * pGame, D2QuestDataStrc * pQuestData) {
+uint8_t __fastcall TimerSpawnPortalAndNotify(::SGAMEDATA * pGame, D2QuestDataStrc * pQuestData) {
     D2QuestDataA1Q6Strc* pDVar1 = pQuestData->pQuestSpecificData.pA1Q6;
     pDVar1->nDeathEventCounter++;
     if (pDVar1->nDeathEventCounter == 10) {
       ::fpExecuteOnUnitFunction pfnCallback;
-      pfnCallback = Q06_SpawnReturnPortal;
+      pfnCallback = SpawnReturnPortal;
       UNIT::SUnit::IteratePlayerOrMonsterUnits(pGame, 0, UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, pDVar1->nAndarielGUID), pfnCallback);
       return '\0';
     }
     if (pDVar1->nDeathEventCounter == 0xc) {
       if (pQuestData->nStateFlagPrev != 3 && pQuestData->nStateFlagPrev != 0xd) {
         pQuestData->nQuestPacketFlags = '\0';
-        QUEST_SetStateAndBroadcast(pQuestData, 3, nullptr, (::fpExecuteOnUnitFunction)Q06_NotifyQuestStateToPlayer, 1);
+        SetStateAndBroadcast(pQuestData, 3, nullptr, (::fpExecuteOnUnitFunction)NotifyQuestStateToPlayer, 1);
       }
 
       return '\x01';
@@ -555,12 +555,12 @@ uint8_t __fastcall Q06_TimerSpawnPortalAndNotify(::SGAMEDATA * pGame, D2QuestDat
     return '\0';
 }
 
-// A1Q6 deferred quest-update (scheduled by Q06_SequenceFilter timer): if stateFlag is still 0, bump to 1 (quest now introduced/visible in log). One-shot init nudge.
+// A1Q6 deferred quest-update (scheduled by SequenceFilter timer): if stateFlag is still 0, bump to 1 (quest now introduced/visible in log). One-shot init nudge.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a1q6.cpp
 // 1.14d mac: 0022054b
-uint8_t __fastcall Q06_QuestUpdate(::SGAMEDATA * pGame, D2QuestDataStrc * pQuestData) {
+uint8_t __fastcall QuestUpdate(::SGAMEDATA * pGame, D2QuestDataStrc * pQuestData) {
     if (!pQuestData->nStateFlag) {
-      QUEST_SetStateFlag(pQuestData, 1, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q6.cpp", 0x25d);
+      SetStateFlag(pQuestData, 1, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q6.cpp", 0x25d);
     }
 
     return '\x01';
@@ -569,10 +569,10 @@ uint8_t __fastcall Q06_QuestUpdate(::SGAMEDATA * pGame, D2QuestDataStrc * pQuest
 // Already documented.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a1q6.cpp
 // 1.14d mac: 0021f969
-void __fastcall Q06_Callback08_MonsterKilled(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     // Static local variables (originally global data)
-    static uint32_t gaNpcGossipData_Q37[7] = { 0x20766367, 0x20726367, 0x20626367, 0x20796367, 0x20676367, 0x20776367, 0x20636b73 }; D2_STATIC_GUARD(gaNpcGossipData_Q37, "D2Game::Quests::QUESTS::A1Q6::Q06_Callback08_MonsterKilled::gaNpcGossipData_Q37");
-    static uint32_t gaNpcGossipData_Q06[7] = { 0x20767367, 0x20727367, 0x20627367, 0x20797367, 0x20677367, 0x20777367, 0x20756b73 }; D2_STATIC_GUARD(gaNpcGossipData_Q06, "D2Game::Quests::QUESTS::A1Q6::Q06_Callback08_MonsterKilled::gaNpcGossipData_Q06");
+    static uint32_t gaNpcGossipData_Q37[7] = { 0x20766367, 0x20726367, 0x20626367, 0x20796367, 0x20676367, 0x20776367, 0x20636b73 }; D2_STATIC_GUARD(gaNpcGossipData_Q37, "D2Game::Quests::QUESTS::A1Q6::MonsterKilledCallback::gaNpcGossipData_Q37");
+    static uint32_t gaNpcGossipData_Q06[7] = { 0x20767367, 0x20727367, 0x20627367, 0x20797367, 0x20677367, 0x20777367, 0x20756b73 }; D2_STATIC_GUARD(gaNpcGossipData_Q06, "D2Game::Quests::QUESTS::A1Q6::MonsterKilledCallback::gaNpcGossipData_Q06");
 
     D2SeedStrc* pQuestSeed;
     int32_t nAndarielGUID;
@@ -595,7 +595,7 @@ void __fastcall Q06_Callback08_MonsterKilled(D2QuestDataStrc * pQuestData, D2Que
           bQuestState = D2Common::QuestRecord::GetQuestState(GetQuestBitBuffer(pGame2, pQuestArgs->pPlayer), QUEST_SistersToTheSlaughter, QUESTSTATE_RewardAwaits);
           if (!bQuestState) {
             pGame2 = pQuestData->pGame;
-            Q06_SetQuestCompletedAndReward(GetQuestBitBuffer(pGame2, pQuestArgs->pPlayer), pQuestData->pGame, pQuestArgs->pPlayer);
+            SetQuestCompletedAndReward(GetQuestBitBuffer(pGame2, pQuestArgs->pPlayer), pQuestData->pGame, pQuestArgs->pPlayer);
             iQ37DropCount = 2;
             do {
               pQuestSeed = GetQuestControlSeed(pQuestData->pGame);
@@ -615,9 +615,9 @@ void __fastcall Q06_Callback08_MonsterKilled(D2QuestDataStrc * pQuestData, D2Que
         }
       }
 
-      UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestArgs->pGame, 0, pQuestArgs->pTarget, (::fpExecuteOnUnitFunction)Q06_OnPlayerEnterCatacombsL4);
-      UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestArgs->pGame, 0, pQuestArgs->pTarget, (::fpExecuteOnUnitFunction)Q06_PropagateRewardToParty);
-      UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestArgs->pGame, 0, pQuestArgs->pTarget, (::fpExecuteOnUnitFunction)Q06_SetCannotCompleteInGame);
+      UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestArgs->pGame, 0, pQuestArgs->pTarget, (::fpExecuteOnUnitFunction)OnPlayerEnterCatacombsL4);
+      UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestArgs->pGame, 0, pQuestArgs->pTarget, (::fpExecuteOnUnitFunction)PropagateRewardToParty);
+      UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestArgs->pGame, 0, pQuestArgs->pTarget, (::fpExecuteOnUnitFunction)SetCannotCompleteInGame);
     }
     if (!pQuestArgs->pTarget) {
       nAndarielGUID = -1;
@@ -628,24 +628,24 @@ void __fastcall Q06_Callback08_MonsterKilled(D2QuestDataStrc * pQuestData, D2Que
     pQuestSpecific->nAndarielGUID = nAndarielGUID;
     pQuestSpecific->nDeathEventCounter = 1;
     if (pQuestData->bIsNotIntroduction != '\0') {
-      AddQuestTimer(pQuestData, Q06_TimerSpawnPortalAndNotify, 1);
-      UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)Q06_PlayCompletionSound);
+      AddQuestTimer(pQuestData, TimerSpawnPortalAndNotify, 1);
+      UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)PlayCompletionSound);
     }
 
     pQuestSpecific->bAndarielKilled = true;
-    QUEST_SetStateFlag(pQuestData, 4, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q6.cpp", 0x2b0);
-    pQuestData->sStateFunctions.fpQuestStateHandler[10] = Q06_Callback10_PlayerLeavesGame;
+    SetStateFlag(pQuestData, 4, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q6.cpp", 0x2b0);
+    pQuestData->sStateFunctions.fpQuestStateHandler[10] = PlayerLeavesGameCallback;
     pQuestData->sStateFunctions.fpQuestStateHandler[8] = (QUESTCALLBACKFN)0x0;
 }
 
 // A1Q6 (Sisters to the Slaughter) fpActiveFilter — read-only gate deciding whether a given NPC currently has quest dialogue for this player. Cain (0x109): active if player GUID is in the quest GUID list, or quest not Completed/RewardAwaits and stateFlag==1. Warriv (0x9b): active iff RewardAwaits and not Completed (Act II travel reward). Akara (0x94) / Kashya (0x96): active iff player GUID is in their respective completion lists. Returns false for all other targets.
 // 1.14d mac: 0021f4e2
-bool __fastcall Q06_ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2UnitStrc * pUnitEx) {
+bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2UnitStrc * pUnitEx) {
     BOOL BVar1;
     int32_t iValue = !pUnit ? -1 : UnitGetId(pUnit);
     D2QuestDataA1Q6Strc* pQuestGUID = pQuestData->pQuestSpecificData.pA1Q6;
     if (nTargetClassId == 0x109) {
-      /* If character GUID is in specific data buffer at offset 0: active */ BVar1 = QUESTGUID_SearchForValueInIntArray32(&pQuestGUID->sQuestGUIDCain, iValue);
+      /* If character GUID is in specific data buffer at offset 0: active */ BVar1 = SearchForValueInIntArray32(&pQuestGUID->sQuestGUIDCain, iValue);
       if (BVar1) {
         return true;
       }
@@ -669,12 +669,12 @@ bool __fastcall Q06_ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetCl
       } else {
         /* If target is Akara */ if (nTargetClassId == 0x94) {
           /* If character GUID is in specific data buffer at offset 132 (0x84): active,
-                         otherwise inactive */ BVar1 = QUESTGUID_SearchForValueInIntArray32(&pQuestGUID->sQuestGUIDAkara, iValue);
+                         otherwise inactive */ BVar1 = SearchForValueInIntArray32(&pQuestGUID->sQuestGUIDAkara, iValue);
           return BVar1;
         }
         /* If target is Kashya */ if (nTargetClassId == 0x96) {
           /* If character GUID is in specific data buffer at offset 268 (0x108): active,
-                         otherwise inactive */ BVar1 = QUESTGUID_SearchForValueInIntArray32(&pQuestGUID->sQuestGUIDKashya, iValue);
+                         otherwise inactive */ BVar1 = SearchForValueInIntArray32(&pQuestGUID->sQuestGUIDKashya, iValue);
           return BVar1;
         }
       }
@@ -684,7 +684,7 @@ bool __fastcall Q06_ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetCl
 }
 
 // A1Q6 small accessor: returns a quest-specific flag byte ([pQuestSpecific+0x194]) when the quest's active byte (+9) is set, else returns 1 (default). No quest-record state access.
-uint32_t __fastcall Q06_GetQuestSpecificFlag(D2QuestDataStrc * pQuestData) {
+uint32_t __fastcall GetQuestSpecificFlag(D2QuestDataStrc * pQuestData) {
     if (pQuestData->bIsNotIntroduction != '\0') {
       return (uint32_t)pQuestData->pQuestSpecificData.pA1Q6->bAndarielKilled;
     }
@@ -692,11 +692,11 @@ uint32_t __fastcall Q06_GetQuestSpecificFlag(D2QuestDataStrc * pQuestData) {
     return 1;
 }
 
-// A1Q6 fpSequenceFilter: if stateFlag==0 and quest is live (bIsNotIntroduction), schedules Q06_QuestUpdate on a 0x14-tick timer to introduce the quest. No quest-record access.
+// A1Q6 fpSequenceFilter: if stateFlag==0 and quest is live (bIsNotIntroduction), schedules QuestUpdate on a 0x14-tick timer to introduce the quest. No quest-record access.
 // 1.14d mac: 0022026e
-bool __fastcall Q06_SequenceFilter(D2QuestDataStrc * pQuestData) {
+bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
     if (!pQuestData->nStateFlag && pQuestData->bIsNotIntroduction == '\x01') {
-      AddQuestTimer(pQuestData, Q06_QuestUpdate, 0x14);
+      AddQuestTimer(pQuestData, QuestUpdate, 0x14);
     }
 
     return true;
@@ -704,7 +704,7 @@ bool __fastcall Q06_SequenceFilter(D2QuestDataStrc * pQuestData) {
 
 // A1Q6 load/restore callback (state slot 0xd) — reconstructs server stateFlag/stateFlagPrev from the persisted player quest record on game (re)load. If not Completed/FinishedInPreviousGame: Step0x04 -> flag 3/prev 2; Step0x03 -> flag 3/prev 1; Step0x02 -> flag 2/prev 1. Pure read of record bits to rebuild in-memory progress.
 // 1.14d mac: 00220197
-void __fastcall Q06_Callback13_PlayerStartedGame(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
@@ -741,19 +741,19 @@ void __fastcall Q06_Callback13_PlayerStartedGame(D2QuestDataStrc * pQuestData, D
     pQuestData->nStateFlagPrev = 1;
 }
 
-// A1Q6 quest constructor (nInitNo 4). Zeroes the state-handler table then installs callbacks: slot0=Callback_00(gossip), 2=Callback_02(accept), 3=Callback_03(area), 8=Callback_08(Andariel death), 0xb=Callback_11(NPC gossip dispatch), 0xd=Callback_13(load). Sets fpSequenceFilter=Q06_SequenceFilter, fpActiveFilter=Q06_ActiveFilter, nQuestIdReal=SistersToTheSlaughter, nSequenceQuestId=PrisonOfIce, allocates 0x198-byte A1Q6 specific data and zeroes its GUID lists/flags. No quest-record state transitions.
+// A1Q6 quest constructor (nInitNo 4). Zeroes the state-handler table then installs callbacks: slot0=Callback_00(gossip), 2=Callback_02(accept), 3=Callback_03(area), 8=Callback_08(Andariel death), 0xb=Callback_11(NPC gossip dispatch), 0xd=Callback_13(load). Sets fpSequenceFilter=SequenceFilter, fpActiveFilter=ActiveFilter, nQuestIdReal=SistersToTheSlaughter, nSequenceQuestId=PrisonOfIce, allocates 0x198-byte A1Q6 specific data and zeroes its GUID lists/flags. No quest-record state transitions.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a1q6.cpp
 // 1.14d mac: 0021f603
-void __fastcall Q06_InitData(D2QuestDataStrc * pQuestData) {
+void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     memset(&pQuestData->sStateFunctions, 0, sizeof(pQuestData->sStateFunctions));
     ::SGAMEDATA* pGame = pQuestData->pGame;
-    pQuestData->sStateFunctions.fpQuestStateHandler[3] = Q06_Callback03_ChangedLevel;
-    pQuestData->sStateFunctions.fpQuestStateHandler[8] = Q06_Callback08_MonsterKilled;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0] = Q06_Callback00_NpcActivate;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xb] = Q06_Callback11_ScrollMessage;
-    pQuestData->sStateFunctions.fpQuestStateHandler[2] = Q06_Callback02_NpcDeactivate;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xd] = Q06_Callback13_PlayerStartedGame;
-    pQuestData->fpSequenceFilter = Q06_SequenceFilter;
+    pQuestData->sStateFunctions.fpQuestStateHandler[3] = ChangedLevelCallback;
+    pQuestData->sStateFunctions.fpQuestStateHandler[8] = MonsterKilledCallback;
+    pQuestData->sStateFunctions.fpQuestStateHandler[0] = NpcActivateCallback;
+    pQuestData->sStateFunctions.fpQuestStateHandler[0xb] = ScrollMessageCallback;
+    pQuestData->sStateFunctions.fpQuestStateHandler[2] = NpcDeactivateCallback;
+    pQuestData->sStateFunctions.fpQuestStateHandler[0xd] = PlayerStartedGameCallback;
+    pQuestData->fpSequenceFilter = SequenceFilter;
     pQuestData->nQuestIdReal = QUEST_SistersToTheSlaughter;
     pQuestData->pNpcMessages = A1Q6::aNpcGossipData;
     pQuestData->bIsActive = '\x01';
@@ -764,15 +764,15 @@ void __fastcall Q06_InitData(D2QuestDataStrc * pQuestData) {
     pQuestData->nInitNo = 4;
     pQuestData->fpStatusFilter = 0;
     pQuestData->nSequenceQuestId = QUEST_PrisonOfIce;
-    pQuestData->fpActiveFilter = Q06_ActiveFilter;
+    pQuestData->fpActiveFilter = ActiveFilter;
     pQuestSpecificData->nAndarielGUID = 0;
     pQuestSpecificData->nPortalTimer = 0;
     pQuestSpecificData->nDeathEventCounter = 0;
     pQuestSpecificData->bAndarielKilled = false;
     pQuestSpecificData->bQuestAccepted = '\0';
-    QUESTGUID_SetPlayerCountToZero(&pQuestSpecificData->sQuestGUIDCain);
-    QUESTGUID_SetPlayerCountToZero(&pQuestSpecificData->sQuestGUIDAkara);
-    QUESTGUID_SetPlayerCountToZero(&pQuestSpecificData->sQuestGUIDKashya);
+    SetPlayerCountToZero(&pQuestSpecificData->sQuestGUIDCain);
+    SetPlayerCountToZero(&pQuestSpecificData->sQuestGUIDAkara);
+    SetPlayerCountToZero(&pQuestSpecificData->sQuestGUIDKashya);
 }
 
 } // namespace D2Game::Quests::QUESTS::A1Q6

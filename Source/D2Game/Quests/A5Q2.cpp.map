@@ -4,7 +4,7 @@
   "file": "Source/D2Game/Quests/A5Q2.cpp",
   "functions": [
     {
-      "name": "Q32_NotifyQuestState",
+      "name": "NotifyQuestState",
       "address": "005879d0",
       "lines": [
         {
@@ -14,10 +14,10 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q2",
       "calledFunctions": [
-        "Q32_NotifyQuestState",
+        "NotifyQuestState",
         "GetPlayerData",
         "GetQuestState",
-        "QUEST_SendQuestUpdateToPlayer"
+        "SendQuestUpdateToPlayer"
       ],
       "usedTypes": [
         "D2BitBufferStrc",
@@ -42,7 +42,7 @@
       ]
     },
     {
-      "name": "Q32_Callback02_NpcDeactivate",
+      "name": "NpcDeactivateCallback",
       "address": "00587a30",
       "lines": [
         {
@@ -52,8 +52,8 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q2",
       "calledFunctions": [
-        "Q32_Callback02_NpcDeactivate",
-        "QUEST_SetStateAndBroadcast"
+        "NpcDeactivateCallback",
+        "SetStateAndBroadcast"
       ],
       "usedTypes": [
         "D2QuestArgStrc",
@@ -73,7 +73,7 @@
       ]
     },
     {
-      "name": "Q32_UpdateQuestStep",
+      "name": "UpdateQuestStep",
       "address": "00587a90",
       "lines": [
         {
@@ -83,7 +83,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q2",
       "calledFunctions": [
-        "Q32_UpdateQuestStep",
+        "UpdateQuestStep",
         "GetPlayerData",
         "GetQuestState",
         "GetQuestDataByQuestNoInternal",
@@ -112,7 +112,7 @@
       ]
     },
     {
-      "name": "Q32_Callback11_ScrollMessage",
+      "name": "ScrollMessageCallback",
       "address": "00587b00",
       "lines": [
         {
@@ -122,23 +122,23 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q2",
       "calledFunctions": [
-        "Q32_Callback11_ScrollMessage",
+        "ScrollMessageCallback",
         "GetPlayerData",
-        "QUEST_SetStateFlag",
+        "SetStateFlag",
         "IteratePlayerOrMonsterUnits",
         "GetQuestState",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "QUEST_SetStateAndBroadcast",
-        "ITEM_RewardItemInInventory",
+        "SetStateAndBroadcast",
+        "ItemRewardItemInInventory",
         "SetQuestState",
         "UnsetQuestState",
         "UnsetQuestStepStates",
-        "QUESTGUID_AddPlayerToList",
+        "AddPlayerToList",
         "SUNIT_GetClient",
         "NET_D2GS_SERVER_Send_0x5D_QuestState",
-        "QUEST_SendNpcGossipPacket"
+        "SendNpcGossipPacket"
       ],
       "usedTypes": [
         "D2BitBufferStrc",
@@ -166,7 +166,7 @@
       ]
     },
     {
-      "name": "Q32_Callback00_NpcActivate",
+      "name": "NpcActivateCallback",
       "address": "00587d30",
       "lines": [
         {
@@ -176,10 +176,10 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q2",
       "calledFunctions": [
-        "Q32_Callback00_NpcActivate",
+        "NpcActivateCallback",
         "GetPlayerData",
         "GetQuestState",
-        "QUEST_HasPlayerParticipated",
+        "HasPlayerParticipated",
         "AddGossipMessageOnMonster"
       ],
       "usedTypes": [
@@ -204,7 +204,7 @@
       ]
     },
     {
-      "name": "Q32_SetCompleteForPartyMember",
+      "name": "SetCompleteForPartyMember",
       "address": "00587e60",
       "lines": [
         {
@@ -214,7 +214,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q2",
       "calledFunctions": [
-        "Q32_SetCompleteForPartyMember",
+        "SetCompleteForPartyMember",
         "GetPlayerData",
         "GetQuestState",
         "UnitGetRoom",
@@ -250,7 +250,7 @@
       ]
     },
     {
-      "name": "Q32_Callback10_PlayerLeavesGame",
+      "name": "PlayerLeavesGameCallback",
       "address": "00587f20",
       "lines": [
         {
@@ -260,8 +260,8 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q2",
       "calledFunctions": [
-        "Q32_Callback10_PlayerLeavesGame",
-        "QUESTGUID_RemovePlayerFromList"
+        "PlayerLeavesGameCallback",
+        "RemovePlayerFromList"
       ],
       "usedTypes": [
         "D2QuestArgStrc",
@@ -281,7 +281,7 @@
       ]
     },
     {
-      "name": "Q32_SetCannotComplete",
+      "name": "SetCannotComplete",
       "address": "00587f60",
       "lines": [
         {
@@ -291,11 +291,11 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q2",
       "calledFunctions": [
-        "Q32_SetCannotComplete",
+        "SetCannotComplete",
         "GetPlayerData",
         "GetQuestState",
         "SetQuestState",
-        "QUEST_SendQuestStatePacket"
+        "SendQuestStatePacket"
       ],
       "usedTypes": [
         "D2UnitDataPlayerStrc",
@@ -319,7 +319,7 @@
       ]
     },
     {
-      "name": "Q32_FindBarricadeGroup",
+      "name": "FindBarricadeGroup",
       "address": "00587fc0",
       "lines": [
         {
@@ -329,7 +329,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q2",
       "calledFunctions": [
-        "Q32_FindBarricadeGroup"
+        "FindBarricadeGroup"
       ],
       "usedTypes": [
         "D2QuestDataStrc",
@@ -349,7 +349,7 @@
       ]
     },
     {
-      "name": "Q32_Callback08_MonsterKilled",
+      "name": "MonsterKilledCallback",
       "address": "00588040",
       "lines": [
         {
@@ -359,13 +359,13 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q2",
       "calledFunctions": [
-        "Q32_Callback08_MonsterKilled",
-        "Q32_FindBarricadeGroup",
+        "MonsterKilledCallback",
+        "FindBarricadeGroup",
         "UnitGetRoom",
         "ToggleHasPortalFlagRoom",
         "DrlgRoomGetAdjacentRoomsList",
         "GetCollisionDistance",
-        "QUEST_SetStateAndBroadcast",
+        "SetStateAndBroadcast",
         "IteratePlayerOrMonsterUnits"
       ],
       "usedTypes": [
@@ -391,7 +391,7 @@
       ]
     },
     {
-      "name": "Q32_Callback03_ChangedLevel",
+      "name": "ChangedLevelCallback",
       "address": "00588200",
       "lines": [
         {
@@ -401,11 +401,11 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q2",
       "calledFunctions": [
-        "Q32_Callback03_ChangedLevel",
-        "QUEST_SetStateFlag",
-        "QUEST_SetStateAndBroadcast",
+        "ChangedLevelCallback",
+        "SetStateFlag",
+        "SetStateAndBroadcast",
         "IteratePlayerOrMonsterUnits",
-        "QUESTGUID_RemovePlayerFromQuest",
+        "RemovePlayerFromQuest",
         "GetPlayerData",
         "GetQuestState"
       ],
@@ -429,7 +429,7 @@
       ]
     },
     {
-      "name": "Q32_ActiveFilter",
+      "name": "ActiveFilter",
       "address": "00588340",
       "lines": [
         {
@@ -439,7 +439,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q2",
       "calledFunctions": [
-        "Q32_ActiveFilter",
+        "ActiveFilter",
         "GetQuestState"
       ],
       "usedTypes": [
@@ -473,7 +473,7 @@
       ]
     },
     {
-      "name": "Q32_SequenceFilter",
+      "name": "SequenceFilter",
       "address": "005883e0",
       "lines": [
         {
@@ -483,7 +483,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q2",
       "calledFunctions": [
-        "Q32_SequenceFilter",
+        "SequenceFilter",
         "GetQuestDataByQuestNoInternal",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -502,7 +502,7 @@
       ]
     },
     {
-      "name": "Q32_Callback14_PlayerJoinedGame",
+      "name": "PlayerJoinedGameCallback",
       "address": "00588450",
       "lines": [
         {
@@ -512,7 +512,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q2",
       "calledFunctions": [
-        "Q32_Callback14_PlayerJoinedGame",
+        "PlayerJoinedGameCallback",
         "GetPlayerData",
         "UnsetQuestState"
       ],
@@ -535,7 +535,7 @@
       ]
     },
     {
-      "name": "Q32_Callback13_PlayerStartedGame",
+      "name": "PlayerStartedGameCallback",
       "address": "00588470",
       "lines": [
         {
@@ -545,7 +545,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q2",
       "calledFunctions": [
-        "Q32_Callback13_PlayerStartedGame",
+        "PlayerStartedGameCallback",
         "GetPlayerData",
         "UnsetQuestState",
         "GetQuestState"
@@ -570,7 +570,7 @@
       ]
     },
     {
-      "name": "Q32_InitData",
+      "name": "InitData",
       "address": "00588510",
       "lines": [
         {
@@ -580,10 +580,10 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q2",
       "calledFunctions": [
-        "Q32_InitData",
+        "InitData",
         "memset",
         "AllocServerMemory",
-        "QUESTGUID_SetPlayerCountToZero"
+        "SetPlayerCountToZero"
       ],
       "usedTypes": [
         "D2QuestDataA5Q2Strc",
@@ -599,7 +599,7 @@
       ]
     },
     {
-      "name": "Q32_SpawnBarricadePrisoners",
+      "name": "SpawnBarricadePrisoners",
       "address": "00588600",
       "lines": [
         {
@@ -609,9 +609,9 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q2",
       "calledFunctions": [
-        "Q32_SpawnBarricadePrisoners",
+        "SpawnBarricadePrisoners",
         "SpawnMonsterAtRoomPos",
-        "QUEST_AttachToUnitByQuestId"
+        "AttachToUnitByQuestId"
       ],
       "usedTypes": [
         "D2ObjectInitFnArg",
@@ -636,7 +636,7 @@
       ]
     },
     {
-      "name": "Objects_InitFn62_CagedWussie",
+      "name": "InitFuncCagedWussie",
       "address": "005886a0",
       "lines": [
         {
@@ -646,11 +646,11 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q2",
       "calledFunctions": [
-        "Objects_InitFn62_CagedWussie",
+        "InitFuncCagedWussie",
         "GetQuestDataByQuestNoInternal",
-        "QUEST_SetStateFlag",
-        "QUEST_SetStateAndBroadcast",
-        "Q32_SpawnBarricadePrisoners"
+        "SetStateFlag",
+        "SetStateAndBroadcast",
+        "SpawnBarricadePrisoners"
       ],
       "usedTypes": [
         "D2ObjectInitFnArg",
@@ -667,7 +667,7 @@
       ]
     },
     {
-      "name": "Q32_PropagateCompleteToParty",
+      "name": "PropagateCompleteToParty",
       "address": "005887a0",
       "lines": [
         {
@@ -677,7 +677,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q2",
       "calledFunctions": [
-        "Q32_PropagateCompleteToParty",
+        "PropagateCompleteToParty",
         "GetPlayerData",
         "GetQuestState",
         "GetPartyId",
@@ -705,7 +705,7 @@
       ]
     },
     {
-      "name": "Q32_PlayCompletionSound",
+      "name": "PlayCompletionSound",
       "address": "005887f0",
       "lines": [
         {
@@ -715,7 +715,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q2",
       "calledFunctions": [
-        "Q32_PlayCompletionSound",
+        "PlayCompletionSound",
         "GetPlayerData",
         "GetQuestState",
         "SetupUpdateEvent_AttachEventSound"
@@ -742,7 +742,7 @@
       ]
     },
     {
-      "name": "Q32_CheckWussieBarricade",
+      "name": "CheckWussieBarricade",
       "address": "00588830",
       "lines": [
         {
@@ -752,9 +752,9 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q2",
       "calledFunctions": [
-        "Q32_CheckWussieBarricade",
+        "CheckWussieBarricade",
         "GetQuestDataByQuestNoInternal",
-        "Q32_FindBarricadeGroup"
+        "FindBarricadeGroup"
       ],
       "usedTypes": [
         "D2QuestDataStrc",
@@ -775,7 +775,7 @@
       ]
     },
     {
-      "name": "Q32_IncrementWussieKillCount",
+      "name": "IncrementWussieKillCount",
       "address": "00588880",
       "lines": [
         {
@@ -785,9 +785,9 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q2",
       "calledFunctions": [
-        "Q32_IncrementWussieKillCount",
+        "IncrementWussieKillCount",
         "GetQuestDataByQuestNoInternal",
-        "Q32_FindBarricadeGroup"
+        "FindBarricadeGroup"
       ],
       "usedTypes": [
         "D2QuestDataA5Q2Strc",
@@ -809,7 +809,7 @@
       ]
     },
     {
-      "name": "Q32_OnBarricadeDestroyed",
+      "name": "OnBarricadeDestroyed",
       "address": "005888d0",
       "lines": [
         {
@@ -819,10 +819,10 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q2",
       "calledFunctions": [
-        "Q32_OnBarricadeDestroyed",
-        "Q32_SetCannotComplete",
+        "OnBarricadeDestroyed",
+        "SetCannotComplete",
         "GetQuestDataByQuestNoInternal",
-        "Q32_FindBarricadeGroup",
+        "FindBarricadeGroup",
         "UnitGetRoom",
         "DrlgRoomGetAdjacentRoomsList",
         "GetCollisionDistance",
@@ -834,7 +834,7 @@
         "ToggleHasPortalFlagRoom",
         "GetPlayerData",
         "IteratePlayerOrMonsterUnits",
-        "QUEST_SetStateAndBroadcast",
+        "SetStateAndBroadcast",
         "GetQuestState",
         "SetQuestState"
       ],
@@ -870,7 +870,7 @@
       ]
     },
     {
-      "name": "Q32_GetRemainingPrisonersCount",
+      "name": "GetRemainingPrisonersCount",
       "address": "00588c50",
       "lines": [
         {
@@ -880,7 +880,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q2",
       "calledFunctions": [
-        "Q32_GetRemainingPrisonersCount"
+        "GetRemainingPrisonersCount"
       ],
       "usedTypes": [
         "D2QuestDataA5Q2Strc",
@@ -896,7 +896,7 @@
       ]
     },
     {
-      "name": "Q32_PrisonerTimerCallback",
+      "name": "PrisonerTimerCallback",
       "address": "00588ca0",
       "lines": [
         {
@@ -906,7 +906,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q2",
       "calledFunctions": [
-        "Q32_PrisonerTimerCallback",
+        "PrisonerTimerCallback",
         "ChangeAnimMode",
         "SetEvent"
       ],
@@ -930,7 +930,7 @@
       ]
     },
     {
-      "name": "Q32_FindBarricadePortal",
+      "name": "FindBarricadePortal",
       "address": "00588d60",
       "lines": [
         {
@@ -940,9 +940,9 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q2",
       "calledFunctions": [
-        "Q32_FindBarricadePortal",
+        "FindBarricadePortal",
         "GetQuestDataByQuestNoInternal",
-        "Q32_FindBarricadeGroup",
+        "FindBarricadeGroup",
         "FindUnitFromTable"
       ],
       "usedTypes": [
@@ -970,7 +970,7 @@
       ]
     },
     {
-      "name": "Q32_OnWussieAllPrisonersFreed",
+      "name": "OnWussieAllPrisonersFreed",
       "address": "00588dd0",
       "lines": [
         {
@@ -980,9 +980,9 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q2",
       "calledFunctions": [
-        "Q32_OnWussieAllPrisonersFreed",
+        "OnWussieAllPrisonersFreed",
         "GetQuestDataByQuestNoInternal",
-        "QUEST_SetStateAndBroadcast"
+        "SetStateAndBroadcast"
       ],
       "usedTypes": [
         "D2QuestDataStrc",

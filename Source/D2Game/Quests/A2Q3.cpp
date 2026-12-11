@@ -34,12 +34,12 @@ typedef BOOL (__fastcall *fpExecuteOnUnitFunction)(::SGAMEDATA * pGame, D2UnitSt
 
 namespace D2Game::Quests::QUESTS::A2Q3 {
 
-// A2Q3 "The Tainted Sun" - per-player notify callback (passed to QUEST_SetStateAndBroadcast).
+// A2Q3 "The Tainted Sun" - per-player notify callback (passed to SetStateAndBroadcast).
 // Re-pushes quest-update msg 10 to a player if the quest is finished (Completed OR FinishedInPreviousGame)
 // but NOT yet flagged JustCompleted and NOT flagged CannotComplete. Used to keep clients' quest UI in sync.
-// No state transitions written here - read-only gate, then QUEST_SendQuestUpdateToPlayer(game,unit,10).
+// No state transitions written here - read-only gate, then SendQuestUpdateToPlayer(game,unit,10).
 // 1.14d mac: 0022463a
-BOOL __fastcall Q11_NotifyTaintedSunComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall NotifyTaintedSunComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pDVar1 = D2Common::Units::GetPlayerData(pUnit);
     D2BitBufferStrc* pBitBuffer = pDVar1->pQuestRecord[pGame->nDifficulty];
     BOOL BVar2 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheTaintedSun, QUESTSTATE_Completed);
@@ -55,7 +55,7 @@ BOOL __fastcall Q11_NotifyTaintedSunComplete(::SGAMEDATA * pGame, D2UnitStrc * p
       }
     }
 
-    QUEST_SendQuestUpdateToPlayer(pGame, pUnit, 10);
+    SendQuestUpdateToPlayer(pGame, pUnit, 10);
     return 0;
 }
 
@@ -63,18 +63,18 @@ BOOL __fastcall Q11_NotifyTaintedSunComplete(::SGAMEDATA * pGame, D2UnitStrc * p
 // Calls SetRewardAndFinishFlags then removes the acting player from the quest's participant GUID list
 // (or removes all, GUID -1, when pPlayer is null). No quest-record GetQuestState/SetQuestState here.
 // 1.14d mac: 00224c8d
-void __fastcall Q11_Callback10_PlayerLeavesGame(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall PlayerLeavesGameCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     SetRewardAndFinishFlags(pQuestData, pQuestArgs);
     D2QuestDataA2Q3Strc* t2_c0 = pQuestData->pQuestSpecificData.pA2Q3;
-    QUESTGUID_RemovePlayerFromList(&t2_c0->sPlayerGUID, !pQuestArgs->pPlayer ? -1 : UnitGetId(pQuestArgs->pPlayer));
+    RemovePlayerFromList(&t2_c0->sPlayerGUID, !pQuestArgs->pPlayer ? -1 : UnitGetId(pQuestArgs->pPlayer));
 }
 
-// A2Q3 - per-unit iterator cb (Q11_SetCannotComplete): if a player has NOT finished the Tainted Sun
+// A2Q3 - per-unit iterator cb (SetCannotComplete): if a player has NOT finished the Tainted Sun
 // (neither Completed nor RewardAwaits), mark their record CannotCompleteQuestInGame and push quest-state
 // packet (quest 10). Run after the altar is destroyed so players who weren't present can't still finish it.
 // __fastcall: nParam=pUnit-like ptr carrying difficulty at +0x6d; selects pQuestRecordPool[diff+1].
 // 1.14d mac: 00225725
-BOOL __fastcall Q11_SetCannotComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall SetCannotComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheTaintedSun, QUESTSTATE_Completed);
@@ -84,18 +84,18 @@ BOOL __fastcall Q11_SetCannotComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, v
       if (bQuestState != 1) {
         /* SetQuestState(buf, A2Q3, 0xe=CannotCompleteQuestInGame) - player missed it:
                          lock out self game */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_TheTaintedSun, QUESTSTATE_CannotCompleteQuestInGame);
-        QUEST_SendQuestStatePacket(pUnit, 10, 0);
+        SendQuestStatePacket(pUnit, 10, 0);
       }
     }
 
     return 0;
 }
 
-// A2Q3 - per-unit iterator cb (Q11_PropagateRewardToParty): if THIS player's record is JustCompleted,
+// A2Q3 - per-unit iterator cb (PropagateRewardToParty): if THIS player's record is JustCompleted,
 // run Q11_SetTaintedSunRewardOnPartyMember across the player's whole party so partymates also get the
 // RewardAwaits credit. Read-only on the quest record; the write happens in the party callback.
 // 1.14d mac: 00225651
-BOOL __fastcall Q11_PropagateRewardToParty(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall PropagateRewardToParty(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     /* GetQuestState(buf, A2Q3, 0xd=JustCompleted) - only propagate reward if self
                          player just completed it */ D2BitBufferStrc* pQuestRecord = GetQuestBitBuffer(pGame, pUnit);
     BOOL BVar2 = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_TheTaintedSun, QUESTSTATE_JustCompleted);
@@ -110,11 +110,11 @@ BOOL __fastcall Q11_PropagateRewardToParty(::SGAMEDATA * pGame, D2UnitStrc * pUn
     return 0;
 }
 
-// A2Q3 - per-unit iterator cb (Q11_SendDarknessPacket): for each player in an act, send 0x53 "darkness"
+// A2Q3 - per-unit iterator cb (SendDarknessPacket): for each player in an act, send 0x53 "darkness"
 // env packet (subcmd 5) to blot out the sun, then a 0x5D quest-state packet (quest 10, flag 0x10).
 // No quest-record access; pure client notification of the Tainted-Sun darkening.
 // 1.14d mac: 0022b65a
-BOOL __fastcall Q11_SendDarknessPacket(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall SendDarknessPacket(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2GSPacketSrv0x53 sPacket53;
     D2ClientStrc* pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q3.cpp", 0x142);
     uint8_t nActNo = GAME::Clients::GetAct(pClient);
@@ -135,11 +135,11 @@ BOOL __fastcall Q11_SendDarknessPacket(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
     return 0;
 }
 
-// A2Q3 - per-unit iterator cb (Q11_SendSunRestoredPacket): for each player in an act, send 0x53
+// A2Q3 - per-unit iterator cb (SendSunRestoredPacket): for each player in an act, send 0x53
 // "darkness" env packet (subcmd 2 = restore daylight) when the Tainted Sun Altar is destroyed.
-// No quest-record access; mirror of Q11_SendDarknessPacket that lifts the darkness.
+// No quest-record access; mirror of SendDarknessPacket that lifts the darkness.
 // 1.14d mac: 0022b4c6
-BOOL __fastcall Q11_SendSunRestoredPacket(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall SendSunRestoredPacket(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2ClientStrc* pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q3.cpp", 0x165);
     uint8_t nActNo = GAME::Clients::GetAct(pClient);
     if (nActNo == 1) {
@@ -154,12 +154,12 @@ BOOL __fastcall Q11_SendSunRestoredPacket(::SGAMEDATA * pGame, D2UnitStrc * pUni
     return 0;
 }
 
-// A2Q3 - fpActiveFilter (Q11_ActiveFilter): decides whether a Claw-Viper-cult monster/NPC class
+// A2Q3 - fpActiveFilter (ActiveFilter): decides whether a Claw-Viper-cult monster/NPC class
 // should react/gossip about the quest. Returns true only when quest is NOT Completed but IS RewardAwaits
 // and the target classId is one of the Viper-cult monsters (0xaf,0xb0,0xb1,0xc6,0xc7,0xc9,0xca,0xd2,0xf4,0xc8),
 // or class 0xb1 with the quest's stateFlag set. Read-only on the quest record.
 // 1.14d mac: 00224422
-bool __fastcall Q11_ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2UnitStrc * pUnitEx) {
+bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2UnitStrc * pUnitEx) {
     BOOL BVar1 = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Completed);
     if (BVar1 == 1) {
       return false;
@@ -182,9 +182,9 @@ bool __fastcall Q11_ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetCl
 // already participated, otherwise pick a msg from gdwQ10QuestStateMessages[stateFlag] when the intro is done,
 // quest not Completed and stateFlag<=3. AddGossipMessageOnMonster shows the chosen line. Read-only on record.
 // 1.14d mac: 002247f5
-void __fastcall Q11_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     // Static local variables (originally global data)
-    static int32_t gdwQ10QuestStateMessages[6] = { -0x1, 0x0, 0x1, 0x2, 0x3, 0x0 }; D2_STATIC_GUARD(gdwQ10QuestStateMessages, "D2Game::Quests::QUESTS::A2Q3::Q11_Callback00_NpcActivate::gdwQ10QuestStateMessages");
+    static int32_t gdwQ10QuestStateMessages[6] = { -0x1, 0x0, 0x1, 0x2, 0x3, 0x0 }; D2_STATIC_GUARD(gdwQ10QuestStateMessages, "D2Game::Quests::QUESTS::A2Q3::NpcActivateCallback::gdwQ10QuestStateMessages");
 
     int32_t nPlayerGUID;
     uint32_t nMessageIndexMaybe;
@@ -215,7 +215,7 @@ void __fastcall Q11_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
       nPlayerGUID = UnitGetId(pQuestArgs->pPlayer);
     }
 
-    bQuestState = QUEST_HasPlayerParticipated(pQuestData, nPlayerGUID);
+    bQuestState = HasPlayerParticipated(pQuestData, nPlayerGUID);
     if (bQuestState == 1) {
       nMessageIndexMaybe = 4;
       AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nTargetClassId, nMessageIndexMaybe);
@@ -248,23 +248,23 @@ void __fastcall Q11_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
     }
 }
 
-// A2Q3 - Q11_BeginTaintedSun: begins the Tainted-Sun darkening. Sets quest display state 1 (broadcast via
-// QUEST_SetStateAndBroadcast w/ Q11_NotifyTaintedSunComplete), bumps stateFlag to 1 on first run, then if
+// A2Q3 - BeginTaintedSun: begins the Tainted-Sun darkening. Sets quest display state 1 (broadcast via
+// SetStateAndBroadcast w/ NotifyTaintedSunComplete), bumps stateFlag to 1 on first run, then if
 // Act 2 DRLG is loaded calls DrlgEnvTaintedSunBegin() (darkens the act) and iterates players sending
-// Q11_SendDarknessPacket. Returns nonzero(low byte 1) on success; 0 if act not yet loaded (deferred).
+// SendDarknessPacket. Returns nonzero(low byte 1) on success; 0 if act not yet loaded (deferred).
 // 1.14d mac: 00224584
-static uint8_t __stdcall Q11_BeginTaintedSun(D2QuestDataStrc * pQuestData) {
+static uint8_t __stdcall BeginTaintedSun(D2QuestDataStrc * pQuestData) {
     pQuestData->nQuestPacketFlags = '\0';
-    QUEST_SetStateAndBroadcast(pQuestData, 1, nullptr, (::fpExecuteOnUnitFunction)Q11_NotifyTaintedSunComplete, 1);
+    SetStateAndBroadcast(pQuestData, 1, nullptr, (::fpExecuteOnUnitFunction)NotifyTaintedSunComplete, 1);
     if (!pQuestData->nStateFlag) {
-      QUEST_SetStateFlag(pQuestData, 1, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q3.cpp", 0x211);
+      SetStateFlag(pQuestData, 1, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q3.cpp", 0x211);
     }
 
     ::SGAMEDATA* pGame = pQuestData->pGame;
     D2DrlgActStrc* pDrlgAct = pGame->pAct[1];
     if (pDrlgAct) {
       D2Common::Environment::DrlgEnvTaintedSunBegin(pDrlgAct);
-      UNIT::SUnit::IteratePlayerOrMonsterUnits(pGame, 0, nullptr, (::fpExecuteOnUnitFunction)Q11_SendDarknessPacket);
+      UNIT::SUnit::IteratePlayerOrMonsterUnits(pGame, 0, nullptr, (::fpExecuteOnUnitFunction)SendDarknessPacket);
       return '\x01';
     }
 
@@ -272,24 +272,24 @@ static uint8_t __stdcall Q11_BeginTaintedSun(D2QuestDataStrc * pQuestData) {
     return '\0';
 }
 
-// A2Q3 - Q11_EndTaintedSun: ends the darkening. Clears the darkened flag, calls DrlgEnvTaintedSunEnd()
-// (restores daylight in Act 2) and iterates players sending Q11_SendSunRestoredPacket. No quest-record writes.
-static void __stdcall Q11_EndTaintedSun(D2QuestDataStrc * pQuestData, ::SGAMEDATA * pGame) {
+// A2Q3 - EndTaintedSun: ends the darkening. Clears the darkened flag, calls DrlgEnvTaintedSunEnd()
+// (restores daylight in Act 2) and iterates players sending SendSunRestoredPacket. No quest-record writes.
+static void __stdcall EndTaintedSun(D2QuestDataStrc * pQuestData, ::SGAMEDATA * pGame) {
     if (!pGame->pAct[1]) {
       return;
     }
 
     pQuestData->pQuestSpecificData.pA2Q3->bSunDarkened = false;
     D2Common::Environment::DrlgEnvTaintedSunEnd(pGame->pAct[1]);
-    UNIT::SUnit::IteratePlayerOrMonsterUnits(pGame, 0, nullptr, (::fpExecuteOnUnitFunction)Q11_SendSunRestoredPacket);
+    UNIT::SUnit::IteratePlayerOrMonsterUnits(pGame, 0, nullptr, (::fpExecuteOnUnitFunction)SendSunRestoredPacket);
 }
 
-// A2Q3 - Q11_OnViperAmuletInit: object-init hook for the Viper Amulet / altar object. Records the object's
-// GUID, and if the intro is done and stateFlag<2 kicks off Q11_BeginTaintedSun (darkening); sets pending vs
+// A2Q3 - OnViperAmuletInit: object-init hook for the Viper Amulet / altar object. Records the object's
+// GUID, and if the intro is done and stateFlag<2 kicks off BeginTaintedSun (darkening); sets pending vs
 // darkened flags by its result and advances stateFlag to 3. If no prior stateFlag, broadcasts display state 2
-// (via QUEST_SetStateAndBroadcast). Finally flags the unit for client update.
+// (via SetStateAndBroadcast). Finally flags the unit for client update.
 // 1.14d mac: 002244dc
-void __fastcall Q11_OnViperAmuletInit(D2QuestDataStrc * pQuestData, D2ObjectInitFnArg * pInitArg) {
+void __fastcall OnViperAmuletInit(D2QuestDataStrc * pQuestData, D2ObjectInitFnArg * pInitArg) {
     int32_t nViperAmuletGUID;
     D2QuestDataA2Q3Strc* pA2Q3Data = pQuestData->pQuestSpecificData.pA2Q3;
     pA2Q3Data->bViperAmuletInitialized = true;
@@ -303,7 +303,7 @@ void __fastcall Q11_OnViperAmuletInit(D2QuestDataStrc * pQuestData, D2ObjectInit
     if (pQuestData->bIsNotIntroduction == '\x01') {
       bool bDarkeningStarted;
       if (pQuestData->nStateFlag <= 1) {
-        bDarkeningStarted = (bool)Q11_BeginTaintedSun(pQuestData);
+        bDarkeningStarted = (bool)BeginTaintedSun(pQuestData);
         if (!bDarkeningStarted) {
           pA2Q3Data->bViperAmuletInitPending = '\x01';
         } else {
@@ -315,18 +315,18 @@ void __fastcall Q11_OnViperAmuletInit(D2QuestDataStrc * pQuestData, D2ObjectInit
       }
       if (!pQuestData->nStateFlagPrev) {
         pQuestData->nQuestPacketFlags = '\0';
-        QUEST_SetStateAndBroadcast(pQuestData, 2, nullptr, (::fpExecuteOnUnitFunction)Q11_NotifyTaintedSunComplete, 1);
+        SetStateAndBroadcast(pQuestData, 2, nullptr, (::fpExecuteOnUnitFunction)NotifyTaintedSunComplete, 1);
       }
     }
 
     D2Common::Units::ChangeAnimMode(pInitArg->pObject, pA2Q3Data->nViperAmuletUpdateFlag);
 }
 
-// A2Q3 - fpSequenceFilter (Q11_SequenceFilter): chains to the next quest in the sequence. When this quest's
+// A2Q3 - fpSequenceFilter (SequenceFilter): chains to the next quest in the sequence. When this quest's
 // stateFlag==5 (finished) or intro not done, looks up the sequence-linked quest data and invokes its own
 // fpSequenceFilter (asserting the fn ptr is valid first). No quest-record access.
 // 1.14d mac: 00224e35
-bool __fastcall Q11_SequenceFilter(D2QuestDataStrc * pQuestData) {
+bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
     if (pQuestData->nStateFlag != 5 && pQuestData->bIsNotIntroduction != '\0') {
       return true;
     }
@@ -346,11 +346,11 @@ bool __fastcall Q11_SequenceFilter(D2QuestDataStrc * pQuestData) {
     return false;
 }
 
-// A2Q3 - per-unit iterator cb (Q11_UpdateQuestRecord): mirrors the server quest stateFlag into each player's
+// A2Q3 - per-unit iterator cb (UpdateQuestRecord): mirrors the server quest stateFlag into each player's
 // saved quest record. If not yet Completed/RewardAwaits, reads the live stateFlag and writes the matching
 // progress sub-state: any flag -> Step0x02, ==2 -> Step0x03, ==3 -> Step0x04. Keeps client save in sync.
 // 1.14d mac: 0022b52b
-BOOL __fastcall Q11_UpdateQuestRecord(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall UpdateQuestRecord(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pDVar1 = D2Common::Units::GetPlayerData(pUnit);
     D2BitBufferStrc* pBitBuffer = pDVar1->pQuestRecord[pGame->nDifficulty];
     BOOL BVar2 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheTaintedSun, QUESTSTATE_Completed);
@@ -381,12 +381,12 @@ BOOL __fastcall Q11_UpdateQuestRecord(::SGAMEDATA * pGame, D2UnitStrc * pUnit, v
     return 0;
 }
 
-// A2Q3 - Q11_OnPlayerInteract: player triggers the Tainted-Sun start (e.g. via the altar/NPC). Calls
-// Q11_BeginTaintedSun; if it deferred (act not loaded, returns 0) sets the pending flag and sends a 0x5D
+// A2Q3 - OnPlayerInteract: player triggers the Tainted-Sun start (e.g. via the altar/NPC). Calls
+// BeginTaintedSun; if it deferred (act not loaded, returns 0) sets the pending flag and sends a 0x5D
 // quest-state packet (quest 10, flag 1) to the interacting client; otherwise sets the darkened flag.
-static void __stdcall Q11_OnPlayerInteract(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit) {
+static void __stdcall OnPlayerInteract(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit) {
     D2QuestDataA2Q3Strc* pA2Q3Data = pQuestData->pQuestSpecificData.pA2Q3;
-    bool bTaintedSunStarted = (bool)Q11_BeginTaintedSun(pQuestData);
+    bool bTaintedSunStarted = (bool)BeginTaintedSun(pQuestData);
     if (!bTaintedSunStarted) {
       D2ClientStrc* pClient;
       pA2Q3Data->bViperAmuletInitPending = '\x01';
@@ -406,9 +406,9 @@ static void __stdcall Q11_OnPlayerInteract(D2QuestDataStrc * pQuestData, D2UnitS
 // A2Q3 - state-0xd quest-event callback (fpQuestStateHandler[0xd], Q11_Callback_13): re-syncs server
 // stateFlag from a player's saved record on (re)entry. If record is Completed or RewardAwaits ->
 // SetQuestRecordState JustCompleted and return. Else only proceeds if Step0x02 is set: re-runs the start
-// (Q11_OnPlayerInteract) then sets stateFlag/prev from progress sub-states (Step0x04->3, Step0x03->2, else 1).
+// (OnPlayerInteract) then sets stateFlag/prev from progress sub-states (Step0x04->3, Step0x03->2, else 1).
 // 1.14d mac: 00224ccf
-void __fastcall Q11_Callback13_PlayerStartedGame(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
@@ -416,7 +416,7 @@ void __fastcall Q11_Callback13_PlayerStartedGame(D2QuestDataStrc * pQuestData, D
     /* GetQuestState(buf, A2Q3, 1=RewardAwaits) -> if Completed|RewardAwaits,
                          SetQuestRecordState JustCompleted */ if (bQuestState == 1 || (bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheTaintedSun, QUESTSTATE_RewardAwaits) , bQuestState == 1)) {
       /* SetQuestRecordState(game, A2Q3, 0xd=JustCompleted) - already finished:
-                         re-trigger completion */ QUEST_SetQuestRecordState(pQuestData->pGame, QUEST_TheTaintedSun, QUESTSTATE_JustCompleted);
+                         re-trigger completion */ SetQuestRecordState(pQuestData->pGame, QUEST_TheTaintedSun, QUESTSTATE_JustCompleted);
       return;
     }
 
@@ -426,7 +426,7 @@ void __fastcall Q11_Callback13_PlayerStartedGame(D2QuestDataStrc * pQuestData, D
       return;
     }
 
-    Q11_OnPlayerInteract(pQuestData, pQuestArgs->pPlayer);
+    OnPlayerInteract(pQuestData, pQuestArgs->pPlayer);
     /* GetQuestState(buf, A2Q3, 4=Step0x04) - set -> stateFlag=3 */ bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheTaintedSun, QUESTSTATE_Step0x04);
     if (bQuestState) {
       pQuestData->nStateFlagPrev = 2;
@@ -447,11 +447,11 @@ void __fastcall Q11_Callback13_PlayerStartedGame(D2QuestDataStrc * pQuestData, D
     return;
 }
 
-// A2Q3 - per-unit iterator cb (Q11_CheckViperAmuletRoomComplete): when a player is in the same level as the
+// A2Q3 - per-unit iterator cb (CheckViperAmuletRoomComplete): when a player is in the same level as the
 // destroyed altar (nMalusMode==current room level) and their record is not yet Completed/FinishedInPreviousGame,
 // mark it JustCompleted + RewardAwaits. Grants quest credit to everyone in the temple room at completion.
 // 1.14d mac: 00225583
-BOOL __fastcall Q11_CheckViperAmuletRoomComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall CheckViperAmuletRoomComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     BOOL bQuestState;
     D2QuestDataA2Q3Strc* pA2Q3SpecificData;
     D2UnitDataPlayerStrc* pQuestData = D2Common::Units::GetPlayerData(pUnit);
@@ -489,7 +489,7 @@ uint8_t __fastcall Q11_OnEndCallback(::SGAMEDATA * pGame, D2QuestDataStrc * pQue
     D2QuestDataA2Q3Strc* pDVar1 = pQuestData->pQuestSpecificData.pA2Q3;
     if (pQuestData->nStateFlag == 4) {
       pQuestData->nQuestPacketFlags = '\0';
-      Quests::QUESTS::QUEST_SetStateAndBroadcast(pQuestData, 3, nullptr, (::fpExecuteOnUnitFunction)Quests::QUESTS::A2Q3::Q11_NotifyTaintedSunComplete, 1);
+      Quests::QUESTS::SetStateAndBroadcast(pQuestData, 3, nullptr, (::fpExecuteOnUnitFunction)Quests::QUESTS::A2Q3::NotifyTaintedSunComplete, 1);
     }
 
     pDVar1->field_0x06 = 0;
@@ -500,10 +500,10 @@ uint8_t __fastcall Q11_OnEndCallback(::SGAMEDATA * pGame, D2QuestDataStrc * pQue
 
 namespace D2Game::Quests::QUESTS::A2Q3 {
 
-// A2Q3 - per-unit iterator cb (Q11_PlayCompletionSound): if this player's record is JustCompleted, fire the
+// A2Q3 - per-unit iterator cb (PlayCompletionSound): if this player's record is JustCompleted, fire the
 // quest-complete sound/event (SetupUpdateEvent_AttachEventSound id 0x34). Read-only on the quest record.
 // 1.14d mac: 002256ce
-BOOL __fastcall Q11_PlayCompletionSound(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall PlayCompletionSound(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     /* GetQuestState(buf, A2Q3, 0xd=JustCompleted) - play complete sound only on the
                          just-finished tick */ D2BitBufferStrc* pQuestRecord = D2Common::Units::GetPlayerData(pUnit)->pQuestRecord[pGame->nDifficulty];
     BOOL BVar2 = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_TheTaintedSun, QUESTSTATE_JustCompleted);
@@ -518,7 +518,7 @@ BOOL __fastcall Q11_PlayCompletionSound(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
 // For a player NOT holding the 'vip ' or 'hst ' quest item and whose Horadric-Staff quest isn't Completed,
 // increments the A2Q3 nQuestItemCount (drives how many reward items the altar drops). Read of HoradricStaff only.
 // 1.14d mac: 002254f1
-BOOL __fastcall Q11_CountPlayersNeedingViperAmulet(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall CountPlayersNeedingViperAmulet(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2QuestDataStrc* pPlayerData;
     D2UnitStrc* pQuestData = ITEMS::Items::Drop::HasQuestItem(pGame, pUnit, 0x20706976);
     if (!pQuestData) {
@@ -544,7 +544,7 @@ BOOL __fastcall Q11_CountPlayersNeedingViperAmulet(::SGAMEDATA * pGame, D2UnitSt
 // A2Q3 Tainted Sun altar operate fn (OperateFn 24, Claw Viper Temple). If the player already finished or holds the staff/amulet items it only plays a sound. Otherwise it ends the darkening (DrlgEnvTaintedSunEnd and the sun-restored packets), sets state flag 4 and marks the players' records RewardAwaits and JustCompleted.
 // Slot from objects.txt OperateFn 24.
 // 1.14d mac: 00224eb4
-BOOL __fastcall OBJOP_A2Q3_ActivateTaintedSunAltar(D2ObjectOperateFnArg * pOperation) {
+BOOL __fastcall ObjOpActivateTaintedSunAltar(D2ObjectOperateFnArg * pOperation) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pOperation->sArg.pGame, QUESTINT_TheTaintedSun);
     if (!pQuestData) {
       return 0;
@@ -567,7 +567,7 @@ BOOL __fastcall OBJOP_A2Q3_ActivateTaintedSunAltar(D2ObjectOperateFnArg * pOpera
       pQuestSpecific->nViperAmuletUpdateFlag = 2;
       pQuestSpecific->nViperAmuletDropCount = 0;
       pQuestSpecific->bTaintedSunStartedFailed = true;
-      UNIT::SUnit::IteratePlayerOrMonsterUnits(pOperation->sArg.pGame, 0, pOperation->pAttacker, (::fpExecuteOnUnitFunction)Q11_CountPlayersNeedingViperAmulet);
+      UNIT::SUnit::IteratePlayerOrMonsterUnits(pOperation->sArg.pGame, 0, pOperation->pAttacker, (::fpExecuteOnUnitFunction)CountPlayersNeedingViperAmulet);
       D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pOperation->sArg.pVictim);
       int32_t nDropLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
       pOperation->sArg.pVictim->dwDropItemCode = 0x20706976;
@@ -607,16 +607,16 @@ BOOL __fastcall OBJOP_A2Q3_ActivateTaintedSunAltar(D2ObjectOperateFnArg * pOpera
       if (pQuestGame->pAct[1]) {
         pQuestData->pQuestSpecificData.pA2Q3->bSunDarkened = false;
         D2Common::Environment::DrlgEnvTaintedSunEnd(pQuestGame->pAct[1]);
-        UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestGame, 0, nullptr, (::fpExecuteOnUnitFunction)Q11_SendSunRestoredPacket);
+        UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestGame, 0, nullptr, (::fpExecuteOnUnitFunction)SendSunRestoredPacket);
       }
 
-      QUEST_DebugPrint(pQuestData->pGame, "Finished quest", "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q3.cpp", 0x3df);
-      QUEST_SetStateFlag(pQuestData, 4, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q3.cpp", 0x3e0);
+      DebugPrint(pQuestData->pGame, "Finished quest", "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q3.cpp", 0x3df);
+      SetStateFlag(pQuestData, 4, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q3.cpp", 0x3e0);
       NotifyPlayersAboutEvent(pQuestData->pGame, 6);
     }
 
     pQuestSpecific->nViperAmuletDropCount = 0;
-    UNIT::SUnit::IteratePlayerOrMonsterUnits(pOperation->sArg.pGame, 0, pOperation->pAttacker, (::fpExecuteOnUnitFunction)Q11_CountPlayersNeedingViperAmulet);
+    UNIT::SUnit::IteratePlayerOrMonsterUnits(pOperation->sArg.pGame, 0, pOperation->pAttacker, (::fpExecuteOnUnitFunction)CountPlayersNeedingViperAmulet);
     if (pQuestData->bIsNotIntroduction) {
       if (!D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheTaintedSun, QUESTSTATE_Completed)) {
         D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_TheTaintedSun, QUESTSTATE_RewardAwaits);
@@ -624,10 +624,10 @@ BOOL __fastcall OBJOP_A2Q3_ActivateTaintedSunAltar(D2ObjectOperateFnArg * pOpera
         D2Common::QuestRecord::UnsetQuestState(pBitBuffer, QUEST_TheTaintedSun, QUESTSTATE_CannotCompleteQuestInGame);
       }
 
-      UNIT::SUnit::IteratePlayerOrMonsterUnits(pOperation->sArg.pGame, 0, pOperation->sArg.pVictim, (::fpExecuteOnUnitFunction)Q11_CheckViperAmuletRoomComplete);
-      UNIT::SUnit::IteratePlayerOrMonsterUnits(pOperation->sArg.pGame, 0, pOperation->sArg.pVictim, (::fpExecuteOnUnitFunction)Q11_PropagateRewardToParty);
-      UNIT::SUnit::IteratePlayerOrMonsterUnits(pOperation->sArg.pGame, 0, pOperation->sArg.pVictim, (::fpExecuteOnUnitFunction)Q11_PlayCompletionSound);
-      QUEST_SetQuestRecordState(pOperation->sArg.pGame, pQuestData->nQuestIdReal, QUESTSTATE_JustCompleted);
+      UNIT::SUnit::IteratePlayerOrMonsterUnits(pOperation->sArg.pGame, 0, pOperation->sArg.pVictim, (::fpExecuteOnUnitFunction)CheckViperAmuletRoomComplete);
+      UNIT::SUnit::IteratePlayerOrMonsterUnits(pOperation->sArg.pGame, 0, pOperation->sArg.pVictim, (::fpExecuteOnUnitFunction)PropagateRewardToParty);
+      UNIT::SUnit::IteratePlayerOrMonsterUnits(pOperation->sArg.pGame, 0, pOperation->sArg.pVictim, (::fpExecuteOnUnitFunction)PlayCompletionSound);
+      SetQuestRecordState(pOperation->sArg.pGame, pQuestData->nQuestIdReal, QUESTSTATE_JustCompleted);
     }
 
     int32_t nLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pQuestSpecific->pAltarRoom);
@@ -652,15 +652,15 @@ BOOL __fastcall OBJOP_A2Q3_ActivateTaintedSunAltar(D2ObjectOperateFnArg * pOpera
       Objects::ObjectsMode::SpawnDrop(pOperation->sArg.pGame, pOperation->sArg.pVictim, 0x20646c67, QUALITY_NORMAL);
     }
 
-    UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)Q11_SetCannotComplete);
+    UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)SetCannotComplete);
     AddQuestTimer(pQuestData, Q11_OnEndCallback, 10);
     return 0;
 }
 
-// A2Q3 - Q11_IsTaintedSunComplete: returns true if the Tainted Sun quest has progressed past stateFlag 3
+// A2Q3 - IsTaintedSunComplete: returns true if the Tainted Sun quest has progressed past stateFlag 3
 // (i.e. altar destroyed / quest finished), or true if quest data missing / intro not started. Read-only.
 // 1.14d mac: 0022580c
-bool __fastcall Q11_IsTaintedSunComplete(::SGAMEDATA * pGame) {
+bool __fastcall IsTaintedSunComplete(::SGAMEDATA * pGame) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheTaintedSun);
     if (pQuestData && pQuestData->bIsNotIntroduction != '\0') {
       return pQuestData->nStateFlag >= 4 ? true : false;
@@ -669,11 +669,11 @@ bool __fastcall Q11_IsTaintedSunComplete(::SGAMEDATA * pGame) {
     return true;
 }
 
-// A2Q3 - Q11_InitTaintedSunForAct: on Act 2 (re)load, if the quest is mid-darkening (pending flag at +3 set),
+// A2Q3 - InitTaintedSunForAct: on Act 2 (re)load, if the quest is mid-darkening (pending flag at +3 set),
 // re-applies DrlgEnvTaintedSunBegin() to re-darken the act and flips pending(+3)->0, darkened(+2)->1.
 // Restores the visual darkness after a level/act reload. No quest-record access.
 // 1.14d mac: 00225840
-void __fastcall Q11_InitTaintedSunForAct(::SGAMEDATA * pGame, char nActNo) {
+void __fastcall InitTaintedSunForAct(::SGAMEDATA * pGame, char nActNo) {
     if (nActNo != '\x01') {
       return;
     }
@@ -693,9 +693,9 @@ void __fastcall Q11_InitTaintedSunForAct(::SGAMEDATA * pGame, char nActNo) {
     pA2Q3Specific->bSunDarkened = true;
 }
 
-// A2Q3 - Q11_GetTaintedSunFlag: accessor returning the A2Q3 bTaintedSunStartedFailed flag (low byte) from the
+// A2Q3 - GetTaintedSunFlag: accessor returning the A2Q3 bTaintedSunStartedFailed flag (low byte) from the
 // quest-specific data, or 0 if quest data missing. Read-only.
-uint8_t __fastcall Q11_GetTaintedSunFlag(D2QuestDataStrc * pCallerQuestData) {
+uint8_t __fastcall GetTaintedSunFlag(D2QuestDataStrc * pCallerQuestData) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pCallerQuestData->pGame, QUESTINT_TheTaintedSun);
     if (pQuestData) {
       return pQuestData->pQuestSpecificData.pA2Q3->bTaintedSunStartedFailed;
@@ -706,23 +706,23 @@ uint8_t __fastcall Q11_GetTaintedSunFlag(D2QuestDataStrc * pCallerQuestData) {
 
 // A2Q3 - state-0xb quest-event callback (fpQuestStateHandler[0xb], Q11_Callback_11): handles NPC turn-in /
 // gossip messages. msg 0x15c on class 0xb1 (Fara/quest NPC): advances display state to 2 and stateFlag to 2,
-// syncing records via Q11_UpdateQuestRecord. msgs 0x16a..0x174: if record is JustCompleted, broadcast display
+// syncing records via UpdateQuestRecord. msgs 0x16a..0x174: if record is JustCompleted, broadcast display
 // state 0xd and set stateFlag 5 (finalize) + run sequence filter; then on RewardAwaits, flip the record to
 // Completed (UnsetQuestState RewardAwaits), add player to participant GUID list, and if pre-intro set record
 // JustCompleted. This is the reward/turn-in finalization path.
 // 1.14d mac: 00224936
-void __fastcall Q11_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     BOOL bScrollRead = FALSE;
     switch (pQuestArgs->sQuestArgs.sNpcMessage.nMessageIndex) {
       case 0x15c:
         if (pQuestData->bIsNotIntroduction && pQuestArgs->sQuestArgs.sNpcActivate.pTextControl == (D2GSPacketSrv0x27_TextStrc*)0xb1) {
           if (pQuestData->nStateFlagPrev == 1) {
             pQuestData->nQuestPacketFlags = 0;
-            QUEST_SetStateAndBroadcast(pQuestData, 2, nullptr, (::fpExecuteOnUnitFunction)Q11_NotifyTaintedSunComplete, 0);
+            SetStateAndBroadcast(pQuestData, 2, nullptr, (::fpExecuteOnUnitFunction)NotifyTaintedSunComplete, 0);
           }
           if (pQuestData->nStateFlag == 1) {
-            QUEST_SetStateFlag(pQuestData, 2, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q3.cpp", 0xcd);
-            UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)Q11_UpdateQuestRecord);
+            SetStateFlag(pQuestData, 2, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q3.cpp", 0xcd);
+            UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)UpdateQuestRecord);
           }
         }
         break;
@@ -746,8 +746,8 @@ void __fastcall Q11_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
       D2BitBufferStrc* pQuestRecord = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer)->pQuestRecord[pGame->nDifficulty];
       if (pQuestData->nStateFlag != 5 && pQuestData->bIsNotIntroduction == 1 && D2Common::QuestRecord::GetQuestState(pQuestRecord, pQuestData->nQuestIdReal, QUESTSTATE_JustCompleted)) {
         pQuestData->nQuestPacketFlags = 0;
-        QUEST_SetStateAndBroadcast(pQuestData, 0xd, nullptr, (::fpExecuteOnUnitFunction)Q11_NotifyTaintedSunComplete, 0);
-        QUEST_SetStateFlag(pQuestData, 5, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q3.cpp", 0xdc);
+        SetStateAndBroadcast(pQuestData, 0xd, nullptr, (::fpExecuteOnUnitFunction)NotifyTaintedSunComplete, 0);
+        SetStateFlag(pQuestData, 5, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q3.cpp", 0xdc);
         if (IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter)) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xdd);
           exit(-1);
@@ -756,41 +756,41 @@ void __fastcall Q11_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
         pQuestData->fpSequenceFilter(pQuestData);
       }
 
-      QUEST_SendNpcGossipPacket(pQuestArgs->pGame, pQuestArgs->pPlayer, pQuestArgs->pTarget);
+      SendNpcGossipPacket(pQuestArgs->pGame, pQuestArgs->pPlayer, pQuestArgs->pTarget);
       if (D2Common::QuestRecord::GetQuestState(pQuestRecord, pQuestData->nQuestIdReal, QUESTSTATE_RewardAwaits)) {
         D2Common::QuestRecord::SetQuestState(pQuestRecord, QUEST_TheTaintedSun, QUESTSTATE_Completed);
         D2Common::QuestRecord::UnsetQuestState(pQuestRecord, QUEST_TheTaintedSun, QUESTSTATE_RewardAwaits);
-        QUESTGUID_AddPlayerToList(&pQuestData->sQuestGUID, D2Common::Units::GetGUIDInline(pQuestArgs->pPlayer));
+        AddPlayerToList(&pQuestData->sQuestGUID, D2Common::Units::GetGUIDInline(pQuestArgs->pPlayer));
         if (!pQuestData->bIsNotIntroduction) {
-          QUEST_SetQuestRecordState(pQuestData->pGame, QUEST_TheTaintedSun, QUESTSTATE_JustCompleted);
+          SetQuestRecordState(pQuestData->pGame, QUEST_TheTaintedSun, QUESTSTATE_JustCompleted);
         }
       }
     }
 }
 
 // 1.14d mac: 0022b5f4
-uint8_t __fastcall Q11_TimerCheckDarkness(::SGAMEDATA * pGame, D2QuestDataStrc * pQuestData) {
+uint8_t __fastcall TimerCheckDarkness(::SGAMEDATA * pGame, D2QuestDataStrc * pQuestData) {
     D2QuestDataA2Q3Strc* pA2Q3Data = pQuestData->pQuestSpecificData.pA2Q3;
     pA2Q3Data->bDarknessTimerArmed = 0;
     if (pA2Q3Data->bSunDarkened) {
       return '\x01';
     }
 
-    bool nResult = (bool)Q11_BeginTaintedSun(pQuestData);
+    bool nResult = (bool)BeginTaintedSun(pQuestData);
     if (!nResult) {
       pA2Q3Data->bViperAmuletInitPending = '\x01';
       return '\x01';
     }
 
     pA2Q3Data->bSunDarkened = true;
-    UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)Q11_UpdateQuestRecord);
+    UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)UpdateQuestRecord);
     return '\x01';
 }
 
-// A2Q3 - Q11_StartDarknessTimer (custom register calling convention): if darkness not yet started, rolls a
-// random 15-17 tick delay (SEED_RollRange) and arms Q11_TimerCheckDarkness via AddQuestTimer, setting the
+// A2Q3 - StartDarknessTimer (custom register calling convention): if darkness not yet started, rolls a
+// random 15-17 tick delay (SEED_RollRange) and arms TimerCheckDarkness via AddQuestTimer, setting the
 // 'timer armed' flag. Schedules the delayed onset of the Tainted-Sun darkening. No quest-record access.
-static void __stdcall Q11_StartDarknessTimer(D2QuestDataStrc * pQuestData) {
+static void __stdcall StartDarknessTimer(D2QuestDataStrc * pQuestData) {
     D2QuestDataA2Q3Strc* pQuestSpecificData = pQuestData->pQuestSpecificData.pA2Q3;
     if (!(!pQuestData->nStateFlag && !pQuestSpecificData->bDarknessTimerArmed)) {
       return;
@@ -798,27 +798,27 @@ static void __stdcall Q11_StartDarknessTimer(D2QuestDataStrc * pQuestData) {
 
     D2SeedStrc* pSeed = GetQuestControlSeed(pQuestData->pGame);
     int32_t nTimeout = Seed::SEED_RollRange(pSeed, 0xf, 0x11);
-    AddQuestTimer(pQuestData, Q11_TimerCheckDarkness, nTimeout);
+    AddQuestTimer(pQuestData, TimerCheckDarkness, nTimeout);
     pQuestSpecificData->bDarknessTimerArmed = 1;
 }
 
 // A2Q3 - state-3 quest-event callback (fpQuestStateHandler[3], Q11_Callback_03): reacts to map/level enters.
-// On indices 0x2c/0x2d with stateFlag 0 and intro done -> Q11_StartDarknessTimer (schedule darkening). On index
-// 0x28 with bAcceptedQuest -> Q11_BeginTaintedSun and, on success, sync records (Q11_UpdateQuestRecord) and
+// On indices 0x2c/0x2d with stateFlag 0 and intro done -> StartDarknessTimer (schedule darkening). On index
+// 0x28 with bAcceptedQuest -> BeginTaintedSun and, on success, sync records (UpdateQuestRecord) and
 // clear bAcceptedQuest. On gossip control 0x28: remove player from GUID list and bump stateFlag 2->3. No record reads.
 // 1.14d mac: 00224b7f
-void __fastcall Q11_Callback03_ChangedLevel(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     int nLevelIndex = pQuestArgs->sQuestArgs.sLevelChange.nNewLevel;
     int32_t nOldLevel = pQuestArgs->sQuestArgs.sLevelChange.nOldLevel;
     D2QuestDataA2Q3Strc* pGossipControl = pQuestData->pQuestSpecificData.pA2Q3;
     if ((nLevelIndex == 0x2c || nLevelIndex == 0x2d) && !pQuestData->nStateFlag && pQuestData->bIsNotIntroduction == '\x01') {
-      Q11_StartDarknessTimer(pQuestData);
+      StartDarknessTimer(pQuestData);
     }
     if (nLevelIndex == 0x28 && pGossipControl->bViperAmuletInitPending == '\x01') {
       uint8_t uVar1;
-      uVar1 = Q11_BeginTaintedSun(pQuestData);
+      uVar1 = BeginTaintedSun(pQuestData);
       if (uVar1 != '\0') {
-        UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)Q11_UpdateQuestRecord);
+        UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)UpdateQuestRecord);
         pGossipControl->bViperAmuletInitPending = '\0';
       }
     }
@@ -826,28 +826,28 @@ void __fastcall Q11_Callback03_ChangedLevel(D2QuestDataStrc * pQuestData, D2Ques
       return;
     }
 
-    QUESTGUID_RemovePlayerFromQuest(pQuestData, pQuestArgs);
+    RemovePlayerFromQuest(pQuestData, pQuestArgs);
     if (pQuestData->nStateFlag != 2) {
       return;
     }
 
-    QUEST_SetStateFlag(pQuestData, 3, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q3.cpp", 0x270);
+    SetStateFlag(pQuestData, 3, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q3.cpp", 0x270);
 }
 
-// A2Q3 - Q11_InitData: one-time quest setup. Allocates A2Q3 quest-specific data (0xa0 bytes), wires the
+// A2Q3 - InitData: one-time quest setup. Allocates A2Q3 quest-specific data (0xa0 bytes), wires the
 // quest-event callbacks (state 0/3/10/0xb/0xd -> Q11_Callback_00/03/10/11/13), installs the Viper-cult NPC
 // gossip message table (aNpcGossipData, 0xb entries: monStatsId->stringIndex), sets nQuestIdReal =
-// QUEST_TheTaintedSun, fpActiveFilter=Q11_ActiveFilter, fpSequenceFilter=Q11_SequenceFilter, initNo 4,
+// QUEST_TheTaintedSun, fpActiveFilter=ActiveFilter, fpSequenceFilter=SequenceFilter, initNo 4,
 // stateFlag 0, and zero-inits the participant GUID list. No quest-record access.
 // 1.14d mac: 002246e7
-void __fastcall Q11_InitData(D2QuestDataStrc * pQuestData) {
+void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     memset(&pQuestData->sStateFunctions, 0, sizeof(pQuestData->sStateFunctions));
     ::SGAMEDATA* pGame = pQuestData->pGame;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0] = Q11_Callback00_NpcActivate;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xb] = Q11_Callback11_ScrollMessage;
-    pQuestData->sStateFunctions.fpQuestStateHandler[3] = Q11_Callback03_ChangedLevel;
-    pQuestData->sStateFunctions.fpQuestStateHandler[10] = Q11_Callback10_PlayerLeavesGame;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xd] = Q11_Callback13_PlayerStartedGame;
+    pQuestData->sStateFunctions.fpQuestStateHandler[0] = NpcActivateCallback;
+    pQuestData->sStateFunctions.fpQuestStateHandler[0xb] = ScrollMessageCallback;
+    pQuestData->sStateFunctions.fpQuestStateHandler[3] = ChangedLevelCallback;
+    pQuestData->sStateFunctions.fpQuestStateHandler[10] = PlayerLeavesGameCallback;
+    pQuestData->sStateFunctions.fpQuestStateHandler[0xd] = PlayerStartedGameCallback;
     pQuestData->pNpcMessages = A2Q3::aNpcGossipData;
     pQuestData->bIsActive = '\x01';
     pQuestData->nStateFlag = 0;
@@ -856,14 +856,14 @@ void __fastcall Q11_InitData(D2QuestDataStrc * pQuestData) {
     pQuestData->nQuestIdReal = QUEST_TheTaintedSun;
     pQuestData->fpStatusFilter = 0;
     pQuestData->nInitNo = 4;
-    pQuestData->fpActiveFilter = Q11_ActiveFilter;
-    pQuestData->fpSequenceFilter = Q11_SequenceFilter;
+    pQuestData->fpActiveFilter = ActiveFilter;
+    pQuestData->fpSequenceFilter = SequenceFilter;
     pQuestData->nSequenceQuestId = QUEST_TheTaintedSun;
     memset(pQuestSpecificData, 0, sizeof(*pQuestSpecificData));
     pQuestSpecificData->nViperAmuletUpdateFlag = 0;
-    QUESTGUID_SetPlayerCountToZero(&pQuestSpecificData->sPlayerGUID);
+    SetPlayerCountToZero(&pQuestSpecificData->sPlayerGUID);
 }
 
-static void * keep_0059a3c0 = (0 ? (Q11_EndTaintedSun(*(D2QuestDataStrc * *)0, *(::SGAMEDATA * *)0), (void *)0) : (void *)0);
+static void * keep_0059a3c0 = (0 ? (EndTaintedSun(*(D2QuestDataStrc * *)0, *(::SGAMEDATA * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Game::Quests::QUESTS::A2Q3

@@ -1987,7 +1987,7 @@ BOOL __fastcall Missiles_SrvHitFunc_ApplyAuraStateToTarget(::SGAMEDATA * pGame, 
 }
 
 
-// Server hit callback: applies the Terror state to a monster target. Only acts on UNIT_MONSTER targets not already terrored. Checks caster level + skill level + skill param1 > monster level as the terror eligibility condition. On success calls MONSTERAI_ApplyTerrorToMonster with bolt-speed and duration param4. Returns 0 on success/inapplicable, 1 on bad skill/owner.
+// Server hit callback: applies the Terror state to a monster target. Only acts on UNIT_MONSTER targets not already terrored. Checks caster level + skill level + skill param1 > monster level as the terror eligibility condition. On success calls ApplyTerrorToMonster with bolt-speed and duration param4. Returns 0 on success/inapplicable, 1 on bad skill/owner.
 // 1.14d mac: 001d2378
 BOOL __fastcall Missiles_SrvHitFunc_ApplyTerrorToMonster(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
     eD2Skills eSkill = D2Common::Units::Missile::GetSkillId(pUnit);
@@ -2016,7 +2016,7 @@ BOOL __fastcall Missiles_SrvHitFunc_ApplyTerrorToMonster(::SGAMEDATA * pGame, D2
     if (!D2Common::DATATBLS::ItemStats::StatsGetState(pTarget, (int)nAuraState)) {
       int nTerrorLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pOwnerUnit, UNITSTAT_level, 0) + nSkillLvl + D2Common::Skills::GetSkilParam1(eSkill);
       if (nTerrorLevel > D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, UNITSTAT_level, 0)) {
-        Monster::AI::MONSTERAI_ApplyTerrorToMonster(pGame, pOwnerUnit, pTarget, eSkill, D2Common::Skills::MissileGetBoltSpeed(eSkill, nSkillLvl), D2Common::Skills::GetSkillParam4(eSkill, nSkillLvl));
+        Monster::AI::ApplyTerrorToMonster(pGame, pOwnerUnit, pTarget, eSkill, D2Common::Skills::MissileGetBoltSpeed(eSkill, nSkillLvl), D2Common::Skills::GetSkillParam4(eSkill, nSkillLvl));
       }
     }
 
@@ -2421,7 +2421,7 @@ BOOL __fastcall Missiles_SrvHitFunc_ApplyTerrorNearMinion(::SGAMEDATA * pGame, D
         if (pOwner) {
           int32_t nRange = D2Common::Skills::SkillsGetSkillRange(eSkill, nLevel);
           if (D2Common::PATH::DynamicPath::GetDistanceSquaredXY(D2Common::Units::GetXPosFromDynamicPathUnit(pOwner), D2Common::Units::GetYPosFromDynamicPathUnit(pOwner), D2Common::Units::GetXPosFromDynamicPathUnit(pTarget), D2Common::Units::GetYPosFromDynamicPathUnit(pTarget)) < nRange * nRange) {
-            Monster::AI::MONSTERAI_ApplyTerrorToMonster(pGame, pOwner, pTarget, eSkill, D2Common::DATATBLS::DataTbls::GetSkillParam4(eSkill), D2Common::Skills::GetTxtSkillParam5(eSkill));
+            Monster::AI::ApplyTerrorToMonster(pGame, pOwner, pTarget, eSkill, D2Common::DATATBLS::DataTbls::GetSkillParam4(eSkill), D2Common::Skills::GetTxtSkillParam5(eSkill));
           }
         }
       }

@@ -16,7 +16,7 @@ namespace D2Game { namespace Quests { namespace QUESTS { namespace Quest38 {
 
 // Quest 38 (Duriel quest, Act 2) NPC dialogue callback. Checks whether a spoken NPC message index matches a known "first-time spoken" message for each Act 2 NPC (Warriv, Drognan, Fara, Greiz, Elzix, Geglash, Lysander, Meshif). If it does, calls PLAYER_SetSpokenWithNPC to record that the player has heard this NPC's intro, driving quest-info updates and conversation-state tracking.
 // 1.14d mac: 00221adf
-void __fastcall Q38_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     eD2MonsterClassId nMonStatsId = pQuestArgs->sQuestArgs.sLevelChange.nOldLevel;
     uint16_t wMessageIndex = pQuestArgs->sQuestArgs.sNpcMessage.nMessageIndex;
     switch (nMonStatsId) {
@@ -65,7 +65,7 @@ void __fastcall Q38_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
 
 // A2Q5 "Sisters to the Slaughter" (or equivalent Act II quest) gossip callback (index 0): maps Act II NPC class IDs (Warriv, Greiz, Lysander, Drognan, Fara, Elzix, Geglash, Meshif) to expected player classes. If the player has not yet spoken with the NPC (PLAYER_CheckIfSpokenWithNPC), queues a class-matched (flag=1) or generic (flag=0) gossip message via AddGossipMessageOnMonster. Mirrors the Q37 pattern for Act II NPCs.
 // 1.14d mac: 00221c94
-void __fastcall Q38_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     eD2MonsterClassId nMonStatsId;
     int nPlayerClassId;
     if (!pQuestArgs->pTarget) {
@@ -121,30 +121,30 @@ void __fastcall Q38_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
 }
 
 // 1.14d mac: 00221da0
-bool __fastcall Q38_StatusFilter(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode) {
+bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode) {
     *pbyStatusCode = '\0';
     return false;
 }
 
 // 1.14d mac: 00221dad
-bool __fastcall Q38_ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2UnitStrc * pUnitEx) {
+bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2UnitStrc * pUnitEx) {
     return false;
 }
 
-// InitData for quest slot 38, an act-intro "ActIntroduced" pseudo-quest (nQuestIdReal=QUEST_ActIntroduced). Zeroes the 0x3c state-handler table, installs state-0 handler Q38_Callback_00 (NPC gossip while pending) and state-0xb handler Q38_Callback_11 (dialog complete), points pNpcMessages at aNpcGossipData, marks the slot active, and wires Q38_StatusFilter/Q38_ActiveFilter. Not a journaled player quest.
+// InitData for quest slot 38, an act-intro "ActIntroduced" pseudo-quest (nQuestIdReal=QUEST_ActIntroduced). Zeroes the 0x3c state-handler table, installs state-0 handler Q38_Callback_00 (NPC gossip while pending) and state-0xb handler Q38_Callback_11 (dialog complete), points pNpcMessages at aNpcGossipData, marks the slot active, and wires StatusFilter/ActiveFilter. Not a journaled player quest.
 // 1.14d mac: 00221a58
-void __fastcall Q38_InitData(D2QuestDataStrc * pQuestData) {
+void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     memset(&pQuestData->sStateFunctions, 0, sizeof(pQuestData->sStateFunctions));
-    pQuestData->sStateFunctions.fpQuestStateHandler[0] = Q38_Callback00_NpcActivate;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xb] = Q38_Callback11_ScrollMessage;
+    pQuestData->sStateFunctions.fpQuestStateHandler[0] = NpcActivateCallback;
+    pQuestData->sStateFunctions.fpQuestStateHandler[0xb] = ScrollMessageCallback;
     pQuestData->pNpcMessages = Quest38::aNpcGossipData;
     pQuestData->bIsActive = '\x01';
     pQuestData->nStateFlag = 0;
     pQuestData->nStateFlagPrev = 0;
     pQuestData->pQuestSpecificData.pA1Q1 = 0;
     pQuestData->nQuestIdReal = QUEST_ActIntroduced;
-    pQuestData->fpStatusFilter = Q38_StatusFilter;
-    pQuestData->fpActiveFilter = Q38_ActiveFilter;
+    pQuestData->fpStatusFilter = StatusFilter;
+    pQuestData->fpActiveFilter = ActiveFilter;
 }
 
 }}}} // namespace D2Game::Quests::QUESTS::Quest38

@@ -1684,8 +1684,8 @@
         "SKILLS_SetSummonBaseStats",
         "SKILLNEC_ApplySummonBuffs",
         "SetAlignment",
-        "MONMODE_InitModeChange",
-        "MONSTERAI_ExecuteLifecycleTransition",
+        "MonmodeInitModeChange",
+        "ExecuteLifecycleTransition",
         "GetOwnerUnit"
       ],
       "usedTypes": [
@@ -2023,7 +2023,7 @@
         "SetStateWithExpiryTime",
         "D2AddStatToStatsListEx",
         "SKILLS_CanSwitchAi",
-        "AttachCorrectAiFunctionToMonster"
+        "AttachCorrectAiFuncToMonster"
       ],
       "usedTypes": [
         "D2AiGeneralStrc",
@@ -2256,7 +2256,7 @@
         "SKILLBAR_GetVelocityAndSpreadForMissile",
         "GetItemByGridOffset",
         "GetItemsTxtCode",
-        "MONSTER_CreateAndEquipItem"
+        "CreateAndEquipItem"
       ],
       "usedTypes": [
         "D2InventoryStrc",

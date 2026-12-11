@@ -4,7 +4,7 @@
   "file": "Source/D2Game/Quests/A2Q3.cpp",
   "functions": [
     {
-      "name": "Q11_NotifyTaintedSunComplete",
+      "name": "NotifyTaintedSunComplete",
       "address": "00599f50",
       "lines": [
         {
@@ -14,8 +14,8 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q3",
       "calledFunctions": [
-        "QUEST_SendQuestUpdateToPlayer",
-        "Q11_NotifyTaintedSunComplete",
+        "SendQuestUpdateToPlayer",
+        "NotifyTaintedSunComplete",
         "GetPlayerData",
         "GetQuestState"
       ],
@@ -40,7 +40,7 @@
       ]
     },
     {
-      "name": "Q11_Callback10_PlayerLeavesGame",
+      "name": "PlayerLeavesGameCallback",
       "address": "00599fb0",
       "lines": [
         {
@@ -50,9 +50,9 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q3",
       "calledFunctions": [
-        "Q11_Callback10_PlayerLeavesGame",
+        "PlayerLeavesGameCallback",
         "SetRewardAndFinishFlags",
-        "QUESTGUID_RemovePlayerFromList"
+        "RemovePlayerFromList"
       ],
       "usedTypes": [
         "D2QuestArgStrc",
@@ -71,7 +71,7 @@
       ]
     },
     {
-      "name": "Q11_SetCannotComplete",
+      "name": "SetCannotComplete",
       "address": "00599fe0",
       "lines": [
         {
@@ -81,11 +81,11 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q3",
       "calledFunctions": [
-        "Q11_SetCannotComplete",
+        "SetCannotComplete",
         "GetPlayerData",
         "GetQuestState",
         "SetQuestState",
-        "QUEST_SendQuestStatePacket"
+        "SendQuestStatePacket"
       ],
       "usedTypes": [
         "D2UnitDataPlayerStrc",
@@ -109,7 +109,7 @@
       ]
     },
     {
-      "name": "Q11_PropagateRewardToParty",
+      "name": "PropagateRewardToParty",
       "address": "0059a0b0",
       "lines": [
         {
@@ -119,7 +119,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q3",
       "calledFunctions": [
-        "Q11_PropagateRewardToParty",
+        "PropagateRewardToParty",
         "GetPlayerData",
         "GetQuestState",
         "GetPartyId",
@@ -146,7 +146,7 @@
       ]
     },
     {
-      "name": "Q11_SendDarknessPacket",
+      "name": "SendDarknessPacket",
       "address": "0059a100",
       "lines": [
         {
@@ -156,7 +156,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q3",
       "calledFunctions": [
-        "Q11_SendDarknessPacket",
+        "SendDarknessPacket",
         "SUNIT_GetClient",
         "GetAct",
         "NET_D2GS_SERVER_Send_0x53_ACTTIMEOFDAY",
@@ -185,7 +185,7 @@
       ]
     },
     {
-      "name": "Q11_SendSunRestoredPacket",
+      "name": "SendSunRestoredPacket",
       "address": "0059a170",
       "lines": [
         {
@@ -195,7 +195,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q3",
       "calledFunctions": [
-        "Q11_SendSunRestoredPacket",
+        "SendSunRestoredPacket",
         "SUNIT_GetClient",
         "GetAct",
         "NET_D2GS_SERVER_Send_0x53_ACTTIMEOFDAY"
@@ -223,7 +223,7 @@
       ]
     },
     {
-      "name": "Q11_ActiveFilter",
+      "name": "ActiveFilter",
       "address": "0059a1c0",
       "lines": [
         {
@@ -233,7 +233,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q3",
       "calledFunctions": [
-        "Q11_ActiveFilter",
+        "ActiveFilter",
         "GetQuestState"
       ],
       "usedTypes": [
@@ -267,7 +267,7 @@
       ]
     },
     {
-      "name": "Q11_Callback00_NpcActivate",
+      "name": "NpcActivateCallback",
       "address": "0059a270",
       "lines": [
         {
@@ -277,11 +277,11 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q3",
       "calledFunctions": [
-        "Q11_Callback00_NpcActivate",
+        "NpcActivateCallback",
         "GetPlayerData",
         "GetQuestState",
         "AddGossipMessageOnMonster",
-        "QUEST_HasPlayerParticipated"
+        "HasPlayerParticipated"
       ],
       "usedTypes": [
         "D2QuestArgStrc",
@@ -303,7 +303,7 @@
       ]
     },
     {
-      "name": "Q11_BeginTaintedSun",
+      "name": "BeginTaintedSun",
       "address": "0059a350",
       "lines": [
         {
@@ -314,9 +314,9 @@
       "namespace": "D2Game::Quests::QUESTS::A2Q3",
       "calledFunctions": [
         "DrlgEnvTaintedSunBegin",
-        "Q11_BeginTaintedSun",
-        "QUEST_SetStateAndBroadcast",
-        "QUEST_SetStateFlag",
+        "BeginTaintedSun",
+        "SetStateAndBroadcast",
+        "SetStateFlag",
         "IteratePlayerOrMonsterUnits"
       ],
       "usedTypes": [
@@ -332,7 +332,7 @@
       ]
     },
     {
-      "name": "Q11_EndTaintedSun",
+      "name": "EndTaintedSun",
       "address": "0059a3c0",
       "lines": [
         {
@@ -343,7 +343,7 @@
       "namespace": "D2Game::Quests::QUESTS::A2Q3",
       "calledFunctions": [
         "DrlgEnvTaintedSunEnd",
-        "Q11_EndTaintedSun",
+        "EndTaintedSun",
         "IteratePlayerOrMonsterUnits"
       ],
       "usedTypes": [
@@ -363,7 +363,7 @@
       ]
     },
     {
-      "name": "Q11_OnViperAmuletInit",
+      "name": "OnViperAmuletInit",
       "address": "0059a3f0",
       "lines": [
         {
@@ -373,9 +373,9 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q3",
       "calledFunctions": [
-        "Q11_BeginTaintedSun",
-        "Q11_OnViperAmuletInit",
-        "QUEST_SetStateAndBroadcast",
+        "BeginTaintedSun",
+        "OnViperAmuletInit",
+        "SetStateAndBroadcast",
         "ChangeAnimMode"
       ],
       "usedTypes": [
@@ -397,7 +397,7 @@
       ]
     },
     {
-      "name": "Q11_SequenceFilter",
+      "name": "SequenceFilter",
       "address": "0059a480",
       "lines": [
         {
@@ -407,7 +407,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q3",
       "calledFunctions": [
-        "Q11_SequenceFilter",
+        "SequenceFilter",
         "GetQuestDataByQuestNoInternal",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -425,7 +425,7 @@
       ]
     },
     {
-      "name": "Q11_UpdateQuestRecord",
+      "name": "UpdateQuestRecord",
       "address": "0059a4f0",
       "lines": [
         {
@@ -435,7 +435,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q3",
       "calledFunctions": [
-        "Q11_UpdateQuestRecord",
+        "UpdateQuestRecord",
         "GetPlayerData",
         "GetQuestState",
         "GetQuestDataByQuestNoInternal",
@@ -462,7 +462,7 @@
       ]
     },
     {
-      "name": "Q11_OnPlayerInteract",
+      "name": "OnPlayerInteract",
       "address": "0059a570",
       "lines": [
         {
@@ -472,8 +472,8 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q3",
       "calledFunctions": [
-        "Q11_OnPlayerInteract",
-        "Q11_BeginTaintedSun",
+        "OnPlayerInteract",
+        "BeginTaintedSun",
         "SUNIT_GetClient",
         "NET_D2GS_SERVER_Send_0x5D_QuestState"
       ],
@@ -496,7 +496,7 @@
       ]
     },
     {
-      "name": "Q11_Callback13_PlayerStartedGame",
+      "name": "PlayerStartedGameCallback",
       "address": "0059a5d0",
       "lines": [
         {
@@ -506,11 +506,11 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q3",
       "calledFunctions": [
-        "Q11_Callback13_PlayerStartedGame",
+        "PlayerStartedGameCallback",
         "GetPlayerData",
         "GetQuestState",
-        "QUEST_SetQuestRecordState",
-        "Q11_OnPlayerInteract"
+        "SetQuestRecordState",
+        "OnPlayerInteract"
       ],
       "usedTypes": [
         "D2QuestArgStrc",
@@ -531,7 +531,7 @@
       ]
     },
     {
-      "name": "Q11_CheckViperAmuletRoomComplete",
+      "name": "CheckViperAmuletRoomComplete",
       "address": "0059a680",
       "lines": [
         {
@@ -541,7 +541,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q3",
       "calledFunctions": [
-        "Q11_CheckViperAmuletRoomComplete",
+        "CheckViperAmuletRoomComplete",
         "GetPlayerData",
         "UnitGetRoom",
         "GetQuestDataByQuestNoInternal",
@@ -585,7 +585,7 @@
       "namespace": "D2Game",
       "calledFunctions": [
         "Q11_OnEndCallback",
-        "QUEST_SetStateAndBroadcast"
+        "SetStateAndBroadcast"
       ],
       "usedTypes": [
         "D2QuestDataStrc",
@@ -605,7 +605,7 @@
       ]
     },
     {
-      "name": "Q11_PlayCompletionSound",
+      "name": "PlayCompletionSound",
       "address": "0059a730",
       "lines": [
         {
@@ -615,7 +615,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q3",
       "calledFunctions": [
-        "Q11_PlayCompletionSound",
+        "PlayCompletionSound",
         "GetPlayerData",
         "GetQuestState",
         "SetupUpdateEvent_AttachEventSound"
@@ -641,7 +641,7 @@
       ]
     },
     {
-      "name": "Q11_CountPlayersNeedingViperAmulet",
+      "name": "CountPlayersNeedingViperAmulet",
       "address": "0059a770",
       "lines": [
         {
@@ -651,7 +651,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q3",
       "calledFunctions": [
-        "Q11_CountPlayersNeedingViperAmulet",
+        "CountPlayersNeedingViperAmulet",
         "HasQuestItem",
         "GetPlayerData",
         "GetQuestState",
@@ -681,7 +681,7 @@
       ]
     },
     {
-      "name": "OBJOP_A2Q3_ActivateTaintedSunAltar",
+      "name": "ObjOpActivateTaintedSunAltar",
       "address": "0059a7e0",
       "lines": [
         {
@@ -691,7 +691,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q3",
       "calledFunctions": [
-        "OBJOP_A2Q3_ActivateTaintedSunAltar",
+        "ObjOpActivateTaintedSunAltar",
         "GetQuestDataByQuestNoInternal",
         "GetPlayerData",
         "GetQuestState",
@@ -702,12 +702,12 @@
         "ChangeAnimMode",
         "DrlgEnvTaintedSunEnd",
         "IteratePlayerOrMonsterUnits",
-        "QUEST_DebugPrint",
-        "QUEST_SetStateFlag",
+        "DebugPrint",
+        "SetStateFlag",
         "NotifyPlayersAboutEvent",
         "SetQuestState",
         "UnsetQuestState",
-        "QUEST_SetQuestRecordState",
+        "SetQuestRecordState",
         "ITEM_RewardItemToDrop",
         "EditItemDataItemFlag",
         "RollChestDrops",
@@ -735,7 +735,7 @@
       ]
     },
     {
-      "name": "Q11_IsTaintedSunComplete",
+      "name": "IsTaintedSunComplete",
       "address": "0059ac20",
       "lines": [
         {
@@ -745,7 +745,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q3",
       "calledFunctions": [
-        "Q11_IsTaintedSunComplete",
+        "IsTaintedSunComplete",
         "GetQuestDataByQuestNoInternal"
       ],
       "usedTypes": [
@@ -761,7 +761,7 @@
       ]
     },
     {
-      "name": "Q11_InitTaintedSunForAct",
+      "name": "InitTaintedSunForAct",
       "address": "0059ac40",
       "lines": [
         {
@@ -772,7 +772,7 @@
       "namespace": "D2Game::Quests::QUESTS::A2Q3",
       "calledFunctions": [
         "DrlgEnvTaintedSunBegin",
-        "Q11_InitTaintedSunForAct",
+        "InitTaintedSunForAct",
         "GetQuestDataByQuestNoInternal"
       ],
       "usedTypes": [
@@ -793,7 +793,7 @@
       ]
     },
     {
-      "name": "Q11_GetTaintedSunFlag",
+      "name": "GetTaintedSunFlag",
       "address": "0059ac80",
       "lines": [
         {
@@ -803,7 +803,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q3",
       "calledFunctions": [
-        "Q11_GetTaintedSunFlag",
+        "GetTaintedSunFlag",
         "GetQuestDataByQuestNoInternal"
       ],
       "usedTypes": [
@@ -819,7 +819,7 @@
       ]
     },
     {
-      "name": "Q11_Callback11_ScrollMessage",
+      "name": "ScrollMessageCallback",
       "address": "0059ebe0",
       "lines": [
         {
@@ -829,20 +829,20 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q3",
       "calledFunctions": [
-        "Q11_Callback11_ScrollMessage",
-        "QUEST_SetStateAndBroadcast",
-        "QUEST_SetStateFlag",
+        "ScrollMessageCallback",
+        "SetStateAndBroadcast",
+        "SetStateFlag",
         "IteratePlayerOrMonsterUnits",
         "GetPlayerData",
         "GetQuestState",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "QUEST_SendNpcGossipPacket",
+        "SendNpcGossipPacket",
         "SetQuestState",
         "UnsetQuestState",
-        "QUESTGUID_AddPlayerToList",
-        "QUEST_SetQuestRecordState"
+        "AddPlayerToList",
+        "SetQuestRecordState"
       ],
       "usedTypes": [
         "D2QuestArgStrc",
@@ -864,7 +864,7 @@
       ]
     },
     {
-      "name": "Q11_TimerCheckDarkness",
+      "name": "TimerCheckDarkness",
       "address": "0059ed80",
       "lines": [
         {
@@ -874,8 +874,8 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q3",
       "calledFunctions": [
-        "Q11_TimerCheckDarkness",
-        "Q11_BeginTaintedSun",
+        "TimerCheckDarkness",
+        "BeginTaintedSun",
         "IteratePlayerOrMonsterUnits"
       ],
       "usedTypes": [
@@ -897,7 +897,7 @@
       ]
     },
     {
-      "name": "Q11_StartDarknessTimer",
+      "name": "StartDarknessTimer",
       "address": "0059edc0",
       "lines": [
         {
@@ -907,7 +907,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q3",
       "calledFunctions": [
-        "Q11_StartDarknessTimer",
+        "StartDarknessTimer",
         "GetQuestControlSeed",
         "SEED_RollRange",
         "AddQuestTimer"
@@ -925,7 +925,7 @@
       ]
     },
     {
-      "name": "Q11_Callback03_ChangedLevel",
+      "name": "ChangedLevelCallback",
       "address": "0059ee00",
       "lines": [
         {
@@ -935,12 +935,12 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q3",
       "calledFunctions": [
-        "Q11_StartDarknessTimer",
-        "Q11_Callback03_ChangedLevel",
-        "Q11_BeginTaintedSun",
+        "StartDarknessTimer",
+        "ChangedLevelCallback",
+        "BeginTaintedSun",
         "IteratePlayerOrMonsterUnits",
-        "QUESTGUID_RemovePlayerFromQuest",
-        "QUEST_SetStateFlag"
+        "RemovePlayerFromQuest",
+        "SetStateFlag"
       ],
       "usedTypes": [
         "D2QuestArgStrc",
@@ -961,7 +961,7 @@
       ]
     },
     {
-      "name": "Q11_InitData",
+      "name": "InitData",
       "address": "0059eea0",
       "lines": [
         {
@@ -971,10 +971,10 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q3",
       "calledFunctions": [
-        "Q11_InitData",
+        "InitData",
         "memset",
         "AllocServerMemory",
-        "QUESTGUID_SetPlayerCountToZero"
+        "SetPlayerCountToZero"
       ],
       "usedTypes": [
         "D2QuestDataA2Q3Strc",

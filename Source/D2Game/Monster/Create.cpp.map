@@ -4,7 +4,7 @@
   "file": "Source/D2Game/Monster/Create.cpp",
   "functions": [
     {
-      "name": "TXT_MonStats_GetBaseId_NoChecks",
+      "name": "MonStatsGetBaseIdNoChecks",
       "address": "00463830",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Game::Monster::Monster::Create",
       "calledFunctions": [
-        "TXT_MonStats_GetBaseId_NoChecks"
+        "MonStatsGetBaseIdNoChecks"
       ],
       "usedTypes": [
         "int32_t"
@@ -28,7 +28,7 @@
       ]
     },
     {
-      "name": "MONSTER_FindUnitInPartySlot",
+      "name": "FindUnitInPartySlot",
       "address": "005b1bc0",
       "lines": [
         {
@@ -38,7 +38,7 @@
       ],
       "namespace": "D2Game::Monster::Monster::Create",
       "calledFunctions": [
-        "MONSTER_FindUnitInPartySlot"
+        "FindUnitInPartySlot"
       ],
       "usedTypes": [
         "D2UnitNodeStrc",
@@ -59,7 +59,7 @@
       ]
     },
     {
-      "name": "MONSTER_SetClearPartyFlags",
+      "name": "SetClearPartyFlags",
       "address": "005b1c00",
       "lines": [
         {
@@ -69,8 +69,8 @@
       ],
       "namespace": "D2Game::Monster::Monster::Create",
       "calledFunctions": [
-        "MONSTER_SetClearPartyFlags",
-        "MONSTER_FindUnitInPartySlot"
+        "SetClearPartyFlags",
+        "FindUnitInPartySlot"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -100,7 +100,7 @@
       ]
     },
     {
-      "name": "MONSTER_EquipFromClassTable",
+      "name": "EquipFromClassTable",
       "address": "005b1c50",
       "lines": [
         {
@@ -110,11 +110,11 @@
       ],
       "namespace": "D2Game::Monster::Monster::Create",
       "calledFunctions": [
-        "MONSTER_EquipFromClassTable",
+        "EquipFromClassTable",
         "GetGamePointer",
         "StatsGetCurrentStat",
         "ConvertItemCodeToClassIdAndGetItemsTxtLine",
-        "MONSTER_CreateAndEquipItem"
+        "CreateAndEquipItem"
       ],
       "usedTypes": [
         "D2ItemsTxt",
@@ -131,7 +131,7 @@
       ]
     },
     {
-      "name": "MONSTER_OnCreateAttachQuests",
+      "name": "OnCreateAttachQuests",
       "address": "005b1cf0",
       "lines": [
         {
@@ -141,13 +141,13 @@
       ],
       "namespace": "D2Game::Monster::Monster::Create",
       "calledFunctions": [
-        "MONSTER_OnCreateAttachQuests",
-        "QUEST_AttachToUnitByQuestId",
-        "MONSTER_EquipFromClassTable",
+        "OnCreateAttachQuests",
+        "AttachToUnitByQuestId",
+        "EquipFromClassTable",
         "InitUmods",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
-        "QUEST_DispatchMonsterCreateToA2Q4",
+        "DispatchMonsterCreateToA2Q4",
         "SetUnsetSummonerFlags",
         "SetState"
       ],
@@ -169,7 +169,7 @@
       ]
     },
     {
-      "name": "MONSTER_ApplySpecialUmods",
+      "name": "sApplySpecialUmods",
       "address": "005b21b0",
       "lines": [
         {
@@ -179,7 +179,7 @@
       ],
       "namespace": "D2Game::Monster::Monster::Create",
       "calledFunctions": [
-        "MONSTER_ApplySpecialUmods",
+        "sApplySpecialUmods",
         "InitUmods"
       ],
       "usedTypes": [
@@ -309,7 +309,7 @@
       ]
     },
     {
-      "name": "SpawnMinions_BySlot",
+      "name": "SpawnMinionsBySlot",
       "address": "005b24e0",
       "lines": [
         {
@@ -319,7 +319,7 @@
       ],
       "namespace": "D2Game::Monster::Monster::Create",
       "calledFunctions": [
-        "SpawnMinions_BySlot",
+        "SpawnMinionsBySlot",
         "SpawnMonsterAtUnit",
         "AssignMinionOwner",
         "AddMinionToList"
@@ -364,7 +364,7 @@
       ]
     },
     {
-      "name": "SpawnMinions_ByPattern",
+      "name": "SpawnMinionsByPattern",
       "address": "005b2570",
       "lines": [
         {
@@ -374,7 +374,7 @@
       ],
       "namespace": "D2Game::Monster::Monster::Create",
       "calledFunctions": [
-        "SpawnMinions_ByPattern",
+        "SpawnMinionsByPattern",
         "UnitGetRoom",
         "GetXPos",
         "GetYPos",
@@ -470,7 +470,7 @@
       ]
     },
     {
-      "name": "MONSTER_SpawnMinionGroup",
+      "name": "sSpawnMinionGroup",
       "address": "005b2830",
       "lines": [
         {
@@ -480,12 +480,12 @@
       ],
       "namespace": "D2Game::Monster::Monster::Create",
       "calledFunctions": [
-        "MONSTER_SpawnMinionGroup",
+        "sSpawnMinionGroup",
         "GetUpgradeDataByMonStatsId",
-        "TXT_MonStats_GetBaseId_NoChecks",
+        "MonStatsGetBaseIdNoChecks",
         "AssignMinionOwner",
         "SEED_RollRangeInclusive",
-        "SpawnMinions_ByPattern",
+        "SpawnMinionsByPattern",
         "SpawnMonsterAtUnit",
         "GetGUID",
         "AddMinionToList"
@@ -529,16 +529,16 @@
         "DungeonFindRoomGame",
         "RandomRandomNumberSelector",
         "GetGridIndex",
-        "MONSTERAI_CanSpawnMonsterAt",
+        "CanSpawnMonsterAt",
         "CheckCollisionBlockAllWidth",
         "CreateUnit",
         "IncreaseMonsterSpawnCount",
         "DrlgRoomGetCoordListFromSubtilePos",
         "MONSTER_SetSpawnCoordList",
         "SetAlignment",
-        "MONSTER_ApplySpecialUmods",
-        "MONSTER_OnCreateAttachQuests",
-        "MONSTER_SpawnMinionGroup"
+        "sApplySpecialUmods",
+        "OnCreateAttachQuests",
+        "sSpawnMinionGroup"
       ],
       "usedTypes": [
         "D2DrlgRoomCoordsStrc",
@@ -931,7 +931,7 @@
       ]
     },
     {
-      "name": "SpawnMinions_AtXY",
+      "name": "SpawnMinionsAtXY",
       "address": "005b31b0",
       "lines": [
         {
@@ -941,7 +941,7 @@
       ],
       "namespace": "D2Game::Monster::Monster::Create",
       "calledFunctions": [
-        "SpawnMinions_AtXY",
+        "SpawnMinionsAtXY",
         "UnitGetRoom",
         "CreateMonster",
         "AssignMinionOwner",
@@ -1010,7 +1010,7 @@
         "SpawnMonsterAtUnitOffset",
         "CreateMonster",
         "SpawnMonsterSetOwnOwner",
-        "SpawnMinions_AtXY",
+        "SpawnMinionsAtXY",
         "SpawnMonsterAtRoomPos",
         "GetType",
         "GetGUID",
@@ -1068,7 +1068,7 @@
       ]
     },
     {
-      "name": "MONSTER_SpawnPredefinedAtUnit",
+      "name": "SpawnPredefinedAtUnit",
       "address": "005b34c0",
       "lines": [
         {
@@ -1078,7 +1078,7 @@
       ],
       "namespace": "D2Game::Monster::Monster::Create",
       "calledFunctions": [
-        "MONSTER_SpawnPredefinedAtUnit",
+        "SpawnPredefinedAtUnit",
         "GetXPos",
         "GetYPos",
         "SpawnMonsterAtUnitOffset"

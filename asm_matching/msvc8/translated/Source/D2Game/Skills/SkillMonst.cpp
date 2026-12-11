@@ -154,7 +154,7 @@ BOOL __fastcall SKILLMONST_SrvStFn42_FireHit(::SGAMEDATA * pGame, D2UnitStrc * p
           sDamage.dwHitClass = pSkillTxt->HitClass;
         }
 
-        Monsters::MONSTER_RecalculateCombatStats(pUnit, eD2MonsterAnimMode_ns::Skill1);
+        Monsters::RecalculateCombatStats(pUnit, eD2MonsterAnimMode_ns::Skill1);
       }
 
       UNIT::SUnitDmg::DAMAGE_CalculateAndApplyDamage(pGame, pUnit, pTarget, &sDamage, 0x80);
@@ -1224,7 +1224,7 @@ int __fastcall SKILLMONST_ResurrectUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit)
       pUnit->eUnitFlags |= UNITFLAG_ISVALIDTARGET | UNITFLAG_CANBEATTACKED | UNITFLAG_TARGETABLE;
       if (UnitGetType(pUnit) == UNIT_MONSTER) {
         pUnit->eUnitFlags |= UNITFLAG_NOXP | UNITFLAG_NOTC;
-        Monster::MONSTERAI_RescheduleThink(pGame, pUnit);
+        Monster::RescheduleThink(pGame, pUnit);
         Monster::MonsterRegion::DecreaseMonKillCount(pGame->pMonsterRegion, pUnit);
         Quests::QUESTS::AttachToUnit(pGame, pUnit, pRoom, 0);
         D2Common::PATH::DynamicPath::ChangeCollisionType(pUnit->pPath.pDynamicPath, 0x100);
@@ -1276,7 +1276,7 @@ int __fastcall SKILLMONST_ResurrectUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit)
     return 1;
 }
 
-// Server-side skill do-func (index 097) that resurrects the caster's targeted dead monster. Validates the target is dead and not immune, checks collision at the corpse's tile, calls SKILLMONST_ResurrectUnit, triggers the revived monster's AI lifecycle transition (MONSTERAI_ExecuteLifecycleTransition), and applies the skill's srvoverlay visual. Returns 1 on success, 0 on any validation failure.
+// Server-side skill do-func (index 097) that resurrects the caster's targeted dead monster. Validates the target is dead and not immune, checks collision at the corpse's tile, calls SKILLMONST_ResurrectUnit, triggers the revived monster's AI lifecycle transition (ExecuteLifecycleTransition), and applies the skill's srvoverlay visual. Returns 1 on success, 0 on any validation failure.
 // 1.14d mac: 0025f9c0
 BOOL __fastcall Skills_SrvDoFunc_097_ResurrectDeadMonster(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2RoomStrc* pRoom;
@@ -1330,10 +1330,10 @@ BOOL __fastcall Skills_SrvDoFunc_097_ResurrectDeadMonster(::SGAMEDATA * pGame, D
       SKILLMONST_ResurrectUnit(pGameSaved, pTarget);
       const eD2UnitType eResurrectedType = UnitGetType(pTarget);
       if (eResurrectedType == UNIT_MONSTER) {
-        eReviveMode = Monster::AI::MONSTERAI_GetResurrectMode(pTarget, static_cast<int32_t>(eResurrectedType));
-        Monster::MonsterMode::MONMODE_InitModeChange(pTarget, eReviveMode, &sMonKillData);
-        Monster::AI::MONSTERAI_GetResurrectMode(pTarget, 1);
-        Monster::MonsterMode::MONSTERAI_ExecuteLifecycleTransition(pGameForResurrect, &sMonKillData, (uint32_t)(eReviveMode != eD2MonsterAnimMode_ns::Sequence));
+        eReviveMode = Monster::AI::GetResurrectMode(pTarget, static_cast<int32_t>(eResurrectedType));
+        Monster::MonsterMode::MonmodeInitModeChange(pTarget, eReviveMode, &sMonKillData);
+        Monster::AI::GetResurrectMode(pTarget, 1);
+        Monster::MonsterMode::ExecuteLifecycleTransition(pGameForResurrect, &sMonKillData, (uint32_t)(eReviveMode != eD2MonsterAnimMode_ns::Sequence));
       }
 
       nSrvOverlay = pSkillsTxt->srvoverlay;
@@ -1749,7 +1749,7 @@ BOOL __fastcall Skills_SrvDoFunc_103_ChargeAndMeleeStrike(::SGAMEDATA * pGame, D
     return 1;
 }
 
-// Monster skill server do-func: spawns a predefined monster class at a target unit (or object resolved from path SP1). Resolves spawn class via SKILLS_GetSummonMonsterClassId, verifies target room is not a town, then calls MONSTER_SpawnPredefinedAtUnit.
+// Monster skill server do-func: spawns a predefined monster class at a target unit (or object resolved from path SP1). Resolves spawn class via SKILLS_GetSummonMonsterClassId, verifies target room is not a town, then calls SpawnPredefinedAtUnit.
 // 1.14d mac: 00260b35
 BOOL __fastcall Skills_SrvDoFunc_104_SpawnPredefinedAtTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2DynamicPathStrc* pDynamicPath;
@@ -1790,7 +1790,7 @@ BOOL __fastcall Skills_SrvDoFunc_104_SpawnPredefinedAtTarget(::SGAMEDATA * pGame
     }
 
     if (!D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom)) {
-      Monster::Create::MONSTER_SpawnPredefinedAtUnit(pGame, D2Common::Units::UnitGetRoom(pUnit_00), 0, 0, pUnit_00, nMonClassId, 0);
+      Monster::Create::SpawnPredefinedAtUnit(pGame, D2Common::Units::UnitGetRoom(pUnit_00), 0, 0, pUnit_00, nMonClassId, 0);
       return TRUE;
     }
     return FALSE;

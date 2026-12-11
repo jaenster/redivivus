@@ -687,10 +687,10 @@ BOOL __fastcall SKILLITEM_TownPortalScrollSpell(::SGAMEDATA * pGame, D2UnitStrc 
             pPrevPortalOwner = UNIT::SUnit::UNITS_FindPortalOwnerUnit(pGame, pNewPortal);
             if (pPrevPortalOwner) {
               Objects::OBJECTS_SetUnitIdInTimerArg(pPrevPortalOwner, UnitGetId(pUnit));
-              Quests::QUESTS::A5Q5::Q35_OnPlayerDeath(pGame, pPrevPortalOwner);
+              Quests::QUESTS::A5Q5::OnPlayerDeath(pGame, pPrevPortalOwner);
             }
 
-            Quests::QUESTS::A5Q5::Q35_OnPlayerDeath(pGame, pNewPortal);
+            Quests::QUESTS::A5Q5::OnPlayerDeath(pGame, pNewPortal);
           }
         }
         if (pItem) {
@@ -1273,7 +1273,7 @@ BOOL __fastcall SKILLITEM_pSpell07_OpenCube(::SGAMEDATA * pGame, D2UnitStrc * pU
 
 // ITEMSPELLFUNCS[10] pSpellInit (D2ItemSpellInit): returns 0 when ItemsGetLine
 // fails for pItem's class (-1 when pItem is NULL); otherwise casts SKILL_FireBall at level 1 with
-// SKILL_CastOnTargetUnit at GetTargetEx's unit, or with MONSTERAI_CastItemEffectSkill at the path
+// SkillCastOnTargetUnit at GetTargetEx's unit, or with CastItemEffectSkill at the path
 // target coords (GetXSP1/GetYSP1), and returns that BOOL. pTarget/nX/nY/eSkill are unused (table signature).
 // 1.14d mac: 0025c4db
 BOOL __fastcall ITEM_CastFireballOnTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pItem, D2UnitStrc * pTarget, int nX, int nY, eD2Skills eSkill) {
@@ -1293,13 +1293,13 @@ BOOL __fastcall ITEM_CastFireballOnTarget(::SGAMEDATA * pGame, D2UnitStrc * pUni
     D2UnitStrc* pCastTarget = UNIT::SUnit::GetTargetEx(pGame, pUnit);
     int32_t nCastParam = 0;
     if (pCastTarget) {
-      BVar1 = Monster::AI::SKILL_CastOnTargetUnit(pUnit, SKILL_FireBall, 1, pCastTarget, 0);
+      BVar1 = Monster::AI::SkillCastOnTargetUnit(pUnit, SKILL_FireBall, 1, pCastTarget, 0);
       return BVar1;
     }
 
     
     
-    BVar1 = Monster::AI::MONSTERAI_CastItemEffectSkill(pUnit, SKILL_FireBall, 1, (uint32_t)(D2Common::PATH::DynamicPath::GetXSP1(pUnit->pPath.pDynamicPath)), (uint32_t)(D2Common::PATH::DynamicPath::GetYSP1(pUnit->pPath.pDynamicPath)), nCastParam);
+    BVar1 = Monster::AI::CastItemEffectSkill(pUnit, SKILL_FireBall, 1, (uint32_t)(D2Common::PATH::DynamicPath::GetXSP1(pUnit->pPath.pDynamicPath)), (uint32_t)(D2Common::PATH::DynamicPath::GetYSP1(pUnit->pPath.pDynamicPath)), nCastParam);
     return BVar1;
 }
 
@@ -1311,7 +1311,7 @@ BOOL __fastcall SKILLITEM_CastExplosivePotionSkill(::SGAMEDATA * pGame, D2UnitSt
       return 0;
     }
 
-    BOOL BVar1 = Monster::AI::MONSTERAI_CastItemEffectSkill(pUnit, SKILL_FireBall, 1, nX & 0xffff, nY & 0xffff, 0);
+    BOOL BVar1 = Monster::AI::CastItemEffectSkill(pUnit, SKILL_FireBall, 1, nX & 0xffff, nY & 0xffff, 0);
     return BVar1;
 }
 
@@ -1689,7 +1689,7 @@ BOOL __fastcall ITEMEVENT_ChanceToFear(::SGAMEDATA * pGame, uint32_t nUnitEvent,
       return 0;
     }
 
-    Monster::AI::MONSTERAI_ApplyTerrorToMonster(pGame, pUnit, pTarget, 0x82, 0x14, 0x14);
+    Monster::AI::ApplyTerrorToMonster(pGame, pUnit, pTarget, 0x82, 0x14, 0x14);
     return 1;
 }
 
@@ -2093,7 +2093,7 @@ BOOL __fastcall ITEMEVENT_SlowTarget(::SGAMEDATA * pGame, uint32_t nUnitEvent, D
     return 1;
 }
 
-// Item hit-event handler for "Cast on Attack" procs. Reads proc chance and proc skill/level from the item stat encoding. Only fires when pParam indicates an attack swing (bit 0x20 clear or pParam null). Rolls unit seed against chance; on success spawns the proc skill on the target unit via SKILL_CastOnTargetUnit, or at the caster's position via MONSTERAI_CastItemEffectSkill if no target. Self-targeted skills (flags4 bit 0x20) cast on pTarget instead.
+// Item hit-event handler for "Cast on Attack" procs. Reads proc chance and proc skill/level from the item stat encoding. Only fires when pParam indicates an attack swing (bit 0x20 clear or pParam null). Rolls unit seed against chance; on success spawns the proc skill on the target unit via SkillCastOnTargetUnit, or at the caster's position via CastItemEffectSkill if no target. Self-targeted skills (flags4 bit 0x20) cast on pTarget instead.
 // 1.14d mac: 0025a3f5
 BOOL __fastcall ITEMEVENT_CastOnAttack(::SGAMEDATA * pGame, uint32_t nUnitEvent, D2UnitStrc * pUnit, D2UnitStrc * pTarget, D2DamageStrc * pDamage, uint32_t eSkill, int32_t nSkillLvl) {
     
@@ -2120,26 +2120,26 @@ BOOL __fastcall ITEMEVENT_CastOnAttack(::SGAMEDATA * pGame, uint32_t nUnitEvent,
     }
     if (pSkillsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[5]) {
       if (pTarget) {
-        Monster::AI::SKILL_CastOnTargetUnit(pTarget, eProcSkill, nSkillLevel, pTarget, 0);
+        Monster::AI::SkillCastOnTargetUnit(pTarget, eProcSkill, nSkillLevel, pTarget, 0);
         return 1;
       }
     } else {
       
       nProcChance = 1;
       if (pTarget) {
-        Monster::AI::SKILL_CastOnTargetUnit(pUnit, eProcSkill, nSkillLevel, pTarget, 1);
+        Monster::AI::SkillCastOnTargetUnit(pUnit, eProcSkill, nSkillLevel, pTarget, 1);
         return 1;
       }
 
       
       
-      Monster::AI::MONSTERAI_CastItemEffectSkill(pUnit, eProcSkill, nSkillLevel, (uint32_t)(D2Common::PATH::DynamicPath::GetXSP1(pUnit->pPath.pDynamicPath)), (uint32_t)(D2Common::PATH::DynamicPath::GetYSP1(pUnit->pPath.pDynamicPath)), nProcChance);
+      Monster::AI::CastItemEffectSkill(pUnit, eProcSkill, nSkillLevel, (uint32_t)(D2Common::PATH::DynamicPath::GetXSP1(pUnit->pPath.pDynamicPath)), (uint32_t)(D2Common::PATH::DynamicPath::GetYSP1(pUnit->pPath.pDynamicPath)), nProcChance);
     }
 
     return 1;
 }
 
-// Item hit-event handler for "Cast when Striking" procs. Reads proc chance and proc skill/level from the item stat encoding. Only fires when pParam bit 0x4 (striking flag) is set. Rolls unit seed against chance; on success casts the proc skill on pTarget via SKILL_CastOnTargetUnit, or at the caster's position via MONSTERAI_CastItemEffectSkill if no target. Returns 1 if the skill was cast.
+// Item hit-event handler for "Cast when Striking" procs. Reads proc chance and proc skill/level from the item stat encoding. Only fires when pParam bit 0x4 (striking flag) is set. Rolls unit seed against chance; on success casts the proc skill on pTarget via SkillCastOnTargetUnit, or at the caster's position via CastItemEffectSkill if no target. Returns 1 if the skill was cast.
 // 1.14d mac: 0025a586
 BOOL __fastcall ITEMEVENT_SkillOnGetHit(::SGAMEDATA * pGame, uint32_t nUnitEvent, D2UnitStrc * pUnit, D2UnitStrc * pTarget, D2DamageStrc * pDamage, uint32_t eSkill, int32_t nSkillLvl) {
     if (!pUnit) {
@@ -2171,9 +2171,9 @@ BOOL __fastcall ITEMEVENT_SkillOnGetHit(::SGAMEDATA * pGame, uint32_t nUnitEvent
     }
 
     if (!pTarget) {
-      Monster::AI::MONSTERAI_CastItemEffectSkill(pUnit, eProcSkill, nProcSkillLevel, D2Common::PATH::DynamicPath::GetXSP1(pUnit->pPath.pDynamicPath), D2Common::PATH::DynamicPath::GetYSP1(pUnit->pPath.pDynamicPath), 0);
+      Monster::AI::CastItemEffectSkill(pUnit, eProcSkill, nProcSkillLevel, D2Common::PATH::DynamicPath::GetXSP1(pUnit->pPath.pDynamicPath), D2Common::PATH::DynamicPath::GetYSP1(pUnit->pPath.pDynamicPath), 0);
     } else {
-      Monster::AI::SKILL_CastOnTargetUnit(pUnit, eProcSkill, nProcSkillLevel, pTarget, 0);
+      Monster::AI::SkillCastOnTargetUnit(pUnit, eProcSkill, nProcSkillLevel, pTarget, 0);
     }
 
     return 1;
@@ -2209,9 +2209,9 @@ BOOL __fastcall ITEMEVENT_CastOnDeath(::SGAMEDATA * pGame, uint32_t nUnitEvent, 
       
       
       
-      Monster::AI::MONSTERAI_CastItemEffectSkill(pUnit, eProcSkill, eSkillLevel, (uint32_t)(D2Common::PATH::DynamicPath::GetXSP1(pUnit->pPath.pDynamicPath)), (uint32_t)(D2Common::PATH::DynamicPath::GetYSP1(pUnit->pPath.pDynamicPath)), nProcChance);
+      Monster::AI::CastItemEffectSkill(pUnit, eProcSkill, eSkillLevel, (uint32_t)(D2Common::PATH::DynamicPath::GetXSP1(pUnit->pPath.pDynamicPath)), (uint32_t)(D2Common::PATH::DynamicPath::GetYSP1(pUnit->pPath.pDynamicPath)), nProcChance);
     } else {
-      Monster::AI::SKILL_CastOnTargetUnit(pUnit, eProcSkill, eSkillLevel, pTarget, 0);
+      Monster::AI::SkillCastOnTargetUnit(pUnit, eProcSkill, eSkillLevel, pTarget, 0);
     }
 
     return 1;
@@ -2273,10 +2273,10 @@ BOOL __fastcall SKILLITEM_ReanimateMonsterCallback(::SGAMEDATA * pGame, uint32_t
     }
 
     pRevived->eUnitFlags |= UNITFLAG_NOXP | UNITFLAG_NOTC | UNITFLAG_ISVALIDTARGET | UNITFLAG_CANBEATTACKED | UNITFLAG_TARGETABLE;
-    Monster::AI::AttachCorrectAiFunctionToMonster(pGame, pRevived, UNIT::Monster::GetAiGeneral(pRevived), 0);
-    Monster::MONSTERAI_RescheduleThink(pGame, pRevived);
+    Monster::AI::AttachCorrectAiFuncToMonster(pGame, pRevived, UNIT::Monster::GetAiGeneral(pRevived), 0);
+    Monster::RescheduleThink(pGame, pRevived);
     Ai::AiGeneral::AssignMinionOwner(pGame, pRevived, GetGUIDInline(pOwnerUnit), GetTypeInline(pOwnerUnit), 0, 0);
-    Monster::AI::MONSTERAI_SetOwnerGUIDAndType(pRevived, pOwnerUnit);
+    Monster::AI::SetOwnerGUIDAndType(pRevived, pOwnerUnit);
     GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pRevived, UNITEVENTCALLBACK_AITHINK, 0);
     GAME::Event::SetEvent(pGame, pRevived, 2, pGame->dwGameFrame + 0x19, 0, 0);
     UNIT::SUnit::SetAlignment(pRevived, '\x02', 0);
@@ -2288,14 +2288,14 @@ BOOL __fastcall SKILLITEM_ReanimateMonsterCallback(::SGAMEDATA * pGame, uint32_t
     D2Common::PATH::DynamicPath::UpdateCollisionWidth(pRevived);
     if (pMonStats2->byResurrectMode == '\x0e') {
       D2SkillStrc* pSkill;
-      Monster::MonsterMode::MONMODE_InitModeChange(pRevived, eD2MonsterAnimMode_ns::Sequence, &sKillStrc);
+      Monster::MonsterMode::MonmodeInitModeChange(pRevived, eD2MonsterAnimMode_ns::Sequence, &sKillStrc);
       pSkill = D2Common::Skills::GetSkillByIdAndOwner(pRevived, SKILL_SkeletonRaise, -1);
       D2Common::Units::SetCurrentSkill(pRevived, pSkill);
       D2Common::PATH::DynamicPath::SetStepNum(pRevived->pPath.pDynamicPath, 1);
       sKillStrc.pTargetUnit = 0;
       sKillStrc.nTargetX = nCorpseSpawnX;
       sKillStrc.nTargetY = nCorpseY;
-      Monster::MonsterMode::MONSTERAI_ExecuteLifecycleTransition(pGame, &sKillStrc, 0);
+      Monster::MonsterMode::ExecuteLifecycleTransition(pGame, &sKillStrc, 0);
     }
 
     D2Common::DATATBLS::ItemStats::SetState(pRevived, STATE_corpse_noselect, 1);

@@ -1602,7 +1602,7 @@
       "namespace": "D2Game::UNIT::SUnit",
       "calledFunctions": [
         "UNITS_CheckSkillTargetAlignment",
-        "AIGENERAL_GetOwnerData"
+        "GetOwnerData"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1970,10 +1970,10 @@
         "GetActNoFromLevelNumber",
         "AllocDynamicPath",
         "PLAYER_MoveToLocationWithTimeout",
-        "MONSTER_SetVelocityAndTransition",
+        "SetVelocityAndTransition",
         "IsRoomOccupied",
         "UNITS_ClearUpdateData",
-        "MONSTERAI_RescheduleThink",
+        "RescheduleThink",
         "ObjectsGetLine",
         "InitStaticPath",
         "BlockCollisionPath",
@@ -2046,10 +2046,10 @@
         "RemoveUnitCollision",
         "SetUnitCollisionPattern",
         "ChangeCollisionType",
-        "MONSTER_SetVelocityAndTransition",
+        "SetVelocityAndTransition",
         "IsRoomOccupied",
         "UNITS_ClearUpdateData",
-        "MONSTERAI_RescheduleThink",
+        "RescheduleThink",
         "CheckIfMonsterIsDead",
         "ObjectsGetLine",
         "InitStaticPath",
@@ -2176,7 +2176,7 @@
       "calledFunctions": [
         "UNITS_CanUseSkillOnTarget",
         "SkillsGetLine",
-        "AIGENERAL_GetOwnerData",
+        "GetOwnerData",
         "GetPartyId",
         "FindUnitFromTable"
       ],
@@ -2343,7 +2343,7 @@
         "GetUnitSizeX",
         "GetFreeCoordinatesWithNeighboorRooms",
         "DrlgRoomGetLevelIdFromRoom",
-        "QUEST_CheckSpecialLevelCondition",
+        "CheckSpecialLevelCondition",
         "SUNIT_RelocateUnit",
         "SUNIT_GetClient",
         "PLRMODES_MoveToLocation",
@@ -2400,7 +2400,7 @@
         "UNITS_IncrementUnitGUIDCounter",
         "STRUCT_FillPlayerUnit",
         "TARGETS_AddTargetToTrackingList",
-        "STRUCT_FillDataMonster",
+        "FillDataMonster",
         "AllocServerMemory",
         "memset",
         "ObjectsGetLine",
@@ -2562,7 +2562,7 @@
         "PLAYER_FreeAllResources",
         "FreePath",
         "MONSTER_FreeUnitNodes",
-        "MONSTER_FreeAllResources",
+        "FreeAllResources",
         "OBJECT_FreeObjectData",
         "FreeStaticPath",
         "FreeServerMemory",
@@ -2705,7 +2705,7 @@
         "SpawnUnitByType",
         "GetMonsterMapAi",
         "TransferMapAI",
-        "QUEST_DispatchPresetObjectLoad"
+        "DispatchPresetObjectLoad"
       ],
       "usedTypes": [
         "D2DrlgRoomCoordsStrc",

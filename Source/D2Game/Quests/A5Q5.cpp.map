@@ -4,7 +4,7 @@
   "file": "Source/D2Game/Quests/A5Q5.cpp",
   "functions": [
     {
-      "name": "Q35_ResetAncientsStatues",
+      "name": "ResetAncientsStatues",
       "address": "0058bd50",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q5",
       "calledFunctions": [
-        "Q35_ResetAncientsStatues",
+        "ResetAncientsStatues",
         "FindUnitFromTable",
         "ChangeAnimMode",
         "ObjectsGetLine",
@@ -41,7 +41,7 @@
       ]
     },
     {
-      "name": "Q35_NotifyQuestState",
+      "name": "NotifyQuestState",
       "address": "0058be20",
       "lines": [
         {
@@ -51,10 +51,10 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q5",
       "calledFunctions": [
-        "Q35_NotifyQuestState",
+        "NotifyQuestState",
         "GetPlayerData",
         "GetQuestState",
-        "QUEST_SendQuestUpdateToPlayer"
+        "SendQuestUpdateToPlayer"
       ],
       "usedTypes": [
         "D2BitBufferStrc",
@@ -79,7 +79,7 @@
       ]
     },
     {
-      "name": "Q35_Callback02_NpcDeactivate",
+      "name": "NpcDeactivateCallback",
       "address": "0058be80",
       "lines": [
         {
@@ -89,8 +89,8 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q5",
       "calledFunctions": [
-        "QUEST_SetStateAndBroadcast",
-        "Q35_Callback02_NpcDeactivate"
+        "SetStateAndBroadcast",
+        "NpcDeactivateCallback"
       ],
       "usedTypes": [
         "D2QuestArgStrc",
@@ -110,7 +110,7 @@
       ]
     },
     {
-      "name": "Q35_KillAndRemoveAncient",
+      "name": "sKillAndRemoveAncient",
       "address": "0058bec0",
       "lines": [
         {
@@ -120,13 +120,13 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q5",
       "calledFunctions": [
-        "Q35_KillAndRemoveAncient",
+        "sKillAndRemoveAncient",
         "FindUnitFromTable",
         "StatsGetState",
         "SetUninterruptableState",
         "UnitGetRoom",
-        "MONMODE_InitModeChange",
-        "MONSTERAI_ExecuteLifecycleTransition",
+        "MonmodeInitModeChange",
+        "ExecuteLifecycleTransition",
         "AllocDrlgDelete",
         "RemoveCollisionVector",
         "RemoveUnitFromRoom"
@@ -152,7 +152,7 @@
       ]
     },
     {
-      "name": "Q35_PrepareAncientsForBattle",
+      "name": "PrepareAncientsForBattle",
       "address": "0058bf40",
       "lines": [
         {
@@ -162,7 +162,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q5",
       "calledFunctions": [
-        "Q35_PrepareAncientsForBattle",
+        "PrepareAncientsForBattle",
         "FindUnitFromTable",
         "UnitGetRoom",
         "ToggleHasPortalFlagRoom",
@@ -189,7 +189,7 @@
       ]
     },
     {
-      "name": "Q35_ResetAncientsArena",
+      "name": "sResetAncientsArena",
       "address": "0058c000",
       "lines": [
         {
@@ -199,8 +199,8 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q5",
       "calledFunctions": [
-        "Q35_KillAndRemoveAncient",
-        "Q35_ResetAncientsArena",
+        "sKillAndRemoveAncient",
+        "sResetAncientsArena",
         "SUNITINACTIVE_RemoveInactiveUnitByTypeAndId",
         "FindUnitFromTable",
         "ChangeAnimMode"
@@ -228,7 +228,7 @@
       ]
     },
     {
-      "name": "Q35_SpawnAncientTimer",
+      "name": "SpawnAncientTimer",
       "address": "0058c0e0",
       "lines": [
         {
@@ -238,10 +238,10 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q5",
       "calledFunctions": [
-        "Q35_SpawnAncientTimer",
-        "Q35_ResetAncientsArena",
+        "SpawnAncientTimer",
+        "sResetAncientsArena",
         "GetCoords",
-        "QUEST_SpawnSuperUniqueAtPoint",
+        "SpawnSuperUniqueAtPoint",
         "SetEvent",
         "ChangeAnimMode"
       ],
@@ -265,7 +265,7 @@
       ]
     },
     {
-      "name": "Q35_UpdateQuestStep",
+      "name": "UpdateQuestStep",
       "address": "0058c210",
       "lines": [
         {
@@ -275,7 +275,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q5",
       "calledFunctions": [
-        "Q35_UpdateQuestStep",
+        "UpdateQuestStep",
         "GetPlayerData",
         "GetQuestState",
         "GetUnitStat",
@@ -307,7 +307,7 @@
       ]
     },
     {
-      "name": "Q35_Callback11_ScrollMessage",
+      "name": "ScrollMessageCallback",
       "address": "0058c290",
       "lines": [
         {
@@ -317,11 +317,11 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q5",
       "calledFunctions": [
-        "Q35_Callback11_ScrollMessage",
-        "QUEST_SetStateFlag",
-        "QUEST_SetStateAndBroadcast",
+        "ScrollMessageCallback",
+        "SetStateFlag",
+        "SetStateAndBroadcast",
         "IteratePlayerOrMonsterUnits",
-        "Q35_PrepareAncientsForBattle",
+        "PrepareAncientsForBattle",
         "GetPlayerData",
         "SetQuestState",
         "GetQuestBitBuffer"
@@ -350,7 +350,7 @@
       ]
     },
     {
-      "name": "Q35_Callback00_NpcActivate",
+      "name": "NpcActivateCallback",
       "address": "0058c440",
       "lines": [
         {
@@ -360,7 +360,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q5",
       "calledFunctions": [
-        "Q35_Callback00_NpcActivate",
+        "NpcActivateCallback",
         "GetPlayerData",
         "GetQuestState",
         "AddGossipMessageOnMonster"
@@ -401,7 +401,7 @@
       "namespace": "D2Game::Quests::QUESTS::A5Q5",
       "calledFunctions": [
         "RewardExperienceFromAncients",
-        "QUEST_SendQuestInfoToUnit",
+        "SendQuestInfoToUnit",
         "ExperienceGetMaxLevel",
         "StatsGetCurrentStat",
         "ExperienceGetLineLevel",
@@ -428,7 +428,7 @@
       ]
     },
     {
-      "name": "Q35_SetCompleteForPartyMember",
+      "name": "SetCompleteForPartyMember",
       "address": "0058c6d0",
       "lines": [
         {
@@ -438,7 +438,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q5",
       "calledFunctions": [
-        "Q35_SetCompleteForPartyMember",
+        "SetCompleteForPartyMember",
         "GetPlayerData",
         "GetQuestState",
         "GetUnitStat",
@@ -475,7 +475,7 @@
       ]
     },
     {
-      "name": "Q35_Callback10_PlayerLeavesGame",
+      "name": "PlayerLeavesGameCallback",
       "address": "0058c750",
       "lines": [
         {
@@ -485,8 +485,8 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q5",
       "calledFunctions": [
-        "Q35_Callback10_PlayerLeavesGame",
-        "QUESTGUID_RemovePlayerFromList"
+        "PlayerLeavesGameCallback",
+        "RemovePlayerFromList"
       ],
       "usedTypes": [
         "D2QuestArgStrc",
@@ -505,7 +505,7 @@
       ]
     },
     {
-      "name": "Q35_SetCannotComplete",
+      "name": "SetCannotComplete",
       "address": "0058c780",
       "lines": [
         {
@@ -515,11 +515,11 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q5",
       "calledFunctions": [
-        "Q35_SetCannotComplete",
+        "SetCannotComplete",
         "GetPlayerData",
         "GetQuestState",
         "SetQuestState",
-        "QUEST_SendQuestStatePacket"
+        "SendQuestStatePacket"
       ],
       "usedTypes": [
         "D2BitBufferStrc",
@@ -544,7 +544,7 @@
       ]
     },
     {
-      "name": "Q35_OnAncientsDefeated",
+      "name": "OnAncientsDefeated",
       "address": "0058c7e0",
       "lines": [
         {
@@ -554,7 +554,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q5",
       "calledFunctions": [
-        "Q35_OnAncientsDefeated",
+        "OnAncientsDefeated",
         "UnitGetRoom",
         "GetQuestDataByQuestNoInternal",
         "GetInstructionPointer",
@@ -597,7 +597,7 @@
       ]
     },
     {
-      "name": "Q35_FireAncientDeathMissile",
+      "name": "sFireAncientDeathMissile",
       "address": "0058c8d0",
       "lines": [
         {
@@ -607,7 +607,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q5",
       "calledFunctions": [
-        "Q35_FireAncientDeathMissile",
+        "sFireAncientDeathMissile",
         "FindUnitFromTable",
         "memset",
         "GetXPos",
@@ -639,7 +639,7 @@
       ]
     },
     {
-      "name": "Q35_Callback08_MonsterKilled",
+      "name": "MonsterKilledCallback",
       "address": "0058c9a0",
       "lines": [
         {
@@ -649,11 +649,11 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q5",
       "calledFunctions": [
-        "Q35_OnAncientsDefeated",
-        "Q35_SetCannotComplete",
-        "Q35_Callback08_MonsterKilled",
+        "OnAncientsDefeated",
+        "SetCannotComplete",
+        "MonsterKilledCallback",
         "AddQuestTimer",
-        "Q35_FireAncientDeathMissile",
+        "sFireAncientDeathMissile",
         "NotifyPlayersAboutEvent",
         "GetQuestBitBuffer",
         "GetQuestState",
@@ -661,7 +661,7 @@
         "SetQuestState",
         "RewardExperienceFromAncients",
         "IteratePlayerOrMonsterUnits",
-        "QUEST_SetStateFlag",
+        "SetStateFlag",
         "UnitGetRoom",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
@@ -670,7 +670,7 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "QUEST_SetStateAndBroadcast"
+        "SetStateAndBroadcast"
       ],
       "usedTypes": [
         "D2BitBufferStrc",
@@ -695,7 +695,7 @@
       ]
     },
     {
-      "name": "Q35_Callback03_ChangedLevel",
+      "name": "ChangedLevelCallback",
       "address": "0058cba0",
       "lines": [
         {
@@ -705,12 +705,12 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q5",
       "calledFunctions": [
-        "Q35_Callback03_ChangedLevel",
-        "QUESTGUID_RemovePlayerFromQuest",
+        "ChangedLevelCallback",
+        "RemovePlayerFromQuest",
         "GetPlayerData",
         "GetQuestState",
-        "QUEST_SetStateFlag",
-        "QUEST_SetStateAndBroadcast",
+        "SetStateFlag",
+        "SetStateAndBroadcast",
         "IteratePlayerOrMonsterUnits",
         "FindUnitFromTable",
         "ChangeAnimMode"
@@ -736,7 +736,7 @@
       ]
     },
     {
-      "name": "Q35_ActiveFilter",
+      "name": "ActiveFilter",
       "address": "0058ccf0",
       "lines": [
         {
@@ -746,7 +746,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q5",
       "calledFunctions": [
-        "Q35_ActiveFilter",
+        "ActiveFilter",
         "GetQuestState"
       ],
       "usedTypes": [
@@ -780,7 +780,7 @@
       ]
     },
     {
-      "name": "Q35_SequenceFilter",
+      "name": "SequenceFilter",
       "address": "0058cd30",
       "lines": [
         {
@@ -790,7 +790,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q5",
       "calledFunctions": [
-        "Q35_SequenceFilter",
+        "SequenceFilter",
         "GetQuestDataByQuestNoInternal",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -809,7 +809,7 @@
       ]
     },
     {
-      "name": "Q35_Callback13_PlayerStartedGame",
+      "name": "PlayerStartedGameCallback",
       "address": "0058cda0",
       "lines": [
         {
@@ -819,7 +819,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q5",
       "calledFunctions": [
-        "Q35_Callback13_PlayerStartedGame",
+        "PlayerStartedGameCallback",
         "GetPlayerData",
         "GetQuestState"
       ],
@@ -843,7 +843,7 @@
       ]
     },
     {
-      "name": "Q35_InitData",
+      "name": "InitData",
       "address": "0058ce30",
       "lines": [
         {
@@ -853,7 +853,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q5",
       "calledFunctions": [
-        "Q35_InitData",
+        "InitData",
         "memset",
         "AllocServerMemory"
       ],
@@ -871,7 +871,7 @@
       ]
     },
     {
-      "name": "Q35_OnPlayerDeath",
+      "name": "OnPlayerDeath",
       "address": "0058cf00",
       "lines": [
         {
@@ -881,11 +881,11 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q5",
       "calledFunctions": [
-        "Q35_OnPlayerDeath",
+        "OnPlayerDeath",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
         "GetQuestDataByQuestNoInternal",
-        "Q35_ResetAncientsArena"
+        "sResetAncientsArena"
       ],
       "usedTypes": [
         "D2QuestDataStrc",
@@ -907,7 +907,7 @@
       ]
     },
     {
-      "name": "QUEST_OnPlayerLeaveArreatSummit",
+      "name": "OnPlayerLeaveArreatSummit",
       "address": "0058cf50",
       "lines": [
         {
@@ -917,7 +917,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q5",
       "calledFunctions": [
-        "QUEST_OnPlayerLeaveArreatSummit",
+        "OnPlayerLeaveArreatSummit",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
         "GetQuestDataByQuestNoInternal"
@@ -969,7 +969,7 @@
       ]
     },
     {
-      "name": "Q35_GetAncientsState",
+      "name": "GetAncientsState",
       "address": "0058cfb0",
       "lines": [
         {
@@ -979,7 +979,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q5",
       "calledFunctions": [
-        "Q35_GetAncientsState",
+        "GetAncientsState",
         "GetQuestDataByQuestNoInternal"
       ],
       "usedTypes": [
@@ -995,7 +995,7 @@
       ]
     },
     {
-      "name": "Q35_Noop",
+      "name": "OnUniqueMonsterSpawned",
       "address": "0058cfd0",
       "lines": [
         {
@@ -1005,12 +1005,12 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q5",
       "calledFunctions": [
-        "Q35_Noop"
+        "OnUniqueMonsterSpawned"
       ],
       "dh": "ae4ac35d"
     },
     {
-      "name": "Q35_IsAncientsActive",
+      "name": "IsAncientsActive",
       "address": "0058cfe0",
       "lines": [
         {
@@ -1020,7 +1020,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q5",
       "calledFunctions": [
-        "Q35_IsAncientsActive",
+        "IsAncientsActive",
         "GetQuestDataByQuestNoInternal"
       ],
       "usedTypes": [
@@ -1036,7 +1036,7 @@
       ]
     },
     {
-      "name": "Q35_AreAncientsReadyToFight",
+      "name": "AreAncientsReadyToFight",
       "address": "0058d000",
       "lines": [
         {
@@ -1046,7 +1046,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q5",
       "calledFunctions": [
-        "Q35_AreAncientsReadyToFight",
+        "AreAncientsReadyToFight",
         "GetQuestDataByQuestNoInternal"
       ],
       "usedTypes": [
@@ -1062,7 +1062,7 @@
       ]
     },
     {
-      "name": "Q35_FindAncientByClassId",
+      "name": "FindAncientByClassId",
       "address": "0058d030",
       "lines": [
         {
@@ -1072,7 +1072,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q5",
       "calledFunctions": [
-        "Q35_FindAncientByClassId",
+        "FindAncientByClassId",
         "GetQuestDataByQuestNoInternal",
         "FindUnitFromTable"
       ],
@@ -1096,7 +1096,7 @@
       ]
     },
     {
-      "name": "Q35_CheckQuestNotStarted",
+      "name": "CheckQuestNotStarted",
       "address": "0058d090",
       "lines": [
         {
@@ -1106,7 +1106,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q5",
       "calledFunctions": [
-        "Q35_CheckQuestNotStarted",
+        "CheckQuestNotStarted",
         "GetQuestDataByQuestNoInternal"
       ],
       "usedTypes": [
@@ -1132,7 +1132,7 @@
       ]
     },
     {
-      "name": "Q35_SetStatueAnimMode",
+      "name": "sSetStatueAnimMode",
       "address": "0058d0c0",
       "lines": [
         {
@@ -1142,7 +1142,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q5",
       "calledFunctions": [
-        "Q35_SetStatueAnimMode",
+        "sSetStatueAnimMode",
         "ChangeAnimMode"
       ],
       "usedTypes": [
@@ -1163,7 +1163,7 @@
       ]
     },
     {
-      "name": "Objects_InitFn65_AncientStatue2",
+      "name": "InitFuncAncientStatue2",
       "address": "0058d110",
       "lines": [
         {
@@ -1173,9 +1173,9 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q5",
       "calledFunctions": [
-        "Objects_InitFn65_AncientStatue2",
+        "InitFuncAncientStatue2",
         "GetQuestDataByQuestNoInternal",
-        "Q35_SetStatueAnimMode"
+        "sSetStatueAnimMode"
       ],
       "usedTypes": [
         "D2ObjectInitFnArg",
@@ -1191,7 +1191,7 @@
       ]
     },
     {
-      "name": "Objects_InitFn63_AncientStatue3",
+      "name": "InitFuncAncientStatue3",
       "address": "0058d150",
       "lines": [
         {
@@ -1201,9 +1201,9 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q5",
       "calledFunctions": [
-        "Objects_InitFn63_AncientStatue3",
+        "InitFuncAncientStatue3",
         "GetQuestDataByQuestNoInternal",
-        "Q35_SetStatueAnimMode"
+        "sSetStatueAnimMode"
       ],
       "usedTypes": [
         "D2ObjectInitFnArg",
@@ -1219,7 +1219,7 @@
       ]
     },
     {
-      "name": "Objects_InitFn64_AncientStatue1",
+      "name": "InitFuncAncientStatue1",
       "address": "0058d190",
       "lines": [
         {
@@ -1229,9 +1229,9 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q5",
       "calledFunctions": [
-        "Objects_InitFn64_AncientStatue1",
+        "InitFuncAncientStatue1",
         "GetQuestDataByQuestNoInternal",
-        "Q35_SetStatueAnimMode"
+        "sSetStatueAnimMode"
       ],
       "usedTypes": [
         "D2ObjectInitFnArg",
@@ -1267,7 +1267,7 @@
       ]
     },
     {
-      "name": "OBJOP_A5Q5_AncientsTriggerSound1",
+      "name": "ObjOpAncientsTriggerSound1",
       "address": "0058d1e0",
       "lines": [
         {
@@ -1277,7 +1277,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q5",
       "calledFunctions": [
-        "OBJOP_A5Q5_AncientsTriggerSound1",
+        "ObjOpAncientsTriggerSound1",
         "SetupUpdateEvent_AttachEventSound"
       ],
       "usedTypes": [
@@ -1292,7 +1292,7 @@
       ]
     },
     {
-      "name": "OBJOP_A5Q5_AncientsTriggerSound2",
+      "name": "ObjOpAncientsTriggerSound2",
       "address": "0058d200",
       "lines": [
         {
@@ -1302,7 +1302,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q5",
       "calledFunctions": [
-        "OBJOP_A5Q5_AncientsTriggerSound2",
+        "ObjOpAncientsTriggerSound2",
         "SetupUpdateEvent_AttachEventSound"
       ],
       "usedTypes": [
@@ -1317,7 +1317,7 @@
       ]
     },
     {
-      "name": "OBJOP_A5Q5_AncientsTriggerSound3",
+      "name": "ObjOpAncientsTriggerSound3",
       "address": "0058d220",
       "lines": [
         {
@@ -1327,7 +1327,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q5",
       "calledFunctions": [
-        "OBJOP_A5Q5_AncientsTriggerSound3",
+        "ObjOpAncientsTriggerSound3",
         "SetupUpdateEvent_AttachEventSound"
       ],
       "usedTypes": [
@@ -1342,7 +1342,7 @@
       ]
     },
     {
-      "name": "Objects_InitFn72_AncientsAltar",
+      "name": "InitFuncAncientsAltar",
       "address": "0058d240",
       "lines": [
         {
@@ -1352,7 +1352,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q5",
       "calledFunctions": [
-        "Objects_InitFn72_AncientsAltar",
+        "InitFuncAncientsAltar",
         "GetQuestDataByQuestNoInternal",
         "ChangeAnimMode"
       ],
@@ -1369,7 +1369,7 @@
       ]
     },
     {
-      "name": "Objects_InitFn73_AncientsDoor",
+      "name": "InitFuncAncientsDoor",
       "address": "0058d280",
       "lines": [
         {
@@ -1379,7 +1379,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q5",
       "calledFunctions": [
-        "Objects_InitFn73_AncientsDoor",
+        "InitFuncAncientsDoor",
         "GetQuestDataByQuestNoInternal",
         "ChangeAnimMode"
       ],
@@ -1396,7 +1396,7 @@
       ]
     },
     {
-      "name": "Q35_BootPlayerFromSummit",
+      "name": "BootPlayerFromSummit",
       "address": "0058d2c0",
       "lines": [
         {
@@ -1406,7 +1406,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q5",
       "calledFunctions": [
-        "Q35_BootPlayerFromSummit",
+        "BootPlayerFromSummit",
         "GetPlayerUniqueId",
         "FindUnitFromTable",
         "UnitGetRoom",
@@ -1435,7 +1435,7 @@
       ]
     },
     {
-      "name": "Q35_BootAllPlayersFromSummit",
+      "name": "BootAllPlayersFromSummit",
       "address": "0058d300",
       "lines": [
         {
@@ -1445,8 +1445,8 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q5",
       "calledFunctions": [
-        "Q35_BootPlayerFromSummit",
-        "Q35_BootAllPlayersFromSummit",
+        "BootPlayerFromSummit",
+        "BootAllPlayersFromSummit",
         "IteratePlayerOrMonsterUnits"
       ],
       "usedTypes": [
@@ -1461,7 +1461,7 @@
       ]
     },
     {
-      "name": "OBJOP_A5Q5_AncientsAltarActivate",
+      "name": "ObjOpAncientsAltarActivate",
       "address": "0058d310",
       "lines": [
         {
@@ -1471,12 +1471,12 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q5",
       "calledFunctions": [
-        "OBJOP_A5Q5_AncientsAltarActivate",
+        "ObjOpAncientsAltarActivate",
         "GetQuestDataByQuestNoInternal",
         "IteratePlayerOrMonsterUnits",
-        "QUEST_SendNpcInfoPacket",
-        "QUEST_SetStateFlag",
-        "QUEST_SetStateAndBroadcast",
+        "SendNpcInfoPacket",
+        "SetStateFlag",
+        "SetStateAndBroadcast",
         "ChangeAnimMode"
       ],
       "usedTypes": [
@@ -1494,7 +1494,7 @@
       ]
     },
     {
-      "name": "OBJOP_A5Q5_WorldstonePortalActivate",
+      "name": "ObjOpWorldstonePortalActivate",
       "address": "0058d400",
       "lines": [
         {
@@ -1504,7 +1504,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q5",
       "calledFunctions": [
-        "OBJOP_A5Q5_WorldstonePortalActivate",
+        "ObjOpWorldstonePortalActivate",
         "GetQuestDataByQuestNoInternal",
         "GetPlayerData",
         "GetQuestState",
@@ -1537,7 +1537,7 @@
       ]
     },
     {
-      "name": "Q35_CountLivingPlayersOnSummit",
+      "name": "CountLivingPlayersOnSummit",
       "address": "0058d510",
       "lines": [
         {
@@ -1547,7 +1547,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q5",
       "calledFunctions": [
-        "Q35_CountLivingPlayersOnSummit",
+        "CountLivingPlayersOnSummit",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
         "GetQuestDataByQuestNoInternal"
@@ -1575,7 +1575,7 @@
       ]
     },
     {
-      "name": "Q35_OnPlayerLeavesSummit",
+      "name": "OnPlayerLeavesSummit",
       "address": "0058d560",
       "lines": [
         {
@@ -1585,12 +1585,12 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q5",
       "calledFunctions": [
-        "Q35_OnPlayerLeavesSummit",
+        "OnPlayerLeavesSummit",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
         "GetQuestDataByQuestNoInternal",
         "IteratePlayerOrMonsterUnits",
-        "Q35_ResetAncientsArena"
+        "sResetAncientsArena"
       ],
       "usedTypes": [
         "D2QuestDataA5Q5Strc",
@@ -1613,7 +1613,7 @@
       ]
     },
     {
-      "name": "OBJOP_A5Q5_AncientsQuestStateQuery",
+      "name": "ObjOpAncientsQuestStateQuery",
       "address": "0058d5e0",
       "lines": [
         {
@@ -1623,10 +1623,10 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q5",
       "calledFunctions": [
-        "OBJOP_A5Q5_AncientsQuestStateQuery",
+        "ObjOpAncientsQuestStateQuery",
         "GetPlayerData",
         "GetQuestState",
-        "QUEST_SendNpcInfoPacket"
+        "SendNpcInfoPacket"
       ],
       "usedTypes": [
         "D2ObjectOperateFnArg",
@@ -1642,7 +1642,7 @@
       ]
     },
     {
-      "name": "Objects_InitFn76_SummitDoor",
+      "name": "InitFuncSummitDoor",
       "address": "0058d640",
       "lines": [
         {
@@ -1652,7 +1652,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q5",
       "calledFunctions": [
-        "Objects_InitFn76_SummitDoor",
+        "InitFuncSummitDoor",
         "GetQuestDataByQuestNoInternal",
         "ChangeAnimMode"
       ],
@@ -1670,7 +1670,7 @@
       ]
     },
     {
-      "name": "OBJOP_A5Q5_WorldstoneStairPortal",
+      "name": "ObjOpWorldstoneStairPortal",
       "address": "0058d6a0",
       "lines": [
         {
@@ -1680,7 +1680,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q5",
       "calledFunctions": [
-        "OBJOP_A5Q5_WorldstoneStairPortal",
+        "ObjOpWorldstoneStairPortal",
         "GetQuestDataByQuestNoInternal",
         "SetupUpdateEvent_AttachEventSound",
         "ChangeAnimMode",

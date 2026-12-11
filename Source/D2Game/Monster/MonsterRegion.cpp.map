@@ -4,7 +4,7 @@
   "file": "Source/D2Game/Monster/MonsterRegion.cpp",
   "functions": [
     {
-      "name": "MONREGION_PopulateMonsterTypes",
+      "name": "sMonRegionPopulateMonsterTypes",
       "address": "005475e0",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Game::Monster::MonsterRegion",
       "calledFunctions": [
-        "MONREGION_PopulateMonsterTypes",
+        "sMonRegionPopulateMonsterTypes",
         "memmove",
         "__security_check_cookie"
       ],
@@ -65,7 +65,7 @@
         "AllocServerMemory",
         "memset",
         "LevelsGetLine",
-        "MONREGION_PopulateMonsterTypes",
+        "sMonRegionPopulateMonsterTypes",
         "SEED_RollChampionPack",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -171,7 +171,7 @@
       ]
     },
     {
-      "name": "InitializeSpawnCount",
+      "name": "InitSpawnCount",
       "address": "00547bc0",
       "lines": [
         {
@@ -181,7 +181,7 @@
       ],
       "namespace": "D2Game::Monster::MonsterRegion",
       "calledFunctions": [
-        "InitializeSpawnCount",
+        "InitSpawnCount",
         "DrlgRoomGetLevelIdFromRoom",
         "SEED_RollChampionPack"
       ],

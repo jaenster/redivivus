@@ -4,7 +4,7 @@
   "file": "Source/D2Game/Monster/Monster.cpp",
   "functions": [
     {
-      "name": "MONSTER_GetMonPropTxtRecord",
+      "name": "GetMonPropTxtRecord",
       "address": "00573470",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Game::Monster::Monster",
       "calledFunctions": [
-        "MONSTER_GetMonPropTxtRecord"
+        "GetMonPropTxtRecord"
       ],
       "usedTypes": [
         "D2MonPropTxt",
@@ -199,7 +199,7 @@
       ]
     },
     {
-      "name": "MONSTER_SetVelocityAndTransition",
+      "name": "SetVelocityAndTransition",
       "address": "005735a0",
       "lines": [
         {
@@ -209,11 +209,11 @@
       ],
       "namespace": "D2Game::Monster::Monster",
       "calledFunctions": [
-        "MONSTER_SetVelocityAndTransition",
+        "SetVelocityAndTransition",
         "SetVelocities",
         "UpdateAnimSpeed",
-        "MONMODE_InitModeChange",
-        "MONSTERAI_ExecuteLifecycleTransition"
+        "MonmodeInitModeChange",
+        "ExecuteLifecycleTransition"
       ],
       "usedTypes": [
         "D2ModeChangeStrc",
@@ -277,7 +277,7 @@
       ]
     },
     {
-      "name": "MONSTER_FreeAllResources",
+      "name": "FreeAllResources",
       "address": "005736a0",
       "lines": [
         {
@@ -287,13 +287,13 @@
       ],
       "namespace": "D2Game::Monster::Monster",
       "calledFunctions": [
-        "MONSTER_FreeAllResources",
+        "FreeAllResources",
         "FreeCombat",
         "UNITS_FreeInventoryItems",
         "FreeInventory",
         "Free",
         "FreeMonsterAi",
-        "MONSTERDATA_FreeMonsterMode",
+        "FreeMonsterMode",
         "EVENT_FreeAllTimersForUnit"
       ],
       "usedTypes": [
@@ -314,7 +314,7 @@
       ]
     },
     {
-      "name": "MONSTER_ClearTargetIfMatch",
+      "name": "ClearTargetIfMatch",
       "address": "00573750",
       "lines": [
         {
@@ -324,7 +324,7 @@
       ],
       "namespace": "D2Game::Monster::Monster",
       "calledFunctions": [
-        "MONSTER_ClearTargetIfMatch",
+        "ClearTargetIfMatch",
         "GetTargetEx",
         "SetTargetUnitForDynamicUnit",
         "SetTarget"
@@ -350,7 +350,7 @@
       ]
     },
     {
-      "name": "MONSTERAI_RescheduleThink",
+      "name": "RescheduleThink",
       "address": "00573780",
       "lines": [
         {
@@ -360,7 +360,7 @@
       ],
       "namespace": "D2Game::Monster::Monster",
       "calledFunctions": [
-        "MONSTERAI_RescheduleThink",
+        "RescheduleThink",
         "EVENT_RemoveUnitTimersByType",
         "SetEvent",
         "MonStatsGetBaseId"
@@ -384,7 +384,7 @@
       ]
     },
     {
-      "name": "MONSTER_RemoveAiAndRegenTimers",
+      "name": "RemoveAiAndRegenTimers",
       "address": "005738d0",
       "lines": [
         {
@@ -394,7 +394,7 @@
       ],
       "namespace": "D2Game::Monster::Monster",
       "calledFunctions": [
-        "MONSTER_RemoveAiAndRegenTimers",
+        "RemoveAiAndRegenTimers",
         "EVENT_RemoveUnitTimersByType"
       ],
       "usedTypes": [
@@ -462,7 +462,7 @@
       ]
     },
     {
-      "name": "MONSTER_InitLevelDifficultyScaling",
+      "name": "InitLevelDifficultyScaling",
       "address": "00573930",
       "lines": [
         {
@@ -472,7 +472,7 @@
       ],
       "namespace": "D2Game::Monster::Monster",
       "calledFunctions": [
-        "MONSTER_InitLevelDifficultyScaling",
+        "InitLevelDifficultyScaling",
         "SERVER_GAME_CountPlayers",
         "PlayerMultiplyer",
         "PlayerMultiplyer2",
@@ -508,7 +508,7 @@
       ]
     },
     {
-      "name": "MONSTER_RollComponentAppearance",
+      "name": "RollComponentAppearance",
       "address": "005739d0",
       "lines": [
         {
@@ -518,7 +518,7 @@
       ],
       "namespace": "D2Game::Monster::Monster",
       "calledFunctions": [
-        "MONSTER_RollComponentAppearance",
+        "RollComponentAppearance",
         "GetComponentsData",
         "RandomRandomNumberSelector"
       ],
@@ -568,7 +568,7 @@
       ]
     },
     {
-      "name": "MONSTER_CreateAndEquipItem",
+      "name": "CreateAndEquipItem",
       "address": "00573b20",
       "lines": [
         {
@@ -578,7 +578,7 @@
       ],
       "namespace": "D2Game::Monster::Monster",
       "calledFunctions": [
-        "MONSTER_CreateAndEquipItem",
+        "CreateAndEquipItem",
         "CreatePlayerInventory",
         "ConvertItemCodeToClassIdAndGetItemsTxtLine",
         "ITEM_CreateFromTemplate",
@@ -626,7 +626,7 @@
       ]
     },
     {
-      "name": "MONSTER_KillAllInLevel",
+      "name": "KillAllInLevel",
       "address": "00573c00",
       "lines": [
         {
@@ -636,14 +636,14 @@
       ],
       "namespace": "D2Game::Monster::Monster",
       "calledFunctions": [
-        "MONSTER_KillAllInLevel",
+        "KillAllInLevel",
         "GetActNoFromLevelNumber",
         "DrlgRoomGetRoomFromAct",
         "DrlgRoomGetLevelIdFromRoom",
         "CheckForModeZeroDeath",
         "StatsGetAlignment",
-        "MONMODE_InitModeChange",
-        "MONSTERAI_ExecuteLifecycleTransition"
+        "MonmodeInitModeChange",
+        "ExecuteLifecycleTransition"
       ],
       "usedTypes": [
         "D2ModeChangeStrc",
@@ -675,7 +675,7 @@
       ]
     },
     {
-      "name": "MONSTER_InitStats",
+      "name": "sInitStats",
       "address": "00573cb0",
       "lines": [
         {
@@ -685,10 +685,10 @@
       ],
       "namespace": "D2Game::Monster::Monster",
       "calledFunctions": [
-        "MONSTER_InitStats",
-        "MONSTER_RollComponentAppearance",
+        "sInitStats",
+        "RollComponentAppearance",
         "UnitGetModuloFromSeed",
-        "MONSTER_InitLevelDifficultyScaling",
+        "InitLevelDifficultyScaling",
         "GetMercType",
         "DrlgRoomGetLevelIdFromRoom",
         "LevelsGetMonLvlForDifficulty",
@@ -709,7 +709,7 @@
         "GetSkillByEnum",
         "SetSkillMode",
         "OnInitMonsterNoOp3",
-        "MONSTER_GetMonPropTxtRecord",
+        "GetMonPropTxtRecord",
         "ApplyPropertyToUnitStatsExpansion",
         "SKILLASS_EquipSummonItems",
         "GetInstructionPointer",
@@ -755,7 +755,7 @@
       ]
     },
     {
-      "name": "STRUCT_FillDataMonster",
+      "name": "FillDataMonster",
       "address": "00574250",
       "lines": [
         {
@@ -765,14 +765,14 @@
       ],
       "namespace": "D2Game::Monster::Monster",
       "calledFunctions": [
-        "STRUCT_FillDataMonster",
+        "FillDataMonster",
         "EVENT_ClearTimerList",
         "AllocAiGeneral",
         "AllocAiParam",
         "AllocMonsterAI",
-        "InitializeSpawnCount",
-        "MONSTER_InitStats",
-        "AttachCorrectAiFunctionToMonster",
+        "InitSpawnCount",
+        "sInitStats",
+        "AttachCorrectAiFuncToMonster",
         "DrlgRoomGetLevelIdFromRoom",
         "AttachToUnit",
         "InitAnimFrame",
@@ -813,7 +813,7 @@
       ]
     },
     {
-      "name": "MONSTER_TransformMonsterClass",
+      "name": "TransformMonsterClass",
       "address": "00574370",
       "lines": [
         {
@@ -823,10 +823,10 @@
       ],
       "namespace": "D2Game::Monster::Monster",
       "calledFunctions": [
-        "MONSTER_TransformMonsterClass",
+        "TransformMonsterClass",
         "UnitGetRoom",
-        "MONSTER_FreeAllResources",
-        "STRUCT_FillDataMonster",
+        "FreeAllResources",
+        "FillDataMonster",
         "ChangeAnimMode"
       ],
       "usedTypes": [

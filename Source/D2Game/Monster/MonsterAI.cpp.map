@@ -43,7 +43,7 @@
       ]
     },
     {
-      "name": "MERC_ApplyLevelStats",
+      "name": "MercApplyLevelStats",
       "address": "00572840",
       "lines": [
         {
@@ -53,7 +53,7 @@
       ],
       "namespace": "D2Game::Monster::MonsterAI",
       "calledFunctions": [
-        "MERC_ApplyLevelStats",
+        "MercApplyLevelStats",
         "SERVER_GetUnitPetByTypeId",
         "StatsGetCurrentStat",
         "SendNpcMessageOrHoverText",
@@ -157,7 +157,7 @@
       ]
     },
     {
-      "name": "NPC_BeginInteraction",
+      "name": "sNPCBeginInteraction",
       "address": "00572c10",
       "lines": [
         {
@@ -167,22 +167,22 @@
       ],
       "namespace": "D2Game::Monster::MonsterAI",
       "calledFunctions": [
-        "NPC_BeginInteraction",
+        "sNPCBeginInteraction",
         "GetInteractedNpc",
         "GetPlayerTradeTickOrBusy",
         "MonStatsGetFlagsByBitOffset",
-        "Q04_IsTristramActive",
+        "IsTristramActive",
         "SUNIT_GetClient",
         "AllocServerMemory",
         "CLIENT_GetGame",
         "SendMercForHireList",
         "SetInteractInfo",
         "AllocTxtMessageForPacket0x27",
-        "QUEST_OnNpcInteraction",
+        "OnNpcInteraction",
         "BuildPacket0x27Messages",
         "NET_D2GS_SERVER_Send_0x27_NpcInfo",
         "FreeTxtMessageForPacket0x27",
-        "NET_D2GS_SERVER_Send_0x29_GAMEQUESTRECORD_Prepare",
+        "SendGameQuestRecordPrepare",
         "GetQuestBitBuffer",
         "NET_D2GS_SERVER_Send_0x28_PlayerQuestInfo"
       ],
@@ -341,7 +341,7 @@
       ]
     },
     {
-      "name": "NpcState_MoveState0To1",
+      "name": "NpcStateMoveState0To1",
       "address": "00572e60",
       "lines": [
         {
@@ -351,7 +351,7 @@
       ],
       "namespace": "D2Game::Monster::MonsterAI",
       "calledFunctions": [
-        "NpcState_MoveState0To1",
+        "NpcStateMoveState0To1",
         "SUNITNPC_OnInteractHeal"
       ],
       "usedTypes": [
@@ -381,7 +381,7 @@
       ]
     },
     {
-      "name": "NpcState_MoveState1To2",
+      "name": "NpcStateMoveState1To2",
       "address": "00572ea0",
       "lines": [
         {
@@ -391,7 +391,7 @@
       ],
       "namespace": "D2Game::Monster::MonsterAI",
       "calledFunctions": [
-        "NpcState_MoveState1To2"
+        "NpcStateMoveState1To2"
       ],
       "usedTypes": [
         "D2MonsterAiStrc",
@@ -453,7 +453,7 @@
       "namespace": "D2Game::Monster::MonsterAI",
       "calledFunctions": [
         "FreeAndResetAiSub",
-        "QUEST_OnNpcDeactivate",
+        "OnNpcDeactivate",
         "GetInteractInfo",
         "ClearInteractInfo",
         "FreeServerMemory",
@@ -489,7 +489,7 @@
       ]
     },
     {
-      "name": "NPC_BeginInteractionFromUnit",
+      "name": "NPCBeginInteractionFromUnit",
       "address": "00573020",
       "lines": [
         {
@@ -499,8 +499,8 @@
       ],
       "namespace": "D2Game::Monster::MonsterAI",
       "calledFunctions": [
-        "NPC_BeginInteractionFromUnit",
-        "NPC_BeginInteraction"
+        "NPCBeginInteractionFromUnit",
+        "sNPCBeginInteraction"
       ],
       "usedTypes": [
         "D2MonsterAiStrc",
@@ -533,7 +533,7 @@
       ]
     },
     {
-      "name": "UnitHasSwitchAiSet",
+      "name": "sUnitHasSwitchAiSet",
       "address": "00573040",
       "lines": [
         {
@@ -543,7 +543,7 @@
       ],
       "namespace": "D2Game::Monster::MonsterAI",
       "calledFunctions": [
-        "UnitHasSwitchAiSet"
+        "sUnitHasSwitchAiSet"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -558,7 +558,7 @@
       ]
     },
     {
-      "name": "AI_SetSwitchAiTargetParams",
+      "name": "AiSetSwitchAiTargetParams",
       "address": "00573090",
       "lines": [
         {
@@ -568,8 +568,8 @@
       ],
       "namespace": "D2Game::Monster::MonsterAI",
       "calledFunctions": [
-        "AI_SetSwitchAiTargetParams",
-        "UnitHasSwitchAiSet"
+        "AiSetSwitchAiTargetParams",
+        "sUnitHasSwitchAiSet"
       ],
       "usedTypes": [
         "D2UnitDataMonsterStrc",
@@ -594,7 +594,7 @@
       ]
     },
     {
-      "name": "AI_GetSwitchAiParam1",
+      "name": "AiGetSwitchAiParam1",
       "address": "005730e0",
       "lines": [
         {
@@ -604,7 +604,7 @@
       ],
       "namespace": "D2Game::Monster::MonsterAI",
       "calledFunctions": [
-        "AI_GetSwitchAiParam1"
+        "AiGetSwitchAiParam1"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -619,7 +619,7 @@
       ]
     },
     {
-      "name": "AI_GetSwitchAiParam2",
+      "name": "AiGetSwitchAiParam2",
       "address": "00573100",
       "lines": [
         {
@@ -629,7 +629,7 @@
       ],
       "namespace": "D2Game::Monster::MonsterAI",
       "calledFunctions": [
-        "AI_GetSwitchAiParam2"
+        "AiGetSwitchAiParam2"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -644,7 +644,7 @@
       ]
     },
     {
-      "name": "AI_ClearSwitchAiTargetParams",
+      "name": "AiClearSwitchAiTargetParams",
       "address": "00573120",
       "lines": [
         {
@@ -654,7 +654,7 @@
       ],
       "namespace": "D2Game::Monster::MonsterAI",
       "calledFunctions": [
-        "AI_ClearSwitchAiTargetParams"
+        "AiClearSwitchAiTargetParams"
       ],
       "usedTypes": [
         "D2UnitDataMonsterStrc",
@@ -750,7 +750,7 @@
       ]
     },
     {
-      "name": "MERC_HireAndReplaceMerc",
+      "name": "MercHireAndReplaceMerc",
       "address": "00573270",
       "lines": [
         {
@@ -760,7 +760,7 @@
       ],
       "namespace": "D2Game::Monster::MonsterAI",
       "calledFunctions": [
-        "MERC_HireAndReplaceMerc",
+        "MercHireAndReplaceMerc",
         "SetAlignment",
         "CreateUnitNode",
         "SERVER_GetUnitPetByTypeId",
@@ -776,7 +776,7 @@
         "RecastPetAndAssign",
         "GetHirelingText",
         "SetUnitStat",
-        "MERC_ApplyLevelStats",
+        "MercApplyLevelStats",
         "SendMercPackets",
         "InitUmods"
       ],

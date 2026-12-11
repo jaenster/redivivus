@@ -4,7 +4,7 @@
   "file": "Source/D2Game/Quests/A1Q4.cpp",
   "functions": [
     {
-      "name": "Q04_UpdateCainNpcAnimState",
+      "name": "UpdateCainNpcAnimState",
       "address": "00592090",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q4",
       "calledFunctions": [
-        "Q04_UpdateCainNpcAnimState",
+        "UpdateCainNpcAnimState",
         "ChangeAnimMode"
       ],
       "usedTypes": [
@@ -36,7 +36,7 @@
       ]
     },
     {
-      "name": "Q04_NotifyQuestStateToPlayer",
+      "name": "NotifyQuestStateToPlayer",
       "address": "005920d0",
       "lines": [
         {
@@ -46,10 +46,10 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q4",
       "calledFunctions": [
-        "Q04_NotifyQuestStateToPlayer",
+        "NotifyQuestStateToPlayer",
         "GetPlayerData",
         "GetQuestState",
-        "QUEST_SendQuestUpdateToPlayer"
+        "SendQuestUpdateToPlayer"
       ],
       "usedTypes": [
         "D2UnitDataPlayerStrc",
@@ -73,7 +73,7 @@
       ]
     },
     {
-      "name": "Q04_SyncQuestStepToPlayer",
+      "name": "SyncQuestStepToPlayer",
       "address": "00592130",
       "lines": [
         {
@@ -83,7 +83,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q4",
       "calledFunctions": [
-        "Q04_SyncQuestStepToPlayer",
+        "SyncQuestStepToPlayer",
         "GetPlayerData",
         "GetQuestState",
         "GetQuestDataByQuestNoInternal",
@@ -113,7 +113,7 @@
       ]
     },
     {
-      "name": "Q04_Callback02_NpcDeactivate",
+      "name": "NpcDeactivateCallback",
       "address": "005921b0",
       "lines": [
         {
@@ -123,8 +123,8 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q4",
       "calledFunctions": [
-        "Q04_Callback02_NpcDeactivate",
-        "QUEST_SetStateAndBroadcast",
+        "NpcDeactivateCallback",
+        "SetStateAndBroadcast",
         "IteratePlayerOrMonsterUnits"
       ],
       "usedTypes": [
@@ -145,7 +145,7 @@
       ]
     },
     {
-      "name": "Q04_Callback11_ScrollMessage",
+      "name": "ScrollMessageCallback",
       "address": "00592250",
       "lines": [
         {
@@ -155,24 +155,24 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q4",
       "calledFunctions": [
-        "Q04_Callback11_ScrollMessage",
+        "ScrollMessageCallback",
         "GetPlayerData",
-        "QUESTGUID_AddPlayerToList",
-        "QUEST_SendNpcGossipPacket",
-        "QUESTGUID_RemovePlayerFromList",
-        "QUEST_SetStateFlag",
+        "AddPlayerToList",
+        "SendNpcGossipPacket",
+        "RemovePlayerFromList",
+        "SetStateFlag",
         "HasQuestItem",
-        "QUEST_RemoveQuestItemFromPlayer",
-        "ITEM_RewardItemInInventory",
-        "QUEST_DebugPrint",
-        "QUEST_SetStateAndBroadcast",
+        "RemoveQuestItemFromPlayer",
+        "ItemRewardItemInInventory",
+        "DebugPrint",
+        "SetStateAndBroadcast",
         "GetQuestState",
         "SetQuestState",
         "UnsetQuestState",
-        "QUEST_SendQuestInfoToUnit",
+        "SendQuestInfoToUnit",
         "SendQuestState",
-        "QUEST_GetQuestRecordState",
-        "QUEST_SetQuestRecordState",
+        "GetQuestRecordState",
+        "SetQuestRecordState",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -200,7 +200,7 @@
       ]
     },
     {
-      "name": "Q04_Callback00_NpcActivate",
+      "name": "NpcActivateCallback",
       "address": "00592580",
       "lines": [
         {
@@ -210,14 +210,14 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q4",
       "calledFunctions": [
-        "Q04_Callback00_NpcActivate",
+        "NpcActivateCallback",
         "HasQuestItem",
         "GetPlayerData",
         "AddGossipMessageOnMonster",
-        "QUEST_RemoveQuestItemFromPlayer",
+        "RemoveQuestItemFromPlayer",
         "GetQuestState",
-        "QUESTGUID_SearchForValueInIntArray32",
-        "QUEST_HasPlayerParticipated"
+        "SearchForValueInIntArray32",
+        "HasPlayerParticipated"
       ],
       "usedTypes": [
         "D2QuestArgStrc",
@@ -253,7 +253,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q4",
       "calledFunctions": [
-        "QUEST_DebugPrint",
+        "DebugPrint",
         "QuestStartDebugNotify"
       ],
       "usedTypes": [
@@ -268,7 +268,7 @@
       ]
     },
     {
-      "name": "Q04_SendQuestStatePacket",
+      "name": "SendQuestStatePacket",
       "address": "00592880",
       "lines": [
         {
@@ -278,7 +278,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q4",
       "calledFunctions": [
-        "Q04_SendQuestStatePacket",
+        "SendQuestStatePacket",
         "SUNIT_GetClient",
         "NET_D2GS_SERVER_Send_0x5D_QuestState"
       ],
@@ -295,7 +295,7 @@
       ]
     },
     {
-      "name": "Q04_RemoveCainFromTristram",
+      "name": "RemoveCainFromTristram",
       "address": "005928c0",
       "lines": [
         {
@@ -305,11 +305,11 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q4",
       "calledFunctions": [
-        "Q04_RemoveCainFromTristram",
+        "RemoveCainFromTristram",
         "HasAiSub",
         "ClearAISub",
-        "MONMODE_InitModeChange",
-        "MONSTERAI_ExecuteLifecycleTransition",
+        "MonmodeInitModeChange",
+        "ExecuteLifecycleTransition",
         "GetQuestDataByQuestNoInternal"
       ],
       "usedTypes": [
@@ -335,7 +335,7 @@
       ]
     },
     {
-      "name": "Q04_SpawnDeckardCainNpc",
+      "name": "SpawnDeckardCainNpc",
       "address": "00592960",
       "lines": [
         {
@@ -345,7 +345,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q4",
       "calledFunctions": [
-        "Q04_SpawnDeckardCainNpc",
+        "SpawnDeckardCainNpc",
         "GetQuestDataByQuestNoInternal",
         "DrlgRoomGetRoomCoordinates",
         "FindSpawnableLocation",
@@ -383,7 +383,7 @@
       ]
     },
     {
-      "name": "Q04_MarkCannotComplete",
+      "name": "MarkCannotComplete",
       "address": "00592b10",
       "lines": [
         {
@@ -393,12 +393,12 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q4",
       "calledFunctions": [
-        "Q04_MarkCannotComplete",
+        "MarkCannotComplete",
         "GetPlayerData",
         "GetQuestState",
         "SetQuestState",
         "GetQuestDataByQuestNoInternal",
-        "QUESTGUID_AddPlayerToList"
+        "AddPlayerToList"
       ],
       "usedTypes": [
         "D2QuestDataStrc",
@@ -423,7 +423,7 @@
       ]
     },
     {
-      "name": "Q04_Callback14_PlayerJoinedGame",
+      "name": "PlayerJoinedGameCallback",
       "address": "00592b90",
       "lines": [
         {
@@ -433,7 +433,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q4",
       "calledFunctions": [
-        "Q04_Callback14_PlayerJoinedGame",
+        "PlayerJoinedGameCallback",
         "HasQuestItem"
       ],
       "usedTypes": [
@@ -453,7 +453,7 @@
       ]
     },
     {
-      "name": "Q04_DeactivateCairnStones",
+      "name": "DeactivateCairnStones",
       "address": "00592bd0",
       "lines": [
         {
@@ -463,11 +463,11 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q4",
       "calledFunctions": [
-        "Q04_DeactivateCairnStones",
+        "DeactivateCairnStones",
         "FindUnitFromTable",
         "ChangeAnimMode",
-        "QUEST_SetStateAndBroadcast",
-        "QUEST_SetStateFlag",
+        "SetStateAndBroadcast",
+        "SetStateFlag",
         "IteratePlayerOrMonsterUnits"
       ],
       "usedTypes": [
@@ -483,7 +483,7 @@
       ]
     },
     {
-      "name": "Q04_Callback09_PlayerDroppedWithQuestItem",
+      "name": "PlayerDroppedWithQuestItemCallback",
       "address": "00592c80",
       "lines": [
         {
@@ -493,10 +493,10 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q4",
       "calledFunctions": [
-        "Q04_Callback09_PlayerDroppedWithQuestItem",
+        "PlayerDroppedWithQuestItemCallback",
         "GetItemsTxtCode",
-        "QUEST_SetStateFlag",
-        "Q04_DeactivateCairnStones"
+        "SetStateFlag",
+        "DeactivateCairnStones"
       ],
       "usedTypes": [
         "D2QuestArgStrc",
@@ -517,7 +517,7 @@
       ]
     },
     {
-      "name": "Q04_Callback10_PlayerLeavesGame",
+      "name": "PlayerLeavesGameCallback",
       "address": "00592cf0",
       "lines": [
         {
@@ -527,9 +527,9 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q4",
       "calledFunctions": [
-        "Q04_Callback10_PlayerLeavesGame",
+        "PlayerLeavesGameCallback",
         "SetRewardAndFinishFlags",
-        "QUESTGUID_RemovePlayerFromList"
+        "RemovePlayerFromList"
       ],
       "usedTypes": [
         "D2QuestArgStrc",
@@ -548,7 +548,7 @@
       ]
     },
     {
-      "name": "Q04_SpawnTristramPortal",
+      "name": "SpawnTristramPortal",
       "address": "00592d50",
       "lines": [
         {
@@ -558,7 +558,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q4",
       "calledFunctions": [
-        "Q04_SpawnTristramPortal",
+        "SpawnTristramPortal",
         "FindUnitFromTable",
         "GetYPos",
         "GetXPos",
@@ -586,7 +586,7 @@
       ]
     },
     {
-      "name": "Q04_Callback04_ItemPickedUp",
+      "name": "ItemPickedUpCallback",
       "address": "00592e20",
       "lines": [
         {
@@ -596,8 +596,8 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q4",
       "calledFunctions": [
-        "Q04_Callback04_ItemPickedUp",
-        "QUEST_DebugPrint",
+        "ItemPickedUpCallback",
+        "DebugPrint",
         "IteratePlayerOrMonsterUnits"
       ],
       "usedTypes": [
@@ -617,7 +617,7 @@
       ]
     },
     {
-      "name": "Q04_Callback06_Unused",
+      "name": "CallbackUnknown1",
       "address": "00592e60",
       "lines": [
         {
@@ -627,9 +627,9 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q4",
       "calledFunctions": [
-        "Q04_Callback06_Unused",
-        "QUEST_SetStateFlag",
-        "Q04_DeactivateCairnStones"
+        "CallbackUnknown1",
+        "SetStateFlag",
+        "DeactivateCairnStones"
       ],
       "usedTypes": [
         "D2QuestArgStrc",
@@ -661,7 +661,7 @@
         "RollStonesOrder",
         "GetQuestControlSeed",
         "sprintf",
-        "QUEST_DebugPrint",
+        "DebugPrint",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -679,7 +679,7 @@
       ]
     },
     {
-      "name": "Q04_SetRescueTrigger",
+      "name": "SetRescueTrigger",
       "address": "00592f80",
       "lines": [
         {
@@ -689,7 +689,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q4",
       "calledFunctions": [
-        "Q04_SetRescueTrigger"
+        "SetRescueTrigger"
       ],
       "usedTypes": [
         "D2QuestDataA1Q4Strc",
@@ -714,7 +714,7 @@
       ]
     },
     {
-      "name": "Q04_ActiveFilter",
+      "name": "ActiveFilter",
       "address": "00592fb0",
       "lines": [
         {
@@ -724,11 +724,11 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q4",
       "calledFunctions": [
-        "Q04_ActiveFilter",
+        "ActiveFilter",
         "GetQuestState",
         "GetGamePointer",
         "HasQuestItem",
-        "QUESTGUID_SearchForValueInIntArray32"
+        "SearchForValueInIntArray32"
       ],
       "usedTypes": [
         "D2BitBufferStrc",
@@ -762,7 +762,7 @@
       ]
     },
     {
-      "name": "Q04_AutoCompleteForActIPlayer",
+      "name": "AutoCompleteForActIPlayer",
       "address": "005930b0",
       "lines": [
         {
@@ -772,14 +772,14 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q4",
       "calledFunctions": [
-        "Q04_AutoCompleteForActIPlayer",
+        "AutoCompleteForActIPlayer",
         "GetPlayerData",
         "GetQuestState",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
         "SetQuestState",
-        "QUEST_SendQuestInfoToUnit"
+        "SendQuestInfoToUnit"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -803,7 +803,7 @@
       ]
     },
     {
-      "name": "Q04_CompleteOnEnterTristram",
+      "name": "CompleteOnEnterTristram",
       "address": "00593130",
       "lines": [
         {
@@ -813,13 +813,13 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q4",
       "calledFunctions": [
-        "Q04_CompleteOnEnterTristram",
+        "CompleteOnEnterTristram",
         "GetPlayerData",
         "GetQuestState",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
         "SetQuestState",
-        "QUEST_SendQuestInfoToUnit",
+        "SendQuestInfoToUnit",
         "GetPartyId",
         "ExecuteFunctionForEveryPartyMember"
       ],
@@ -845,7 +845,7 @@
       ]
     },
     {
-      "name": "Q04_SetQuestCannotComplete",
+      "name": "SetQuestCannotComplete",
       "address": "005931c0",
       "lines": [
         {
@@ -855,11 +855,11 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q4",
       "calledFunctions": [
-        "Q04_SetQuestCannotComplete",
+        "SetQuestCannotComplete",
         "GetPlayerData",
         "GetQuestState",
         "SetQuestState",
-        "QUEST_SendQuestStatePacket"
+        "SendQuestStatePacket"
       ],
       "usedTypes": [
         "D2UnitDataPlayerStrc",
@@ -883,7 +883,7 @@
       ]
     },
     {
-      "name": "Q04_RegisterTristramVisitor",
+      "name": "RegisterTristramVisitor",
       "address": "00593220",
       "lines": [
         {
@@ -893,7 +893,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q4",
       "calledFunctions": [
-        "Q04_RegisterTristramVisitor",
+        "RegisterTristramVisitor",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
         "GetQuestDataByQuestNoInternal"
@@ -922,7 +922,7 @@
       ]
     },
     {
-      "name": "Q04_TimerRemoveCainFromTristram",
+      "name": "TimerRemoveCainFromTristram",
       "address": "00593260",
       "lines": [
         {
@@ -932,7 +932,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q4",
       "calledFunctions": [
-        "Q04_TimerRemoveCainFromTristram",
+        "TimerRemoveCainFromTristram",
         "IteratePlayerOrMonsterUnits"
       ],
       "usedTypes": [
@@ -953,7 +953,7 @@
       ]
     },
     {
-      "name": "MakeTownPortalFromScroolTree",
+      "name": "CreateTownPortalFromScroolTree",
       "address": "00593290",
       "lines": [
         {
@@ -963,7 +963,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q4",
       "calledFunctions": [
-        "MakeTownPortalFromScroolTree",
+        "CreateTownPortalFromScroolTree",
         "GetQuestDataByQuestNoInternal",
         "ChangeAnimMode",
         "GetXPosFromDynamicPathUnit",
@@ -971,12 +971,12 @@
         "UnitGetRoom",
         "SpawnMonsterAtRoomPos",
         "FindSpawnableLocation",
-        "QUEST_DebugPrint",
+        "DebugPrint",
         "IteratePlayerOrMonsterUnits",
         "SERVER_SpawnPortal",
         "FindUnitFromTable",
         "SetupUpdateEvent_AttachEventSound",
-        "QUEST_SetStateAndBroadcast",
+        "SetStateAndBroadcast",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1003,7 +1003,7 @@
       ]
     },
     {
-      "name": "OBJOP_A1Q4_OpenCainGibbet",
+      "name": "ObjOpOpenCainGibbet",
       "address": "00593480",
       "lines": [
         {
@@ -1013,7 +1013,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q4",
       "calledFunctions": [
-        "OBJOP_A1Q4_OpenCainGibbet",
+        "ObjOpOpenCainGibbet",
         "GetQuestDataByQuestNoInternal",
         "GetPlayerData",
         "GetQuestState",
@@ -1023,7 +1023,7 @@
         "UnitGetRoom",
         "ToggleHasPortalFlagRoom",
         "SetQuestState",
-        "QUEST_SendQuestInfoToUnit",
+        "SendQuestInfoToUnit",
         "GetPartyId",
         "ExecuteFunctionForEveryPartyMember",
         "SetupUpdateEvent_AttachEventSound"
@@ -1047,7 +1047,7 @@
       ]
     },
     {
-      "name": "Objects_InitFn06_CairnStone",
+      "name": "InitFuncCairnStone",
       "address": "005935e0",
       "lines": [
         {
@@ -1057,7 +1057,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q4",
       "calledFunctions": [
-        "Objects_InitFn06_CairnStone",
+        "InitFuncCairnStone",
         "GetQuestDataByQuestNoInternal",
         "ChangeAnimMode",
         "AddQuestTimer"
@@ -1079,7 +1079,7 @@
       ]
     },
     {
-      "name": "Q04_HandleNpcInteraction",
+      "name": "HandleNpcInteraction",
       "address": "005936b0",
       "lines": [
         {
@@ -1089,7 +1089,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q4",
       "calledFunctions": [
-        "Q04_HandleNpcInteraction",
+        "HandleNpcInteraction",
         "GetPlayerData",
         "GetQuestState",
         "UnitGetRoom",
@@ -1121,7 +1121,7 @@
       ]
     },
     {
-      "name": "OBJOP_A1Q4_ActivateCairnStone",
+      "name": "ObjOpActivateCairnStone",
       "address": "00593710",
       "lines": [
         {
@@ -1131,7 +1131,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q4",
       "calledFunctions": [
-        "OBJOP_A1Q4_ActivateCairnStone",
+        "ObjOpActivateCairnStone",
         "GetQuestDataByQuestNoInternal",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -1143,15 +1143,15 @@
         "HasQuestItem",
         "FindUnitFromTable",
         "QuestStartDebugNotify",
-        "QUEST_SetStateFlag",
+        "SetStateFlag",
         "ChangeAnimMode",
-        "QUEST_RemoveQuestItemFromPlayer",
+        "RemoveQuestItemFromPlayer",
         "GetCoords",
         "UnitGetRoom",
         "DrlgRoomGetAdjacentRoomsList",
         "SKILLS_CreateMissileAtTarget",
         "ToggleHasPortalFlagRoom",
-        "QUEST_SetStateAndBroadcast",
+        "SetStateAndBroadcast",
         "GetPartyId",
         "ExecuteFunctionForEveryPartyMember",
         "SetQuestState",
@@ -1181,7 +1181,7 @@
       ]
     },
     {
-      "name": "OBJOP_A1Q4_ActivateInifussTree",
+      "name": "ObjOpActivateInifussTree",
       "address": "00593af0",
       "lines": [
         {
@@ -1191,7 +1191,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q4",
       "calledFunctions": [
-        "OBJOP_A1Q4_ActivateInifussTree",
+        "ObjOpActivateInifussTree",
         "GetQuestDataByQuestNoInternal",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -1201,9 +1201,9 @@
         "HasQuestItem",
         "SetupUpdateEvent_AttachEventSound",
         "QuestStartDebugNotify",
-        "QUEST_SetStateFlag",
+        "SetStateFlag",
         "ITEM_RewardItemToDrop",
-        "QUEST_SetStateAndBroadcast",
+        "SetStateAndBroadcast",
         "ChangeAnimMode"
       ],
       "usedTypes": [
@@ -1222,7 +1222,7 @@
       ]
     },
     {
-      "name": "Q04_SendStonesOrderToClient",
+      "name": "SendStonesOrderToClient",
       "address": "00593cb0",
       "lines": [
         {
@@ -1232,7 +1232,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q4",
       "calledFunctions": [
-        "Q04_SendStonesOrderToClient",
+        "SendStonesOrderToClient",
         "GetQuestDataByQuestNoInternal",
         "RollStonesOrder",
         "SUNIT_GetClient",
@@ -1262,7 +1262,7 @@
       ]
     },
     {
-      "name": "Q04_SequenceFilter",
+      "name": "SequenceFilter",
       "address": "00593d70",
       "lines": [
         {
@@ -1272,9 +1272,9 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q4",
       "calledFunctions": [
-        "Q04_SequenceFilter",
-        "QUEST_DebugPrint",
-        "QUEST_SetStateFlag",
+        "SequenceFilter",
+        "DebugPrint",
+        "SetStateFlag",
         "GetQuestDataByQuestNoInternal",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -1292,7 +1292,7 @@
       ]
     },
     {
-      "name": "Q04_SetCainRescuedFlag",
+      "name": "SetCainRescuedFlag",
       "address": "00593e10",
       "lines": [
         {
@@ -1302,7 +1302,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q4",
       "calledFunctions": [
-        "Q04_SetCainRescuedFlag",
+        "SetCainRescuedFlag",
         "GetQuestDataByQuestNoInternal"
       ],
       "usedTypes": [
@@ -1318,7 +1318,7 @@
       ]
     },
     {
-      "name": "Q04_SetSecretCowLevelDiscovered",
+      "name": "SetSecretCowLevelDiscovered",
       "address": "00593e30",
       "lines": [
         {
@@ -1328,7 +1328,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q4",
       "calledFunctions": [
-        "Q04_SetSecretCowLevelDiscovered",
+        "SetSecretCowLevelDiscovered",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
         "GetPlayerData",
@@ -1357,7 +1357,7 @@
       ]
     },
     {
-      "name": "Q04_Callback08_MonsterKilled",
+      "name": "MonsterKilledCallback",
       "address": "00593e70",
       "lines": [
         {
@@ -1367,12 +1367,12 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q4",
       "calledFunctions": [
-        "Q04_Callback08_MonsterKilled",
+        "MonsterKilledCallback",
         "GetPlayerData",
         "GetQuestState",
         "SetQuestState",
         "IteratePlayerOrMonsterUnits",
-        "QUEST_StubEmpty",
+        "StubEmpty",
         "ITEM_RewardItemToDrop"
       ],
       "usedTypes": [
@@ -1394,7 +1394,7 @@
       ]
     },
     {
-      "name": "Q04_SetScrollActivatedFlag",
+      "name": "SetScrollActivatedFlag",
       "address": "00593f60",
       "lines": [
         {
@@ -1404,7 +1404,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q4",
       "calledFunctions": [
-        "Q04_SetScrollActivatedFlag",
+        "SetScrollActivatedFlag",
         "GetQuestDataByQuestNoInternal"
       ],
       "usedTypes": [
@@ -1420,7 +1420,7 @@
       ]
     },
     {
-      "name": "Q04_GetPortalCreatedFlag",
+      "name": "GetPortalCreatedFlag",
       "address": "00593f80",
       "lines": [
         {
@@ -1430,7 +1430,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q4",
       "calledFunctions": [
-        "Q04_GetPortalCreatedFlag",
+        "GetPortalCreatedFlag",
         "GetQuestDataByQuestNoInternal",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -1449,7 +1449,7 @@
       ]
     },
     {
-      "name": "Objects_InitFn09_InifussTree",
+      "name": "InitFuncInifussTree",
       "address": "00593fc0",
       "lines": [
         {
@@ -1459,7 +1459,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q4",
       "calledFunctions": [
-        "Objects_InitFn09_InifussTree",
+        "InitFuncInifussTree",
         "GetQuestDataByQuestNoInternal",
         "ChangeAnimMode"
       ],
@@ -1475,7 +1475,7 @@
       ]
     },
     {
-      "name": "Objects_InitFn13_InvisibleObject",
+      "name": "InitFuncInvisibleObject",
       "address": "00594020",
       "lines": [
         {
@@ -1485,9 +1485,9 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q4",
       "calledFunctions": [
-        "Objects_InitFn13_InvisibleObject",
+        "InitFuncInvisibleObject",
         "GetQuestDataByQuestNoInternal",
-        "QUEST_AttachToUnitByQuestId",
+        "AttachToUnitByQuestId",
         "ChangeAnimMode"
       ],
       "usedTypes": [
@@ -1503,7 +1503,7 @@
       ]
     },
     {
-      "name": "Q04_InitializeCainGibbetObject",
+      "name": "InitCainGibbetObject",
       "address": "00594060",
       "lines": [
         {
@@ -1513,7 +1513,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q4",
       "calledFunctions": [
-        "Q04_InitializeCainGibbetObject",
+        "InitCainGibbetObject",
         "ChangeAnimMode"
       ],
       "usedTypes": [
@@ -1534,7 +1534,7 @@
       ]
     },
     {
-      "name": "Q04_RemovePlayerFromList",
+      "name": "RemovePlayerFromList",
       "address": "005940a0",
       "lines": [
         {
@@ -1544,9 +1544,9 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q4",
       "calledFunctions": [
-        "Q04_RemovePlayerFromList",
+        "RemovePlayerFromList",
         "GetQuestDataByQuestNoInternal",
-        "QUESTGUID_RemovePlayerFromList"
+        "RemovePlayerFromList"
       ],
       "usedTypes": [
         "D2QuestDataStrc",
@@ -1566,7 +1566,7 @@
       ]
     },
     {
-      "name": "Objects_InitFn54_CainStartPosition",
+      "name": "InitFuncCainStartPosition",
       "address": "005940e0",
       "lines": [
         {
@@ -1576,9 +1576,9 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q4",
       "calledFunctions": [
-        "Objects_InitFn54_CainStartPosition",
+        "InitFuncCainStartPosition",
         "GetQuestDataByQuestNoInternal",
-        "Q04_SpawnDeckardCainNpc"
+        "SpawnDeckardCainNpc"
       ],
       "usedTypes": [
         "D2ObjectInitFnArg",
@@ -1594,7 +1594,7 @@
       ]
     },
     {
-      "name": "CUBE_SpecialOutput_CowPortal",
+      "name": "CubeSpecialOutputCowPortal",
       "address": "00594140",
       "lines": [
         {
@@ -1604,8 +1604,8 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q4",
       "calledFunctions": [
-        "CUBE_SpecialOutput_CowPortal",
-        "QUEST_GetQuestRecordState",
+        "CubeSpecialOutputCowPortal",
+        "GetQuestRecordState",
         "GetPlayerData",
         "GetQuestState",
         "UnitGetRoom",
@@ -1613,7 +1613,7 @@
         "GetCoords",
         "FindSpawnableLocation",
         "SERVER_SpawnPortal",
-        "QUEST_SetQuestRecordState",
+        "SetQuestRecordState",
         "SetupUpdateEvent_AttachEventSound"
       ],
       "usedTypes": [
@@ -1637,7 +1637,7 @@
       ]
     },
     {
-      "name": "CUBE_SpecialOutput_Quest_Unused2",
+      "name": "CubeSpecialOutputQuest",
       "address": "00594270",
       "lines": [
         {
@@ -1647,7 +1647,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q4",
       "calledFunctions": [
-        "CUBE_SpecialOutput_Quest_Unused2"
+        "CubeSpecialOutputQuest"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1666,7 +1666,7 @@
       ]
     },
     {
-      "name": "CUBE_SpecialOutput_Quest_Unused3",
+      "name": "CubeSpecialOutputQuest2",
       "address": "00594280",
       "lines": [
         {
@@ -1676,7 +1676,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q4",
       "calledFunctions": [
-        "CUBE_SpecialOutput_Quest_Unused3"
+        "CubeSpecialOutputQuest2"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1695,7 +1695,7 @@
       ]
     },
     {
-      "name": "Objects_InitFn61_CainPortal",
+      "name": "InitFuncCainPortal",
       "address": "00594290",
       "lines": [
         {
@@ -1705,7 +1705,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q4",
       "calledFunctions": [
-        "Objects_InitFn61_CainPortal",
+        "InitFuncCainPortal",
         "ChangeAnimMode",
         "SetEvent"
       ],
@@ -1721,7 +1721,7 @@
       ]
     },
     {
-      "name": "Q04_UpdateCainPortalInTown",
+      "name": "UpdateCainPortalInTown",
       "address": "005942c0",
       "lines": [
         {
@@ -1731,7 +1731,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q4",
       "calledFunctions": [
-        "Q04_UpdateCainPortalInTown",
+        "UpdateCainPortalInTown",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
         "ChangeAnimMode",
@@ -1760,7 +1760,7 @@
       ]
     },
     {
-      "name": "Q04_GetCainPortalCoordinates",
+      "name": "GetCainPortalCoordinates",
       "address": "00594360",
       "lines": [
         {
@@ -1770,7 +1770,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q4",
       "calledFunctions": [
-        "Q04_GetCainPortalCoordinates",
+        "GetCainPortalCoordinates",
         "GetQuestDataByQuestNoInternal"
       ],
       "usedTypes": [
@@ -1792,7 +1792,7 @@
       ]
     },
     {
-      "name": "Q04_SpawnCainCage",
+      "name": "SpawnCainCage",
       "address": "005943b0",
       "lines": [
         {
@@ -1802,7 +1802,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q4",
       "calledFunctions": [
-        "Q04_SpawnCainCage",
+        "SpawnCainCage",
         "GetQuestDataByQuestNoInternal",
         "UnitGetRoom",
         "DungeonFindRoomGame",
@@ -1828,7 +1828,7 @@
       ]
     },
     {
-      "name": "Q04_GetCainPosition",
+      "name": "GetCainPosition",
       "address": "00594450",
       "lines": [
         {
@@ -1838,7 +1838,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q4",
       "calledFunctions": [
-        "Q04_GetCainPosition",
+        "GetCainPosition",
         "GetQuestDataByQuestNoInternal",
         "GetCoords"
       ],
@@ -1866,7 +1866,7 @@
       ]
     },
     {
-      "name": "Q04_StoreCairnStonesPosition",
+      "name": "StoreCairnStonesPosition",
       "address": "005944b0",
       "lines": [
         {
@@ -1876,7 +1876,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q4",
       "calledFunctions": [
-        "Q04_StoreCairnStonesPosition",
+        "StoreCairnStonesPosition",
         "GetQuestDataByQuestNoInternal",
         "GetCoords"
       ],
@@ -1899,7 +1899,7 @@
       ]
     },
     {
-      "name": "Q04_InitializeTristramObjects",
+      "name": "InitTristramObjects",
       "address": "005944f0",
       "lines": [
         {
@@ -1909,13 +1909,13 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q4",
       "calledFunctions": [
-        "Q04_InitializeTristramObjects",
+        "InitTristramObjects",
         "GetQuestDataByQuestNoInternal",
         "FindUnitFromTable",
         "UnitGetRoom",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
-        "Objects_InitFn54_CainStartPosition",
+        "InitFuncCainStartPosition",
         "GetCoords",
         "DungeonFindRoomGame",
         "CreateUnit"
@@ -1941,7 +1941,7 @@
       ]
     },
     {
-      "name": "Q04_SetTristramActiveFlag",
+      "name": "SetTristramActiveFlag",
       "address": "005945f0",
       "lines": [
         {
@@ -1951,7 +1951,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q4",
       "calledFunctions": [
-        "Q04_SetTristramActiveFlag",
+        "SetTristramActiveFlag",
         "GetQuestDataByQuestNoInternal"
       ],
       "usedTypes": [
@@ -1972,7 +1972,7 @@
       ]
     },
     {
-      "name": "Q04_IsTristramActive",
+      "name": "IsTristramActive",
       "address": "00594610",
       "lines": [
         {
@@ -1982,7 +1982,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q4",
       "calledFunctions": [
-        "Q04_IsTristramActive",
+        "IsTristramActive",
         "GetQuestDataByQuestNoInternal"
       ],
       "usedTypes": [
@@ -1999,7 +1999,7 @@
       ]
     },
     {
-      "name": "Q04_DropShieldRewards",
+      "name": "DropShieldRewards",
       "address": "00594630",
       "lines": [
         {
@@ -2009,7 +2009,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q4",
       "calledFunctions": [
-        "Q04_DropShieldRewards",
+        "DropShieldRewards",
         "GetQuestControlSeed",
         "SEED_RollRange",
         "ITEM_RewardItemToDrop",
@@ -2035,7 +2035,7 @@
       ]
     },
     {
-      "name": "Q04_SetCainUnitGUID",
+      "name": "SetCainUnitGUID",
       "address": "005946d0",
       "lines": [
         {
@@ -2045,7 +2045,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q4",
       "calledFunctions": [
-        "Q04_SetCainUnitGUID",
+        "SetCainUnitGUID",
         "GetQuestDataByQuestNoInternal"
       ],
       "usedTypes": [
@@ -2066,7 +2066,7 @@
       ]
     },
     {
-      "name": "Q04_ActivateCairnStonesAndTree",
+      "name": "sActivateCairnStonesAndTree",
       "address": "00596ca0",
       "lines": [
         {
@@ -2076,7 +2076,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q4",
       "calledFunctions": [
-        "Q04_ActivateCairnStonesAndTree",
+        "sActivateCairnStonesAndTree",
         "FindUnitFromTable",
         "ChangeAnimMode",
         "IteratePlayerOrMonsterUnits",
@@ -2105,7 +2105,7 @@
       ]
     },
     {
-      "name": "Q04_ForceStartQuestProgression",
+      "name": "ForceStartQuestProgression",
       "address": "00596d70",
       "lines": [
         {
@@ -2115,10 +2115,10 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q4",
       "calledFunctions": [
-        "Q04_ForceStartQuestProgression",
+        "ForceStartQuestProgression",
         "GetQuestDataByQuestNoInternal",
-        "Q04_ActivateCairnStonesAndTree",
-        "QUEST_SetStateFlag",
+        "sActivateCairnStonesAndTree",
+        "SetStateFlag",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -2135,7 +2135,7 @@
       ]
     },
     {
-      "name": "Q04_Callback03_ChangedLevel",
+      "name": "ChangedLevelCallback",
       "address": "00596de0",
       "lines": [
         {
@@ -2145,23 +2145,23 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q4",
       "calledFunctions": [
-        "Q04_Callback03_ChangedLevel",
-        "QUEST_DebugPrint",
-        "QUEST_SetStateFlag",
-        "QUEST_SetStateAndBroadcast",
+        "ChangedLevelCallback",
+        "DebugPrint",
+        "SetStateFlag",
+        "SetStateAndBroadcast",
         "IteratePlayerOrMonsterUnits",
-        "QUESTGUID_RemovePlayerFromQuest",
-        "QUESTGUID_RemovePlayerFromList",
+        "RemovePlayerFromQuest",
+        "RemovePlayerFromList",
         "GetPlayerData",
         "GetQuestState",
         "FindUnitFromTable",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
         "UnitGetRoom",
-        "Q04_SpawnDeckardCainNpc",
+        "SpawnDeckardCainNpc",
         "QuestStartDebugNotify",
-        "Q04_ActivateCairnStonesAndTree",
-        "QUEST_SetQuestRecordState"
+        "sActivateCairnStonesAndTree",
+        "SetQuestRecordState"
       ],
       "usedTypes": [
         "D2BitBufferStrc",
@@ -2185,7 +2185,7 @@
       ]
     },
     {
-      "name": "Q04_Callback13_PlayerStartedGame",
+      "name": "PlayerStartedGameCallback",
       "address": "00597030",
       "lines": [
         {
@@ -2195,11 +2195,11 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q4",
       "calledFunctions": [
-        "Q04_Callback13_PlayerStartedGame",
+        "PlayerStartedGameCallback",
         "GetPlayerData",
         "GetQuestState",
         "GetQuestDataByQuestNoInternal",
-        "QUEST_SetQuestRecordState",
+        "SetQuestRecordState",
         "HasQuestItem"
       ],
       "usedTypes": [
@@ -2223,7 +2223,7 @@
       ]
     },
     {
-      "name": "Q04_InitData",
+      "name": "InitData",
       "address": "005971b0",
       "lines": [
         {
@@ -2233,10 +2233,10 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q4",
       "calledFunctions": [
-        "Q04_InitData",
+        "InitData",
         "memset",
         "AllocServerMemory",
-        "QUESTGUID_SetPlayerCountToZero"
+        "SetPlayerCountToZero"
       ],
       "usedTypes": [
         "D2QuestDataA1Q4Strc",
@@ -2266,11 +2266,11 @@
         "GetPlayerData",
         "GetQuestDataByQuestNoInternal",
         "GetQuestState",
-        "QUEST_DebugPrint",
-        "Q04_ActivateCairnStonesAndTree",
-        "QUEST_SetStateFlag",
-        "QUEST_SetStateAndBroadcast",
-        "QUEST_SetQuestRecordState",
+        "DebugPrint",
+        "sActivateCairnStonesAndTree",
+        "SetStateFlag",
+        "SetStateAndBroadcast",
+        "SetQuestRecordState",
         "IteratePlayerOrMonsterUnits"
       ],
       "usedTypes": [

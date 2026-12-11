@@ -4,7 +4,7 @@
   "file": "Source/D2Game/Quests/A3Q0.cpp",
   "functions": [
     {
-      "name": "Q17_Callback11_ScrollMessage",
+      "name": "ScrollMessageCallback",
       "address": "005b6ed0",
       "lines": [
         {
@@ -14,10 +14,10 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q0",
       "calledFunctions": [
-        "Q17_Callback11_ScrollMessage",
+        "ScrollMessageCallback",
         "GetPlayerData",
         "SetQuestState",
-        "QUEST_SetQuestRecordState"
+        "SetQuestRecordState"
       ],
       "usedTypes": [
         "D2QuestArgStrc",
@@ -39,7 +39,7 @@
       ]
     },
     {
-      "name": "Q17_Callback00_NpcActivate",
+      "name": "NpcActivateCallback",
       "address": "005b6f20",
       "lines": [
         {
@@ -49,7 +49,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q0",
       "calledFunctions": [
-        "Q17_Callback00_NpcActivate",
+        "NpcActivateCallback",
         "GetPlayerData",
         "GetQuestState",
         "AddGossipMessageOnMonster"
@@ -73,7 +73,7 @@
       ]
     },
     {
-      "name": "Q17_StatusFilter",
+      "name": "StatusFilter",
       "address": "005b6f90",
       "lines": [
         {
@@ -83,7 +83,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q0",
       "calledFunctions": [
-        "Q17_StatusFilter"
+        "StatusFilter"
       ],
       "usedTypes": [
         "D2BitBufferStrc",
@@ -115,7 +115,7 @@
       ]
     },
     {
-      "name": "Q17_ActiveFilter",
+      "name": "ActiveFilter",
       "address": "005b6fa0",
       "lines": [
         {
@@ -125,7 +125,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q0",
       "calledFunctions": [
-        "Q17_ActiveFilter",
+        "ActiveFilter",
         "GetQuestState"
       ],
       "usedTypes": [
@@ -159,7 +159,7 @@
       ]
     },
     {
-      "name": "Q17_Callback13_PlayerStartedGame",
+      "name": "PlayerStartedGameCallback",
       "address": "005b6fd0",
       "lines": [
         {
@@ -169,10 +169,10 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q0",
       "calledFunctions": [
-        "Q17_Callback13_PlayerStartedGame",
+        "PlayerStartedGameCallback",
         "GetPlayerData",
         "GetQuestState",
-        "QUEST_SetQuestRecordState"
+        "SetQuestRecordState"
       ],
       "usedTypes": [
         "D2QuestArgStrc",
@@ -193,7 +193,7 @@
       ]
     },
     {
-      "name": "Q17_InitData",
+      "name": "InitData",
       "address": "005b7010",
       "lines": [
         {
@@ -203,7 +203,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q0",
       "calledFunctions": [
-        "Q17_InitData",
+        "InitData",
         "memset",
         "AllocServerMemory"
       ],

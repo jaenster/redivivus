@@ -418,7 +418,7 @@ BOOL __fastcall Skills_SrvDoFunc_007_Jab(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     int nUnitType = !pUnit ? 6 : UnitGetType(pUnit);
     uint32_t nToHitBonusExtra = D2Common::Skills::CalcToHit(pUnit, eSkill, nSkillLvl);
     if (nUnitType == 1) {
-      Monsters::MONSTER_RecalculateCombatStats(pUnit, eD2MonsterAnimMode_ns::Skill1);
+      Monsters::RecalculateCombatStats(pUnit, eD2MonsterAnimMode_ns::Skill1);
     }
 
     sDamage.wResultFlags = UNIT::SUnitDmg::DAMAGE_CalculateHitCheck(pGame, pUnit, pTarget, nToHitBonusExtra, 0);

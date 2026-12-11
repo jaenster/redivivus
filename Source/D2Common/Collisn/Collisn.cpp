@@ -1404,7 +1404,7 @@ D2RoomStrc * __stdcall GetFreeCoordinatesWithFieldCoords(D2RoomStrc * pRoom, POI
     return pResultRoom;
 }
 
-// FindFreeCoordSpiral - Spirals outward from a point to find a collision-free position within a room. Used by SERVER_RoomInitInternal and SERVER_SpawnMonsterInternal to place units at valid locations.
+// FindFreeCoordSpiral - Spirals outward from a point to find a collision-free position within a room. Used by SERVER_RoomInitInternal and sSpawnMonsterInternal to place units at valid locations.
 // 1.14d mac: 00138aeb
 void __fastcall FindFreeCoordSpiral(D2RoomStrc * pRoom, POINT * pPoint, int32_t nUnitSize, int32_t eCollisionFlag, D2RoomStrc * * ppRoom) {
     POINT tCenter;

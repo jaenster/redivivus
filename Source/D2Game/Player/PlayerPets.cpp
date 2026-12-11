@@ -195,9 +195,9 @@ static void KillHandlerPet(DWORD nUid, ::SGAMEDATA * pGame) {
     if (nKillable) {
       UNIT::SUnitDmg::SERVER_KillMonster(pGame, pUnit, nullptr, 0);
     } else {
-      Monster::MonsterMode::MONMODE_InitModeChange(pUnit, Death, &killData);
+      Monster::MonsterMode::MonmodeInitModeChange(pUnit, Death, &killData);
       killData.pTargetUnit = UNIT::SUnit::GetOwnerUnit(pGame, pUnit);
-      Monster::MonsterMode::MONSTERAI_ExecuteLifecycleTransition(pGame, &killData, 1);
+      Monster::MonsterMode::ExecuteLifecycleTransition(pGame, &killData, 1);
     }
 
     memset(&sPetArgs, 0, sizeof(sPetArgs));
@@ -240,9 +240,9 @@ static void __stdcall PETS_FreeOrKillPetList(D2UnitStrc * pUnit, D2PetListStrc *
             pPetList->pPets = pPetStrc;
             pPetRoom = D2Common::Units::UnitGetRoom(pPetUnit);
             if (pPetRoom) {
-              Monster::MonsterMode::MONMODE_InitModeChange(pPetUnit, Death, &killData);
+              Monster::MonsterMode::MonmodeInitModeChange(pPetUnit, Death, &killData);
               killData.pTargetUnit = UNIT::SUnit::GetOwnerUnit(pGame, pPetUnit);
-              Monster::MonsterMode::MONSTERAI_ExecuteLifecycleTransition(pGame, &killData, 1);
+              Monster::MonsterMode::ExecuteLifecycleTransition(pGame, &killData, 1);
             }
             nReviveCost = D2Common::Merc::GetReviveCost(pPetUnit);
             GAME::SCmd::NET_D2GS_SERVER_Send_0x9B_MercReviveCost(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlayerPets.cpp", 0xdb), (uint16_t)pPetStrc->pPetData.nNameId, nReviveCost);
@@ -585,7 +585,7 @@ static void __stdcall PETS_TeleportToRoom(D2UnitStrc * pUnit, ::SGAMEDATA * pGam
     D2Common::Unit::RoomLinkUnitToUpdateList(pUnit);
     pUnit->eUnitFlagsEx |= UNITFLAGEX_TELEPORTED;
     D2Common::Unit::RoomLinkUnitToUpdateList(pUnit);
-    Monster::MONSTERAI_RescheduleThink(pGame, pUnit);
+    Monster::RescheduleThink(pGame, pUnit);
     BVar2 = D2Common::Monsters::MONSTERS::CheckIfMonsterIsDead(pUnit);
     if (!(!BVar2 && pUnit->pPath.pDynamicPath)) {
       return;

@@ -439,7 +439,7 @@
         "SKILLNEC_OnCurseExpire",
         "GetGamePointer",
         "SUNITEVENT_RemoveEventsByQueueAndOwner",
-        "AttachCorrectAiFunctionToMonster",
+        "AttachCorrectAiFuncToMonster",
         "DefaultExpireFunction"
       ],
       "usedTypes": [
@@ -563,7 +563,7 @@
       "namespace": "D2Game::SKILLS::SkillNec",
       "calledFunctions": [
         "SKILLNEC_AssignCurseAiBehavior",
-        "AttachCorrectAiFunctionToMonster"
+        "AttachCorrectAiFuncToMonster"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -853,7 +853,7 @@
       "calledFunctions": [
         "SKILLNEC_CorpseTarget_ValidateAndScheduleEvent",
         "SKILLNEC_ValidateCorpseTarget",
-        "AI_SetSwitchAiTargetParams",
+        "AiSetSwitchAiTargetParams",
         "SetEvent"
       ],
       "usedTypes": [
@@ -1020,7 +1020,7 @@
         "UpdateAnimSpeed",
         "SetAlignment",
         "AddNodeToTable",
-        "AI_SetSwitchAiTargetParams",
+        "AiSetSwitchAiTargetParams",
         "SetEvent"
       ],
       "usedTypes": [
@@ -1139,7 +1139,7 @@
       "namespace": "D2Game::SKILLS::SkillNec",
       "calledFunctions": [
         "SKILLNEC_SetSkeletonComponentsByMasteryLvl",
-        "SetDwArgsIfNotNeg0x29a"
+        "SetArgsIfNotNeg0x29a"
       ],
       "usedTypes": [
         "D2SeedStrc",
@@ -1820,9 +1820,9 @@
         "RemoveCollisionType",
         "GetUnitSizeX",
         "GetFreeCoordinatesWithNeighboorRooms",
-        "MONSTERAI_RescheduleThink",
-        "MONMODE_InitModeChange",
-        "MONSTERAI_ExecuteLifecycleTransition",
+        "RescheduleThink",
+        "MonmodeInitModeChange",
+        "ExecuteLifecycleTransition",
         "SKILLS_FreeMonsterMinions",
         "EVENT_RemoveUnitTimersByType",
         "GetRightSkill",
@@ -1865,11 +1865,11 @@
       "calledFunctions": [
         "SKILLNEC_ApplyReviveToCorpse",
         "AssignMinionOwner",
-        "MONSTERAI_SetOwnerGUIDAndType",
+        "SetOwnerGUIDAndType",
         "EVENT_RemoveUnitTimersByType",
         "SetEvent",
         "SetAlignment",
-        "AI_ClearSwitchAiTargetParams",
+        "AiClearSwitchAiTargetParams",
         "SetState",
         "D2GetSkillCalc",
         "InitUmods"

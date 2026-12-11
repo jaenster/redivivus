@@ -26,13 +26,13 @@ namespace D2Game { namespace Quests { namespace QUESTS { namespace Quest39 {
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
 // A3Q1 "Lam Esen's Tome" — NPC-dialog handler slot 0xb. On each NPC dialog event, checks whether the spoken message index matches that NPC's gossip line (two lines for Asheara, Alkor, Ormus and Meshif2; one for Cain3 0x1ca and Natalya 0x1c5). On a match it reaches mark_spoken, which calls PLAYER_SetSpokenWithNPC to record that the player has spoken with that NPC. Drives the "spoken with Act 3 NPCs" progress tracking for Q39.
-void __fastcall Q39_Callback11_ScrollMessage(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
+void __fastcall ScrollMessageCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
 // A3Q1 "Lam Esen's Tome" — NPC-interact handler slot 0x0 (first-talk trigger). On player interaction with an Act 3 NPC (Asheara, Alkor, Ormus, Meshif2, Cain, Natalya), checks PLAYER_CheckIfSpokenWithNPC; if not yet spoken, calls AddGossipMessageOnMonster to queue a gossip message, using message variant 1 if the player class matches a class-specific Amazon index for that NPC, else variant 0. Records the first-talk gossip delivery for Q39 NPC introductions.
-void __fastcall Q39_Callback00_NpcActivate(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
-bool __fastcall Q39_StatusFilter(struct D2QuestDataStrc * pQuestData, struct D2UnitStrc * pUnit, struct D2BitBufferStrc * pBitBuffer, struct D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode);
-bool __fastcall Q39_ActiveFilter(struct D2QuestDataStrc * pQuestData, int32_t nTargetClassId, struct D2UnitStrc * pUnit, struct D2BitBufferStrc * pBitBuffer, struct D2UnitStrc * pUnitEx);
-// InitData for quest slot 39, an act-intro "ActIntroduced" pseudo-quest (nQuestIdReal=QUEST_ActIntroduced). Zeroes the 0x3c state-handler table, installs state-0 handler Q39_Callback_00 (NPC gossip while pending) and state-0xb handler Q39_Callback_11 (dialog complete), points pNpcMessages at aNpcGossipData, marks the slot active, and wires Q39_StatusFilter/Q39_ActiveFilter. Not a journaled player quest.
-void __fastcall Q39_InitData(struct D2QuestDataStrc * pQuestData);
+void __fastcall NpcActivateCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
+bool __fastcall StatusFilter(struct D2QuestDataStrc * pQuestData, struct D2UnitStrc * pUnit, struct D2BitBufferStrc * pBitBuffer, struct D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode);
+bool __fastcall ActiveFilter(struct D2QuestDataStrc * pQuestData, int32_t nTargetClassId, struct D2UnitStrc * pUnit, struct D2BitBufferStrc * pBitBuffer, struct D2UnitStrc * pUnitEx);
+// InitData for quest slot 39, an act-intro "ActIntroduced" pseudo-quest (nQuestIdReal=QUEST_ActIntroduced). Zeroes the 0x3c state-handler table, installs state-0 handler Q39_Callback_00 (NPC gossip while pending) and state-0xb handler Q39_Callback_11 (dialog complete), points pNpcMessages at aNpcGossipData, marks the slot active, and wires StatusFilter/ActiveFilter. Not a journaled player quest.
+void __fastcall InitData(struct D2QuestDataStrc * pQuestData);
 #endif // D2_MODULE_D2Game
 
 }}}} // namespace D2Game::Quests::QUESTS::Quest39

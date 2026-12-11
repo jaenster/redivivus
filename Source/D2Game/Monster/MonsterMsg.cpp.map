@@ -4,7 +4,7 @@
   "file": "Source/D2Game/Monster/MonsterMsg.cpp",
   "functions": [
     {
-      "name": "SendCastSkillMsg",
+      "name": "sSendCastSkillMsg",
       "address": "00597d70",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Game::Monster::MonsterMsg",
       "calledFunctions": [
-        "SendCastSkillMsg",
+        "sSendCastSkillMsg",
         "GetCurrentSkill",
         "GetSkillId",
         "GetSkillLevel",
@@ -51,7 +51,7 @@
       ]
     },
     {
-      "name": "MONSTER_SendUpdateToClient",
+      "name": "SendUpdateToClient",
       "address": "00597e20",
       "lines": [
         {
@@ -61,21 +61,21 @@
       ],
       "namespace": "D2Game::Monster::MonsterMsg",
       "calledFunctions": [
-        "MONSTER_SendUpdateToClient",
+        "SendUpdateToClient",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "GetTargetEx",
         "IsUnitNearClient",
         "GetCurrentSkill",
-        "SendCastSkillMsg",
+        "sSendCastSkillMsg",
         "GetXPos",
         "GetYPos",
         "GetLastPathPointX",
         "GetLastPathPointY",
         "GetPathType",
         "GetStepNum",
-        "MONSTER_GetHpPercent128",
+        "GetHpPercent128",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
         "NET_D2GS_SERVER_Send_0x6D_UNITCHANGE_MONSTERNEUTRAL",

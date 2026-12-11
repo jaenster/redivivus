@@ -185,7 +185,7 @@
         "DrlgRoomGetLevelIdFromRoom",
         "NET_D2GS_SERVER_Send_0x07_MapReveal",
         "DrlgRoomAddClientToRoom",
-        "MONSTERAI_RescheduleThink",
+        "RescheduleThink",
         "CLIENTS_GetControlUnit",
         "SERVER_SendInitUnitPacket",
         "GetInstructionPointer",
@@ -232,7 +232,7 @@
         "RoomClearForClientAndHideMap",
         "SendRemoveObject",
         "DrlgRoomRemoveClientFromRoom",
-        "MONSTER_RemoveAiAndRegenTimers",
+        "RemoveAiAndRegenTimers",
         "DrlgRoomGetRoomCoordinates",
         "DrlgRoomGetLevelIdFromRoom",
         "NET_D2GS_SERVER_Send_0x08_REMOVEROOM",
@@ -357,7 +357,7 @@
         "GetTownLevelIdFromActNo",
         "GetTownLevelFromArenaCtrl",
         "AllocAct",
-        "Q11_InitTaintedSunForAct"
+        "InitTaintedSunForAct"
       ],
       "usedTypes": [
         "D2DrlgActStrc",

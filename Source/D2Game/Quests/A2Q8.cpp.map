@@ -4,7 +4,7 @@
   "file": "Source/D2Game/Quests/A2Q8.cpp",
   "functions": [
     {
-      "name": "Q16_Callback11_ScrollMessage",
+      "name": "ScrollMessageCallback",
       "address": "0059e3c0",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q8",
       "calledFunctions": [
-        "Q16_Callback11_ScrollMessage",
+        "ScrollMessageCallback",
         "GetPlayerData",
         "SetQuestState"
       ],
@@ -37,7 +37,7 @@
       ]
     },
     {
-      "name": "Q16_Callback00_NpcActivate",
+      "name": "NpcActivateCallback",
       "address": "0059e3f0",
       "lines": [
         {
@@ -47,7 +47,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q8",
       "calledFunctions": [
-        "Q16_Callback00_NpcActivate",
+        "NpcActivateCallback",
         "GetPlayerData",
         "GetQuestDataByQuestNoInternal",
         "GetQuestState",
@@ -72,7 +72,7 @@
       ]
     },
     {
-      "name": "Q16_StatusFilter",
+      "name": "StatusFilter",
       "address": "0059e4a0",
       "lines": [
         {
@@ -82,7 +82,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q8",
       "calledFunctions": [
-        "Q16_StatusFilter"
+        "StatusFilter"
       ],
       "usedTypes": [
         "D2BitBufferStrc",
@@ -114,7 +114,7 @@
       ]
     },
     {
-      "name": "Q16_ActiveFilter",
+      "name": "ActiveFilter",
       "address": "0059e4b0",
       "lines": [
         {
@@ -124,10 +124,10 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q8",
       "calledFunctions": [
-        "Q16_ActiveFilter",
+        "ActiveFilter",
         "GetPlayerData",
         "GetQuestDataByQuestNoInternal",
-        "QUEST_GetQuestRecordState",
+        "GetQuestRecordState",
         "GetQuestState"
       ],
       "usedTypes": [
@@ -163,7 +163,7 @@
       ]
     },
     {
-      "name": "Q16_InitData",
+      "name": "InitData",
       "address": "0059e530",
       "lines": [
         {
@@ -173,7 +173,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q8",
       "calledFunctions": [
-        "Q16_InitData",
+        "InitData",
         "memset",
         "AllocServerMemory"
       ],

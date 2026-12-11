@@ -23,8 +23,8 @@ namespace D2Game::Monster::AI::BloodRaven {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-// Tail-calls MONSTERAI_ExecuteLifecycleTransition (already fixed to return int32_t) as its final statement, dropping the result.
-int32_t __fastcall AI_BloodRaven_MoveRandomNearTarget(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget, uint32_t nRadius);
+// Tail-calls ExecuteLifecycleTransition (already fixed to return int32_t) as its final statement, dropping the result.
+int32_t __fastcall BloodRavenMoveRandomNearTarget(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget, uint32_t nRadius);
 #endif // D2_MODULE_D2Game
 
 } // namespace D2Game::Monster::AI::BloodRaven

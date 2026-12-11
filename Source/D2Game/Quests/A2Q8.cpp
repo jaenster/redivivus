@@ -24,7 +24,7 @@ namespace D2Game::Quests::QUESTS::A2Q8 {
 
 // Q16_Callback_11 - A2Q8 gossip ACK handler (state-fn slot 0xb). Fires when the player actually picks the gossip dialog (NPC 0x17a, message 0x12f); marks QUEST_Act2Guard5Gossip = Completed in the player's difficulty quest record so the line is not re-offered. No reward, no items - just records "already spoken".
 // 1.14d mac: 0022a9f3
-void __fastcall Q16_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     if (!(pQuestArgs->sQuestArgs.sNpcMessage.nNPCNo == 0x17a && pQuestArgs->sQuestArgs.sNpcMessage.nMessageIndex == 0x12f)) {
       return;
     }
@@ -37,7 +37,7 @@ void __fastcall Q16_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
 
 // Q16_Callback_00 - A2Q8 gossip OFFER handler (state-fn slot 0). When player interacts with NPC 0x17a (Act2 guard), queues gossip line 0x12f via AddGossipMessageOnMonster ONLY in the window: Seven Tombs not yet past step1 (active, stateFlag<2) AND Tainted Sun finished/absent (no longer in-progress) AND Seven Tombs reward NOT awaiting AND NOT completed. I.e. guard gossips only after Tainted Sun is done but before you finish the Seven Tombs / kill Duriel.
 // 1.14d mac: 0022aa46
-void __fastcall Q16_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     int nTargetClassId = !pQuestArgs->pTarget ? -1 : UnitGetClass(pQuestArgs->pTarget);
     ::SGAMEDATA* pGame = pQuestData->pGame;
     D2BitBufferStrc* pBitBuffer = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer)->pQuestRecord[pGame->nDifficulty];
@@ -45,7 +45,7 @@ void __fastcall Q16_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
       return;
     }
 
-    if (A2Q7::Q14_IsSevenTombsNotStarted(pQuestData->pGame)) {
+    if (A2Q7::IsSevenTombsNotStarted(pQuestData->pGame)) {
       return;
     }
 
@@ -69,13 +69,13 @@ void __fastcall Q16_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
 }
 
 // 1.14d mac: 0022ab03
-bool __fastcall Q16_StatusFilter(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode) {
+bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode) {
     return false;
 }
 
-// Q16_ActiveFilter - A2Q8 gossip ELIGIBILITY predicate. Returns true (offer the guard 0x17a gossip) when: Seven Tombs active & stateFlag<2, Tainted Sun reached state 0xd (JustCompleted), and Seven Tombs reward NOT awaiting & NOT completed. Same window as Q16_Callback_00, used to decide whether the gossip topic is available. StatusFilter (0x59e4a0) is a hard stub returning false (no journal status).
+// ActiveFilter - A2Q8 gossip ELIGIBILITY predicate. Returns true (offer the guard 0x17a gossip) when: Seven Tombs active & stateFlag<2, Tainted Sun reached state 0xd (JustCompleted), and Seven Tombs reward NOT awaiting & NOT completed. Same window as Q16_Callback_00, used to decide whether the gossip topic is available. StatusFilter (0x59e4a0) is a hard stub returning false (no journal status).
 // 1.14d mac: 0022ab0a
-bool __fastcall Q16_ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2UnitStrc * pUnitEx) {
+bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2UnitStrc * pUnitEx) {
     D2UnitDataPlayerStrc* pPlayerData;
     int nTaintedSunState;
     BOOL bQuestStateCheck;
@@ -85,9 +85,9 @@ bool __fastcall Q16_ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetCl
       pGame = pQuestData->pGame;
       pPlayerData = D2Common::Units::GetPlayerData(pUnit);
       pBitBuffer_00 = pPlayerData->pQuestRecord[pGame->nDifficulty];
-      if (!A2Q7::Q14_IsSevenTombsNotStarted(pQuestData->pGame)) {
-        /* QUEST_GetQuestRecordState(QUEST_TheTaintedSun, 0xd=JustCompleted): require
-                         Tainted Sun just-finished before guard will gossip */ nTaintedSunState = QUEST_GetQuestRecordState(pQuestData->pGame, QUEST_TheTaintedSun, 0xd);
+      if (!A2Q7::IsSevenTombsNotStarted(pQuestData->pGame)) {
+        /* GetQuestRecordState(QUEST_TheTaintedSun, 0xd=JustCompleted): require
+                         Tainted Sun just-finished before guard will gossip */ nTaintedSunState = GetQuestRecordState(pQuestData->pGame, QUEST_TheTaintedSun, 0xd);
         if (nTaintedSunState) {
           /* GetQuestState(QUEST_TheSevenTombs, RewardAwaits): gate - not eligible if
                          Seven Tombs reward pending */ bQuestStateCheck = D2Common::QuestRecord::GetQuestState(pBitBuffer_00, QUEST_TheSevenTombs, QUESTSTATE_RewardAwaits);
@@ -105,13 +105,13 @@ bool __fastcall Q16_ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetCl
     return false;
 }
 
-// Q16_InitData - A2Q8 / QUEST_Act2Guard5Gossip: HIDDEN GOSSIP PSEUDO-QUEST (Act2 7th internal slot, not a journal quest). NPC 0x17a = Lut Gholein "Act2Guard5" (a Desert/Palace guard). Registers the quest dispatch handlers: gossip handler[0]=Q16_Callback_00 (offer gossip line), handler[0xb]=Q16_Callback_11 (mark gossip "spoken"). nQuestIdReal=QUEST_Act2Guard5Gossip; aNpcGossipData = single entry {monStat 0x17a, string 0x12f, menu}. Allocs 2-byte per-game scratch (D2QuestDataA2Q8Strc) zeroed. No journal/reward/items: purely a conditional one-line dialog gate.
+// InitData - A2Q8 / QUEST_Act2Guard5Gossip: HIDDEN GOSSIP PSEUDO-QUEST (Act2 7th internal slot, not a journal quest). NPC 0x17a = Lut Gholein "Act2Guard5" (a Desert/Palace guard). Registers the quest dispatch handlers: gossip handler[0]=Q16_Callback_00 (offer gossip line), handler[0xb]=Q16_Callback_11 (mark gossip "spoken"). nQuestIdReal=QUEST_Act2Guard5Gossip; aNpcGossipData = single entry {monStat 0x17a, string 0x12f, menu}. Allocs 2-byte per-game scratch (D2QuestDataA2Q8Strc) zeroed. No journal/reward/items: purely a conditional one-line dialog gate.
 // 1.14d mac: 0022a93b
-void __fastcall Q16_InitData(D2QuestDataStrc * pQuestData) {
+void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     memset(&pQuestData->sStateFunctions, 0, sizeof(pQuestData->sStateFunctions));
     ::SGAMEDATA* pGame = pQuestData->pGame;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xb] = Q16_Callback11_ScrollMessage;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0] = Q16_Callback00_NpcActivate;
+    pQuestData->sStateFunctions.fpQuestStateHandler[0xb] = ScrollMessageCallback;
+    pQuestData->sStateFunctions.fpQuestStateHandler[0] = NpcActivateCallback;
     pQuestData->pNpcMessages = A2Q8::aNpcGossipData;
     pQuestData->bIsActive = '\x01';
     pQuestData->nStateFlag = 0;
@@ -121,8 +121,8 @@ void __fastcall Q16_InitData(D2QuestDataStrc * pQuestData) {
     pQuestSpecificData->field_0x0 = 0;
     pQuestSpecificData->field_0x1 = 0;
     pQuestData->nQuestIdReal = QUEST_Act2Guard5Gossip;
-    pQuestData->fpStatusFilter = Q16_StatusFilter;
-    pQuestData->fpActiveFilter = Q16_ActiveFilter;
+    pQuestData->fpStatusFilter = StatusFilter;
+    pQuestData->fpActiveFilter = ActiveFilter;
 }
 
 } // namespace D2Game::Quests::QUESTS::A2Q8

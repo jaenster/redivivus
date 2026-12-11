@@ -29,7 +29,7 @@
       ]
     },
     {
-      "name": "MONSTERMODE_ConsumeStoredPosition",
+      "name": "sConsumeStoredPosition",
       "address": "005a61b0",
       "lines": [
         {
@@ -39,7 +39,7 @@
       ],
       "namespace": "D2Game::Monster::MonsterMode",
       "calledFunctions": [
-        "MONSTERMODE_ConsumeStoredPosition"
+        "sConsumeStoredPosition"
       ],
       "usedTypes": [
         "D2MonsterPathParamStrc"
@@ -90,7 +90,7 @@
       ]
     },
     {
-      "name": "MONSTERMODE_GetStoredPosition",
+      "name": "GetStoredPosition",
       "address": "005a6230",
       "lines": [
         {
@@ -100,7 +100,7 @@
       ],
       "namespace": "D2Game::Monster::MonsterMode",
       "calledFunctions": [
-        "MONSTERMODE_GetStoredPosition"
+        "GetStoredPosition"
       ],
       "usedTypes": [
         "D2MonsterPathParamStrc",
@@ -128,7 +128,7 @@
       ]
     },
     {
-      "name": "Unreferenced_005a6250",
+      "name": "Unknown1",
       "address": "005a6250",
       "lines": [
         {
@@ -138,7 +138,7 @@
       ],
       "namespace": "D2Game::Monster::MonsterMode",
       "calledFunctions": [
-        "Unreferenced_005a6250"
+        "Unknown1"
       ],
       "dh": "99a6da47",
       "paramStorage": [
@@ -149,7 +149,7 @@
       ]
     },
     {
-      "name": "MONSTERMODE_SetPathOverrides",
+      "name": "SetPathOverrides",
       "address": "005a6260",
       "lines": [
         {
@@ -159,7 +159,7 @@
       ],
       "namespace": "D2Game::Monster::MonsterMode",
       "calledFunctions": [
-        "MONSTERMODE_SetPathOverrides"
+        "SetPathOverrides"
       ],
       "usedTypes": [
         "D2MonsterPathParamStrc",
@@ -187,7 +187,7 @@
       ]
     },
     {
-      "name": "GetPathCount",
+      "name": "sGetPathCount",
       "address": "005a6290",
       "lines": [
         {
@@ -197,7 +197,7 @@
       ],
       "namespace": "D2Game::Monster::MonsterMode",
       "calledFunctions": [
-        "GetPathCount",
+        "sGetPathCount",
         "OverwriteDistanceAndMaxDistance",
         "GetTargetUnit",
         "GetXSP1",
@@ -237,7 +237,7 @@
       ]
     },
     {
-      "name": "MONSTER_SetVelocityPercent",
+      "name": "sSetVelocityPercent",
       "address": "005a6380",
       "lines": [
         {
@@ -247,7 +247,7 @@
       ],
       "namespace": "D2Game::Monster::MonsterMode",
       "calledFunctions": [
-        "MONSTER_SetVelocityPercent",
+        "sSetVelocityPercent",
         "GetStatsByFlags",
         "AllocStatList",
         "AttachStatListToUnit",
@@ -273,7 +273,7 @@
       ]
     },
     {
-      "name": "AddGamePathCount",
+      "name": "sAddGamePathCount",
       "address": "005a63f0",
       "lines": [
         {
@@ -283,8 +283,8 @@
       ],
       "namespace": "D2Game::Monster::MonsterMode",
       "calledFunctions": [
-        "AddGamePathCount",
-        "GetPathCount",
+        "sAddGamePathCount",
+        "sGetPathCount",
         "GetTargetUnit"
       ],
       "usedTypes": [
@@ -351,7 +351,7 @@
       ]
     },
     {
-      "name": "MONSTERDATA_FreeMonsterMode",
+      "name": "FreeMonsterMode",
       "address": "005a64d0",
       "lines": [
         {
@@ -361,7 +361,7 @@
       ],
       "namespace": "D2Game::Monster::MonsterMode",
       "calledFunctions": [
-        "MONSTERDATA_FreeMonsterMode",
+        "FreeMonsterMode",
         "FreeServerMemory"
       ],
       "usedTypes": [
@@ -401,7 +401,7 @@
       ]
     },
     {
-      "name": "MONSTERMODE_OnDeath",
+      "name": "sOnDeath",
       "address": "005a6520",
       "lines": [
         {
@@ -411,7 +411,7 @@
       ],
       "namespace": "D2Game::Monster::MonsterMode",
       "calledFunctions": [
-        "MONSTERMODE_OnDeath",
+        "sOnDeath",
         "Free",
         "RoomLinkUnitToUpdateList",
         "RemoveMinionsFromAiIfFlag1Set2Not",
@@ -423,7 +423,7 @@
         "MonStatsMonStats2GetFlagsByBitOffset",
         "SetCorpseCollision",
         "SetDirectionAndNewDirection",
-        "MONSTER_RemoveAiAndRegenTimers"
+        "RemoveAiAndRegenTimers"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -450,7 +450,7 @@
       ]
     },
     {
-      "name": "SERVER_ITEM_DecideDrops",
+      "name": "ItemDecideDrops",
       "address": "005a6600",
       "lines": [
         {
@@ -460,12 +460,12 @@
       ],
       "namespace": "D2Game::Monster::MonsterMode",
       "calledFunctions": [
-        "SERVER_ITEM_DecideDrops",
+        "ItemDecideDrops",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
         "GetLevel",
-        "MONSTER_GetBossNo",
+        "GetBossNo2",
         "CheckMonsterType",
         "SuperUniquesGetLine",
         "GetOwnerUnit",
@@ -517,7 +517,7 @@
       ]
     },
     {
-      "name": "MONSTERMODE_TryDropTreasure",
+      "name": "TryDropTreasure",
       "address": "005a6830",
       "lines": [
         {
@@ -527,14 +527,14 @@
       ],
       "namespace": "D2Game::Monster::MonsterMode",
       "calledFunctions": [
-        "MONSTER_OnDeathDispatch",
-        "MONSTERMODE_TryDropTreasure",
+        "OnDeathDispatch",
+        "TryDropTreasure",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
         "UnitGetRoom",
         "CheckCollisionBlockPlayerMissile",
         "MonStatsGetLine",
-        "SERVER_ITEM_DecideDrops",
+        "ItemDecideDrops",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -617,7 +617,7 @@
         "UnitGetRoom",
         "DrlgRoomIsRoomInTown",
         "SetUnitStat",
-        "MONSTER_GetHpPercent128",
+        "GetHpPercent128",
         "UnitQueuePacket0xAB",
         "GetStatsByState",
         "GetOwnerGUID",
@@ -659,7 +659,7 @@
       ]
     },
     {
-      "name": "MONSTER_HasAnimModeSequence",
+      "name": "sHasAnimModeSequence",
       "address": "005a6b10",
       "lines": [
         {
@@ -669,7 +669,7 @@
       ],
       "namespace": "D2Game::Monster::MonsterMode",
       "calledFunctions": [
-        "MONSTER_HasAnimModeSequence",
+        "sHasAnimModeSequence",
         "MonStatsGetMonStats2"
       ],
       "usedTypes": [
@@ -691,7 +691,7 @@
       ]
     },
     {
-      "name": "MISSILE_SpawnFromMaggot",
+      "name": "MissileSpawnFromMaggot",
       "address": "005a6b70",
       "lines": [
         {
@@ -701,7 +701,7 @@
       ],
       "namespace": "D2Game::Monster::MonsterMode",
       "calledFunctions": [
-        "MISSILE_SpawnFromMaggot",
+        "MissileSpawnFromMaggot",
         "GetTargetEx",
         "GetXSP1",
         "GetYSP1",
@@ -741,7 +741,7 @@
       ]
     },
     {
-      "name": "MONSTER_FireSpecialMissile",
+      "name": "FireSpecialMissile",
       "address": "005a6d50",
       "lines": [
         {
@@ -751,12 +751,12 @@
       ],
       "namespace": "D2Game::Monster::MonsterMode",
       "calledFunctions": [
-        "MONSTER_FireSpecialMissile",
+        "FireSpecialMissile",
         "GetMissileForAnimEvent",
         "GetDifficultyLevels",
         "StatsGetCurrentStat",
         "CreatingAMissile",
-        "MISSILE_SpawnFromMaggot"
+        "MissileSpawnFromMaggot"
       ],
       "usedTypes": [
         "D2DifficultyLevelsTxt",
@@ -782,7 +782,7 @@
       ]
     },
     {
-      "name": "MONMODE_RemoveModeChangeTimer",
+      "name": "MonmodeRemoveModeChangeTimer",
       "address": "005a6de0",
       "lines": [
         {
@@ -792,7 +792,7 @@
       ],
       "namespace": "D2Game::Monster::MonsterMode",
       "calledFunctions": [
-        "MONMODE_RemoveModeChangeTimer",
+        "MonmodeRemoveModeChangeTimer",
         "EVENT_RemoveUnitTimersByType"
       ],
       "usedTypes": [
@@ -812,7 +812,7 @@
       ]
     },
     {
-      "name": "MONSTERMODE_ApplyDeathAreaDamage",
+      "name": "sApplyDeathAreaDamage",
       "address": "005a6df0",
       "lines": [
         {
@@ -822,8 +822,8 @@
       ],
       "namespace": "D2Game::Monster::MonsterMode",
       "calledFunctions": [
-        "MONSTER_OnDeathDispatch",
-        "MONSTERMODE_ApplyDeathAreaDamage",
+        "OnDeathDispatch",
+        "sApplyDeathAreaDamage",
         "UnitGetRoom",
         "GetCollisionDistance",
         "TestCollisionBetweenInteractingUnits",
@@ -854,7 +854,7 @@
       ]
     },
     {
-      "name": "MONMODE_OwnerCastOrDie",
+      "name": "MonmodeOwnerCastOrDie",
       "address": "005a6eb0",
       "lines": [
         {
@@ -864,7 +864,7 @@
       ],
       "namespace": "D2Game::Monster::MonsterMode",
       "calledFunctions": [
-        "MONMODE_OwnerCastOrDie",
+        "MonmodeOwnerCastOrDie",
         "GetOwnerUnit",
         "GetXPos",
         "GetYPos",
@@ -872,7 +872,7 @@
         "UnitGetRoom",
         "GetFreeCoordinatesWithNeighboorRooms",
         "StatsGetAlignment",
-        "SERVER_UNIT_CastSkill",
+        "UnitCastSkill",
         "EVENT_RemoveUnitTimersByType",
         "SERVER_KillMonster"
       ],
@@ -899,7 +899,7 @@
       ]
     },
     {
-      "name": "MONSTER_OnDeathDispatch",
+      "name": "OnDeathDispatch",
       "address": "005a6ff0",
       "lines": [
         {
@@ -909,10 +909,10 @@
       ],
       "namespace": "D2Game::Monster::MonsterMode",
       "calledFunctions": [
-        "MONSTER_OnDeathDispatch",
+        "OnDeathDispatch",
         "FreeCombatAndChangeAnimMode",
-        "MONSTERMODE_OnDeath",
-        "MONSTERMODE_TryDropTreasure",
+        "sOnDeath",
+        "TryDropTreasure",
         "IncreaseMonKillCount",
         "UnitGetRoom",
         "SaveKilledUnitGUID",
@@ -928,8 +928,8 @@
         "_alldiv",
         "RandomRandomNumberSelector",
         "DAMAGE_ApplyAreaOfEffectDamage",
-        "MONMODE_OwnerCastOrDie",
-        "MONSTERMODE_ApplyDeathAreaDamage"
+        "MonmodeOwnerCastOrDie",
+        "sApplyDeathAreaDamage"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -958,7 +958,7 @@
       ]
     },
     {
-      "name": "MONMODE_HandleSpecialEndDeath",
+      "name": "MonmodeHandleSpecialEndDeath",
       "address": "005a72b0",
       "lines": [
         {
@@ -968,11 +968,11 @@
       ],
       "namespace": "D2Game::Monster::MonsterMode",
       "calledFunctions": [
-        "MONMODE_HandleSpecialEndDeath",
+        "MonmodeHandleSpecialEndDeath",
         "FreeCombatAndChangeAnimMode",
         "UNITEVENT_DispatchEventsByType",
-        "MONSTER_TransformMonsterClass",
-        "MONSTERAI_RescheduleThink",
+        "TransformMonsterClass",
+        "RescheduleThink",
         "GetOwnerUnit",
         "SERVER_KillMonster"
       ],
@@ -994,7 +994,7 @@
       ]
     },
     {
-      "name": "MONMODE_UpdateDeath",
+      "name": "MonmodeUpdateDeath",
       "address": "005a7350",
       "lines": [
         {
@@ -1004,7 +1004,7 @@
       ],
       "namespace": "D2Game::Monster::MonsterMode",
       "calledFunctions": [
-        "MONMODE_UpdateDeath",
+        "MonmodeUpdateDeath",
         "IsSandLeaper",
         "UNITS_ProcessUnitMovement",
         "AdvanceAnimFrame",
@@ -1029,7 +1029,7 @@
       ]
     },
     {
-      "name": "MONMODE_StartDead",
+      "name": "MonmodeStartDead",
       "address": "005a7390",
       "lines": [
         {
@@ -1039,8 +1039,8 @@
       ],
       "namespace": "D2Game::Monster::MonsterMode",
       "calledFunctions": [
-        "MONMODE_StartDead",
-        "MONSTERMODE_OnDeath",
+        "MonmodeStartDead",
+        "sOnDeath",
         "FreeCombatAndChangeAnimMode",
         "EVENT_RemoveUnitTimersByType"
       ],
@@ -1061,7 +1061,7 @@
       ]
     },
     {
-      "name": "MONMODE_StartNeutral",
+      "name": "MonmodeStartNeutral",
       "address": "005a73e0",
       "lines": [
         {
@@ -1071,7 +1071,7 @@
       ],
       "namespace": "D2Game::Monster::MonsterMode",
       "calledFunctions": [
-        "MONMODE_StartNeutral",
+        "MonmodeStartNeutral",
         "FreeCombatAndChangeAnimMode",
         "EVENT_GetTimerFrame",
         "StatsGetState",
@@ -1098,7 +1098,7 @@
       ]
     },
     {
-      "name": "MONMODE_StartSkill3",
+      "name": "MonmodeStartSkill3",
       "address": "005a7490",
       "lines": [
         {
@@ -1108,7 +1108,7 @@
       ],
       "namespace": "D2Game::Monster::MonsterMode",
       "calledFunctions": [
-        "MONMODE_StartSkill3",
+        "MonmodeStartSkill3",
         "FreeCombatAndChangeAnimMode"
       ],
       "usedTypes": [
@@ -1128,7 +1128,7 @@
       ]
     },
     {
-      "name": "MONMODE_UpdateSkill3",
+      "name": "MonmodeUpdateSkill3",
       "address": "005a74a0",
       "lines": [
         {
@@ -1138,7 +1138,7 @@
       ],
       "namespace": "D2Game::Monster::MonsterMode",
       "calledFunctions": [
-        "MONMODE_UpdateSkill3",
+        "MonmodeUpdateSkill3",
         "UNITS_ProcessUnitMovement",
         "AdvanceAnimFrame",
         "IsAtEndOfFrameCycle",
@@ -1162,7 +1162,7 @@
       ]
     },
     {
-      "name": "MONSTERMODE_Mode10_OnEndFrame_NoOp",
+      "name": "Mode10OnEndFrameNoOp",
       "address": "005a74d0",
       "lines": [
         {
@@ -1172,7 +1172,7 @@
       ],
       "namespace": "D2Game::Monster::MonsterMode",
       "calledFunctions": [
-        "MONSTERMODE_Mode10_OnEndFrame_NoOp"
+        "Mode10OnEndFrameNoOp"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1191,7 +1191,7 @@
       ]
     },
     {
-      "name": "MONMODE_StartSkill4",
+      "name": "MonmodeStartSkill4",
       "address": "005a74e0",
       "lines": [
         {
@@ -1201,7 +1201,7 @@
       ],
       "namespace": "D2Game::Monster::MonsterMode",
       "calledFunctions": [
-        "MONMODE_StartSkill4",
+        "MonmodeStartSkill4",
         "FreeCombatAndChangeAnimMode",
         "SetEvent"
       ],
@@ -1222,7 +1222,7 @@
       ]
     },
     {
-      "name": "MONMODE_StartWalking",
+      "name": "MonmodeStartWalking",
       "address": "005a7520",
       "lines": [
         {
@@ -1232,7 +1232,7 @@
       ],
       "namespace": "D2Game::Monster::MonsterMode",
       "calledFunctions": [
-        "MONMODE_StartWalking",
+        "MonmodeStartWalking",
         "GetPathPointsSize",
         "FreeCombatAndChangeAnimMode"
       ],
@@ -1254,7 +1254,7 @@
       ]
     },
     {
-      "name": "MONMODE_StartRunning",
+      "name": "MonmodeStartRunning",
       "address": "005a7550",
       "lines": [
         {
@@ -1264,7 +1264,7 @@
       ],
       "namespace": "D2Game::Monster::MonsterMode",
       "calledFunctions": [
-        "MONMODE_StartRunning",
+        "MonmodeStartRunning",
         "GetPathPointsSize",
         "FreeCombatAndChangeAnimMode"
       ],
@@ -1286,7 +1286,7 @@
       ]
     },
     {
-      "name": "MONMODE_StartGetHit",
+      "name": "MonmodeStartGetHit",
       "address": "005a7580",
       "lines": [
         {
@@ -1296,7 +1296,7 @@
       ],
       "namespace": "D2Game::Monster::MonsterMode",
       "calledFunctions": [
-        "MONMODE_StartGetHit",
+        "MonmodeStartGetHit",
         "GetSomeMonsterStatFlag",
         "FreeCombatAndChangeAnimMode"
       ],
@@ -1318,7 +1318,7 @@
       ]
     },
     {
-      "name": "MONMODE_StartAttackOrSkill",
+      "name": "MonmodeStartAttackOrSkill",
       "address": "005a75c0",
       "lines": [
         {
@@ -1328,8 +1328,8 @@
       ],
       "namespace": "D2Game::Monster::MonsterMode",
       "calledFunctions": [
-        "MONMODE_StartAttackOrSkill",
-        "MONSTER_HasAnimModeSequence",
+        "MonmodeStartAttackOrSkill",
+        "sHasAnimModeSequence",
         "GetPathPointsSize",
         "MonStatsGetBaseId",
         "CalcPath",
@@ -1357,7 +1357,7 @@
       ]
     },
     {
-      "name": "MONMODE_ProcessSkillCast",
+      "name": "MonmodeProcessSkillCast",
       "address": "005a7670",
       "lines": [
         {
@@ -1367,14 +1367,14 @@
       ],
       "namespace": "D2Game::Monster::MonsterMode",
       "calledFunctions": [
-        "MONMODE_ProcessSkillCast",
+        "MonmodeProcessSkillCast",
         "GetCurrentSkill",
-        "MONSTER_HasAnimModeSequence",
+        "sHasAnimModeSequence",
         "UNITS_ProcessUnitMovement",
         "AdvanceAnimFrame",
         "IsAtEndOfFrameCycle",
-        "MONSTER_FireSpecialMissile",
-        "MONSTER_AttackTarget",
+        "FireSpecialMissile",
+        "AttackTarget",
         "GetTargetEx",
         "DAMAGE_ProcessCombatQueueEntry",
         "GetFlags",
@@ -1402,7 +1402,7 @@
       ]
     },
     {
-      "name": "MONMODE_StartBlock",
+      "name": "MonmodeStartBlock",
       "address": "005a77c0",
       "lines": [
         {
@@ -1412,7 +1412,7 @@
       ],
       "namespace": "D2Game::Monster::MonsterMode",
       "calledFunctions": [
-        "MONMODE_StartBlock",
+        "MonmodeStartBlock",
         "FreeCombatAndChangeAnimMode"
       ],
       "usedTypes": [
@@ -1432,7 +1432,7 @@
       ]
     },
     {
-      "name": "MONMODE_StartKnockback",
+      "name": "MonmodeStartKnockback",
       "address": "005a77d0",
       "lines": [
         {
@@ -1442,7 +1442,7 @@
       ],
       "namespace": "D2Game::Monster::MonsterMode",
       "calledFunctions": [
-        "MONMODE_StartKnockback",
+        "MonmodeStartKnockback",
         "GetSomeMonsterStatFlag",
         "SetPathType",
         "MonStatsGetBaseId",
@@ -1469,7 +1469,7 @@
       ]
     },
     {
-      "name": "MONMODE_StartSequence",
+      "name": "MonmodeStartSequence",
       "address": "005a7870",
       "lines": [
         {
@@ -1479,7 +1479,7 @@
       ],
       "namespace": "D2Game::Monster::MonsterMode",
       "calledFunctions": [
-        "MONMODE_StartSequence",
+        "MonmodeStartSequence",
         "FreeCombatAndChangeAnimMode",
         "SKILLS_StartCurrentSkill"
       ],
@@ -1501,7 +1501,7 @@
       ]
     },
     {
-      "name": "MONMODE_GetModeTableRow",
+      "name": "MonmodeGetModeTableRow",
       "address": "005a78a0",
       "lines": [
         {
@@ -1511,7 +1511,7 @@
       ],
       "namespace": "D2Game::Monster::MonsterMode",
       "calledFunctions": [
-        "MONMODE_GetModeTableRow"
+        "MonmodeGetModeTableRow"
       ],
       "usedTypes": [
         "D2MonModeTableRowStrc",
@@ -1532,7 +1532,7 @@
       ]
     },
     {
-      "name": "MONMODE_RequestNeutral",
+      "name": "sMonmodeRequestNeutral",
       "address": "005a7b30",
       "lines": [
         {
@@ -1542,10 +1542,10 @@
       ],
       "namespace": "D2Game::Monster::MonsterMode",
       "calledFunctions": [
-        "MONMODE_RequestNeutral",
+        "sMonmodeRequestNeutral",
         "SetCurrentSkill",
         "CheckForModeZeroDeath",
-        "MONMODE_StartNeutral"
+        "MonmodeStartNeutral"
       ],
       "usedTypes": [
         "D2ModeChangeStrc",
@@ -1570,7 +1570,7 @@
       ]
     },
     {
-      "name": "MONMODE_EventModeUpdate",
+      "name": "MonmodeEventModeUpdate",
       "address": "005a7ba0",
       "lines": [
         {
@@ -1580,9 +1580,9 @@
       ],
       "namespace": "D2Game::Monster::MonsterMode",
       "calledFunctions": [
-        "MONMODE_EventModeUpdate",
-        "MONMODE_GetModeTableRow",
-        "MONMODE_RequestNeutral"
+        "MonmodeEventModeUpdate",
+        "MonmodeGetModeTableRow",
+        "sMonmodeRequestNeutral"
       ],
       "usedTypes": [
         "D2MonModeTableRowStrc",
@@ -1611,7 +1611,7 @@
       ]
     },
     {
-      "name": "MONMODE_EventEndAnimation",
+      "name": "MonmodeEventEndAnimation",
       "address": "005a7be0",
       "lines": [
         {
@@ -1621,9 +1621,9 @@
       ],
       "namespace": "D2Game::Monster::MonsterMode",
       "calledFunctions": [
-        "MONMODE_EventEndAnimation",
-        "MONMODE_GetModeTableRow",
-        "MONMODE_RequestNeutral"
+        "MonmodeEventEndAnimation",
+        "MonmodeGetModeTableRow",
+        "sMonmodeRequestNeutral"
       ],
       "usedTypes": [
         "D2MonModeTableRowStrc",
@@ -1653,7 +1653,7 @@
       ]
     },
     {
-      "name": "MONSTERAI_ExecuteLifecycleTransition",
+      "name": "ExecuteLifecycleTransition",
       "address": "005a7c20",
       "lines": [
         {
@@ -1663,7 +1663,7 @@
       ],
       "namespace": "D2Game::Monster::MonsterMode",
       "calledFunctions": [
-        "MONSTERAI_ExecuteLifecycleTransition",
+        "ExecuteLifecycleTransition",
         "StatsGetState",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -1675,22 +1675,22 @@
         "SetSP1",
         "SetTarget",
         "SetDistanceWithChecks",
-        "AddGamePathCount",
-        "MONSTER_RecalculateCombatStats",
-        "MONSTER_DispatchUModModeStart",
-        "MONMODE_GetModeTableRow",
+        "sAddGamePathCount",
+        "RecalculateCombatStats",
+        "DispatchUModModeStart",
+        "MonmodeGetModeTableRow",
         "SetCurrentSkill",
-        "MONMODE_StartNeutral",
+        "MonmodeStartNeutral",
         "InitAnimFrame",
-        "MONSTER_SetVelocityPercent",
-        "MONSTER_DispatchUModModeChange",
+        "sSetVelocityPercent",
+        "DispatchUModModeChange",
         "UNITS_ClearAnimTimerEvents",
-        "MONSTER_HasAnimModeSequence",
+        "sHasAnimModeSequence",
         "UNITS_SetupAnimTimerEvents",
         "UNITS_ClearAnimAndTriggerEndAnim",
         "SetPathType",
         "OverwriteDistanceAndMaxDistance",
-        "MONMODE_RequestNeutral"
+        "sMonmodeRequestNeutral"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -1720,7 +1720,7 @@
       ]
     },
     {
-      "name": "MONMODE_InitModeChange",
+      "name": "MonmodeInitModeChange",
       "address": "005a7e60",
       "lines": [
         {
@@ -1730,12 +1730,12 @@
       ],
       "namespace": "D2Game::Monster::MonsterMode",
       "calledFunctions": [
-        "MONMODE_InitModeChange",
+        "MonmodeInitModeChange",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "SetCurrentSkill",
-        "MONSTER_HasAnimModeSequence"
+        "sHasAnimModeSequence"
       ],
       "usedTypes": [
         "D2ModeChangeStrc",

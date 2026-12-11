@@ -4,7 +4,7 @@
   "file": "Source/D2Game/Quests/A4Q3.cpp",
   "functions": [
     {
-      "name": "Q28_PlayerNotifyCompletedForge",
+      "name": "PlayerNotifyCompletedForge",
       "address": "005b59c0",
       "lines": [
         {
@@ -14,10 +14,10 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A4Q3",
       "calledFunctions": [
-        "Q28_PlayerNotifyCompletedForge",
+        "PlayerNotifyCompletedForge",
         "GetPlayerData",
         "GetQuestState",
-        "QUEST_SendQuestUpdateToPlayer"
+        "SendQuestUpdateToPlayer"
       ],
       "usedTypes": [
         "D2BitBufferStrc",
@@ -42,7 +42,7 @@
       ]
     },
     {
-      "name": "Objects_InitFn48_HellForge",
+      "name": "InitFuncHellForge",
       "address": "005b5a20",
       "lines": [
         {
@@ -52,10 +52,10 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A4Q3",
       "calledFunctions": [
-        "Objects_InitFn48_HellForge",
+        "InitFuncHellForge",
         "GetQuestDataByQuestNoInternal",
         "ChangeAnimMode",
-        "QUEST_SetStateAndBroadcast"
+        "SetStateAndBroadcast"
       ],
       "usedTypes": [
         "D2ObjectInitFnArg",
@@ -72,7 +72,7 @@
       ]
     },
     {
-      "name": "Q28_Callback04_ItemPickedUp",
+      "name": "ItemPickedUpCallback",
       "address": "005b5a90",
       "lines": [
         {
@@ -82,10 +82,10 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A4Q3",
       "calledFunctions": [
-        "Q28_Callback04_ItemPickedUp",
+        "ItemPickedUpCallback",
         "GetPlayerData",
         "GetQuestState",
-        "QUEST_SetStateFlag"
+        "SetStateFlag"
       ],
       "usedTypes": [
         "D2BitBufferStrc",
@@ -107,7 +107,7 @@
       ]
     },
     {
-      "name": "Q28_PlayerCompleteForgeInAct4",
+      "name": "PlayerCompleteForgeInAct4",
       "address": "005b5b00",
       "lines": [
         {
@@ -117,13 +117,13 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A4Q3",
       "calledFunctions": [
-        "Q28_PlayerCompleteForgeInAct4",
+        "PlayerCompleteForgeInAct4",
         "GetPlayerData",
         "GetQuestState",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
-        "QUEST_RemoveQuestItemFromPlayer",
+        "RemoveQuestItemFromPlayer",
         "SetQuestState",
         "UnsetQuestStepStates",
         "GetQuestDataByQuestNoInternal"
@@ -155,7 +155,7 @@
       ]
     },
     {
-      "name": "Q28_PartyMember_SetCannotComplete",
+      "name": "PartyMemberSetCannotComplete",
       "address": "005b5bb0",
       "lines": [
         {
@@ -165,11 +165,11 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A4Q3",
       "calledFunctions": [
-        "Q28_PartyMember_SetCannotComplete",
+        "PartyMemberSetCannotComplete",
         "GetPlayerData",
         "GetQuestState",
         "SetQuestState",
-        "QUEST_SendQuestStatePacket"
+        "SendQuestStatePacket"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -192,7 +192,7 @@
       ]
     },
     {
-      "name": "OBJOP_A4Q3_HellforgeSmash",
+      "name": "ObjOpHellforgeSmash",
       "address": "005b5c10",
       "lines": [
         {
@@ -202,7 +202,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A4Q3",
       "calledFunctions": [
-        "OBJOP_A4Q3_HellforgeSmash",
+        "ObjOpHellforgeSmash",
         "NotifyPlayersAboutEvent",
         "GetQuestDataByQuestNoInternal",
         "GetPlayerData",
@@ -211,10 +211,10 @@
         "HasQuestItem",
         "ChangeAnimMode",
         "SetEvent",
-        "QUEST_SetStateAndBroadcast",
-        "QUEST_RemoveQuestItemFromPlayer",
+        "SetStateAndBroadcast",
+        "RemoveQuestItemFromPlayer",
         "SetupUpdateEvent_AttachEventSound",
-        "QUEST_SetStateFlag",
+        "SetStateFlag",
         "GetEquipedWeapon",
         "ItemsGetLine",
         "GetQuestBitBuffer",
@@ -247,7 +247,7 @@
       ]
     },
     {
-      "name": "Q28_ActiveFilter",
+      "name": "ActiveFilter",
       "address": "005b5ee0",
       "lines": [
         {
@@ -257,7 +257,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A4Q3",
       "calledFunctions": [
-        "Q28_ActiveFilter",
+        "ActiveFilter",
         "GetQuestState"
       ],
       "usedTypes": [
@@ -291,7 +291,7 @@
       ]
     },
     {
-      "name": "Q28_SequenceFilter",
+      "name": "SequenceFilter",
       "address": "005b5f40",
       "lines": [
         {
@@ -301,8 +301,8 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A4Q3",
       "calledFunctions": [
-        "Q28_SequenceFilter",
-        "QUEST_SetStateFlag",
+        "SequenceFilter",
+        "SetStateFlag",
         "GetQuestDataByQuestNoInternal",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -321,7 +321,7 @@
       ]
     },
     {
-      "name": "Q28_PlayerUpdateForgeState",
+      "name": "PlayerUpdateForgeState",
       "address": "005b5fc0",
       "lines": [
         {
@@ -331,7 +331,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A4Q3",
       "calledFunctions": [
-        "Q28_PlayerUpdateForgeState",
+        "PlayerUpdateForgeState",
         "GetPlayerData",
         "GetQuestState",
         "GetQuestDataByQuestNoInternal",
@@ -361,7 +361,7 @@
       ]
     },
     {
-      "name": "Q28_Callback10_PlayerLeavesGame",
+      "name": "PlayerLeavesGameCallback",
       "address": "005b6050",
       "lines": [
         {
@@ -371,8 +371,8 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A4Q3",
       "calledFunctions": [
-        "Q28_Callback10_PlayerLeavesGame",
-        "QUESTGUID_RemovePlayerFromList"
+        "PlayerLeavesGameCallback",
+        "RemovePlayerFromList"
       ],
       "usedTypes": [
         "D2QuestArgStrc",
@@ -391,7 +391,7 @@
       ]
     },
     {
-      "name": "Q28_Callback03_ChangedLevel",
+      "name": "ChangedLevelCallback",
       "address": "005b6080",
       "lines": [
         {
@@ -402,11 +402,11 @@
       "namespace": "D2Game::Quests::QUESTS::A4Q3",
       "calledFunctions": [
         "IteratePlayerOrMonsterUnits",
-        "Q28_Callback03_ChangedLevel",
-        "QUESTGUID_RemovePlayerFromQuest",
+        "ChangedLevelCallback",
+        "RemovePlayerFromQuest",
         "GetPlayerData",
         "GetQuestState",
-        "QUEST_SetStateFlag"
+        "SetStateFlag"
       ],
       "usedTypes": [
         "D2BitBufferStrc",
@@ -428,7 +428,7 @@
       ]
     },
     {
-      "name": "Q28_Callback11_ScrollMessage",
+      "name": "ScrollMessageCallback",
       "address": "005b6100",
       "lines": [
         {
@@ -438,19 +438,19 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A4Q3",
       "calledFunctions": [
-        "Q28_Callback11_ScrollMessage",
+        "ScrollMessageCallback",
         "GetPlayerData",
-        "QUEST_SetStateFlag",
-        "QUEST_SendNpcGossipPacket",
-        "ITEM_RewardItemInInventory",
+        "SetStateFlag",
+        "SendNpcGossipPacket",
+        "ItemRewardItemInInventory",
         "GetQuestState",
-        "QUEST_SetStateAndBroadcast",
+        "SetStateAndBroadcast",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "SetQuestState",
         "UnsetQuestState",
-        "QUESTGUID_AddPlayerToList"
+        "AddPlayerToList"
       ],
       "usedTypes": [
         "D2BitBufferStrc",
@@ -476,7 +476,7 @@
       ]
     },
     {
-      "name": "Q28_Callback00_NpcActivate",
+      "name": "NpcActivateCallback",
       "address": "005b62d0",
       "lines": [
         {
@@ -486,10 +486,10 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A4Q3",
       "calledFunctions": [
-        "Q28_Callback00_NpcActivate",
+        "NpcActivateCallback",
         "GetPlayerData",
         "GetQuestState",
-        "QUEST_HasPlayerParticipated",
+        "HasPlayerParticipated",
         "AddGossipMessageOnMonster",
         "HasQuestItem"
       ],
@@ -515,7 +515,7 @@
       ]
     },
     {
-      "name": "Q28_Callback02_NpcDeactivate",
+      "name": "NpcDeactivateCallback",
       "address": "005b6440",
       "lines": [
         {
@@ -525,8 +525,8 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A4Q3",
       "calledFunctions": [
-        "Q28_Callback02_NpcDeactivate",
-        "QUEST_SetStateAndBroadcast",
+        "NpcDeactivateCallback",
+        "SetStateAndBroadcast",
         "IteratePlayerOrMonsterUnits"
       ],
       "usedTypes": [
@@ -548,7 +548,7 @@
       ]
     },
     {
-      "name": "Q28_DecrementHellforgeWeaponCount",
+      "name": "DecrementHellforgeWeaponCount",
       "address": "005b64a0",
       "lines": [
         {
@@ -558,7 +558,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A4Q3",
       "calledFunctions": [
-        "Q28_DecrementHellforgeWeaponCount",
+        "DecrementHellforgeWeaponCount",
         "GetItemsTxtCode"
       ],
       "usedTypes": [
@@ -580,7 +580,7 @@
       ]
     },
     {
-      "name": "Q28_Callback_14_CheckIfGotHammer",
+      "name": "CheckIfGotHammerCallback",
       "address": "005b64c0",
       "lines": [
         {
@@ -590,7 +590,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A4Q3",
       "calledFunctions": [
-        "Q28_Callback_14_CheckIfGotHammer",
+        "CheckIfGotHammerCallback",
         "HasQuestItem"
       ],
       "usedTypes": [
@@ -612,7 +612,7 @@
       ]
     },
     {
-      "name": "Q28_Callback13_PlayerStartedGame",
+      "name": "PlayerStartedGameCallback",
       "address": "005b64e0",
       "lines": [
         {
@@ -622,7 +622,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A4Q3",
       "calledFunctions": [
-        "Q28_Callback13_PlayerStartedGame",
+        "PlayerStartedGameCallback",
         "GetPlayerData",
         "HasQuestItem",
         "GetQuestState"
@@ -649,7 +649,7 @@
       ]
     },
     {
-      "name": "Q28_Callback08_MonsterKilled",
+      "name": "MonsterKilledCallback",
       "address": "005b65d0",
       "lines": [
         {
@@ -659,7 +659,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A4Q3",
       "calledFunctions": [
-        "Q28_Callback08_MonsterKilled",
+        "MonsterKilledCallback",
         "ITEM_RewardItemToDrop"
       ],
       "usedTypes": [
@@ -681,7 +681,7 @@
       ]
     },
     {
-      "name": "Q28_InitData",
+      "name": "InitData",
       "address": "005b6610",
       "lines": [
         {
@@ -691,7 +691,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A4Q3",
       "calledFunctions": [
-        "Q28_InitData",
+        "InitData",
         "memset",
         "AllocServerMemory"
       ],
@@ -709,7 +709,7 @@
       ]
     },
     {
-      "name": "Q28_TimerCallback_DropForgeRunes",
+      "name": "TimerCallbackDropForgeRunes",
       "address": "005b6710",
       "lines": [
         {
@@ -719,7 +719,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A4Q3",
       "calledFunctions": [
-        "Q28_TimerCallback_DropForgeRunes",
+        "TimerCallbackDropForgeRunes",
         "ChangeAnimMode",
         "GetQuestControlSeed",
         "ITEM_RewardItemToDrop",
@@ -747,7 +747,7 @@
       ]
     },
     {
-      "name": "Q28_EmptyCallback",
+      "name": "Unknown1",
       "address": "005b6930",
       "lines": [
         {
@@ -757,7 +757,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A4Q3",
       "calledFunctions": [
-        "Q28_EmptyCallback"
+        "Unknown1"
       ],
       "dh": "50694e48"
     }

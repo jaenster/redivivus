@@ -249,7 +249,7 @@ using ::D2Common::Units::GetAnimModeInline;
 
 // Schedules a convert event (event type 7, UNITMOD 0x15) for all neutral monsters within radius 0x583 of pUnit. Filters by nUnitType; if bUndeadOnly is set, skips non-undead monsters. Skips class 0x14d. For each eligible monster picks a random game-frame delay in [nMinDelay, nMaxDelay) from pUnit's seed via RandomRandomNumberSelector, then calls SetEvent. Asserts nMinDelay &lt; nMaxDelay != 0; halts on assertion failure. Used by Decrepify/Conversion-style AI effects.
 // 1.14d mac: 002455f5
-static void __stdcall QUESTFX_KillMonstersAroundBoss(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nRadius, int32_t nMinDelay, int32_t nMaxDelay, int32_t bUndeadOnly) {
+static void __stdcall sQuestFxKillMonstersAroundBoss(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nRadius, int32_t nMinDelay, int32_t nMaxDelay, int32_t bUndeadOnly) {
     uint32_t nRandDelay;
     int32_t nTargetPosY;
     BOOL bIsNeutral;
@@ -322,12 +322,12 @@ static void __stdcall QUESTFX_KillMonstersAroundBoss(::SGAMEDATA * pGame, D2Unit
 }
 
 // 1.14d mac: 002455c0
-void __fastcall QUESTFX_BloodRavenDeath(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    QUESTFX_KillMonstersAroundBoss(pGame, pUnit, 0x23, 0x19, 0x7d, 1);
+void __fastcall QuestFxBloodRavenDeath(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+    sQuestFxKillMonstersAroundBoss(pGame, pUnit, 0x23, 0x19, 0x7d, 1);
 }
 
 // 1.14d mac: 00245862
-void __fastcall AI_Mephisto_SpawnDeathMissile(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+void __fastcall MephistoSpawnDeathMissile(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     D2SkillArgStrc sSkillArg;
     memset(&sSkillArg, 0, sizeof(sSkillArg));
     sSkillArg.nFlags = 0x8000;
@@ -339,12 +339,12 @@ void __fastcall AI_Mephisto_SpawnDeathMissile(::SGAMEDATA * pGame, D2UnitStrc * 
     MISSILES::Missiles::CreatingMissile(pGame, &sSkillArg);
 }
 
-void __fastcall QUESTFX_AndarielDeath(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    QUESTFX_KillMonstersAroundBoss(pGame, pUnit, 0x23, 1, 0x33, 0);
+void __fastcall QuestFxAndarielDeath(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+    sQuestFxKillMonstersAroundBoss(pGame, pUnit, 0x23, 1, 0x33, 0);
 }
 
 // 1.14d mac: 002458eb
-void __fastcall QUESTFX_RadamentDeath(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+void __fastcall QuestFxRadamentDeath(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     D2MissilesTxt* pDVar2;
     uint32_t nPosY;
     uint32_t nPosX;
@@ -355,7 +355,7 @@ void __fastcall QUESTFX_RadamentDeath(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     }
 
     int32_t nMissileRange = pDVar2->Range - 100 >= 100 ? pDVar2->Range - 100 : 100;
-    QUESTFX_KillMonstersAroundBoss(pGame, pUnit, 0x23, 0x28, nMissileRange, 0);
+    sQuestFxKillMonstersAroundBoss(pGame, pUnit, 0x23, 0x28, nMissileRange, 0);
     eD2UnitType eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nPosY = pUnit->pPath.pStaticPath->nPosY;
@@ -379,7 +379,7 @@ void __fastcall QUESTFX_RadamentDeath(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 
 // Finds object 0x182 (Uber Tristram pentagram) in neighboring rooms and fires a MISSILE_Orbmist at it. Sets the missile's target X to the object's GUID and clears the room's portal flag. If missile creation fails and the object is in Death mode, schedules an object respawn event.
 // 1.14d mac: 002459d1
-void __fastcall AI_Boss_LaunchOrbAtObject(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+void __fastcall BossLaunchOrbAtObject(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     D2SkillArgStrc sSkillArg;
     int32_t nObjectClassId = 0x182;
     eD2UnitType eObjectUnitType = UNIT_OBJECT;
@@ -434,22 +434,22 @@ void __fastcall AI_Boss_LaunchOrbAtObject(::SGAMEDATA * pGame, D2UnitStrc * pUni
     GAME::Event::SetEvent(pGame, pUnit_00, 1, (pPentagramTxt->FrameCnt[1] >> 8) + pGame->dwGameFrame, 0, 0);
 }
 
-void __fastcall QUESTFX_IzualDeath(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    QUESTFX_KillMonstersAroundBoss(pGame, pUnit, 0x69, 1, 2, 0);
+void __fastcall QuestFxIzualDeath(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+    sQuestFxKillMonstersAroundBoss(pGame, pUnit, 0x69, 1, 2, 0);
 }
 
 // 1.14d mac: 00245b91
-void __fastcall QUESTFX_ShenkDeath(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    QUESTFX_KillMonstersAroundBoss(pGame, pUnit, 0x23, 0x19, 0x7d, 0);
+void __fastcall QuestFxShenkDeath(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+    sQuestFxKillMonstersAroundBoss(pGame, pUnit, 0x23, 0x19, 0x7d, 0);
 }
 
-void __stdcall MONSTERAI_Noop() {
+void __stdcall QuestFxAncientsDeath() {
 
 }
 
 // Called when an Uber Tristram boss dies (UberMephisto 0x2C0, UberDiablo 0x2C1, UberBaal 0x2C5). Sets the corresponding game flags. Once all three are dead, drops the Key-of-Destruction (PlayerBodyPart) and one Shield reward per connected client.
 // 1.14d mac: 00245bcb
-void __fastcall AI_UberTristram_CheckDeathAndDropLoot(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+void __fastcall UberTristramCheckDeathAndDropLoot(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     int nClassId;
     ::SGAMEDATA* pGameLocal;
     if (!pUnit) {

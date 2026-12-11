@@ -27,10 +27,10 @@ namespace D2Game::Quests::QUESTS::A3Q7 {
 
 // A3Q7 (a3q7.cpp) = Act3 internal quest slot #20 QUESTINT_TheGuardian (= ext QUEST_TheGuardian, Mephisto/Durance). Act3 has 6 player quests; this "Q7" file is the engine's slot-20 logic + the Mephisto->Act4 transition (Dark Wanderer + red town portals). Objects_InitFn52: object init-fn for The Guardian. Lazily spawns/keeps a guardian-type monster (classId 0x129) and copies its DRLG map AI into quest-specific data. Guarded by: only runs while the quest is NOT already JustCompleted.
 // 1.14d mac: 002336f9
-void __fastcall Objects_InitFn52_NatalyaStart(D2ObjectInitFnArg * pInitArg) {
+void __fastcall InitFuncNatalyaStart(D2ObjectInitFnArg * pInitArg) {
     D2UnitStrc* pGuardianQuest;
     int32_t iVar1;
-    int nQuestDoneState = QUEST_GetQuestRecordState(pInitArg->pGame, QUEST_TheGuardian, 0xd);
+    int nQuestDoneState = GetQuestRecordState(pInitArg->pGame, QUEST_TheGuardian, 0xd);
     if (nQuestDoneState) {
       return;
     }
@@ -67,8 +67,8 @@ void __fastcall Objects_InitFn52_NatalyaStart(D2ObjectInitFnArg * pInitArg) {
     pQuestSpecific->bDrlgMapTaken = true;
 }
 
-// A3Q7 / slot QUESTINT_TheGuardian (Mephisto). Q23_NotifyGuardianStateToPlayers(pGame, cParam): drives/broadcasts the quest's state-flag machine. While quest is active (bIsNotIntroduction) and nStateFlag<6: if cParam==0 it saves the current prev-flag and advances state to 6 (or 7 in multiplayer); else it restores the saved prev-flag. Calls QUEST_SetStateAndBroadcast with A3Q6::Q23_PlayerNotifyCompleted as the per-player notify cb. No GetQuestState/SetQuestState calls here (uses the broadcast helper instead).
-void __fastcall Q23_NotifyGuardianStateToPlayers(::SGAMEDATA * pGame, char bRestorePrevState) {
+// A3Q7 / slot QUESTINT_TheGuardian (Mephisto). NotifyGuardianStateToPlayers(pGame, cParam): drives/broadcasts the quest's state-flag machine. While quest is active (bIsNotIntroduction) and nStateFlag<6: if cParam==0 it saves the current prev-flag and advances state to 6 (or 7 in multiplayer); else it restores the saved prev-flag. Calls SetStateAndBroadcast with A3Q6::PlayerNotifyCompleted as the per-player notify cb. No GetQuestState/SetQuestState calls here (uses the broadcast helper instead).
+void __fastcall NotifyGuardianStateToPlayers(::SGAMEDATA * pGame, char bRestorePrevState) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheGuardian);
     if (!pQuestData || !pQuestData->bIsNotIntroduction || pQuestData->nStateFlag >= 6) {
       return;
@@ -88,12 +88,12 @@ void __fastcall Q23_NotifyGuardianStateToPlayers(::SGAMEDATA * pGame, char bRest
       bBroadcast = true;
     }
 
-    QUEST_SetStateAndBroadcast(pQuestData, nPrevStateFlag, nullptr, (::fpExecuteOnUnitFunction)A3Q6::Q23_PlayerNotifyCompleted, bBroadcast);
+    SetStateAndBroadcast(pQuestData, nPrevStateFlag, nullptr, (::fpExecuteOnUnitFunction)A3Q6::PlayerNotifyCompleted, bBroadcast);
 }
 
-// A3Q7 / slot QUESTINT_TheGuardian. Q24_HandleKhalimsWillCompletion(pGame): on the Guardian quest data, force Khalim's-Eye and Khalim's-Flail counts to 2 (mark Khalim's Will assembled), then if the orb unit exists flag it for client update (SetupUpdateFlag 1, and mode-2 update for the secondary orb ref). Cross-quest helper: pokes the Khalim's-Will item bookkeeping that gates the Mephisto fight. No quest-state transitions.
+// A3Q7 / slot QUESTINT_TheGuardian. HandleKhalimsWillCompletion(pGame): on the Guardian quest data, force Khalim's-Eye and Khalim's-Flail counts to 2 (mark Khalim's Will assembled), then if the orb unit exists flag it for client update (SetupUpdateFlag 1, and mode-2 update for the secondary orb ref). Cross-quest helper: pokes the Khalim's-Will item bookkeeping that gates the Mephisto fight. No quest-state transitions.
 // 1.14d mac: 002338e5
-void __fastcall Q24_HandleKhalimsWillCompletion(::SGAMEDATA * pGame, D2UnitStrc * nEventCode) {
+void __fastcall HandleKhalimsWillCompletion(::SGAMEDATA * pGame, D2UnitStrc * nEventCode) {
     D2UnitStrc* pQuestData;
     D2QuestDataStrc* pOrbUnit = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheGuardian);
     if (!pOrbUnit) {
@@ -121,8 +121,8 @@ void __fastcall Q24_HandleKhalimsWillCompletion(::SGAMEDATA * pGame, D2UnitStrc 
     D2Common::Units::ChangeAnimMode(pQuestData, 2);
 }
 
-// A3Q7 / slot QUESTINT_TheGuardian. Q24_SetupDarkWandererMapAi(pGame, pDrlgMap): stores the passed DRLG map pointer into quest data, then if the tracked "wanderer" monster exists, its map is valid, and the map hasn't been taken yet -> transfers (DRLGPRESET_TakeFileFromDrlgMap) the monster's map-AI DRLG file into quest data and marks bDrlgMapTaken. Binds the Mephisto/Act4-transition actor's generated map into the quest. No quest-state transitions.
-void __thiscall Q24_SetupDarkWandererMapAi(void * pThis, D2MapAIStrc * pMapAI) {
+// A3Q7 / slot QUESTINT_TheGuardian. InitDarkWandererMapAi(pGame, pDrlgMap): stores the passed DRLG map pointer into quest data, then if the tracked "wanderer" monster exists, its map is valid, and the map hasn't been taken yet -> transfers (DRLGPRESET_TakeFileFromDrlgMap) the monster's map-AI DRLG file into quest data and marks bDrlgMapTaken. Binds the Mephisto/Act4-transition actor's generated map into the quest. No quest-state transitions.
+void __thiscall InitDarkWandererMapAi(void * pThis, D2MapAIStrc * pMapAI) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal((::SGAMEDATA*)pThis, QUESTINT_TheGuardian);
     if (!pQuestData) {
       return;
@@ -144,15 +144,15 @@ void __thiscall Q24_SetupDarkWandererMapAi(void * pThis, D2MapAIStrc * pMapAI) {
     pQuestSpecificData->bDrlgMapTaken = true;
 }
 
-// A3Q7 / slot QUESTINT_TheGuardian. Q24_StatusFilter: quest status-string filter callback (installed by Q24_InitData into fpStatusFilter). Stub - always returns false (no special status-bit suppression for this slot).
+// A3Q7 / slot QUESTINT_TheGuardian. StatusFilter: quest status-string filter callback (installed by InitData into fpStatusFilter). Stub - always returns false (no special status-bit suppression for this slot).
 // 1.14d mac: 00233cfd
-bool __fastcall Q24_StatusFilter(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode) {
+bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode) {
     return false;
 }
 
-// A3Q7 / slot QUESTINT_TheGuardian. Q24_ActiveFilter: quest active/monster filter callback (installed by Q24_InitData into fpActiveFilter). Stub - always returns false.
+// A3Q7 / slot QUESTINT_TheGuardian. ActiveFilter: quest active/monster filter callback (installed by InitData into fpActiveFilter). Stub - always returns false.
 // 1.14d mac: 00233d04
-bool __fastcall Q24_ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2UnitStrc * pUnitEx) {
+bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2UnitStrc * pUnitEx) {
     return false;
 }
 
@@ -161,9 +161,9 @@ bool __fastcall Q24_ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetCl
 // tDarkWandererCoords (+4) to *pCoords. On the first call (bCoordsAdjusted, +2, false) it sets bCoordsAdjusted and
 // probes TestCollisionByCoordinates(mask 0x3C01) at (X, Y-0x14), then (X, Y-0xB), (X+2, Y-0xB),
 // (X-2, Y-0xB), then (X, Y-8); it takes the first free point, and if (X, Y-8) is blocked stores
-// (X, Y-3) without probing it. The chosen point is stored back in tDarkWandererCoords. Returns 1. Only caller: AITHINK_Fn1_DarkWanderer.
+// (X, Y-3) without probing it. The chosen point is stored back in tDarkWandererCoords. Returns 1. Only caller: ThinkDarkWanderer.
 // 1.14d mac: 0023397e
-BOOL __fastcall Q24_GetDarkWandererSpawnCoords(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2CoordStrc * pCoords) {
+BOOL __fastcall GetDarkWandererSpawnCoords(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2CoordStrc * pCoords) {
     D2QuestDataStrc* pWandererQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_UnknownDuplicate1);
     if (pWandererQuestData) {
       D2QuestDataA3Q7Strc* pA3Q7Data = pWandererQuestData->pQuestSpecificData.pA3Q7;
@@ -218,9 +218,9 @@ BOOL __fastcall Q24_GetDarkWandererSpawnCoords(::SGAMEDATA * pGame, D2UnitStrc *
 // QUESTINT_UnknownDuplicate1. If bQuestCompleted (+1) is set, it stores (nX+7, nY) in
 // tDarkWandererCoords (+4), picks a room with DungeonFindRoomGame and spawns monster
 // class 0x170 there with SpawnMonsterAtRoomPos. If the spawn succeeds it clears bQuestCompleted.
-// It always sets bHasSpawnCoords (+0) so that Q24_GetDarkWandererSpawnCoords can answer.
+// It always sets bHasSpawnCoords (+0) so that GetDarkWandererSpawnCoords can answer.
 // 1.14d mac: 00233ab9
-void __fastcall Objects_InitFn43_DarkWanderer(D2ObjectInitFnArg * pInitArg) {
+void __fastcall InitFuncDarkWanderer(D2ObjectInitFnArg * pInitArg) {
     D2UnitStrc* pSpawnedMonster;
     int32_t nSpawnY;
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pInitArg->pGame, QUESTINT_UnknownDuplicate1);
@@ -277,9 +277,9 @@ BOOL __fastcall Q24_PartyMember_SetAbleGoToAct4(::SGAMEDATA * pGame, D2UnitStrc 
 
 namespace D2Game::Quests::QUESTS::A3Q7 {
 
-// A3Q7 secondary slot QUESTINT_UnknownDuplicate1. Q24_Callback_13: quest state-handler installed at sStateFunctions[0xd] (the JustCompleted slot) by Q24_InitData. Reads the firing player's per-difficulty QuestRecord: if QUEST_UnknownDuplicate1 is Completed in the record, promote the live quest to JustCompleted and clear bQuestCompleted (one-shot completion latch syncing record->live state).
+// A3Q7 secondary slot QUESTINT_UnknownDuplicate1. Q24_Callback_13: quest state-handler installed at sStateFunctions[0xd] (the JustCompleted slot) by InitData. Reads the firing player's per-difficulty QuestRecord: if QUEST_UnknownDuplicate1 is Completed in the record, promote the live quest to JustCompleted and clear bQuestCompleted (one-shot completion latch syncing record->live state).
 // 1.14d mac: 00233c96
-void __fastcall Q24_Callback13_PlayerStartedGame(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
+void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     D2UnitStrc* t2_c0 = pQuestArgs->pPlayer;
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
     /* QuestRecord::GetQuestState(record, QUEST_UnknownDuplicate1=0x20, state
@@ -290,18 +290,18 @@ void __fastcall Q24_Callback13_PlayerStartedGame(D2QuestDataStrc * pQuestData, D
       return;
     }
 
-    /* QUEST_SetQuestRecordState(pGame, QUEST_UnknownDuplicate1=0x20, state
+    /* SetQuestRecordState(pGame, QUEST_UnknownDuplicate1=0x20, state
                          0xd=QUESTSTATE_JustCompleted). Promotes record-Completed -> live
-                         JustCompleted so the completion FX/notify fire once self game. */ QUEST_SetQuestRecordState(pQuestData->pGame, QUEST_UnknownDuplicate1, QUESTSTATE_JustCompleted);
+                         JustCompleted so the completion FX/notify fire once self game. */ SetQuestRecordState(pQuestData->pGame, QUEST_UnknownDuplicate1, QUESTSTATE_JustCompleted);
     pQuestData->pQuestSpecificData.pA3Q7->bQuestCompleted = false;
 }
 
-// A3Q7 quest-table REGISTRATION/init for slot QUESTINT_TheGuardian (referenced from quest-descriptor table @0x731750). Q24_InitData(pQuestData): zero the 0x3c-byte state-fn block; install Q24_Callback_13 at sStateFunctions[0xd] (JustCompleted handler); mark quest active, nStateFlag=0; alloc 0x14-byte quest-specific block (from "a3q7.cpp":0xb9) and zero its fields; set nQuestIdReal = QUEST_SpokeToHratli (the external id this slot reports); install Q24_StatusFilter/Q24_ActiveFilter; set bQuestCompleted=true as the initial latch. This is the per-game setup entry for the Mephisto/Act3-final + Act4-transition quest slot.
+// A3Q7 quest-table REGISTRATION/init for slot QUESTINT_TheGuardian (referenced from quest-descriptor table @0x731750). InitData(pQuestData): zero the 0x3c-byte state-fn block; install Q24_Callback_13 at sStateFunctions[0xd] (JustCompleted handler); mark quest active, nStateFlag=0; alloc 0x14-byte quest-specific block (from "a3q7.cpp":0xb9) and zero its fields; set nQuestIdReal = QUEST_SpokeToHratli (the external id this slot reports); install StatusFilter/ActiveFilter; set bQuestCompleted=true as the initial latch. This is the per-game setup entry for the Mephisto/Act3-final + Act4-transition quest slot.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a3q7.cpp
 // 1.14d mac: 00233bdc
-void __fastcall Q24_InitData(D2QuestDataStrc * pQuestData) {
+void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     memset(&pQuestData->sStateFunctions, 0, sizeof(pQuestData->sStateFunctions));
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xd] = Q24_Callback13_PlayerStartedGame;
+    pQuestData->sStateFunctions.fpQuestStateHandler[0xd] = PlayerStartedGameCallback;
     pQuestData->pNpcMessages = 0;
     pQuestData->bIsActive = '\x01';
     pQuestData->nStateFlag = 0;
@@ -310,14 +310,14 @@ void __fastcall Q24_InitData(D2QuestDataStrc * pQuestData) {
     pQuestData->pQuestSpecificData.pA3Q7 = pQuestSpecificData;
     memset(pQuestSpecificData, 0, sizeof(*pQuestSpecificData));
     pQuestData->nQuestIdReal = QUEST_SpokeToHratli;
-    pQuestData->fpStatusFilter = Q24_StatusFilter;
-    pQuestData->fpActiveFilter = Q24_ActiveFilter;
+    pQuestData->fpStatusFilter = StatusFilter;
+    pQuestData->fpActiveFilter = ActiveFilter;
     pQuestData->pQuestSpecificData.pA3Q7->bQuestCompleted = true;
 }
 
-// A3Q7 secondary slot QUESTINT_UnknownDuplicate1. Q24_TimerCallback_SpawnPortals(pGame,pQuestData): quest-timer cb (armed by Q24_StartDarkWandererPortalTimer). One-shot (bTomePickedUp gate): grant all party members the AbleGoToAct4 flag (IteratePlayerOrMonsterUnits + Q24_PartyMember_SetAbleGoToAct4), advance the quest control seed, then spawn up to 8 town-portal objects (CreateUnit UNIT_OBJECT type 0x83) around the trigger unit at offsets from the gnA3Q7ArchonState* coord tables, each placement validated via FindSpawnableLocation. This is the red Mephisto->Act4 portal burst. No GetQuestState/SetQuestState calls.
+// A3Q7 secondary slot QUESTINT_UnknownDuplicate1. TimerCallbackSpawnPortals(pGame,pQuestData): quest-timer cb (armed by StartDarkWandererPortalTimer). One-shot (bTomePickedUp gate): grant all party members the AbleGoToAct4 flag (IteratePlayerOrMonsterUnits + Q24_PartyMember_SetAbleGoToAct4), advance the quest control seed, then spawn up to 8 town-portal objects (CreateUnit UNIT_OBJECT type 0x83) around the trigger unit at offsets from the gnA3Q7ArchonState* coord tables, each placement validated via FindSpawnableLocation. This is the red Mephisto->Act4 portal burst. No GetQuestState/SetQuestState calls.
 // 1.14d mac: 00233d76
-uint8_t __fastcall Q24_TimerCallback_SpawnPortals(::SGAMEDATA * pGame, D2QuestDataStrc * pQuestData) {
+uint8_t __fastcall TimerCallbackSpawnPortals(::SGAMEDATA * pGame, D2QuestDataStrc * pQuestData) {
     // Static local variables (originally global data)
     static int gnA3Q7ArchonState2[16] = {
     -0x3,
@@ -336,7 +336,7 @@ uint8_t __fastcall Q24_TimerCallback_SpawnPortals(::SGAMEDATA * pGame, D2QuestDa
     0x0,
     -0x3,
     0x3
-}; D2_STATIC_GUARD(gnA3Q7ArchonState2, "D2Game::Quests::QUESTS::A3Q7::Q24_TimerCallback_SpawnPortals::gnA3Q7ArchonState2");
+}; D2_STATIC_GUARD(gnA3Q7ArchonState2, "D2Game::Quests::QUESTS::A3Q7::TimerCallbackSpawnPortals::gnA3Q7ArchonState2");
 
     D2QuestDataA3Q7Strc* pQuestSpecificData = pQuestData->pQuestSpecificData.pA3Q7;
     if (!pQuestSpecificData->bPortalsSpawned) {
@@ -368,10 +368,10 @@ uint8_t __fastcall Q24_TimerCallback_SpawnPortals(::SGAMEDATA * pGame, D2QuestDa
 // Arms the portal-spawn timer once, using the A3Q7 data of quest slot
 // QUESTINT_UnknownDuplicate1. If the quest data exists and both bPortalsSpawned (+0xC) and
 // bTimerStarted (+0xD) are false, it sets bTimerStarted, stores pUnit's GUID (-1 if no unit) in
-// nDarkWandererGUID (+0x10) and calls AddQuestTimer(Q24_TimerCallback_SpawnPortals, 2). It
+// nDarkWandererGUID (+0x10) and calls AddQuestTimer(TimerCallbackSpawnPortals, 2). It
 // changes no quest state.
 // 1.14d mac: 00233d0b
-void __fastcall Q24_StartDarkWandererPortalTimer(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+void __fastcall StartDarkWandererPortalTimer(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_UnknownDuplicate1);
     if (!pQuestData) {
       return;
@@ -384,7 +384,7 @@ void __fastcall Q24_StartDarkWandererPortalTimer(::SGAMEDATA * pGame, D2UnitStrc
 
     pA3Q7QuestData->bTimerStarted = true;
     pA3Q7QuestData->nDarkWandererGUID = !pUnit ? -1 : UnitGetId(pUnit);
-    AddQuestTimer(pQuestData, Q24_TimerCallback_SpawnPortals, 2);
+    AddQuestTimer(pQuestData, TimerCallbackSpawnPortals, 2);
 }
 
 } // namespace D2Game::Quests::QUESTS::A3Q7

@@ -1344,7 +1344,7 @@
         "SetSkill",
         "SKILLNEC_ApplySummonBuffs",
         "GetAiGeneral",
-        "SetDwArgsIfNotNeg0x29a",
+        "SetArgsIfNotNeg0x29a",
         "GetType",
         "StatsGetAlignment",
         "SetAlignment"

@@ -4,7 +4,7 @@
   "file": "Source/D2Game/Quests/A2Q6.cpp",
   "functions": [
     {
-      "name": "Q13_AICallback_Summoner",
+      "name": "AICallbackSummoner",
       "address": "0059c330",
       "lines": [
         {
@@ -14,10 +14,10 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q6",
       "calledFunctions": [
-        "Q13_AICallback_Summoner",
+        "AICallbackSummoner",
         "GetQuestDataByQuestNoInternal",
-        "QUEST_SetStateFlag",
-        "QUEST_SetStateAndBroadcast",
+        "SetStateFlag",
+        "SetStateAndBroadcast",
         "IteratePlayerOrMonsterUnits"
       ],
       "usedTypes": [
@@ -32,7 +32,7 @@
       ]
     },
     {
-      "name": "Q14_OnPlayerJoinNoop",
+      "name": "OnPlayerJoinNoop",
       "address": "0059c3b0",
       "lines": [
         {
@@ -42,7 +42,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q6",
       "calledFunctions": [
-        "Q14_OnPlayerJoinNoop"
+        "OnPlayerJoinNoop"
       ],
       "usedTypes": [
         "D2QuestDataStrc",
@@ -66,7 +66,7 @@
       ]
     },
     {
-      "name": "Q14_Callback00_NpcActivate",
+      "name": "NpcActivateCallback",
       "address": "0059c3c0",
       "lines": [
         {
@@ -76,12 +76,12 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q6",
       "calledFunctions": [
-        "Q14_Callback00_NpcActivate",
+        "NpcActivateCallback",
         "GetPlayerData",
         "AddGossipMessageOnMonster",
         "GetQuestState",
-        "QUEST_HasPlayerParticipated",
-        "QUEST_GetQuestRecordState"
+        "HasPlayerParticipated",
+        "GetQuestRecordState"
       ],
       "usedTypes": [
         "D2GSPacketSrv0x27_TextStrc",
@@ -103,7 +103,7 @@
       ]
     },
     {
-      "name": "Q14_NotifySevenTombsComplete",
+      "name": "NotifySevenTombsComplete",
       "address": "0059c650",
       "lines": [
         {
@@ -113,10 +113,10 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q6",
       "calledFunctions": [
-        "Q14_NotifySevenTombsComplete",
+        "NotifySevenTombsComplete",
         "GetPlayerData",
         "GetQuestState",
-        "QUEST_SendQuestUpdateToPlayer"
+        "SendQuestUpdateToPlayer"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -139,7 +139,7 @@
       ]
     },
     {
-      "name": "Q14_Callback10_PlayerLeavesGame",
+      "name": "PlayerLeavesGameCallback",
       "address": "0059c6b0",
       "lines": [],
       "namespace": "D2Game::Quests::QUESTS::A2Q6",
@@ -162,7 +162,7 @@
       ]
     },
     {
-      "name": "Q14_UpdateQuestRecordStep",
+      "name": "UpdateQuestRecordStep",
       "address": "0059c6c0",
       "lines": [
         {
@@ -172,7 +172,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q6",
       "calledFunctions": [
-        "Q14_UpdateQuestRecordStep",
+        "UpdateQuestRecordStep",
         "GetPlayerData",
         "GetQuestState",
         "GetQuestDataByQuestNoInternal",
@@ -201,7 +201,7 @@
       ]
     },
     {
-      "name": "Q14_PlayCompletionSound",
+      "name": "PlayCompletionSound",
       "address": "0059c710",
       "lines": [
         {
@@ -211,7 +211,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q6",
       "calledFunctions": [
-        "Q14_PlayCompletionSound",
+        "PlayCompletionSound",
         "GetPlayerData",
         "GetQuestState",
         "SetupUpdateEvent_AttachEventSound"
@@ -237,7 +237,7 @@
       ]
     },
     {
-      "name": "Q14_PlayCompletionSoundAll",
+      "name": "PlayCompletionSoundAll",
       "address": "0059c750",
       "lines": [
         {
@@ -247,7 +247,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q6",
       "calledFunctions": [
-        "Q14_PlayCompletionSoundAll",
+        "PlayCompletionSoundAll",
         "IteratePlayerOrMonsterUnits"
       ],
       "usedTypes": [
@@ -262,7 +262,7 @@
       ]
     },
     {
-      "name": "Q14_Callback02_NpcDeactivate",
+      "name": "NpcDeactivateCallback",
       "address": "0059c760",
       "lines": [
         {
@@ -272,8 +272,8 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q6",
       "calledFunctions": [
-        "Q14_Callback02_NpcDeactivate",
-        "QUEST_SetStateAndBroadcast",
+        "NpcDeactivateCallback",
+        "SetStateAndBroadcast",
         "IteratePlayerOrMonsterUnits"
       ],
       "usedTypes": [
@@ -294,7 +294,7 @@
       ]
     },
     {
-      "name": "Q14_SetDurielComplete",
+      "name": "SetDurielComplete",
       "address": "0059c810",
       "lines": [
         {
@@ -304,7 +304,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q6",
       "calledFunctions": [
-        "Q14_SetDurielComplete",
+        "SetDurielComplete",
         "SetQuestState",
         "SUNIT_GetClient",
         "SetClientStatus"
@@ -331,7 +331,7 @@
       ]
     },
     {
-      "name": "Q14_CheckDurielLairAndComplete",
+      "name": "CheckDurielLairAndComplete",
       "address": "0059c860",
       "lines": [
         {
@@ -341,7 +341,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q6",
       "calledFunctions": [
-        "Q14_CheckDurielLairAndComplete",
+        "CheckDurielLairAndComplete",
         "GetPlayerData",
         "UnitGetRoom",
         "GetQuestDataByQuestNoInternal",
@@ -350,7 +350,7 @@
         "exit",
         "DrlgRoomGetLevelIdFromRoom",
         "GetQuestState",
-        "Q14_SetDurielComplete"
+        "SetDurielComplete"
       ],
       "usedTypes": [
         "D2QuestDataStrc",
@@ -377,7 +377,7 @@
       ]
     },
     {
-      "name": "Q14_SetDurielCompleteOnPartyMember",
+      "name": "SetDurielCompleteOnPartyMember",
       "address": "0059c920",
       "lines": [
         {
@@ -387,14 +387,14 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q6",
       "calledFunctions": [
-        "Q14_SetDurielCompleteOnPartyMember",
+        "SetDurielCompleteOnPartyMember",
         "GetQuestDataByQuestNoInternal",
         "GetPlayerData",
         "GetQuestState",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
-        "Q14_SetDurielComplete"
+        "SetDurielComplete"
       ],
       "usedTypes": [
         "D2QuestDataStrc",
@@ -420,7 +420,7 @@
       ]
     },
     {
-      "name": "Q14_PropagateRewardToParty",
+      "name": "PropagateRewardToParty",
       "address": "0059c9a0",
       "lines": [
         {
@@ -430,7 +430,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q6",
       "calledFunctions": [
-        "Q14_PropagateRewardToParty",
+        "PropagateRewardToParty",
         "GetPlayerData",
         "GetQuestState",
         "GetPartyId",
@@ -457,7 +457,7 @@
       ]
     },
     {
-      "name": "Q14_SetCannotComplete",
+      "name": "SetCannotComplete",
       "address": "0059c9f0",
       "lines": [
         {
@@ -467,11 +467,11 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q6",
       "calledFunctions": [
-        "Q14_SetCannotComplete",
+        "SetCannotComplete",
         "GetPlayerData",
         "GetQuestState",
         "SetQuestState",
-        "QUEST_SendQuestStatePacket"
+        "SendQuestStatePacket"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -494,7 +494,7 @@
       ]
     },
     {
-      "name": "Q14_StatusFilter",
+      "name": "StatusFilter",
       "address": "0059ca50",
       "lines": [
         {
@@ -504,7 +504,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q6",
       "calledFunctions": [
-        "Q14_StatusFilter",
+        "StatusFilter",
         "GetQuestState"
       ],
       "usedTypes": [
@@ -537,7 +537,7 @@
       ]
     },
     {
-      "name": "Q14_Callback11_ScrollMessage",
+      "name": "ScrollMessageCallback",
       "address": "0059cb20",
       "lines": [
         {
@@ -547,27 +547,27 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q6",
       "calledFunctions": [
-        "Q14_Callback11_ScrollMessage",
+        "ScrollMessageCallback",
         "GetPlayerData",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
         "UnitGetRoom",
         "SERVER_SpawnPortal",
-        "QUEST_SetStateFlag",
+        "SetStateFlag",
         "IteratePlayerOrMonsterUnits",
         "GetQuestState",
         "SetQuestState",
         "UnsetQuestState",
-        "QUEST_SendNpcGossipPacket",
+        "SendNpcGossipPacket",
         "GetQuestDataByQuestNoInternal",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "QUEST_RemoveQuestItemFromPlayer",
-        "QUEST_SetQuestRecordState",
-        "QUEST_SetStateAndBroadcast",
-        "QUEST_SendQuestInfoToUnit",
-        "QUESTGUID_AddPlayerToList"
+        "RemoveQuestItemFromPlayer",
+        "SetQuestRecordState",
+        "SetStateAndBroadcast",
+        "SendQuestInfoToUnit",
+        "AddPlayerToList"
       ],
       "usedTypes": [
         "D2QuestArgStrc",
@@ -592,7 +592,7 @@
       ]
     },
     {
-      "name": "Q14_OnEndCallback",
+      "name": "OnEndCallback",
       "address": "0059cee0",
       "lines": [
         {
@@ -602,8 +602,8 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q6",
       "calledFunctions": [
-        "Q14_OnEndCallback",
-        "QUEST_SetStateAndBroadcast"
+        "OnEndCallback",
+        "SetStateAndBroadcast"
       ],
       "usedTypes": [
         "D2QuestDataA2Q6Strc",
@@ -624,7 +624,7 @@
       ]
     },
     {
-      "name": "Q14_SetTombEntryOnPartyMember",
+      "name": "SetTombEntryOnPartyMember",
       "address": "0059cf20",
       "lines": [
         {
@@ -634,7 +634,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q6",
       "calledFunctions": [
-        "Q14_SetTombEntryOnPartyMember",
+        "SetTombEntryOnPartyMember",
         "GetQuestDataByQuestNoInternal",
         "GetPlayerData",
         "GetQuestState",
@@ -667,7 +667,7 @@
       ]
     },
     {
-      "name": "Q14_CheckTombEntryAndPropagate",
+      "name": "CheckTombEntryAndPropagate",
       "address": "0059cfb0",
       "lines": [
         {
@@ -677,7 +677,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q6",
       "calledFunctions": [
-        "Q14_CheckTombEntryAndPropagate",
+        "CheckTombEntryAndPropagate",
         "GetPlayerData",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
@@ -710,7 +710,7 @@
       ]
     },
     {
-      "name": "Q14_Callback08_MonsterKilled",
+      "name": "MonsterKilledCallback",
       "address": "0059d050",
       "lines": [
         {
@@ -720,16 +720,16 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q6",
       "calledFunctions": [
-        "Q14_Callback08_MonsterKilled",
-        "QUEST_DebugPrint",
-        "QUEST_SetStateFlag",
+        "MonsterKilledCallback",
+        "DebugPrint",
+        "SetStateFlag",
         "AddQuestTimer",
         "GetPlayerData",
         "GetQuestState",
         "SetQuestState",
         "GetPartyId",
         "ExecuteFunctionForEveryPartyMember",
-        "QUEST_StubEmpty",
+        "StubEmpty",
         "UnitGetRoom",
         "NotifyPlayersAboutEvent",
         "IteratePlayerOrMonsterUnits",
@@ -760,7 +760,7 @@
       ]
     },
     {
-      "name": "Q14_Callback03_ChangedLevel",
+      "name": "ChangedLevelCallback",
       "address": "0059d1c0",
       "lines": [
         {
@@ -771,12 +771,12 @@
       "namespace": "D2Game::Quests::QUESTS::A2Q6",
       "calledFunctions": [
         "Lair",
-        "Q14_Callback03_ChangedLevel",
-        "QUESTGUID_RemovePlayerFromQuest",
+        "ChangedLevelCallback",
+        "RemovePlayerFromQuest",
         "GetHoradricStaffTombLevelId",
-        "QUEST_SetStateFlag",
-        "Q14_UpdateQuestRecordStep",
-        "QUEST_SetStateAndBroadcast"
+        "SetStateFlag",
+        "UpdateQuestRecordStep",
+        "SetStateAndBroadcast"
       ],
       "usedTypes": [
         "D2QuestArgStrc",
@@ -797,7 +797,7 @@
       ]
     },
     {
-      "name": "Q14_ActiveFilter",
+      "name": "ActiveFilter",
       "address": "0059d300",
       "lines": [
         {
@@ -807,7 +807,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q6",
       "calledFunctions": [
-        "Q14_ActiveFilter",
+        "ActiveFilter",
         "GetQuestState"
       ],
       "usedTypes": [
@@ -841,7 +841,7 @@
       ]
     },
     {
-      "name": "Q14_SequenceFilter",
+      "name": "SequenceFilter",
       "address": "0059d450",
       "lines": [
         {
@@ -851,8 +851,8 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q6",
       "calledFunctions": [
-        "Q14_SequenceFilter",
-        "QUEST_SetStateFlag",
+        "SequenceFilter",
+        "SetStateFlag",
         "GetQuestDataByQuestNoInternal",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -870,7 +870,7 @@
       ]
     },
     {
-      "name": "Q14_Callback14_PlayerJoinedGame",
+      "name": "PlayerJoinedGameCallback",
       "address": "0059d4d0",
       "lines": [
         {
@@ -880,7 +880,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q6",
       "calledFunctions": [
-        "Q14_Callback14_PlayerJoinedGame",
+        "PlayerJoinedGameCallback",
         "GetPlayerData",
         "UnsetQuestState"
       ],
@@ -903,7 +903,7 @@
       ]
     },
     {
-      "name": "Q14_Callback13_PlayerStartedGame",
+      "name": "PlayerStartedGameCallback",
       "address": "0059d4f0",
       "lines": [
         {
@@ -913,7 +913,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q6",
       "calledFunctions": [
-        "Q14_Callback13_PlayerStartedGame",
+        "PlayerStartedGameCallback",
         "GetPlayerData",
         "UnsetQuestState",
         "GetQuestState"
@@ -937,7 +937,7 @@
       ]
     },
     {
-      "name": "Q14_InitData",
+      "name": "InitData",
       "address": "0059d5b0",
       "lines": [
         {
@@ -947,7 +947,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q6",
       "calledFunctions": [
-        "Q14_InitData",
+        "InitData",
         "memset",
         "AllocServerMemory"
       ],
@@ -965,7 +965,7 @@
       ]
     },
     {
-      "name": "Q14_SendTombLevelInfo",
+      "name": "SendTombLevelInfo",
       "address": "0059d6a0",
       "lines": [
         {
@@ -975,7 +975,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q6",
       "calledFunctions": [
-        "Q14_SendTombLevelInfo",
+        "SendTombLevelInfo",
         "GetQuestDataByQuestNoInternal",
         "SUNIT_GetClient",
         "GetHoradricStaffTombLevelId",
@@ -1002,7 +1002,7 @@
       ]
     },
     {
-      "name": "A2Q6_GetNextFalseTombPortalClassId",
+      "name": "GetNextFalseTombPortalClassId",
       "address": "0059d720",
       "lines": [
         {
@@ -1012,7 +1012,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q6",
       "calledFunctions": [
-        "A2Q6_GetNextFalseTombPortalClassId",
+        "GetNextFalseTombPortalClassId",
         "GetHoradricStaffTombLevelId"
       ],
       "usedTypes": [
@@ -1031,7 +1031,7 @@
       ]
     },
     {
-      "name": "A2Q6_GetNextFalseTombPortalClassIdForGame",
+      "name": "GetNextFalseTombPortalClassIdForGame",
       "address": "0059d830",
       "lines": [
         {
@@ -1042,8 +1042,8 @@
       "namespace": "D2Game::Quests::QUESTS::A2Q6",
       "calledFunctions": [
         "GetQuestDataByQuestNoInternal",
-        "A2Q6_GetNextFalseTombPortalClassIdForGame",
-        "A2Q6_GetNextFalseTombPortalClassId"
+        "GetNextFalseTombPortalClassIdForGame",
+        "GetNextFalseTombPortalClassId"
       ],
       "usedTypes": [
         "SGAMEDATA",
@@ -1058,7 +1058,7 @@
       ]
     },
     {
-      "name": "Q14_TimerCreatePortal",
+      "name": "TimerCreatePortal",
       "address": "0059d870",
       "lines": [
         {
@@ -1068,7 +1068,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q6",
       "calledFunctions": [
-        "Q14_TimerCreatePortal",
+        "TimerCreatePortal",
         "FindUnitFromTable",
         "ChangeAnimMode",
         "ObjectsGetLine",
@@ -1127,7 +1127,7 @@
       ]
     },
     {
-      "name": "Q14_OperateStairsToTombs",
+      "name": "OperateStairsToTombs",
       "address": "0059da10",
       "lines": [
         {
@@ -1137,7 +1137,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q6",
       "calledFunctions": [
-        "Q14_OperateStairsToTombs",
+        "OperateStairsToTombs",
         "GetQuestDataByQuestNoInternal",
         "TakeStairs"
       ],
@@ -1153,7 +1153,7 @@
       ]
     },
     {
-      "name": "Objects_InitFn37",
+      "name": "InitFuncTombChamberObject",
       "address": "0059da50",
       "lines": [
         {
@@ -1163,7 +1163,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q6",
       "calledFunctions": [
-        "Objects_InitFn37",
+        "InitFuncTombChamberObject",
         "GetQuestDataByQuestNoInternal",
         "ChangeAnimMode"
       ],
@@ -1181,7 +1181,7 @@
       ]
     },
     {
-      "name": "Objects_InitFn38_TyraelsDoor",
+      "name": "InitFuncTyraelsDoor",
       "address": "0059dad0",
       "lines": [
         {
@@ -1191,7 +1191,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q6",
       "calledFunctions": [
-        "Objects_InitFn38_TyraelsDoor",
+        "InitFuncTyraelsDoor",
         "GetQuestDataByQuestNoInternal",
         "ChangeAnimMode"
       ],
@@ -1207,7 +1207,7 @@
       ]
     },
     {
-      "name": "Q14_IsPortalNotCreated",
+      "name": "IsPortalNotCreated",
       "address": "0059db20",
       "lines": [
         {
@@ -1217,7 +1217,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q6",
       "calledFunctions": [
-        "Q14_IsPortalNotCreated",
+        "IsPortalNotCreated",
         "GetQuestDataByQuestNoInternal"
       ],
       "usedTypes": [
@@ -1233,7 +1233,7 @@
       ]
     },
     {
-      "name": "Objects_InitFn21_HoradricOrifice",
+      "name": "InitFuncHoradricOrifice",
       "address": "0059db50",
       "lines": [
         {
@@ -1243,7 +1243,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q6",
       "calledFunctions": [
-        "Objects_InitFn21_HoradricOrifice",
+        "InitFuncHoradricOrifice",
         "GetQuestDataByQuestNoInternal",
         "AddQuestTimer",
         "ChangeAnimMode"
@@ -1261,7 +1261,7 @@
       ]
     },
     {
-      "name": "Q14_CompleteHoradricStaffOnPartyMember",
+      "name": "CompleteHoradricStaffOnPartyMember",
       "address": "0059dbd0",
       "lines": [
         {
@@ -1271,7 +1271,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q6",
       "calledFunctions": [
-        "Q14_CompleteHoradricStaffOnPartyMember",
+        "CompleteHoradricStaffOnPartyMember",
         "GetPlayerData",
         "GetQuestState",
         "UnitGetRoom",
@@ -1279,7 +1279,7 @@
         "GetActNoFromLevelNumber",
         "SetQuestState",
         "IsInteractingWithPlayer",
-        "QUEST_RemoveQuestItemFromPlayer"
+        "RemoveQuestItemFromPlayer"
       ],
       "usedTypes": [
         "D2UnitDataPlayerStrc",
@@ -1304,7 +1304,7 @@
       ]
     },
     {
-      "name": "OBJOP_A2Q6_UseHoradricOrifice",
+      "name": "ObjOpUseHoradricOrifice",
       "address": "0059dc70",
       "lines": [
         {
@@ -1314,7 +1314,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q6",
       "calledFunctions": [
-        "OBJOP_A2Q6_UseHoradricOrifice",
+        "ObjOpUseHoradricOrifice",
         "GetQuestDataByQuestNoInternal",
         "GetInteractedNpc",
         "SUNIT_GetClient",
@@ -1344,7 +1344,7 @@
       ]
     },
     {
-      "name": "Q14_OnStaffUsedInOrifice",
+      "name": "OnStaffUsedInOrifice",
       "address": "0059dd80",
       "lines": [
         {
@@ -1354,11 +1354,11 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q6",
       "calledFunctions": [
-        "Q14_TimerCreatePortal",
-        "Q14_OnStaffUsedInOrifice",
+        "TimerCreatePortal",
+        "OnStaffUsedInOrifice",
         "GetPlayerData",
         "SetQuestState",
-        "QUEST_RemoveQuestItemFromPlayer",
+        "RemoveQuestItemFromPlayer",
         "GetPartyId",
         "ExecuteFunctionForEveryPartyMember",
         "NotifyPlayersAboutEvent",

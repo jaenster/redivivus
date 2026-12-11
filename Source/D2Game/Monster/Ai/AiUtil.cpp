@@ -248,7 +248,7 @@ using ::D2Common::Units::GetYPosFromDynamicPathUnitInline;
 using ::D2Common::Units::GetAnimModeInline;
 
 // The spawn room's coord list MONSTER_SetSpawnCoordList stored on a monster, or null.
-// 005dc360 is the out-of-line copy, with no callers; MONSTERAI_FindBestTarget expands it.
+// 005dc360 is the out-of-line copy, with no callers; FindBestTarget expands it.
 D2_INLINE D2RoomCoordListStrc * __fastcall MONSTER_GetSpawnCoordList(D2UnitStrc * pUnit) {
     if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
       return (D2RoomCoordListStrc*)pUnit->pUnitData.pUnitDataMonster->pVision;
@@ -329,7 +329,7 @@ int32_t __fastcall GetDistance(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
 
 // Computes a weighted Chebyshev-style distance from pUnit to (nTargetX, nTargetY), subtracting half the unit's X size from each axis delta (clamped to 0). Returns (max*2 + min)/2, biasing toward the dominant axis. Used by monster AI to score approach distance accounting for unit collision size.
 // 1.14d mac: 001a5291
-int32_t __fastcall AI_GetWeightedDistanceToPoint(D2UnitStrc * pUnit, int32_t nTargetX, int32_t nTargetY) {
+int32_t __fastcall GetWeightedDistanceToPoint(D2UnitStrc * pUnit, int32_t nTargetX, int32_t nTargetY) {
     int nDiffX = GetXPosFromDynamicPathUnitInline(pUnit) - nTargetX;
     int nDiffY = GetYPosFromDynamicPathUnitInline(pUnit) - nTargetY;
     if (nDiffX < 0) {
@@ -377,7 +377,7 @@ int32_t __fastcall GetCollisionDistanceFromXY(D2UnitStrc * pUnit, int32_t nTarge
 }
 
 // 1.14d mac: 001a53d2
-uint32_t __fastcall MONSTERAI_GetDistanceToCoords(D2UnitStrc * pUnit, int32_t nX, int32_t nY) {
+uint32_t __fastcall GetDistanceToCoords(D2UnitStrc * pUnit, int32_t nX, int32_t nY) {
     int nAbsDiffY;
     int nDiffX;
     D2DynamicPathStrc* pDynamicPath;
@@ -454,7 +454,7 @@ BOOL __fastcall TestIfMonsterCanHitTarget(D2UnitStrc * pUnit, D2UnitStrc * pTarg
     return !D2Common::Units::TestCollisionByCoordinates(pUnit, nTargetX + nOffsetY, nTargetY - nOffsetX, 0x805);
 }
 
-// A live player or monster, or any missile: MONSTERAI_FindSwitchAiTarget and MONSTERAI_FindBestTarget
+// A live player or monster, or any missile: sFindSwitchAiTarget and FindBestTarget
 // expand this in place; the original also kept the out-of-line copy below.
 static D2_FORCEINLINE BOOL MONSTERAI_IsLiveTargetInline(D2UnitStrc * pTarget) {
     if (!pTarget) {
@@ -473,12 +473,12 @@ static D2_FORCEINLINE BOOL MONSTERAI_IsLiveTargetInline(D2UnitStrc * pTarget) {
     return FALSE;
 }
 
-int __fastcall Unreferenced_005dc840(D2UnitStrc * pUnit) {
+int __fastcall IsUnitAliveOrMissile(D2UnitStrc * pUnit) {
     return MONSTERAI_IsLiveTargetInline(pUnit);
 }
 
 // 1.14d mac: 001a58e5
-D2UnitStrc * __fastcall MONSTERAI_FindNearestAllyCallback(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pOther, D2AiNearbyAllyScanStrc * pScan) {
+D2UnitStrc * __fastcall FindNearestAllyCallback(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pOther, D2AiNearbyAllyScanStrc * pScan) {
     BOOL _bIsDead;
     uint32_t _bCanAttack;
     bool bIsDead;
@@ -512,7 +512,7 @@ D2UnitStrc * __fastcall MONSTERAI_FindNearestAllyCallback(::SGAMEDATA * pGame, D
 }
 
 // 1.14d mac: 001a5955
-D2UnitStrc * __fastcall AI_ForEachFn04_FindDyingMonster(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pOther, uint32_t * test) {
+D2UnitStrc * __fastcall FindDyingMonsterCallback(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pOther, uint32_t * test) {
     if ((pOther ? UnitGetType(pOther) : UNIT_COUNT) != UNIT_MONSTER) {
       return nullptr;
     }
@@ -525,7 +525,7 @@ D2UnitStrc * __fastcall AI_ForEachFn04_FindDyingMonster(::SGAMEDATA * pGame, D2U
 }
 
 // 1.14d mac: 001a6cdc
-uint32_t __fastcall MONSTERAI_GetThreatLevel(D2UnitStrc * pUnit) {
+uint32_t __fastcall GetThreatLevel(D2UnitStrc * pUnit) {
     if (!pUnit) {
       return 0;
     }
@@ -552,7 +552,7 @@ uint32_t __fastcall MONSTERAI_GetThreatLevel(D2UnitStrc * pUnit) {
 
 // Validates that a monster (pUnit) may legally target pTarget. Checks: both are monsters/players, neither is dead, target's room is not a town room, target has UNITFLAG_CANBEATTACKED, and if target is invisible: player invis targets succeed only on melee range or a 50% seed roll; monster invis targets are blocked unless in melee range. Falls through to UNITS_CheckIfCanAttackTarget.
 // 1.14d mac: 001a6d32
-static uint32_t __stdcall MONSTERAI_CanTargetUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
+static uint32_t __stdcall sCanTargetUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
     uint32_t _bAttackable;
     bool bAttackable;
     if (!(pUnit && (int)UnitGetType(pUnit) >= 0 && (int)UnitGetType(pUnit) <= 1 && pTarget && (int)UnitGetType(pTarget) >= 0 && (int)UnitGetType(pTarget) <= 1)) {
@@ -610,7 +610,7 @@ static uint32_t __stdcall MONSTERAI_CanTargetUnit(::SGAMEDATA * pGame, D2UnitStr
     return _bAttackable;
 }
 
-static uint32_t __stdcall MONSTERAI_IsValidTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
+static uint32_t __stdcall sIsValidTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
     uint32_t _bCanAttack;
     bool bCanAttack;
     if (!(pUnit2 && (int)UnitGetType(pUnit2) >= 0 && (int)UnitGetType(pUnit2) <= 1)) {
@@ -628,7 +628,7 @@ static uint32_t __stdcall MONSTERAI_IsValidTarget(::SGAMEDATA * pGame, D2UnitStr
 
 // ForEach callback used during AI target scanning. For each candidate pOther unit: if it is a valid attackable player/monster (alive, TARGETABLE flag set, can-attack check passes), records it in ppResults as a preferred (threat>=2 → ppResults[0]/[1]) or secondary (ppResults[5]/[6]) target when within distance ppResults[3]/[6] respectively, skipping if already blocked by LOS (TestCollisionWithUnit). If the unit fails those checks but is an aligned monster with nAiFlags bit 3 set, checks grid index against ppResults[4] and clears ppResults[2] on match (pack-leader slot invalidation). Always returns 0.
 // 1.14d mac: 001a5993
-D2UnitStrc * __fastcall AI_ForEachFn05_ScanTargetsByThreat(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pOther, D2AiThreatScanStrc * pScan) {
+D2UnitStrc * __fastcall ScanTargetsByThreatCallback(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pOther, D2AiThreatScanStrc * pScan) {
     BOOL _bIsDead;
     uint32_t _bCanAttack;
     bool bIsDead;
@@ -660,7 +660,7 @@ D2UnitStrc * __fastcall AI_ForEachFn05_ScanTargetsByThreat(::SGAMEDATA * pGame, 
     } else {
       pGridIndex = AI::GetDistance(pOther, pUnit);
       if (pGridIndex <= pScan->nMaxScanRadius) {
-        _bCanAttack = MONSTERAI_GetThreatLevel(pOther);
+        _bCanAttack = GetThreatLevel(pOther);
         if ((int)_bCanAttack > 1) {
           if (pGridIndex >= pScan->nBestDistance) {
             return 0;
@@ -688,8 +688,8 @@ D2UnitStrc * __fastcall AI_ForEachFn05_ScanTargetsByThreat(::SGAMEDATA * pGame, 
 }
 
 // 1.14d mac: 001a5b37
-D2UnitStrc * __fastcall AI_ForEachFn06_NearestTargetByThreat(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pOther, D2MonsterAiParameterStruct * ppResults) {
-    uint32_t nThreatLevel = MONSTERAI_CanTargetUnit(pGame, pUnit, pOther);
+D2UnitStrc * __fastcall NearestTargetByThreatCallback(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pOther, D2MonsterAiParameterStruct * ppResults) {
+    uint32_t nThreatLevel = sCanTargetUnit(pGame, pUnit, pOther);
     if (!nThreatLevel) {
       return 0;
     }
@@ -699,7 +699,7 @@ D2UnitStrc * __fastcall AI_ForEachFn06_NearestTargetByThreat(::SGAMEDATA * pGame
       return 0;
     }
 
-    uint32_t nThreatLvl = MONSTERAI_GetThreatLevel(pOther);
+    uint32_t nThreatLvl = GetThreatLevel(pOther);
     if ((int)nThreatLvl > 1) {
       if (nDist >= (int)ppResults->nBestDistance) {
         return 0;
@@ -726,12 +726,12 @@ D2UnitStrc * __fastcall AI_ForEachFn06_NearestTargetByThreat(::SGAMEDATA * pGame
 }
 
 // 1.14d mac: 001a5bcb
-D2UnitStrc * __fastcall AI_ForEachFn07_AltHighThreatTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pOther, D2MonsterAiParameterStruct * ppResults) {
+D2UnitStrc * __fastcall AltHighThreatTargetCallback(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pOther, D2MonsterAiParameterStruct * ppResults) {
     if (pOther == ppResults->pLOSFlagOrSecondary) {
       return 0;
     }
 
-    uint32_t nThreatLevel = MONSTERAI_CanTargetUnit(pGame, pUnit, pOther);
+    uint32_t nThreatLevel = sCanTargetUnit(pGame, pUnit, pOther);
     if (!nThreatLevel) {
       return 0;
     }
@@ -741,7 +741,7 @@ D2UnitStrc * __fastcall AI_ForEachFn07_AltHighThreatTarget(::SGAMEDATA * pGame, 
       return 0;
     }
 
-    uint32_t nThreatLevel2 = MONSTERAI_GetThreatLevel(pOther);
+    uint32_t nThreatLevel2 = GetThreatLevel(pOther);
     if (!((int)nThreatLevel2 > 1 && (int)pDistAsUnit < (int)ppResults->nBestDistance)) {
       return 0;
     }
@@ -757,7 +757,7 @@ D2UnitStrc * __fastcall AI_ForEachFn07_AltHighThreatTarget(::SGAMEDATA * pGame, 
 }
 
 // 1.14d mac: 001a5d07
-D2UnitStrc * __fastcall AI_ForEachFn11_AltHittableTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pOther, D2MonsterAiParameterStruct * ppResults) {
+D2UnitStrc * __fastcall AltHittableTargetCallback(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pOther, D2MonsterAiParameterStruct * ppResults) {
     bool bCanHit;
     uint32_t nThreatLevel;
     int32_t nDist;
@@ -770,7 +770,7 @@ D2UnitStrc * __fastcall AI_ForEachFn11_AltHittableTarget(::SGAMEDATA * pGame, D2
         if (nThreatLevel) {
           nDist = AI::GetDistance(pOther, pUnit);
           if (nDist <= 0x30) {
-            nThreatLevelOther = MONSTERAI_GetThreatLevel(pOther);
+            nThreatLevelOther = GetThreatLevel(pOther);
             if ((int)nThreatLevelOther > 1 && nDist < (int)ppResults->nBestDistance) {
               bIsDead = TestIfMonsterCanHitTarget(pUnit, pOther);
               if (bIsDead) {
@@ -787,7 +787,7 @@ D2UnitStrc * __fastcall AI_ForEachFn11_AltHittableTarget(::SGAMEDATA * pGame, D2
 }
 
 // 1.14d mac: 001a5c54
-D2UnitStrc * __fastcall AI_ForEachFn08_NearestClosedDoor(::SGAMEDATA * pGame, int * pSourceUnit, D2UnitStrc * pUnit, D2MonsterAiParameterStruct * ppResults) {
+D2UnitStrc * __fastcall NearestClosedDoorCallback(::SGAMEDATA * pGame, int * pSourceUnit, D2UnitStrc * pUnit, D2MonsterAiParameterStruct * ppResults) {
     uint32_t pDistAsUnit;
     if (pUnit && UnitGetType(pUnit) == UNIT_OBJECT) {
       BOOL bIsDoor;
@@ -805,7 +805,7 @@ D2UnitStrc * __fastcall AI_ForEachFn08_NearestClosedDoor(::SGAMEDATA * pGame, in
 }
 
 // 1.14d mac: 001a5c9f
-D2UnitStrc * __fastcall AI_ForEachFn09_FindOwnMinionCorpse(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pOther, D2AiCorpseScanStrc * pScan) {
+D2UnitStrc * __fastcall FindOwnMinionCorpseCallback(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pOther, D2AiCorpseScanStrc * pScan) {
     int _bHasPassiveState;
     bool bHasPassiveState;
     int32_t pDistAsUnit = AI::GetDistance(pUnit, pOther);
@@ -826,7 +826,7 @@ D2UnitStrc * __fastcall AI_ForEachFn09_FindOwnMinionCorpse(::SGAMEDATA * pGame, 
 }
 
 // 1.14d mac: 001a5d88
-D2UnitStrc * __fastcall AI_ForEachFn12_CountClassInRange(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pOther, D2AiClassCountScanStrc * pScan) {
+D2UnitStrc * __fastcall CountClassInRangeCallback(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pOther, D2AiClassCountScanStrc * pScan) {
     BOOL _bIsDead;
     bool bIsDead;
     if ((pOther ? UnitGetType(pOther) : UNIT_COUNT) != UNIT_MONSTER) {
@@ -850,7 +850,7 @@ D2UnitStrc * __fastcall AI_ForEachFn12_CountClassInRange(::SGAMEDATA * pGame, D2
     return 0;
 }
 
-static D2UnitStrc * __stdcall ForEachCallOther(::SGAMEDATA * pGame, D2MonsterAiParameterStruct * pParams, fpMonsterAiForEach pFunc, D2UnitStrc * pUnit) {
+static D2UnitStrc * __stdcall sForEachCallOther(::SGAMEDATA * pGame, D2MonsterAiParameterStruct * pParams, fpMonsterAiForEach pFunc, D2UnitStrc * pUnit) {
     D2UnitStrc* nCallbackResult;
     D2RoomStrc** ppRoomList;
     uint32_t nRoomCount;
@@ -909,7 +909,7 @@ D2UnitStrc * __stdcall ForEachCallType1(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
 }
 
 // Iterates every unit in rooms adjacent to pUnit (skipping town rooms and rooms without clients) and calls pFunc(pGame, pUnit, pOther, pParams) for each. Returns the first non-zero result from pFunc, or 0 if all return 0. Used as the type-2 ForEach dispatch in monster AI scanning loops.
-static D2UnitStrc * __stdcall ForEachCallType2(::SGAMEDATA * pGame, D2MonsterAiParameterStruct * pParams, fpMonsterAiForEach pFunc, D2UnitStrc * pUnit) {
+static D2UnitStrc * __stdcall sForEachCallType2(::SGAMEDATA * pGame, D2MonsterAiParameterStruct * pParams, fpMonsterAiForEach pFunc, D2UnitStrc * pUnit) {
     D2UnitStrc* nCallbackResult;
     uint32_t nRoomIndex;
     uint32_t nRoomCount;
@@ -962,7 +962,7 @@ void __fastcall ForEachMinion(D2UnitStrc * nUnitParam, D2MinionForEachCtx * ppCa
     }
 }
 
-static D2UnitStrc * __stdcall ForEachCallType3(D2UnitStrc * pUnit, ::SGAMEDATA * pGame, D2MonsterAiParameterStruct * pAiParams, fpMonsterAiForEach pFunc) {
+static D2UnitStrc * __stdcall sForEachCallType3(D2UnitStrc * pUnit, ::SGAMEDATA * pGame, D2MonsterAiParameterStruct * pAiParams, fpMonsterAiForEach pFunc) {
     D2MinionForEachCtx aForEachCtx;
     D2UnitStrc* pOwnerUnit = Ai::AiGeneral::GetOwnerUnit(pUnit);
     if (!pOwnerUnit) {
@@ -1000,31 +1000,31 @@ D2UnitStrc * __fastcall ForEach(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Monst
     },
     {
         /* .value = */ 0x0,
-        /* .pCallBack = */ (fpMonsterAiForEach)&D2Game::Monster::AI::MONSTERAI_FindNearestAllyCallback
+        /* .pCallBack = */ (fpMonsterAiForEach)&D2Game::Monster::AI::FindNearestAllyCallback
     },
     {
         /* .value = */ 0x0,
-        /* .pCallBack = */ (fpMonsterAiForEach)&D2Game::Monster::AI::AI_ForEachFn04_FindDyingMonster
+        /* .pCallBack = */ (fpMonsterAiForEach)&D2Game::Monster::AI::FindDyingMonsterCallback
     },
     {
         /* .value = */ 0x2,
-        /* .pCallBack = */ (fpMonsterAiForEach)&D2Game::Monster::AI::AI_ForEachFn05_ScanTargetsByThreat
+        /* .pCallBack = */ (fpMonsterAiForEach)&D2Game::Monster::AI::ScanTargetsByThreatCallback
     },
     {
         /* .value = */ 0x0,
-        /* .pCallBack = */ &D2Game::Monster::AI::AI_ForEachFn06_NearestTargetByThreat
+        /* .pCallBack = */ &D2Game::Monster::AI::NearestTargetByThreatCallback
     },
     {
         /* .value = */ 0x0,
-        /* .pCallBack = */ &D2Game::Monster::AI::AI_ForEachFn07_AltHighThreatTarget
+        /* .pCallBack = */ &D2Game::Monster::AI::AltHighThreatTargetCallback
     },
     {
         /* .value = */ 0x0,
-        /* .pCallBack = */ (fpMonsterAiForEach)&D2Game::Monster::AI::AI_ForEachFn08_NearestClosedDoor
+        /* .pCallBack = */ (fpMonsterAiForEach)&D2Game::Monster::AI::NearestClosedDoorCallback
     },
     {
         /* .value = */ 0x3,
-        /* .pCallBack = */ (fpMonsterAiForEach)&D2Game::Monster::AI::AI_ForEachFn09_FindOwnMinionCorpse
+        /* .pCallBack = */ (fpMonsterAiForEach)&D2Game::Monster::AI::FindOwnMinionCorpseCallback
     },
     {
         /* .value = */ 0x3,
@@ -1032,11 +1032,11 @@ D2UnitStrc * __fastcall ForEach(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Monst
     },
     {
         /* .value = */ 0x2,
-        /* .pCallBack = */ &D2Game::Monster::AI::AI_ForEachFn11_AltHittableTarget
+        /* .pCallBack = */ &D2Game::Monster::AI::AltHittableTargetCallback
     },
     {
         /* .value = */ 0x0,
-        /* .pCallBack = */ (fpMonsterAiForEach)&D2Game::Monster::AI::AI_ForEachFn12_CountClassInRange
+        /* .pCallBack = */ (fpMonsterAiForEach)&D2Game::Monster::AI::CountClassInRangeCallback
     }
 }; D2_STATIC_GUARD(MonsterAiForEachTable, "D2Game::Monster::AI::ForEach::MonsterAiForEachTable");
 
@@ -1058,24 +1058,24 @@ D2UnitStrc * __fastcall ForEach(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Monst
         }
       case 2:
         {
-          uVar1 = ForEachCallType2(pGame, pParams, pBackupFunc, pUnit);
+          uVar1 = sForEachCallType2(pGame, pParams, pBackupFunc, pUnit);
           return uVar1;
         }
       case 3:
         {
-          uVar1 = ForEachCallType3(pUnit, pGame, pParams, pBackupFunc);
+          uVar1 = sForEachCallType3(pUnit, pGame, pParams, pBackupFunc);
           return uVar1;
         }
       default:
         {
-          nForEachResult = ForEachCallOther(pGame, pParams, pBackupFunc, pUnit);
+          nForEachResult = sForEachCallOther(pGame, pParams, pBackupFunc, pUnit);
           return nForEachResult;
         }
     }
 }
 
 // ForEach callback: for each living monster pOther within pCountBuf[3] distance of pUnit, increments a bucket in pCountBuf based on classId. Buckets 0-7 track specific Pandemonium-era minion classes (0x2C0, 0x2C1, 0x2C5, 0x2C7, 0x2C8, 0x2DB/DC/DD, plus a generic overflow bucket). Used to tally nearby minion composition for AI decisions.
-uint32_t __fastcall AI_CountNearbyMinionsByClass(uint32_t nUnused, D2UnitStrc * pUnit, D2UnitStrc * pOther, int * pCountBuf) {
+uint32_t __fastcall CountNearbyMinionsByClass(uint32_t nUnused, D2UnitStrc * pUnit, D2UnitStrc * pOther, int * pCountBuf) {
     if (!(GetTypeInline(pOther) == UNIT_MONSTER)) {
       return 0;
     }
@@ -1154,7 +1154,7 @@ void __fastcall SetUnsetAiFlags0x20(D2UnitStrc * pUnit, BOOL bSet) {
 
 // Thin one-line thunk that tail-calls GetCurrentLifePercentage (already fixed to return int32_t) and drops the result as a bare statement.
 // 1.14d mac: 001a695b
-int32_t __fastcall thunk_GetCurrentLifePercentage(D2UnitStrc * pUnit) {
+int32_t __fastcall GetCurrentLifePercentageThunk(D2UnitStrc * pUnit) {
     int32_t nLifePercent = D2Common::Units::GetCurrentLifePercentage(pUnit);
     return nLifePercent;
 }
@@ -1168,7 +1168,7 @@ uint32_t __fastcall CollisionWithWall(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
 }
 
 // 1.14d mac: 001a6991
-BOOL __fastcall MONSTERAI_IsMonsterAttacking(D2UnitStrc * pUnit) {
+BOOL __fastcall IsMonsterAttacking(D2UnitStrc * pUnit) {
     int nAiState = GetAiState(pUnit);
     if (nAiState != 3 && nAiState != 0x13) {
       return 0;
@@ -1178,7 +1178,7 @@ BOOL __fastcall MONSTERAI_IsMonsterAttacking(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 001a69b8
-BOOL __fastcall MONSTERAI_HasSkillInSlots(D2UnitStrc * pUnit, int32_t nSkillId) {
+BOOL __fastcall HasSkillInSlots(D2UnitStrc * pUnit, int32_t nSkillId) {
     D2MonStatsTxt* pMonStatsTxt = nullptr;
     if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) == UNIT_MONSTER) {
       int nClassId = UnitGetClass(pUnit);
@@ -1203,7 +1203,7 @@ BOOL __fastcall MONSTERAI_HasSkillInSlots(D2UnitStrc * pUnit, int32_t nSkillId) 
 }
 
 // 1.14d mac: 001a6a21
-void __fastcall MONSTERAI_SetOwnerGUIDAndType(D2UnitStrc * pUnit, D2UnitStrc * pOwner) {
+void __fastcall SetOwnerGUIDAndType(D2UnitStrc * pUnit, D2UnitStrc * pOwner) {
     D2AiGeneralStrc* pAiData;
     if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) != UNIT_MONSTER) {
       return;
@@ -1224,7 +1224,7 @@ void __fastcall MONSTERAI_SetOwnerGUIDAndType(D2UnitStrc * pUnit, D2UnitStrc * p
 }
 
 // Searches the room nearest to (nTargetX, nTargetY) for the first monster whose MonStats BaseId equals nBaseIdFilter and whose dynamic path position matches exactly. Returns the matching D2UnitStrc* or halts with an internal error if pRoom is null or no suitable room is found.
-D2UnitStrc * __fastcall AI_FindUnitAtPositionByBaseId(uint32_t nUnused, D2RoomStrc * pRoom, int32_t nTargetX, int32_t nTargetY, int32_t nBaseIdFilter) {
+D2UnitStrc * __fastcall FindUnitAtPositionByBaseId(uint32_t nUnused, D2RoomStrc * pRoom, int32_t nTargetX, int32_t nTargetY, int32_t nBaseIdFilter) {
     if (!pRoom) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7a2);
       exit(-1);
@@ -1263,7 +1263,7 @@ D2UnitStrc * __fastcall AI_FindUnitAtPositionByBaseId(uint32_t nUnused, D2RoomSt
 
 // Returns TRUE if eState can be applied to pUnit as a debuff. Guards: pUnit is a living monster, eState &lt; 0x14, unit is not already STATE_uninterruptable, CanSwitchAI is true, unit is attackable or alive, monster type != 10 (cold-immune-like flag), and AI_CanApplyColdState approves (unless eState is STATE_weaken). Used to gate AI debuff skill usage.
 // 1.14d mac: 001a6b69
-BOOL __fastcall MONSTERAI_CanSwitchAi(D2UnitStrc * pUnit, int32_t nAiSpecialState) {
+BOOL __fastcall CanSwitchAi2(D2UnitStrc * pUnit, int32_t nAiSpecialState) {
     if (!pUnit) {
       return 0;
     }
@@ -1294,7 +1294,7 @@ BOOL __fastcall MONSTERAI_CanSwitchAi(D2UnitStrc * pUnit, int32_t nAiSpecialStat
 
     if (nAiSpecialState != 0x13) {
       D2MonStatsTxt* pMonStatsTxtRecord = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(UnitGetClass(pUnit));
-      if (!AI_CanSwitchAi(pUnit, pMonStatsTxtRecord, nAiSpecialState, 1)) {
+      if (!CanSwitchAi(pUnit, pMonStatsTxtRecord, nAiSpecialState, 1)) {
         return 0;
       }
     }
@@ -1304,7 +1304,7 @@ BOOL __fastcall MONSTERAI_CanSwitchAi(D2UnitStrc * pUnit, int32_t nAiSpecialStat
 
 // Validates and optionally replaces a candidate switch-target (*ppUnit). Returns 0 (keep candidate) if pUnit is a player or nParam1==0. If nParam2 &lt; 6, probes a path to the candidate; if unreachable (zero path points), runs a ForEach scan for an alternative unit within distance 0x13 and updates *ppUnit and *pDistance accordingly. Returns 1 to signal the caller should use the secondary (LOS) target instead.
 // 1.14d mac: 001a66c0
-static BOOL __stdcall MONSTERAI_ValidateSwitchTarget(D2UnitStrc * * ppUnit, int * pDistance, D2UnitStrc * nParam1, int32_t nParam2, D2UnitStrc * pUnit) {
+static BOOL __stdcall sCheckSwitchTarget(D2UnitStrc * * ppUnit, int * pDistance, D2UnitStrc * nParam1, int32_t nParam2, D2UnitStrc * pUnit) {
     uint32_t nPathSP1Y;
     D2MonsterAiParameterStruct sAiParams;
     int32_t nSavedPathType;
@@ -1362,52 +1362,52 @@ static BOOL __stdcall MONSTERAI_ValidateSwitchTarget(D2UnitStrc * * ppUnit, int 
 
 // Resolves the current target for a monster's "switch AI" (the secondary AI targeting mode, e.g. for converted/charmed or special monsters). Only operates on UNIT_MONSTER units that have a switch-AI param. Param1 selects target domain: 1=player by GUID, 2=monster by GUID, 4=missile by GUID (looked up via FindUnitFromTable), 3=proximity scan (toggles alignment, runs AI ForEach over nearby units to pick the best by distance). For the resolved candidate, optionally requires line of sight (bRequireLOS) and that it is alive/valid; on success writes the unit to *ppOutUnit and distance to *pOutDistance and returns 1, else clears the switch-AI target params and returns 0. Custom register calling convention (pGame in EAX, pUnit in ESI).
 // 1.14d mac: 001a63fa
-static BOOL __stdcall MONSTERAI_FindSwitchAiTarget(int32_t bNeedLOS, int32_t bRequireLOS, D2UnitStrc * * ppOutUnit, int * pOutDistance, ::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+static BOOL __stdcall sFindSwitchAiTarget(int32_t bNeedLOS, int32_t bRequireLOS, D2UnitStrc * * ppOutUnit, int * pOutDistance, ::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     D2UnitStrc* pTarget = nullptr;
     int nDistance = 0;
     if (GetTypeInline(pUnit) != UNIT_MONSTER) {
       return 0;
     }
 
-    const uint32_t nSwitchType = MonsterAI::AI_GetSwitchAiParam1(pUnit);
+    const uint32_t nSwitchType = MonsterAI::AiGetSwitchAiParam1(pUnit);
     if (!nSwitchType) {
       return 0;
     }
 
     switch (nSwitchType) {
       case 1:
-        pTarget = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, MonsterAI::AI_GetSwitchAiParam2(pUnit));
+        pTarget = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, MonsterAI::AiGetSwitchAiParam2(pUnit));
         if (!pTarget) {
-          MonsterAI::AI_ClearSwitchAiTargetParams(pUnit);
+          MonsterAI::AiClearSwitchAiTargetParams(pUnit);
           return 0;
         }
         nDistance = AI::GetDistance(pTarget, pUnit);
         if (bRequireLOS && D2Common::Units::TestCollisionWithUnit(pTarget, pUnit, 4)) {
-          MonsterAI::AI_ClearSwitchAiTargetParams(pUnit);
+          MonsterAI::AiClearSwitchAiTargetParams(pUnit);
           return 0;
         }
         break;
       case 2:
-        pTarget = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, MonsterAI::AI_GetSwitchAiParam2(pUnit));
+        pTarget = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, MonsterAI::AiGetSwitchAiParam2(pUnit));
         if (!pTarget) {
-          MonsterAI::AI_ClearSwitchAiTargetParams(pUnit);
+          MonsterAI::AiClearSwitchAiTargetParams(pUnit);
           return 0;
         }
         nDistance = AI::GetDistance(pTarget, pUnit);
         if (bRequireLOS && D2Common::Units::TestCollisionWithUnit(pTarget, pUnit, 4)) {
-          MonsterAI::AI_ClearSwitchAiTargetParams(pUnit);
+          MonsterAI::AiClearSwitchAiTargetParams(pUnit);
           return 0;
         }
         break;
       case 4:
-        pTarget = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MISSILE, MonsterAI::AI_GetSwitchAiParam2(pUnit));
+        pTarget = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MISSILE, MonsterAI::AiGetSwitchAiParam2(pUnit));
         if (!pTarget) {
-          MonsterAI::AI_ClearSwitchAiTargetParams(pUnit);
+          MonsterAI::AiClearSwitchAiTargetParams(pUnit);
           return 0;
         }
         nDistance = AI::GetDistance(pTarget, pUnit);
         if (bRequireLOS && D2Common::Units::TestCollisionWithUnit(pTarget, pUnit, 4)) {
-          MonsterAI::AI_ClearSwitchAiTargetParams(pUnit);
+          MonsterAI::AiClearSwitchAiTargetParams(pUnit);
           return 0;
         }
         break;
@@ -1455,7 +1455,7 @@ static BOOL __stdcall MONSTERAI_FindSwitchAiTarget(int32_t bNeedLOS, int32_t bRe
         break;
       }
       default:
-        MonsterAI::AI_ClearSwitchAiTargetParams(pUnit);
+        MonsterAI::AiClearSwitchAiTargetParams(pUnit);
         return 0;
     }
 
@@ -1465,7 +1465,7 @@ static BOOL __stdcall MONSTERAI_FindSwitchAiTarget(int32_t bNeedLOS, int32_t bRe
       return 1;
     }
 
-    MonsterAI::AI_ClearSwitchAiTargetParams(pUnit);
+    MonsterAI::AiClearSwitchAiTargetParams(pUnit);
     return 0;
 }
 
@@ -1480,7 +1480,7 @@ static BOOL __stdcall MONSTERAI_FindSwitchAiTarget(int32_t bNeedLOS, int32_t bRe
 // 4. Update last attacker tracking
 // 5. Set bEngagedInCombat if in melee range
 // 1.14d mac: 001a5dd2
-D2UnitStrc * __fastcall MONSTERAI_FindBestTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiGeneralStrc * pMonsterAiGeneral, int32_t * pnDistanceToTarget, BOOL * bEngagedInCombat) {
+D2UnitStrc * __fastcall FindBestTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiGeneralStrc * pMonsterAiGeneral, int32_t * pnDistanceToTarget, BOOL * bEngagedInCombat) {
     D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return nullptr;
@@ -1509,7 +1509,7 @@ D2UnitStrc * __fastcall MONSTERAI_FindBestTarget(::SGAMEDATA * pGame, D2UnitStrc
     D2UnitStrc* pBestTarget = nullptr;
     int32_t nBestDist;
     uint32_t nNearestPlayerDist = 0x7fffffff;
-    if (!MONSTERAI_FindSwitchAiTarget(bNeedLOS, 0, &pBestTarget, &nBestDist, pGame, pUnit)) {
+    if (!sFindSwitchAiTarget(bNeedLOS, 0, &pBestTarget, &nBestDist, pGame, pUnit)) {
       if (!D2Common::Stats::StatsEx::StatsGetAlignment(pUnit)) {
         // Hostile: the nearest player in the act, then the units in the last two node lists.
         D2UnitNodeStrc** ppNodeList = pGame->pUnitNodes;
@@ -1598,7 +1598,7 @@ D2UnitStrc * __fastcall MONSTERAI_FindBestTarget(::SGAMEDATA * pGame, D2UnitStrc
             pSwitchNode = pSwitchNode->pPrev;
           } while (pSwitchNode);
 
-          if (pSwitchTarget && MONSTERAI_ValidateSwitchTarget(&pBestTarget, &nBestDist, pSwitchTarget, nSwitchDist, pUnit)) {
+          if (pSwitchTarget && sCheckSwitchTarget(&pBestTarget, &nBestDist, pSwitchTarget, nSwitchDist, pUnit)) {
             pBestTarget = pSwitchTarget;
             nBestDist = nSwitchDist;
           }
@@ -1614,7 +1614,7 @@ D2UnitStrc * __fastcall MONSTERAI_FindBestTarget(::SGAMEDATA * pGame, D2UnitStrc
         sThreat.pLowThreatUnit = nullptr;
         sThreat.nLowThreatDistance = 0x7fffffff;
         ForEach(pGame, pUnit, (D2MonsterAiParameterStruct*)&sThreat, nullptr, 5);
-        if (sThreat.pLowThreatUnit && MONSTERAI_ValidateSwitchTarget(&sThreat.pBestUnit, (int*)&sThreat.nBestDistance, sThreat.pLowThreatUnit, sThreat.nLowThreatDistance, pUnit)) {
+        if (sThreat.pLowThreatUnit && sCheckSwitchTarget(&sThreat.pBestUnit, (int*)&sThreat.nBestDistance, sThreat.pLowThreatUnit, sThreat.nLowThreatDistance, pUnit)) {
           pBestTarget = sThreat.pLowThreatUnit;
           nBestDist = sThreat.nLowThreatDistance;
         } else {
@@ -1647,7 +1647,7 @@ D2UnitStrc * __fastcall MONSTERAI_FindBestTarget(::SGAMEDATA * pGame, D2UnitStrc
 D2UnitStrc * __fastcall FindTargetAndDistance(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t * pDistance, BOOL * pInMelee) {
     D2UnitStrc* pTargetTmp;
     int32_t nDistanceTmp;
-    BOOL bInMeleeRange = MONSTERAI_FindSwitchAiTarget(0, 1, &pTargetTmp, &nDistanceTmp, pGame, pUnit);
+    BOOL bInMeleeRange = sFindSwitchAiTarget(0, 1, &pTargetTmp, &nDistanceTmp, pGame, pUnit);
     D2UnitStrc* pTarget;
     if (!bInMeleeRange) {
       D2MonsterAiParameterStruct sAiParams;
@@ -1656,7 +1656,7 @@ D2UnitStrc * __fastcall FindTargetAndDistance(::SGAMEDATA * pGame, D2UnitStrc * 
       sAiParams.pLOSFlagOrSecondary = 0;
       sAiParams.nMaxScanRadius = 0x7fffffff;
       ForEach(pGame, pUnit, &sAiParams, nullptr, 6);
-      bInMeleeRange = MONSTERAI_ValidateSwitchTarget(&sAiParams.pBestUnit, (int*)&sAiParams.nBestDistance, sAiParams.pLOSFlagOrSecondary, sAiParams.nMaxScanRadius, pUnit);
+      bInMeleeRange = sCheckSwitchTarget(&sAiParams.pBestUnit, (int*)&sAiParams.nBestDistance, sAiParams.pLOSFlagOrSecondary, sAiParams.nMaxScanRadius, pUnit);
       if (bInMeleeRange) {
         nDistanceTmp = sAiParams.nMaxScanRadius;
         pTarget = sAiParams.pLOSFlagOrSecondary;
@@ -1690,7 +1690,7 @@ D2UnitStrc * __fastcall FindTargetAndDistance(::SGAMEDATA * pGame, D2UnitStrc * 
 
 // Applies the Terror state to a target monster on behalf of pUnit. Guards: target must be alive, a UNIT_MONSTER, not uninterruptable, CanSwitchAI, not monster-type 10, and AI_CanApplyColdState must pass. Calls SetStateWithExpiryTime(STATE_terror, SKILL_Terror, nTerrorDurationFrames), redirects the target's path toward pUnit, reassigns AI to mode 0xb, then fires UNITEVENTCALLBACK_AITHINK and schedules a frame-advance event.
 // 1.14d mac: 001a6a60
-void __fastcall MONSTERAI_ApplyTerrorToMonster(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTargetMonster, uint32_t nUnused, uint32_t nUnused2, int32_t nTerrorDurationFrames) {
+void __fastcall ApplyTerrorToMonster(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTargetMonster, uint32_t nUnused, uint32_t nUnused2, int32_t nTerrorDurationFrames) {
     D2AiGeneralStrc* pMonsterAiGeneral;
     BOOL bIsDead = UNIT::SUnit::CheckForModeZeroDeath(pTargetMonster);
     if (!(!bIsDead && (pTargetMonster ? UnitGetType(pTargetMonster) : UNIT_COUNT) == UNIT_MONSTER)) {
@@ -1721,7 +1721,7 @@ void __fastcall MONSTERAI_ApplyTerrorToMonster(::SGAMEDATA * pGame, D2UnitStrc *
     }
 
     D2MonStatsTxt* pMonStatsTxtRecord = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(UnitGetClass(pTargetMonster));
-    nCheckResult = AI_CanSwitchAi(pTargetMonster, pMonStatsTxtRecord, 0xb, 1);
+    nCheckResult = CanSwitchAi(pTargetMonster, pMonStatsTxtRecord, 0xb, 1);
     if (!nCheckResult) {
       return;
     }
@@ -1743,11 +1743,11 @@ void __fastcall MONSTERAI_ApplyTerrorToMonster(::SGAMEDATA * pGame, D2UnitStrc *
       pMonsterAiGeneral = 0;
     }
 
-    AttachCorrectAiFunctionToMonster(pGame, pTargetMonster, pMonsterAiGeneral, 0xb);
+    AttachCorrectAiFuncToMonster(pGame, pTargetMonster, pMonsterAiGeneral, 0xb);
     GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pTargetMonster, UNITEVENTCALLBACK_AITHINK, 0);
     GAME::Event::SetEvent(pGame, pTargetMonster, 2, pGame->dwGameFrame + 1, 0, 0);
 }
 
-static void * keep_005dca20 = (0 ? (MONSTERAI_IsValidTarget(*(::SGAMEDATA * *)0, *(D2UnitStrc * *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
+static void * keep_005dca20 = (0 ? (sIsValidTarget(*(::SGAMEDATA * *)0, *(D2UnitStrc * *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Game::Monster::AI

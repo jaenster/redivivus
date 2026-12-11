@@ -1321,17 +1321,17 @@ void __fastcall IterateNpcIntroUnits(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD
 
     switch (eLevelIdTwo) {
       case LEVEL_RogueEncampment:
-        Quests::QUESTS::INTRONPC_FillInPacketWithIntroNpcIdsInAct(pGame, pUnit, ACT_I);
+        Quests::QUESTS::IntroNPCFillInPacketWithIntroNpcIdsInAct(pGame, pUnit, ACT_I);
         return;
       case LEVEL_LutGholein:
-        Quests::QUESTS::INTRONPC_FillInPacketWithIntroNpcIdsInAct(pGame, pUnit, ACT_II);
+        Quests::QUESTS::IntroNPCFillInPacketWithIntroNpcIdsInAct(pGame, pUnit, ACT_II);
         Quests::QUESTS::A1Q4::ForceStartQuest(pGame, pUnit);
         return;
       case LEVEL_KurastDocktown:
-        Quests::QUESTS::INTRONPC_FillInPacketWithIntroNpcIdsInAct(pGame, pUnit, ACT_III);
+        Quests::QUESTS::IntroNPCFillInPacketWithIntroNpcIdsInAct(pGame, pUnit, ACT_III);
         return;
       case LEVEL_Harrogath:
-        Quests::QUESTS::INTRONPC_FillInPacketWithIntroNpcIdsInAct(pGame, pUnit, ACT_V);
+        Quests::QUESTS::IntroNPCFillInPacketWithIntroNpcIdsInAct(pGame, pUnit, ACT_V);
     }
 }
 

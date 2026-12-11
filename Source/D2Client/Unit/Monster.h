@@ -254,7 +254,7 @@ struct D2MonsterDataComponents {
 #define D2_DEFINED_D2MonsterEquipEntryStrc
 struct D2MonsterEquipEntryStrc {
     /* 0x00 */ char szItemCode[4]; // space-padded item code
-    /* 0x04 */ int dwBodyLocAndFlag; // 0x101..0x10a, read with the code by MONSTER_EquipFromClassTable
+    /* 0x04 */ int dwBodyLocAndFlag; // 0x101..0x10a, read with the code by EquipFromClassTable
 };
 
 #endif // D2_DEFINED_D2MonsterEquipEntryStrc
@@ -274,9 +274,9 @@ struct D2MonsterModeStrc {
     /* 0x0C */ int nCachedTargetY; // Cached path target Y coord. Aliases D2AiParamStrc.field_0xC
     /* 0x10 */ int nVelocity; // Velocity percent override. Aliases D2AiParamStrc.nVelocity
     /* 0x14 */ int nDistanceToTarget; // Distance-to-target (10 when target present). Aliases D2AiParamStrc.nDistanceToTarget
-    /* 0x18 */ int nStoredX; // Stored position X; consumed/zeroed by MONSTERMODE_ConsumeStoredPosition
-    /* 0x1C */ int nStoredY; // Stored position Y; consumed/zeroed by MONSTERMODE_ConsumeStoredPosition
-    /* 0x20 */ uint8_t nStoredFlags; // Stored position flags byte; consumed/zeroed by MONSTERMODE_ConsumeStoredPosition
+    /* 0x18 */ int nStoredX; // Stored position X; consumed/zeroed by sConsumeStoredPosition
+    /* 0x1C */ int nStoredY; // Stored position Y; consumed/zeroed by sConsumeStoredPosition
+    /* 0x20 */ uint8_t nStoredFlags; // Stored position flags byte; consumed/zeroed by sConsumeStoredPosition
     /* 0x21 */ uint8_t field_0x21;
     /* 0x22 */ uint8_t field_0x22;
     /* 0x23 */ uint8_t field_0x23;
@@ -301,12 +301,12 @@ struct D2MonsterPalShiftSlotStrc {
 #ifndef D2_DEFINED_D2MonsterUModHandlerRowStrc
 #define D2_DEFINED_D2MonsterUModHandlerRowStrc
 struct D2MonsterUModHandlerRowStrc {
-    /* 0x00 */ void (__fastcall *pfnModeStart)(::SGAMEDATA *, struct D2UnitStrc *, uint32_t, int32_t); // Mode start: run before a monster mode change other than GetHit (MONSTER_DispatchUModModeStart, index 0)
-    /* 0x04 */ void (__fastcall *pfnModeChange)(::SGAMEDATA *, struct D2UnitStrc *, uint32_t, int32_t); // Mode change: run after the mode's start handler (MONSTER_DispatchUModModeChange, index 1)
-    /* 0x08 */ void (__fastcall *pfnEvent)(::SGAMEDATA *, struct D2UnitStrc *, uint32_t, int32_t); // Scheduled monster timer event 7 (MONSTER_DispatchUModEvent, index 2)
-    /* 0x0C */ void (__fastcall *pfnAttackHit)(::SGAMEDATA *, struct D2UnitStrc *, uint32_t, int32_t); // The monster's own attack landed (MONSTER_DispatchUModOnAttack from DAMAGE_ApplyDamageToUnit, index 3)
-    /* 0x10 */ void (__fastcall *pfnDamaged)(::SGAMEDATA *, struct D2UnitStrc *, uint32_t, int32_t); // The monster was hit (MONSTER_DispatchUModDamaged from SERVER_GetHitCalculation, index 4)
-    /* 0x14 */ void (__fastcall *pfnMissile)(::SGAMEDATA *, struct D2UnitStrc *, uint32_t, int32_t); // The monster created a missile (MONSTER_DispatchUModMissile, index 5, read at [id*24+0x0073c0cc])
+    /* 0x00 */ void (__fastcall *pfnModeStart)(::SGAMEDATA *, struct D2UnitStrc *, uint32_t, int32_t); // Mode start: run before a monster mode change other than GetHit (DispatchUModModeStart, index 0)
+    /* 0x04 */ void (__fastcall *pfnModeChange)(::SGAMEDATA *, struct D2UnitStrc *, uint32_t, int32_t); // Mode change: run after the mode's start handler (DispatchUModModeChange, index 1)
+    /* 0x08 */ void (__fastcall *pfnEvent)(::SGAMEDATA *, struct D2UnitStrc *, uint32_t, int32_t); // Scheduled monster timer event 7 (DispatchUModEvent, index 2)
+    /* 0x0C */ void (__fastcall *pfnAttackHit)(::SGAMEDATA *, struct D2UnitStrc *, uint32_t, int32_t); // The monster's own attack landed (DispatchUModOnAttack from DAMAGE_ApplyDamageToUnit, index 3)
+    /* 0x10 */ void (__fastcall *pfnDamaged)(::SGAMEDATA *, struct D2UnitStrc *, uint32_t, int32_t); // The monster was hit (DispatchUModDamaged from SERVER_GetHitCalculation, index 4)
+    /* 0x14 */ void (__fastcall *pfnMissile)(::SGAMEDATA *, struct D2UnitStrc *, uint32_t, int32_t); // The monster created a missile (DispatchUModMissile, index 5, read at [id*24+0x0073c0cc])
 };
 
 #endif // D2_DEFINED_D2MonsterUModHandlerRowStrc

@@ -4,7 +4,7 @@
   "file": "Source/D2Game/Monster/Ai/AiThink.cpp",
   "functions": [
     {
-      "name": "ReturnFirstArgument_Unref_00518b90",
+      "name": "ReturnFirstArgument2",
       "address": "00518b90",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "ReturnFirstArgument_Unref_00518b90"
+        "ReturnFirstArgument2"
       ],
       "dh": "7ba49eaf",
       "paramStorage": [
@@ -57,7 +57,7 @@
       ]
     },
     {
-      "name": "AI_Fn1_None",
+      "name": "ThinkNone",
       "address": "005b0cc0",
       "lines": [
         {
@@ -67,7 +67,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AI_Fn1_None"
+        "ThinkNone"
       ],
       "usedTypes": [
         "D2AiParamStrc",
@@ -91,7 +91,7 @@
       ]
     },
     {
-      "name": "AI_Fn1_Idle",
+      "name": "ThinkIdle",
       "address": "005b0cd0",
       "lines": [
         {
@@ -101,7 +101,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AI_Fn1_Idle",
+        "ThinkIdle",
         "UnitGetRoom",
         "PlanNextAiMove"
       ],
@@ -128,7 +128,7 @@
       ]
     },
     {
-      "name": "AI_FindClosestAllyOfSameType",
+      "name": "FindClosestAllyOfSameType",
       "address": "005b0d00",
       "lines": [
         {
@@ -138,7 +138,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AI_FindClosestAllyOfSameType",
+        "FindClosestAllyOfSameType",
         "MonStatsGetBaseId",
         "CheckIfMonsterIsDead",
         "GetDistanceBetween"
@@ -191,7 +191,7 @@
       ]
     },
     {
-      "name": "SetDwArgsIfNotNeg0x29a",
+      "name": "SetArgsIfNotNeg0x29a",
       "address": "005b0d70",
       "lines": [
         {
@@ -201,7 +201,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "SetDwArgsIfNotNeg0x29a"
+        "SetArgsIfNotNeg0x29a"
       ],
       "usedTypes": [
         "D2AiGeneralStrc",
@@ -228,7 +228,7 @@
       ]
     },
     {
-      "name": "AI_CanSwitchAi",
+      "name": "CanSwitchAi",
       "address": "005b0da0",
       "lines": [
         {
@@ -239,7 +239,7 @@
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
         "MonStatsGetLine",
-        "AI_CanSwitchAi",
+        "CanSwitchAi",
         "CheckMonsterType",
         "CanSwitchAI"
       ],
@@ -270,7 +270,7 @@
       ]
     },
     {
-      "name": "AttachCorrectAiFunctionToMonster",
+      "name": "AttachCorrectAiFuncToMonster",
       "address": "005b0e00",
       "lines": [
         {
@@ -280,12 +280,12 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AttachCorrectAiFunctionToMonster",
+        "AttachCorrectAiFuncToMonster",
         "StatsGetState",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "MONSTERAI_GetAiFunctionFromTable",
+        "GetAiFuncFromTable",
         "ResetAiGeneralStrc",
         "MonStatsGetLine",
         "MonStatsGetMonStats2"
@@ -362,7 +362,7 @@
       ]
     },
     {
-      "name": "SUMMON_CheckOwnerAlive",
+      "name": "SummonCheckOwnerAlive",
       "address": "005b0ff0",
       "lines": [
         {
@@ -372,13 +372,13 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "SUMMON_CheckOwnerAlive",
+        "SummonCheckOwnerAlive",
         "GetSomeMonsterStatFlag",
         "FindUnitFromTable",
         "CheckForModeZeroDeath",
         "GetDistance",
         "WalkTowardsUnitOffset",
-        "AITACTICS_SetPathOverrides",
+        "AiTacticsSetPathOverrides",
         "WalkRandomOffsetAroundUnit"
       ],
       "usedTypes": [
@@ -420,7 +420,7 @@
         "StatsGetState",
         "PlanNextAiMove",
         "MonsterNeedsToOpenDoor",
-        "SUMMON_CheckOwnerAlive"
+        "SummonCheckOwnerAlive"
       ],
       "usedTypes": [
         "D2AiParamStrc",
@@ -506,14 +506,14 @@
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
         "DrlgRoomGetCoordListFromSubtilePos",
-        "SPAWN_FindRandomPositionForMonster",
+        "FindRandomPositionForMonster",
         "DungeonFindRoomGame",
         "DrlgRoomIsRoomInTown",
         "StatsGetState",
         "StatsGetCurrentStat",
         "GetMaxLifeFromUnit",
         "AddUnitStat",
-        "SERVER_UNIT_CastSkill"
+        "UnitCastSkill"
       ],
       "usedTypes": [
         "D2AiParamStrc",
@@ -603,8 +603,8 @@
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
         "HirelingFarWander",
-        "MONSTERAI_IsMonsterAttacking",
-        "AttachCorrectAiFunctionToMonster",
+        "IsMonsterAttacking",
+        "AttachCorrectAiFuncToMonster",
         "PlanNextAiMove",
         "WalkRandomOffsetAroundUnit",
         "WalkRandomOffset"
@@ -633,7 +633,7 @@
       ]
     },
     {
-      "name": "MONSTERAI_GetAiFunctionFromTable",
+      "name": "GetAiFuncFromTable",
       "address": "005b15d0",
       "lines": [
         {
@@ -644,7 +644,7 @@
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
         "CanSwitchAI",
-        "MONSTERAI_GetAiFunctionFromTable"
+        "GetAiFuncFromTable"
       ],
       "usedTypes": [
         "D2AiListStrc",
@@ -676,10 +676,10 @@
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
         "AiDecideTarget",
-        "MONSTERAI_GetAiFunctionFromTable",
-        "MONSTERAI_GetTarget_WithWander",
-        "MONSTERAI_FindBestTarget",
-        "MONSTERAI_GetTarget_Hidden"
+        "GetAiFuncFromTable",
+        "GetTargetWithWander",
+        "FindBestTarget",
+        "GetTargetHidden"
       ],
       "usedTypes": [
         "D2AiListStrc",
@@ -705,7 +705,7 @@
       ]
     },
     {
-      "name": "MONSTERAI_ExecuteAiFunction",
+      "name": "ExecuteAiFunc",
       "address": "005b1740",
       "lines": [
         {
@@ -715,7 +715,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "MONSTERAI_ExecuteAiFunction",
+        "ExecuteAiFunc",
         "CheckStunnedOpenDoorAndParent",
         "AiDecideTarget",
         "DistanceAndCollisionChecks",
@@ -751,7 +751,7 @@
       ]
     },
     {
-      "name": "AI_Fn1_None_Unref_005b72a0",
+      "name": "ThinkUnknown2",
       "address": "005b72a0",
       "lines": [
         {
@@ -761,7 +761,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AI_Fn1_None_Unref_005b72a0"
+        "ThinkUnknown2"
       ],
       "usedTypes": [
         "D2AiParamStrc",
@@ -785,7 +785,7 @@
       ]
     },
     {
-      "name": "AI_Fn1_None_Unref_005b8740",
+      "name": "ThinkUnknown3",
       "address": "005b8740",
       "lines": [
         {
@@ -795,7 +795,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AI_Fn1_None_Unref_005b8740"
+        "ThinkUnknown3"
       ],
       "usedTypes": [
         "D2AiParamStrc",

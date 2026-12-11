@@ -4,7 +4,7 @@
   "file": "Source/D2Game/Monster/Ai/AiThink4.cpp",
   "functions": [
     {
-      "name": "AI_Fn1_InvisoSpawner",
+      "name": "ThinkInvisoSpawner",
       "address": "005e0160",
       "lines": [
         {
@@ -14,11 +14,11 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AI_Fn1_InvisoSpawner",
-        "MONSTERAI_CommandSkillAtPosition",
+        "ThinkInvisoSpawner",
+        "CommandSkillAtPosition",
         "UnitGetRoom",
         "GetMonsterBaseId",
-        "SPAWN_FindRandomPositionForMonster",
+        "FindRandomPositionForMonster",
         "SpawnMonsterAtRoomPos",
         "PlanNextAiMove"
       ],
@@ -49,7 +49,7 @@
       ]
     },
     {
-      "name": "AI_Fn1_MosquitoNest",
+      "name": "ThinkMosquitoNest",
       "address": "005e0260",
       "lines": [
         {
@@ -60,13 +60,13 @@
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
         "PlanNextAiMove",
-        "AI_Fn1_MosquitoNest",
-        "MONSTERAI_CommandSkillAtPosition",
+        "ThinkMosquitoNest",
+        "CommandSkillAtPosition",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
         "UnitGetRoom",
-        "MONSTERAI_CanSpawnMonsterAt",
-        "SERVER_UNIT_CastSkill"
+        "CanSpawnMonsterAt",
+        "UnitCastSkill"
       ],
       "usedTypes": [
         "D2AiGeneralStrc",
@@ -94,7 +94,7 @@
       ]
     },
     {
-      "name": "AI_Fn0_BoneWall",
+      "name": "InitBoneWall",
       "address": "005e0390",
       "lines": [
         {
@@ -104,7 +104,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AI_Fn0_BoneWall"
+        "InitBoneWall"
       ],
       "usedTypes": [
         "D2AiParamStrc",
@@ -128,7 +128,7 @@
       ]
     },
     {
-      "name": "AI_Fn1_BoneWall",
+      "name": "ThinkBoneWall",
       "address": "005e0400",
       "lines": [
         {
@@ -138,8 +138,8 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AI_Fn1_BoneWall",
-        "MONSTERAI_CommandSkillAtPosition",
+        "ThinkBoneWall",
+        "CommandSkillAtPosition",
         "PlanNextAiMove"
       ],
       "usedTypes": [
@@ -164,7 +164,7 @@
       ]
     },
     {
-      "name": "MONSTERAI_FindAlliedMonsterToHeal",
+      "name": "FindAlliedMonsterToHeal",
       "address": "005e0430",
       "lines": [
         {
@@ -174,7 +174,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "MONSTERAI_FindAlliedMonsterToHeal",
+        "FindAlliedMonsterToHeal",
         "CheckIfMonsterIsDead",
         "IsAllyOf",
         "StatsGetAlignment",
@@ -209,7 +209,7 @@
       ]
     },
     {
-      "name": "AI_Fn1_HighPriest",
+      "name": "ThinkHighPriest",
       "address": "005e0490",
       "lines": [
         {
@@ -219,21 +219,21 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AI_Fn1_HighPriest",
+        "ThinkHighPriest",
         "WalkTowardsUnitOffset",
-        "AI_ChangeModeAndTargetUnit",
+        "ChangeModeAndTargetUnit",
         "UnitGetModuloFromSeed",
         "ForEach",
-        "SERVER_UNIT_CastSkill",
+        "UnitCastSkill",
         "RngGetRandomInRange",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
         "GetMissleById",
         "SetCombatStateAndApproachTarget",
-        "MONSTERAI_CommandWalkToUnitMinStep",
+        "CommandWalkToUnitMinStep",
         "PlanNextAiMove",
         "WalkRandomOffset",
-        "MONSTERAI_CommandWalkToUnit"
+        "CommandWalkToUnit"
       ],
       "usedTypes": [
         "D2AiAllyHealScanStrc",
@@ -265,7 +265,7 @@
       ]
     },
     {
-      "name": "AI_Fn1_DesertTurret",
+      "name": "ThinkDesertTurret",
       "address": "005e0980",
       "lines": [
         {
@@ -275,15 +275,15 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AI_Fn1_DesertTurret",
-        "SERVER_UNIT_CastSkill",
+        "ThinkDesertTurret",
+        "UnitCastSkill",
         "PlanNextAiMove",
         "GetXPos",
         "GetYPos",
         "GetDirectionToCoords",
         "GetGfxOffsetTable2",
         "SetTargetUnitForDynamicUnit",
-        "AI_Monster_ValidateSkillAtPosition",
+        "MonsterCheckSkillAtPosition",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
         "SetSP1"
@@ -316,7 +316,7 @@
       ]
     },
     {
-      "name": "AI_Fn1_Megademon",
+      "name": "ThinkMegademon",
       "address": "005e0c80",
       "lines": [
         {
@@ -326,17 +326,17 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AI_Fn1_Megademon",
+        "ThinkMegademon",
         "GetSkillByIdAndOwner",
         "GetSkillLevel",
         "StatsGetState",
         "UnitGetModuloFromSeed",
-        "SERVER_UNIT_CastSkill",
+        "UnitCastSkill",
         "SetState",
         "PlanNextAiMove",
         "SetCombatStateAndApproachTarget",
-        "AI_ChangeModeAndTargetUnit",
-        "MONSTERAI_CommandWalkToUnit"
+        "ChangeModeAndTargetUnit",
+        "CommandWalkToUnit"
       ],
       "usedTypes": [
         "D2AiGeneralStrc",
@@ -365,7 +365,7 @@
       ]
     },
     {
-      "name": "AI_Fn1_ArcaneTower",
+      "name": "ThinkArcaneTower",
       "address": "005e0f60",
       "lines": [
         {
@@ -375,10 +375,10 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AI_Fn1_ArcaneTower",
+        "ThinkArcaneTower",
         "PlanNextAiMove",
-        "SERVER_UNIT_CastSkill",
-        "AI_ChangeModeAndTargetUnit"
+        "UnitCastSkill",
+        "ChangeModeAndTargetUnit"
       ],
       "usedTypes": [
         "D2AiGeneralStrc",
@@ -404,7 +404,7 @@
       ]
     },
     {
-      "name": "AI_Fn1_PantherJavelin",
+      "name": "ThinkPantherJavelin",
       "address": "005e1080",
       "lines": [
         {
@@ -414,13 +414,13 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AI_Fn1_PantherJavelin",
+        "ThinkPantherJavelin",
         "FindTargetAndDistance",
         "WalkTowardsUnitOffset",
         "WalkRandomOffsetAroundUnit",
         "ForEach",
-        "MONSTERAI_CommandWalkToUnit",
-        "AI_ChangeModeAndTargetUnit",
+        "CommandWalkToUnit",
+        "ChangeModeAndTargetUnit",
         "PlanNextAiMove"
       ],
       "usedTypes": [
@@ -450,7 +450,7 @@
       ]
     },
     {
-      "name": "AI_Fn1_FetishBlowgun",
+      "name": "ThinkFetishBlowgun",
       "address": "005e1250",
       "lines": [
         {
@@ -460,13 +460,13 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AI_Fn1_FetishBlowgun",
+        "ThinkFetishBlowgun",
         "GetAiCmd",
         "FindUnitFromTable",
-        "AI_ChangeModeAndTargetUnit",
+        "ChangeModeAndTargetUnit",
         "FreeAi",
-        "AITACTICS_SetPathOverrides",
-        "MONSTERAI_CommandWalkToUnit",
+        "AiTacticsSetPathOverrides",
+        "CommandWalkToUnit",
         "WalkRandomOffsetAroundUnit",
         "FindTargetAndDistance",
         "SetCombatStateAndApproachTarget",
@@ -501,7 +501,7 @@
       ]
     },
     {
-      "name": "AI_Fn1_ReanimatedHorde",
+      "name": "ThinkReanimatedHorde",
       "address": "005e1540",
       "lines": [
         {
@@ -511,14 +511,14 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AI_Fn1_ReanimatedHorde",
-        "AI_ChangeModeAndTargetUnit",
+        "ThinkReanimatedHorde",
+        "ChangeModeAndTargetUnit",
         "PlanNextAiMove",
         "TestIfMonsterCanHitTarget",
         "UnitGetModuloFromSeed",
-        "SERVER_UNIT_CastSkill",
-        "MONSTERAI_CommandWalkToUnit",
-        "MONSTERAI_CommandWalkToDistance"
+        "UnitCastSkill",
+        "CommandWalkToUnit",
+        "CommandWalkToDistance"
       ],
       "usedTypes": [
         "D2AiParamStrc",
@@ -545,7 +545,7 @@
       ]
     },
     {
-      "name": "MONSTERAI_FindUnassignedImpInRange",
+      "name": "FindUnassignedImpInRange",
       "address": "005e1720",
       "lines": [
         {
@@ -555,7 +555,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "MONSTERAI_FindUnassignedImpInRange",
+        "FindUnassignedImpInRange",
         "CheckIfMonsterIsDead",
         "MonStatsGetBaseId",
         "IsAllyOf",
@@ -591,7 +591,7 @@
       ]
     },
     {
-      "name": "MONSTERAI_UpdateClosestTarget",
+      "name": "UpdateClosestTarget",
       "address": "005e17e0",
       "lines": [
         {
@@ -601,7 +601,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "MONSTERAI_UpdateClosestTarget",
+        "UpdateClosestTarget",
         "GetGamePointer",
         "FindUnitFromTable",
         "GetDistanceBetween"
@@ -626,7 +626,7 @@
       ]
     },
     {
-      "name": "AI_Fn1_SiegeTower",
+      "name": "ThinkSiegeTower",
       "address": "005e1860",
       "lines": [
         {
@@ -636,11 +636,11 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AI_Fn1_SiegeTower",
+        "ThinkSiegeTower",
         "GetOwnerUnit",
         "CheckForModeZeroDeath",
         "ForEach",
-        "MONSTERAI_UpdateClosestTarget",
+        "UpdateClosestTarget",
         "PlanNextAiMove"
       ],
       "usedTypes": [
@@ -667,7 +667,7 @@
       ]
     },
     {
-      "name": "AI_Fn1_SiegeBeast",
+      "name": "ThinkSiegeBeast",
       "address": "005e1900",
       "lines": [
         {
@@ -677,20 +677,20 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AI_Fn1_SiegeBeast",
+        "ThinkSiegeBeast",
         "GetOwnerUnit",
         "CheckIfMonsterIsDead",
         "StatsGetAlignment",
         "ForEach",
-        "MONSTERAI_UpdateClosestTarget",
-        "SERVER_UNIT_CastSkill",
-        "AI_ChangeModeAndTargetUnit",
+        "UpdateClosestTarget",
+        "UnitCastSkill",
+        "ChangeModeAndTargetUnit",
         "PlanNextAiMove",
         "GetSkillParam4",
         "UnitGetModuloFromSeed",
         "TestIfMonsterCanHitTarget",
-        "AITACTICS_SetPathOverrides",
-        "MONSTERAI_CommandWalkToDistance"
+        "AiTacticsSetPathOverrides",
+        "CommandWalkToDistance"
       ],
       "usedTypes": [
         "D2AiParamStrc",
@@ -720,7 +720,7 @@
       ]
     },
     {
-      "name": "AI_Fn1_Minion",
+      "name": "ThinkMinion",
       "address": "005e1b60",
       "lines": [
         {
@@ -730,7 +730,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AI_Fn1_Minion",
+        "ThinkMinion",
         "GetAiCmd",
         "FindUnitFromTable",
         "CheckForModeZeroDeath",
@@ -738,8 +738,8 @@
         "IsInMeleeRange",
         "FreeAi",
         "PlanNextAiMove",
-        "MONSTERAI_CommandWalkToUnit",
-        "AI_ChangeModeAndTargetUnit"
+        "CommandWalkToUnit",
+        "ChangeModeAndTargetUnit"
       ],
       "usedTypes": [
         "D2AiParamStrc",
@@ -766,7 +766,7 @@
       ]
     },
     {
-      "name": "AI_Fn1_SuicideMinion",
+      "name": "ThinkSuicideMinion",
       "address": "005e1d30",
       "lines": [
         {
@@ -776,9 +776,9 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AI_Fn1_SuicideMinion",
-        "MONSTERAI_CommandWalkToUnit",
-        "AI_ChangeModeAndTargetUnit",
+        "ThinkSuicideMinion",
+        "CommandWalkToUnit",
+        "ChangeModeAndTargetUnit",
         "PlanNextAiMove"
       ],
       "usedTypes": [
@@ -805,7 +805,7 @@
       ]
     },
     {
-      "name": "AI_Fn1_Succubus",
+      "name": "ThinkSuccubus",
       "address": "005e1e00",
       "lines": [
         {
@@ -815,17 +815,17 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AI_Fn1_Succubus",
+        "ThinkSuccubus",
         "GetStatsByFlags",
         "GetCurrentLifePercentage",
-        "SERVER_UNIT_CastSkill",
+        "UnitCastSkill",
         "GetMaxLifeFromUnit",
         "GetMaxManaFromUnit",
         "PlanNextAiMove",
-        "AI_ChangeModeAndTargetUnit",
+        "ChangeModeAndTargetUnit",
         "FindTargetAndDistance",
         "UnitGetModuloFromSeed",
-        "MONSTERAI_CommandWalkToUnit"
+        "CommandWalkToUnit"
       ],
       "usedTypes": [
         "D2AiParamStrc",
@@ -854,7 +854,7 @@
       ]
     },
     {
-      "name": "AI_Fn1_SuccubusWitch",
+      "name": "ThinkSuccubusWitch",
       "address": "005e2120",
       "lines": [
         {
@@ -864,17 +864,17 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AI_Fn1_SuccubusWitch",
+        "ThinkSuccubusWitch",
         "GetStatsByFlags",
         "GetCurrentLifePercentage",
-        "SERVER_UNIT_CastSkill",
+        "UnitCastSkill",
         "GetMaxLifeFromUnit",
         "GetMaxManaFromUnit",
         "FindTargetAndDistance",
         "UnitGetModuloFromSeed",
         "WalkTowardsUnitOffset",
-        "AI_ChangeModeAndTargetUnit",
-        "MONSTERAI_CommandWalkToUnit",
+        "ChangeModeAndTargetUnit",
+        "CommandWalkToUnit",
         "SetCombatStateAndApproachTarget",
         "PlanNextAiMove"
       ],
@@ -916,8 +916,8 @@
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
         "HirelingRandomMoveCheck",
-        "MONSTERAI_CommandWalkToUnit",
-        "AI_ChangeModeAndTargetUnit",
+        "CommandWalkToUnit",
+        "ChangeModeAndTargetUnit",
         "PlanNextAiMove"
       ],
       "usedTypes": [
@@ -943,7 +943,7 @@
       ]
     },
     {
-      "name": "AI_Overseer_FindMinionCallback",
+      "name": "OverseerFindMinionCallback",
       "address": "005e26d0",
       "lines": [
         {
@@ -953,7 +953,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AI_Overseer_FindMinionCallback",
+        "OverseerFindMinionCallback",
         "MonStatsGetBaseId",
         "CheckIfMonsterIsDead",
         "UNITS_CheckIfCanAttackTarget",
@@ -990,7 +990,7 @@
       ]
     },
     {
-      "name": "AI_Fn1_Overseer",
+      "name": "ThinkOverseer",
       "address": "005e27a0",
       "lines": [
         {
@@ -1000,20 +1000,20 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "Q31_OnOverseerDeath",
-        "AI_Fn1_Overseer",
-        "MONSTERAI_GetAliveKillerUnit",
-        "MONSTERAI_IsMonsterAttacking",
-        "MONSTERAI_HasSkillInSlots",
-        "SERVER_UNIT_CastSkill",
-        "AI_ChangeModeAndTargetUnit",
+        "OnOverseerDeath",
+        "ThinkOverseer",
+        "GetAliveKillerUnit",
+        "IsMonsterAttacking",
+        "HasSkillInSlots",
+        "UnitCastSkill",
+        "ChangeModeAndTargetUnit",
         "ForEach",
         "StatsGetAlignment",
         "WalkTowardsUnitOffset",
         "UnitGetModuloFromSeed",
         "SetCombatStateAndApproachTarget",
         "PlanNextAiMove",
-        "MONSTERAI_CommandWalkToUnit"
+        "CommandWalkToUnit"
       ],
       "usedTypes": [
         "D2AiMinionHealScanStrc",
@@ -1042,7 +1042,7 @@
       ]
     },
     {
-      "name": "AI_MinionSpawner_CountMinionsCallback",
+      "name": "MinionSpawnerCountMinionsCallback",
       "address": "005e2b70",
       "lines": [
         {
@@ -1052,7 +1052,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AI_MinionSpawner_CountMinionsCallback",
+        "MinionSpawnerCountMinionsCallback",
         "CheckIfMonsterIsDead",
         "MonStatsGetBaseId",
         "StatsGetAlignment"
@@ -1084,7 +1084,7 @@
       ]
     },
     {
-      "name": "AITHINK_Fn1_MinionSpawner",
+      "name": "ThinkMinionSpawner",
       "address": "005e2bd0",
       "lines": [
         {
@@ -1094,10 +1094,10 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AITHINK_Fn1_MinionSpawner",
+        "ThinkMinionSpawner",
         "PlanNextAiMove",
         "ForEach",
-        "SERVER_UNIT_CastSkill"
+        "UnitCastSkill"
       ],
       "usedTypes": [
         "D2AiGeneralStrc",
@@ -1125,7 +1125,7 @@
       ]
     },
     {
-      "name": "AITHINK_Fn0_SpecialMounting",
+      "name": "InitSpecialMounting",
       "address": "005e2cd0",
       "lines": [
         {
@@ -1135,7 +1135,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AITHINK_Fn0_SpecialMounting",
+        "InitSpecialMounting",
         "GetSkillByIdAndOwner"
       ],
       "usedTypes": [
@@ -1163,7 +1163,7 @@
       ]
     },
     {
-      "name": "AITHINK_Fn1_SpecialMounting",
+      "name": "ThinkSpecialMounting",
       "address": "005e2d80",
       "lines": [
         {
@@ -1173,19 +1173,19 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AITHINK_Fn1_SpecialMounting",
+        "ThinkSpecialMounting",
         "GetOwnerUnit",
         "StatsGetState",
-        "AttachCorrectAiFunctionToMonster",
+        "AttachCorrectAiFuncToMonster",
         "PlanNextAiMove",
-        "MONSTERAI_CastSkillAtRandomOffset",
+        "CastSkillAtRandomOffset",
         "CheckForModeZeroDeath",
         "StatsGetAlignment",
         "UnitGetModuloFromSeed",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
-        "SERVER_UNIT_CastSkill",
-        "AI_ChangeModeAndTargetUnit"
+        "UnitCastSkill",
+        "ChangeModeAndTargetUnit"
       ],
       "usedTypes": [
         "D2AiGeneralStrc",
@@ -1213,7 +1213,7 @@
       ]
     },
     {
-      "name": "AITHINK_Fn0_Imp",
+      "name": "InitImp",
       "address": "005e2fd0",
       "lines": [
         {
@@ -1223,7 +1223,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AITHINK_Fn0_Imp"
+        "InitImp"
       ],
       "usedTypes": [
         "D2AiParamStrc",
@@ -1247,7 +1247,7 @@
       ]
     },
     {
-      "name": "AITHINK_Fn1_Imp",
+      "name": "ThinkImp",
       "address": "005e2ff0",
       "lines": [
         {
@@ -1257,20 +1257,20 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AITHINK_Fn1_Imp",
+        "ThinkImp",
         "StatsGetAlignment",
         "FindUnitFromTable",
         "CheckForModeZeroDeath",
         "GetOwnerUnit",
         "GetDistanceBetween",
-        "MONSTERAI_CommandWalkToUnit",
-        "SERVER_UNIT_CastSkill",
-        "thunk_GetCurrentLifePercentage",
-        "MONSTERAI_CastSkillAtRandomOffset",
+        "CommandWalkToUnit",
+        "UnitCastSkill",
+        "GetCurrentLifePercentageThunk",
+        "CastSkillAtRandomOffset",
         "WalkTowardsUnitOffset",
         "FindTargetAndDistance",
         "UnitGetModuloFromSeed",
-        "MONSTERAI_CommandWalkToUnitMinStep",
+        "CommandWalkToUnitMinStep",
         "PlanNextAiMove",
         "WalkRandomOffset"
       ],
@@ -1301,7 +1301,7 @@
       ]
     },
     {
-      "name": "AITHINK_Fn1_Catapult",
+      "name": "ThinkCatapult",
       "address": "005e34c0",
       "lines": [
         {
@@ -1311,8 +1311,8 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AITHINK_Fn1_Catapult",
-        "AI_ChangeModeAndTargetUnit",
+        "ThinkCatapult",
+        "ChangeModeAndTargetUnit",
         "PlanNextAiMove"
       ],
       "usedTypes": [
@@ -1339,7 +1339,7 @@
       ]
     },
     {
-      "name": "AITHINK_Fn1_FrozenHorror",
+      "name": "ThinkFrozenHorror",
       "address": "005e3530",
       "lines": [
         {
@@ -1349,14 +1349,14 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AITHINK_Fn1_FrozenHorror",
+        "ThinkFrozenHorror",
         "GetSkillByEnum",
         "GetSkillLevel",
         "StatsGetState",
-        "SERVER_UNIT_CastSkill",
+        "UnitCastSkill",
         "SetState",
-        "MONSTERAI_WalkToUnit",
-        "AI_ChangeModeAndTargetUnit",
+        "WalkToUnit",
+        "ChangeModeAndTargetUnit",
         "PlanNextAiMove"
       ],
       "usedTypes": [
@@ -1384,7 +1384,7 @@
       ]
     },
     {
-      "name": "AITHINK_Fn1_BloodLord",
+      "name": "ThinkBloodLord",
       "address": "005e36f0",
       "lines": [
         {
@@ -1394,11 +1394,11 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AITHINK_Fn1_BloodLord",
-        "MONSTERAI_WalkToUnit",
+        "ThinkBloodLord",
+        "WalkToUnit",
         "PlanNextAiMove",
-        "SERVER_UNIT_CastSkill",
-        "AI_ChangeModeAndTargetUnit"
+        "UnitCastSkill",
+        "ChangeModeAndTargetUnit"
       ],
       "usedTypes": [
         "D2AiParamStrc",
@@ -1425,7 +1425,7 @@
       ]
     },
     {
-      "name": "AITHINK_Fn1_Spirit",
+      "name": "ThinkSpirit",
       "address": "005e3840",
       "lines": [
         {
@@ -1435,9 +1435,9 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AITHINK_Fn1_Spirit",
+        "ThinkSpirit",
         "PlanNextAiMove",
-        "AI_ChangeModeAndTargetUnit"
+        "ChangeModeAndTargetUnit"
       ],
       "usedTypes": [
         "D2AiParamStrc",
@@ -1461,7 +1461,7 @@
       ]
     },
     {
-      "name": "AITHINK_Fn1_Smith",
+      "name": "ThinkSmith",
       "address": "005e3890",
       "lines": [
         {
@@ -1471,11 +1471,11 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AITHINK_Fn1_Smith",
-        "AI_ChangeModeAndTargetUnit",
+        "ThinkSmith",
+        "ChangeModeAndTargetUnit",
         "GetCurrentLifePercentage",
-        "AITACTICS_SetPathOverrides",
-        "MONSTERAI_CommandWalkToUnit"
+        "AiTacticsSetPathOverrides",
+        "CommandWalkToUnit"
       ],
       "usedTypes": [
         "D2AiParamStrc",
@@ -1499,7 +1499,7 @@
       ]
     },
     {
-      "name": "MONSTERAI_CheckAdjacentUnit",
+      "name": "CheckAdjacentUnit",
       "address": "005e3900",
       "lines": [
         {
@@ -1509,7 +1509,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "MONSTERAI_CheckAdjacentUnit",
+        "CheckAdjacentUnit",
         "GetDistance"
       ],
       "usedTypes": [
@@ -1551,19 +1551,19 @@
         "UnitGetRoom",
         "GetGridIndex",
         "GetCompositeDimensions",
-        "AITACTICS_SetPathOverrides",
-        "MONSTERAI_CommandWalkToCoords",
+        "AiTacticsSetPathOverrides",
+        "CommandWalkToCoords",
         "EVENT_RemoveUnitTimersByType",
-        "MONSTERAI_CommandWalkRandomOffset",
+        "CommandWalkRandomOffset",
         "UnitGetModuloFromSeed",
         "GetAiParamFromUnit",
-        "MONSTERAI_GetDistanceToCoords",
-        "MONSTERAI_CommandMoveToCoords",
-        "MONSTERMODE_SetPathOverrides",
+        "GetDistanceToCoords",
+        "CommandMoveToCoords",
+        "SetPathOverrides",
         "GetDistance",
         "PlanNextAiMove",
         "DrlgRoomGetCoordListFromSubtilePos",
-        "SPAWN_FindRandomPositionForMonster",
+        "FindRandomPositionForMonster",
         "DungeonFindRoomGame",
         "SUNIT_RelocateUnit",
         "RoomLinkUnitToUpdateList",
@@ -1617,7 +1617,7 @@
       ]
     },
     {
-      "name": "AI_Pet_ExecuteMovementBehavior",
+      "name": "PetExecuteMovementBehavior",
       "address": "005e3ea0",
       "lines": [
         {
@@ -1627,7 +1627,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AI_Pet_ExecuteMovementBehavior",
+        "PetExecuteMovementBehavior",
         "GetPlayerData",
         "GetXSP3",
         "GetYSP3",
@@ -1640,20 +1640,20 @@
         "UnitGetRoom",
         "GetGridIndex",
         "GetCompositeDimensions",
-        "AITACTICS_SetPathOverrides",
-        "MONSTERAI_CommandWalkToCoords",
-        "MONSTERAI_CommandMoveToCoordsRetry",
+        "AiTacticsSetPathOverrides",
+        "CommandWalkToCoords",
+        "CommandMoveToCoordsRetry",
         "EVENT_RemoveUnitTimersByType",
-        "MONSTERAI_CommandWalkRandomOffset",
+        "CommandWalkRandomOffset",
         "WalkToCoords",
         "UnitGetModuloFromSeed",
         "GetAiParamFromUnit",
-        "MONSTERAI_GetDistanceToCoords",
-        "MONSTERAI_CommandMoveToCoords",
-        "MONSTERMODE_SetPathOverrides",
+        "GetDistanceToCoords",
+        "CommandMoveToCoords",
+        "SetPathOverrides",
         "GetDistance",
         "DrlgRoomGetCoordListFromSubtilePos",
-        "SPAWN_FindRandomPositionForMonster",
+        "FindRandomPositionForMonster",
         "DungeonFindRoomGame",
         "SUNIT_RelocateUnit",
         "RoomLinkUnitToUpdateList",
@@ -1709,7 +1709,7 @@
       ]
     },
     {
-      "name": "AI_Pet_EvaluateMovementPriority",
+      "name": "PetEvaluateMovementPriority",
       "address": "005e45d0",
       "lines": [
         {
@@ -1719,11 +1719,11 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AI_Pet_EvaluateMovementPriority",
+        "PetEvaluateMovementPriority",
         "GetDistance",
         "GetPlayerData",
         "PETS_GetTotalPetCount",
-        "AI_Pet_ExecuteMovementBehavior",
+        "PetExecuteMovementBehavior",
         "UnitGetRoom",
         "DrlgRoomIsRoomInTown",
         "GetYPos",
@@ -1733,7 +1733,7 @@
         "GetYSP1",
         "GetXSP3",
         "GetYSP3",
-        "MONSTERAI_GetDistanceToCoords"
+        "GetDistanceToCoords"
       ],
       "usedTypes": [
         "D2AiParamStrc",
@@ -1784,7 +1784,7 @@
       ]
     },
     {
-      "name": "AI_Pet_ThinkCombatAndFollow",
+      "name": "PetThinkCombatAndFollow",
       "address": "005e4830",
       "lines": [
         {
@@ -1795,22 +1795,22 @@
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
         "GetOwnerUnit",
-        "AI_Pet_ThinkCombatAndFollow",
+        "PetThinkCombatAndFollow",
         "FindUnitFromTable",
-        "AI_Pet_ExecuteMovementBehavior",
+        "PetExecuteMovementBehavior",
         "PlanNextAiMove",
         "GetDistance",
-        "MONSTERAI_FindBestTarget",
-        "MONSTERAI_FindTargetInRange",
+        "FindBestTarget",
+        "FindTargetInRange",
         "TestIfMonsterCanHitTarget",
-        "AI_Pet_EvaluateMovementPriority",
+        "PetEvaluateMovementPriority",
         "UnitGetRoom",
         "DrlgRoomIsRoomInTown",
         "UnitGetModuloFromSeed",
-        "AI_ChangeModeAndTargetUnit",
-        "AITACTICS_SetPathOverrides",
-        "MONSTERAI_CommandWalkToUnitPathType13",
-        "MONSTERAI_CommandWalkRandomOffset"
+        "ChangeModeAndTargetUnit",
+        "AiTacticsSetPathOverrides",
+        "CommandWalkToUnitPathType13",
+        "CommandWalkRandomOffset"
       ],
       "usedTypes": [
         "D2AiGeneralStrc",
@@ -1841,7 +1841,7 @@
       ]
     },
     {
-      "name": "AITHINK4_PetThinkCastSkillAndFollow",
+      "name": "AiThink4PetThinkCastSkillAndFollow",
       "address": "005e4ac0",
       "lines": [
         {
@@ -1851,22 +1851,22 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AITHINK4_PetThinkCastSkillAndFollow",
+        "AiThink4PetThinkCastSkillAndFollow",
         "GetOwnerUnit",
         "FindUnitFromTable",
-        "AI_Pet_ExecuteMovementBehavior",
+        "PetExecuteMovementBehavior",
         "PlanNextAiMove",
         "GetDistance",
-        "MONSTERAI_FindBestTarget",
+        "FindBestTarget",
         "FindTargetAndDistance",
         "TestCollisionWithUnit",
-        "AI_Pet_EvaluateMovementPriority",
+        "PetEvaluateMovementPriority",
         "UnitGetRoom",
         "DrlgRoomIsRoomInTown",
         "UnitGetModuloFromSeed",
         "SetCombatStateAndApproachTarget",
-        "SERVER_UNIT_CastSkill",
-        "MONSTERAI_CommandWalkRandomOffset"
+        "UnitCastSkill",
+        "CommandWalkRandomOffset"
       ],
       "usedTypes": [
         "D2AiParamStrc",
@@ -1895,7 +1895,7 @@
       ]
     },
     {
-      "name": "AITHINK_Fn1_NecroPet",
+      "name": "ThinkNecroPet",
       "address": "005e4cf0",
       "lines": [
         {
@@ -1905,10 +1905,10 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AITHINK_Fn1_NecroPet",
+        "ThinkNecroPet",
         "EVENT_RemoveUnitTimersByType",
-        "AITHINK4_PetThinkCastSkillAndFollow",
-        "AI_Pet_ThinkCombatAndFollow"
+        "AiThink4PetThinkCastSkillAndFollow",
+        "PetThinkCombatAndFollow"
       ],
       "usedTypes": [
         "D2AiParamStrc",
@@ -1932,7 +1932,7 @@
       ]
     },
     {
-      "name": "AI_Hireling_SelectAndCastSkill",
+      "name": "HirelingSelectAndCastSkill",
       "address": "005e4d30",
       "lines": [
         {
@@ -1943,8 +1943,8 @@
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
         "GetHirelingText",
-        "SERVER_UNIT_CastSkill",
-        "AI_Hireling_SelectAndCastSkill",
+        "UnitCastSkill",
+        "HirelingSelectAndCastSkill",
         "StatsGetCurrentStat",
         "GetSkillByIdAndOwner",
         "GetSkillLevel",
@@ -1952,7 +1952,7 @@
         "GetCollisionDistance",
         "Server_SelectSkill",
         "IsInMeleeRange",
-        "AI_ChangeModeAndTargetUnit",
+        "ChangeModeAndTargetUnit",
         "PlanNextAiMove"
       ],
       "usedTypes": [
@@ -2014,10 +2014,10 @@
         "WalkRandomOffsetAroundUnit",
         "EVENT_RemoveUnitTimersByType",
         "WalkTowardsUnitOffset",
-        "AI_Hireling_SelectAndCastSkill",
+        "HirelingSelectAndCastSkill",
         "IsInMeleeRange",
         "SetStepNum",
-        "MONSTERAI_CommandRunToUnit",
+        "CommandRunToUnit",
         "PlanNextAiMove"
       ],
       "usedTypes": [
@@ -2065,7 +2065,7 @@
       ]
     },
     {
-      "name": "NihlathakMercAi_ClearInfernoState",
+      "name": "NihlathakMercAiClearInfernoState",
       "address": "005e5280",
       "lines": [
         {
@@ -2075,10 +2075,10 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "NihlathakMercAi_ClearInfernoState",
+        "NihlathakMercAiClearInfernoState",
         "StatsGetState",
         "SetState",
-        "AttachCorrectAiFunctionToMonster",
+        "AttachCorrectAiFuncToMonster",
         "PlanNextAiMove"
       ],
       "usedTypes": [
@@ -2104,7 +2104,7 @@
       ]
     },
     {
-      "name": "AITHINK_Fn1_Hireable",
+      "name": "ThinkHireable",
       "address": "005e52d0",
       "lines": [
         {
@@ -2114,9 +2114,9 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AITHINK_Fn1_Hireable",
+        "ThinkHireable",
         "GetOwnerUnit",
-        "AttachCorrectAiFunctionToMonster",
+        "AttachCorrectAiFuncToMonster",
         "PlanNextAiMove",
         "StatsGetState",
         "SetState",
@@ -2137,7 +2137,7 @@
         "GetPlayerData",
         "GetXSP3",
         "GetYSP3",
-        "AITACTICS_SetPathOverrides",
+        "AiTacticsSetPathOverrides",
         "WalkRandomOffsetAroundUnit",
         "EVENT_RemoveUnitTimersByType",
         "WalkTowardsUnitOffset",
@@ -2207,7 +2207,7 @@
       ]
     },
     {
-      "name": "AI_Function0_AttachedCasterInit",
+      "name": "Function0AttachedCasterInit",
       "address": "005e5730",
       "lines": [
         {
@@ -2217,7 +2217,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AI_Function0_AttachedCasterInit",
+        "Function0AttachedCasterInit",
         "GetOwnerUnit",
         "GetXPos",
         "GetYPos",
@@ -2250,7 +2250,7 @@
       ]
     },
     {
-      "name": "AI_Function1_SummonMaster",
+      "name": "Function1SummonMaster",
       "address": "005e5870",
       "lines": [
         {
@@ -2260,10 +2260,10 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AI_Function1_SummonMaster",
+        "Function1SummonMaster",
         "GetAiCmd",
         "CallForEachMinion",
-        "MONSTERAI_IsMonsterAttacking",
+        "IsMonsterAttacking",
         "GetOwnerUnit",
         "FreeAi",
         "WalkToCoords",
@@ -2272,10 +2272,10 @@
         "GetYPosFromDynamicPathUnit",
         "UnitGetModuloFromSeed",
         "RngGetRandomInRange",
-        "MONSTERAI_CommandWalkToCoords",
+        "CommandWalkToCoords",
         "CreateMinion",
         "FreeAiOfMinions",
-        "AttachCorrectAiFunctionToMonster"
+        "AttachCorrectAiFuncToMonster"
       ],
       "usedTypes": [
         "D2AiCmdArgumentsStrc",
@@ -2306,7 +2306,7 @@
       ]
     },
     {
-      "name": "AITHINK_Fn1_Griswold",
+      "name": "ThinkGriswold",
       "address": "005e5ac0",
       "lines": [
         {
@@ -2316,9 +2316,9 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AITHINK_Fn1_Griswold",
-        "MONSTERAI_CommandWalkToUnit",
-        "AI_ChangeModeAndTargetUnit",
+        "ThinkGriswold",
+        "CommandWalkToUnit",
+        "ChangeModeAndTargetUnit",
         "PlanNextAiMove"
       ],
       "usedTypes": [
@@ -2344,7 +2344,7 @@
       ]
     },
     {
-      "name": "AI_Monster_TryCastRateLimitedSkill",
+      "name": "MonsterTryCastRateLimitedSkill",
       "address": "005e5b70",
       "lines": [
         {
@@ -2354,8 +2354,8 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AI_Monster_TryCastRateLimitedSkill",
-        "SERVER_UNIT_CastSkill"
+        "MonsterTryCastRateLimitedSkill",
+        "UnitCastSkill"
       ],
       "usedTypes": [
         "D2AiGeneralStrc",
@@ -2381,7 +2381,7 @@
       ]
     },
     {
-      "name": "AITHINK_Fn1_SpecialCountess",
+      "name": "ThinkSpecialCountess",
       "address": "005e5c50",
       "lines": [
         {
@@ -2391,7 +2391,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AITHINK_Fn1_SpecialCountess",
+        "ThinkSpecialCountess",
         "UnitGetRoom",
         "FindMonsterAiCmd",
         "GetXPosFromDynamicPathUnit",
@@ -2400,16 +2400,16 @@
         "GetXPos",
         "GetYPos",
         "GetGridIndex",
-        "MONSTERMODE_SetPathOverrides",
-        "MONSTERAI_CommandMoveToCoords",
+        "SetPathOverrides",
+        "CommandMoveToCoords",
         "EVENT_RemoveUnitTimersByType",
-        "AI_Monster_TryCastRateLimitedSkill",
+        "MonsterTryCastRateLimitedSkill",
         "PlanNextAiMove",
-        "MONSTERAI_GetDistanceToCoords",
+        "GetDistanceToCoords",
         "UnitGetModuloFromSeed",
-        "AI_ChangeModeAndTargetUnit",
-        "AITACTICS_SetPathOverrides",
-        "MONSTERAI_CommandRunToUnitDirect"
+        "ChangeModeAndTargetUnit",
+        "AiTacticsSetPathOverrides",
+        "CommandRunToUnitDirect"
       ],
       "usedTypes": [
         "D2AiCmdArgumentsStrc",
@@ -2441,7 +2441,7 @@
       ]
     },
     {
-      "name": "AI_GetRandomMonsterClassForLevel",
+      "name": "GetRandomMonsterClassForLevel",
       "address": "005e6020",
       "lines": [
         {
@@ -2451,7 +2451,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AI_GetRandomMonsterClassForLevel",
+        "GetRandomMonsterClassForLevel",
         "GetMonsterArea",
         "ReturnMonsterRegionEntryForLevel"
       ],
@@ -2482,7 +2482,7 @@
       ]
     },
     {
-      "name": "AITHINK_Fn0_GenericSpawner",
+      "name": "InitGenericSpawner",
       "address": "005e6190",
       "lines": [
         {
@@ -2492,8 +2492,8 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AITHINK_Fn0_GenericSpawner",
-        "AITHINK_Fn0_SpawnTimerInit"
+        "InitGenericSpawner",
+        "InitSpawnTimerInit"
       ],
       "usedTypes": [
         "D2AiParamStrc",
@@ -2517,7 +2517,7 @@
       ]
     },
     {
-      "name": "AI_Fn1_GenericSpawner",
+      "name": "ThinkGenericSpawner",
       "address": "005e61b0",
       "lines": [
         {
@@ -2527,14 +2527,14 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AI_Fn1_GenericSpawner",
-        "AI_GetRandomMonsterClassForLevel",
-        "MONSTERAI_CommandSkillAtPosition",
+        "ThinkGenericSpawner",
+        "GetRandomMonsterClassForLevel",
+        "CommandSkillAtPosition",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
         "UnitGetRoom",
-        "MONSTERAI_CanSpawnMonsterAt",
-        "MONSTERAI_CommandSkillSequence",
+        "CanSpawnMonsterAt",
+        "CommandSkillSequence",
         "PlanNextAiMove"
       ],
       "usedTypes": [
@@ -2563,7 +2563,7 @@
       ]
     },
     {
-      "name": "AITHINK_Fn0_BloodRaven",
+      "name": "InitBloodRaven",
       "address": "005e6300",
       "lines": [
         {
@@ -2573,7 +2573,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AITHINK_Fn0_BloodRaven"
+        "InitBloodRaven"
       ],
       "usedTypes": [
         "D2AiParamStrc",
@@ -2597,7 +2597,7 @@
       ]
     },
     {
-      "name": "AITHINK_Fn1_BloodRaven",
+      "name": "ThinkBloodRaven",
       "address": "005e6320",
       "lines": [
         {
@@ -2607,28 +2607,28 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AITHINK_Fn1_BloodRaven",
+        "ThinkBloodRaven",
         "FindMonsterAiCmd",
         "GetXPos",
         "GetYPos",
         "CreateAiCmdAndFill",
-        "AI_GetWeightedDistanceToPoint",
+        "GetWeightedDistanceToPoint",
         "PlanNextAiMove",
-        "AITACTICS_SetPathOverrides",
-        "MONSTERAI_CommandMoveToCoords",
+        "AiTacticsSetPathOverrides",
+        "CommandMoveToCoords",
         "EVENT_RemoveUnitTimersByType",
-        "AI_BloodRaven_MoveRandomNearTarget",
+        "BloodRavenMoveRandomNearTarget",
         "UnitGetModuloFromSeed",
         "RngGetRandomInRange",
         "RandomRandomNumberSelector",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
-        "SERVER_UNIT_CastSkill",
+        "UnitCastSkill",
         "FindTargetAndDistance",
-        "MONSTERAI_IsMonsterAttacking",
-        "AI_ChangeModeAndTargetUnit",
+        "IsMonsterAttacking",
+        "ChangeModeAndTargetUnit",
         "SetCombatStateAndApproachTarget",
-        "MONSTERAI_CommandRunAwayFromUnit"
+        "CommandRunAwayFromUnit"
       ],
       "usedTypes": [
         "D2AiCmdArgumentsStrc",
@@ -2661,7 +2661,7 @@
       ]
     },
     {
-      "name": "AI_Monster_InitializeHomePosition",
+      "name": "MonsterInitHomePosition",
       "address": "005e6800",
       "lines": [
         {
@@ -2671,8 +2671,8 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AI_Monster_InitializeHomePosition",
-        "AI_CreateCmdIfNotExists",
+        "MonsterInitHomePosition",
+        "CreateCmdIfNotExists",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
         "PlanNextAiMove"
@@ -2701,7 +2701,7 @@
       ]
     },
     {
-      "name": "AI_Monster_CheckReturnToHome",
+      "name": "MonsterCheckReturnToHome",
       "address": "005e6860",
       "lines": [
         {
@@ -2711,11 +2711,11 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AI_Monster_CheckReturnToHome",
+        "MonsterCheckReturnToHome",
         "FindMonsterAiCmd",
-        "AI_Monster_InitializeHomePosition",
-        "MONSTERAI_GetDistanceToCoords",
-        "AI_CreateCmdIfNotExists",
+        "MonsterInitHomePosition",
+        "GetDistanceToCoords",
+        "CreateCmdIfNotExists",
         "PlanNextAiMove"
       ],
       "usedTypes": [
@@ -2746,7 +2746,7 @@
       ]
     },
     {
-      "name": "_PlayerNpcInteraction",
+      "name": "PlayerNpcInteraction",
       "address": "005e68f0",
       "lines": [
         {
@@ -2756,8 +2756,8 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "_PlayerNpcInteraction",
-        "MONSTERAI_FindNearestUnit",
+        "PlayerNpcInteraction",
+        "FindNearestUnit",
         "GetDistance",
         "HasUnitInSubAi",
         "GetPlayerTradeTickOrBusy",
@@ -2765,10 +2765,10 @@
         "ZeroPathPointsSize",
         "SetupUpdateEvent_AttachEventSound",
         "PlanNextAiMove",
-        "AI_Monster_CheckReturnToHome",
-        "AITACTICS_SetPathOverrides",
-        "MONSTERAI_CommandWalkToDistance",
-        "MONSTERAI_GetDistanceToCoords",
+        "MonsterCheckReturnToHome",
+        "AiTacticsSetPathOverrides",
+        "CommandWalkToDistance",
+        "GetDistanceToCoords",
         "WalkToCoords"
       ],
       "usedTypes": [
@@ -2797,7 +2797,7 @@
       ]
     },
     {
-      "name": "AI_Monster_ExecuteAiCommands",
+      "name": "MonsterExecuteAiCommands",
       "address": "005e6ae0",
       "lines": [
         {
@@ -2807,16 +2807,16 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AI_Monster_ExecuteAiCommands",
+        "MonsterExecuteAiCommands",
         "FindMonsterAiCmd",
-        "MONSTERAI_GetDistanceToCoords",
-        "AITACTICS_SetPathOverrides",
-        "MONSTERAI_CommandWalkToCoordsImmediate",
+        "GetDistanceToCoords",
+        "AiTacticsSetPathOverrides",
+        "CommandWalkToCoordsImmediate",
         "PlanNextAiMove",
         "WalkRandomOffset",
         "SetNewDirection",
         "UnitGetModuloFromSeed",
-        "AI_ChangeModeAndTargetUnit"
+        "ChangeModeAndTargetUnit"
       ],
       "usedTypes": [
         "D2AiParamStrc",
@@ -2844,7 +2844,7 @@
       ]
     },
     {
-      "name": "AI_Monster_WalkToStoredPosition",
+      "name": "MonsterWalkToStoredPosition",
       "address": "005e6de0",
       "lines": [
         {
@@ -2854,11 +2854,11 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AI_Monster_WalkToStoredPosition",
-        "MONSTERAI_GetDistanceToCoords",
-        "AITACTICS_SetPathOverrides",
-        "MONSTERAI_CommandWalkToCoordsImmediate",
-        "AI_CreateCmdIfNotExists"
+        "MonsterWalkToStoredPosition",
+        "GetDistanceToCoords",
+        "AiTacticsSetPathOverrides",
+        "CommandWalkToCoordsImmediate",
+        "CreateCmdIfNotExists"
       ],
       "usedTypes": [
         "D2MonsterAiCmdStrc",
@@ -2889,7 +2889,7 @@
       ]
     },
     {
-      "name": "AI_Monster_WalkToStoredPositionSlow",
+      "name": "MonsterWalkToStoredPositionSlow",
       "address": "005e6e80",
       "lines": [
         {
@@ -2899,9 +2899,9 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AI_Monster_WalkToStoredPositionSlow",
-        "AI_Monster_WalkToStoredPosition",
-        "AI_CreateCmdIfNotExists"
+        "MonsterWalkToStoredPositionSlow",
+        "MonsterWalkToStoredPosition",
+        "CreateCmdIfNotExists"
       ],
       "usedTypes": [
         "D2MonsterAiCmdStrc",
@@ -2931,7 +2931,7 @@
       ]
     },
     {
-      "name": "AITHINK4_MapAiHandler3_WalkToStoredPosition",
+      "name": "AiThink4MapAiHandler3WalkToStoredPosition",
       "address": "005e6ef0",
       "lines": [
         {
@@ -2941,8 +2941,8 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AITHINK4_MapAiHandler3_WalkToStoredPosition",
-        "AI_Monster_WalkToStoredPosition"
+        "AiThink4MapAiHandler3WalkToStoredPosition",
+        "MonsterWalkToStoredPosition"
       ],
       "usedTypes": [
         "D2PathPosStrc",
@@ -2971,7 +2971,7 @@
       ]
     },
     {
-      "name": "AI_Monster_WalkToPositionAndFace",
+      "name": "MonsterWalkToPositionAndFace",
       "address": "005e6f00",
       "lines": [
         {
@@ -2981,9 +2981,9 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AI_Monster_WalkToPositionAndFace",
-        "AI_Monster_WalkToStoredPosition",
-        "AI_CreateCmdIfNotExists",
+        "MonsterWalkToPositionAndFace",
+        "MonsterWalkToStoredPosition",
+        "CreateCmdIfNotExists",
         "GetSomeMonsterStatFlag"
       ],
       "usedTypes": [
@@ -3014,7 +3014,7 @@
       ]
     },
     {
-      "name": "AITHINK4_WalkToPositionAndFace_MonStatFlag9",
+      "name": "AiThink4WalkToPositionAndFaceMonStatFlag9",
       "address": "005e6fc0",
       "lines": [
         {
@@ -3024,9 +3024,9 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AITHINK4_WalkToPositionAndFace_MonStatFlag9",
-        "AI_Monster_WalkToStoredPosition",
-        "AI_CreateCmdIfNotExists",
+        "AiThink4WalkToPositionAndFaceMonStatFlag9",
+        "MonsterWalkToStoredPosition",
+        "CreateCmdIfNotExists",
         "GetSomeMonsterStatFlag"
       ],
       "usedTypes": [
@@ -3057,7 +3057,7 @@
       ]
     },
     {
-      "name": "AI_Monster_ExecuteMapAiBehavior",
+      "name": "MonsterExecuteMapAiBehavior",
       "address": "005e7080",
       "lines": [
         {
@@ -3067,7 +3067,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AI_Monster_ExecuteMapAiBehavior",
+        "MonsterExecuteMapAiBehavior",
         "RandomRandomNumberSelector"
       ],
       "usedTypes": [
@@ -3095,7 +3095,7 @@
       ]
     },
     {
-      "name": "AI_Fn1_Npc",
+      "name": "ThinkNpc",
       "address": "005e7130",
       "lines": [
         {
@@ -3106,27 +3106,27 @@
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
         "PlanNextAiMove",
-        "AI_Fn1_Npc",
-        "AI_Monster_InitializeHomePosition",
-        "Q04_GetCainPortalCoordinates",
-        "MONSTERAI_GetDistanceToCoords",
+        "ThinkNpc",
+        "MonsterInitHomePosition",
+        "GetCainPortalCoordinates",
+        "GetDistanceToCoords",
         "WalkToCoords",
-        "Q04_SetTristramActiveFlag",
-        "Q34_NpcSpawnPortalInAct5",
-        "Q20_GetSerpentLocation",
-        "MONSTERAI_CommandSkillAtPosition",
-        "Q20_ActivateSerpentObject",
-        "QUEST_ShouldBlockJerhyn",
-        "QUEST_JerhynNpcAILogic",
-        "Q12_CheckJerhynGateOpen",
-        "AI_CreateCmdIfNotExists",
+        "SetTristramActiveFlag",
+        "NpcSpawnPortalInAct5",
+        "GetSerpentLocation",
+        "CommandSkillAtPosition",
+        "ActivateSerpentObject",
+        "ShouldBlockJerhyn",
+        "JerhynNpcAILogic",
+        "CheckJerhynGateOpen",
+        "CreateCmdIfNotExists",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
-        "Q22_IsGoldenBirdQuestActive",
-        "Q21_ClearGoldenBirdQuestFlag",
-        "_PlayerNpcInteraction",
-        "AI_Monster_ExecuteAiCommands",
-        "AI_Monster_ExecuteMapAiBehavior"
+        "IsGoldenBirdQuestActive",
+        "ClearGoldenBirdQuestFlag",
+        "PlayerNpcInteraction",
+        "MonsterExecuteAiCommands",
+        "MonsterExecuteMapAiBehavior"
       ],
       "usedTypes": [
         "D2AiParamStrc",
@@ -3154,7 +3154,7 @@
       ]
     },
     {
-      "name": "AI_Monster_TryDefaultIdleIfNoSub",
+      "name": "MonsterTryDefaultIdleIfNoSub",
       "address": "005e7350",
       "lines": [
         {
@@ -3164,9 +3164,9 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AI_Monster_TryDefaultIdleIfNoSub",
+        "MonsterTryDefaultIdleIfNoSub",
         "HasAiSub",
-        "MONSTERAI_CommandSkillAtPosition"
+        "CommandSkillAtPosition"
       ],
       "usedTypes": [
         "D2MonsterAiStrc",
@@ -3186,7 +3186,7 @@
       ]
     },
     {
-      "name": "AITHINK_Fn1_NpcStationary",
+      "name": "ThinkNpcStationary",
       "address": "005e73a0",
       "lines": [
         {
@@ -3196,14 +3196,14 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AITHINK_Fn1_NpcStationary",
-        "MONSTERAI_FindNearestUnit",
-        "Q14_IsNpcStationary",
-        "AI_Monster_TryDefaultIdleIfNoSub",
-        "MONSTERAI_CommandSkillAtPosition",
-        "Q14_PlayCompletionSoundAll",
-        "Q26_CheckIzualNearPlayer",
-        "Q26_PlayIzualCompleteSoundToAll",
+        "ThinkNpcStationary",
+        "FindNearestUnit",
+        "IsNpcStationary",
+        "MonsterTryDefaultIdleIfNoSub",
+        "CommandSkillAtPosition",
+        "PlayCompletionSoundAll",
+        "CheckIzualNearPlayer",
+        "PlayIzualCompleteSoundToAll",
         "GetDistance",
         "GetPlayerTradeTickOrBusy",
         "HasAiSub",
@@ -3235,7 +3235,7 @@
       ]
     },
     {
-      "name": "AI_Fn1_Towner",
+      "name": "ThinkTowner",
       "address": "005e7540",
       "lines": [
         {
@@ -3245,10 +3245,10 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AI_Fn1_Towner",
-        "AI_Monster_InitializeHomePosition",
-        "AI_Monster_ExecuteAiCommands",
-        "AI_Monster_ExecuteMapAiBehavior",
+        "ThinkTowner",
+        "MonsterInitHomePosition",
+        "MonsterExecuteAiCommands",
+        "MonsterExecuteMapAiBehavior",
         "PlanNextAiMove"
       ],
       "usedTypes": [
@@ -3273,7 +3273,7 @@
       ]
     },
     {
-      "name": "AITHINK_Fn1_JarJar",
+      "name": "ThinkJarJar",
       "address": "005e7590",
       "lines": [
         {
@@ -3283,18 +3283,18 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AITHINK_Fn1_JarJar",
-        "AI_Monster_InitializeHomePosition",
+        "ThinkJarJar",
+        "MonsterInitHomePosition",
         "FindMonsterAiCmd",
-        "Q12_IsSanctuaryComplete",
-        "Q12_GetSummonerCoords",
-        "MONSTERAI_GetDistanceToCoords",
+        "IsSanctuaryComplete",
+        "GetSummonerCoords",
+        "GetDistanceToCoords",
         "WalkToCoords",
         "PlanNextAiMove",
-        "_PlayerNpcInteraction",
-        "MONSTERAI_FindNearestUnit",
+        "PlayerNpcInteraction",
+        "FindNearestUnit",
         "GetDistance",
-        "Q12_CheckJournalState",
+        "CheckJournalState",
         "UnitGetModuloFromSeed",
         "WalkRandomOffsetAroundUnit",
         "WalkRandomOffset"
@@ -3325,7 +3325,7 @@
       ]
     },
     {
-      "name": "AI_QuestNpc_InitializeQuestPhase",
+      "name": "QuestNpcInitQuestPhase",
       "address": "005e77a0",
       "lines": [
         {
@@ -3335,12 +3335,12 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AI_QuestNpc_InitializeQuestPhase",
-        "AI_CreateCmdIfNotExists",
+        "QuestNpcInitQuestPhase",
+        "CreateCmdIfNotExists",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
         "SetUnitStat",
-        "MONSTERAI_CommandSkillAtPosition",
+        "CommandSkillAtPosition",
         "PlanNextAiMove"
       ],
       "usedTypes": [
@@ -3370,7 +3370,7 @@
       ]
     },
     {
-      "name": "AITHINK_Fn1_NpcOutOfTown",
+      "name": "ThinkNpcOutOfTown",
       "address": "005e7880",
       "lines": [
         {
@@ -3380,20 +3380,20 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AITHINK_Fn1_NpcOutOfTown",
-        "AI_QuestNpc_InitializeQuestPhase",
-        "Q33_OnNpcNotifyPlayers",
+        "ThinkNpcOutOfTown",
+        "QuestNpcInitQuestPhase",
+        "OnNpcNotifyPlayers",
         "HasAiSub",
         "PlanNextAiMove",
         "FindMonsterAiCmd",
-        "_PlayerNpcInteraction",
-        "MONSTERAI_GetDistanceToCoords",
-        "Q33_IsFrozenAnyaAlive",
+        "PlayerNpcInteraction",
+        "GetDistanceToCoords",
+        "IsFrozenAnyaAlive",
         "WalkToCoords",
         "SetUnitStat",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
-        "MONSTERAI_CommandSkillAtPosition"
+        "CommandSkillAtPosition"
       ],
       "usedTypes": [
         "D2AiParamStrc",
@@ -3423,7 +3423,7 @@
       ]
     },
     {
-      "name": "AITHINK_Fn1_GoodNpcRanged",
+      "name": "ThinkGoodNpcRanged",
       "address": "005e7ac0",
       "lines": [
         {
@@ -3433,14 +3433,14 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AITHINK_Fn1_GoodNpcRanged",
+        "ThinkGoodNpcRanged",
         "PlanNextAiMove",
         "UnitGetRoom",
         "DrlgRoomIsRoomInTown",
         "FindTargetAndDistance",
         "UnitGetModuloFromSeed",
-        "SERVER_UNIT_CastSkill",
-        "AI_ChangeModeAndTargetUnit",
+        "UnitCastSkill",
+        "ChangeModeAndTargetUnit",
         "SetCombatStateAndApproachTarget",
         "WalkRandomOffset"
       ],
@@ -3471,7 +3471,7 @@
       ]
     },
     {
-      "name": "AITHINK_Fn1_SpecialHireNoOwner",
+      "name": "ThinkSpecialHireNoOwner",
       "address": "005e7c10",
       "lines": [
         {
@@ -3481,14 +3481,14 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AITHINK_Fn1_SpecialHireNoOwner",
+        "ThinkSpecialHireNoOwner",
         "PlanNextAiMove",
         "UnitGetRoom",
         "DrlgRoomIsRoomInTown",
-        "MONSTERAI_FindBestTarget",
+        "FindBestTarget",
         "UnitGetModuloFromSeed",
-        "MONSTERAI_CommandWalkToUnit",
-        "AI_ChangeModeAndTargetUnit",
+        "CommandWalkToUnit",
+        "ChangeModeAndTargetUnit",
         "WalkRandomOffset"
       ],
       "usedTypes": [
@@ -3518,7 +3518,7 @@
       ]
     },
     {
-      "name": "Unreferenced_005e7d30",
+      "name": "IsUnitInTown",
       "address": "005e7d30",
       "lines": [
         {
@@ -3528,7 +3528,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "Unreferenced_005e7d30",
+        "IsUnitInTown",
         "UnitGetRoom",
         "DrlgRoomIsRoomInTown"
       ],
@@ -3544,7 +3544,7 @@
       ]
     },
     {
-      "name": "AITHINK_Fn1_TownRogue",
+      "name": "ThinkTownRogue",
       "address": "005e7d60",
       "lines": [
         {
@@ -3554,9 +3554,9 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AITHINK_Fn1_TownRogue",
+        "ThinkTownRogue",
         "FindTargetAndDistance",
-        "AI_ChangeModeAndTargetUnit",
+        "ChangeModeAndTargetUnit",
         "PlanNextAiMove"
       ],
       "usedTypes": [
@@ -3581,7 +3581,7 @@
       ]
     },
     {
-      "name": "AITHINK_Fn1_SpecialTownRogue",
+      "name": "ThinkSpecialTownRogue",
       "address": "005e7dc0",
       "lines": [
         {
@@ -3591,9 +3591,9 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AITHINK_Fn1_SpecialTownRogue",
+        "ThinkSpecialTownRogue",
         "FindTargetAndDistance",
-        "AI_ChangeModeAndTargetUnit",
+        "ChangeModeAndTargetUnit",
         "PlanNextAiMove"
       ],
       "usedTypes": [
@@ -3618,7 +3618,7 @@
       ]
     },
     {
-      "name": "AITHINK_Fn1_Navi",
+      "name": "ThinkNavi",
       "address": "005e7e20",
       "lines": [
         {
@@ -3629,14 +3629,14 @@
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
         "PlanNextAiMove",
-        "AITHINK_Fn1_Navi",
+        "ThinkNavi",
         "HasAiSub",
-        "MONSTERAI_FindNearestUnit",
+        "FindNearestUnit",
         "GetPlayerTradeTickOrBusy",
         "UnitGetModuloFromSeed",
         "SetupUpdateEvent_AttachEventSound",
         "FindTargetAndDistance",
-        "AI_ChangeModeAndTargetUnit"
+        "ChangeModeAndTargetUnit"
       ],
       "usedTypes": [
         "D2AiGeneralStrc",
@@ -3664,7 +3664,7 @@
       ]
     },
     {
-      "name": "AITHINK_Fn1_Buffy",
+      "name": "ThinkBuffy",
       "address": "005e7f50",
       "lines": [
         {
@@ -3674,7 +3674,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AITHINK_Fn1_Buffy",
+        "ThinkBuffy",
         "UnitGetRoom",
         "PlanNextAiMove"
       ],
@@ -3701,7 +3701,7 @@
       ]
     },
     {
-      "name": "AITHINK_Fn1_MinionReset",
+      "name": "ThinkMinionReset",
       "address": "005e7f80",
       "lines": [
         {
@@ -3711,13 +3711,13 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AITHINK_Fn1_MinionReset",
+        "ThinkMinionReset",
         "GetAiCmd",
         "CallForEachMinion",
-        "MONSTERAI_IsMonsterAttacking",
+        "IsMonsterAttacking",
         "CreateMinion",
         "FreeAiOfMinions",
-        "AttachCorrectAiFunctionToMonster",
+        "AttachCorrectAiFuncToMonster",
         "PlanNextAiMove"
       ],
       "usedTypes": [
@@ -3745,7 +3745,7 @@
       ]
     },
     {
-      "name": "AITHINK_Fn1_SpecialDimVision",
+      "name": "ThinkSpecialDimVision",
       "address": "005e8020",
       "lines": [
         {
@@ -3755,9 +3755,9 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AITHINK_Fn1_SpecialDimVision",
+        "ThinkSpecialDimVision",
         "GetSomeMonsterStatFlag",
-        "AI_ChangeModeAndTargetUnit",
+        "ChangeModeAndTargetUnit",
         "WalkRandomOffset",
         "PlanNextAiMove"
       ],
@@ -3785,7 +3785,7 @@
       ]
     },
     {
-      "name": "AI_Fn0_SpecialTerror",
+      "name": "InitSpecialTerror",
       "address": "005e80e0",
       "lines": [
         {
@@ -3795,9 +3795,9 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AI_Fn0_SpecialTerror",
+        "InitSpecialTerror",
         "GetTargetEx",
-        "AI_SetSwitchAiTargetParams"
+        "AiSetSwitchAiTargetParams"
       ],
       "usedTypes": [
         "D2AiParamStrc",
@@ -3822,7 +3822,7 @@
       ]
     },
     {
-      "name": "AITHINK_Fn1_SpecialTerror",
+      "name": "ThinkSpecialTerror",
       "address": "005e8140",
       "lines": [
         {
@@ -3832,19 +3832,19 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AITHINK_Fn1_SpecialTerror",
+        "ThinkSpecialTerror",
         "StatsGetState",
-        "AttachCorrectAiFunctionToMonster",
+        "AttachCorrectAiFuncToMonster",
         "EVENT_RemoveUnitTimersByType",
         "SetEvent",
         "PlanNextAiMove",
-        "AI_ClearSwitchAiTargetParams",
-        "AITACTICS_SetPathOverrides",
+        "AiClearSwitchAiTargetParams",
+        "AiTacticsSetPathOverrides",
         "GetSomeMonsterStatFlag",
-        "MONSTERAI_CommandRunAwayFromUnit",
+        "CommandRunAwayFromUnit",
         "WalkTowardsUnitOffset",
         "MonStatsGetFlagsByBitOffset",
-        "AI_ChangeModeAndTargetUnit",
+        "ChangeModeAndTargetUnit",
         "WalkRandomOffset"
       ],
       "usedTypes": [
@@ -3872,7 +3872,7 @@
       ]
     },
     {
-      "name": "AITHINK_Fn1_SpecialTaunt",
+      "name": "ThinkSpecialTaunt",
       "address": "005e8340",
       "lines": [
         {
@@ -3882,16 +3882,16 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AITHINK_Fn1_SpecialTaunt",
+        "ThinkSpecialTaunt",
         "GetTargetEx",
         "UnitGetRoom",
         "DrlgRoomIsRoomInTown",
-        "MONSTERAI_CommandWalkToUnitPathType13",
+        "CommandWalkToUnitPathType13",
         "IsInMeleeRange",
-        "AI_ChangeModeAndTargetUnit",
-        "MONSTERAI_GetTarget_WithWander",
+        "ChangeModeAndTargetUnit",
+        "GetTargetWithWander",
         "SetTargetUnitForDynamicUnit",
-        "AttachCorrectAiFunctionToMonster",
+        "AttachCorrectAiFuncToMonster",
         "EVENT_RemoveUnitTimersByType",
         "SetEvent"
       ],
@@ -3920,7 +3920,7 @@
       ]
     },
     {
-      "name": "DiabloAi_ResetInfernoAndReattach",
+      "name": "DiabloAiResetInfernoAndReattach",
       "address": "005e8480",
       "lines": [
         {
@@ -3930,11 +3930,11 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "DiabloAi_ResetInfernoAndReattach",
+        "DiabloAiResetInfernoAndReattach",
         "FindMonsterAiCmd",
         "StatsGetState",
         "SetState",
-        "AttachCorrectAiFunctionToMonster",
+        "AttachCorrectAiFuncToMonster",
         "CreateAiCmdAndFill",
         "PlanNextAiMove"
       ],
@@ -3963,7 +3963,7 @@
       ]
     },
     {
-      "name": "CalculateRiskAncientsAndDiablo",
+      "name": "CalcRiskAncientsAndDiablo",
       "address": "005e8530",
       "lines": [
         {
@@ -3973,9 +3973,9 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "CalculateRiskAncientsAndDiablo",
+        "CalcRiskAncientsAndDiablo",
         "IsInMeleeRange",
-        "AI_GetWeightedDistanceToPoint",
+        "GetWeightedDistanceToPoint",
         "StatsGetCurrentStat",
         "StatsGetState",
         "GetCurrentLifePercentage",
@@ -4017,7 +4017,7 @@
       ]
     },
     {
-      "name": "AI_Diablo_DecideAction",
+      "name": "DiabloDecideAction",
       "address": "005e8810",
       "lines": [
         {
@@ -4027,7 +4027,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AI_Diablo_DecideAction",
+        "DiabloDecideAction",
         "GetYPos",
         "GetXPos",
         "UnitGetRoom",
@@ -4041,15 +4041,15 @@
         "GetSkillId",
         "GetSkillLevel",
         "GetRightSkill",
-        "AI_GetWeightedDistanceToPoint",
+        "GetWeightedDistanceToPoint",
         "IsInMeleeRange",
         "CollisionWithWall",
         "StatsGetCurrentStat",
         "GetCurrentLifePercentage",
         "StatsGetState",
         "GetDistance",
-        "MONSTER_InitLevelDifficultyScaling",
-        "AI_Monster_ValidateSkillAtPosition"
+        "InitLevelDifficultyScaling",
+        "MonsterCheckSkillAtPosition"
       ],
       "usedTypes": [
         "D2AiGeneralStrc",
@@ -4095,7 +4095,7 @@
       ]
     },
     {
-      "name": "AI_IsTargetWithinBossRange",
+      "name": "IsTargetWithinBossRange",
       "address": "005e8eb0",
       "lines": [
         {
@@ -4105,7 +4105,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AI_IsTargetWithinBossRange",
+        "IsTargetWithinBossRange",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
         "GetCollisionDistanceFromXY",
@@ -4141,7 +4141,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "CalculateRiskAncientsAndDiablo",
+        "CalcRiskAncientsAndDiablo",
         "SelectTarget",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -4198,7 +4198,7 @@
       ]
     },
     {
-      "name": "AITHINK_Fn1_Diablo",
+      "name": "ThinkDiablo",
       "address": "005e9170",
       "lines": [
         {
@@ -4208,25 +4208,25 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AITHINK_Fn1_Diablo",
+        "ThinkDiablo",
         "FindMonsterAiCmd",
         "GetXPos",
         "GetYPos",
         "CreateAiCmdAndFill",
         "SelectTarget",
-        "AI_Diablo_DecideAction",
+        "DiabloDecideAction",
         "StatsGetState",
-        "SERVER_UNIT_CastSkill",
-        "AITACTICS_SetPathOverrides",
+        "UnitCastSkill",
+        "AiTacticsSetPathOverrides",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
         "WalkToCoords",
-        "AI_ChangeModeAndTargetUnit",
+        "ChangeModeAndTargetUnit",
         "SetState",
         "SetCombatStateAndApproachTarget",
-        "MONSTERAI_CommandWalkToCoords",
+        "CommandWalkToCoords",
         "EVENT_RemoveUnitTimersByType",
-        "MONSTERAI_GetDistanceToCoords",
+        "GetDistanceToCoords",
         "GetPlayerUniqueId",
         "FindUnitFromTable",
         "WalkRandomOffset",
@@ -4261,7 +4261,7 @@
       ]
     },
     {
-      "name": "AI_BAAL_ChooseCombatAction",
+      "name": "BaalChooseCombatAction",
       "address": "005e9750",
       "lines": [
         {
@@ -4271,7 +4271,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AI_BAAL_ChooseCombatAction",
+        "BaalChooseCombatAction",
         "GetYPos",
         "GetXPos",
         "UnitGetRoom",
@@ -4291,8 +4291,8 @@
         "StatsGetCurrentStat",
         "GetCurrentLifePercentage",
         "StatsGetState",
-        "MONSTER_InitLevelDifficultyScaling",
-        "AI_Monster_ValidateSkillAtPosition"
+        "InitLevelDifficultyScaling",
+        "MonsterCheckSkillAtPosition"
       ],
       "usedTypes": [
         "D2AiGeneralStrc",
@@ -4340,7 +4340,7 @@
       ]
     },
     {
-      "name": "MONSTERAI_SpawnSpecificMinions",
+      "name": "SpawnSpecificMinions",
       "address": "005e9dd0",
       "lines": [
         {
@@ -4350,7 +4350,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "MONSTERAI_SpawnSpecificMinions",
+        "SpawnSpecificMinions",
         "SpawnMonsterAtUnit"
       ],
       "usedTypes": [
@@ -4370,7 +4370,7 @@
       ]
     },
     {
-      "name": "AITHINK_Fn1_UberDiablo",
+      "name": "ThinkUberDiablo",
       "address": "005e9df0",
       "lines": [
         {
@@ -4380,7 +4380,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AITHINK_Fn1_UberDiablo"
+        "ThinkUberDiablo"
       ],
       "usedTypes": [
         "D2AiParamStrc",
@@ -4404,7 +4404,7 @@
       ]
     },
     {
-      "name": "AITHINK_Fn1_Vendor",
+      "name": "ThinkVendor",
       "address": "005e9e00",
       "lines": [
         {
@@ -4414,8 +4414,8 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AITHINK_Fn1_Vendor",
-        "MONSTERAI_CommandSkillAtPosition",
+        "ThinkVendor",
+        "CommandSkillAtPosition",
         "PlanNextAiMove"
       ],
       "usedTypes": [
@@ -4441,7 +4441,7 @@
       ]
     },
     {
-      "name": "AITHINK_Fn1_Hydra",
+      "name": "ThinkHydra",
       "address": "005e9e60",
       "lines": [
         {
@@ -4451,9 +4451,9 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AITHINK_Fn1_Hydra",
-        "MONSTERAI_CommandSkillAtPosition",
-        "SERVER_UNIT_CastSkill",
+        "ThinkHydra",
+        "CommandSkillAtPosition",
+        "UnitCastSkill",
         "PlanNextAiMove"
       ],
       "usedTypes": [
@@ -4479,7 +4479,7 @@
       ]
     },
     {
-      "name": "AITHINK_Fn1_TrappedSoul",
+      "name": "ThinkTrappedSoul",
       "address": "005e9f10",
       "lines": [
         {
@@ -4489,9 +4489,9 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AITHINK_Fn1_TrappedSoul",
+        "ThinkTrappedSoul",
         "GetCoords",
-        "AI_ChangeModeAndTargetUnit",
+        "ChangeModeAndTargetUnit",
         "PlanNextAiMove"
       ],
       "usedTypes": [
@@ -4518,7 +4518,7 @@
       ]
     },
     {
-      "name": "AITHINK_Fn1_7TIllusion",
+      "name": "Think7TIllusion",
       "address": "005ea080",
       "lines": [
         {
@@ -4528,8 +4528,8 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AITHINK_Fn1_7TIllusion",
-        "MONSTERAI_CommandSkillAtPosition",
+        "Think7TIllusion",
+        "CommandSkillAtPosition",
         "GetYPos",
         "GetXPos"
       ],
@@ -4557,7 +4557,7 @@
       ]
     },
     {
-      "name": "AITHINK_Fn1_DarkWanderer",
+      "name": "ThinkDarkWanderer",
       "address": "005ea130",
       "lines": [
         {
@@ -4567,13 +4567,13 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AITHINK_Fn1_DarkWanderer",
-        "Q24_GetDarkWandererSpawnCoords",
+        "ThinkDarkWanderer",
+        "GetDarkWandererSpawnCoords",
         "WalkToCoords",
-        "MONSTERAI_GetDistanceToCoords",
-        "MONSTERAI_CommandSkillAtPosition",
-        "Q24_StartDarkWandererPortalTimer",
-        "AITACTICS_SetPathOverrides",
+        "GetDistanceToCoords",
+        "CommandSkillAtPosition",
+        "StartDarkWandererPortalTimer",
+        "AiTacticsSetPathOverrides",
         "PlanNextAiMove"
       ],
       "usedTypes": [
@@ -4601,7 +4601,7 @@
       ]
     },
     {
-      "name": "AITHINK_Fn0_SentryTimerInit",
+      "name": "InitSentryTimerInit",
       "address": "005ea290",
       "lines": [
         {
@@ -4611,7 +4611,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AITHINK_Fn0_SentryTimerInit"
+        "InitSentryTimerInit"
       ],
       "usedTypes": [
         "D2AiGeneralStrc",
@@ -4636,7 +4636,7 @@
       ]
     },
     {
-      "name": "AI_Summon_CheckSkillCooldownTimer",
+      "name": "SummonCheckSkillCooldownTimer",
       "address": "005ea2b0",
       "lines": [
         {
@@ -4646,11 +4646,11 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AI_Summon_CheckSkillCooldownTimer",
+        "SummonCheckSkillCooldownTimer",
         "GetOwnerUnit",
         "UnitGetRoom",
         "DrlgRoomIsRoomInTown",
-        "MONSTERAI_CommandSkillAtPosition",
+        "CommandSkillAtPosition",
         "GetSkillByEnum",
         "GetSkillLevel",
         "D2GetSkillCalc"
@@ -4687,7 +4687,7 @@
       ]
     },
     {
-      "name": "AITHINK_Fn1_AssassinSentry",
+      "name": "ThinkAssassinSentry",
       "address": "005ea3d0",
       "lines": [
         {
@@ -4697,10 +4697,10 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AI_Summon_CheckSkillCooldownTimer",
-        "AITHINK_Fn1_AssassinSentry",
+        "SummonCheckSkillCooldownTimer",
+        "ThinkAssassinSentry",
         "GetSkillByEnum",
-        "MONSTERAI_CommandSkillAtPosition",
+        "CommandSkillAtPosition",
         "StatsGetState",
         "SetState",
         "FindTargetAndDistance",
@@ -4708,7 +4708,7 @@
         "UnitGetModuloFromSeed",
         "EVENT_RemoveUnitTimersByType",
         "GetMode",
-        "SERVER_UNIT_CastSkill"
+        "UnitCastSkill"
       ],
       "usedTypes": [
         "D2AiParamStrc",
@@ -4737,7 +4737,7 @@
       ]
     },
     {
-      "name": "AITHINK_Fn0_BladeCreeper",
+      "name": "InitBladeCreeper",
       "address": "005ea510",
       "lines": [
         {
@@ -4747,7 +4747,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AITHINK_Fn0_BladeCreeper"
+        "InitBladeCreeper"
       ],
       "usedTypes": [
         "D2AiGeneralStrc",
@@ -4772,7 +4772,7 @@
       ]
     },
     {
-      "name": "AITHINK_Fn1_BladeCreeper",
+      "name": "ThinkBladeCreeper",
       "address": "005ea540",
       "lines": [
         {
@@ -4782,9 +4782,9 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AITHINK_Fn1_BladeCreeper",
+        "ThinkBladeCreeper",
         "GetSkillByEnum",
-        "MONSTERAI_CommandSkillAtPosition",
+        "CommandSkillAtPosition",
         "GetSkillLevel",
         "D2GetSkillCalc",
         "GetOwnerUnit",
@@ -4798,8 +4798,8 @@
         "PLAYER_GetActiveWeaponForSkill",
         "GetItemBonusDamage",
         "GetAiCmd",
-        "AITACTICS_SetPathOverrides",
-        "MONSTERAI_CommandWalkToCoords",
+        "AiTacticsSetPathOverrides",
+        "CommandWalkToCoords",
         "WalkRandomOffsetAroundUnit",
         "PlanNextAiMove"
       ],
@@ -4831,7 +4831,7 @@
       ]
     },
     {
-      "name": "AITHINK_Fn1_InvisoPet",
+      "name": "ThinkInvisoPet",
       "address": "005ea7a0",
       "lines": [
         {
@@ -4841,13 +4841,13 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AITHINK_Fn1_InvisoPet",
+        "ThinkInvisoPet",
         "GetOwnerUnit",
-        "MONSTERAI_IsMonsterAttacking",
+        "IsMonsterAttacking",
         "PlanNextAiMove",
         "GetXPos",
         "GetYPos",
-        "SERVER_UNIT_CastSkill"
+        "UnitCastSkill"
       ],
       "usedTypes": [
         "D2AiGeneralStrc",
@@ -4878,7 +4878,7 @@
       ]
     },
     {
-      "name": "AITHINK_Fn1_DeathSentry",
+      "name": "ThinkDeathSentry",
       "address": "005ea980",
       "lines": [
         {
@@ -4888,8 +4888,8 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AITHINK_Fn1_DeathSentry",
-        "AI_Summon_CheckSkillCooldownTimer",
+        "ThinkDeathSentry",
+        "SummonCheckSkillCooldownTimer",
         "GetSkillByEnum",
         "GetSkillLevel",
         "FindTargetAndDistance",
@@ -4897,7 +4897,7 @@
         "SKILLS_FindNearbyCorpse",
         "MissileGetBoltSpeed",
         "GetCollisionDistance",
-        "SERVER_UNIT_CastSkill",
+        "UnitCastSkill",
         "UnitGetModuloFromSeed"
       ],
       "usedTypes": [
@@ -4927,7 +4927,7 @@
       ]
     },
     {
-      "name": "MONSTERAI_CanSummonPetType",
+      "name": "CanSummonPetType",
       "address": "005eab20",
       "lines": [
         {
@@ -4937,7 +4937,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "MONSTERAI_CanSummonPetType",
+        "CanSummonPetType",
         "GetOwnersPetType"
       ],
       "usedTypes": [
@@ -4968,7 +4968,7 @@
       ]
     },
     {
-      "name": "MONSTERAI_ValidateSkillConditions",
+      "name": "CheckSkillConditions",
       "address": "005eabf0",
       "lines": [
         {
@@ -4978,8 +4978,8 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "MONSTERAI_ValidateSkillConditions",
-        "MONSTERAI_CanSummonPetType",
+        "CheckSkillConditions",
+        "CanSummonPetType",
         "StatsGetState",
         "GetStatsByState",
         "GetBaseStatValue"
@@ -5018,7 +5018,7 @@
       ]
     },
     {
-      "name": "MONSTERAI_ShouldCastSkill",
+      "name": "ShouldCastSkill",
       "address": "005ead50",
       "lines": [
         {
@@ -5028,9 +5028,9 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "MONSTERAI_ShouldCastSkill",
+        "ShouldCastSkill",
         "GetCharClassFromSkillId",
-        "MONSTERAI_ValidateSkillConditions",
+        "CheckSkillConditions",
         "GetSkillLevel",
         "CalcManaCostShifted",
         "UnitGetModuloFromSeed"
@@ -5078,7 +5078,7 @@
       ]
     },
     {
-      "name": "MONSTERAI_CalculateSkillAuraRange",
+      "name": "CalcSkillAuraRange",
       "address": "005eaf00",
       "lines": [
         {
@@ -5088,7 +5088,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "MONSTERAI_CalculateSkillAuraRange",
+        "CalcSkillAuraRange",
         "GetSkillLevel"
       ],
       "usedTypes": [
@@ -5118,7 +5118,7 @@
       ]
     },
     {
-      "name": "AITHINK_Fn0_ShadowWarrior",
+      "name": "InitShadowWarrior",
       "address": "005eaf50",
       "lines": [
         {
@@ -5128,7 +5128,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AITHINK_Fn0_ShadowWarrior",
+        "InitShadowWarrior",
         "GetOwnerUnit",
         "GetSkillByEnum",
         "GetSkillLevel"
@@ -5157,7 +5157,7 @@
       ]
     },
     {
-      "name": "AITHINK_Fn1_ShadowWarrior",
+      "name": "ThinkShadowWarrior",
       "address": "005eafa0",
       "lines": [
         {
@@ -5167,27 +5167,27 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AITHINK_Fn1_ShadowWarrior",
+        "ThinkShadowWarrior",
         "EVENT_RemoveUnitTimersByType",
         "GetOwnerUnit",
         "PlanNextAiMove",
         "GetCollisionDistance",
-        "AI_Pet_EvaluateMovementPriority",
+        "PetEvaluateMovementPriority",
         "GetRightSkill",
         "GetLeftSkill",
         "GetSkillId",
-        "MONSTERAI_CalculateSkillAuraRange",
+        "CalcSkillAuraRange",
         "AddSkill",
         "GetSkillByIdAndOwner",
         "UnitGetModuloFromSeed",
-        "MONSTERAI_ShouldCastSkill",
+        "ShouldCastSkill",
         "GetSkillWeaponClass",
         "GetMode",
-        "SERVER_UNIT_CastSkill",
+        "UnitCastSkill",
         "SkillsGetLine",
         "GetSkillLevel",
         "D2GetSkillCalc",
-        "MONSTERAI_CommandRunToUnitDirect"
+        "CommandRunToUnitDirect"
       ],
       "usedTypes": [
         "D2AiParamStrc",
@@ -5217,7 +5217,7 @@
       ]
     },
     {
-      "name": "MONSTERAI_CalcEffectiveSkillLevel",
+      "name": "CalcEffectiveSkillLevel",
       "address": "005eb420",
       "lines": [
         {
@@ -5227,7 +5227,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "MONSTERAI_CalcEffectiveSkillLevel",
+        "CalcEffectiveSkillLevel",
         "GetSkillByIdAndOwner",
         "GetSkillLevel"
       ],
@@ -5263,7 +5263,7 @@
       ]
     },
     {
-      "name": "AITHINK_Fn0_ShadowMaster",
+      "name": "InitShadowMaster",
       "address": "005eb490",
       "lines": [
         {
@@ -5273,7 +5273,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AITHINK_Fn0_ShadowMaster",
+        "InitShadowMaster",
         "GetOwnerUnit",
         "GetSkillByEnum",
         "GetSkillLevel",
@@ -5284,8 +5284,8 @@
         "GetClassId",
         "AmountOfSkillsByClassId",
         "GetClassSkillByIndex",
-        "MONSTERAI_CanSummonPetType",
-        "MONSTERAI_CalcEffectiveSkillLevel"
+        "CanSummonPetType",
+        "CalcEffectiveSkillLevel"
       ],
       "usedTypes": [
         "D2AiGeneralStrc",
@@ -5314,7 +5314,7 @@
       ]
     },
     {
-      "name": "AITHINK_Fn0_ShadowMasterNoInit",
+      "name": "InitShadowMasterNoInit",
       "address": "005eb5c0",
       "lines": [
         {
@@ -5324,7 +5324,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AITHINK_Fn0_ShadowMasterNoInit",
+        "InitShadowMasterNoInit",
         "GetOwnerUnit",
         "GetSkillByEnum",
         "GetSkillLevel",
@@ -5357,7 +5357,7 @@
       ]
     },
     {
-      "name": "MONSTERAI_IsValidResurrectionTarget",
+      "name": "IsValidResurrectionTarget",
       "address": "005eb650",
       "lines": [
         {
@@ -5367,7 +5367,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "MONSTERAI_IsValidResurrectionTarget",
+        "IsValidResurrectionTarget",
         "CheckForModeZeroDeath",
         "MonStatsGetLine",
         "UnitIsMarkedBoss",
@@ -5392,7 +5392,7 @@
       ]
     },
     {
-      "name": "AI_ShadowMaster_ScanCallback",
+      "name": "ShadowMasterScanCallback",
       "address": "005eb6d0",
       "lines": [
         {
@@ -5402,13 +5402,13 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AI_ShadowMaster_ScanCallback",
+        "ShadowMasterScanCallback",
         "CheckForModeZeroDeath",
         "IsAllyOf",
         "MonStatsGetBaseId",
         "UNITS_CheckIfCanAttackTarget",
         "GetDistanceBetween",
-        "MONSTERAI_IsValidResurrectionTarget"
+        "IsValidResurrectionTarget"
       ],
       "usedTypes": [
         "D2AiShadowMasterScanStrc",
@@ -5439,7 +5439,7 @@
       ]
     },
     {
-      "name": "MONSTERAI_HasConflictingStateInGroup",
+      "name": "HasConflictingStateInGroup",
       "address": "005eb7f0",
       "lines": [
         {
@@ -5449,7 +5449,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "MONSTERAI_HasConflictingStateInGroup",
+        "HasConflictingStateInGroup",
         "StatsGetState"
       ],
       "usedTypes": [
@@ -5471,7 +5471,7 @@
       ]
     },
     {
-      "name": "AI_Monster_CastSkillOnTarget",
+      "name": "MonsterCastSkillOnTarget",
       "address": "005eb8b0",
       "lines": [
         {
@@ -5481,12 +5481,12 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AI_Monster_CastSkillOnTarget",
+        "MonsterCastSkillOnTarget",
         "GetSkillByIdAndOwner",
         "GetSkillWeaponClass",
-        "MONSTERAI_CommandRunToUnit",
+        "CommandRunToUnit",
         "GetMode",
-        "SERVER_UNIT_CastSkill",
+        "UnitCastSkill",
         "UnitGetRoom",
         "DrlgRoomIsRoomInTown"
       ],
@@ -5540,7 +5540,7 @@
       ]
     },
     {
-      "name": "AITHINK_Fn1_ShadowMaster",
+      "name": "ThinkShadowMaster",
       "address": "005eb970",
       "lines": [
         {
@@ -5550,36 +5550,36 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AITHINK_Fn1_ShadowMaster",
+        "ThinkShadowMaster",
         "PlanNextAiMove",
         "GetOwnerUnit",
         "EVENT_RemoveUnitTimersByType",
         "GetDistanceBetween",
-        "AI_Pet_EvaluateMovementPriority",
+        "PetEvaluateMovementPriority",
         "GetTargetEx",
-        "AI_Monster_CastSkillOnTarget",
+        "MonsterCastSkillOnTarget",
         "GetFirstSkill",
         "GetNext",
         "GetSkillId",
         "StatsGetState",
-        "MONSTERAI_HasConflictingStateInGroup",
+        "HasConflictingStateInGroup",
         "UnitGetModuloFromSeed",
         "GetSkillByIdAndOwner",
         "GetSkillWeaponClass",
-        "MONSTERAI_CommandRunToUnit",
+        "CommandRunToUnit",
         "GetMode",
-        "SERVER_UNIT_CastSkill",
+        "UnitCastSkill",
         "GetLeftSkill",
         "SelectSkillLeft",
         "CheckForModeZeroDeath",
         "UNITS_CheckIfCanAttackTarget",
         "ForEach",
-        "MONSTERAI_IsValidResurrectionTarget",
+        "IsValidResurrectionTarget",
         "GetCurrentLifePercentage",
         "StatesHasPgsvFlagState",
         "TestCollisionWithUnit",
-        "MONSTERAI_CommandRunToUnitDirect",
-        "MONSTERAI_CommandRunAwayFromUnit",
+        "CommandRunToUnitDirect",
+        "CommandRunAwayFromUnit",
         "GetSkillLevel",
         "StatsGetCurrentStat",
         "GetStatsByState",
@@ -5627,7 +5627,7 @@
       ]
     },
     {
-      "name": "AITHINK_Fn0_VineInit",
+      "name": "InitVineInit",
       "address": "005ec6a0",
       "lines": [
         {
@@ -5637,7 +5637,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AITHINK_Fn0_VineInit"
+        "InitVineInit"
       ],
       "usedTypes": [
         "D2AiParamStrc",
@@ -5661,7 +5661,7 @@
       ]
     },
     {
-      "name": "AITHINK_Fn1_Vines",
+      "name": "ThinkVines",
       "address": "005ec6c0",
       "lines": [
         {
@@ -5671,20 +5671,20 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AITHINK_Fn1_Vines",
+        "ThinkVines",
         "GetOwnerUnit",
         "PlanNextAiMove",
         "GetCollisionDistance",
-        "AI_Pet_ExecuteMovementBehavior",
+        "PetExecuteMovementBehavior",
         "UnitGetRoom",
         "DrlgRoomIsRoomInTown",
         "FindTargetAndDistance",
-        "AI_Pet_EvaluateMovementPriority",
+        "PetEvaluateMovementPriority",
         "StatsGetState",
         "StatsGetCurrentStat",
         "WalkTowardsUnitOffset",
-        "MONSTERAI_CommandWalkToUnit",
-        "SERVER_UNIT_CastSkill"
+        "CommandWalkToUnit",
+        "UnitCastSkill"
       ],
       "usedTypes": [
         "D2AiGeneralStrc",
@@ -5713,7 +5713,7 @@
       ]
     },
     {
-      "name": "AITHINK_Fn1_CycleOfLife",
+      "name": "ThinkCycleOfLife",
       "address": "005ec8c0",
       "lines": [
         {
@@ -5723,25 +5723,25 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AITHINK_Fn1_CycleOfLife",
+        "ThinkCycleOfLife",
         "GetOwnerUnit",
         "GetCollisionDistance",
-        "AI_Pet_ExecuteMovementBehavior",
+        "PetExecuteMovementBehavior",
         "CheckForModeZeroDeath",
         "GetSkillByEnum",
         "GetSkillLevel",
         "D2GetSkillCalc",
         "SKILLEMONST_FindNearbyCorpse",
         "IsInMeleeRange",
-        "AI_Pet_EvaluateMovementPriority",
+        "PetEvaluateMovementPriority",
         "StatsGetCurrentStat",
         "GetMaxLifeFromUnit",
         "GetMaxManaFromUnit",
-        "SERVER_UNIT_CastSkill",
+        "UnitCastSkill",
         "UnitGetModuloFromSeed",
         "WalkTowardsUnitOffset",
         "PlanNextAiMove",
-        "MONSTERAI_CommandWalkToUnit"
+        "CommandWalkToUnit"
       ],
       "usedTypes": [
         "D2AiGeneralStrc",
@@ -5772,7 +5772,7 @@
       ]
     },
     {
-      "name": "AITHINK_Fn0_Raven",
+      "name": "InitRaven",
       "address": "005ecb70",
       "lines": [
         {
@@ -5782,7 +5782,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AITHINK_Fn0_Raven"
+        "InitRaven"
       ],
       "usedTypes": [
         "D2AiGeneralStrc",
@@ -5809,7 +5809,7 @@
       ]
     },
     {
-      "name": "MONSTERAI_CommandWalkToUnitWithCombat",
+      "name": "CommandWalkToUnitWithCombat",
       "address": "005ecbc0",
       "lines": [
         {
@@ -5819,10 +5819,10 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "MONSTERAI_ExecuteLifecycleTransition",
-        "MONSTERAI_CommandWalkToUnitWithCombat",
-        "AITACTICS_SetPathOverrides",
-        "MONMODE_InitModeChange",
+        "ExecuteLifecycleTransition",
+        "CommandWalkToUnitWithCombat",
+        "AiTacticsSetPathOverrides",
+        "MonmodeInitModeChange",
         "SetStepNum"
       ],
       "usedTypes": [
@@ -5857,7 +5857,7 @@
       ]
     },
     {
-      "name": "AITHINK_Fn1_Raven",
+      "name": "ThinkRaven",
       "address": "005ecc10",
       "lines": [
         {
@@ -5867,7 +5867,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AITHINK_Fn1_Raven",
+        "ThinkRaven",
         "GetOwnerUnit",
         "PlanNextAiMove",
         "GetSkillByEnum",
@@ -5875,14 +5875,14 @@
         "GetSkillParam4",
         "SERVER_KillMonster",
         "GetDistance",
-        "AI_Pet_ExecuteMovementBehavior",
-        "MONSTERAI_FindBestTarget",
+        "PetExecuteMovementBehavior",
+        "FindBestTarget",
         "GetCollisionDistance",
         "UnitGetModuloFromSeed",
-        "AI_ChangeModeAndTargetUnit",
-        "MONSTERAI_CommandWalkToUnit",
-        "MONSTERAI_CommandWalkToUnitWithCombat",
-        "MONSTERAI_WalkPartialTowardTarget"
+        "ChangeModeAndTargetUnit",
+        "CommandWalkToUnit",
+        "CommandWalkToUnitWithCombat",
+        "WalkPartialTowardTarget"
       ],
       "usedTypes": [
         "D2AiGeneralStrc",
@@ -5911,7 +5911,7 @@
       ]
     },
     {
-      "name": "AITHINK_Fn1_DruidWolf_SpiritWolf",
+      "name": "ThinkDruidWolfSpiritWolf",
       "address": "005ecee0",
       "lines": [
         {
@@ -5921,28 +5921,28 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AITHINK_Fn1_DruidWolf_SpiritWolf",
+        "ThinkDruidWolfSpiritWolf",
         "GetOwnerUnit",
         "FindUnitFromTable",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
-        "SERVER_UNIT_CastSkill",
+        "UnitCastSkill",
         "SetEvent",
         "RestartAiThink",
         "PlanNextAiMove",
         "UnitGetRoom",
         "DrlgRoomIsRoomInTown",
-        "AI_Pet_EvaluateMovementPriority",
-        "MONSTERAI_FindTargetInRange",
-        "MONSTERAI_FindBestTarget",
+        "PetEvaluateMovementPriority",
+        "FindTargetInRange",
+        "FindBestTarget",
         "TestIfMonsterCanHitTarget",
         "GetDistance",
         "GetCollisionDistance",
-        "AI_Pet_ExecuteMovementBehavior",
-        "AI_ChangeModeAndTargetUnit",
-        "AITACTICS_SetPathOverrides",
-        "MONSTERAI_CommandRunToUnitDirect",
-        "MONSTERAI_CommandWalkToDistance",
+        "PetExecuteMovementBehavior",
+        "ChangeModeAndTargetUnit",
+        "AiTacticsSetPathOverrides",
+        "CommandRunToUnitDirect",
+        "CommandWalkToDistance",
         "UnitGetModuloFromSeed",
         "WalkRandomOffset"
       ],
@@ -5973,7 +5973,7 @@
       ]
     },
     {
-      "name": "AITHINK_Fn1_DruidWolf_Fenris",
+      "name": "ThinkDruidWolfFenris",
       "address": "005ed2a0",
       "lines": [
         {
@@ -5984,30 +5984,30 @@
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
         "PlanNextAiMove",
-        "AITHINK_Fn1_DruidWolf_Fenris",
+        "ThinkDruidWolfFenris",
         "GetOwnerUnit",
         "FindUnitFromTable",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
-        "SERVER_UNIT_CastSkill",
+        "UnitCastSkill",
         "SetEvent",
         "RestartAiThink",
         "UnitGetRoom",
         "DrlgRoomIsRoomInTown",
-        "AI_Pet_EvaluateMovementPriority",
-        "MONSTERAI_FindTargetInRange",
-        "MONSTERAI_FindBestTarget",
+        "PetEvaluateMovementPriority",
+        "FindTargetInRange",
+        "FindBestTarget",
         "TestIfMonsterCanHitTarget",
         "GetCollisionDistance",
-        "AI_Pet_ExecuteMovementBehavior",
+        "PetExecuteMovementBehavior",
         "StatsGetState",
         "UnitGetModuloFromSeed",
         "SKILLEMONST_FindNearbyCorpse",
         "IsInMeleeRange",
-        "MONSTERAI_CommandRunToUnitDirect",
-        "AITACTICS_SetPathOverrides",
+        "CommandRunToUnitDirect",
+        "AiTacticsSetPathOverrides",
         "WalkRandomOffset",
-        "AI_ChangeModeAndTargetUnit"
+        "ChangeModeAndTargetUnit"
       ],
       "usedTypes": [
         "AI_Hireling_ThinkMeleeCombat_Slotm",
@@ -6037,7 +6037,7 @@
       ]
     },
     {
-      "name": "AITHINK_Fn1_DruidWolf",
+      "name": "ThinkDruidWolf",
       "address": "005ed710",
       "lines": [
         {
@@ -6047,9 +6047,9 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AITHINK_Fn1_DruidWolf",
-        "AITHINK_Fn1_DruidWolf_SpiritWolf",
-        "AITHINK_Fn1_DruidWolf_Fenris"
+        "ThinkDruidWolf",
+        "ThinkDruidWolfSpiritWolf",
+        "ThinkDruidWolfFenris"
       ],
       "usedTypes": [
         "D2AiParamStrc",
@@ -6073,7 +6073,7 @@
       ]
     },
     {
-      "name": "AITHINK_Fn1_DruidBear",
+      "name": "ThinkDruidBear",
       "address": "005ed730",
       "lines": [
         {
@@ -6084,19 +6084,19 @@
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
         "GetOwnerUnit",
-        "AITHINK_Fn1_DruidBear",
+        "ThinkDruidBear",
         "FindUnitFromTable",
-        "AI_Pet_ExecuteMovementBehavior",
+        "PetExecuteMovementBehavior",
         "PlanNextAiMove",
         "GetDistance",
-        "MONSTERAI_FindBestTarget",
-        "MONSTERAI_FindTargetInRange",
+        "FindBestTarget",
+        "FindTargetInRange",
         "TestIfMonsterCanHitTarget",
         "UnitGetModuloFromSeed",
-        "AITACTICS_SetPathOverrides",
-        "MONSTERAI_WalkToUnit",
-        "MONSTERAI_CommandSkillSequence",
-        "AI_ChangeModeAndTargetUnit",
+        "AiTacticsSetPathOverrides",
+        "WalkToUnit",
+        "CommandSkillSequence",
+        "ChangeModeAndTargetUnit",
         "RestartAiThink"
       ],
       "usedTypes": [
@@ -6126,7 +6126,7 @@
       ]
     },
     {
-      "name": "AITHINK_Fn1_Totem",
+      "name": "ThinkTotem",
       "address": "005ed9e0",
       "lines": [
         {
@@ -6136,18 +6136,18 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AITHINK_Fn1_Totem",
+        "ThinkTotem",
         "GetOwnerUnit",
         "PlanNextAiMove",
-        "MONSTERAI_FindTargetInRange",
+        "FindTargetInRange",
         "WalkTowardsUnitOffset",
         "GetCollisionDistance",
         "GetYPos",
         "GetXPos",
         "UnitGetRoom",
         "SUNIT_RelocateUnit",
-        "AI_Pet_ExecuteMovementBehavior",
-        "AI_Pet_EvaluateMovementPriority"
+        "PetExecuteMovementBehavior",
+        "PetEvaluateMovementPriority"
       ],
       "usedTypes": [
         "D2AiParamStrc",
@@ -6178,7 +6178,7 @@
       ]
     },
     {
-      "name": "AI_SetStoredPosition",
+      "name": "SetStoredPosition",
       "address": "005edc00",
       "lines": [
         {
@@ -6188,7 +6188,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AI_SetStoredPosition",
+        "SetStoredPosition",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -6218,7 +6218,7 @@
       ]
     },
     {
-      "name": "AITHINK_Fn0_NpcBarb",
+      "name": "InitNpcBarb",
       "address": "005edc40",
       "lines": [
         {
@@ -6228,7 +6228,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AITHINK_Fn0_NpcBarb"
+        "InitNpcBarb"
       ],
       "usedTypes": [
         "D2AiParamStrc",
@@ -6252,7 +6252,7 @@
       ]
     },
     {
-      "name": "AITHINK_Fn1_NpcBarb",
+      "name": "ThinkNpcBarb",
       "address": "005edc50",
       "lines": [
         {
@@ -6262,15 +6262,15 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AITHINK_Fn1_NpcBarb",
+        "ThinkNpcBarb",
         "AddNodeToTable",
-        "AI_ChangeModeAndTargetUnit",
+        "ChangeModeAndTargetUnit",
         "RestartAiThink",
-        "AITACTICS_SetPathOverrides",
-        "MONSTERAI_CommandRunToUnitDirect",
+        "AiTacticsSetPathOverrides",
+        "CommandRunToUnitDirect",
         "GetXPos",
         "GetYPos",
-        "MONSTERAI_CommandWalkToCoords",
+        "CommandWalkToCoords",
         "PlanNextAiMove"
       ],
       "usedTypes": [
@@ -6301,7 +6301,7 @@
       ]
     },
     {
-      "name": "AI_Monster_FindDeadMonsterNearby",
+      "name": "MonsterFindDeadMonsterNearby",
       "address": "005edf70",
       "lines": [
         {
@@ -6311,7 +6311,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AI_Monster_FindDeadMonsterNearby",
+        "MonsterFindDeadMonsterNearby",
         "UnitGetRoom",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -6341,7 +6341,7 @@
       ]
     },
     {
-      "name": "AITHINK_Fn1_CatapultSpotter",
+      "name": "ThinkCatapultSpotter",
       "address": "005ee040",
       "lines": [
         {
@@ -6352,15 +6352,15 @@
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
         "GetFreeCoordinatesWithIncrementValue",
-        "AITHINK_Fn1_CatapultSpotter",
-        "AI_Monster_FindDeadMonsterNearby",
-        "AI_ChangeModeAndTargetUnit",
+        "ThinkCatapultSpotter",
+        "MonsterFindDeadMonsterNearby",
+        "ChangeModeAndTargetUnit",
         "UnitGetModuloFromSeed",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
         "UnitGetRoom",
         "PlanNextAiMove",
-        "SERVER_UNIT_CastSkill"
+        "UnitCastSkill"
       ],
       "usedTypes": [
         "D2AiGeneralStrc",
@@ -6392,7 +6392,7 @@
       ]
     },
     {
-      "name": "AITHINK_Fn1_DeathMauler",
+      "name": "ThinkDeathMauler",
       "address": "005ee260",
       "lines": [
         {
@@ -6402,10 +6402,10 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AITHINK_Fn1_DeathMauler",
-        "SERVER_UNIT_CastSkill",
-        "MONSTERAI_CommandWalkToUnit",
-        "AI_ChangeModeAndTargetUnit",
+        "ThinkDeathMauler",
+        "UnitCastSkill",
+        "CommandWalkToUnit",
+        "ChangeModeAndTargetUnit",
         "PlanNextAiMove"
       ],
       "usedTypes": [
@@ -6432,7 +6432,7 @@
       ]
     },
     {
-      "name": "AITHINK_Fn1_Wussie",
+      "name": "ThinkWussie",
       "address": "005ee3c0",
       "lines": [
         {
@@ -6443,23 +6443,23 @@
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
         "PlanNextAiMove",
-        "AITHINK_Fn1_Wussie",
-        "Q32_FindBarricadePortal",
-        "MONSTERAI_FindNearestUnit",
-        "Q32_CheckNearbyPrisoners",
-        "Q32_OnWussieAllPrisonersFreed",
+        "ThinkWussie",
+        "FindBarricadePortal",
+        "FindNearestUnit",
+        "CheckNearbyPrisoners",
+        "OnWussieAllPrisonersFreed",
         "UnitGetModuloFromSeed",
         "SUNIT_GetClient",
         "NET_D2GS_SERVER_Send_0x8A_NpcWantsInteract",
-        "Q32_OnBarricadeDestroyed",
+        "OnBarricadeDestroyed",
         "AddNodeToTable",
-        "Q32_CheckWussieBarricade",
+        "CheckWussieBarricade",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
-        "MONSTERAI_GetDistanceToCoords",
-        "MONSTERAI_CommandWalkToUnit",
+        "GetDistanceToCoords",
+        "CommandWalkToUnit",
         "WalkRandomOffset",
-        "Q32_IncrementWussieKillCount",
+        "IncrementWussieKillCount",
         "ZeroPathPointsSize",
         "EVENT_RemoveUnitTimersByType",
         "UnitGetRoom",
@@ -6499,7 +6499,7 @@
       ]
     },
     {
-      "name": "AITHINK_Fn0_Nihlathak",
+      "name": "InitNihlathak",
       "address": "005ee5c0",
       "lines": [
         {
@@ -6509,7 +6509,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AITHINK_Fn0_Nihlathak"
+        "InitNihlathak"
       ],
       "usedTypes": [
         "D2AiParamStrc",
@@ -6533,7 +6533,7 @@
       ]
     },
     {
-      "name": "AITHINK_Fn1_Nihlathak",
+      "name": "ThinkNihlathak",
       "address": "005ee5d0",
       "lines": [
         {
@@ -6543,29 +6543,29 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AITHINK_Fn1_Nihlathak",
-        "Q34_OnNihlathakAI",
+        "ThinkNihlathak",
+        "OnNihlathakAI",
         "StatsGetState",
         "SetState",
         "GetSkillByEnum",
-        "MONSTERAI_IsMonsterAttacking",
+        "IsMonsterAttacking",
         "GetMode",
         "GetSkillId",
-        "MONSTERAI_CastSkillAtRandomOffset",
+        "CastSkillAtRandomOffset",
         "PlanNextAiMove",
         "WalkTowardsUnitOffset",
         "GetSkillLevel",
         "SKILLS_FindNearbyCorpse",
-        "SERVER_UNIT_CastSkill",
-        "MONSTERAI_HasSkillInSlots",
+        "UnitCastSkill",
+        "HasSkillInSlots",
         "ForEach",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
         "UnitGetRoom",
-        "MONSTERAI_CanSpawnMonsterAt",
+        "CanSpawnMonsterAt",
         "GetMonsterBaseId",
         "WalkRandomOffset",
-        "MONSTERAI_WalkToUnit"
+        "WalkToUnit"
       ],
       "usedTypes": [
         "D2AiMinionHealScanStrc",
@@ -6596,7 +6596,7 @@
       ]
     },
     {
-      "name": "AITHINK_Fn1_AncientStatue",
+      "name": "ThinkAncientStatue",
       "address": "005eeaa0",
       "lines": [
         {
@@ -6606,15 +6606,15 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AITHINK_Fn1_AncientStatue",
-        "Q35_IsAncientsActive",
-        "Q35_GetAncientsState",
+        "ThinkAncientStatue",
+        "IsAncientsActive",
+        "GetAncientsState",
         "StatsGetState",
         "UnitGetRoom",
         "ToggleHasPortalFlagRoom",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
-        "SERVER_UNIT_CastSkill",
+        "UnitCastSkill",
         "PlanNextAiMove"
       ],
       "usedTypes": [
@@ -6641,7 +6641,7 @@
       ]
     },
     {
-      "name": "AI_SelectTarget_SameLevelFilter",
+      "name": "SelectTargetSameLevelFilter",
       "address": "005eeb10",
       "lines": [
         {
@@ -6651,7 +6651,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AI_SelectTarget_SameLevelFilter",
+        "SelectTargetSameLevelFilter",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
         "GetInstructionPointer",
@@ -6676,7 +6676,7 @@
       ]
     },
     {
-      "name": "AITHINK_AncientKoric",
+      "name": "AiThinkAncientKoric",
       "address": "005eeb70",
       "lines": [
         {
@@ -6686,25 +6686,25 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AITHINK_AncientKoric",
+        "AiThinkAncientKoric",
         "GetQuestDataAncients",
         "StatsGetState",
         "SelectTarget",
         "IsInMeleeRange",
         "GetCollisionDistance",
-        "MONSTERAI_HasSkillInSlots",
+        "HasSkillInSlots",
         "UnitGetModuloFromSeed",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
         "GetDistanceToXY",
-        "MONMODE_InitModeChange",
+        "MonmodeInitModeChange",
         "GetSkillByEnum",
         "SetCurrentSkill",
         "SetStepNum",
-        "MONSTERAI_ExecuteLifecycleTransition",
-        "MONSTERAI_WalkToUnit",
+        "ExecuteLifecycleTransition",
+        "WalkToUnit",
         "RestartAiThink",
-        "AI_ChangeModeAndTargetUnit",
+        "ChangeModeAndTargetUnit",
         "PlanNextAiMove"
       ],
       "usedTypes": [
@@ -6734,7 +6734,7 @@
       ]
     },
     {
-      "name": "AITHINK_AncientTalic",
+      "name": "AiThinkAncientTalic",
       "address": "005eeda0",
       "lines": [
         {
@@ -6745,7 +6745,7 @@
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
         "PlanNextAiMove",
-        "AITHINK_AncientTalic",
+        "AiThinkAncientTalic",
         "GetQuestDataAncients",
         "SelectTarget",
         "IsInMeleeRange",
@@ -6753,9 +6753,9 @@
         "WalkTowardsUnitOffset",
         "RestartAiThink",
         "StatsGetState",
-        "SERVER_UNIT_CastSkill",
-        "AI_ChangeModeAndTargetUnit",
-        "MONSTERAI_CommandWalkToUnitMinStep"
+        "UnitCastSkill",
+        "ChangeModeAndTargetUnit",
+        "CommandWalkToUnitMinStep"
       ],
       "usedTypes": [
         "D2AiParamStrc",
@@ -6784,7 +6784,7 @@
       ]
     },
     {
-      "name": "AITHINK_AncientMadawc",
+      "name": "AiThinkAncientMadawc",
       "address": "005ef010",
       "lines": [
         {
@@ -6794,18 +6794,18 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AITHINK_AncientMadawc",
+        "AiThinkAncientMadawc",
         "GetQuestDataAncients",
         "PlanNextAiMove",
         "SelectTarget",
         "IsInMeleeRange",
         "GetCollisionDistance",
         "UnitGetModuloFromSeed",
-        "MONSTERAI_HasSkillInSlots",
-        "MONSTERAI_CommandSkillSequence",
-        "MONSTERAI_WalkToUnit",
+        "HasSkillInSlots",
+        "CommandSkillSequence",
+        "WalkToUnit",
         "RestartAiThink",
-        "AI_ChangeModeAndTargetUnit"
+        "ChangeModeAndTargetUnit"
       ],
       "usedTypes": [
         "D2AiParamStrc",
@@ -6834,7 +6834,7 @@
       ]
     },
     {
-      "name": "AITHINK_Fn1_Ancient",
+      "name": "ThinkAncient",
       "address": "005ef1a0",
       "lines": [
         {
@@ -6844,10 +6844,10 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AITHINK_Fn1_Ancient",
-        "AITHINK_AncientKoric",
-        "AITHINK_AncientTalic",
-        "AITHINK_AncientMadawc"
+        "ThinkAncient",
+        "AiThinkAncientKoric",
+        "AiThinkAncientTalic",
+        "AiThinkAncientMadawc"
       ],
       "usedTypes": [
         "D2AiParamStrc",
@@ -6871,7 +6871,7 @@
       ]
     },
     {
-      "name": "Unreferenced_005ef1e0",
+      "name": "TestFlags",
       "address": "005ef1e0",
       "lines": [
         {
@@ -6881,7 +6881,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "Unreferenced_005ef1e0"
+        "TestFlags"
       ],
       "usedTypes": [
         "uint8_t *"
@@ -6899,7 +6899,7 @@
       ]
     },
     {
-      "name": "AI_SetClearFlags",
+      "name": "SetClearFlags",
       "address": "005ef1f0",
       "lines": [
         {
@@ -6909,7 +6909,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AI_SetClearFlags"
+        "SetClearFlags"
       ],
       "usedTypes": [
         "D2AiParamStrc",
@@ -6953,7 +6953,7 @@
         "GetGamePointer",
         "GetYPos",
         "GetXPos",
-        "SERVER_UNIT_CastSkill"
+        "UnitCastSkill"
       ],
       "usedTypes": [
         "D2AiParamStrc",
@@ -6980,7 +6980,7 @@
       ]
     },
     {
-      "name": "AITHINK_Fn0_BaalThrone",
+      "name": "InitBaalThrone",
       "address": "005ef310",
       "lines": [
         {
@@ -6990,7 +6990,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AITHINK_Fn0_BaalThrone"
+        "InitBaalThrone"
       ],
       "usedTypes": [
         "D2AiParamStrc",
@@ -7014,7 +7014,7 @@
       ]
     },
     {
-      "name": "AI_Fn1_BaalThrone",
+      "name": "ThinkBaalThrone",
       "address": "005ef320",
       "lines": [
         {
@@ -7025,21 +7025,21 @@
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
         "ForEach",
-        "AI_Fn1_BaalThrone",
+        "ThinkBaalThrone",
         "PlanNextAiMove",
-        "MONSTER_TransformMonsterClass",
+        "TransformMonsterClass",
         "GetAiGeneral",
-        "AttachCorrectAiFunctionToMonster",
+        "AttachCorrectAiFuncToMonster",
         "SetState",
         "AllocStatList",
         "AttachStatListToUnit",
         "D2AddStatToStatsListEx",
-        "TXT_SuperUniquesHardcoded_GetSuperUniqueIndex",
+        "SuperUniquesHardcodedGetSuperUniqueIndex",
         "MapSuperUniqueId",
         "BaalThroneClearFunc",
         "SuperUniquesGetLine",
         "SERVER_UnitQueuePacket0xA4",
-        "SERVER_UNIT_CastSkill",
+        "UnitCastSkill",
         "SetupUpdateEvent_AttachEventSound",
         "SkillsGetLine",
         "StatsGetState",
@@ -7077,7 +7077,7 @@
       ]
     },
     {
-      "name": "AI_Baal_IsPortalInRange",
+      "name": "BaalIsPortalInRange",
       "address": "005ef5e0",
       "lines": [
         {
@@ -7087,7 +7087,7 @@
       ],
       "namespace": "D2Game::Monster::AI::Baal",
       "calledFunctions": [
-        "AI_Baal_IsPortalInRange",
+        "BaalIsPortalInRange",
         "GetCollisionDistance"
       ],
       "usedTypes": [
@@ -7118,7 +7118,7 @@
       ]
     },
     {
-      "name": "AITHINK_Fn1_BaalToStairs",
+      "name": "ThinkBaalToStairs",
       "address": "005ef620",
       "lines": [
         {
@@ -7128,7 +7128,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AITHINK_Fn1_BaalToStairs",
+        "ThinkBaalToStairs",
         "ForEach",
         "PlanNextAiMove",
         "GetCollisionDistance",
@@ -7141,8 +7141,8 @@
         "RemoveCollisionVector",
         "RemoveUnitFromRoom",
         "FreeServerUnit",
-        "AITACTICS_SetPathOverrides",
-        "MONSTERAI_WalkToUnit"
+        "AiTacticsSetPathOverrides",
+        "WalkToUnit"
       ],
       "usedTypes": [
         "D2AiParamStrc",
@@ -7171,7 +7171,7 @@
       ]
     },
     {
-      "name": "AITHINK_Fn1_BaalTaunt",
+      "name": "ThinkBaalTaunt",
       "address": "005ef710",
       "lines": [
         {
@@ -7182,13 +7182,13 @@
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
         "PlanNextAiMove",
-        "AITHINK_Fn1_BaalTaunt",
-        "SERVER_UNIT_CastSkill",
+        "ThinkBaalTaunt",
+        "UnitCastSkill",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
         "UnitGetRoom",
         "SUNIT_RelocateUnit",
-        "MONSTERAI_WalkToUnit"
+        "WalkToUnit"
       ],
       "usedTypes": [
         "D2AiParamStrc",
@@ -7216,7 +7216,7 @@
       ]
     },
     {
-      "name": "AITHINK_Fn1_BaalTentacle",
+      "name": "ThinkBaalTentacle",
       "address": "005ef820",
       "lines": [
         {
@@ -7226,11 +7226,11 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AITHINK_Fn1_BaalTentacle",
+        "ThinkBaalTentacle",
         "GetOwnerUnit",
         "CheckForModeZeroDeath",
         "UnitGetModuloFromSeed",
-        "AI_ChangeModeAndTargetUnit",
+        "ChangeModeAndTargetUnit",
         "PlanNextAiMove",
         "SERVER_KillMonster"
       ],
@@ -7258,7 +7258,7 @@
       ]
     },
     {
-      "name": "AITHINK_Fn1_BaalMinion",
+      "name": "ThinkBaalMinion",
       "address": "005ef910",
       "lines": [
         {
@@ -7268,11 +7268,11 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AITHINK_Fn1_BaalMinion",
-        "MONSTERAI_WalkToUnit",
+        "ThinkBaalMinion",
+        "WalkToUnit",
         "UnitGetModuloFromSeed",
-        "SERVER_UNIT_CastSkill",
-        "AI_ChangeModeAndTargetUnit",
+        "UnitCastSkill",
+        "ChangeModeAndTargetUnit",
         "PlanNextAiMove",
         "RestartAiThink"
       ],
@@ -7301,7 +7301,7 @@
       ]
     },
     {
-      "name": "AI_PutridDefiler_FindHostCallback",
+      "name": "PutridDefilerFindHostCallback",
       "address": "005efa50",
       "lines": [
         {
@@ -7311,7 +7311,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AI_PutridDefiler_FindHostCallback",
+        "PutridDefilerFindHostCallback",
         "SKILLMONST_CanImpregnateTarget",
         "GetDistance"
       ],
@@ -7341,7 +7341,7 @@
       ]
     },
     {
-      "name": "AITHINK_Fn1_PutridDefiler",
+      "name": "ThinkPutridDefiler",
       "address": "005efa90",
       "lines": [
         {
@@ -7351,14 +7351,14 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AITHINK_Fn1_PutridDefiler",
-        "AI_ChangeModeAndTargetUnit",
+        "ThinkPutridDefiler",
+        "ChangeModeAndTargetUnit",
         "ForEach",
         "WalkTowardsUnitOffset",
         "PlanNextAiMove",
         "IsInMeleeRange",
-        "SERVER_UNIT_CastSkill",
-        "MONSTERAI_WalkToUnit"
+        "UnitCastSkill",
+        "WalkToUnit"
       ],
       "usedTypes": [
         "D2AiParamStrc",

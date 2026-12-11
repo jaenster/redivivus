@@ -249,7 +249,7 @@ using ::D2Common::Units::GetAnimModeInline;
 
 // Server-side: tests whether a monster of nMonsterClassId may be placed at (nX,nY) in pRoom, with size-specific offset/collision rules for a few large/special monsters. Resolves the class to its BaseId, then for known oversized types (e.g. 0xCE, 0xE4, 0x12A, 0x14E, 0x210) it nudges the test coords and finds a better nearby room (DungeonFindRoomGame). Returns 1 (allowed) for ordinary monsters or when bAllowSpecialCase bypasses the 0x12A case; returns 0 if no room found or CheckCollisionBlockAllWidth reports any blocking collision. Pure placement validation, no spawn side effects.
 // 1.14d mac: 001e03a3
-BOOL __fastcall MONSTERAI_CanSpawnMonsterAt(int32_t nMonsterClassId, D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t bAllowSpecialCase) {
+BOOL __fastcall CanSpawnMonsterAt(int32_t nMonsterClassId, D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t bAllowSpecialCase) {
     D2MonStatsTxt* pMonStatsTxt = nMonsterClassId >= 0 && nMonsterClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? &D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nMonsterClassId] : nullptr;
     int nBaseId;
     if (!pMonStatsTxt) {
@@ -327,7 +327,7 @@ BOOL __fastcall MONSTERAI_CanSpawnMonsterAt(int32_t nMonsterClassId, D2RoomStrc 
 
 // Validation predicate used by monster AI before casting a positional/teleport skill. Given a skill id, target unit and target X/Y (nParam1/nParam2), returns nonzero if the skill may be cast at the chosen position. Rejects invalid/passive skills (and id 0xa7); special-cases by srvdofunc/skill id: leap-type (srvdofunc 0x4d/0x4e) mirrors the target position past the caster and requires free coords + non-town room + no blocking collision + line of sight; id 199 spawns a predefined unit at the target; teleport-type ids (0xb8/0xcb and srvdofunc 0x43) find a better nearby room and require non-town + clear collision + LOS to nParam1/nParam2. Read-only except for the id-199 spawn path.
 // 1.14d mac: 001e07b6
-uint32_t __fastcall AI_Monster_ValidateSkillAtPosition(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nSkillId, D2UnitStrc * pTargetUnit, int32_t nCastX, int32_t nCastY) {
+uint32_t __fastcall MonsterCheckSkillAtPosition(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nSkillId, D2UnitStrc * pTargetUnit, int32_t nCastX, int32_t nCastY) {
     D2SkillsTxt* pSkillTxt = D2Common::Skills::TXT_Skills_GetLineInline(nSkillId);
     if (!pSkillTxt) {
       return 0;
@@ -351,7 +351,7 @@ uint32_t __fastcall AI_Monster_ValidateSkillAtPosition(::SGAMEDATA * pGame, D2Un
 
     if (pSkillTxt->srvdofunc != 0x4d && pSkillTxt->srvdofunc != 0x4e) {
       if (nSkillId == SKILL_DiabPrison) {
-        return Create::MONSTER_SpawnPredefinedAtUnit(pGame, D2Common::Units::UnitGetRoom(pTargetUnit), 0, 0, pTargetUnit, 0x154, 1);
+        return Create::SpawnPredefinedAtUnit(pGame, D2Common::Units::UnitGetRoom(pTargetUnit), 0, 0, pTargetUnit, 0x154, 1);
       }
 
       if (nSkillId == SKILL_MonTeleport) {
@@ -437,7 +437,7 @@ reflection_failed:
 
 // Sets a monster's current active skill to its MonStats2 ResurrectSkill if one is defined, then returns the monster's attack-speed modifier byte from MonStats2. Returns 1 if nParam==0 (skip) or if no valid MonStats2 entry exists. Used before special attack sequences to switch to the correct skill slot.
 // 1.14d mac: 001e0ed5
-uint32_t __fastcall MONSTERAI_GetResurrectMode(D2UnitStrc * pUnit, int32_t bUseResurrectConfig) {
+uint32_t __fastcall GetResurrectMode(D2UnitStrc * pUnit, int32_t bUseResurrectConfig) {
     if (bUseResurrectConfig) {
       if (pUnit) {
         int nClassId = UnitGetClass(pUnit);

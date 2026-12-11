@@ -2325,8 +2325,8 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "AttachCorrectAiFunctionToMonster",
-        "MONSTERAI_RescheduleThink",
+        "AttachCorrectAiFuncToMonster",
+        "RescheduleThink",
         "EVENT_RemoveUnitTimersByType",
         "SetEvent"
       ],
@@ -3005,8 +3005,8 @@
         "SetCurrentSkill",
         "GetSkillByIdAndOwner",
         "PLRMODES_StartModeID",
-        "MONMODE_InitModeChange",
-        "MONSTERAI_ExecuteLifecycleTransition",
+        "MonmodeInitModeChange",
+        "ExecuteLifecycleTransition",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -3047,7 +3047,7 @@
       "calledFunctions": [
         "SKILLS_CanSwitchAi",
         "StatsGetState",
-        "MONSTERAI_CanSwitchAi"
+        "CanSwitchAi2"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -3317,7 +3317,7 @@
       "calledFunctions": [
         "SKILLS_GetSummonMonsterClassId",
         "SummonOrSpawnMode",
-        "MONSTER_GetUnitData_AiGeneral_Offset0x3C"
+        "MonsterGetUnitDataAiGeneralOffset0x3C"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -4793,8 +4793,8 @@
         "SetExpireFunc",
         "AttachStatListToUnit",
         "SetStatListTimeout",
-        "MONMODE_InitModeChange",
-        "MONSTERAI_ExecuteLifecycleTransition"
+        "MonmodeInitModeChange",
+        "ExecuteLifecycleTransition"
       ],
       "usedTypes": [
         "D2ModeChangeStrc",
@@ -4834,7 +4834,7 @@
         "SKILL_StunExpireAndRestoreAi",
         "GetGamePointer",
         "StatsGetState",
-        "AttachCorrectAiFunctionToMonster",
+        "AttachCorrectAiFuncToMonster",
         "DefaultExpireFunction"
       ],
       "usedTypes": [
