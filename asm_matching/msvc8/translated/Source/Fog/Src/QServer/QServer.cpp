@@ -510,6 +510,14 @@ int __stdcall DequeueModePacket(D2QServerStrc * pQServer, int nMode, char * pByt
     pNode->pNext = pQServer->pModePacketFreeList;
     pQServer->pModePacketFreeList = pNode;
     LeaveCriticalSection(&pQServer->csClientLifecycle);
+#if D2_HARDENED
+    // The payload bytes actually copied: a payload longer than pBytes holds was cut short,
+    // and the shipped code still returned its full size, so the handler read past the copy.
+    nPayloadSize = nCopySize - (int)offsetof(D2QServerModePacketNodeStrc, aPacketPayload);
+    if (nPayloadSize < 0) {
+      nPayloadSize = 0;
+    }
+#endif
     return nPayloadSize;
 }
 

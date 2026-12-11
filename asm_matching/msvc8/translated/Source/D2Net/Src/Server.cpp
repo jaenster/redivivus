@@ -866,6 +866,25 @@ int32_t __fastcall GetOutgoingPacketSizeFromTableAndVariableSize(char * pBytes, 
       switch (byOpcode) {
         case 0x14:
         case 0x15: {
+#if D2_HARDENED
+          // Three NUL-terminated strings after the 3-byte header, each found within the
+          // received bytes. The shipped code took strlen past them and added the third
+          // string's first (signed) byte instead of its length, so a short packet left the
+          // handler reading the previous packet's bytes in the shared dequeue buffer.
+          if ((int)nSize < 5) {
+            return 0;
+          }
+          int nPacketSize = 3;
+          for (int nString = 0; nString < 3; nString++) {
+            const char* pNul = (const char*)memchr(pBytes + nPacketSize, 0, nSize - nPacketSize);
+            if (!pNul) {
+              return 0;
+            }
+            nPacketSize = (int)(pNul - pBytes) + 1;
+          }
+          *pSize = nPacketSize;
+          break;
+#else
           if ((int)nSize < 3) {
             return 0;
           }
@@ -885,6 +904,7 @@ int32_t __fastcall GetOutgoingPacketSizeFromTableAndVariableSize(char * pBytes, 
           }
           *pSize = nPacketSize;
           break;
+#endif
         }
 
         case 0x66: {
