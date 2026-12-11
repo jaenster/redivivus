@@ -492,7 +492,7 @@ int32_t __fastcall FindPathToward(D2PathTypeArg * pPathTypeArg) {
       return pDynamicPath->dwPathPoints;
     }
 
-    if (GetWeightedDistancePacked((uint32_t)d2_bits_of(ptNext), (uint32_t)d2_bits_of(pPathTypeArg->tTargetCoord)) <= (int)(uint32_t)pPathTypeArg->nIdaStarVariable) {
+    if (GetWeightedDistancePacked(ptNext, pPathTypeArg->tTargetCoord) <= (int)(uint32_t)pPathTypeArg->nIdaStarVariable) {
       pDynamicPath->PathPoints[pDynamicPath->dwPathPoints] = ptNext;
       pDynamicPath->dwPathPoints++;
       return pDynamicPath->dwPathPoints;
@@ -521,16 +521,16 @@ int32_t __fastcall FindPathToward(D2PathTypeArg * pPathTypeArg) {
 
         bTurned = FALSE;
         int aDirTriplet[3];
-        GetPathDirectionTripletPacked(aDirTriplet, (uint32_t)d2_bits_of(ptPoint), (uint32_t)d2_bits_of(ptNext));
+        GetPathDirectionTripletPacked(aDirTriplet, ptPoint, ptNext);
         uint32_t nDir;
-        if (!sFindNonBlockedDirectionFromTriplet((uint32_t)d2_bits_of(ptPoint), aDirTriplet, (int*)&nDir, pPathTypeArg) || ((nDir - 4) & 7) == nPrevDir) {
+        if (!sFindNonBlockedDirectionFromTriplet(ptPoint, aDirTriplet, (int*)&nDir, pPathTypeArg) || ((nDir - 4) & 7) == nPrevDir) {
           break;
         }
 
         ptCur.nX += (short int)gPathDirectionOffsetsX[nDir].x;
         ptCur.nY += (short int)gPathDirectionOffsetsX[nDir].y;
         if (nDir != nPrevDir) {
-          if (ptPoint.nX != pPathTypeArg->tStartCoord.nX || ptPoint.nY != pPathTypeArg->tStartCoord.nY) {
+          if (ptPoint.nX != pPathTypeArg->tStartCoord.nX || (uint16_t)((uint32_t)ptPoint >> 16) != pPathTypeArg->tStartCoord.nY) {
             *pPointOut = ptPoint;
             ++nPointCount;
             ++pPointOut;
