@@ -87,7 +87,7 @@
 #include "Source/D2Client/Engine/Cursor.h"
 #include "Source/D2Client/D2BNetGatewayAccessStr.h"
 #include "Source/D2Client/D2Client.globals.h"
-#include "Source/D2Client/D2GSPacketSrv0x2A.h"
+#include "Source/D2Client/D2SCmdTransactionResultsStrc.h"
 #include "Source/D2Client/D2GfxMemoryStrc.h"
 #include "Source/D2Client/D2GfxSettingsStrc.h"
 #include "Source/D2Client/D2IniConfigStrc.h"
@@ -1956,7 +1956,7 @@ uint8_t __stdcall GetWeaponTypeForAnimation(D2UnitStrc * pPlayerUnit, D2UnitStrc
 
 // Client-side handler for a player-death message (msg ptr arg: type byte at +1, dead-unit GUID at +2, killer GUID at +6). Locates the dead player unit; if inactive sets its anim mode to Death. If the dead unit is the local player, finds the killer unit, makes the corpse non-colliding (width 5), and copies the dead unit's position/facing onto the corpse. Then walks the dead unit's inventory unequipping each equipped (grid type 3) item: swaps primary weapon, clears weapon anim mode flags, removes item stats, reloads the unit COF, and drops the item from the client object table.
 // 1.14d mac: 001229d4
-void __fastcall HandlePlayerDeath(D2GSPacketSrv0x74 * pDeathMsg) {
+void __fastcall HandlePlayerDeath(D2SCmdSynchDeadBodyStrc * pDeathMsg) {
     uint8_t bVar1;
     eD2BodyLoc eBodyLoc;
     uint8_t nDirection;

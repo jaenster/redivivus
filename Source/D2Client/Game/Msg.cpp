@@ -46,10 +46,10 @@ int __stdcall RenderingGetEngineMode() {
     return gnEngineMode;
 }
 
-// Client-side sender for opcode 0x67 (game join/create handshake). Fills D2GSPacketClt0x67 with game name, game type (SP/open-bnet/LAN/open), char class (or arena default), language code, arena flags (initialising to ClientUpdate|Expansion if zero), difficulty, and saved character name, then dispatches via SendPacketAfterChecks.
+// Client-side sender for opcode 0x67 (game join/create handshake). Fills D2CltSysNewGameStrc with game name, game type (SP/open-bnet/LAN/open), char class (or arena default), language code, arena flags (initialising to ClientUpdate|Expansion if zero), difficulty, and saved character name, then dispatches via SendPacketAfterChecks.
 // 1.14d mac: 00072e2f
 void __fastcall SendCreateGame(char * szGameName, uint32_t nArenaFlags) {
-    D2GSPacketClt0x67 packet;
+    D2CltSysNewGameStrc packet;
     packet.nId = 0x67;
     Storm::Source::SSTR::SStrCopy(packet.szGameName, szGameName, 0x7fffffff);
     switch (eD2GSGameType_007a0610) {
@@ -117,7 +117,7 @@ void __stdcall SendPing() {
     static unsigned int gdwLastPingSentTick; D2_STATIC_GUARD_BSS(gdwLastPingSentTick, "D2Client::GAME::Msg::SendPing::gdwLastPingSentTick");
 
     uint32_t nWardenChecksum;
-    D2GSPacketClt0x6D packet;
+    D2CltSysHeartbeatStrc packet;
     char szModuleName[9];
     *(uint32_t*)(char*)&szModuleName = Game::gClientGameData.gnWardenChecksumModuleName * 0x470e31c1;
     *(uint32_t*)&szModuleName[4] = Game::gClientGameData.gnWardenChecksumAddr2 * 0x470e31c1;
@@ -197,7 +197,7 @@ void __stdcall SendLeaveGame() {
 
 // 1.14d mac: 000730cb
 void __fastcall SendGameLogon(int16_t nGameToken, int32_t nGameHash) {
-    D2GSPacketClt0x68 packet;
+    D2CltSysJoinGameStrc packet;
     packet.nId = 0x68;
     packet.nGameHash = nGameHash;
     packet.nGameToken = nGameToken;
@@ -299,7 +299,7 @@ void __fastcall LoadingAnimateProgressBar(int32_t nCurrentChunk, int32_t nTotalC
 // @sourcefile .\GAME\Msg.cpp
 // 1.14d mac: 0007323f
 void __fastcall SendSaveFile(int32_t bAnimate) {
-    D2GSPacketClt0x6C sPacket;
+    D2CltSysOpenCharStrc sPacket;
     uint32_t nFileSize = 0;
     uint8_t* pReadPtr = sReadSaveFileToBuffer(&nFileSize);
     if (!pReadPtr) {
@@ -488,7 +488,7 @@ void __fastcall D2GSSendIntIntIntInt(uint8_t nPacketId, int32_t nUnitType, int32
 
 // 1.14d mac: 00073828
 void __fastcall SendPlayerRelation(int nActionType, uint32_t nPlayerGUID, int32_t bToggle) {
-    D2GSPacketClt0x5D sPacket;
+    D2CCmdPartyParamSendStrc sPacket;
     memset(&sPacket, 0, sizeof(sPacket));
     sPacket.nId = 0x5d;
     sPacket.nActionType = static_cast<uint8_t>(nActionType);
@@ -501,7 +501,7 @@ void __fastcall SendPlayerRelation(int nActionType, uint32_t nPlayerGUID, int32_
 
 // 1.14d mac: 0007386d
 void __fastcall SendPartyAction(int nActionType, int32_t nPlayerGUID) {
-    D2GSPacketClt0x5E sPacket;
+    D2CCmdPartyActionSendStrc sPacket;
     memset(&sPacket, 0, sizeof(sPacket));
     sPacket.nId = 0x5e;
     sPacket.nActionType = (uint8_t)nActionType;
@@ -536,7 +536,7 @@ void __fastcall SendWardenResponse(void * pData, uint32_t nLen) {
         exit(-1);
       }
 
-      D2GSPacketClt0x66* pPacket = (D2GSPacketClt0x66*)aPacketBuffer;
+      D2CCmdWardenResponseSendStrc* pPacket = (D2CCmdWardenResponseSendStrc*)aPacketBuffer;
       pPacket->nId = 0x66;
       pPacket->nDataLength = (short int)nLen;
       memcpy(pPacket->Data, pData, nLen);

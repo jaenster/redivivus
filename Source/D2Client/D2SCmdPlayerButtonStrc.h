@@ -15,14 +15,12 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Data types
-#ifndef D2_DEFINED_D2GSPacketSrv0x03
-#define D2_DEFINED_D2GSPacketSrv0x03
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketSrv0x03 {
-    /* 0x00 */ uint8_t nPacketId;
-    /* 0x01 */ uint8_t nAct;
-    /* 0x02 */ int nMapSeed;
-    /* 0x06 */ short nArea;
-    /* 0x08 */ int nAutomap;
+#ifndef D2_DEFINED_D2SCmdPlayerButtonStrc
+#define D2_DEFINED_D2SCmdPlayerButtonStrc
+D2_PACKED_BEGIN struct __attribute__((packed)) D2SCmdPlayerButtonStrc {
+    /* 0x00 */ uint8_t nPacketId; // Packet opcode (0x8B)
+    /* 0x01 */ uint32_t nUnitGUID; // GUID of the roster unit whose party flag changed
+    /* 0x05 */ uint8_t bInParty; // Nonzero when unit is in player's party
 }; D2_PACKED_END
 
-#endif // D2_DEFINED_D2GSPacketSrv0x03
+#endif // D2_DEFINED_D2SCmdPlayerButtonStrc

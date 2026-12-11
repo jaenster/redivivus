@@ -15,15 +15,16 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Data types
-#ifndef D2_DEFINED_D2GSPacketSrv0x7A
-#define D2_DEFINED_D2GSPacketSrv0x7A
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketSrv0x7A {
-    /* 0x00 */ uint8_t nPacketId;
-    /* 0x01 */ uint8_t nAction;
-    /* 0x02 */ uint8_t nPetType;
-    /* 0x03 */ short wClassId;
-    /* 0x05 */ int nPlayerGUID;
-    /* 0x09 */ int nSummonGUID;
+#ifndef D2_DEFINED_D2SCmdItemUpdateModifiersStrc
+#define D2_DEFINED_D2SCmdItemUpdateModifiersStrc
+D2_PACKED_BEGIN struct __attribute__((packed)) D2SCmdItemUpdateModifiersStrc {
+    /* 0x00 */ uint8_t nPacketId; // Packet identifier (0x47)
+    /* 0x01 */ uint8_t eUnitType; // Client-side unit type
+    /* 0x02 */ uint8_t nActionByte; // Incoming flag/opcode
+    /* 0x03 */ uint32_t nUnitGUID; // GUID of inventory owner
+    /* 0x07 */ uint8_t nReserved7; // Reserved/padding byte
+    /* 0x08 */ uint16_t wPad1; // Observed flags from packet stream
+    /* 0x0A */ uint8_t byPad2; // Trailing payload byte
 }; D2_PACKED_END
 
-#endif // D2_DEFINED_D2GSPacketSrv0x7A
+#endif // D2_DEFINED_D2SCmdItemUpdateModifiersStrc

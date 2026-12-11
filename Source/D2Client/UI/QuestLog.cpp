@@ -5,7 +5,7 @@
 #include "Source/D2Client/Core/Archive.h"
 #include "Source/D2Client/Engine/Cursor.h"
 #include "Source/D2Client/D2ClientRoot.h"
-#include "Source/D2Client/D2GSPacketSrv0x5D.h"
+#include "Source/D2Client/D2SCmdQuestAlertStrc.h"
 #include "Source/D2Client/D2GfxDataStrc.h"
 #include "Source/D2Client/Engine/Gfx.h"
 #include "Source/D2Client/Game/Game.h"
@@ -1673,7 +1673,7 @@ void __stdcall OnCloseClick(D2UIMouseMsgStrc * pMsg) {
 }
 
 // 1.14d mac: 000d8190
-void __fastcall HandleSpecialPacket(D2GSPacketSrv0x50 * pPacket) {
+void __fastcall HandleSpecialPacket(D2SCmdQuestDataStrc * pPacket) {
     switch (pPacket->nMessageType) {
       case 1:
         {
@@ -1867,7 +1867,7 @@ void __fastcall ClearMissileFlagCallbackMissile527(D2UnitStrc * pUnit) {
 
 // QuestLog.cpp - Client handler for 0x5D quest state packets, plays sounds and updates UI
 // 1.14d mac: 000d8701
-void __fastcall HandleQuestStatePacket(uint32_t dwUnused, D2GSPacketSrv0x5D * pPacket) {
+void __fastcall HandleQuestStatePacket(uint32_t dwUnused, D2SCmdQuestAlertStrc * pPacket) {
     DWORD nSetFlagResult;
     D2BitBufferStrc* pBitBuffer;
     BOOL bQuestState;

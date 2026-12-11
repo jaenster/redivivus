@@ -28,7 +28,7 @@ struct D2ChatPacketSendStrc {
 
 #endif // D2_MODULE_D2Client
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x5E {
+D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdPartyActionSendStrc {
     /* 0x00 */ uint8_t nId;
     /* 0x01 */ uint8_t nActionType;
     /* 0x02 */ int nPlayerGUID;
@@ -36,7 +36,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x5E {
 
 #endif // D2_MODULE_D2Client
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x66 {
+D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdWardenResponseSendStrc {
     /* 0x00 */ uint8_t nId;
     /* 0x01 */ short nDataLength;
     /* 0x03 */ uint8_t Data[0];
@@ -44,7 +44,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x66 {
 
 #endif // D2_MODULE_D2Client
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x67 {
+D2_PACKED_BEGIN struct __attribute__((packed)) D2CltSysNewGameStrc {
     /* 0x00 */ uint8_t nId;
     /* 0x01 */ char szGameName[16];
     /* 0x11 */ uint8_t nGameType;
@@ -61,7 +61,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x67 {
 
 #endif // D2_MODULE_D2Client
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x68 {
+D2_PACKED_BEGIN struct __attribute__((packed)) D2CltSysJoinGameStrc {
     /* 0x00 */ uint8_t nId;
     /* 0x01 */ int nGameHash;
     /* 0x05 */ short nGameToken;
@@ -75,7 +75,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x68 {
 
 #endif // D2_MODULE_D2Client
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x6C {
+D2_PACKED_BEGIN struct __attribute__((packed)) D2CltSysOpenCharStrc {
     /* 0x00 */ uint8_t nId; // 0x6C
     /* 0x01 */ uint8_t nChunkSize; // 0xFF for full chunks, remainder for the last
     /* 0x02 */ uint32_t nTotalSize; // total save size; server side D2GSMsg6CUploadSaveStrc.nTotalSize
@@ -84,7 +84,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x6C {
 
 #endif // D2_MODULE_D2Client
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x6D {
+D2_PACKED_BEGIN struct __attribute__((packed)) D2CltSysHeartbeatStrc {
     /* 0x00 */ uint8_t nId;
     /* 0x01 */ int nTickCount;
     /* 0x05 */ int nDelay;
@@ -167,7 +167,7 @@ namespace D2Client::GAME::Msg {
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
 void __stdcall SendPacket0x3f0x1a();
 int __stdcall RenderingGetEngineMode();
-// Client-side sender for opcode 0x67 (game join/create handshake). Fills D2GSPacketClt0x67 with game name, game type (SP/open-bnet/LAN/open), char class (or arena default), language code, arena flags (initialising to ClientUpdate|Expansion if zero), difficulty, and saved character name, then dispatches via SendPacketAfterChecks.
+// Client-side sender for opcode 0x67 (game join/create handshake). Fills D2CltSysNewGameStrc with game name, game type (SP/open-bnet/LAN/open), char class (or arena default), language code, arena flags (initialising to ClientUpdate|Expansion if zero), difficulty, and saved character name, then dispatches via SendPacketAfterChecks.
 void __fastcall SendCreateGame(char * szGameName, uint32_t nArenaFlags);
 void __stdcall SendEnterGameEnvironment();
 // Client-side keep-alive ping sender. Throttled to once per 5 seconds (gdwLastPingSentTick). Computes an anti-cheat/Warden checksum by reading 2 bytes each from two offsets in a named module via ReadProcessMemory; sends packet 0x6D containing the current tick, the computed checksum (obfuscated), and half the game data delay. Updates gnPacketSendCount_0x69 and _gbNetworkPacketSyncFlag after send.

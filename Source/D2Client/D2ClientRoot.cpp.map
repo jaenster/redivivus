@@ -1572,7 +1572,7 @@
         "SetZooSpawnFlag"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x50"
+        "D2SCmdQuestDataStrc"
       ],
       "dh": "a10bb611",
       "paramStorage": [

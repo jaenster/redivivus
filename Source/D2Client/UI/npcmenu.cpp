@@ -4,8 +4,8 @@
 #include "Source/D2Client/ClientModeInGame.h"
 #include "Source/D2Client/Core/Archive.h"
 #include "Source/D2Client/Engine/Cursor.h"
-#include "Source/D2Client/D2GSPacketSrv0x2A.h"
-#include "Source/D2Client/D2GSPacketSrv0x91.h"
+#include "Source/D2Client/D2SCmdTransactionResultsStrc.h"
+#include "Source/D2Client/D2SCmdWelcomeBackStrc.h"
 #include "Source/D2Client/Engine/Gfx.h"
 #include "Source/D2Client/Game/Game.h"
 #include "Source/D2Client/Game/Game/SGAMEDATA.h"
@@ -3742,7 +3742,7 @@ uint16_t __fastcall FindNextUnhandledMessage(int16_t nMsgTypeToFind) {
       }
     }
 
-    D2GSPacketSrv0x27_TextStrc* pOverheadText = Text::GetOverheadGlobalPointer();
+    D2SCmdPresetTalkMessageListStrc* pOverheadText = Text::GetOverheadGlobalPointer();
     for (int nIndex = 0; ; nIndex++) {
       uint16_t nMsgType = D2Common::Text::OverheadGetMessageType0(pOverheadText, nIndex);
       if (nMsgType == 0xffff) {
@@ -3830,7 +3830,7 @@ static bool sInlineNPCIsInteractableSideNpc(int32_t nNpcClassId) {
 
 // 1.14d mac: 000cb17c
 int __stdcall ShowSelectedDialogOption() {
-    D2GSPacketSrv0x27_TextStrc* pOverheadText;
+    D2SCmdPresetTalkMessageListStrc* pOverheadText;
     int32_t nSelectedIndex = Dialog::GetSelectedIndex(gNpcMenuState.pGossipDialog);
     int nDialogBaseOffset = D2NPCSpeech[gNpcMenuState.nCainIdentifyGUID].bNoIntro ? 2 : 3;
     if (!(nSelectedIndex >= nDialogBaseOffset && gNpcMenuState.bInteractingWithNpc)) {
@@ -4298,7 +4298,7 @@ void __stdcall Shutdown() {
 }
 
 // 1.14d mac: 000c6570
-void __fastcall SetTransactionMode(D2GSPacketSrv0x50 * pMsg) {
+void __fastcall SetTransactionMode(D2SCmdQuestDataStrc * pMsg) {
     if (!pMsg) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xfc6);
       exit(-1);
@@ -4861,7 +4861,7 @@ int __stdcall GetCurrentShopMode() {
 // Packet S->C 0x91 body, called by SCmdWelcomeBack.
 // Reads 12 word NPC class ids from the packet at +2. For each id below the MonStats count, sets bUpdated = 1 on every D2NPCSpeech entry with that nNpcID. Nothing in it is about trade or money.
 // 1.14d mac: 000c9042
-void __fastcall MarkNpcSpeechesUpdated(D2GSPacketSrv0x91 * pBytes) {
+void __fastcall MarkNpcSpeechesUpdated(D2SCmdWelcomeBackStrc * pBytes) {
     int nCount = D2NPCSpeechCount;
     for (int i = 0; i < 12; i++) {
       if (pBytes->nNpcID[i] < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
@@ -6250,7 +6250,7 @@ void __stdcall ShowTalkDialog(uint16_t nTitleStringId, int32_t nSpeechIdx) {
     gNpcMenuState.pGossipDialog = Dialog::AllocDialogStrc(sDialogPos.x, sDialogPos.y, MercDrawCallback1, CloseGossipDialog, 0, 0, 1, 0, 0, 0, 1);
     Dialog::SetHighlightStyle(gNpcMenuState.pGossipDialog, 1);
     Dialog::AddStringData(gNpcMenuState.pGossipDialog, D2Lang::StrTable::strtable::GetLocaleString(nTitleStringId), 0x15, 0, 4, 1, 0, 0);
-    D2GSPacketSrv0x27_TextStrc* pMsgLog = Text::GetOverheadGlobalPointer();
+    D2SCmdPresetTalkMessageListStrc* pMsgLog = Text::GetOverheadGlobalPointer();
     if (!pMsgLog) {
       iVar1 = 1;
       uint32_t dwEnabledArg = 1;
@@ -6523,7 +6523,7 @@ int __stdcall BuildMercHireMenu() {
 }
 
 // 1.14d mac: 000c53af
-void __fastcall HandleTradePacket(D2GSPacketSrv0x2A * pPacket) {
+void __fastcall HandleTradePacket(D2SCmdTransactionResultsStrc * pPacket) {
     gNpcMenuState.tTradePacket = *pPacket;
     uint16_t wStatLayer = 0;
     eD2UnitStat eUnitStat = UNITSTAT_gold;
@@ -6994,7 +6994,7 @@ void __fastcall HandleNpcInteractionPacket(uint8_t nUpdateType, int32_t nUnitGUI
     uint16_t nMessage;
     bool bIsSideNpc;
     uint16_t nMsgTypeToFind;
-    D2GSPacketSrv0x27_TextStrc* pOverheadTextPtr;
+    D2SCmdPresetTalkMessageListStrc* pOverheadTextPtr;
     BOOL bMonInteractFlag;
     D2UnitStrc* pPlayerUnit_lcl;
     int32_t nLine;

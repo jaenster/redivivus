@@ -15,21 +15,13 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Data types
-#ifndef D2_DEFINED_D2GSPacketSrv0x73
-#define D2_DEFINED_D2GSPacketSrv0x73
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketSrv0x73 {
+#ifndef D2_DEFINED_D2SCmdLinkDeadBodyStrc
+#define D2_DEFINED_D2SCmdLinkDeadBodyStrc
+D2_PACKED_BEGIN struct __attribute__((packed)) D2SCmdLinkDeadBodyStrc {
     /* 0x00 */ uint8_t nPacketId;
-    /* 0x01 */ int nUnused;
-    /* 0x05 */ short nMissileClassId;
-    /* 0x07 */ int nMissileX;
-    /* 0x0B */ int nMissileY;
-    /* 0x0F */ int nTargetX;
-    /* 0x13 */ int nTargetY;
-    /* 0x17 */ short nCurrentFrame;
-    /* 0x19 */ uint8_t nOwnerType;
-    /* 0x1A */ int nOwnerGUID;
-    /* 0x1E */ uint8_t nSkillLevel;
-    /* 0x1F */ uint8_t nPierceIdxValue;
+    /* 0x01 */ bool nAssign;
+    /* 0x02 */ int nOwnerGUID;
+    /* 0x06 */ int nCorpseGUID;
 }; D2_PACKED_END
 
-#endif // D2_DEFINED_D2GSPacketSrv0x73
+#endif // D2_DEFINED_D2SCmdLinkDeadBodyStrc

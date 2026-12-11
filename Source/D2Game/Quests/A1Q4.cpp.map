@@ -283,7 +283,7 @@
         "SendQuestState"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x5D",
+        "D2SCmdQuestAlertStrc",
         "D2UnitStrc"
       ],
       "dh": "3c9654c1",

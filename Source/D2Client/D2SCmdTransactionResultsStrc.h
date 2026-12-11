@@ -15,16 +15,18 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Data types
-#ifndef D2_DEFINED_D2GSPacketSrv0x81
-#define D2_DEFINED_D2GSPacketSrv0x81
-struct D2GSPacketSrv0x81 {
+#ifndef D2_DEFINED_D2SCmdTransactionResultsStrc
+#define D2_DEFINED_D2SCmdTransactionResultsStrc
+D2_PACKED_BEGIN struct __attribute__((packed)) D2SCmdTransactionResultsStrc {
     /* 0x00 */ uint8_t nPacketId;
-    /* 0x01 */ uint8_t nSkillId;
-    /* 0x02 */ short nRosterType;
-    /* 0x04 */ int nOwnerGUID;
-    /* 0x08 */ int nMercGUID;
-    /* 0x0C */ int nSeed2;
-    /* 0x10 */ int nInitSeed;
-};
+    /* 0x01 */ uint8_t nTradeType;
+    /* 0x02 */ uint8_t nResult;
+    /* 0x03 */ uint8_t field_0x3;
+    /* 0x04 */ uint8_t field_0x4;
+    /* 0x05 */ uint8_t field_0x5;
+    /* 0x06 */ uint8_t field_0x6;
+    /* 0x07 */ int nUnitGUID;
+    /* 0x0B */ int nGold;
+}; D2_PACKED_END
 
-#endif // D2_DEFINED_D2GSPacketSrv0x81
+#endif // D2_DEFINED_D2SCmdTransactionResultsStrc

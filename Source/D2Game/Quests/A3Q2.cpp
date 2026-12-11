@@ -149,7 +149,7 @@ bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a3q2.cpp
 // 1.14d mac: 00234df0
 static void __fastcall SendQuestStatePacket(uint8_t bStateByte, D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
-    D2GSPacketSrv0x5D aPacketFrame;
+    D2SCmdQuestAlertStrc aPacketFrame;
     memset(&aPacketFrame, 0, sizeof(aPacketFrame));
     aPacketFrame.nAlertFlags = pQuestData->nQuestPacketFlags;
     aPacketFrame.nFilterStatus = bStateByte;

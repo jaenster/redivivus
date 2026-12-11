@@ -164,7 +164,7 @@
       ],
       "usedTypes": [
         "D2GSPacketSrv0x",
-        "D2GSPacketSrv0x5D",
+        "D2SCmdQuestAlertStrc",
         "D2UnitStrc",
         "SGAMEDATA"
       ],
@@ -478,7 +478,7 @@
         "SendQuestState"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x5D",
+        "D2SCmdQuestAlertStrc",
         "D2QuestDataA2Q3Strc",
         "D2QuestDataStrc",
         "D2UnitStrc"

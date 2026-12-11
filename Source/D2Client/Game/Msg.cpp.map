@@ -101,7 +101,7 @@
         "SendPacketAfterChecks"
       ],
       "usedTypes": [
-        "D2GSPacketClt0x6D",
+        "D2CltSysHeartbeatStrc",
         "uint16_t",
         "uint32_t",
         "uint8_t"
@@ -318,7 +318,7 @@
         "FreeClientMemory"
       ],
       "usedTypes": [
-        "D2GSPacketClt0x6C",
+        "D2CltSysOpenCharStrc",
         "int32_t",
         "uint8_t"
       ],
@@ -702,7 +702,7 @@
         "sD2GSSend"
       ],
       "usedTypes": [
-        "D2GSPacketClt0x5D",
+        "D2CCmdPartyParamSendStrc",
         "int32_t",
         "uint32_t"
       ],
@@ -737,7 +737,7 @@
         "sD2GSSend"
       ],
       "usedTypes": [
-        "D2GSPacketClt0x5E",
+        "D2CCmdPartyActionSendStrc",
         "int32_t"
       ],
       "dh": "bbbfbc7c",

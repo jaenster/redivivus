@@ -441,7 +441,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2GSPacketSrv0x4E",
+        "D2SCmdAddToMercenaryListStrc",
         "D2GameNpcStrc",
         "D2HirelingTxt",
         "D2UnitStrc",

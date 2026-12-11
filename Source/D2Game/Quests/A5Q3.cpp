@@ -166,7 +166,7 @@ namespace D2Game::Quests::QUESTS::A5Q3 {
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a5q3.cpp
 // 1.14d mac: 00245156
 void __fastcall SendQuestStatePacket(D2UnitStrc * pUnit) {
-    D2GSPacketSrv0x5D aPacketBuf;
+    D2SCmdQuestAlertStrc aPacketBuf;
     memset(&aPacketBuf, 0, sizeof(aPacketBuf));
     aPacketBuf.nPacketId = ']';
     aPacketBuf.nAlertFlags = ' ';
@@ -542,7 +542,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
 
         pQuestDataEx->nIceItemCount++;
         D2ClientStrc* pClient = UNIT::SUnit::UnitGetClient(pQuestArgs->pPlayer, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q3.cpp", 0x214);
-        D2GSPacketSrv0x5D sPacket;
+        D2SCmdQuestAlertStrc sPacket;
         memset(&sPacket, 0, sizeof(sPacket));
         sPacket.nPacketId = 0x5d;
         sPacket.nQuestId = 33;
@@ -561,7 +561,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
           // Malah's part (dialog 0x4ea4) is done: the "rt2 " gift was granted.
           D2Common::QuestRecord::SetQuestState(pQuestRecord, QUEST_PrisonOfIce, QUESTSTATE_Step0x08);
           D2ClientStrc* pClient = UNIT::SUnit::UnitGetClient(pQuestArgs->pPlayer, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q3.cpp", 0x22b);
-          D2GSPacketSrv0x5D sPacket;
+          D2SCmdQuestAlertStrc sPacket;
           memset(&sPacket, 0, sizeof(sPacket));
           sPacket.nPacketId = 0x5d;
           sPacket.nQuestId = 33;
@@ -636,7 +636,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
       }
 
       int32_t nItemClassId = UnitGetClass(pItem);
-      D2GSPacketSrv0x5D sPacket;
+      D2SCmdQuestAlertStrc sPacket;
       memset(&sPacket, 0, sizeof(sPacket));
       sPacket.nPacketId = 0x5d;
       sPacket.nAlertFlags = 0x10;

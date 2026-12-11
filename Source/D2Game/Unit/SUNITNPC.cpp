@@ -2,7 +2,7 @@
 
 #include "Source/D2Game/Unit/SUNITNPC.h"
 #include "Source/D2Client/D2ClientStrc.h"
-#include "Source/D2Client/D2GSPacketSrv0x4E.h"
+#include "Source/D2Client/D2SCmdAddToMercenaryListStrc.h"
 #include "Source/D2Client/Game/Game/SGAMEDATA.h"
 #include "Source/D2Client/Game/SCmd.h"
 #include "Source/D2Client/UI/npcmenu.h"
@@ -549,7 +549,7 @@ void __fastcall SendMercForHireList(::SGAMEDATA * pGame, D2ClientStrc * pClient,
 
     for (int nSlot = 0; nSlot < nCount; ++nSlot) {
       if (pHirelingSlots[nSlot].field5_0xc && !pHirelingSlots[nSlot].bActive) {
-        D2GSPacketSrv0x4E sMercHirePacket;
+        D2SCmdAddToMercenaryListStrc sMercHirePacket;
         sMercHirePacket.nPacketId = 0x4e;
         sMercHirePacket.nNameStringID = pHirelingSlots[nSlot].nNameStringId;
         sMercHirePacket.nSeed = pHirelingSlots[nSlot].nSeed;
@@ -2132,7 +2132,7 @@ void __fastcall HireMercFromNpc(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, int32
       }
 
       if (pHirelingSlots[nSlot].field5_0xc == 1) {
-        D2GSPacketSrv0x50 sPacket;
+        D2SCmdQuestDataStrc sPacket;
         sPacket.nPacketId = 0x50;
         sPacket.nMessageType = 2;
         sPacket.aPayload[0] = pHirelingSlots[nSlot].nNameStringId;
@@ -2570,7 +2570,7 @@ int __fastcall UseMenu(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2QuestState pQ
     int nWaypointId;
     if (nNpcClassId == 0x9a) {
       /* Charsi imbues an item */
-      D2GSPacketSrv0x58 sPacket;
+      D2SCmdItemAcceptStrc sPacket;
       sPacket.nPacketId = 0x58;
       sPacket.nUnitGUID = guid;
 
@@ -2671,7 +2671,7 @@ int __fastcall UseMenu(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2QuestState pQ
       return 0;
     } else if (nNpcClassId == 0x1ff) {
       /* Larzuk sockets an item */
-      D2GSPacketSrv0x58 sPacket;
+      D2SCmdItemAcceptStrc sPacket;
       sPacket.nPacketId = 0x58;
       sPacket.nUnitGUID = guid;
 
@@ -2756,7 +2756,7 @@ int __fastcall UseMenu(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2QuestState pQ
       return 0;
     } else if (nNpcClassId == 0x200) {
       /* Anya personalizes an item */
-      D2GSPacketSrv0x58 sPacket;
+      D2SCmdItemAcceptStrc sPacket;
       sPacket.nPacketId = 0x58;
       sPacket.nUnitGUID = guid;
 

@@ -22,7 +22,7 @@ struct D2ControlStrc;
 struct D2DamageStrc;
 struct D2DynamicPathStrc;
 struct D2EventEntryStrc;
-struct D2GSPacketSrv0x27_TextStrc;
+struct D2SCmdPresetTalkMessageListStrc;
 struct D2InactiveItemRecordStrc;
 struct D2InactiveMonsterRecordStrc;
 struct D2InactiveUnitRecordStrc;
@@ -418,18 +418,18 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GSMsg6CUploadSaveStrc {
     /* 0x06 */ uint8_t aData[0]; // nChunkSize bytes
 }; D2_PACKED_END
 #endif // D2_DEFINED_D2GSMsg6CUploadSaveStrc
-#ifndef D2_DEFINED_D2GSPacketClt0x89
-#define D2_DEFINED_D2GSPacketClt0x89
-struct D2GSPacketClt0x89 {
+#ifndef D2_DEFINED_D2SCmdQuestEventTriggerStrc
+#define D2_DEFINED_D2SCmdQuestEventTriggerStrc
+struct D2SCmdQuestEventTriggerStrc {
     operator uint16_t() const { return *reinterpret_cast<const uint16_t*>(this); }
 
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint8_t nEventType;
 };
-#endif // D2_DEFINED_D2GSPacketClt0x89
-#ifndef D2_DEFINED_D2GSPacketSrv0x22_0x23
-#define D2_DEFINED_D2GSPacketSrv0x22_0x23
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketSrv0x22_0x23 {
+#endif // D2_DEFINED_D2SCmdQuestEventTriggerStrc
+#ifndef D2_DEFINED_D2SCmdSetSkillItemRefsStrc
+#define D2_DEFINED_D2SCmdSetSkillItemRefsStrc
+D2_PACKED_BEGIN struct __attribute__((packed)) D2SCmdSetSkillItemRefsStrc {
     /* 0x00 */ uint8_t packetId;
     /* 0x01 */ uint8_t unitType;
     /* 0x02 */ uint8_t bRemove;
@@ -439,10 +439,10 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketSrv0x22_0x23 {
     /* 0x0A */ uint8_t nLevelBonus;
     /* 0x0B */ uint8_t bBody;
 }; D2_PACKED_END
-#endif // D2_DEFINED_D2GSPacketSrv0x22_0x23
-#ifndef D2_DEFINED_D2GSPacketSrv0x26
-#define D2_DEFINED_D2GSPacketSrv0x26
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketSrv0x26 {
+#endif // D2_DEFINED_D2SCmdSetSkillItemRefsStrc
+#ifndef D2_DEFINED_D2SCmdChatStartStrc
+#define D2_DEFINED_D2SCmdChatStartStrc
+D2_PACKED_BEGIN struct __attribute__((packed)) D2SCmdChatStartStrc {
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint8_t nMessageType;
     /* 0x02 */ uint8_t nLanguage;
@@ -453,24 +453,24 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketSrv0x26 {
     /* 0x0A */ char szName[16];
     /* 0x1A */ char szMessage[256];
 }; D2_PACKED_END
-#endif // D2_DEFINED_D2GSPacketSrv0x26
-#ifndef D2_DEFINED_D2GSPacketSrv0x2C
-#define D2_DEFINED_D2GSPacketSrv0x2C
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketSrv0x2C {
-    D2GSPacketSrv0x2C() = default;
-    D2GSPacketSrv0x2C(uint64_t v) { *reinterpret_cast<uint64_t*>(this) = v; }
+#endif // D2_DEFINED_D2SCmdChatStartStrc
+#ifndef D2_DEFINED_D2SCmdPlaySoundStrc
+#define D2_DEFINED_D2SCmdPlaySoundStrc
+D2_PACKED_BEGIN struct __attribute__((packed)) D2SCmdPlaySoundStrc {
+    D2SCmdPlaySoundStrc() = default;
+    D2SCmdPlaySoundStrc(uint64_t v) { *reinterpret_cast<uint64_t*>(this) = v; }
     operator uint64_t() const { return *reinterpret_cast<const uint64_t*>(this); }
-    D2GSPacketSrv0x2C(uint8_t a0, uint8_t a1, int32_t a2, uint16_t a3) : nPacketId(a0), nUnitType(a1), nUnitGUID(a2), nSoundId(a3) {}
+    D2SCmdPlaySoundStrc(uint8_t a0, uint8_t a1, int32_t a2, uint16_t a3) : nPacketId(a0), nUnitType(a1), nUnitGUID(a2), nSoundId(a3) {}
 
     /* 0x00 */ uint8_t nPacketId; // 0x2C
     /* 0x01 */ uint8_t nUnitType; // [pUnit]
     /* 0x02 */ int32_t nUnitGUID; // [pUnit+0xc]
     /* 0x06 */ uint16_t nSoundId; // word [pUnit+0x6e]
 }; D2_PACKED_END
-#endif // D2_DEFINED_D2GSPacketSrv0x2C
-#ifndef D2_DEFINED_D2GSPacketSrv0x4C
-#define D2_DEFINED_D2GSPacketSrv0x4C
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketSrv0x4C {
+#endif // D2_DEFINED_D2SCmdPlaySoundStrc
+#ifndef D2_DEFINED_D2SCmdSkillIDStrc
+#define D2_DEFINED_D2SCmdSkillIDStrc
+D2_PACKED_BEGIN struct __attribute__((packed)) D2SCmdSkillIDStrc {
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint8_t nUnitType;
     /* 0x02 */ uint32_t dwUnitGUID;
@@ -480,10 +480,10 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketSrv0x4C {
     /* 0x0A */ uint32_t dwTargetGUID;
     /* 0x0E */ uint16_t wUnused;
 }; D2_PACKED_END
-#endif // D2_DEFINED_D2GSPacketSrv0x4C
-#ifndef D2_DEFINED_D2GSPacketSrv0x4D
-#define D2_DEFINED_D2GSPacketSrv0x4D
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketSrv0x4D {
+#endif // D2_DEFINED_D2SCmdSkillIDStrc
+#ifndef D2_DEFINED_D2SCmdSkillXYStrc
+#define D2_DEFINED_D2SCmdSkillXYStrc
+D2_PACKED_BEGIN struct __attribute__((packed)) D2SCmdSkillXYStrc {
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint8_t nUnitType;
     /* 0x02 */ uint32_t dwUnitGUID;
@@ -493,29 +493,29 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketSrv0x4D {
     /* 0x0D */ uint16_t wTargetY;
     /* 0x0F */ uint16_t wUnused;
 }; D2_PACKED_END
-#endif // D2_DEFINED_D2GSPacketSrv0x4D
-#ifndef D2_DEFINED_D2GSPacketSrv0x53
-#define D2_DEFINED_D2GSPacketSrv0x53
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketSrv0x53 {
+#endif // D2_DEFINED_D2SCmdSkillXYStrc
+#ifndef D2_DEFINED_D2SCmdActTimeOfDayStrc
+#define D2_DEFINED_D2SCmdActTimeOfDayStrc
+D2_PACKED_BEGIN struct __attribute__((packed)) D2SCmdActTimeOfDayStrc {
     /* 0x00 */ uint8_t nHeader; // 0x53
     /* 0x01 */ int32_t nCycleIndex; // day/night time index, 0-5
     /* 0x05 */ int32_t nTicks; // ticks into the current cycle
     /* 0x09 */ uint8_t bEclipse; // eclipse flag
 }; D2_PACKED_END
-#endif // D2_DEFINED_D2GSPacketSrv0x53
-#ifndef D2_DEFINED_D2GSPacketSrv0x5D
-#define D2_DEFINED_D2GSPacketSrv0x5D
-struct D2GSPacketSrv0x5D {
+#endif // D2_DEFINED_D2SCmdActTimeOfDayStrc
+#ifndef D2_DEFINED_D2SCmdQuestAlertStrc
+#define D2_DEFINED_D2SCmdQuestAlertStrc
+struct D2SCmdQuestAlertStrc {
     /* 0x00 */ uint8_t nPacketId; // 0x5D
     /* 0x01 */ uint8_t nQuestId;
     /* 0x02 */ uint8_t nAlertFlags;
     /* 0x03 */ uint8_t nFilterStatus;
     /* 0x04 */ int16_t nExtra;
 };
-#endif // D2_DEFINED_D2GSPacketSrv0x5D
-#ifndef D2_DEFINED_D2GSPacketSrv0x67
-#define D2_DEFINED_D2GSPacketSrv0x67
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketSrv0x67 {
+#endif // D2_DEFINED_D2SCmdQuestAlertStrc
+#ifndef D2_DEFINED_D2SCmdUnitChangeMonsterXYPathStrc
+#define D2_DEFINED_D2SCmdUnitChangeMonsterXYPathStrc
+D2_PACKED_BEGIN struct __attribute__((packed)) D2SCmdUnitChangeMonsterXYPathStrc {
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint32_t dwMonsterGUID;
     /* 0x05 */ uint8_t nMoveType;
@@ -527,10 +527,10 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketSrv0x67 {
     /* 0x0D */ uint16_t wVelocityPct;
     /* 0x0F */ uint8_t nParam4;
 }; D2_PACKED_END
-#endif // D2_DEFINED_D2GSPacketSrv0x67
-#ifndef D2_DEFINED_D2GSPacketSrv0x68
-#define D2_DEFINED_D2GSPacketSrv0x68
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketSrv0x68 {
+#endif // D2_DEFINED_D2SCmdUnitChangeMonsterXYPathStrc
+#ifndef D2_DEFINED_D2SCmdUnitChangeMonsterIDPathStrc
+#define D2_DEFINED_D2SCmdUnitChangeMonsterIDPathStrc
+D2_PACKED_BEGIN struct __attribute__((packed)) D2SCmdUnitChangeMonsterIDPathStrc {
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint32_t dwMonsterGUID;
     /* 0x05 */ uint8_t nMode;
@@ -544,51 +544,51 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketSrv0x68 {
     /* 0x12 */ uint16_t wVelocityPct;
     /* 0x14 */ uint8_t nParam3;
 }; D2_PACKED_END
-#endif // D2_DEFINED_D2GSPacketSrv0x68
-#ifndef D2_DEFINED_D2GSPacketSrv0x7F
-#define D2_DEFINED_D2GSPacketSrv0x7F
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketSrv0x7F {
+#endif // D2_DEFINED_D2SCmdUnitChangeMonsterIDPathStrc
+#ifndef D2_DEFINED_D2SCmdPartyStatUpdateStrc
+#define D2_DEFINED_D2SCmdPartyStatUpdateStrc
+D2_PACKED_BEGIN struct __attribute__((packed)) D2SCmdPartyStatUpdateStrc {
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint8_t nUnitType;
     /* 0x02 */ uint16_t nUnitLife;
     /* 0x04 */ int nUnitGUID;
     /* 0x08 */ short nAreaID;
 }; D2_PACKED_END
-#endif // D2_DEFINED_D2GSPacketSrv0x7F
-#ifndef D2_DEFINED_D2GSPacketSrv0x8A
-#define D2_DEFINED_D2GSPacketSrv0x8A
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketSrv0x8A {
+#endif // D2_DEFINED_D2SCmdPartyStatUpdateStrc
+#ifndef D2_DEFINED_D2SCmdNpcHailStartStrc
+#define D2_DEFINED_D2SCmdNpcHailStartStrc
+D2_PACKED_BEGIN struct __attribute__((packed)) D2SCmdNpcHailStartStrc {
     /* 0x00 */ uint8_t nPacketId; // 0x8A
     /* 0x01 */ uint8_t nUnitType; // 1
     /* 0x02 */ uint32_t nUnitGUID; // unaligned
 }; D2_PACKED_END
-#endif // D2_DEFINED_D2GSPacketSrv0x8A
-#ifndef D2_DEFINED_D2GSPacketSrv0x8C
-#define D2_DEFINED_D2GSPacketSrv0x8C
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketSrv0x8C {
+#endif // D2_DEFINED_D2SCmdNpcHailStartStrc
+#ifndef D2_DEFINED_D2SCmdPlayerFlagsStrc
+#define D2_DEFINED_D2SCmdPlayerFlagsStrc
+D2_PACKED_BEGIN struct __attribute__((packed)) D2SCmdPlayerFlagsStrc {
     /* 0x00 */ uint8_t nPacketId; // Packet opcode (0x8C)
     /* 0x01 */ uint32_t nUnitGUID; // GUID of the player whose relationship list entry this is
     /* 0x05 */ uint32_t nOtherUnitGUID; // GUID of the player the entry refers to
     /* 0x09 */ uint16_t wRelationFlags; // D2UnitPlayerListStrc.nRelationshipFlags (low word)
 }; D2_PACKED_END
-#endif // D2_DEFINED_D2GSPacketSrv0x8C
-#ifndef D2_DEFINED_D2GSPacketSrv0x8D
-#define D2_DEFINED_D2GSPacketSrv0x8D
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketSrv0x8D {
+#endif // D2_DEFINED_D2SCmdPlayerFlagsStrc
+#ifndef D2_DEFINED_D2SCmdPlayerPartyStrc
+#define D2_DEFINED_D2SCmdPlayerPartyStrc
+D2_PACKED_BEGIN struct __attribute__((packed)) D2SCmdPlayerPartyStrc {
     /* 0x00 */ uint8_t nPacketId; // 0x8D
     /* 0x01 */ int32_t nUnitGUID; // [pUnit+0xc] or -1
     /* 0x05 */ int16_t nPartyId;
 }; D2_PACKED_END
-#endif // D2_DEFINED_D2GSPacketSrv0x8D
-#ifndef D2_DEFINED_D2GSPacketSrv0x90
-#define D2_DEFINED_D2GSPacketSrv0x90
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketSrv0x90 {
+#endif // D2_DEFINED_D2SCmdPlayerPartyStrc
+#ifndef D2_DEFINED_D2SCmdPartyLocUpdateStrc
+#define D2_DEFINED_D2SCmdPartyLocUpdateStrc
+D2_PACKED_BEGIN struct __attribute__((packed)) D2SCmdPartyLocUpdateStrc {
     /* 0x00 */ uint8_t nPacketId; // Packet opcode (0x90)
     /* 0x01 */ uint32_t nPlayerGUID; // GUID of player whose roster position changed
     /* 0x05 */ int32_t nPlayerX; // X-coordinate sent by server for roster update
     /* 0x09 */ int32_t nPlayerY; // Y-coordinate sent by server for roster update
 }; D2_PACKED_END
-#endif // D2_DEFINED_D2GSPacketSrv0x90
+#endif // D2_DEFINED_D2SCmdPartyLocUpdateStrc
 #ifndef D2_DEFINED_D2InactiveItemRecordStrc
 #define D2_DEFINED_D2InactiveItemRecordStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2InactiveItemRecordStrc {
@@ -1115,9 +1115,9 @@ struct D2ObjGroupTxt {
     /* 0x32 */ uint16_t pad0x32;
 };
 #endif // D2_DEFINED_D2ObjGroupTxt
-#ifndef D2_DEFINED_D2Packet0x5aEventStructure
-#define D2_DEFINED_D2Packet0x5aEventStructure
-D2_PACKED_BEGIN struct __attribute__((packed)) D2Packet0x5aEventStructure {
+#ifndef D2_DEFINED_D2SCmdSystemMsgStrc
+#define D2_DEFINED_D2SCmdSystemMsgStrc
+D2_PACKED_BEGIN struct __attribute__((packed)) D2SCmdSystemMsgStrc {
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint8_t nMessageType;
     /* 0x02 */ uint8_t nColor;
@@ -1126,7 +1126,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2Packet0x5aEventStructure {
     /* 0x08 */ char szName1[16];
     /* 0x18 */ char szName2[16];
 }; D2_PACKED_END
-#endif // D2_DEFINED_D2Packet0x5aEventStructure
+#endif // D2_DEFINED_D2SCmdSystemMsgStrc
 #ifndef D2_DEFINED_D2PacketListStrc
 #define D2_DEFINED_D2PacketListStrc
 struct D2PacketListStrc {
@@ -1247,7 +1247,7 @@ struct D2PetStrc {
 #ifndef D2_DEFINED_D2QuestArgStrcUnion1
 #define D2_DEFINED_D2QuestArgStrcUnion1
 struct D2QuestArgStrcUnion1 {
-    /* 0x00 */ struct D2GSPacketSrv0x27_TextStrc * pTextControl;
+    /* 0x00 */ struct D2SCmdPresetTalkMessageListStrc * pTextControl;
     /* 0x04 */ int nIndex;
 };
 #endif // D2_DEFINED_D2QuestArgStrcUnion1

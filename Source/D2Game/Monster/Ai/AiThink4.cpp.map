@@ -6471,7 +6471,7 @@
       "usedTypes": [
         "D2AiParamStrc",
         "D2ClientStrc",
-        "D2GSPacketSrv0x8A",
+        "D2SCmdNpcHailStartStrc",
         "D2RoomStrc",
         "D2SeedStrc",
         "D2UnitStrc",

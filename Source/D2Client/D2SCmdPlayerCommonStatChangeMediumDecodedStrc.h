@@ -15,15 +15,17 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Data types
-#ifndef D2_DEFINED_D2GSPacket0x96Decoded
-#define D2_DEFINED_D2GSPacket0x96Decoded
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacket0x96Decoded {
+#ifndef D2_DEFINED_D2SCmdPlayerCommonStatChangeMediumDecodedStrc
+#define D2_DEFINED_D2SCmdPlayerCommonStatChangeMediumDecodedStrc
+D2_PACKED_BEGIN struct __attribute__((packed)) D2SCmdPlayerCommonStatChangeMediumDecodedStrc {
     /* 0x00 */ uint8_t nPacketId;
-    /* 0x01 */ uint16_t nStamina;
-    /* 0x03 */ uint16_t nX;
-    /* 0x05 */ uint16_t nY;
-    /* 0x07 */ uint8_t dX;
-    /* 0x08 */ uint8_t dY;
+    /* 0x01 */ uint16_t nHP;
+    /* 0x03 */ uint16_t nMP;
+    /* 0x05 */ uint16_t nStamina;
+    /* 0x07 */ uint16_t nX;
+    /* 0x09 */ uint16_t nY;
+    /* 0x0B */ uint8_t dX;
+    /* 0x0C */ uint8_t dY;
 }; D2_PACKED_END
 
-#endif // D2_DEFINED_D2GSPacket0x96Decoded
+#endif // D2_DEFINED_D2SCmdPlayerCommonStatChangeMediumDecodedStrc

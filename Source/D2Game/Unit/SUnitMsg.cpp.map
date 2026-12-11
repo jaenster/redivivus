@@ -409,7 +409,7 @@
         "D2BitBufferStrc",
         "D2ClientStrc",
         "D2DataTableTxtStrc",
-        "D2GSPacketSrv0xAA",
+        "D2SCmdUnitStateAllExStrc",
         "D2ItemStatCostTxt",
         "D2StatListExStrc",
         "D2StatStrc",
@@ -644,7 +644,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2GSPacketSrv0x2C",
+        "D2SCmdPlaySoundStrc",
         "D2UnitStrc"
       ],
       "dh": "73236ad6",

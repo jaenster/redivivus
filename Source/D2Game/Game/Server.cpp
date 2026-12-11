@@ -798,7 +798,7 @@ void __fastcall SaveAllPlayers(::SGAMEDATA * pGame) {
 // Gracefully disconnects a single client from a game. Broadcasts a 0x5A leave-game event message with char name and account name, calls CleanUpClient to remove the client from game state, sends 0xB0 ConnectionTerminated packet, then calls QServerKillConnection to close the network connection. nDisconnectReason byte is embedded in the event packet.
 // 1.14d mac: 001ad34e
 void __fastcall DisconnectClient(::SGAMEDATA * pGame, D2ClientStrc * pClient, uint8_t nDisconnectReason) {
-    D2Packet0x5aEventStructure packet0x5a;
+    D2SCmdSystemMsgStrc packet0x5a;
     int32_t nCleanupFlag;
     if (pClient) {
       int32_t nClientId;
@@ -1192,7 +1192,7 @@ static void sUpdateClients(::SGAMEDATA * pGame) {
                 }
               }
 
-              D2Packet0x5aEventStructure packet0x5a;
+              D2SCmdSystemMsgStrc packet0x5a;
               memset(&packet0x5a, 0, sizeof(packet0x5a));
               packet0x5a.nPacketId = 0x5a;
               packet0x5a.nMessageType = 2;
@@ -1263,7 +1263,7 @@ static void sUpdatePerformanceMetrics(::SGAMEDATA * pGame) {
 
 // Updates day/night environment cycle for all 5 acts. For each act, checks if cycle index changed via DrlgEnvUpdateCycleIndex. When cycle changes, extracts new cycle index/tick count/eclipse flag, refreshes all player item states (charges/durability based on light level), and broadcasts 0x53 Darkness packet to all clients in that act. Environment cycles affect visibility, light radius, and missile behavior.
 void __fastcall UpdateActEnvironments(::SGAMEDATA * pGame) {
-    D2GSPacketSrv0x53 packet0x53;
+    D2SCmdActTimeOfDayStrc packet0x53;
     BOOL bCycleChanged;
     D2UnitStrc* pPlayerUnit_lcl;
     BOOL bEclipseOut;
@@ -2399,7 +2399,7 @@ void __stdcall QServerCountObjectsAndPlayersAllGames(int32_t * pBucketCountdown)
 // Iterates every token slot in the game-server token table and, for each live game, sends a message to all connected clients. nMsgType==1 sends a structured 0x5A event packet (category 4, event 0xF, payload dwEventPayload) via BroadcastEventMessage. Any other type sends the raw pszMessage string via ChatBroadcastMessageToAllClients, truncating to 255 bytes if needed. Locks and unlocks each game around the send.
 void __stdcall QServerBroadcastPlayerMessage(int32_t nMsgType, uint32_t dwEventPayload, char * pszMessage) {
     ::SGAMEDATA* pGame;
-    D2Packet0x5aEventStructure sEvent;
+    D2SCmdSystemMsgStrc sEvent;
     uint32_t dwStackCookie;
     char cCurrent;
     uint32_t nToken;
@@ -2937,7 +2937,7 @@ void __stdcall QServerDisconnectClientFromGame(uint32_t nClientId) {
     uint32_t nToken;
     ::SGAMEDATA* pGame;
     D2ClientStrc* pClient;
-    D2Packet0x5aEventStructure byPacketType;
+    D2SCmdSystemMsgStrc byPacketType;
     int32_t nCopyLen;
     if (nClientId) {
       nToken = D2Net::Game::Server::QServerGetClientGameToken(nClientId);
@@ -2968,7 +2968,7 @@ void __stdcall QServerDisconnectClientFromGame(uint32_t nClientId) {
 // 1.14d mac: 001ad52f
 void __fastcall LeaveServer2(uint32_t nClientId, int32_t bBroadcastLeave) {
     D2ClientStrc* pClient;
-    D2Packet0x5aEventStructure sEvent;
+    D2SCmdSystemMsgStrc sEvent;
     int32_t nAddress;
     ::SGAMEDATA* pGame = FindGameByClientId(nClientId);
     if (pGame) {

@@ -15,8 +15,8 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Forward declarations
-struct D2GSPacketSrv0x5D;
-struct D2GSPacketSrv0x50;
+struct D2SCmdQuestAlertStrc;
+struct D2SCmdQuestDataStrc;
 struct D2UIMouseMsgStrc;
 struct D2UnitStrc;
 struct DC6;
@@ -121,7 +121,7 @@ int __stdcall CloseQuestLogWeird(DWORD bAdjustMouse);
 void __fastcall AcknowledgeNewQuests(int32_t nAct);
 int __fastcall ScrollCompleteCallbackClearButton(void * pUserParam, uint32_t nReason, int bDismissed);
 void __stdcall OnCloseClick(struct D2UIMouseMsgStrc * pMsg);
-void __fastcall HandleSpecialPacket(struct D2GSPacketSrv0x50 * pPacket);
+void __fastcall HandleSpecialPacket(struct D2SCmdQuestDataStrc * pPacket);
 void __stdcall CloseAndFreeImages();
 bool __stdcall IsPointInQuestLog(int32_t nX, int32_t nY);
 void __stdcall OnQuestLogMouseDown(struct D2UIMouseMsgStrc * pMsg);
@@ -130,7 +130,7 @@ void __fastcall SelectQuestByIndex(int32_t nQuestId);
 void __fastcall ClearMissileFlagCallbackMissile146(struct D2UnitStrc * pUnit);
 void __fastcall ClearMissileFlagCallbackMissile527(struct D2UnitStrc * pUnit);
 // QuestLog.cpp - Client handler for 0x5D quest state packets, plays sounds and updates UI
-void __fastcall HandleQuestStatePacket(uint32_t dwUnused, struct D2GSPacketSrv0x5D * pPacket);
+void __fastcall HandleQuestStatePacket(uint32_t dwUnused, struct D2SCmdQuestAlertStrc * pPacket);
 void __stdcall ResetNpcDialogState();
 void __stdcall ResetQuestFilterArrays();
 void __stdcall ResetQuestSelections2();

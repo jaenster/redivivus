@@ -15,18 +15,12 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Data types
-#ifndef D2_DEFINED_D2GSPacketSrv0x2A
-#define D2_DEFINED_D2GSPacketSrv0x2A
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketSrv0x2A {
+#ifndef D2_DEFINED_D2SCmdWelcomeBackStrc
+#define D2_DEFINED_D2SCmdWelcomeBackStrc
+struct D2SCmdWelcomeBackStrc {
     /* 0x00 */ uint8_t nPacketId;
-    /* 0x01 */ uint8_t nTradeType;
-    /* 0x02 */ uint8_t nResult;
-    /* 0x03 */ uint8_t field_0x3;
-    /* 0x04 */ uint8_t field_0x4;
-    /* 0x05 */ uint8_t field_0x5;
-    /* 0x06 */ uint8_t field_0x6;
-    /* 0x07 */ int nUnitGUID;
-    /* 0x0B */ int nGold;
-}; D2_PACKED_END
+    /* 0x01 */ uint8_t nAct;
+    /* 0x02 */ uint16_t nNpcID[12];
+};
 
-#endif // D2_DEFINED_D2GSPacketSrv0x2A
+#endif // D2_DEFINED_D2SCmdWelcomeBackStrc

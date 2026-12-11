@@ -1624,7 +1624,7 @@
         "PlrModesMoveToLocation"
       ],
       "usedTypes": [
-        "D2GSPacketClt0x01_WalkToLocation",
+        "D2CCmdWalkXYStrc",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2ServerIncomingStatus",
@@ -1718,7 +1718,7 @@
         "StartModeID"
       ],
       "usedTypes": [
-        "D2GSPacketClt0x02_WalkToEntity",
+        "D2CCmdWalkIDStrc",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2ServerIncomingStatus",
@@ -1760,7 +1760,7 @@
         "PlrModesMoveToLocation"
       ],
       "usedTypes": [
-        "D2GSPacketClt0x03_RunToLocation",
+        "D2CCmdRunXYStrc",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2ServerIncomingStatus",
@@ -1804,7 +1804,7 @@
         "StartModeID"
       ],
       "usedTypes": [
-        "D2GSPacketClt0x04_RunToEntity",
+        "D2CCmdRunIDStrc",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2ServerIncomingStatus",
@@ -1893,7 +1893,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2Packet0x5aEventStructure",
+        "D2SCmdSystemMsgStrc",
         "D2UnitStrc",
         "uint32_t"
       ],
@@ -2042,7 +2042,7 @@
         "sCastSkillOnLocation"
       ],
       "usedTypes": [
-        "D2GSPacketClt0x05_LeftSkillOnLocation",
+        "D2CCmdLSkillXYStrc",
         "D2SkillStrc",
         "D2UnitStrc",
         "SGAMEDATA",
@@ -2090,7 +2090,7 @@
         "sProcessSkillOnEntity"
       ],
       "usedTypes": [
-        "D2GSPacketClt0x06_LeftSkillOnEntity",
+        "D2CCmdLStartSkillIDStrc",
         "D2SkillStrc",
         "D2UnitStrc",
         "SGAMEDATA",
@@ -2138,7 +2138,7 @@
         "sProcessSkillOnEntity"
       ],
       "usedTypes": [
-        "D2GSPacketClt0x07_LeftSkillOnEntityEx",
+        "D2CCmdLStartSkillIDShiftStrc",
         "D2SkillStrc",
         "D2UnitStrc",
         "SGAMEDATA",
@@ -2184,7 +2184,7 @@
         "ReceiveLeftSkillOnLocation"
       ],
       "usedTypes": [
-        "D2GSPacketClt0x08_LeftSkillOnLocationEx",
+        "D2CCmdLPathSkillXYStrc",
         "D2SkillStrc",
         "D2UnitStrc",
         "SGAMEDATA",
@@ -2229,7 +2229,7 @@
         "ReceiveLeftSkillOnEntity"
       ],
       "usedTypes": [
-        "D2GSPacketClt0x09_LeftSkillOnEntityEx2",
+        "D2CCmdLPathSkillIDStrc",
         "D2SkillStrc",
         "D2UnitStrc",
         "SGAMEDATA",
@@ -2274,7 +2274,7 @@
         "ReceiveLeftSkillOnEntityEx"
       ],
       "usedTypes": [
-        "D2GSPacketClt0x0A_LeftSkillOnEntityEx3",
+        "D2CCmdLPathSkillIDShiftStrc",
         "D2SkillStrc",
         "D2UnitStrc",
         "SGAMEDATA",
@@ -2361,7 +2361,7 @@
         "sCastSkillOnLocation"
       ],
       "usedTypes": [
-        "D2GSPacketClt0x0C_RightSkillOnLocation",
+        "D2CCmdRSkillXYStrc",
         "D2SkillStrc",
         "D2UnitStrc",
         "SGAMEDATA",
@@ -2409,7 +2409,7 @@
         "sProcessSkillOnEntity"
       ],
       "usedTypes": [
-        "D2GSPacketClt0x0D_RightSkillOnEntity",
+        "D2CCmdRStartSkillIDStrc",
         "D2SkillStrc",
         "D2UnitStrc",
         "SGAMEDATA",
@@ -2456,7 +2456,7 @@
         "sProcessSkillOnEntity"
       ],
       "usedTypes": [
-        "D2GSPacketClt0x0E_RightSkillOnEntityEx",
+        "D2CCmdRStartSkillIDShiftStrc",
         "D2SkillStrc",
         "D2UnitStrc",
         "SGAMEDATA",
@@ -2501,7 +2501,7 @@
         "ReceiveRightSkillOnLocation"
       ],
       "usedTypes": [
-        "D2GSPacketClt0x0F_RightSkillOnLocationEx",
+        "D2CCmdRPathSkillXYStrc",
         "D2SkillStrc",
         "D2UnitStrc",
         "SGAMEDATA",
@@ -2546,7 +2546,7 @@
         "ReceiveRightSkillOnEntity"
       ],
       "usedTypes": [
-        "D2GSPacketClt0x10_RightSkillOnEntityEx2",
+        "D2CCmdRPathSkillIDStrc",
         "D2SkillStrc",
         "D2UnitStrc",
         "SGAMEDATA",
@@ -2591,7 +2591,7 @@
         "ReceiveRightSkillOnEntityEx"
       ],
       "usedTypes": [
-        "D2GSPacketClt0x11_RightSkillOnEntityEx3",
+        "D2CCmdRPathSkillIDShiftStrc",
         "D2SkillStrc",
         "D2UnitStrc",
         "SGAMEDATA",
@@ -2634,7 +2634,7 @@
         "SetState"
       ],
       "usedTypes": [
-        "D2GSPacketClt0x12_CancelChanneledSkill",
+        "D2CCmdStopChannelSkillStrc",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2ServerIncomingStatus",
@@ -2684,7 +2684,7 @@
         "SetEvent"
       ],
       "usedTypes": [
-        "D2GSPacketClt0x14_OverheadMessage",
+        "D2CCmdOverheadMessageStrc",
         "D2HoverTextStrc",
         "D2UnitStrc",
         "SGAMEDATA",
@@ -2770,7 +2770,7 @@
       "usedTypes": [
         "D2ChatBroadcastCtx",
         "D2ClientStrc",
-        "D2GSPacketSrv0x26",
+        "D2SCmdChatStartStrc",
         "D2UnitStrc",
         "SGAMEDATA",
         "uint32_t"
@@ -2810,7 +2810,7 @@
       "usedTypes": [
         "D2ChatBroadcastCtx",
         "D2ClientStrc",
-        "D2GSPacketSrv0x26",
+        "D2SCmdChatStartStrc",
         "D2UnitStrc",
         "SGAMEDATA",
         "int32_t",
@@ -2838,7 +2838,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2GSPacketSrv0x26"
+        "D2SCmdChatStartStrc"
       ],
       "paramStorage": [
         [
@@ -2881,9 +2881,9 @@
         "D2ChatBroadcastCtx",
         "D2ChatMessage",
         "D2ClientStrc",
-        "D2GSPacketClt0x15_ChatMessage",
+        "D2CCmdChatMessageStrc",
         "D2GSPacketSrv0x",
-        "D2Packet0x5aEventStructure",
+        "D2SCmdSystemMsgStrc",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2ServerIncomingStatus",
@@ -2998,7 +2998,7 @@
         "ForEachClient"
       ],
       "usedTypes": [
-        "D2Packet0x5aEventStructure",
+        "D2SCmdSystemMsgStrc",
         "SGAMEDATA"
       ],
       "dh": "25a42c01",
@@ -3029,7 +3029,7 @@
         "ReceiveInteractWithEntity"
       ],
       "usedTypes": [
-        "D2GSPacketClt0x13_InteractWithEntity",
+        "D2CCmdInteractStrc",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2ServerIncomingStatus",
@@ -3070,7 +3070,7 @@
         "InteractOrPick"
       ],
       "usedTypes": [
-        "D2GSPacketClt0x16_PickUpItem",
+        "D2CCmdOperateItemStrc",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2ServerIncomingStatus",
@@ -3115,7 +3115,7 @@
         "DropItemFromPlayer"
       ],
       "usedTypes": [
-        "D2GSPacketClt0x17_DropItem",
+        "D2CCmdDropItemGroundStrc",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2ServerIncomingStatus",
@@ -3164,7 +3164,7 @@
         "IsInteractingWithPlayer"
       ],
       "usedTypes": [
-        "D2GSPacketClt0x18_InsertItemToBuffer",
+        "D2CCmdInsertItemInvGridStrc",
         "D2RoomStrc",
         "D2UnitStrc",
         "SGAMEDATA",
@@ -3213,7 +3213,7 @@
         "SendInventoryFullMessage"
       ],
       "usedTypes": [
-        "D2GSPacketClt0x19_RemoveItemFromBuffer",
+        "D2CCmdRemoveItemInvGridStrc",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2ServerIncomingStatus",
@@ -3257,7 +3257,7 @@
         "FindUnitFromTable"
       ],
       "usedTypes": [
-        "D2GSPacketClt0x1A_EquipItem",
+        "D2CCmdInsertItemBodyStrc",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2ServerIncomingStatus",
@@ -3299,7 +3299,7 @@
         "EquipItemToSwapBodyLoc"
       ],
       "usedTypes": [
-        "D2GSPacketClt0x1B_UnequipItem",
+        "D2CCmdInsertRmvOppItemBodyStrc",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2ServerIncomingStatus",
@@ -3343,7 +3343,7 @@
         "TakeItemFromBodyLoc"
       ],
       "usedTypes": [
-        "D2GSPacketClt0x1C_UnequipToCursor",
+        "D2CCmdRemoveItemBodyStrc",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2ServerIncomingStatus",
@@ -3389,7 +3389,7 @@
         "Swap2HandItem"
       ],
       "usedTypes": [
-        "D2GSPacketClt0x1D_Swap2HandItem",
+        "D2CCmdSwapItemBodyStrc",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2ServerIncomingStatus",
@@ -3434,7 +3434,7 @@
         "EquipItemToBodyLoc2"
       ],
       "usedTypes": [
-        "D2GSPacketClt0x1E_RemoveItemFromBelt",
+        "D2CCmdDoubleSwapItemBodyStrc",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2ServerIncomingStatus",
@@ -3480,7 +3480,7 @@
         "ExchangeInventoryItem"
       ],
       "usedTypes": [
-        "D2GSPacketClt0x1F_SwapCursorAndGridItem",
+        "D2CCmdSwapItemInvGridStrc",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2ServerIncomingStatus",
@@ -3526,7 +3526,7 @@
         "FindUnitFromTable"
       ],
       "usedTypes": [
-        "D2GSPacketClt0x20_UseItemAtLocation",
+        "D2CCmdUseItemInvGridStrc",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2ServerIncomingStatus",
@@ -3569,7 +3569,7 @@
         "UseItemOnItem"
       ],
       "usedTypes": [
-        "D2GSPacketClt0x27_UseItemOnItem",
+        "D2CCmdUseItemOnItemStrc",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2ServerIncomingStatus",
@@ -3611,7 +3611,7 @@
         "StackItem"
       ],
       "usedTypes": [
-        "D2GSPacketClt0x21_MergeStackables",
+        "D2CCmdStackItemStrc",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2ServerIncomingStatus",
@@ -3653,7 +3653,7 @@
         "RemoveStackItem"
       ],
       "usedTypes": [
-        "D2GSPacketClt0x22_ItemToBelt",
+        "D2CCmdUnstackItemStrc",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2ServerIncomingStatus",
@@ -3695,7 +3695,7 @@
         "TryPlaceInBelt"
       ],
       "usedTypes": [
-        "D2GSPacketClt0x23_ItemToBelt",
+        "D2CCmdInsertItemBeltStrc",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2ServerIncomingStatus",
@@ -3739,7 +3739,7 @@
         "BeltTakeItem"
       ],
       "usedTypes": [
-        "D2GSPacketClt0x24_ItemFromBelt",
+        "D2CCmdRemoveItemBeltStrc",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2ServerIncomingStatus",
@@ -3782,7 +3782,7 @@
         "BeltSwapItem"
       ],
       "usedTypes": [
-        "D2GSPacketClt0x25_SwapBeltItem",
+        "D2CCmdSwapItemBeltStrc",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2ServerIncomingStatus",
@@ -3827,7 +3827,7 @@
         "UseItemAtCoords"
       ],
       "usedTypes": [
-        "D2GSPacketClt0x26_UseItemAtPlayerCoords",
+        "D2CCmdUseItemStrc",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2ServerIncomingStatus",
@@ -3874,7 +3874,7 @@
         "FindUnitFromTable"
       ],
       "usedTypes": [
-        "D2GSPacketClt0x28_SocketItem",
+        "D2CCmdInsertItemItemInvStrc",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2ServerIncomingStatus",
@@ -3918,7 +3918,7 @@
         "InsertScrollIntoBook"
       ],
       "usedTypes": [
-        "D2GSPacketClt0x29_ScrollIntoBook",
+        "D2CCmdInvAddScrollToBookStrc",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2ServerIncomingStatus",
@@ -3961,7 +3961,7 @@
         "PlaceItemInCube"
       ],
       "usedTypes": [
-        "D2GSPacketClt0x2A_ItemToCube",
+        "D2CCmdInvTransmogrifyBoxStrc",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2ServerIncomingStatus",
@@ -4178,7 +4178,7 @@
         "NpcStateMoveState0To1"
       ],
       "usedTypes": [
-        "D2GSPacketClt0x2F_NpcInteract",
+        "D2CCmdGetQuestDialogStrc",
         "D2MonsterAiStrc",
         "D2UnitStrc",
         "SGAMEDATA",
@@ -4223,7 +4223,7 @@
         "FreeAndResetAiSub"
       ],
       "usedTypes": [
-        "D2GSPacketClt0x30_NpcCancelDialog",
+        "D2CCmdEndQuestDialogStrc",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2ServerIncomingStatus",
@@ -4265,7 +4265,7 @@
         "OnNpcGossip"
       ],
       "usedTypes": [
-        "D2GSPacketClt0x31_NpcGossip",
+        "D2CCmdQuestDialogStrc",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2ServerIncomingStatus",
@@ -4306,7 +4306,7 @@
         "HandleBuyConfirmation"
       ],
       "usedTypes": [
-        "D2GSPacketClt0x32_NpcBuyConfirm",
+        "D2CCmdPurchaseTransactionStrc",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2ServerIncomingStatus",
@@ -4347,7 +4347,7 @@
         "SellItem"
       ],
       "usedTypes": [
-        "D2GSPacketClt0x33_NpcSell",
+        "D2CCmdSellTransactionStrc",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2ServerIncomingStatus",
@@ -4388,7 +4388,7 @@
         "ProcessRepair"
       ],
       "usedTypes": [
-        "D2GSPacketClt0x35_NpcRepair",
+        "D2CCmdRepairTransactionStrc",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2ServerIncomingStatus",
@@ -4429,7 +4429,7 @@
         "HandleIdentify"
       ],
       "usedTypes": [
-        "D2GSPacketClt0x34_CainIdentify",
+        "D2CCmdIdentifyTransactionStrc",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2ServerIncomingStatus",
@@ -4470,7 +4470,7 @@
         "CheckAndProcessMercHire"
       ],
       "usedTypes": [
-        "D2GSPacketClt0x36_HireMerc",
+        "D2CCmdHireMercenaryTransactionStrc",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2ServerIncomingStatus",
@@ -4511,7 +4511,7 @@
         "ResurrectMerc"
       ],
       "usedTypes": [
-        "D2GSPacketClt0x62_ResurrectMerc",
+        "D2CCmdRezzMercenaryTransactionStrc",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2ServerIncomingStatus",
@@ -4554,7 +4554,7 @@
         "CheckCanIdentify"
       ],
       "usedTypes": [
-        "D2GSPacketClt0x37_GambleConfirm",
+        "D2CCmdIdentifyGambleTransactionStrc",
         "D2UnitDataPlayerStrc",
         "D2UnitStrc",
         "SGAMEDATA",
@@ -4597,7 +4597,7 @@
         "UseMenu"
       ],
       "usedTypes": [
-        "D2GSPacketClt0x38_NpcMenuSelect",
+        "D2CCmdSubscribeToVendorStrc",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2ServerIncomingStatus",
@@ -4678,7 +4678,7 @@
         "PlayerAssignStatPoint"
       ],
       "usedTypes": [
-        "D2GSPacketClt0x3A_AllocStatPoint",
+        "D2CCmdStatChangeStrc",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2ServerIncomingStatus",
@@ -4729,7 +4729,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2GSPacketClt0x3B_AllocSkillPoint",
+        "D2CCmdNewSkillStrc",
         "D2SkillStrc",
         "D2UnitStrc",
         "SGAMEDATA",
@@ -4778,7 +4778,7 @@
         "InitRightSkill"
       ],
       "usedTypes": [
-        "D2GSPacketClt0x3C_SelectSkill",
+        "D2CCmdSetSkillStrc",
         "D2SkillStrc",
         "D2UnitStrc",
         "SGAMEDATA",
@@ -4822,7 +4822,7 @@
         "UpdateCollisionOnModeChange"
       ],
       "usedTypes": [
-        "D2GSPacketClt0x3D_ActivateObject",
+        "D2CCmdCheckDoorCollisionStrc",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2ServerIncomingStatus",
@@ -4872,7 +4872,7 @@
         "HandleClientQuestMessage"
       ],
       "usedTypes": [
-        "D2GSPacketClt0x3E_QuestItemPickup",
+        "D2CCmdReadQuestScrollStrc",
         "D2RoomStrc",
         "D2UnitStrc",
         "SGAMEDATA",
@@ -4917,7 +4917,7 @@
         "InitUpdateEventAttachEventSound"
       ],
       "usedTypes": [
-        "D2GSPacketClt0x3F_PlayEmote",
+        "D2CCmdPlaySoundStrc",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2ServerIncomingStatus",
@@ -4958,7 +4958,7 @@
         "RefreshQuestDataForUnit"
       ],
       "usedTypes": [
-        "D2GSPacketClt0x40_RefreshQuestData",
+        "D2CCmdRequestQuestStatusStrc",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2ServerIncomingStatus",
@@ -5021,7 +5021,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2GSPacketClt0x41_Resurrect",
+        "D2CCmdRestartStrc",
         "D2RoomStrc",
         "D2SkillStrc",
         "D2UnitStrc",
@@ -5067,7 +5067,7 @@
         "PartyScreenDispatchAction"
       ],
       "usedTypes": [
-        "D2GSPacketClt0x5D_PartyScreenToggle",
+        "D2CCmdPartyParamStrc",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2ServerIncomingStatus",
@@ -5109,7 +5109,7 @@
         "PartyScreenDispatchAction"
       ],
       "usedTypes": [
-        "D2GSPacketClt0x5E_PartyScreenAction",
+        "D2CCmdPartyActionStrc",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2ServerIncomingStatus",
@@ -5230,7 +5230,7 @@
         "sOrficeStaffCheck"
       ],
       "usedTypes": [
-        "D2GSPacketClt0x44_StaffInOrifice",
+        "D2CCmdInsertItemObjectStrc",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2ServerIncomingStatus",
@@ -5367,7 +5367,7 @@
         "sCanInteractWithMerc"
       ],
       "usedTypes": [
-        "D2GSPacketClt0x46_NpcInteractMerc",
+        "D2CCmdHireableInteractStrc",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2ServerIncomingStatus",
@@ -5410,7 +5410,7 @@
         "sCanInteractWithMerc"
       ],
       "usedTypes": [
-        "D2GSPacketClt0x47_CommandMercenary",
+        "D2CCmdHireableMoveStrc",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2ServerIncomingStatus",
@@ -5453,7 +5453,7 @@
         "ClearCutsceneFlag"
       ],
       "usedTypes": [
-        "D2GSPacketClt0x48_CutsceneOver",
+        "D2CCmdCutsceneDoneStrc",
         "D2UnitDataPlayerStrc",
         "D2UnitStrc",
         "SGAMEDATA",
@@ -5502,7 +5502,7 @@
         "TakeWaypoint"
       ],
       "usedTypes": [
-        "D2GSPacketClt0x49_TakeWaypoint",
+        "D2CCmdWarpToWaypointStrc",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2ServerIncomingStatus",
@@ -5545,7 +5545,7 @@
         "UnsetSpokenWithNPCIntro2"
       ],
       "usedTypes": [
-        "D2GSPacketClt0x4D_ResetNpcIntroFlag",
+        "D2CCmdHeardWelcomeStrc",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2ServerIncomingStatus",
@@ -5588,7 +5588,7 @@
         "RoomLinkUnitToUpdateList"
       ],
       "usedTypes": [
-        "D2GSPacketClt0x4B_ForceUnitUpdate",
+        "D2CCmdRequestUnitUpdateStrc",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2ServerIncomingStatus",
@@ -5631,7 +5631,7 @@
         "Transmorgify"
       ],
       "usedTypes": [
-        "D2GSPacketClt0x4C_TransmogrifyItem2",
+        "D2CCmdTransmogrifyItemStrc",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2ServerIncomingStatus",
@@ -5672,7 +5672,7 @@
         "ClickButton"
       ],
       "usedTypes": [
-        "D2GSPacketClt0x4F_ClickButton",
+        "D2CCmdClickButtonStrc",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2ServerIncomingStatus",
@@ -5715,7 +5715,7 @@
         "GoldDropGoldFromInventory"
       ],
       "usedTypes": [
-        "D2GSPacketClt0x50_DropGold",
+        "D2CCmdPlayerDropGoldStrc",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2ServerIncomingStatus",
@@ -5758,7 +5758,7 @@
         "SetHotkey"
       ],
       "usedTypes": [
-        "D2GSPacketClt0x51_SetHotkey",
+        "D2CCmdSetHotkeyStrc",
         "D2SkillStrc",
         "D2UnitStrc",
         "SGAMEDATA",
@@ -5843,7 +5843,7 @@
         "ChangeAnimMode"
       ],
       "usedTypes": [
-        "D2GSPacketClt0x53_StartRunning",
+        "D2CCmdWalkToRunStrc",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2ServerIncomingStatus",
@@ -5884,7 +5884,7 @@
         "ChangeAnimMode"
       ],
       "usedTypes": [
-        "D2GSPacketClt0x54_StopRunning",
+        "D2CCmdRunToWalkStrc",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2ServerIncomingStatus",
@@ -5926,7 +5926,7 @@
         "SetQuestState"
       ],
       "usedTypes": [
-        "D2GSPacketClt0x58_MarkQuestDone",
+        "D2CCmdQuestCompleteSeenStrc",
         "D2UnitDataPlayerStrc",
         "D2UnitStrc",
         "SGAMEDATA",
@@ -5975,7 +5975,7 @@
         "SetAiArgument"
       ],
       "usedTypes": [
-        "D2GSPacketClt0x59_CommandNPC",
+        "D2CCmdMoveNPCStrc",
         "D2MonStatsTxt",
         "D2UnitStrc",
         "SGAMEDATA",
@@ -6221,7 +6221,7 @@
         "WeaponSwap"
       ],
       "usedTypes": [
-        "D2GSPacketClt0x60_WeaponSwap",
+        "D2CCmdWeaponSwapStrc",
         "D2SkillStrc",
         "D2UnitStrc",
         "SGAMEDATA",
@@ -6442,7 +6442,7 @@
         "sMercCanEquipItem"
       ],
       "usedTypes": [
-        "D2GSPacketClt0x61_MercEquipItem",
+        "D2CCmdSwapItemHireableStrc",
         "D2SkillStrc",
         "D2UnitStrc",
         "SGAMEDATA",
@@ -6512,7 +6512,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2GSPacketClt0x63_ItemToBeltAuto",
+        "D2CCmdGridToBeltStrc",
         "D2InventoryStrc",
         "D2UnitStrc",
         "SGAMEDATA",
@@ -6556,7 +6556,7 @@
         "ReceiveWardenResponseReturnOk"
       ],
       "usedTypes": [
-        "D2GSPacketClt0x66_WardenStub",
+        "D2CCmdWardenResponseStrc",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2ServerIncomingStatus",
@@ -6655,7 +6655,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2Packet0x5aEventStructure",
+        "D2SCmdSystemMsgStrc",
         "D2UnitStrc",
         "SGAMEDATA",
         "eD2UnitType",

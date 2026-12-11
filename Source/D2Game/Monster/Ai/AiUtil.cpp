@@ -2,7 +2,7 @@
 
 #include "Source/D2Game/Monster/Ai/AI.h"
 #include "Source/D2Client/D2ClientStrc.h"
-#include "Source/D2Client/D2GSPacketSrv0x27.h"
+#include "Source/D2Client/D2SCmdPresetTalkStrc.h"
 #include "Source/D2Client/Game/Game/SGAMEDATA.h"
 #include "Source/D2Client/Unit/Monster.h"
 #include "Source/D2Common/D2Common.h"

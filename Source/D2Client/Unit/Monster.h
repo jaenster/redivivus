@@ -67,15 +67,15 @@ struct D2ClientMonAnimModeEntryStrc {
 };
 
 #endif // D2_DEFINED_D2ClientMonAnimModeEntryStrc
-#ifndef D2_DEFINED_D2GSPacketSrv0x98
-#define D2_DEFINED_D2GSPacketSrv0x98
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketSrv0x98 {
+#ifndef D2_DEFINED_D2SCmdSetSpawnerMonsterStrc
+#define D2_DEFINED_D2SCmdSetSpawnerMonsterStrc
+D2_PACKED_BEGIN struct __attribute__((packed)) D2SCmdSetSpawnerMonsterStrc {
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint32_t nUnitGUID;
     /* 0x05 */ uint16_t wValue;
 }; D2_PACKED_END
 
-#endif // D2_DEFINED_D2GSPacketSrv0x98
+#endif // D2_DEFINED_D2SCmdSetSpawnerMonsterStrc
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
 struct D2MercInitArgStrc {
     D2MercInitArgStrc() = default;
@@ -371,7 +371,7 @@ uint32_t __fastcall NpcmenuParseSpeechData(struct D2UnitStrc * pUnit, uint8_t * 
 // Client-side initialization of a mercenary unit from a network packet. Sets ISMERC|TARGETABLE flags, reads the name/seed from the packet, rolls stats via RollMercStats using the current player's level and difficulty, then assigns skills (id, level, mode) from the HirelingTxt table, sets the localized name, and recalculates equipped item stats.
 void __fastcall MercInitFromPacket(struct D2UnitStrc * pUnit, struct D2MercInitArgStrc * pMercInit);
 int __fastcall CanBeConverted(struct D2UnitStrc * pUnit);
-void __fastcall CMonstersSetSpawnerMonsterClass(struct D2GSPacketSrv0x98 * pPacket);
+void __fastcall CMonstersSetSpawnerMonsterClass(struct D2SCmdSetSpawnerMonsterStrc * pPacket);
 // Client-side monster animation tick / end-of-cycle event dispatcher. Fires MonsterMessage(9) when SplEndDeath is set and both target coords are zero at the end of the frame cycle. Then switches on mode (nParam+4): advances the frame, clears collision/size, sets a path-point flag, or resets size to 0x100 depending on mode 0-3.
 uint32_t __fastcall UpdateMonsterAnimByMode(struct D2UnitStrc * pUnit, struct D2ClientMonAnimModeEntryStrc * pAnimModeEntry);
 // Client-side per-frame update tick for a monster/NPC unit (param is the unit; aliased as D2DynamicPathStrc). Skips if frozen-and-inactive; reads the unit's animation-mode entry, advances path/trail-effect stepping for walk modes, resolves the client-side target unit from the server path, periodically recalculates pathing, and faces the player when nearby. Computes name-color and the per-anim-mode completion flag, casts queued skill missiles, dispatches unique-mod get-hit handlers, interpolates path direction, fires the skill-anim-end handler, may spawn missile 0x1de on a DOUPDATE object, runs damage-state skill effects, and updates SFX/footstep sounds.

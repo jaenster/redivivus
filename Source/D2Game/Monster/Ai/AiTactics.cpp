@@ -2,7 +2,7 @@
 
 #include "Source/D2Game/Monster/Ai/AI.h"
 #include "Source/D2Client/D2ClientStrc.h"
-#include "Source/D2Client/D2GSPacketSrv0x27.h"
+#include "Source/D2Client/D2SCmdPresetTalkStrc.h"
 #include "Source/D2Client/Game/Game/SGAMEDATA.h"
 #include "Source/D2Client/Unit/Monster.h"
 #include "Source/D2Common/D2Common.h"
@@ -446,13 +446,13 @@ int32_t __fastcall WalkRandomOffset(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uin
     return StartMonsterMove(pGame, pUnit, nullptr, Walk, nOffsetX + nX, nOffsetY + nY, '\x01', '\0');
 }
 
-// Sends an NPC dialogue message to a player, either as a 0x27 NPC-info network packet (bSendPacket != 0) or as a hover-text overlay on the NPC unit (bSendPacket == 0). In packet mode, builds a minimal D2GSPacketSrv0x27 with one message entry and sends it to the player's client. In hover mode, formats the message index into a string, allocates a D2HoverTextStrc on the NPC, links it to the room update list, sets UNITFLAG_HASTXTMSG, and schedules an expiry event (event type 6). No-ops if nMessageId is 0.
+// Sends an NPC dialogue message to a player, either as a 0x27 NPC-info network packet (bSendPacket != 0) or as a hover-text overlay on the NPC unit (bSendPacket == 0). In packet mode, builds a minimal D2SCmdPresetTalkStrc with one message entry and sends it to the player's client. In hover mode, formats the message index into a string, allocates a D2HoverTextStrc on the NPC, links it to the room update list, sets UNITFLAG_HASTXTMSG, and schedules an expiry event (event type 6). No-ops if nMessageId is 0.
 // @sourcefile .\Ai\AiTatics.cpp
 // 1.14d mac: 001a39ac
 void __fastcall SendNpcMessageOrHoverText(::SGAMEDATA * pGame, D2UnitStrc * pNpc, D2UnitStrc * pPlayer, uint32_t nMessageId, BOOL bSendPacket) {
     D2ClientStrc* pClient;
     D2HoverTextStrc* pHover;
-    D2GSPacketSrv0x27 sNpcInfoPacket;
+    D2SCmdPresetTalkStrc sNpcInfoPacket;
     char szMessageIdStr[12];
     if ((uint16_t)nMessageId > 0 && (uint16_t)nMessageId <= 0xffff) {
       if (bSendPacket) {

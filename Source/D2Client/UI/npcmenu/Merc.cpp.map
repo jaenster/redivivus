@@ -17,7 +17,7 @@
         "AddMercForHireToGlobalList"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x4E"
+        "D2SCmdAddToMercenaryListStrc"
       ],
       "dh": "f4cb9291",
       "paramStorage": [
@@ -137,7 +137,7 @@
         "IterateItemsWithCallback"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x8A",
+        "D2SCmdNpcHailStartStrc",
         "D2UnitStrc",
         "int32_t"
       ],

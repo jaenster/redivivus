@@ -233,7 +233,7 @@
         "OverheadGetMessageType0"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x27_TextStrc",
+        "D2SCmdPresetTalkMessageListStrc",
         "int16_t",
         "uint16_t"
       ],
@@ -405,7 +405,7 @@
         "FreeDialogStrc"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x27_TextStrc",
+        "D2SCmdPresetTalkMessageListStrc",
         "D2UnitStrc",
         "int32_t"
       ],
@@ -886,7 +886,7 @@
         "UnitGetFromId"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x50",
+        "D2SCmdQuestDataStrc",
         "D2UnitStrc",
         "int32_t"
       ],
@@ -1499,7 +1499,7 @@
         "MarkNpcSpeechesUpdated"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x91",
+        "D2SCmdWelcomeBackStrc",
         "uint16_t",
         "uint8_t"
       ],
@@ -2697,7 +2697,7 @@
         "GetItemsTxtCode"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x27_TextStrc",
+        "D2SCmdPresetTalkMessageListStrc",
         "D2UnitStrc",
         "POINT",
         "WCHAR",
@@ -2879,7 +2879,7 @@
         "SoundPlaySound"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x2A",
+        "D2SCmdTransactionResultsStrc",
         "D2UnitStrc",
         "eD2UnitStat",
         "uint16_t"
@@ -3259,7 +3259,7 @@
         "sHandleMenuSelection"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x27_TextStrc",
+        "D2SCmdPresetTalkMessageListStrc",
         "D2UnitStrc",
         "int32_t",
         "uint16_t",

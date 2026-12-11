@@ -970,7 +970,7 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
 // Q14 (The Seven Tombs / Act2 Q6). Sends packet 0x50 QuestSpecial type 0xd to the operating player's client: the offset (Tal Rasha tomb levelId - 0x42) of the true Horadric-orifice tomb, so the client can mark the correct tomb symbol on the map. Caches the chosen tombLevelId into A2Q6 quest-specific data. No quest-state transition.
 // 1.14d mac: 0022987e
 void __fastcall SendTombLevelInfo(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    D2GSPacketSrv0x50 sPacket;
+    D2SCmdQuestDataStrc sPacket;
     D2QuestDataStrc* pSevenTombsData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheSevenTombs);
     sPacket.nPacketId = 'P';
     sPacket.nMessageType = 0xd;
@@ -1259,7 +1259,7 @@ void __fastcall CompleteHoradricStaffOnPartyMember(::SGAMEDATA * pGame, D2UnitSt
 BOOL __fastcall OperateFuncUseHoradricOrifice(D2ObjectOperateFnArg * pOperation) {
     uint32_t nOrificeGUID;
     eD2ObjectAnimMode eOrificeAnimMode;
-    D2GSPacketSrv0x58 sPacket;
+    D2SCmdItemAcceptStrc sPacket;
     D2QuestDataStrc* pSevenTombsData = GetQuestDataByQuestNoInternal(pOperation->sArg.pGame, QUESTINT_TheSevenTombs);
     if (!pSevenTombsData) {
       return 0;

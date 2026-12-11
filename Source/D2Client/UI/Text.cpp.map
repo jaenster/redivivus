@@ -124,7 +124,7 @@
         "PartyGetPanelInvGoldBtn"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x27_TextStrc"
+        "D2SCmdPresetTalkMessageListStrc"
       ],
       "dh": "9d17ad97"
     },
@@ -1107,7 +1107,7 @@
         "GetFlag"
       ],
       "usedTypes": [
-        "D2Packet0x5aEventStructure",
+        "D2SCmdSystemMsgStrc",
         "D2RosterStrc",
         "D2UnitStrc",
         "WCHAR",
@@ -1165,7 +1165,7 @@
       "usedTypes": [
         "D2MonStatsTxt",
         "D2ObjectsTxt",
-        "D2Packet0x5aEventStructure",
+        "D2SCmdSystemMsgStrc",
         "D2RoomStrc",
         "D2SuperUniquesTxt",
         "D2UnitStrc",
@@ -1319,7 +1319,7 @@
         "Free"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x76",
+        "D2SCmdChatEndStrc",
         "D2UnitStrc"
       ],
       "dh": "8d4ddb9d",
@@ -1344,7 +1344,7 @@
         "GetOverheadGlobalPointer"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x27_TextStrc"
+        "D2SCmdPresetTalkMessageListStrc"
       ],
       "dh": "8b0b3cac"
     },
@@ -1583,7 +1583,7 @@
         "HandleScrollLinePacket"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x50"
+        "D2SCmdQuestDataStrc"
       ],
       "dh": "2838e37f",
       "paramStorage": [
@@ -2330,7 +2330,7 @@
         "ShowScrollingText"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x27",
+        "D2SCmdPresetTalkStrc",
         "D2HoverTextStrc",
         "D2UnitStrc"
       ],

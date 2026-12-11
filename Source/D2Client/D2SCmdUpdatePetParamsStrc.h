@@ -15,13 +15,16 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Data types
-#ifndef D2_DEFINED_D2GSPacketSrv0x8E
-#define D2_DEFINED_D2GSPacketSrv0x8E
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketSrv0x8E {
+#ifndef D2_DEFINED_D2SCmdUpdatePetParamsStrc
+#define D2_DEFINED_D2SCmdUpdatePetParamsStrc
+struct D2SCmdUpdatePetParamsStrc {
     /* 0x00 */ uint8_t nPacketId;
-    /* 0x01 */ bool nAssign;
-    /* 0x02 */ int nOwnerGUID;
-    /* 0x06 */ int nCorpseGUID;
-}; D2_PACKED_END
+    /* 0x01 */ uint8_t nSkillId;
+    /* 0x02 */ short nRosterType;
+    /* 0x04 */ int nOwnerGUID;
+    /* 0x08 */ int nMercGUID;
+    /* 0x0C */ int nSeed2;
+    /* 0x10 */ int nInitSeed;
+};
 
-#endif // D2_DEFINED_D2GSPacketSrv0x8E
+#endif // D2_DEFINED_D2SCmdUpdatePetParamsStrc

@@ -2,7 +2,7 @@
 
 #include "Source/D2Game/Monster/Ai/AI.h"
 #include "Source/D2Client/D2ClientStrc.h"
-#include "Source/D2Client/D2GSPacketSrv0x27.h"
+#include "Source/D2Client/D2SCmdPresetTalkStrc.h"
 #include "Source/D2Client/Game/Game/SGAMEDATA.h"
 #include "Source/D2Client/Unit/Monster.h"
 #include "Source/D2Common/D2Common.h"
@@ -8108,7 +8108,7 @@ void __fastcall ThinkWussie(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamSt
         } else {
           Quests::QUESTS::A5Q2::OnWussieAllPrisonersFreed(pGame, pNearestPlayer, pUnit);
           if ((int32_t)D2Common::Seed::UnitGetModuloFromSeed(pSeed, 1000) < 100) {
-            D2GSPacketSrv0x8A tPacket;
+            D2SCmdNpcHailStartStrc tPacket;
             tPacket.nPacketId = 0x8a;
             tPacket.nUnitType = 1;
             tPacket.nUnitGUID = GetGUIDInline(pUnit);

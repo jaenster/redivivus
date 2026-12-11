@@ -777,7 +777,7 @@
         "sRecalcAllEquippedItemsEBX"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x47",
+        "D2SCmdItemUpdateModifiersStrc",
         "D2UnitStrc",
         "int32_t"
       ],
@@ -835,7 +835,7 @@
         "sRecalcAllEquippedItemsEBX"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x48",
+        "D2SCmdItemUpdateRequirementsMetStrc",
         "D2UnitStrc"
       ],
       "dh": "b4141944",
@@ -1163,7 +1163,7 @@
         "EditItemDataItemFlag"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x40",
+        "D2SCmdItemSetFlagStrc",
         "D2UnitStrc"
       ],
       "dh": "d9bcaca4",
@@ -1195,7 +1195,7 @@
         "OnCursorItemRemoved"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x42",
+        "D2SCmdDestroyHandItemStrc",
         "D2InventoryStrc",
         "D2UnitStrc"
       ],
@@ -1418,7 +1418,7 @@
         "sReequipItemOnBody"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x7D",
+        "D2SCmdSetItemBrokenStrc",
         "D2UnitStrc",
         "eD2PlayerAnimMode",
         "uint32_t"
@@ -2814,7 +2814,7 @@
         "SetCursorItem"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x3F",
+        "D2SCmdSetSpellIconStrc",
         "D2UnitStrc",
         "uint32_t"
       ],
@@ -3091,7 +3091,7 @@
         "RemoveUninterruptableState"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x7C",
+        "D2SCmdSetItemUnusedStrc",
         "D2UnitStrc"
       ],
       "dh": "83987508",

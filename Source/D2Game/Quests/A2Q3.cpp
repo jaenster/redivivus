@@ -115,7 +115,7 @@ BOOL __fastcall PropagateRewardToParty(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
 // No quest-record access; pure client notification of the Tainted-Sun darkening.
 // 1.14d mac: 0022b65a
 BOOL __fastcall SendDarknessPacket(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
-    D2GSPacketSrv0x53 sPacket53;
+    D2SCmdActTimeOfDayStrc sPacket53;
     D2ClientStrc* pClient = UNIT::SUnit::UnitGetClient(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q3.cpp", 0x142);
     uint8_t nActNo = GAME::Clients::GetAct(pClient);
     if (nActNo == 1) {
@@ -124,7 +124,7 @@ BOOL __fastcall SendDarknessPacket(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void
       sPacket53.nTicks = 0;
       sPacket53.bEclipse = nActNo;
       GAME::SCmd::SendActTimeOfDay(pClient, &sPacket53);
-      D2GSPacketSrv0x5D sPacket5D;
+      D2SCmdQuestAlertStrc sPacket5D;
       memset(&sPacket5D, 0, sizeof(sPacket5D));
       sPacket5D.nPacketId = ']';
       sPacket5D.nQuestId = '\n';
@@ -143,7 +143,7 @@ BOOL __fastcall SendSunRestoredPacket(::SGAMEDATA * pGame, D2UnitStrc * pUnit, v
     D2ClientStrc* pClient = UNIT::SUnit::UnitGetClient(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q3.cpp", 0x165);
     uint8_t nActNo = GAME::Clients::GetAct(pClient);
     if (nActNo == 1) {
-      D2GSPacketSrv0x53 sPacket;
+      D2SCmdActTimeOfDayStrc sPacket;
       sPacket.nHeader = 'S';
       sPacket.nCycleIndex = 2;
       sPacket.nTicks = 0;
@@ -390,7 +390,7 @@ static void __stdcall OnPlayerInteract(D2QuestDataStrc * pQuestData, D2UnitStrc 
     if (!bTaintedSunStarted) {
       D2ClientStrc* pClient;
       pA2Q3Data->bViperAmuletInitPending = '\x01';
-      D2GSPacketSrv0x5D abyQuestStatePacket;
+      D2SCmdQuestAlertStrc abyQuestStatePacket;
       memset(&abyQuestStatePacket, 0, sizeof(abyQuestStatePacket));
       abyQuestStatePacket.nPacketId = ']';
       abyQuestStatePacket.nQuestId = '\n';
@@ -715,7 +715,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     BOOL bScrollRead = FALSE;
     switch (pQuestArgs->sQuestArgs.sNpcMessage.nMessageIndex) {
       case 0x15c:
-        if (pQuestData->bIsNotIntroduction && pQuestArgs->sQuestArgs.sNpcActivate.pTextControl == (D2GSPacketSrv0x27_TextStrc*)0xb1) {
+        if (pQuestData->bIsNotIntroduction && pQuestArgs->sQuestArgs.sNpcActivate.pTextControl == (D2SCmdPresetTalkMessageListStrc*)0xb1) {
           if (pQuestData->nStateFlagPrev == 1) {
             pQuestData->nQuestPacketFlags = 0;
             SetStateAndBroadcast(pQuestData, 2, nullptr, (::fpExecuteOnUnitFunction)NotifyTaintedSunComplete, 0);

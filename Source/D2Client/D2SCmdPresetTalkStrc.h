@@ -15,16 +15,26 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Data types
-#ifndef D2_DEFINED_D2GSPacketSrv0x48
-#define D2_DEFINED_D2GSPacketSrv0x48
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketSrv0x48 {
-    /* 0x00 */ uint8_t nPacketId;
+#ifndef D2_DEFINED_D2SCmdPresetTalkEntryStrc
+#define D2_DEFINED_D2SCmdPresetTalkEntryStrc
+struct D2SCmdPresetTalkEntryStrc {
+    operator uint32_t() const { return *reinterpret_cast<const uint32_t*>(this); }
+
+    /* 0x00 */ uint8_t bShow;
+    /* 0x01 */ uint8_t nColor; // Color/type byte for NPC chat message
+    /* 0x02 */ short nMessage;
+};
+
+#endif // D2_DEFINED_D2SCmdPresetTalkEntryStrc
+#ifndef D2_DEFINED_D2SCmdPresetTalkStrc
+#define D2_DEFINED_D2SCmdPresetTalkStrc
+D2_PACKED_BEGIN struct __attribute__((packed)) D2SCmdPresetTalkStrc {
+    /* 0x00 */ uint8_t nId;
     /* 0x01 */ uint8_t eUnitType;
-    /* 0x02 */ uint8_t byActionByte; // Action byte set by sender (byActionByte param in Send_0x48)
-    /* 0x03 */ uint32_t nUnitGUID;
-    /* 0x07 */ uint8_t byPad0; // Zeroed padding byte
-    /* 0x08 */ uint16_t wPad1; // Zeroed padding word
-    /* 0x0A */ uint8_t byPad2; // Zeroed padding byte
+    /* 0x02 */ int nUnitGUID;
+    /* 0x06 */ uint8_t nMessageCount;
+    /* 0x07 */ uint8_t field_0x7;
+    /* 0x08 */ D2SCmdPresetTalkEntryStrc aMessages[8];
 }; D2_PACKED_END
 
-#endif // D2_DEFINED_D2GSPacketSrv0x48
+#endif // D2_DEFINED_D2SCmdPresetTalkStrc

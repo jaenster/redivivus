@@ -16,7 +16,7 @@
 
 // Forward declarations
 struct D2ClientStrc;
-struct D2Packet0x5aEventStructure;
+struct D2SCmdSystemMsgStrc;
 struct D2SkillStrc;
 struct D2StatListExStrc;
 struct D2UnitStrc;
@@ -28,13 +28,13 @@ typedef uint32_t eD2Skills;
 typedef uint32_t eD2States;
 typedef uint32_t eD2UnitType;
 
-struct D2GSPacketSrv0x26;
+struct D2SCmdChatStartStrc;
 struct D2ChatMessage;
 
 // Data types
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
 struct D2ChatBroadcastCtx {
-    /* 0x00 */ struct D2GSPacketSrv0x26 * pPacketData;
+    /* 0x00 */ struct D2SCmdChatStartStrc * pPacketData;
     /* 0x04 */ struct D2ChatMessage * pChatMessage;
     /* 0x08 */ uint32_t nSenderGUID;
 };
@@ -52,7 +52,7 @@ struct D2ChatMessage {
 
 #endif // D2_DEFINED_D2ChatMessage
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x01_WalkToLocation {
+D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdWalkXYStrc {
     /* 0x00 */ uint8_t nCmd; // 0x01
     /* 0x01 */ uint16_t wX; // target X
     /* 0x03 */ uint16_t wY; // target Y
@@ -60,7 +60,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x01_WalkToLocation 
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x02_WalkToEntity {
+D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdWalkIDStrc {
     /* 0x00 */ uint8_t nCmd; // 0x02
     /* 0x01 */ uint32_t eUnitType; // unit type enum
     /* 0x05 */ uint32_t dwUnitGUID; // target unit GUID
@@ -68,7 +68,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x02_WalkToEntity {
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x03_RunToLocation {
+D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdRunXYStrc {
     /* 0x00 */ uint8_t nCmd; // 0x03
     /* 0x01 */ uint16_t wX; // target X
     /* 0x03 */ uint16_t wY; // target Y
@@ -76,7 +76,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x03_RunToLocation {
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x04_RunToEntity {
+D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdRunIDStrc {
     /* 0x00 */ uint8_t nCmd; // 0x04
     /* 0x01 */ uint32_t eUnitType; // unit type enum
     /* 0x05 */ uint32_t dwUnitGUID; // target unit GUID
@@ -84,7 +84,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x04_RunToEntity {
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x05_LeftSkillOnLocation {
+D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdLSkillXYStrc {
     /* 0x00 */ uint8_t nCmd; // 0x05
     /* 0x01 */ uint16_t wX; // target X
     /* 0x03 */ uint16_t wY; // target Y
@@ -92,7 +92,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x05_LeftSkillOnLoca
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x06_LeftSkillOnEntity {
+D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdLStartSkillIDStrc {
     /* 0x00 */ uint8_t nCmd; // 0x06
     /* 0x01 */ uint32_t eUnitType; // unit type enum
     /* 0x05 */ uint32_t dwUnitGUID; // target unit GUID
@@ -100,7 +100,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x06_LeftSkillOnEnti
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x07_LeftSkillOnEntityEx {
+D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdLStartSkillIDShiftStrc {
     /* 0x00 */ uint8_t nCmd; // 0x07
     /* 0x01 */ uint32_t eUnitType; // unit type enum
     /* 0x05 */ uint32_t dwUnitGUID; // target unit GUID
@@ -108,7 +108,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x07_LeftSkillOnEnti
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x08_LeftSkillOnLocationEx {
+D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdLPathSkillXYStrc {
     /* 0x00 */ uint8_t nCmd; // 0x08
     /* 0x01 */ uint16_t wX; // target X
     /* 0x03 */ uint16_t wY; // target Y
@@ -116,7 +116,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x08_LeftSkillOnLoca
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x09_LeftSkillOnEntityEx2 {
+D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdLPathSkillIDStrc {
     /* 0x00 */ uint8_t nCmd; // 0x09
     /* 0x01 */ uint32_t eUnitType; // unit type enum
     /* 0x05 */ uint32_t dwUnitGUID; // target unit GUID
@@ -124,7 +124,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x09_LeftSkillOnEnti
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x0A_LeftSkillOnEntityEx3 {
+D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdLPathSkillIDShiftStrc {
     /* 0x00 */ uint8_t nCmd; // 0x0A
     /* 0x01 */ uint32_t eUnitType; // unit type enum
     /* 0x05 */ uint32_t dwUnitGUID; // target unit GUID
@@ -140,7 +140,7 @@ struct D2GSPacketClt0x0B_Keepalive {
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x0C_RightSkillOnLocation {
+D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdRSkillXYStrc {
     /* 0x00 */ uint8_t nCmd; // 0x0C opcode
     /* 0x01 */ uint16_t nX; // target X coord
     /* 0x03 */ uint16_t nY; // target Y coord
@@ -148,7 +148,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x0C_RightSkillOnLoc
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x0D_RightSkillOnEntity {
+D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdRStartSkillIDStrc {
     /* 0x00 */ uint8_t nCmd; // 0x0D opcode
     /* 0x01 */ uint32_t nUnitType; // eD2UnitType (<6)
     /* 0x05 */ uint32_t nGUID; // target unit GUID
@@ -156,7 +156,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x0D_RightSkillOnEnt
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x0E_RightSkillOnEntityEx {
+D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdRStartSkillIDShiftStrc {
     /* 0x00 */ uint8_t nCmd; // 0x0E opcode
     /* 0x01 */ uint32_t nUnitType; // eD2UnitType (<6)
     /* 0x05 */ uint32_t nGUID; // target unit GUID
@@ -164,7 +164,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x0E_RightSkillOnEnt
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x0F_RightSkillOnLocationEx {
+D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdRPathSkillXYStrc {
     /* 0x00 */ uint8_t nCmd; // 0x0F opcode
     /* 0x01 */ uint16_t nX; // target X coord
     /* 0x03 */ uint16_t nY; // target Y coord
@@ -172,7 +172,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x0F_RightSkillOnLoc
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x10_RightSkillOnEntityEx2 {
+D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdRPathSkillIDStrc {
     /* 0x00 */ uint8_t nCmd; // 0x10 opcode
     /* 0x01 */ uint32_t nUnitType; // eD2UnitType (<6)
     /* 0x05 */ uint32_t nGUID; // target unit GUID
@@ -180,7 +180,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x10_RightSkillOnEnt
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x11_RightSkillOnEntityEx3 {
+D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdRPathSkillIDShiftStrc {
     /* 0x00 */ uint8_t nCmd; // 0x11 opcode
     /* 0x01 */ uint32_t nUnitType; // eD2UnitType (<6)
     /* 0x05 */ uint32_t nGUID; // target unit GUID
@@ -188,7 +188,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x11_RightSkillOnEnt
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-struct D2GSPacketClt0x12_CancelChanneledSkill {
+struct D2CCmdStopChannelSkillStrc {
     operator uint8_t() const { return *reinterpret_cast<const uint8_t*>(this); }
 
     /* 0x00 */ uint8_t nCmd; // 0x12 opcode
@@ -196,7 +196,7 @@ struct D2GSPacketClt0x12_CancelChanneledSkill {
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x13_InteractWithEntity {
+D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdInteractStrc {
     /* 0x00 */ uint8_t nCmd; // 0x13 opcode
     /* 0x01 */ uint32_t nUnitType; // eD2UnitType (<=UNIT_WARP)
     /* 0x05 */ uint32_t nGUID; // target unit GUID
@@ -204,7 +204,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x13_InteractWithEnt
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-struct D2GSPacketClt0x14_OverheadMessage {
+struct D2CCmdOverheadMessageStrc {
     /* 0x00 */ uint8_t nCmd; // 0x14 opcode
     /* 0x01 */ uint8_t nUnk1; // unknown byte
     /* 0x02 */ uint8_t nLangCode; // language/locale code
@@ -213,7 +213,7 @@ struct D2GSPacketClt0x14_OverheadMessage {
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-struct D2GSPacketClt0x15_ChatMessage {
+struct D2CCmdChatMessageStrc {
     /* 0x00 */ uint8_t nCmd; // 0x15 opcode
     /* 0x01 */ uint8_t nMsgId; // message ID
     /* 0x02 */ uint8_t nMsgType; // message type/subtype
@@ -223,7 +223,7 @@ struct D2GSPacketClt0x15_ChatMessage {
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x16_PickUpItem {
+D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdOperateItemStrc {
     /* 0x00 */ uint8_t nCmd; // 0x16
     /* 0x01 */ eD2UnitType eUnitType;
     /* 0x05 */ uint32_t dwTargetGUID;
@@ -232,14 +232,14 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x16_PickUpItem {
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x17_DropItem {
+D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdDropItemGroundStrc {
     /* 0x00 */ uint8_t nCmd; // 0x17
     /* 0x01 */ uint32_t dwItemGUID;
 }; D2_PACKED_END
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x18_InsertItemToBuffer {
+D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdInsertItemInvGridStrc {
     /* 0x00 */ uint8_t nCmd; // 0x18
     /* 0x01 */ uint32_t dwItemGUID;
     /* 0x05 */ int nX;
@@ -249,14 +249,14 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x18_InsertItemToBuf
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x19_RemoveItemFromBuffer {
+D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdRemoveItemInvGridStrc {
     /* 0x00 */ uint8_t nCmd; // 0x19
     /* 0x01 */ uint32_t dwItemGUID;
 }; D2_PACKED_END
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x1A_EquipItem {
+D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdInsertItemBodyStrc {
     /* 0x00 */ uint8_t nCmd; // 0x1A
     /* 0x01 */ uint32_t dwItemGUID;
     /* 0x05 */ uint32_t dwBodyLoc;
@@ -264,7 +264,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x1A_EquipItem {
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x1B_UnequipItem {
+D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdInsertRmvOppItemBodyStrc {
     /* 0x00 */ uint8_t nCmd; // 0x1B
     /* 0x01 */ uint32_t dwItemGUID;
     /* 0x05 */ uint32_t dwBodyLoc;
@@ -272,14 +272,14 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x1B_UnequipItem {
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x1C_UnequipToCursor {
+D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdRemoveItemBodyStrc {
     /* 0x00 */ uint8_t nCmd; // 0x1C
     /* 0x01 */ uint16_t nBodyLoc;
 }; D2_PACKED_END
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x1D_Swap2HandItem {
+D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdSwapItemBodyStrc {
     /* 0x00 */ uint8_t nCmd; // 0x1D
     /* 0x01 */ uint32_t dwItemGUID;
     /* 0x05 */ uint32_t dwBodyLoc;
@@ -287,7 +287,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x1D_Swap2HandItem {
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x1E_RemoveItemFromBelt {
+D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdDoubleSwapItemBodyStrc {
     /* 0x00 */ uint8_t nCmd; // 0x1E
     /* 0x01 */ uint32_t dwItemGUID;
     /* 0x05 */ uint32_t dwBeltSlot;
@@ -295,7 +295,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x1E_RemoveItemFromB
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x1F_SwapCursorAndGridItem {
+D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdSwapItemInvGridStrc {
     /* 0x00 */ uint8_t nCmd; // 0x1F
     /* 0x01 */ uint32_t dwCursorItemGUID;
     /* 0x05 */ uint32_t dwGridItemGUID;
@@ -305,7 +305,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x1F_SwapCursorAndGr
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x20_UseItemAtLocation {
+D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdUseItemInvGridStrc {
     /* 0x00 */ uint8_t nCmd; // 0x20
     /* 0x01 */ uint32_t dwItemGUID;
     /* 0x05 */ int nX;
@@ -314,7 +314,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x20_UseItemAtLocati
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x21_MergeStackables {
+D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdStackItemStrc {
     /* 0x00 */ uint8_t nCmd; // 0x21
     /* 0x01 */ uint32_t dwItemGUID1;
     /* 0x05 */ uint32_t dwItemGUID2;
@@ -322,14 +322,14 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x21_MergeStackables
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x22_ItemToBelt {
+D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdUnstackItemStrc {
     /* 0x00 */ uint8_t nCmd; // 0x22
     /* 0x01 */ uint32_t dwItemGUID;
 }; D2_PACKED_END
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x23_ItemToBelt {
+D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdInsertItemBeltStrc {
     /* 0x00 */ uint8_t nCmd; // 0x23
     /* 0x01 */ uint32_t dwItemGUID;
     /* 0x05 */ uint32_t nBeltSlotOrIndex;
@@ -337,14 +337,14 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x23_ItemToBelt {
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x24_ItemFromBelt {
+D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdRemoveItemBeltStrc {
     /* 0x00 */ uint8_t nCmd; // 0x24
     /* 0x01 */ uint32_t dwItemGUID;
 }; D2_PACKED_END
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x25_SwapBeltItem {
+D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdSwapItemBeltStrc {
     /* 0x00 */ uint8_t nCmd; // 0x25
     /* 0x01 */ uint32_t dwItemGUID;
     /* 0x05 */ uint32_t dwTargetGUID;
@@ -352,7 +352,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x25_SwapBeltItem {
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x26_UseItemAtPlayerCoords {
+D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdUseItemStrc {
     /* 0x00 */ uint8_t nCmd;
     /* 0x01 */ uint32_t dwItemGUID;
     /* 0x05 */ int nArg;
@@ -361,7 +361,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x26_UseItemAtPlayer
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x27_UseItemOnItem {
+D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdUseItemOnItemStrc {
     /* 0x00 */ uint8_t nCmd; // opcode 0x27
     /* 0x01 */ uint32_t dwTargetItemGUID; // item to apply scroll/stack to
     /* 0x05 */ uint32_t dwScrollGUID; // scroll or stack source item
@@ -369,7 +369,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x27_UseItemOnItem {
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x28_SocketItem {
+D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdInsertItemItemInvStrc {
     /* 0x00 */ uint8_t nCmd; // opcode 0x28
     /* 0x01 */ uint32_t dwGemGUID; // gem/rune/jewel on cursor
     /* 0x05 */ uint32_t dwSocketableGUID; // socketed base item
@@ -377,7 +377,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x28_SocketItem {
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x29_ScrollIntoBook {
+D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdInvAddScrollToBookStrc {
     /* 0x00 */ uint8_t nCmd; // opcode 0x29
     /* 0x01 */ uint32_t dwScrollGUID; // scroll to insert
     /* 0x05 */ uint32_t dwBookGUID; // tome/book target
@@ -385,7 +385,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x29_ScrollIntoBook 
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x2A_ItemToCube {
+D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdInvTransmogrifyBoxStrc {
     /* 0x00 */ uint8_t nCmd; // opcode 0x2A
     /* 0x01 */ uint32_t dwCursorItemGUID; // item on cursor to place
     /* 0x05 */ uint32_t dwCubeGUID; // Horadric Cube target
@@ -417,7 +417,7 @@ struct D2GSPacketClt0x2E_DeadStub {
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x2F_NpcInteract {
+D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdGetQuestDialogStrc {
     /* 0x00 */ uint8_t nCmd;
     /* 0x01 */ uint32_t dwUnused;
     /* 0x05 */ uint32_t dwNpcGUID;
@@ -425,7 +425,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x2F_NpcInteract {
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x30_NpcCancelDialog {
+D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdEndQuestDialogStrc {
     /* 0x00 */ uint8_t nCmd; // opcode 0x30
     /* 0x01 */ uint32_t dwPad; // unused padding (client sends 0)
     /* 0x05 */ uint32_t dwNpcGUID; // NPC unit GUID to cancel dialog on
@@ -433,7 +433,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x30_NpcCancelDialog
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x31_NpcGossip {
+D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdQuestDialogStrc {
     /* 0x00 */ uint8_t nCmd;
     /* 0x01 */ uint32_t dwNpcGUID;
     /* 0x05 */ uint16_t nGossipId;
@@ -442,7 +442,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x31_NpcGossip {
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x32_NpcBuyConfirm {
+D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdPurchaseTransactionStrc {
     /* 0x00 */ uint8_t nCmd; // opcode 0x32
     /* 0x01 */ uint32_t dwNpcGUID; // vendor NPC GUID
     /* 0x05 */ uint32_t dwItemGUID; // item being purchased
@@ -452,7 +452,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x32_NpcBuyConfirm {
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x33_NpcSell {
+D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdSellTransactionStrc {
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ int nNpcGUID;
     /* 0x05 */ int nItemGUID;
@@ -463,14 +463,14 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x33_NpcSell {
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x34_CainIdentify {
+D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdIdentifyTransactionStrc {
     /* 0x00 */ uint8_t nCmd; // opcode 0x34
     /* 0x01 */ uint32_t dwNpcGUID; // Cain NPC GUID
 }; D2_PACKED_END
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x35_NpcRepair {
+D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdRepairTransactionStrc {
     /* 0x00 */ uint8_t nCmd; // opcode 0x35
     /* 0x01 */ uint32_t dwNpcGUID; // gamble NPC GUID
     /* 0x05 */ uint32_t dwItemGUID; // gamble item GUID
@@ -481,7 +481,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x35_NpcRepair {
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x36_HireMerc {
+D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdHireMercenaryTransactionStrc {
     /* 0x00 */ uint8_t nCmd; // opcode 0x36
     /* 0x01 */ int32_t nNpcGUID; // GUID of NPC offering mercs
     /* 0x05 */ uint16_t nMercId; // merc table index to hire
@@ -490,14 +490,14 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x36_HireMerc {
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x37_GambleConfirm {
+D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdIdentifyGambleTransactionStrc {
     /* 0x00 */ uint8_t nCmd; // opcode 0x37
     /* 0x01 */ uint32_t dwItemGUID; // GUID of gambled item to reveal/identify
 }; D2_PACKED_END
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x38_NpcMenuSelect {
+D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdSubscribeToVendorStrc {
     /* 0x00 */ uint8_t nCmd; // opcode 0x38
     /* 0x01 */ uint32_t eNpcGUID; // NPC unit GUID (typed eD2QuestState in decompile, actually GUID)
     /* 0x05 */ uint32_t dwMenuId; // menu option selected (trade/identify/repair/gamble/hire/quest)
@@ -506,21 +506,21 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x38_NpcMenuSelect {
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x3A_AllocStatPoint {
+D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdStatChangeStrc {
     /* 0x00 */ uint8_t nCmd; // opcode 0x3A
     /* 0x01 */ uint16_t wStatPacked; // low byte: stat index 0-15; high byte: repeat count 0-99 (repeats = count+1). The handler reads it as one word.
 }; D2_PACKED_END
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x3B_AllocSkillPoint {
+D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdNewSkillStrc {
     /* 0x00 */ uint8_t nCmd; // opcode 0x3B
     /* 0x01 */ uint16_t eSkillId; // eD2Skills skill to level up
 }; D2_PACKED_END
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x3C_SelectSkill {
+D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdSetSkillStrc {
     /* 0x00 */ uint8_t nCmd; // opcode 0x3C
     /* 0x01 */ uint32_t dwSkillIdWithHand; // eD2Skills in bits 30-0; bit31=1 left hand, bit31=0 right hand
     /* 0x05 */ uint32_t dwOwnerId; // item owner GUID for oskills; -1 for normal skills
@@ -528,28 +528,28 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x3C_SelectSkill {
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x3D_ActivateObject {
+D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdCheckDoorCollisionStrc {
     /* 0x00 */ uint8_t nCmd; // opcode 0x3D
     /* 0x01 */ uint32_t dwObjectGUID; // GUID of UNIT_OBJECT to activate (door/shrine/chest/waypoint/quest)
 }; D2_PACKED_END
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x3E_QuestItemPickup {
+D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdReadQuestScrollStrc {
     /* 0x00 */ uint8_t nCmd; // opcode 0x3E
     /* 0x01 */ uint32_t dwUnitGUID; // GUID of item/object for quest interaction (UNIT_ITEM type=4)
 }; D2_PACKED_END
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x3F_PlayEmote {
+D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdPlaySoundStrc {
     /* 0x00 */ uint8_t nCmd; // opcode 0x3F
     /* 0x01 */ uint16_t nEmoteId; // emote sound id; valid range 0x19-0x20 (8 emotes)
 }; D2_PACKED_END
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-struct D2GSPacketClt0x40_RefreshQuestData {
+struct D2CCmdRequestQuestStatusStrc {
     operator uint8_t() const { return *reinterpret_cast<const uint8_t*>(this); }
 
     /* 0x00 */ uint8_t nCmd; // opcode 0x40; op-only packet (nSize==1)
@@ -557,7 +557,7 @@ struct D2GSPacketClt0x40_RefreshQuestData {
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-struct D2GSPacketClt0x41_Resurrect {
+struct D2CCmdRestartStrc {
     operator uint8_t() const { return *reinterpret_cast<const uint8_t*>(this); }
 
     /* 0x00 */ uint8_t nCmd; // opcode 0x41; op-only packet (nSize==1); restores HP/mana/stamina and teleports to town
@@ -565,7 +565,7 @@ struct D2GSPacketClt0x41_Resurrect {
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x44_StaffInOrifice {
+D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdInsertItemObjectStrc {
     /* 0x00 */ uint8_t nCmd; // opcode 0x44
     /* 0x01 */ uint8_t _pad1[4]; // unused bytes 1-4
     /* 0x05 */ uint32_t nObjectGUID; // object/orifice GUID
@@ -576,7 +576,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x44_StaffInOrifice 
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x46_NpcInteractMerc {
+D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdHireableInteractStrc {
     /* 0x00 */ uint8_t nCmd;
     /* 0x01 */ uint32_t nNpcGUID;
     /* 0x05 */ uint32_t nMercGUID;
@@ -585,7 +585,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x46_NpcInteractMerc
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x47_CommandMercenary {
+D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdHireableMoveStrc {
     /* 0x00 */ uint8_t nCmd; // opcode 0x47
     /* 0x01 */ uint32_t nMercGUID; // mercenary unit GUID
     /* 0x05 */ uint16_t nTargetX; // target X coordinate
@@ -596,7 +596,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x47_CommandMercenar
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-struct D2GSPacketClt0x48_CutsceneOver {
+struct D2CCmdCutsceneDoneStrc {
     operator uint8_t() const { return *reinterpret_cast<const uint8_t*>(this); }
 
     /* 0x00 */ uint8_t nCmd;
@@ -604,7 +604,7 @@ struct D2GSPacketClt0x48_CutsceneOver {
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x49_TakeWaypoint {
+D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdWarpToWaypointStrc {
     /* 0x00 */ uint8_t nCmd; // opcode 0x49
     /* 0x01 */ uint32_t nWaypointGUID; // waypoint object GUID
     /* 0x05 */ uint16_t nWaypointId; // waypoint destination id
@@ -613,7 +613,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x49_TakeWaypoint {
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x4B_ForceUnitUpdate {
+D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdRequestUnitUpdateStrc {
     /* 0x00 */ uint8_t nCmd; // opcode 0x4B
     /* 0x01 */ uint32_t eUnitType; // unit type (0-5 validated)
     /* 0x05 */ uint32_t nUnitGUID; // unit GUID to force update
@@ -621,21 +621,21 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x4B_ForceUnitUpdate
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x4C_TransmogrifyItem2 {
+D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdTransmogrifyItemStrc {
     /* 0x00 */ uint8_t nCmd;
     /* 0x01 */ uint32_t dwItemGUID;
 }; D2_PACKED_END
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x4D_ResetNpcIntroFlag {
+D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdHeardWelcomeStrc {
     /* 0x00 */ uint8_t nCmd; // opcode 0x4D
     /* 0x01 */ uint16_t nNpcId; // NPC MonStats id to clear intro-spoken flag
 }; D2_PACKED_END
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x4F_ClickButton {
+D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdClickButtonStrc {
     /* 0x00 */ uint8_t nCmd;
     /* 0x01 */ uint16_t nButton;
     /* 0x03 */ uint32_t dwParam;
@@ -643,7 +643,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x4F_ClickButton {
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x50_DropGold {
+D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdPlayerDropGoldStrc {
     /* 0x00 */ uint8_t nCmd; // opcode 0x50
     /* 0x01 */ uint32_t nUnitId; // player unit id (self)
     /* 0x05 */ uint32_t nGoldAmount; // gold amount to drop
@@ -651,7 +651,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x50_DropGold {
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x51_SetHotkey {
+D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdSetHotkeyStrc {
     /* 0x00 */ uint8_t nCmd; // opcode 0x51
     /* 0x01 */ uint32_t nSkillAndHotkeyIndex; // bits[14:0]=skill id, bits[20:16]=hotkey slot index (must be <0x10)
     /* 0x05 */ int32_t nItemGUID; // skill level / charge level for skill lookup
@@ -667,7 +667,7 @@ struct D2GSPacketClt0x52_Unused {
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-struct D2GSPacketClt0x53_StartRunning {
+struct D2CCmdWalkToRunStrc {
     operator uint8_t() const { return *reinterpret_cast<const uint8_t*>(this); }
 
     /* 0x00 */ uint8_t nCmd; // opcode 0x53 — gamepad run toggle; 1B op-only, no payload
@@ -675,7 +675,7 @@ struct D2GSPacketClt0x53_StartRunning {
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-struct D2GSPacketClt0x54_StopRunning {
+struct D2CCmdRunToWalkStrc {
     operator uint8_t() const { return *reinterpret_cast<const uint8_t*>(this); }
 
     /* 0x00 */ uint8_t nCmd;
@@ -683,14 +683,14 @@ struct D2GSPacketClt0x54_StopRunning {
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x58_MarkQuestDone {
+D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdQuestCompleteSeenStrc {
     /* 0x00 */ uint8_t nCmd; // opcode 0x58
     /* 0x01 */ uint16_t nQuestId; // quest index; must be < QUEST_ActIntroduced
 }; D2_PACKED_END
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x59_CommandNPC {
+D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdMoveNPCStrc {
     /* 0x00 */ uint8_t nCmd; // opcode 0x59
     /* 0x01 */ uint32_t nUnitType; // unit type; validated <= 5
     /* 0x05 */ uint32_t nUnitGUID; // NPC unit GUID for FindUnitFromTable
@@ -700,7 +700,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x59_CommandNPC {
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x5D_PartyScreenToggle {
+D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdPartyParamStrc {
     /* 0x00 */ uint8_t nCmd;
     /* 0x01 */ uint8_t nActionIndex;
     /* 0x02 */ uint8_t nParam1;
@@ -709,7 +709,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x5D_PartyScreenTogg
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x5E_PartyScreenAction {
+D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdPartyActionStrc {
     /* 0x00 */ uint8_t nCmd;
     /* 0x01 */ uint8_t nActionIndex;
     /* 0x02 */ uint32_t dwPlayerGUID;
@@ -717,7 +717,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x5E_PartyScreenActi
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-struct D2GSPacketClt0x60_WeaponSwap {
+struct D2CCmdWeaponSwapStrc {
     operator uint8_t() const { return *reinterpret_cast<const uint8_t*>(this); }
 
     /* 0x00 */ uint8_t nCmd; // opcode 0x60 — weapon swap; 1B op-only, expansion-only
@@ -725,37 +725,37 @@ struct D2GSPacketClt0x60_WeaponSwap {
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x61_MercEquipItem {
+D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdSwapItemHireableStrc {
     /* 0x00 */ uint8_t nCmd;
     /* 0x01 */ uint16_t nBodyLoc;
 }; D2_PACKED_END
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x62_ResurrectMerc {
+D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdRezzMercenaryTransactionStrc {
     /* 0x00 */ uint8_t nCmd; // opcode 0x62 — expansion NPC sell
     /* 0x01 */ uint32_t dwNpcGUID; // item GUID passed to SUNITNPC_HandleSellAction
 }; D2_PACKED_END
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketClt0x63_ItemToBeltAuto {
+D2_PACKED_BEGIN struct __attribute__((packed)) D2CCmdGridToBeltStrc {
     /* 0x00 */ uint8_t nCmd;
     /* 0x01 */ uint32_t dwItemGUID;
 }; D2_PACKED_END
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-struct D2GSPacketClt0x66_WardenStub {
+struct D2CCmdWardenResponseStrc {
     operator uint8_t() const { return *reinterpret_cast<const uint8_t*>(this); }
 
     /* 0x00 */ uint8_t nCmd; // opcode 0x66 — Warden stub; always returns OK, no processing
 };
 
 #endif // D2_MODULE_D2Game
-#ifndef D2_DEFINED_D2GSPacketSrv0x26
-#define D2_DEFINED_D2GSPacketSrv0x26
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketSrv0x26 {
+#ifndef D2_DEFINED_D2SCmdChatStartStrc
+#define D2_DEFINED_D2SCmdChatStartStrc
+D2_PACKED_BEGIN struct __attribute__((packed)) D2SCmdChatStartStrc {
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint8_t nMessageType;
     /* 0x02 */ uint8_t nLanguage;
@@ -767,7 +767,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketSrv0x26 {
     /* 0x1A */ char szMessage[256];
 }; D2_PACKED_END
 
-#endif // D2_DEFINED_D2GSPacketSrv0x26
+#endif // D2_DEFINED_D2SCmdChatStartStrc
 #ifndef D2_DEFINED_D2WarpChanceStrc
 #define D2_DEFINED_D2WarpChanceStrc
 struct D2WarpChanceStrc {
@@ -813,43 +813,43 @@ eD2ServerIncomingStatus __thiscall ItemBelongsToInventoryOf(::SGAMEDATA * pThis,
 // C->S Packet 0x01 - Walk to XY (5 bytes)
 // [op:1][x:u16][y:u16]
 // Calls MoveToLocation(mode=2).
-eD2ServerIncomingStatus __fastcall ReceiveWalkToLocation(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x01_WalkToLocation * pPacket, uint32_t nSize);
+eD2ServerIncomingStatus __fastcall ReceiveWalkToLocation(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdWalkXYStrc * pPacket, uint32_t nSize);
 // Handles C→S packet 0x02 (Walk To Entity, 9 bytes: [op][unitType:u32][GUID:u32]). Validates packet size, unit type < 6, and proximity via CloseEnoughToInteract(range=0x32). If valid and in range, calls StartModeID with walk mode 2 targeting the entity. Returns SERVERSTATUS_OK on success, error codes for bad size/type/range.
-eD2ServerIncomingStatus __fastcall ReceiveWalkToEntity(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x02_WalkToEntity * pPacket, uint32_t nSize);
+eD2ServerIncomingStatus __fastcall ReceiveWalkToEntity(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdWalkIDStrc * pPacket, uint32_t nSize);
 // C->S Packet 0x03 - Run to XY (5 bytes)
 // [op:1][x:u16][y:u16]
 // Calls MoveToLocation(mode=3).
-eD2ServerIncomingStatus __fastcall ReceiveRunToLocation(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x03_RunToLocation * pPacket, uint32_t nSize);
+eD2ServerIncomingStatus __fastcall ReceiveRunToLocation(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdRunXYStrc * pPacket, uint32_t nSize);
 // C->S Packet 0x04 - Run to Unit (9 bytes)
 // [op:1][unitType:u32][GUID:u32]
 // Validates range 0x32, calls StartModeID(mode=3).
-eD2ServerIncomingStatus __fastcall ReceiveRunToEntity(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x04_RunToEntity * pPacket, uint32_t nSize);
+eD2ServerIncomingStatus __fastcall ReceiveRunToEntity(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdRunIDStrc * pPacket, uint32_t nSize);
 // @sourcefile .\PLAYER\PlrMsg.cpp
 void __fastcall SendInventoryFullMessage(struct D2UnitStrc * pUnit);
 // C->S Packet 0x05 - Left Skill on Location (5 bytes)
 // [op:1][x:u16][y:u16]
 // Gets left skill, increments pierce_idx, CastSkillOnLocation.
-eD2ServerIncomingStatus __fastcall ReceiveLeftSkillOnLocation(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x05_LeftSkillOnLocation * pPacket, uint32_t nSize);
+eD2ServerIncomingStatus __fastcall ReceiveLeftSkillOnLocation(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdLSkillXYStrc * pPacket, uint32_t nSize);
 // C->S Packet 0x06 - Left Skill on Unit (9 bytes)
 // [op:1][unitType:u32][GUID:u32]
 // Left skill on target, approach=1 (walk to target).
-eD2ServerIncomingStatus __fastcall ReceiveLeftSkillOnEntity(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x06_LeftSkillOnEntity * pPacket, uint32_t nSize);
+eD2ServerIncomingStatus __fastcall ReceiveLeftSkillOnEntity(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdLStartSkillIDStrc * pPacket, uint32_t nSize);
 // C->S Packet 0x07 - Left Skill on Unit, Shift (9 bytes)
 // [op:1][unitType:u32][GUID:u32]
 // Left skill on target, approach=0 (hold position).
-eD2ServerIncomingStatus __fastcall ReceiveLeftSkillOnEntityEx(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x07_LeftSkillOnEntityEx * pPacket, uint32_t nSize);
+eD2ServerIncomingStatus __fastcall ReceiveLeftSkillOnEntityEx(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdLStartSkillIDShiftStrc * pPacket, uint32_t nSize);
 // C->S Packet 0x08 - Left Skill on Location, Repeat (5 bytes)
 // [op:1][x:u16][y:u16]
 // Held mouse: extra validation then delegates to handler 0x05.
-eD2ServerIncomingStatus __fastcall ReceiveLeftSkillOnLocationEx(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x08_LeftSkillOnLocationEx * pPacket, uint32_t nSize);
+eD2ServerIncomingStatus __fastcall ReceiveLeftSkillOnLocationEx(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdLPathSkillXYStrc * pPacket, uint32_t nSize);
 // C->S Packet 0x09 - Left Skill on Unit, Repeat (9 bytes)
 // [op:1][unitType:u32][GUID:u32]
 // Held mouse: delegates to handler 0x06.
-eD2ServerIncomingStatus __fastcall ReceiveCheckRangeThenLeftSkillOnEntity(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x09_LeftSkillOnEntityEx2 * pPacket, uint32_t nSize);
+eD2ServerIncomingStatus __fastcall ReceiveCheckRangeThenLeftSkillOnEntity(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdLPathSkillIDStrc * pPacket, uint32_t nSize);
 // C->S Packet 0x0A - Left Skill on Unit, Repeat+Shift (9 bytes)
 // [op:1][unitType:u32][GUID:u32]
 // Held+shift: delegates to handler 0x07.
-eD2ServerIncomingStatus __fastcall ReceiveLeftSkillOnEntityEx3(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x0A_LeftSkillOnEntityEx3 * pPacket, uint32_t nSize);
+eD2ServerIncomingStatus __fastcall ReceiveLeftSkillOnEntityEx3(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdLPathSkillIDShiftStrc * pPacket, uint32_t nSize);
 // C->S Packet 0x0B - Keepalive/Noop (1 byte)
 // [op:1]
 // Validates size==1, does nothing.
@@ -857,42 +857,42 @@ eD2ServerIncomingStatus __fastcall ReceiveKeepalive(::SGAMEDATA * pGame, struct 
 // C->S Packet 0x0C - Right Skill on Location (5 bytes)
 // [op:1][x:u16][y:u16]
 // Gets right skill, increments pierce_idx, CastSkillOnLocation.
-eD2ServerIncomingStatus __fastcall ReceiveRightSkillOnLocation(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x0C_RightSkillOnLocation * pPacket, uint32_t nSize);
+eD2ServerIncomingStatus __fastcall ReceiveRightSkillOnLocation(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdRSkillXYStrc * pPacket, uint32_t nSize);
 // C->S Packet 0x0D - Right Skill on Unit (9 bytes)
 // [op:1][unitType:u32][GUID:u32]
 // Right skill on target, approach=1 (walk to target).
-eD2ServerIncomingStatus __fastcall ReceiveRightSkillOnEntity(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x0D_RightSkillOnEntity * pPacket, uint32_t nSize);
+eD2ServerIncomingStatus __fastcall ReceiveRightSkillOnEntity(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdRStartSkillIDStrc * pPacket, uint32_t nSize);
 // C->S Packet 0x0E - Right Skill on Unit, Shift (9 bytes)
 // [op:1][unitType:u32][GUID:u32]
 // Right skill on target, approach=0 (hold position).
-eD2ServerIncomingStatus __fastcall ReceiveRightSkillOnEntityEx(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x0E_RightSkillOnEntityEx * pPacket, uint32_t nSize);
+eD2ServerIncomingStatus __fastcall ReceiveRightSkillOnEntityEx(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdRStartSkillIDShiftStrc * pPacket, uint32_t nSize);
 // C->S Packet 0x0F - Right Skill on Location, Repeat (5 bytes)
 // [op:1][x:u16][y:u16]
 // Held mouse: delegates to handler 0x0C.
-eD2ServerIncomingStatus __fastcall ReceiveRightSkillOnLocationEx(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x0F_RightSkillOnLocationEx * pPacket, uint32_t nSize);
+eD2ServerIncomingStatus __fastcall ReceiveRightSkillOnLocationEx(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdRPathSkillXYStrc * pPacket, uint32_t nSize);
 // C->S Packet 0x10 - Right Skill on Unit, Repeat (9 bytes)
 // [op:1][unitType:u32][GUID:u32]
 // Held mouse: delegates to handler 0x0D.
-eD2ServerIncomingStatus __fastcall ReceiveCheckRangeThenRightSkillOnEntity(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x10_RightSkillOnEntityEx2 * pPacket, uint32_t nSize);
+eD2ServerIncomingStatus __fastcall ReceiveCheckRangeThenRightSkillOnEntity(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdRPathSkillIDStrc * pPacket, uint32_t nSize);
 // C->S Packet 0x11 - Right Skill on Unit, Repeat+Shift (9 bytes)
 // [op:1][unitType:u32][GUID:u32]
 // Held+shift: delegates to handler 0x0E.
-eD2ServerIncomingStatus __fastcall ReceiveRightSkillOnEntityEx3(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x11_RightSkillOnEntityEx3 * pPacket, uint32_t nSize);
+eD2ServerIncomingStatus __fastcall ReceiveRightSkillOnEntityEx3(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdRPathSkillIDShiftStrc * pPacket, uint32_t nSize);
 // C->S Packet 0x12 - Cancel Channeled Skill (1 byte)
 // [op:1]
 // Clears STATE_inferno to stop channeled skills.
-eD2ServerIncomingStatus __fastcall ReceiveCancelChanneledSkill(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x12_CancelChanneledSkill * pPacket, uint32_t nSize);
+eD2ServerIncomingStatus __fastcall ReceiveCancelChanneledSkill(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdStopChannelSkillStrc * pPacket, uint32_t nSize);
 // C->S 0x14 Overhead Chat (variable size)
 // [op:1][??:1][langCode:1][msg:str][sender:str]
 // Max msg=256, name=16. Allocates D2HoverTextStrc with language code and timed expiry.
 // Frees existing hover text, sets UNITFLAG_HASTXTMSG, schedules FREEHOVER event at expiry frame.
 // Input sanitized via STRING_CutStringBeginingTillFoundString — filtered messages silently dropped.
-eD2ServerIncomingStatus __fastcall ReceiveOverheadMessage(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x14_OverheadMessage * pPacket, uint32_t nSize);
+eD2ServerIncomingStatus __fastcall ReceiveOverheadMessage(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdOverheadMessageStrc * pPacket, uint32_t nSize);
 // ForEachClient callback for public chat broadcast. Checks squelch/mute flags and ignore list between sender and recipient, then sends 0x26 chat packet if not blocked.
 void __fastcall ChatBroadcastToClient(struct D2ClientStrc * pClient, struct D2ChatBroadcastCtx * pContext);
 // ForEachClient callback for whisper delivery. Compares each client's character name to the target name. If matched and not squelched, delivers whisper via 0x26 packet and sets g_bWhisperDelivered=1. If matched but squelched, sets g_bWhisperSquelched=1.
 void __fastcall ChatDeliverWhisper(struct D2ClientStrc * pClient, struct D2ChatBroadcastCtx * pContext);
-void __fastcall SendChat(struct D2ClientStrc * pClient, struct D2GSPacketSrv0x26 * pPacket);
+void __fastcall SendChat(struct D2ClientStrc * pClient, struct D2SCmdChatStartStrc * pPacket);
 // C->S 0x15 Chat/Whisper (variable size)
 // [op:1][msgId:1][msgType:1][locale:1][msg:str][target:str]
 // Parses into D2ChatMessage, routes by target name presence:
@@ -901,84 +901,84 @@ void __fastcall SendChat(struct D2ClientStrc * pClient, struct D2GSPacketSrv0x26
 // Whisper error responses via 0x5A event: type 4 = player not in game, type 0xD = player found but squelched.
 // Successful whisper echoed back to sender via 0x26 packet. Source: .\PLAYER\PlrMsg.cpp
 // @sourcefile .\PLAYER\PlrMsg.cpp
-eD2ServerIncomingStatus __fastcall ReceiveChatMessage(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x15_ChatMessage * pPacket, uint32_t nSize);
+eD2ServerIncomingStatus __fastcall ReceiveChatMessage(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdChatMessageStrc * pPacket, uint32_t nSize);
 // Builds a 0x26 chat packet inline on the stack using a D2UnitStrc as raw packet buffer, then broadcasts to all clients via ForEachClient. dwParam is packed into the locale/color byte of the 0x26 header.
 void __fastcall PrepareClientMessage(::SGAMEDATA * pGame, char * szMessage, uint8_t nColor);
 // Broadcasts a pre-built 0x26 chat packet (pointed to by pdwParam as uint32_t array) to all clients in the game. dwParam is packed into the packet color/locale byte. Wraps ForEachClient with SendChat callback.
 void __fastcall ChatBroadcastMessageToAllClients(::SGAMEDATA * pGame, uint32_t * pdwMessage, uint32_t nColor);
 // Iterates all clients in pGame via ForEachClient, broadcasting a 0x5A EventMessages packet built from nParam (pointer to message data). First measures the embedded character name string (capped at 16 chars); skips broadcast if name exceeds that limit. Side-effect: sends to every player in the game session.
-void __fastcall BroadcastEventMessage(::SGAMEDATA * pGame, struct D2Packet0x5aEventStructure * pEventData);
+void __fastcall BroadcastEventMessage(::SGAMEDATA * pGame, struct D2SCmdSystemMsgStrc * pEventData);
 // C->S 0x13 Entity Interact (9 bytes)
 // [op:1][unitType:u32][GUID:u32]
 // Validates unitType<=UNIT_WARP, calls InteractOrPick(bSetting=0).
-eD2ServerIncomingStatus __fastcall ReceiveInteractWithEntity(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x13_InteractWithEntity * pPacket, uint32_t nSize);
+eD2ServerIncomingStatus __fastcall ReceiveInteractWithEntity(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdInteractStrc * pPacket, uint32_t nSize);
 // C->S 0x16 Entity Interact Extended (13 bytes)
 // [op:1][unitType:u32][GUID:u32][bSetting:BOOL]
 // Prevents self-interaction on player units.
-eD2ServerIncomingStatus __fastcall ReceiveInteractWithEntityEx(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x16_PickUpItem * pPacket, uint32_t nSize);
+eD2ServerIncomingStatus __fastcall ReceiveInteractWithEntityEx(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdOperateItemStrc * pPacket, uint32_t nSize);
 // C2S packet 0x17 handler (5 bytes): [opcode:1][itemGUID:u32]. Drops item from cursor to ground. Validates item is on cursor via IsItemOnCursor, checks player is not in active trade, then calls DropItemFromPlayer which finds a collision-free tile near the player and spawns the item. Special handling for Horadric Cube (clears cube contents) and socketed items (sets ITEMFLAG_RELOAD).
-eD2ServerIncomingStatus __fastcall ReceiveDropItem(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x17_DropItem * pPacket, uint32_t nSize);
+eD2ServerIncomingStatus __fastcall ReceiveDropItem(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdDropItemGroundStrc * pPacket, uint32_t nSize);
 // C->S 0x18 Item to Inventory (17 bytes)
 // [op:1][itemGUID:u32][x:u32][y:u32][bufferId:u32]
 // bufferId: 0=inventory, 2/3=trade(requires trade check), 4=stash(requires town).
 // @sourcefile .\PLAYER\PlrMsg.cpp
-eD2ServerIncomingStatus __fastcall ReceiveItemToInventory(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x18_InsertItemToBuffer * pPacket, uint32_t nSize);
+eD2ServerIncomingStatus __fastcall ReceiveItemToInventory(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdInsertItemInvGridStrc * pPacket, uint32_t nSize);
 // C->S 0x19 Pick Up Item to Inventory (5 bytes)
 // [op:1][itemGUID:u32]
 // Direct-to-inventory pickup, skips cursor. Rejects corpse items.
-eD2ServerIncomingStatus __fastcall ReceivePickUpToCursor(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x19_RemoveItemFromBuffer * pPacket, uint32_t nSize);
+eD2ServerIncomingStatus __fastcall ReceivePickUpToCursor(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdRemoveItemInvGridStrc * pPacket, uint32_t nSize);
 // C->S 0x1A Equip Item (9 bytes)
 // [op:1][itemGUID:u32][bodyLoc:u8][pad:3]
 // Cursor item to body location (1-10). Handles weapon swap, sockets.
-eD2ServerIncomingStatus __fastcall ReceiveEquipItem(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x1A_EquipItem * pPacket, uint32_t nSize);
+eD2ServerIncomingStatus __fastcall ReceiveEquipItem(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdInsertItemBodyStrc * pPacket, uint32_t nSize);
 // C->S 0x1B Unequip Item (9 bytes)
 // [op:1][itemGUID:u32][bodyLoc:u8][pad:3]
 // Body location to cursor. Weapon swap logic, socket handling, sound events.
-eD2ServerIncomingStatus __fastcall ReceiveEquipToSwapSlot(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x1B_UnequipItem * pPacket, uint32_t nSize);
+eD2ServerIncomingStatus __fastcall ReceiveEquipToSwapSlot(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdInsertRmvOppItemBodyStrc * pPacket, uint32_t nSize);
 // C->S 0x1C Unequip to Inventory (3 bytes)
 // [op:1][bodyLoc:u16]
 // Removes equipped item at bodyLoc directly into inventory. Belt(8) checks trade state.
-eD2ServerIncomingStatus __fastcall ReceiveUnequipToCursor(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x1C_UnequipToCursor * pPacket, uint32_t nSize);
+eD2ServerIncomingStatus __fastcall ReceiveUnequipToCursor(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdRemoveItemBodyStrc * pPacket, uint32_t nSize);
 // Server handler for client packet 0x1D (9 bytes): swap the cursor item with an equipped body-location slot. Validates packet size, confirms the item identified by dwItemGUID is on the cursor (IsItemOnCursor), validates bodyLoc is in [1..9], then retrieves the currently equipped item at that slot. For bodyLoc 8 (two-hand weapon slot), checks trade restrictions via CheckNoEquippedTradeItems. Calls Swap2HandItem to perform the actual swap; returns SERVERSTATUS_BAD_PARAMS if the swap produces an unexpected secondary output item. Returns SERVERSTATUS_OK on success.
-eD2ServerIncomingStatus __fastcall ReceiveSwapBodyItem(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x1D_Swap2HandItem * pPacket, uint32_t nSize);
+eD2ServerIncomingStatus __fastcall ReceiveSwapBodyItem(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdSwapItemBodyStrc * pPacket, uint32_t nSize);
 // C->S 0x1E Weapon Swap Slot (9 bytes)
 // [op:1][cursorGUID:u32][bodyLoc:u8][pad:3]
 // Only accepts bodyLoc 4(R_ARM) or 5(L_ARM). Alternate weapon set.
-eD2ServerIncomingStatus __fastcall ReceiveEquipToWeaponSwap(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x1E_RemoveItemFromBelt * pPacket, uint32_t nSize);
+eD2ServerIncomingStatus __fastcall ReceiveEquipToWeaponSwap(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdDoubleSwapItemBodyStrc * pPacket, uint32_t nSize);
 // C->S 0x1F Use Item (17 bytes)
 // [op:1][cursorItemGUID:u32][targetItemGUID:u32][targetUnitGUID:u32][arg:u32]
 // Uses cursor item on target item/unit. Rejects corpse/merc pages.
-eD2ServerIncomingStatus __fastcall ReceiveSwapCursorAndGridItem(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x1F_SwapCursorAndGridItem * pPacket, uint32_t nSize);
+eD2ServerIncomingStatus __fastcall ReceiveSwapCursorAndGridItem(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdSwapItemInvGridStrc * pPacket, uint32_t nSize);
 // C->S 0x20 Use Item (13 bytes)
 // [op:1][itemGUID:u32][x:u32][y:u32]
 // Books, scrolls, quest items. Hardcoded: ass=+1skill, xyz=+20HP, tr2=resist, toa=respec.
-eD2ServerIncomingStatus __fastcall ReceiveUseItemAtLocation(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x20_UseItemAtLocation * pPacket, uint32_t nSize);
+eD2ServerIncomingStatus __fastcall ReceiveUseItemAtLocation(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdUseItemInvGridStrc * pPacket, uint32_t nSize);
 // C->S 0x27 Apply Scroll to Item (9B). Packet: [op:1][itemGUID:u32][scrollGUID:u32]. Identify scroll on item, or merge stackables.
-eD2ServerIncomingStatus __fastcall ReceiveUseItemOnItem(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x27_UseItemOnItem * pPacket, uint32_t nSize);
+eD2ServerIncomingStatus __fastcall ReceiveUseItemOnItem(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdUseItemOnItemStrc * pPacket, uint32_t nSize);
 // C->S 0x21 Stack Items (9 bytes)
 // [op:1][srcGUID:u32][dstGUID:u32]
 // Merges stackable items (arrows, scrolls).
-eD2ServerIncomingStatus __fastcall ReceiveMergeStackables(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x21_MergeStackables * pPacket, uint32_t nSize);
+eD2ServerIncomingStatus __fastcall ReceiveMergeStackables(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdStackItemStrc * pPacket, uint32_t nSize);
 // C->S 0x22 Unstack Item - STUB (5 bytes)
 // [op:1][itemGUID:u32]
 // RemoveStackItem returns 0 - dead code in 1.14d.
-eD2ServerIncomingStatus __fastcall ReceiveRemoveStackItem(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x22_ItemToBelt * pPacket, uint32_t nSize);
+eD2ServerIncomingStatus __fastcall ReceiveRemoveStackItem(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdUnstackItemStrc * pPacket, uint32_t nSize);
 // C->S 0x23 Item to Belt (9B). Packet: [op:1][itemGUID:u32][beltSlot:u32]. Cursor item to belt slot.
-eD2ServerIncomingStatus __fastcall ReceiveItemToBelt(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x23_ItemToBelt * pPacket, uint32_t nSize);
+eD2ServerIncomingStatus __fastcall ReceiveItemToBelt(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdInsertItemBeltStrc * pPacket, uint32_t nSize);
 // C->S 0x24 Item from Belt (5B). Packet: [op:1][itemGUID:u32]. Belt item to cursor.
-eD2ServerIncomingStatus __fastcall ReceiveItemFromBelt(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x24_ItemFromBelt * pPacket, uint32_t nSize);
+eD2ServerIncomingStatus __fastcall ReceiveItemFromBelt(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdRemoveItemBeltStrc * pPacket, uint32_t nSize);
 // C->S 0x25 Swap Belt Item (9B). Packet: [op:1][cursorGUID:u32][beltGUID:u32]. Swap cursor with belt item.
-eD2ServerIncomingStatus __fastcall ReceiveSwapBeltItem(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x25_SwapBeltItem * pPacket, uint32_t nSize);
+eD2ServerIncomingStatus __fastcall ReceiveSwapBeltItem(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdSwapItemBeltStrc * pPacket, uint32_t nSize);
 // C->S 0x26 Use Item at Player Coords (13 bytes)
 // [op:1][itemGUID:u32][arg:u32][unk0x09:u32]
 // Uses item at player's current X/Y (range check 50). arg forwarded to UseItemAtCoords.
-eD2ServerIncomingStatus __fastcall ReceiveUseItemAtPlayerCoords(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x26_UseItemAtPlayerCoords * pPacket, uint32_t nSize);
+eD2ServerIncomingStatus __fastcall ReceiveUseItemAtPlayerCoords(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdUseItemStrc * pPacket, uint32_t nSize);
 // C->S 0x28 Socket Item (9B). Packet: [op:1][gemGUID:u32][socketableGUID:u32]. Insert gem/rune/jewel into sockets. Handles runeword logic.
-eD2ServerIncomingStatus __fastcall ReceiveSocketItem(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x28_SocketItem * pPacket, uint32_t nSize);
+eD2ServerIncomingStatus __fastcall ReceiveSocketItem(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdInsertItemItemInvStrc * pPacket, uint32_t nSize);
 // C->S 0x29 Split Stack (9B). Packet: [op:1][stackGUID:u32][targetGUID:u32]. Remove item from stack.
-eD2ServerIncomingStatus __fastcall ReceiveScrollIntoBook(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x29_ScrollIntoBook * pPacket, uint32_t nSize);
+eD2ServerIncomingStatus __fastcall ReceiveScrollIntoBook(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdInvAddScrollToBookStrc * pPacket, uint32_t nSize);
 // C->S 0x2A Item to Cube (9B). Packet: [op:1][cursorGUID:u32][cubeGUID:u32]. Place cursor item into Horadric Cube.
-eD2ServerIncomingStatus __fastcall ReceiveItemToCube(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x2A_ItemToCube * pPacket, uint32_t nSize);
+eD2ServerIncomingStatus __fastcall ReceiveItemToCube(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdInvTransmogrifyBoxStrc * pPacket, uint32_t nSize);
 // C->S 0x2C NPC Buy (stub)
 // Always returns SERVERSTATUS_BAD_PARAMS in 1.14d.
 eD2ServerIncomingStatus __fastcall ReceiveReturnBadParams(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x2C_DeadStub * pPacket, uint32_t nSize);
@@ -993,94 +993,94 @@ eD2ServerIncomingStatus __fastcall ReceiveReturnOk(::SGAMEDATA * pGame, struct D
 // C->S 0x2F NPC Repair/Interact (9 bytes)
 // [op:1][unk0x01:u32][npcGUID:u32]
 // Validates NPC target, range <=10, triggers NPC AI state change.
-eD2ServerIncomingStatus __fastcall ReceiveNpcInteract(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x2F_NpcInteract * pPacket, uint32_t nSize);
+eD2ServerIncomingStatus __fastcall ReceiveNpcInteract(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdGetQuestDialogStrc * pPacket, uint32_t nSize);
 // C->S 0x30 NPC Cancel Dialog (9B). Packet: [op:1][pad:u32][npcGUID:u32]. Close NPC dialog, frees AI state, triggers quest callback.
-eD2ServerIncomingStatus __fastcall ReceiveNpcCancelDialog(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x30_NpcCancelDialog * pPacket, uint32_t nSize);
+eD2ServerIncomingStatus __fastcall ReceiveNpcCancelDialog(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdEndQuestDialogStrc * pPacket, uint32_t nSize);
 // C->S 0x31 handler for NPC gossip interaction packet; validates length and forwards NPC GUID + gossip option id to OnNpcGossip.
-eD2ServerIncomingStatus __fastcall ReceiveNpcGossip(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x31_NpcGossip * pPacket, uint32_t nSize);
+eD2ServerIncomingStatus __fastcall ReceiveNpcGossip(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdQuestDialogStrc * pPacket, uint32_t nSize);
 // C->S 0x32 NPC Buy (17B). Packet: [op:1][npcGUID:u32][itemGUID:u32][flags:u32][cost:u32]. Bit-packed flags: bit31=special, high16=param1, low16=param2. SUNITNPC.CPP.
-eD2ServerIncomingStatus __fastcall ReceiveNpcBuyConfirm(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x32_NpcBuyConfirm * pPacket, uint32_t nSize);
+eD2ServerIncomingStatus __fastcall ReceiveNpcBuyConfirm(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdPurchaseTransactionStrc * pPacket, uint32_t nSize);
 // C->S 0x33 handler for NPC sell transaction packet; validates packet length and forwards GUIDs/mode/param to SellItem.
-eD2ServerIncomingStatus __fastcall ReceiveNpcSell(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x33_NpcSell * pBytes, uint32_t nSize);
+eD2ServerIncomingStatus __fastcall ReceiveNpcSell(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdSellTransactionStrc * pBytes, uint32_t nSize);
 // C->S 0x35 NPC Repair (17B). Packet: [op:1][npcGUID:u32][itemGUID:u32][params:8B]. Repair item at smithy. Checks durability, ethereal.
-eD2ServerIncomingStatus __fastcall ReceiveNpcRepair(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x35_NpcRepair * pPacket, uint32_t nSize);
+eD2ServerIncomingStatus __fastcall ReceiveNpcRepair(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdRepairTransactionStrc * pPacket, uint32_t nSize);
 // C->S 0x34 NPC Identify Items (5B). Packet: [op:1][npcGUID:u32]. Batch identify at Cain. Iterates inventory, charges gold.
-eD2ServerIncomingStatus __fastcall ReceiveCainIdentify(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x34_CainIdentify * pPacket, uint32_t nSize);
+eD2ServerIncomingStatus __fastcall ReceiveCainIdentify(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdIdentifyTransactionStrc * pPacket, uint32_t nSize);
 // C->S 0x36 Hire Mercenary (9B). Packet: [op:1][npcGUID:u32][mercId:u32]. Hire merc, rolls stats, checks gold.
-eD2ServerIncomingStatus __fastcall ReceiveHireMerc(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x36_HireMerc * pPacket, uint32_t nSize);
-eD2ServerIncomingStatus __fastcall ReceiveResurrectMerc(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x62_ResurrectMerc * pPacket, uint32_t nSize);
+eD2ServerIncomingStatus __fastcall ReceiveHireMerc(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdHireMercenaryTransactionStrc * pPacket, uint32_t nSize);
+eD2ServerIncomingStatus __fastcall ReceiveResurrectMerc(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdRezzMercenaryTransactionStrc * pPacket, uint32_t nSize);
 // C->S 0x37 Gamble Confirm (5B). Packet: [op:1][itemGUID:u32]. Reveal gambled item.
-eD2ServerIncomingStatus __fastcall ReceiveGambleConfirm(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x37_GambleConfirm * pPacket, uint32_t nSize);
+eD2ServerIncomingStatus __fastcall ReceiveGambleConfirm(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdIdentifyGambleTransactionStrc * pPacket, uint32_t nSize);
 // C->S 0x38 NPC Menu Select (13B). Packet: [op:1][npcGUID:u32][menuId:u32][params:4B]. Select NPC menu option (trade/identify/repair/gamble/hire/quest).
-eD2ServerIncomingStatus __fastcall ReceiveNpcMenuSelect(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x38_NpcMenuSelect * pPacket, uint32_t nSize);
+eD2ServerIncomingStatus __fastcall ReceiveNpcMenuSelect(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdSubscribeToVendorStrc * pPacket, uint32_t nSize);
 // C->S 0x39 DISABLED. Stub - always returns BAD_PARAMS.
 eD2ServerIncomingStatus __fastcall ReceiveReturnBadParams3(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, char * pBytes, uint32_t nSize);
 // C->S 0x3A Add Stat Point (3B). Packet: [op:1][statId:u16]. Stat 0-15, supports repeat count up to 100.
-eD2ServerIncomingStatus __fastcall ReceiveAllocStatPoint(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x3A_AllocStatPoint * pPacket, uint32_t nSize);
+eD2ServerIncomingStatus __fastcall ReceiveAllocStatPoint(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdStatChangeStrc * pPacket, uint32_t nSize);
 // C->S 0x3B Add Skill Point (3B). Packet: [op:1][skillId:u16]. Validates skill exists and can be leveled.
 // @sourcefile .\PLAYER\PlrMsg.cpp
-eD2ServerIncomingStatus __fastcall ReceiveAllocSkillPoint(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x3B_AllocSkillPoint * pPacket, uint32_t nSize);
+eD2ServerIncomingStatus __fastcall ReceiveAllocSkillPoint(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdNewSkillStrc * pPacket, uint32_t nSize);
 // C->S 0x3C Select Skill (9B). Packet: [op:1][skillId:u32][??:u32]. Bit 31 of skillId = left(1)/right(0) slot.
-eD2ServerIncomingStatus __fastcall ReceiveSelectSkill(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x3C_SelectSkill * pPacket, uint32_t nSize);
+eD2ServerIncomingStatus __fastcall ReceiveSelectSkill(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdSetSkillStrc * pPacket, uint32_t nSize);
 // C2S packet 0x3D handler (5 bytes): [opcode:1][objectGUID:u32]. Activates interactive objects (doors, shrines, chests, waypoints, quest objects). Validates player is within 10 tiles via CloseEnoughToInteract, then calls UpdateCollisionOnModeChange to transition the object's state (door opens, chest unlocks, shrine triggers). Client sends this when left-clicking an interactable object.
-eD2ServerIncomingStatus __fastcall ReceiveActivateObject(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x3D_ActivateObject * pPacket, uint32_t nSize);
+eD2ServerIncomingStatus __fastcall ReceiveActivateObject(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdCheckDoorCollisionStrc * pPacket, uint32_t nSize);
 // C->S 0x3E Quest Item Interact (5B). Packet: [op:1][unitGUID:u32]. Validates same act, range 10, calls HandleClientQuestMessage.
-eD2ServerIncomingStatus __fastcall ReceiveQuestItemPickup(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x3E_QuestItemPickup * pPacket, uint32_t nSize);
+eD2ServerIncomingStatus __fastcall ReceiveQuestItemPickup(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdReadQuestScrollStrc * pPacket, uint32_t nSize);
 // C->S 0x3F Play Emote (3B). Packet: [op:1][emoteId:u16]. Values 0x19-0x20 only. Blocked if unit has flag bit 10.
-eD2ServerIncomingStatus __fastcall ReceivePlayEmote(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x3F_PlayEmote * pPacket, uint32_t nSize);
-eD2ServerIncomingStatus __fastcall ReceiveRefreshQuestData(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x40_RefreshQuestData * pPacket, uint32_t nSize);
+eD2ServerIncomingStatus __fastcall ReceivePlayEmote(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdPlaySoundStrc * pPacket, uint32_t nSize);
+eD2ServerIncomingStatus __fastcall ReceiveRefreshQuestData(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdRequestQuestStatusStrc * pPacket, uint32_t nSize);
 // Server-side handler for client packet 0x41 (Resurrect). Validates packet size=1 and that the player unit is in Dead mode. Restores HP/mana/stamina to txt-table max, sets UNITFLAG_TARGETABLE, briefly toggles STATE_uninterruptable, warps the player to the act town (InitLevel + PlrModesMoveToLocation), and reselects their left/right skills. Disconnects flagged clients (file-flag 4). Returns SERVERSTATUS_OK.
 // @sourcefile .\PLAYER\PlrMsg.cpp
-eD2ServerIncomingStatus __fastcall ReceiveResurrect(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x41_Resurrect * pPacket, uint32_t nSize);
+eD2ServerIncomingStatus __fastcall ReceiveResurrect(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdRestartStrc * pPacket, uint32_t nSize);
 // C->S 0x5D party-screen toggle (7B): [op:1][action:1][on/off:1][playerGUID:4]. Rejected when IsNoCubeRecipes is set; action > 10 is bad data. Dispatches through PartyScreenDispatchAction with the on/off byte (loot, mute, squelch, hostile).
-eD2ServerIncomingStatus __fastcall ReceivePartyScreenToggle(::SGAMEDATA * pGame, struct D2UnitStrc * pPlayer, struct D2GSPacketClt0x5D_PartyScreenToggle * pPacket, uint32_t nSize);
+eD2ServerIncomingStatus __fastcall ReceivePartyScreenToggle(::SGAMEDATA * pGame, struct D2UnitStrc * pPlayer, struct D2CCmdPartyParamStrc * pPacket, uint32_t nSize);
 // C->S 0x5E party-screen action (6B): [op:1][action:1][playerGUID:4]. Rejected when IsNoCubeRecipes is set; action > 10 is bad data. Dispatches through PartyScreenDispatchAction with 0 (invite, cancel, accept, leave).
-eD2ServerIncomingStatus __fastcall ReceivePartyScreenAction(::SGAMEDATA * pGame, struct D2UnitStrc * pPlayer, struct D2GSPacketClt0x5E_PartyScreenAction * pPacket, uint32_t nSize);
+eD2ServerIncomingStatus __fastcall ReceivePartyScreenAction(::SGAMEDATA * pGame, struct D2UnitStrc * pPlayer, struct D2CCmdPartyActionStrc * pPacket, uint32_t nSize);
 eD2ServerIncomingStatus __fastcall ReceiveStaffInOrifice1(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, char * pBytes, uint32_t nSize);
 eD2ServerIncomingStatus __fastcall ReceiveStaffInOrifice2(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, char * pBytes, uint32_t nSize);
-eD2ServerIncomingStatus __fastcall ReceiveStaffInOrifice(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x44_StaffInOrifice * pPacket, uint32_t nSize);
+eD2ServerIncomingStatus __fastcall ReceiveStaffInOrifice(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdInsertItemObjectStrc * pPacket, uint32_t nSize);
 eD2ServerIncomingStatus __fastcall ReceiveChangeTp(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, char * pBytes, uint32_t nSize);
-eD2ServerIncomingStatus __fastcall ReceiveNpcInteractMerc(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x46_NpcInteractMerc * pPacket, uint32_t nSize);
+eD2ServerIncomingStatus __fastcall ReceiveNpcInteractMerc(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdHireableInteractStrc * pPacket, uint32_t nSize);
 // C2S packet 0x47 handler (13 bytes): [opcode:1][mercGUID:u32][targetX:u16][pad:2][targetY:u16][pad:2]. Issues an AI command to the player's mercenary. Validates the unit is the player's hired merc (PETTYPE_hireable), player is within 50 units of target coords, then resets AI state and injects a new command with the target coordinates. Sent when player directs their merc to a location.
-eD2ServerIncomingStatus __fastcall ReceiveCommandMercenary(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x47_CommandMercenary * pPacket, uint32_t nSize);
+eD2ServerIncomingStatus __fastcall ReceiveCommandMercenary(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdHireableMoveStrc * pPacket, uint32_t nSize);
 // C2S 0x48 (1 byte), sent by the client's ExitGamePlayCutScene 0x00482ef0 when an act cutscene ends; clears the cutscene-pending flag at player data +0x4c that the server set before S2C 0x61.
-eD2ServerIncomingStatus __fastcall ReceiveCutsceneOver(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x48_CutsceneOver * pPacket, uint32_t nSize);
-eD2ServerIncomingStatus __fastcall ReceiveTakeWaypoint(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x49_TakeWaypoint * pPacket, uint32_t nSize);
-eD2ServerIncomingStatus __fastcall ReceiveResetNpcIntroFlag(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x4D_ResetNpcIntroFlag * pPacket, uint32_t nSize);
-eD2ServerIncomingStatus __fastcall ReceiveForceUnitUpdate(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x4B_ForceUnitUpdate * pPacket, uint32_t nSize);
+eD2ServerIncomingStatus __fastcall ReceiveCutsceneOver(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdCutsceneDoneStrc * pPacket, uint32_t nSize);
+eD2ServerIncomingStatus __fastcall ReceiveTakeWaypoint(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdWarpToWaypointStrc * pPacket, uint32_t nSize);
+eD2ServerIncomingStatus __fastcall ReceiveResetNpcIntroFlag(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdHeardWelcomeStrc * pPacket, uint32_t nSize);
+eD2ServerIncomingStatus __fastcall ReceiveForceUnitUpdate(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdRequestUnitUpdateStrc * pPacket, uint32_t nSize);
 // C->S 0x4C Transmogrify Item 2 (5 bytes)
 // [op:1][itemGUID:u32]
 // Looks up item (0xFFFFFFFF allowed) and calls SkillsServer::Transmorgify.
-eD2ServerIncomingStatus __fastcall ReceiveTransmogrifyItem2(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x4C_TransmogrifyItem2 * pPacket, uint32_t nSize);
+eD2ServerIncomingStatus __fastcall ReceiveTransmogrifyItem2(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdTransmogrifyItemStrc * pPacket, uint32_t nSize);
 // C->S 0x4F Click Button (7 bytes)
 // [op:1][buttonId:u16][param:u32]
 // Dispatches to PlayerTrade::ClickButton. buttonId 0x18 triggers cube transmute (PreCubeSetup).
-eD2ServerIncomingStatus __fastcall ReceiveClickButton(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x4F_ClickButton * pPacket, uint32_t nSize);
-eD2ServerIncomingStatus __fastcall ReceiveDropGold(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x50_DropGold * pPacket, uint32_t nSize);
-eD2ServerIncomingStatus __fastcall ReceiveSetHotkey(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x51_SetHotkey * pPacket, uint32_t nSize);
+eD2ServerIncomingStatus __fastcall ReceiveClickButton(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdClickButtonStrc * pPacket, uint32_t nSize);
+eD2ServerIncomingStatus __fastcall ReceiveDropGold(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdPlayerDropGoldStrc * pPacket, uint32_t nSize);
+eD2ServerIncomingStatus __fastcall ReceiveSetHotkey(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdSetHotkeyStrc * pPacket, uint32_t nSize);
 eD2ServerIncomingStatus __fastcall ReceiveUnknown1(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x52_Unused * pPacket, uint32_t nSize);
 // C->S 0x53 Start Running (1B). Packet: [op:1]. If the player is walking (mode 2) and has stamina (stat 10 != 0), sets mode 3 (Run). Sent by ToggleRunMode 0x00469000; 0x54 is the opposite.
-eD2ServerIncomingStatus __fastcall ReceiveStartRunning(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x53_StartRunning * pPacket, uint32_t nSize);
+eD2ServerIncomingStatus __fastcall ReceiveStartRunning(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdWalkToRunStrc * pPacket, uint32_t nSize);
 // C->S 0x54 Stop Running (1B). Packet: [op:1]. If the player is in mode 3 (Run), sets mode 2 (Walk). Sent by the client's CmdStopRun.
-eD2ServerIncomingStatus __fastcall ReceiveStopRunning(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x54_StopRunning * pPacket, uint32_t nSize);
-eD2ServerIncomingStatus __fastcall ReceiveMarkQuestDone(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x58_MarkQuestDone * pPacket, uint32_t nSize);
+eD2ServerIncomingStatus __fastcall ReceiveStopRunning(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdRunToWalkStrc * pPacket, uint32_t nSize);
+eD2ServerIncomingStatus __fastcall ReceiveMarkQuestDone(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdQuestCompleteSeenStrc * pPacket, uint32_t nSize);
 // C->S 0x59 Command NPC (17 bytes): [op:1][unitType:u32][unitGUID:u32][x:u32][y:u32]. Finds target unit within distance 0x32, verifies it is an interactable NPC (MonStats interact+npc flags), clears its path, fires AITHINK event, schedules next AI tick at gameFrame+1, and sets AI args 1/2/3 to 0x28/Y/X to direct the NPC toward the requested coordinates.
-eD2ServerIncomingStatus __fastcall ReceiveCommandNPC(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x59_CommandNPC * pPacket, uint32_t nSize);
+eD2ServerIncomingStatus __fastcall ReceiveCommandNPC(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdMoveNPCStrc * pPacket, uint32_t nSize);
 void __fastcall PlrModesStatExpireCallbackClearState(struct D2UnitStrc * pUnit, eD2States eState, struct D2StatListExStrc * pStatList);
 // Client-to-server position sync correction. When client detects desync with server position, sends [x:u16, y:u16]. Distance 15-45: validates walkable path then relocates instantly via RelocateUnit. Distance 5-14 or 46+: falls through to normal walk/run. Distance 0-4: rejected. On BNet, rate-limited: 5+ sync warps in 90 seconds triggers randomized lockout (50% 60s, 25% 2min, 25% 3min) via STATE_sync_warped.
 // @sourcefile .\PLAYER\PlrMsg.cpp
 eD2ServerIncomingStatus __fastcall ReceiveSyncPosition(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, char * pPacket, uint32_t nSize);
-eD2ServerIncomingStatus __fastcall ReceiveWeaponSwap(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x60_WeaponSwap * pPacket, uint32_t nSize);
+eD2ServerIncomingStatus __fastcall ReceiveWeaponSwap(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdWeaponSwapStrc * pPacket, uint32_t nSize);
 // C->S 0x61 Merc Equip Item (3 bytes, Expansion only)
 // [op:1][bodyLoc:u16]
 // If cursor empty and bodyLoc!=0, equip/unequip merc item. Otherwise validate cursor item vs merc.
-eD2ServerIncomingStatus __fastcall ReceiveMercEquipItem(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x61_MercEquipItem * pPacket, uint32_t nSize);
+eD2ServerIncomingStatus __fastcall ReceiveMercEquipItem(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdSwapItemHireableStrc * pPacket, uint32_t nSize);
 // C->S 0x63 Auto Item-to-Belt (5 bytes)
 // [op:1][itemGUID:u32]
 // Moves belt-compatible item from inventory to belt if allowed; sends 0x9C/0x9D updates.
 // @sourcefile .\PLAYER\PlrMsg.cpp
-eD2ServerIncomingStatus __fastcall ReceiveItemToBeltAuto(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x63_ItemToBeltAuto * pPacket, uint32_t nSize);
-eD2ServerIncomingStatus __fastcall ReceiveWardenResponseReturnOk(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketClt0x66_WardenStub * pPacket, uint32_t nSize);
+eD2ServerIncomingStatus __fastcall ReceiveItemToBeltAuto(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdGridToBeltStrc * pPacket, uint32_t nSize);
+eD2ServerIncomingStatus __fastcall ReceiveWardenResponseReturnOk(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CCmdWardenResponseStrc * pPacket, uint32_t nSize);
 // C->S PACKET DISPATCHER - PlrMsg.cpp
 // Dispatch table: NET_D2GS_SERVER_INCOMING at 0x006E0D18 (103 entries, 8 bytes each)
 // Entry: {fpHandler:4, bRequiresAlive:4}

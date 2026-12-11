@@ -15,12 +15,14 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Data types
-#ifndef D2_DEFINED_D2GSPacketSrv0x4E
-#define D2_DEFINED_D2GSPacketSrv0x4E
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketSrv0x4E {
+#ifndef D2_DEFINED_D2SCmdInteractionEnableStrc
+#define D2_DEFINED_D2SCmdInteractionEnableStrc
+D2_PACKED_BEGIN struct __attribute__((packed)) D2SCmdInteractionEnableStrc {
     /* 0x00 */ uint8_t nPacketId;
-    /* 0x01 */ short nNameStringID;
-    /* 0x03 */ int nSeed;
+    /* 0x01 */ uint8_t nUpdateType;
+    /* 0x02 */ int nUnitGUID;
+    /* 0x06 */ uint8_t nActionType;
+    /* 0x07 */ uint8_t szQuestBits[96];
 }; D2_PACKED_END
 
-#endif // D2_DEFINED_D2GSPacketSrv0x4E
+#endif // D2_DEFINED_D2SCmdInteractionEnableStrc

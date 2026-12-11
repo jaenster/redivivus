@@ -15,13 +15,12 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Data types
-#ifndef D2_DEFINED_D2GSPacketSrv0x5D
-#define D2_DEFINED_D2GSPacketSrv0x5D
-struct D2GSPacketSrv0x5D {
-    /* 0x00 */ uint8_t nPacketId; // 0x5D
-    /* 0x01 */ uint8_t nQuestId;
-    /* 0x02 */ uint8_t nAlertFlags;
-    /* 0x03 */ uint8_t nFilterStatus;
-    /* 0x04 */ int16_t nExtra;
-};
-#endif // D2_DEFINED_D2GSPacketSrv0x5D
+#ifndef D2_DEFINED_D2SCmdChatEndStrc
+#define D2_DEFINED_D2SCmdChatEndStrc
+D2_PACKED_BEGIN struct __attribute__((packed)) D2SCmdChatEndStrc {
+    /* 0x00 */ uint8_t nPacketId;
+    /* 0x01 */ uint8_t nUnitType;
+    /* 0x02 */ uint32_t nUnitGUID;
+}; D2_PACKED_END
+
+#endif // D2_DEFINED_D2SCmdChatEndStrc

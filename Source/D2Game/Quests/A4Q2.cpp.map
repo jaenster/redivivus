@@ -399,7 +399,7 @@
         "InitUpdateEventAttachEventSound"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x5D",
+        "D2SCmdQuestAlertStrc",
         "D2UnitDataPlayerStrc",
         "D2UnitStrc",
         "SGAMEDATA"
@@ -437,7 +437,7 @@
         "SendQuestState"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x5D",
+        "D2SCmdQuestAlertStrc",
         "D2UnitStrc",
         "SGAMEDATA"
       ],
@@ -478,7 +478,7 @@
       "usedTypes": [
         "D2ClientStrc",
         "D2GSPacketSrv0x",
-        "D2GSPacketSrv0x5D",
+        "D2SCmdQuestAlertStrc",
         "D2QuestDataStrc",
         "D2UnitDataPlayerStrc",
         "D2UnitStrc",
@@ -1312,7 +1312,7 @@
       "usedTypes": [
         "D2BitBufferStrc",
         "D2ClientStrc",
-        "D2GSPacketSrv0x5D",
+        "D2SCmdQuestAlertStrc",
         "D2ObjectOperateFnArg",
         "D2RoomStrc",
         "D2UnitDataPlayerStrc",

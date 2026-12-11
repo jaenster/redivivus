@@ -506,7 +506,7 @@
         "HandleSpecialPacket"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x50"
+        "D2SCmdQuestDataStrc"
       ],
       "dh": "22e6b5da",
       "paramStorage": [
@@ -759,7 +759,7 @@
       ],
       "usedTypes": [
         "D2BitBufferStrc",
-        "D2GSPacketClt0x5D",
+        "D2CCmdPartyParamSendStrc",
         "WCHAR",
         "int32_t",
         "uint32_t",

@@ -4,8 +4,8 @@
 #include "Source/D2Client/ClientModeInGame.h"
 #include "Source/D2Client/Engine/Cursor.h"
 #include "Source/D2Client/D2ClientStrc.h"
-#include "Source/D2Client/D2GSPacketSrv0x47.h"
-#include "Source/D2Client/D2GSPacketSrv0x48.h"
+#include "Source/D2Client/D2SCmdItemUpdateModifiersStrc.h"
+#include "Source/D2Client/D2SCmdItemUpdateRequirementsMetStrc.h"
 #include "Source/D2Client/Engine/Gfx.h"
 #include "Source/D2Client/Game/Game.h"
 #include "Source/D2Client/Game/Game/SGAMEDATA.h"
@@ -70,7 +70,7 @@
 #include "Source/D2Client/Engine/Cursor.h"
 #include "Source/D2Client/D2BNetGatewayAccessStr.h"
 #include "Source/D2Client/D2Client.globals.h"
-#include "Source/D2Client/D2GSPacketSrv0x2A.h"
+#include "Source/D2Client/D2SCmdTransactionResultsStrc.h"
 #include "Source/D2Client/D2GfxMemoryStrc.h"
 #include "Source/D2Client/D2GfxSettingsStrc.h"
 #include "Source/D2Client/D2IniConfigStrc.h"
@@ -893,7 +893,7 @@ void __fastcall ItemMessage(int32_t eMessageType, D2UnitStrc * pUnit, int32_t pM
 // Client-side handler for S2C packet 0x47. Recalculates all equipped item states for the unit identified in the packet. Walks inventory charms (enables qualifying ones), iterates body slots 0-10 (disables items failing requirements, re-enables items passing requirements in a convergence loop up to 100 iterations), recalculates set bonuses for quality-5 items, and reloads character GFX if equipment changed. Source: .\\UNIT\\Item.cpp
 // EDX bFromNetwork: 1 from the network handler, 0 from the two local callers; overwritten here before any read.
 // 1.14d mac: 0010219c
-void __fastcall CltRecalcAllEquippedItems(D2GSPacketSrv0x47 * pBytes, int32_t bFromNetwork) {
+void __fastcall CltRecalcAllEquippedItems(D2SCmdItemUpdateModifiersStrc * pBytes, int32_t bFromNetwork) {
     D2UnitStrc* pUnit = CUnit::UnitGetFromId(pBytes->nUnitGUID, (eD2UnitType)pBytes->eUnitType);
     if (!pUnit) {
       return;
@@ -907,7 +907,7 @@ static void RecalcAllEquippedItemsThunk2(D2UnitStrc * pUnit) {
 }
 
 // Client-side handler for S2C packet 0x48. Identical logic to CltRecalcAllEquippedItems (0x47 handler) — recalculates equipped item requirement states, enables/disables items based on current stats, handles set bonuses and GFX reload.
-void __fastcall CltRecalcAllEquippedItems2(D2GSPacketSrv0x48 * pBytes) {
+void __fastcall CltRecalcAllEquippedItems2(D2SCmdItemUpdateRequirementsMetStrc * pBytes) {
     D2UnitStrc* pUnit = CUnit::UnitGetFromId(pBytes->nUnitGUID, (eD2UnitType)pBytes->eUnitType);
     if (!pUnit) {
       return;
@@ -1127,7 +1127,7 @@ void __fastcall HandleStatUpdatePacket(DWORD nUnitGUID, char bSetStat, eD2UnitSt
 }
 
 // 1.14d mac: 0010497b
-void __fastcall HandleItemFlagEditPacket(D2GSPacketSrv0x40 * pbPacket) {
+void __fastcall HandleItemFlagEditPacket(D2SCmdItemSetFlagStrc * pbPacket) {
     D2UnitStrc* pUnit = CUnit::UnitGetFromId(pbPacket->dwItemGUID, UNIT_ITEM);
     if (!pUnit) {
       return;
@@ -1136,7 +1136,7 @@ void __fastcall HandleItemFlagEditPacket(D2GSPacketSrv0x40 * pbPacket) {
     D2Common::ITEMS::Items::EditItemDataItemFlag(pUnit, pbPacket->eItemFlag, pbPacket->bSet);
 }
 
-void __fastcall HandleCursorItemRemoval(D2GSPacketSrv0x42 * pbPacket) {
+void __fastcall HandleCursorItemRemoval(D2SCmdDestroyHandItemStrc * pbPacket) {
     D2UnitStrc* pUnit = CUnit::UnitGetFromId(pbPacket->dwUnitGUID, (eD2UnitType)pbPacket->nUnitType);
     if (!pUnit) {
       return;
@@ -1270,7 +1270,7 @@ BOOL __fastcall PlayerIsUnInterruptable(D2UnitStrc * pUnit) {
 
 // Handles an item break/repair state-change packet (pPacket carries item GUID at +6, owner unit type/id at +1/+2, action code at +10, broken flag at +0xe). Action 0x100 = item broke: sets ITEMFLAG_BROKEN, removes the item from the body and recalculates equipped stats, then iterates the owner's body slots disabling items whose equip requirements no longer hold and re-enabling charms; loops (up to 100 passes) to settle dependent gear, restores skill selections, and reloads the unit's GFX/COF. Action 0x200 = item repaired: clears ITEMFLAG_BROKEN, re-equips it on the body, and recalculates all equipped items. No-op if item or owner unit can't be found.
 // 1.14d mac: 00105b88
-void __fastcall HandleItemRepairBreak(D2GSPacketSrv0x7D * pPacket) {
+void __fastcall HandleItemRepairBreak(D2SCmdSetItemBrokenStrc * pPacket) {
     int iBodyLocSaved;
     int nEquipReqResult;
     uint32_t nItemComponent;
@@ -2716,7 +2716,7 @@ void __fastcall HandleItemSwapInBelt(uint8_t * pBytes) {
 }
 
 // Client-side handler that places or removes an item from the cursor. On removal (byte[1]==-1): clears ITEMFLAG_CURSOR, removes uninterruptable state, calls ItemSetItemOnHand(null). On pickup: auto-opens inventory if item type matches gaaCursorAutoOpenInventoryTypes, sets ITEMFLAG_CURSOR and calls SetCursorItem.
-void __fastcall HandleItemCursorAssign(D2GSPacketSrv0x3F * pPacket) {
+void __fastcall HandleItemCursorAssign(D2SCmdSetSpellIconStrc * pPacket) {
     // Static local variables (originally global data)
     static uint32_t gaaCursorAutoOpenInventoryTypes[2] = { 0x0, 0x2 }; D2_STATIC_GUARD(gaaCursorAutoOpenInventoryTypes, "D2Client::UNIT::HandleItemCursorAssign::gaaCursorAutoOpenInventoryTypes");
     static uint32_t gnCursorAutoOpenInventoryTypeCount = 0x2; D2_STATIC_GUARD(gnCursorAutoOpenInventoryTypeCount, "D2Client::UNIT::HandleItemCursorAssign::gnCursorAutoOpenInventoryTypeCount");
@@ -3186,7 +3186,7 @@ D2UnitStrc * __fastcall HandleItemUpdateStats(uint8_t * pbPacket) {
 }
 
 // 1.14d mac: 00105a51
-void __fastcall HandleServerItemAction(D2GSPacketSrv0x7C * pPacket) {
+void __fastcall HandleServerItemAction(D2SCmdSetItemUnusedStrc * pPacket) {
     D2UnitStrc* pUnit = CUnit::UnitGetFromId(pPacket->dwUnitGUID, (eD2UnitType)pPacket->nUnitType);
     if (!pUnit) {
       return;

@@ -169,7 +169,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2GSPacketSrv0x5D",
+        "D2SCmdQuestAlertStrc",
         "D2UnitStrc"
       ],
       "dh": "e44309b1",
@@ -448,7 +448,7 @@
       "usedTypes": [
         "D2BitBufferStrc",
         "D2ClientStrc",
-        "D2GSPacketSrv0x5D",
+        "D2SCmdQuestAlertStrc",
         "D2ItemsTxt",
         "D2QuestArgStrc",
         "D2QuestDataA5Q3Strc",

@@ -1567,7 +1567,7 @@
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
-        "D2GSPacketSrv0x74",
+        "D2SCmdSynchDeadBodyStrc",
         "D2InventoryStrc",
         "D2RoomStrc",
         "D2UnitStrc",

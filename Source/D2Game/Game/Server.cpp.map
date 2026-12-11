@@ -1804,7 +1804,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2Packet0x5aEventStructure",
+        "D2SCmdSystemMsgStrc",
         "SGAMEDATA",
         "int32_t",
         "uint32_t",
@@ -2232,7 +2232,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2Packet0x5aEventStructure",
+        "D2SCmdSystemMsgStrc",
         "D2UnitStrc",
         "SGAMEDATA",
         "fnEnterGame *",
@@ -3934,7 +3934,7 @@
         "__security_check_cookie"
       ],
       "usedTypes": [
-        "D2Packet0x5aEventStructure",
+        "D2SCmdSystemMsgStrc",
         "SGAMEDATA",
         "int32_t",
         "uint32_t"
@@ -4566,7 +4566,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2Packet0x5aEventStructure",
+        "D2SCmdSystemMsgStrc",
         "SGAMEDATA",
         "int32_t",
         "uint32_t"
@@ -4618,7 +4618,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2Packet0x5aEventStructure",
+        "D2SCmdSystemMsgStrc",
         "SGAMEDATA",
         "int32_t",
         "uint32_t"

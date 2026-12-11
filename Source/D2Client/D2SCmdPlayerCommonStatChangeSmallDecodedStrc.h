@@ -15,12 +15,15 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Data types
-#ifndef D2_DEFINED_D2GSPacketSrv0x91
-#define D2_DEFINED_D2GSPacketSrv0x91
-struct D2GSPacketSrv0x91 {
+#ifndef D2_DEFINED_D2SCmdPlayerCommonStatChangeSmallDecodedStrc
+#define D2_DEFINED_D2SCmdPlayerCommonStatChangeSmallDecodedStrc
+D2_PACKED_BEGIN struct __attribute__((packed)) D2SCmdPlayerCommonStatChangeSmallDecodedStrc {
     /* 0x00 */ uint8_t nPacketId;
-    /* 0x01 */ uint8_t nAct;
-    /* 0x02 */ uint16_t nNpcID[12];
-};
+    /* 0x01 */ uint16_t nStamina;
+    /* 0x03 */ uint16_t nX;
+    /* 0x05 */ uint16_t nY;
+    /* 0x07 */ uint8_t dX;
+    /* 0x08 */ uint8_t dY;
+}; D2_PACKED_END
 
-#endif // D2_DEFINED_D2GSPacketSrv0x91
+#endif // D2_DEFINED_D2SCmdPlayerCommonStatChangeSmallDecodedStrc

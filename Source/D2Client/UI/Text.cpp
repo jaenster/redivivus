@@ -3,8 +3,8 @@
 #include "Source/D2Client/UI/Text.h"
 #include "Source/D2Client/Core/Archive.h"
 #include "Source/D2Client/D2ClientRoot.h"
-#include "Source/D2Client/D2GSPacketSrv0x27.h"
-#include "Source/D2Client/D2GSPacketSrv0x76.h"
+#include "Source/D2Client/D2SCmdPresetTalkStrc.h"
+#include "Source/D2Client/D2SCmdChatEndStrc.h"
 #include "Source/D2Client/D2GfxDataStrc.h"
 #include "Source/D2Client/Engine/Gfx.h"
 #include "Source/D2Client/Game/Game.h"
@@ -2261,7 +2261,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2TextStateStrc {
 namespace D2Client::UI::Text {
 static D2TextStateStrc gTextState = {}; D2_STATIC_GUARD(gTextState, "D2Client::UI::Text::gTextState");
 } // namespace D2Client::UI::Text
-static D2GSPacketSrv0x27_TextStrc * gpOverHeadStrc = 0; D2_STATIC_GUARD(gpOverHeadStrc, "gpOverHeadStrc");
+static D2SCmdPresetTalkMessageListStrc * gpOverHeadStrc = 0; D2_STATIC_GUARD(gpOverHeadStrc, "gpOverHeadStrc");
 static uint32_t gpQuestScrollUI = 0; D2_STATIC_GUARD(gpQuestScrollUI, "gpQuestScrollUI");
 static pfnTextScrollComplete gpTextScrollCompleteCallback = (pfnTextScrollComplete)0; D2_STATIC_GUARD(gpTextScrollCompleteCallback, "gpTextScrollCompleteCallback");
 static void * gpTextScrollCompleteParam = 0; D2_STATIC_GUARD(gpTextScrollCompleteParam, "gpTextScrollCompleteParam");
@@ -2298,8 +2298,8 @@ void __stdcall OnPanelUnregister2() {
 
 }
 
-D2GSPacketSrv0x27_TextStrc * __stdcall PartyGetPanelInvGoldBtn() {
-    return (D2GSPacketSrv0x27_TextStrc*)Party::pPanel_inv_goldbtn;
+D2SCmdPresetTalkMessageListStrc * __stdcall PartyGetPanelInvGoldBtn() {
+    return (D2SCmdPresetTalkMessageListStrc*)Party::pPanel_inv_goldbtn;
 }
 
 // Stores a unit's overhead hover text. 0049d2f0 is the out-of-line copy, with no callers;
@@ -3257,7 +3257,7 @@ D2UnitStrc * __stdcall GetOverheadSpeakerUnit() {
     return nullptr;
 }
 
-static BOOL sFormatEventMessage(D2Packet0x5aEventStructure * pEventData, uint16_t * wszText) {
+static BOOL sFormatEventMessage(D2SCmdSystemMsgStrc * pEventData, uint16_t * wszText) {
     D2RosterStrc* pRoster = GAME::Roster::GetRosterByGUID(pEventData->nArg);
     uint16_t wszPlayerName[16];
     memset(wszPlayerName, 0, sizeof(wszPlayerName));
@@ -3326,7 +3326,7 @@ static BOOL sFormatEventMessage(D2Packet0x5aEventStructure * pEventData, uint16_
 
 // Handles the 0x5a event message packet: switches on pMessageCtx->nMessageType, formats the localized message from the packet's names and argument, and prints it in pMessageCtx->nColor. pEventData is the format argument for message type 0x12, which also shakes the view and plays sound 0x1220.
 // 1.14d mac: 000f1c15
-void __fastcall HandleEventMessagePacket(D2Packet0x5aEventStructure * pMessageCtx) {
+void __fastcall HandleEventMessagePacket(D2SCmdSystemMsgStrc * pMessageCtx) {
     uint16_t wszMessage[0x132];
     for (int i = 0; i < 0x132; i++) {
       wszMessage[i] = L'\0';
@@ -3696,7 +3696,7 @@ void __fastcall ProcessChatMessage(MessageStrc * pMessage) {
 }
 
 // 1.14d mac: 000f2dd6
-void __fastcall ClearUnitHoverText(D2GSPacketSrv0x76 * pPacket) {
+void __fastcall ClearUnitHoverText(D2SCmdChatEndStrc * pPacket) {
     D2UnitStrc* pUnit = UNIT::CUnit::UnitGetFromId(pPacket->nUnitGUID, (eD2UnitType)pPacket->nUnitType);
     if (!pUnit) {
       return;
@@ -3709,7 +3709,7 @@ void __fastcall ClearUnitHoverText(D2GSPacketSrv0x76 * pPacket) {
 }
 
 // 1.14d mac: 000f2e23
-D2GSPacketSrv0x27_TextStrc * __stdcall GetOverheadGlobalPointer() {
+D2SCmdPresetTalkMessageListStrc * __stdcall GetOverheadGlobalPointer() {
     return gpOverHeadStrc;
 }
 
@@ -6071,7 +6071,7 @@ void __stdcall DrawQuestScrollUI() {
 }
 
 // 1.14d mac: 000f35c5
-void __fastcall HandleScrollLinePacket(D2GSPacketSrv0x50 * pPacket) {
+void __fastcall HandleScrollLinePacket(D2SCmdQuestDataStrc * pPacket) {
     if (pPacket->nMessageType != 4) {
       return;
     }
@@ -6898,7 +6898,7 @@ void __fastcall ShowStaticTextPopup(uint16_t wStringId) {
 }
 
 using ::D2Common::Units::GetClassIdInline;
-void __fastcall HandleOverheadTextPacket(D2GSPacketSrv0x27 * pPacket) {
+void __fastcall HandleOverheadTextPacket(D2SCmdPresetTalkStrc * pPacket) {
     D2UnitStrc* pUnit;
     char szMsgBuffer[20];
     if (pPacket->eUnitType == 1) {

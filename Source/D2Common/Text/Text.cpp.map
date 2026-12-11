@@ -18,7 +18,7 @@
         "AllocServerMemory"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x27_TextStrc",
+        "D2SCmdPresetTalkMessageListStrc",
         "D2PoolManagerStrc"
       ],
       "dh": "efe7c6b0",
@@ -44,8 +44,8 @@
         "FreeServerMemory"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x27_EntryStrc",
-        "D2GSPacketSrv0x27_TextStrc"
+        "D2SCmdPresetTalkMessageStrc",
+        "D2SCmdPresetTalkMessageListStrc"
       ],
       "dh": "c98c4664",
       "paramStorage": [
@@ -70,8 +70,8 @@
         "FreeServerMemory"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x27_EntryStrc",
-        "D2GSPacketSrv0x27_TextStrc"
+        "D2SCmdPresetTalkMessageStrc",
+        "D2SCmdPresetTalkMessageListStrc"
       ],
       "dh": "f4e0efdc",
       "paramStorage": [
@@ -96,8 +96,8 @@
         "AllocServerMemory"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x27_EntryStrc",
-        "D2GSPacketSrv0x27_TextStrc",
+        "D2SCmdPresetTalkMessageStrc",
+        "D2SCmdPresetTalkMessageListStrc",
         "int32_t"
       ],
       "dh": "35765f44",
@@ -131,8 +131,8 @@
         "FreeServerMemory"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x27_EntryStrc",
-        "D2GSPacketSrv0x27_TextStrc",
+        "D2SCmdPresetTalkMessageStrc",
+        "D2SCmdPresetTalkMessageListStrc",
         "int16_t"
       ],
       "dh": "57b3e5d1",
@@ -161,8 +161,8 @@
         "CountMessagesOfType2"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x27_EntryStrc",
-        "D2GSPacketSrv0x27_TextStrc",
+        "D2SCmdPresetTalkMessageStrc",
+        "D2SCmdPresetTalkMessageListStrc",
         "int32_t"
       ],
       "dh": "2b227580",
@@ -187,8 +187,8 @@
         "GetMessageByIndex"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x27_EntryStrc",
-        "D2GSPacketSrv0x27_TextStrc",
+        "D2SCmdPresetTalkMessageStrc",
+        "D2SCmdPresetTalkMessageListStrc",
         "int32_t",
         "uint16_t"
       ],
@@ -218,8 +218,8 @@
         "OverheadGetMessageType0"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x27_EntryStrc",
-        "D2GSPacketSrv0x27_TextStrc",
+        "D2SCmdPresetTalkMessageStrc",
+        "D2SCmdPresetTalkMessageListStrc",
         "int32_t",
         "uint16_t"
       ],
@@ -249,8 +249,8 @@
         "OverheadGetMessageType1"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x27_EntryStrc",
-        "D2GSPacketSrv0x27_TextStrc",
+        "D2SCmdPresetTalkMessageStrc",
+        "D2SCmdPresetTalkMessageListStrc",
         "int32_t",
         "uint16_t"
       ],
@@ -283,8 +283,8 @@
         "exit"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x27_EntryStrc",
-        "D2GSPacketSrv0x27_TextStrc",
+        "D2SCmdPresetTalkMessageStrc",
+        "D2SCmdPresetTalkMessageListStrc",
         "int32_t",
         "uint8_t"
       ],
@@ -319,8 +319,8 @@
         "exit"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x27_EntryStrc",
-        "D2GSPacketSrv0x27_TextStrc",
+        "D2SCmdPresetTalkMessageStrc",
+        "D2SCmdPresetTalkMessageListStrc",
         "int32_t",
         "uint8_t"
       ],
@@ -420,8 +420,8 @@
         "FreeServerMemory"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x27_EntryStrc",
-        "D2GSPacketSrv0x27_TextStrc",
+        "D2SCmdPresetTalkMessageStrc",
+        "D2SCmdPresetTalkMessageListStrc",
         "int32_t",
         "uint16_t"
       ],

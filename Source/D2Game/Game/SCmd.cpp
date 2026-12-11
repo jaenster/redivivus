@@ -2,20 +2,20 @@
 
 #include "Source/D2Game/Game/SCmd.h"
 #include "Source/D2Client/D2ClientStrc.h"
-#include "Source/D2Client/D2GSPacketSrv0x03.h"
-#include "Source/D2Client/D2GSPacketSrv0x27.h"
-#include "Source/D2Client/D2GSPacketSrv0x28.h"
-#include "Source/D2Client/D2GSPacketSrv0x2A.h"
-#include "Source/D2Client/D2GSPacketSrv0x47.h"
-#include "Source/D2Client/D2GSPacketSrv0x48.h"
-#include "Source/D2Client/D2GSPacketSrv0x4E.h"
-#include "Source/D2Client/D2GSPacketSrv0x5B.h"
-#include "Source/D2Client/D2GSPacketSrv0x73.h"
-#include "Source/D2Client/D2GSPacketSrv0x7A.h"
-#include "Source/D2Client/D2GSPacketSrv0x81.h"
-#include "Source/D2Client/D2GSPacketSrv0x8B.h"
-#include "Source/D2Client/D2GSPacketSrv0x8E.h"
-#include "Source/D2Client/D2GSPacketSrv0x91.h"
+#include "Source/D2Client/D2SCmdNewActStrc.h"
+#include "Source/D2Client/D2SCmdPresetTalkStrc.h"
+#include "Source/D2Client/D2SCmdInteractionEnableStrc.h"
+#include "Source/D2Client/D2SCmdTransactionResultsStrc.h"
+#include "Source/D2Client/D2SCmdItemUpdateModifiersStrc.h"
+#include "Source/D2Client/D2SCmdItemUpdateRequirementsMetStrc.h"
+#include "Source/D2Client/D2SCmdAddToMercenaryListStrc.h"
+#include "Source/D2Client/D2SCmdNewClientStrc.h"
+#include "Source/D2Client/D2SCmdCreateMissileStrc.h"
+#include "Source/D2Client/D2SCmdUpdatePetStrc.h"
+#include "Source/D2Client/D2SCmdUpdatePetParamsStrc.h"
+#include "Source/D2Client/D2SCmdPlayerButtonStrc.h"
+#include "Source/D2Client/D2SCmdLinkDeadBodyStrc.h"
+#include "Source/D2Client/D2SCmdWelcomeBackStrc.h"
 #include "Source/D2Client/D2LightMapStrc.h"
 #include "Source/D2Client/Game/Game/SGAMEDATA.h"
 #include "Source/D2Client/Game/SCmd.h"
@@ -89,7 +89,7 @@
 #include "Source/D2CMP/Src/Codec.h"
 #include "Source/D2CMP/Src/LRUCache.h"
 #include "Source/D2CMP/Src/Tilecmp.h"
-#include "Source/D2Client/D2GSPacketSrv0x2A.h"
+#include "Source/D2Client/D2SCmdTransactionResultsStrc.h"
 #include "Source/D2Client/Game/SCmd.h"
 #include "Source/D2Client/Unit/Item.h"
 #include "Source/D2Client/Unit/Monster.h"
@@ -156,7 +156,7 @@
 
 using ::D2Common::Units::GetGUIDInline;
 
-static_assert(sizeof(void*) != 4 || sizeof(D2Packet0x5aEventStructure) == 0x28, "the 0x5A system message packet is 0x28 bytes");
+static_assert(sizeof(void*) != 4 || sizeof(D2SCmdSystemMsgStrc) == 0x28, "the 0x5A system message packet is 0x28 bytes");
 
 // The clamps use the Windows SDK min/max macros, as windef.h defines them for VC8.
 #ifndef min
@@ -229,7 +229,7 @@ void __fastcall SendStateCommand(D2ClientStrc * pClient, uint8_t nPacketId) {
 
 // 1.14d mac: 001b0538
 void __fastcall SendNewGame(D2ClientStrc * pClient, uint8_t nPacketId, ::SGAMEDATA * pGame) {
-    D2GSPacketSrv0x01 aPacketBuf;
+    D2SCmdNewGameStrc aPacketBuf;
     aPacketBuf.nPacketId = nPacketId;
     aPacketBuf.dwArenaFlags = Arena::GetFlags(pGame);
     aPacketBuf.nDifficulty = pGame->nDifficulty;
@@ -241,7 +241,7 @@ void __fastcall SendNewGame(D2ClientStrc * pClient, uint8_t nPacketId, ::SGAMEDA
 // Server-to-client act load command. Opcode 0x03. Instructs client to load a new act.
 // 1.14d mac: 001b0581
 void __fastcall SendNewAct(D2ClientStrc * pClient, uint8_t nPacketId, uint8_t nAct, uint32_t nMapSeed, uint32_t nAutomap, uint16_t nArea) {
-    D2GSPacketSrv0x03 packet;
+    D2SCmdNewActStrc packet;
     packet.nAct = nAct;
     packet.nPacketId = nPacketId;
     packet.nMapSeed = nMapSeed;
@@ -261,7 +261,7 @@ void __fastcall SendCmdByteInt(D2ClientStrc * pClient, uint8_t nPacketId, int nA
 
 // Server-to-client portal flags notification. Opcode 0x5F, 5 bytes. Sends player's portal flags (GetPlayerPortalFlags) during character load sequence.
 void __fastcall SendPortalFlags(D2ClientStrc * pClient, uint8_t nPacketId, uint32_t dwPortalFlags) {
-    D2GSPacketSrv0x5F byPacketId;
+    D2SCmdPortalFlagsStrc byPacketId;
     byPacketId.nPacketId = nPacketId;
     byPacketId.dwFlags = dwPortalFlags;
     sQueuePacketForClient(pClient, &byPacketId.nPacketId, 5);
@@ -270,7 +270,7 @@ void __fastcall SendPortalFlags(D2ClientStrc * pClient, uint8_t nPacketId, uint3
 // Server-to-client NPC health update. Opcode 0x0C, 9 bytes.
 // 1.14d mac: 001b0616
 void __fastcall SendUnitChange(D2ClientStrc * pClient, uint8_t nPacketId, uint8_t nUnitType, uint32_t nUnitGUID, uint8_t nMessageType, uint8_t nHitClass, uint8_t nHpPercent) {
-    D2GSPacketSrv0x0C aPacket;
+    D2SCmdUnitChangeStrc aPacket;
     aPacket.nPacketId = nPacketId;
     aPacket.nUnitType = nUnitType;
     aPacket.dwUnitGUID = nUnitGUID;
@@ -283,7 +283,7 @@ void __fastcall SendUnitChange(D2ClientStrc * pClient, uint8_t nPacketId, uint8_
 // Server-to-client object state update. Opcode 0x0E, 12 bytes.
 // 1.14d mac: 001b0657
 void __fastcall SendUnitChangeID(D2ClientStrc * pClient, uint8_t nPacketId, uint8_t nObjectType, uint32_t dwUnitGUID, uint8_t nMessageType, uint8_t bIsTargetable, uint32_t nAnimMode) {
-    D2GSPacketSrv0x0E aPacket;
+    D2SCmdUnitChangeIDStrc aPacket;
     aPacket.nPacketId = nPacketId;
     aPacket.nUnitType = nObjectType;
     aPacket.dwUnitGUID = dwUnitGUID;
@@ -296,7 +296,7 @@ void __fastcall SendUnitChangeID(D2ClientStrc * pClient, uint8_t nPacketId, uint
 // Server-to-client player stop message. Opcode 0x0D, 13 bytes. Sent when player stops moving.
 // 1.14d mac: 001b0698
 void __fastcall SendUnitChangeXY(D2ClientStrc * pClient, uint8_t nPacketId, uint8_t nUnitType, uint32_t nUnitGUID, uint8_t nMessageType, uint16_t wX, uint16_t wY, uint8_t nHitClass, uint8_t nHpPercent) {
-    D2GSPacketSrv0x0D aPacket;
+    D2SCmdUnitChangeXYStrc aPacket;
     aPacket.nUnitType = nUnitType;
     aPacket.nPacketId = nPacketId;
     aPacket.dwUnitGUID = nUnitGUID;
@@ -315,7 +315,7 @@ void __fastcall SendUnitChangeXY(D2ClientStrc * pClient, uint8_t nPacketId, uint
 
 // Server-to-client character to object message. Opcode 0x10, 16 bytes.
 void __fastcall SendUnitChangeIDPos(D2ClientStrc * pClient, uint8_t nPacketId, uint8_t nUnitType, uint32_t dwGUID, uint8_t nMessageType, uint8_t nTargetType, uint32_t dwTargetGUID, uint16_t wX, uint16_t wY) {
-    D2GSPacketSrv0x10 aPacket;
+    D2SCmdUnitChangeIDPosStrc aPacket;
     aPacket.nPacketId = nPacketId;
     aPacket.nUnitType = nUnitType;
     aPacket.dwUnitGUID = dwGUID;
@@ -330,7 +330,7 @@ void __fastcall SendUnitChangeIDPos(D2ClientStrc * pClient, uint8_t nPacketId, u
 // Server-to-client player move message. Opcode 0x0F, 16 bytes.
 // 1.14d mac: 001b0769
 void __fastcall SendUnitChangeXYPos(D2ClientStrc * pClient, uint8_t nPacketId, uint8_t nUnitType, uint32_t dwGUID, uint8_t nMessageType, uint16_t wX, uint16_t wY, uint8_t nHitClass, uint16_t wX2, uint16_t wY2) {
-    D2GSPacketSrv0x0F aPacket;
+    D2SCmdUnitChangeXYPosStrc aPacket;
     aPacket.nUnitType = nUnitType;
     aPacket.nPacketId = nPacketId;
     aPacket.dwUnitGUID = dwGUID;
@@ -352,7 +352,7 @@ void __fastcall SendUnitChangeXYPos(D2ClientStrc * pClient, uint8_t nPacketId, u
 // 1.14d mac: 001b07f3
 void __fastcall SendUnitChangeMonsterIDPath(D2ClientStrc * pClient, uint8_t nPacketId, uint32_t nMonsterGUID, uint8_t nMode, uint8_t nTargetUnitType, uint32_t dwTargetGUID, uint8_t nStepNum) {
     int32_t nUnitCoord;
-    D2GSPacketSrv0x68 sPacket;
+    D2SCmdUnitChangeMonsterIDPathStrc sPacket;
     memset(&sPacket, 0, sizeof(sPacket));
     sPacket.nPacketId = nPacketId;
     sPacket.dwMonsterGUID = nMonsterGUID;
@@ -406,7 +406,7 @@ void __fastcall SendUnitChangeMonsterIDPath(D2ClientStrc * pClient, uint8_t nPac
 // Server-to-client monster move message. Opcode 0x67, 16 bytes.
 // 1.14d mac: 001b092d
 void __fastcall SendUnitChangeMonsterXYPath(D2ClientStrc * pClient, uint8_t nPacketId, uint32_t nMonsterGUID, uint8_t nMoveType, uint16_t wX, uint16_t wY, uint8_t nStepNum) {
-    D2GSPacketSrv0x67 sPacket;
+    D2SCmdUnitChangeMonsterXYPathStrc sPacket;
     memset(&sPacket, 0, sizeof(sPacket));
     sPacket.nPacketId = nPacketId;
     sPacket.dwMonsterGUID = nMonsterGUID;
@@ -449,7 +449,7 @@ void __fastcall SendUnitChangeMonsterXYPath(D2ClientStrc * pClient, uint8_t nPac
 // Sends S→C packet 0x68 (NPC move-to-entity, extended form) to one client. Looks up the monster unit by GUID, reads its current X/Y position (dynamic path for monsters/players, static path for objects/missiles), reads path type (remapping 0x08→0x0B) and clamped velocity-percent stat. Packs all fields into a 0x15-byte stack buffer and delivers via NET_D2GS_SERVER_SendPacket_Helper. No-ops silently if the unit is not found.
 // 1.14d mac: 001b0a35
 void __fastcall SendUnitChangeMonsterIDPathEx(D2ClientStrc * pClient, uint8_t nPacketId, uint32_t nMonsterGUID, uint8_t nMode, uint8_t nTargetUnitType, uint32_t dwTargetGUID, uint8_t nDistance, uint8_t nHpPercent, uint8_t nHitClass) {
-    D2GSPacketSrv0x68 sPacket;
+    D2SCmdUnitChangeMonsterIDPathStrc sPacket;
     memset(&sPacket, 0, sizeof(sPacket));
     sPacket.nPacketId = nPacketId;
     sPacket.dwMonsterGUID = nMonsterGUID;
@@ -482,7 +482,7 @@ void __fastcall SendUnitChangeMonsterIDPathEx(D2ClientStrc * pClient, uint8_t nP
 // Extended variant of 0x67 NPC move. Looks up the monster by GUID, reads its dynamic path type and velocity percent stat, then sends a 16-byte move packet to pClient. Unlike the basic variant, accepts three extra flag bytes (bParam1/2/3) packed into the destination-Y/flags field. Path types 5-6 are overridden to type 1 (walk-to-last-waypoint); type 8 becomes 0xB.
 // 1.14d mac: 001b0b66
 void __fastcall SendUnitChangeMonsterXYPathEx(D2ClientStrc * pClient, uint8_t nPacketId, uint32_t nMonsterGUID, uint8_t nMoveType, uint16_t wDestXParam, uint16_t wDestY, uint8_t nDistance, uint8_t nHpPercent, uint8_t nHitClass) {
-    D2GSPacketSrv0x67 byPacketBuf;
+    D2SCmdUnitChangeMonsterXYPathStrc byPacketBuf;
     memset(&byPacketBuf, 0, sizeof(byPacketBuf));
     byPacketBuf.nPacketId = nPacketId;
     byPacketBuf.dwMonsterGUID = nMonsterGUID;
@@ -526,7 +526,7 @@ void __fastcall SendUnitChangeMonsterXYPathEx(D2ClientStrc * pClient, uint8_t nP
 // Builds and sends S2C packet 0x6A (12 bytes) when a monster/NPC performs a stationary action while targeting a specific entity. Part of the NPC update family: 0x67 NpcMove, 0x68 NpcMoveToEntity, 0x69 NpcState (no target), 0x6A NpcStateToEntity (this), 0x6B NpcAction (no target), 0x6C NpcAttack, 0x6D NpcStop. Sent by SendUpdateToClient when animMode is non-moving, non-attacking, and unit has a target (e.g., casting curse, roaring, channeling).
 // 1.14d mac: 001b0c6f
 void __fastcall SendUnitChangeMonsterIDNoPath(D2ClientStrc * pClient, uint8_t nAnimMode, uint32_t dwNpcGUID, uint8_t nExtraData, uint8_t nTargetUnitType, uint32_t dwTargetGUID, uint8_t nHpPercent) {
-    D2GSPacketSrv0x6A sPacket;
+    D2SCmdUnitChangeMonsterIDNoPathStrc sPacket;
     memset(&sPacket, 0, sizeof(sPacket));
     sPacket.nPacketId = nAnimMode;
     sPacket.dwMonsterGUID = dwNpcGUID;
@@ -540,7 +540,7 @@ void __fastcall SendUnitChangeMonsterIDNoPath(D2ClientStrc * pClient, uint8_t nA
 // Server-to-client monster state update. Opcode 0x69.
 // 1.14d mac: 001b0cc4
 void __fastcall SendUnitChangeMonsterXYNoPath(D2ClientStrc * pClient, uint8_t nPacketId, uint32_t dwMonsterGUID, uint8_t nState, uint16_t wStateParam1, uint16_t wStateParam2, uint8_t bParam1, uint8_t nHitClass) {
-    D2GSPacketSrv0x69 aPacket;
+    D2SCmdUnitChangeMonsterXYNoPathStrc aPacket;
     memset(&aPacket, 0, sizeof(aPacket));
     aPacket.nPacketId = nPacketId;
     aPacket.dwMonsterGUID = dwMonsterGUID;
@@ -555,7 +555,7 @@ void __fastcall SendUnitChangeMonsterXYNoPath(D2ClientStrc * pClient, uint8_t nP
 // Server-to-client monster attack message. Opcode 0x6C.
 // 1.14d mac: 001b0d23
 void __fastcall SendUnitChangeMonsterIDPosition(D2ClientStrc * pClient, uint8_t nPacketId, uint32_t dwMonsterGUID, uint8_t nAttackType, uint8_t nTargetUnitType, uint32_t dwTarget, uint8_t bParam2, uint16_t wX, uint16_t wY) {
-    D2GSPacketSrv0x6C sPacket;
+    D2SCmdUnitChangeMonsterIDPositionStrc sPacket;
     memset(&sPacket, 0, sizeof(sPacket));
     sPacket.nPacketId = nPacketId;
     sPacket.dwMonsterGUID = dwMonsterGUID;
@@ -571,7 +571,7 @@ void __fastcall SendUnitChangeMonsterIDPosition(D2ClientStrc * pClient, uint8_t 
 // Server-to-client monster action message. Opcode 0x6B.
 // 1.14d mac: 001b0d88
 void __fastcall SendUnitChangeMonsterXYPosition(D2ClientStrc * pClient, uint8_t nPacketId, uint32_t dwMonsterGUID, uint8_t nAction, uint16_t wX, uint16_t wY, uint8_t bParam1, uint8_t nHitClass, uint16_t wX2, uint16_t wY2) {
-    D2GSPacketSrv0x6B aPacket;
+    D2SCmdUnitChangeMonsterXYPositionStrc aPacket;
     memset(&aPacket, 0, sizeof(aPacket));
     aPacket.nPacketId = nPacketId;
     aPacket.dwMonsterGUID = dwMonsterGUID;
@@ -588,7 +588,7 @@ void __fastcall SendUnitChangeMonsterXYPosition(D2ClientStrc * pClient, uint8_t 
 // Server-to-client monster stop message. Opcode 0x6D.
 // 1.14d mac: 001b0df7
 void __fastcall SendUnitChangeMonsterNeutral(D2ClientStrc * pClient, uint32_t dwMonsterGUID, uint16_t nX, uint16_t nY, uint8_t nHpPercent128) {
-    D2GSPacketSrv0x6D sPacket;
+    D2SCmdUnitChangeMonsterNeutralStrc sPacket;
     memset(&sPacket, 0, sizeof(sPacket));
     sPacket.dwMonsterGUID = dwMonsterGUID;
     sPacket.wX = nX;
@@ -607,7 +607,7 @@ void __fastcall SendUnitChangeMonsterNeutral(D2ClientStrc * pClient, uint32_t dw
 // "Reassign" in their names; they warp a unit like the other two.
 // 1.14d mac: 001b0e48
 void __fastcall SendWarpXY(D2ClientStrc * pClient, uint8_t nPacketId, int nUnitType, uint32_t nUnitGUID, uint16_t wX, uint16_t wY, uint8_t bWarpFade) {
-    D2GSPacketSrv0x15 aPacket;
+    D2SCmdWarpXYStrc aPacket;
     aPacket.nPacketId = nPacketId;
     aPacket.nUnitType = (uint8_t)nUnitType;
     aPacket.dwUnitGUID = nUnitGUID;
@@ -620,7 +620,7 @@ void __fastcall SendWarpXY(D2ClientStrc * pClient, uint8_t nPacketId, int nUnitT
 // Server-to-client map reveal. Opcode 0x07, 6 bytes. Reveals automap area around tile coordinate.
 // 1.14d mac: 001b0e8d
 void __fastcall SendMapReveal(D2ClientStrc * pClient, int nAreaId, uint16_t nTileX, uint16_t nTileY) {
-    D2GSPacketSrv0x07 aPacket;
+    D2SCmdNewRoomStrc aPacket;
     aPacket.nTileX = nTileX;
     aPacket.nPacketId = '\a';
     aPacket.nTileY = nTileY;
@@ -630,7 +630,7 @@ void __fastcall SendMapReveal(D2ClientStrc * pClient, int nAreaId, uint16_t nTil
 
 // Server-to-client map hide. Opcode 0x08, 6 bytes.
 void __fastcall SendRemoveRoom(D2ClientStrc * pClient, int nLevelId, uint16_t nTileX, uint16_t nTileY) {
-    D2GSPacketSrv0x08 aPacket;
+    D2SCmdRemoveRoomStrc aPacket;
     aPacket.nTileX = nTileX;
     aPacket.nPacketId = '\b';
     aPacket.nTileY = nTileY;
@@ -640,7 +640,7 @@ void __fastcall SendRemoveRoom(D2ClientStrc * pClient, int nLevelId, uint16_t nT
 
 // Server-to-client level warp assignment. Opcode 0x09.
 void __fastcall SendNewUnit(D2ClientStrc * pClient, uint8_t nPacketId, uint8_t nUnitType, uint32_t dwGUID, uint8_t nClassId, uint16_t wX, uint16_t wY) {
-    D2GSPacketSrv0x09 aPacket;
+    D2SCmdNewUnitStrc aPacket;
     aPacket.nPacketId = nPacketId;
     aPacket.nUnitType = nUnitType;
     aPacket.dwUnitGUID = dwGUID;
@@ -653,7 +653,7 @@ void __fastcall SendNewUnit(D2ClientStrc * pClient, uint8_t nPacketId, uint8_t n
 // Server-to-client world object assignment. Opcode 0x51.
 // 1.14d mac: 001b10d7
 void __fastcall SendNewObject(D2ClientStrc * pClient, uint8_t nPacketId, uint8_t nObjectType, uint32_t dwObjectGUID, uint16_t wClassId, uint16_t wX, uint16_t wY, uint8_t nState, uint8_t nInteraction) {
-    D2GSPacketSrv0x51 aPacket;
+    D2SCmdNewObjectStrc aPacket;
     uint32_t dwFindGUID = dwObjectGUID;
     D2UnitStrc* pFoundUnit = UNIT::SUnit::FindUnitFromTable(Clients::GetGame(pClient), (eD2UnitType)nObjectType, dwFindGUID);
     if (!pFoundUnit) {
@@ -674,7 +674,7 @@ void __fastcall SendNewObject(D2ClientStrc * pClient, uint8_t nPacketId, uint8_t
 
 // 1.14d mac: 001b1184
 void __fastcall SendRemoveUnit(D2ClientStrc * pClient, uint8_t nPacketId, eD2UnitType eUnitType, uint32_t pUnitGUID) {
-    D2GSPacketSrv0x0A pktBuf;
+    D2SCmdRemoveUnitStrc pktBuf;
     if ((uint8_t)eUnitType == UNIT_MISSILE) {
       return;
     }
@@ -705,7 +705,7 @@ void __fastcall SendExperience(D2ClientStrc * pClient, uint32_t nCurrentExp, uin
       return;
     }
 
-    D2GSPacketSrv0x1C aPacket;
+    D2SCmdStatChangeControlExpDwordStrc aPacket;
     aPacket.nPacketId = 0x1c;
     aPacket.dwExpDelta = nCurrentExp;
     sQueuePacketForClient(pClient, &aPacket.nPacketId, 5);
@@ -735,7 +735,7 @@ void __fastcall SendSetAttribute(D2ClientStrc * pClient, uint16_t nAttributeId, 
       return;
     }
 
-    D2GSPacketSrv0x1F aPacket;
+    D2SCmdStatChangeControlDwordStrc aPacket;
     aPacket.nPacketId = 0x1f;
     aPacket.nStatId = (uint8_t)nAttributeId;
     aPacket.dwValue = nValue;
@@ -745,7 +745,7 @@ void __fastcall SendSetAttribute(D2ClientStrc * pClient, uint16_t nAttributeId, 
 // Server-to-client merc attribute update. Opcodes 0x9E, 0x9F, 0xA0.
 // 1.14d mac: 001b130c
 void __fastcall SendMercAttribute(D2ClientStrc * pClient, D2UnitStrc * pUnit, uint16_t nValue, uint32_t dwMercGUID) {
-    D2GSPacketSrv0x9E_0x9F_0xA0 aPacket;
+    D2SCmdStatChangeMonsterStrc aPacket;
     if (nValue >= 0xff) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3f5);
       exit(-1);
@@ -776,7 +776,7 @@ void __fastcall SendMercAttribute(D2ClientStrc * pClient, D2UnitStrc * pUnit, ui
 // Server-to-client merc experience update. Opcodes 0xA1, 0xA2, 0xA0.
 // 1.14d mac: 001b13df
 void __fastcall SendMercExperience(D2ClientStrc * pClient, D2UnitStrc * pUnit, uint16_t nExp, uint32_t nMercGUID, uint32_t nMaxExp) {
-    D2GSPacketSrv0x9E_0x9F_0xA0 aPacket;
+    D2SCmdStatChangeMonsterStrc aPacket;
     if (nExp >= 0xff) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x42d);
       exit(-1);
@@ -808,7 +808,7 @@ void __fastcall SendMercExperience(D2ClientStrc * pClient, D2UnitStrc * pUnit, u
 // Server-to-client skill event: skill id, skill level, caster type+GUID, target type+GUID, two params. Opcode 0xA3.
 // 1.14d mac: 001b14b4
 void __fastcall SendProgressiveSkill(D2ClientStrc * pClient, uint8_t bParam1, uint16_t nSkillId, uint16_t nSkillLevel, int32_t nCasterType, uint32_t dwValue1, int32_t nTargetType, uint32_t dwValue2, uint32_t dwValue3, uint32_t dwValue4) {
-    D2GSPacketSrv0xA3 byOpcode;
+    D2SCmdProgressiveSkillStrc byOpcode;
     memset(&byOpcode, 0, sizeof(byOpcode));
     byOpcode.wSkillId = nSkillId;
     byOpcode.nParam2 = bParam1;
@@ -826,7 +826,7 @@ void __fastcall SendProgressiveSkill(D2ClientStrc * pClient, uint8_t bParam1, ui
 // Server-to-client NPC heal message. Opcode 0xAB.
 // 1.14d mac: 001b1523
 void __fastcall SendHealthUpdate(D2ClientStrc * pClient, uint8_t nUnitType, uint32_t dwUnitGUID, uint8_t nHpPercent128) {
-    D2GSPacketSrv0xAB aPacket;
+    D2SCmdHealthUpdateStrc aPacket;
     memset(&aPacket, 0, sizeof(aPacket));
     aPacket.dwUnitGUID = dwUnitGUID;
     aPacket.nUnitType = nUnitType;
@@ -838,7 +838,7 @@ void __fastcall SendHealthUpdate(D2ClientStrc * pClient, uint8_t nUnitType, uint
 // Server-to-client state skill move. Opcode 0xA5.
 // 1.14d mac: 001b156a
 void __fastcall SendForceStopSkill(D2ClientStrc * pClient, uint8_t nUnitType, uint32_t dwUnitGUID, uint16_t nSkillId) {
-    D2GSPacketSrv0xA5 aPacket;
+    D2SCmdForceStopSkillStrc aPacket;
     memset(&aPacket, 0, sizeof(aPacket));
     aPacket.dwUnitGUID = dwUnitGUID;
     aPacket.nUnitType = nUnitType;
@@ -849,7 +849,7 @@ void __fastcall SendForceStopSkill(D2ClientStrc * pClient, uint8_t nUnitType, ui
 
 // Server-to-client attribute update for units. Opcode 0x20.
 void __fastcall SendStatChangePlayer(D2ClientStrc * pClient, uint8_t nPacketId, uint32_t nUnitGUID, uint16_t nAttributeId, uint32_t dwValue) {
-    D2GSPacketSrv0x20 aPacket;
+    D2SCmdStatChangePlayerStrc aPacket;
     if (nAttributeId >= 0xff) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4b8);
       exit(-1);
@@ -918,7 +918,7 @@ using ::D2Common::Units::GetTypeInline;
 // 1.14d mac: 001b1972
 void __fastcall SendSetSkillLevel(D2ClientStrc * pClient, D2UnitStrc * pUnit, uint16_t eSkill, uint8_t nBaseAmount, uint8_t bRemove)
 {
-    D2GSPacketSrv0x22_0x23 packet;
+    D2SCmdSetSkillItemRefsStrc packet;
     if (!pUnit) {
       return;
     }
@@ -952,7 +952,7 @@ void __fastcall SendSetSkillLevel(D2ClientStrc * pClient, D2UnitStrc * pUnit, ui
 
 // 1.14d mac: 001b1a1a
 void __fastcall SendUpdateItemSkill(D2ClientStrc * pClient, uint8_t eUnitType, int32_t nUnitGUID, eD2Skills eSkill, uint8_t nNewQuantity) {
-    D2GSPacketSrv0x22_0x23 packet;
+    D2SCmdSetSkillItemRefsStrc packet;
     packet.packetId = 0x22;
     packet.unitType = eUnitType;
     packet.unitId = nUnitGUID;
@@ -967,7 +967,7 @@ void __fastcall SendUpdateItemSkill(D2ClientStrc * pClient, uint8_t eUnitType, i
 // Server-to-client set skill assignment. Opcode 0x23.
 // 1.14d mac: 001b1a98
 void __fastcall SendSetSkill(D2ClientStrc * pClient, uint8_t nUnitType, uint32_t dwUnitGUID, uint8_t nSkillSlot, uint16_t wSkill, uint32_t dwReserved) {
-    D2GSPacketSrv0x23 aPacket;
+    D2SCmdSetSkillStrc aPacket;
     aPacket.nSkillSlot = nSkillSlot;
     aPacket.nUnitType = nUnitType;
     aPacket.dwUnitGUID = dwUnitGUID;
@@ -1040,7 +1040,7 @@ void __fastcall SendSetAllSkills(D2ClientStrc * pClient, D2UnitStrc * pUnit) {
 
 // Builds and sends S2C packet 0x93 (8 bytes) to adjust skill level bonuses filtered by element type and skill tree page. Used for item mods like "+1 to Fire Skills" or "+2 to [class] Skill Tab". If bAllPages is 0, nSkillPage is overridden to 4 (all pages). Appears to be dead code in 1.14d — zero callers, superseded by packet 0x94 bulk skill sync.
 void __fastcall SendSkillTabBonusDelta(D2ClientStrc * pClient, uint32_t dwPlayerGUID, int8_t nBonusDelta, uint8_t neSkillEType, int32_t bAllPages, uint8_t nSkillPage) {
-    D2GSPacketSrv0x93 aPacket;
+    D2SCmdDeltaAllSkillsStrc aPacket;
     aPacket.dwUnitGUID = dwPlayerGUID;
     aPacket.nPacketId = 0x93;
     aPacket.nBonusDelta = nBonusDelta;
@@ -1059,8 +1059,8 @@ void __stdcall Unknown1(int32_t nUnused1, int32_t nUnused2, int32_t nUnused3) {
 }
 
 // 1.14d mac: 001b1c79
-void __fastcall SendChatStart(D2ClientStrc * pClient, D2GSPacketSrv0x26 * pPacket) {
-    D2GSPacketSrv0x26 sPacket;
+void __fastcall SendChatStart(D2ClientStrc * pClient, D2SCmdChatStartStrc * pPacket) {
+    D2SCmdChatStartStrc sPacket;
     char cCur;
     int nLen = (int)strlen(pPacket->szMessage);
     if ((uint32_t)nLen >= 0x100) {
@@ -1080,14 +1080,14 @@ void __fastcall SendChatStart(D2ClientStrc * pClient, D2GSPacketSrv0x26 * pPacke
     sPacket.nColor = pPacket->nColor;
     uint32_t nNameLen = Storm::Source::SSTR::SStrCopy(sPacket.szName, pPacket->szName, 0x10);
     char* const pPacketBytes = reinterpret_cast<char*>(&sPacket);
-    char* const pMessage = pPacketBytes + offsetof(D2GSPacketSrv0x26, szName) + nNameLen + 1;
+    char* const pMessage = pPacketBytes + offsetof(D2SCmdChatStartStrc, szName) + nNameLen + 1;
     const uint32_t nMsgLen = Storm::Source::SSTR::SStrCopy(pMessage, pPacket->szMessage, 0x100);
     const size_t nSize = nMsgLen + (pMessage - pPacketBytes) + 1;
     sQueuePacketForClient(pClient, &sPacket.nPacketId, nSize);
 }
 
 // 1.14d mac: 001b1d8c
-void __fastcall SendSystemMsg(D2ClientStrc * pClient, D2Packet0x5aEventStructure * pEventPacket) {
+void __fastcall SendSystemMsg(D2ClientStrc * pClient, D2SCmdSystemMsgStrc * pEventPacket) {
     int nCopyCount;
     uint8_t pktBuf[40];
     char cCur;
@@ -1098,21 +1098,21 @@ void __fastcall SendSystemMsg(D2ClientStrc * pClient, D2Packet0x5aEventStructure
     }
 
     uint8_t* pbyDst = pktBuf;
-    memcpy(pbyDst, pEventPacket, sizeof(D2Packet0x5aEventStructure));
+    memcpy(pbyDst, pEventPacket, sizeof(D2SCmdSystemMsgStrc));
     sQueuePacketForClient(pClient, pktBuf, 0x28);
 }
 
 // 1.14d mac: 001b1e14
-void __fastcall SendNpcInfo(D2ClientStrc * pClient, D2GSPacketSrv0x27 * pPacket) {
+void __fastcall SendNpcInfo(D2ClientStrc * pClient, D2SCmdPresetTalkStrc * pPacket) {
     int nCopyCount;
-    D2GSPacketSrv0x27* pDst;
-    D2GSPacketSrv0x27 packetBuf = *pPacket;
+    D2SCmdPresetTalkStrc* pDst;
+    D2SCmdPresetTalkStrc packetBuf = *pPacket;
     sQueuePacketForClient(pClient, &packetBuf.nId, 0x28);
 }
 
 // 1.14d mac: 001b1e6b
-void __fastcall SendActTimeOfDay(D2ClientStrc * pClient, D2GSPacketSrv0x53 * pPacketData) {
-    D2GSPacketSrv0x53 aPacket;
+void __fastcall SendActTimeOfDay(D2ClientStrc * pClient, D2SCmdActTimeOfDayStrc * pPacketData) {
+    D2SCmdActTimeOfDayStrc aPacket;
     aPacket = *pPacketData;
     sQueuePacketForClient(pClient, &aPacket.nHeader, 10);
 }
@@ -1121,9 +1121,9 @@ void __fastcall QueueThreeBytePacket(D2ClientStrc * pClient, uint8_t * pPacket) 
     sQueuePacketForClient(pClient, pPacket, 3);
 }
 
-// Sends opcode 0x5B player-join packet to pClient describing pUnit. Fills D2GSPacketSrv0x5B with GUID, class, level, party ID, guild flags, character name, guild tag, and guild name from pOtherClient. After the join packet, also sends the pet list if pUnit is a player unit.
+// Sends opcode 0x5B player-join packet to pClient describing pUnit. Fills D2SCmdNewClientStrc with GUID, class, level, party ID, guild flags, character name, guild tag, and guild name from pOtherClient. After the join packet, also sends the pet list if pUnit is a player unit.
 void __fastcall SendPlayerJoin(D2ClientStrc * pClient, D2UnitStrc * pUnit, D2ClientStrc * pOtherClient) {
-    D2GSPacketSrv0x5B packet;
+    D2SCmdNewClientStrc packet;
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     memset(&packet, 0, sizeof(packet));
     packet.nPacketId = 0x5b;
@@ -1152,7 +1152,7 @@ void __fastcall SendPlayerJoin(D2ClientStrc * pClient, D2UnitStrc * pUnit, D2Cli
     Clients::GetGuildTag(pOtherClient, packet.szGuildTag);
     char* szGuildName = packet.szGuildTag + strlen(packet.szGuildTag) + 1;
     Clients::GetGuildName(pOtherClient, szGuildName);
-    size_t nPacketSize = offsetof(D2GSPacketSrv0x5B, szGuildTag) + (szGuildName - packet.szGuildTag) + strlen(szGuildName) + 1;
+    size_t nPacketSize = offsetof(D2SCmdNewClientStrc, szGuildTag) + (szGuildName - packet.szGuildTag) + strlen(szGuildName) + 1;
     packet.nPacketLength = (short int)nPacketSize;
     sQueuePacketForClient(pClient, &packet.nPacketId, nPacketSize);
     if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER) {
@@ -1161,7 +1161,7 @@ void __fastcall SendPlayerJoin(D2ClientStrc * pClient, D2UnitStrc * pUnit, D2Cli
 }
 
 void __fastcall SendRemoveClient(D2ClientStrc * pClient, uint32_t dwLeavingPlayerGUID) {
-    D2GSPacketSrv0x5C aPacket;
+    D2SCmdRemoveClientStrc aPacket;
     aPacket.nPacketId = '\\';
     aPacket.dwPlayerGUID = dwLeavingPlayerGUID;
     sQueuePacketForClient(pClient, &aPacket.nPacketId, 5);
@@ -1174,15 +1174,15 @@ void __fastcall SendTradeRequest(D2ClientStrc * pClient, uint8_t byTradeAction) 
 }
 
 // 1.14d mac: 001b207a
-void __fastcall SendTradeName(D2ClientStrc * pClient, D2GSPacketSrv0x78 * pPacketData) {
-    D2GSPacketSrv0x78 tPacket = *pPacketData;
+void __fastcall SendTradeName(D2ClientStrc * pClient, D2SCmdTradeNameStrc * pPacketData) {
+    D2SCmdTradeNameStrc tPacket = *pPacketData;
     sQueuePacketForClient(pClient, &tPacket.nPacketId, 0x15);
 }
 
 // Server-to-client summon log update. Opcode 0x7A.
 // 1.14d mac: 001b20d1
 void __fastcall SendUpdatePet(D2ClientStrc * pClient, uint8_t nAction, int32_t nPetType, uint32_t dwGUID, uint32_t dwMercGUID, uint16_t wClassId) {
-    D2GSPacketSrv0x7A aPacket;
+    D2SCmdUpdatePetStrc aPacket;
     memset(&aPacket, 0, sizeof(aPacket));
     aPacket.nPetType = nPetType;
     aPacket.nAction = nAction;
@@ -1196,7 +1196,7 @@ void __fastcall SendUpdatePet(D2ClientStrc * pClient, uint8_t nAction, int32_t n
 // DL bUnused: both callers set DL=1 (as for 0x7A); overwritten here before any read.
 // 1.14d mac: 001b2126
 void __fastcall SendUpdatePetParams(D2ClientStrc * pClient, uint8_t bUnused, int32_t byAction, uint32_t dwPetGUID, uint32_t dwMercUnitGUID, uint16_t wMercType, uint32_t dwOwnerUnitGUID, uint32_t dwMercExperience) {
-    D2GSPacketSrv0x81 sPacket;
+    D2SCmdUpdatePetParamsStrc sPacket;
     memset(&sPacket, 0, sizeof(sPacket));
     sPacket.nSkillId = byAction;
     sPacket.nMercGUID = dwPetGUID;
@@ -1211,7 +1211,7 @@ void __fastcall SendUpdatePetParams(D2ClientStrc * pClient, uint8_t bUnused, int
 // Server-to-client gold amount in trade. Opcode 0x79.
 // 1.14d mac: 001b2181
 void __fastcall SendTradeGold(D2ClientStrc * pClient, uint32_t dwGold, uint8_t nTradeId) {
-    D2GSPacketSrv0x79 aPacket;
+    D2SCmdTradeGoldStrc aPacket;
     aPacket.dwGold = dwGold;
     aPacket.nPacketId = 'y';
     aPacket.nTradeId = nTradeId;
@@ -1341,7 +1341,7 @@ void __fastcall SendAllyPartyInfo0x90PartyAutoMapInfo(D2ClientStrc * pClient, D2
     }
 
     const int nLifePercentage = D2Common::Units::GetCurrentLifePercentage(pUnit);
-    D2GSPacketSrv0x7F tPacket7F;
+    D2SCmdPartyStatUpdateStrc tPacket7F;
     memset(&tPacket7F, 0, sizeof(tPacket7F));
     tPacket7F.nPacketId = 0x7f;
     if (UnitGetType(pUnit) == UNIT_PLAYER) {
@@ -1363,7 +1363,7 @@ void __fastcall SendAllyPartyInfo0x90PartyAutoMapInfo(D2ClientStrc * pClient, D2
 
     D2UnitStrc* pPlayer = Clients::ClientGetControlUnit(pClient, 0);
     if (D2Common::Collision::GetCollisionDistance(pPlayer, pUnit) > 0x32) {
-      D2GSPacketSrv0x90 tPacket90;
+      D2SCmdPartyLocUpdateStrc tPacket90;
       memset(&tPacket90, 0, sizeof(tPacket90));
       tPacket90.nPacketId = 0x90;
       tPacket90.nPlayerGUID = UnitGetId(pUnit);
@@ -1377,7 +1377,7 @@ void __fastcall SendAllyPartyInfo0x90PartyAutoMapInfo(D2ClientStrc * pClient, D2
 // 1.14d mac: 001b273a
 void __fastcall SendItemUnitEx(D2ClientStrc * pClient, D2UnitStrc * pUnit, D2UnitStrc * pItem, uint8_t byActionArg, eD2ItemFlag eItemFlag, BOOL bSerializeFull) {
     bool bSocketResult;
-    D2GSPacketSrv0x9D sPacket;
+    D2SCmdItemUnitExStrc sPacket;
     sPacket.nPacketId = 0x9d;
     sPacket.nAction = byActionArg;
     sPacket.nComponent = D2Common::Units::GetItemComponent(pUnit, pItem);
@@ -1498,7 +1498,7 @@ void __fastcall SendUpdateItemStats(D2ClientStrc * pClient, D2UnitStrc * pUnit, 
 
 // 1.14d mac: 001b3013
 void __fastcall SendSetSpellIcon(D2ClientStrc * pClient, D2UnitStrc * pUnit, uint8_t nItemSlot, BOOL bUseUnitGUID, int32_t nParam, uint16_t nSkillId) {
-    D2GSPacketSrv0x3F tPacket;
+    D2SCmdSetSpellIconStrc tPacket;
     memset(&tPacket, 0, sizeof(tPacket));
     tPacket.nPacketId = 0x3f;
     // codegen-chosen: both arms meet at one GUID store and one send, through gotos, as the original lays them out
@@ -1523,7 +1523,7 @@ send:
 }
 
 void __fastcall SendItemSetFlag(D2ClientStrc * pClient, D2UnitStrc * pTargetUnit, eD2ItemFlag eItemFlag, BOOL bSet) {
-    D2GSPacketSrv0x40 sPacket;
+    D2SCmdItemSetFlagStrc sPacket;
     memset(&sPacket, 0, sizeof(sPacket));
     sPacket.nPacketId = 0x40;
     uint32_t dwItemGUID;
@@ -1546,7 +1546,7 @@ void __fastcall SendItemAutoUnequip(D2ClientStrc * pClient, D2UnitStrc * pUnit, 
 
 // 1.14d mac: 001b30b5
 void __fastcall SendDestroyHandItem(D2ClientStrc * pClient, D2UnitStrc * pUnit) {
-    D2GSPacketSrv0x42 aPacket;
+    D2SCmdDestroyHandItemStrc aPacket;
     memset(&aPacket, 0, sizeof(aPacket));
     aPacket.nPacketId = 'B';
     eD2UnitType eType = UNIT_COUNT;
@@ -1576,7 +1576,7 @@ void __fastcall SendItemMoveToBodyLoc(D2ClientStrc * pClient, D2UnitStrc * pUnit
 // S2C packet 0x47 (11 bytes): [opcode:1][unitType:1][unused:1][unitGUID:u32][pad:4]. Tells the client to recalculate all equipped item states for the specified unit. Checks item requirements (str/dex/level) against current stats — disables items that no longer qualify, re-enables items that now qualify. Triggers charm validation and set bonus recalculation. Sent on level-up and periodic unit updates.
 // 1.14d mac: 001b3176
 void __fastcall SendItemUpdateModifiers(D2ClientStrc * pClient, D2UnitStrc * pUnit) {
-    D2GSPacketSrv0x47 sPacket;
+    D2SCmdItemUpdateModifiersStrc sPacket;
     memset(&sPacket, 0, sizeof(sPacket));
     sPacket.nPacketId = 0x47;
     eD2UnitType eType = UNIT_COUNT;
@@ -1598,7 +1598,7 @@ void __fastcall SendItemUpdateModifiers(D2ClientStrc * pClient, D2UnitStrc * pUn
 // S2C packet 0x48 (11 bytes): [opcode:1][unitType:1][actionByte:1][unitGUID:u32][pad:4]. Same as 0x47 — tells client to recalculate equipped item states. Extra actionByte at offset 2 (purpose TBD). Sent after server-side item state recalculation (RecalcEquippedItemStates) and periodic unit updates.
 // 1.14d mac: 001b31c7
 void __fastcall SendItemUpdateRequirementsMet(D2ClientStrc * pClient, D2UnitStrc * pUnit, uint8_t byActionByte) {
-    D2GSPacketSrv0x48 sPacket;
+    D2SCmdItemUpdateRequirementsMetStrc sPacket;
     memset(&sPacket, 0, sizeof(sPacket));
     sPacket.byActionByte = byActionByte;
     sPacket.nPacketId = 0x48;
@@ -1623,7 +1623,7 @@ void __fastcall SendUpdateItemPacket(D2ClientStrc * pClient, D2UnitStrc * pUnit,
 }
 
 void __fastcall SendSetItemBroken(D2ClientStrc * pClient, D2UnitStrc * pUnit, D2UnitStrc * pItemUnit, uint32_t dwFlags, uint32_t dwBrokenFlag) {
-    D2GSPacketSrv0x7D aPacket;
+    D2SCmdSetItemBrokenStrc aPacket;
     memset(&aPacket, 0, sizeof(aPacket));
     aPacket.nPacketId = 0x7d;
     int32_t nOwnerType = UNIT_COUNT;
@@ -1657,7 +1657,7 @@ void __fastcall SendItemCopyToCursor(D2ClientStrc * pClient, D2UnitStrc * pUnit,
 
 // 1.14d mac: 001b3309
 void __fastcall SendSkillXY(D2ClientStrc * pClient, uint8_t attackerType, uint32_t attackerGUID, uint16_t targetX, uint16_t targetY, uint32_t skillID, uint16_t unused, uint8_t skillLevel, int32_t packetIdModifier) {
-    D2GSPacketSrv0x4D aPacket;
+    D2SCmdSkillXYStrc aPacket;
     aPacket.nPacketId = packetIdModifier ? 0x9a : 0x4d;
     aPacket.nUnitType = attackerType;
     aPacket.dwUnitGUID = attackerGUID;
@@ -1678,7 +1678,7 @@ void __fastcall SendSkillXY(D2ClientStrc * pClient, uint8_t attackerType, uint32
 void __fastcall SendUnitCastSkillTarget0x4DUnitCastSkillXY(D2ClientStrc * pClient, uint8_t nUnitType, uint32_t dwAttackerGUID, uint8_t nTargetType, uint32_t dwTargetGUID, uint16_t wSkillId, uint16_t wUnused, uint8_t nSkillLevel, int32_t nPacketIdModifier) {
     D2UnitStrc* pTarget = UNIT::SUnit::FindUnitFromTable(Clients::GetGame(pClient), (eD2UnitType)nTargetType, dwTargetGUID);
     if (!pTarget) {
-      D2GSPacketSrv0x4C packet0x4C;
+      D2SCmdSkillIDStrc packet0x4C;
       packet0x4C.nPacketId = nPacketIdModifier ? 0x99 : 0x4c;
       packet0x4C.nUnitType = nUnitType;
       packet0x4C.dwUnitGUID = dwAttackerGUID;
@@ -1699,7 +1699,7 @@ void __fastcall SendUnitCastSkillTarget0x4DUnitCastSkillXY(D2ClientStrc * pClien
       D2RoomStrc* pTargetRoom = D2Common::Units::UnitGetRoom(pTarget);
       for (int i = 0; i < nRoomCount; ++i) {
         if (pTargetRoom == pRoomList[i]) {
-          D2GSPacketSrv0x4C packet0x4C;
+          D2SCmdSkillIDStrc packet0x4C;
           packet0x4C.nPacketId = nPacketIdModifier ? 0x99 : 0x4c;
           packet0x4C.nUnitType = nUnitType;
           packet0x4C.dwUnitGUID = dwAttackerGUID;
@@ -1715,7 +1715,7 @@ void __fastcall SendUnitCastSkillTarget0x4DUnitCastSkillXY(D2ClientStrc * pClien
     }
 
     uint16_t nTargetY = D2Common::PATH::DynamicPath::GetYSP1(pTarget->pPath.pDynamicPath);
-    D2GSPacketSrv0x4D packet0x4D;
+    D2SCmdSkillXYStrc packet0x4D;
     packet0x4D.nPacketId = nPacketIdModifier ? 0x9a : 0x4d;
     packet0x4D.nUnitType = nUnitType;
     packet0x4D.dwUnitGUID = dwAttackerGUID;
@@ -1729,7 +1729,7 @@ void __fastcall SendUnitCastSkillTarget0x4DUnitCastSkillXY(D2ClientStrc * pClien
 
 // 1.14d mac: 001b35cc
 void __fastcall SendPlayerQuestInfo(D2ClientStrc * pClient, uint8_t nPacketId, uint8_t nUpdateType, uint32_t nUnitGUID, D2BitBufferStrc * pBitBuffer, uint8_t nActionType) {
-    D2GSPacketSrv0x28 sPacket0x28;
+    D2SCmdInteractionEnableStrc sPacket0x28;
     sPacket0x28.nPacketId = nPacketId;
     sPacket0x28.nUpdateType = nUpdateType;
     sPacket0x28.nUnitGUID = nUnitGUID;
@@ -1740,7 +1740,7 @@ void __fastcall SendPlayerQuestInfo(D2ClientStrc * pClient, uint8_t nPacketId, u
 
 // 1.14d mac: 001b3623
 void __fastcall SendInteractionStop(D2ClientStrc * pClient, uint8_t nPacketId, char eUnitType, int32_t nMonsterGUID, uint32_t dwParam5) {
-    D2GSPacketSrv0x62 aPacket;
+    D2SCmdInteractionStopStrc aPacket;
     aPacket.nUnitType = eUnitType;
     aPacket.nPacketId = nPacketId;
     aPacket.dwUnitGUID = nMonsterGUID;
@@ -1753,15 +1753,15 @@ void __fastcall SendGameQuestRecord(D2ClientStrc * pClient, uint8_t * pPacket) {
 }
 
 // 1.14d mac: 001b366f
-void __fastcall SendQuestState(D2ClientStrc * pClient, D2GSPacketSrv0x5D * pPacket) {
-    D2GSPacketSrv0x5D aPacket;
+void __fastcall SendQuestState(D2ClientStrc * pClient, D2SCmdQuestAlertStrc * pPacket) {
+    D2SCmdQuestAlertStrc aPacket;
     aPacket = *pPacket;
     sQueuePacketForClient(pClient, &aPacket.nPacketId, 6);
 }
 
 // 1.14d mac: 001b36a7
 void __fastcall SendNpcTransaction(D2ClientStrc * pClient, uint8_t nPacketid, uint8_t nResult, int32_t nGold, int32_t nUnitGUID, uint8_t nTradeType) {
-    D2GSPacketSrv0x2A sPacket;
+    D2SCmdTransactionResultsStrc sPacket;
     sPacket.nResult = nResult;
     sPacket.nPacketId = nPacketid;
     sPacket.nGold = nGold;
@@ -1770,20 +1770,20 @@ void __fastcall SendNpcTransaction(D2ClientStrc * pClient, uint8_t nPacketid, ui
     sQueuePacketForClient(pClient, &sPacket.nPacketId, 0xf);
 }
 
-void __fastcall SendPlaySound(D2ClientStrc * pClient, D2GSPacketSrv0x2C * pPacket) {
-    D2GSPacketSrv0x2C aPacket;
+void __fastcall SendPlaySound(D2ClientStrc * pClient, D2SCmdPlaySoundStrc * pPacket) {
+    D2SCmdPlaySoundStrc aPacket;
     aPacket = *pPacket;
     sQueuePacketForClient(pClient, &aPacket.nPacketId, 8);
 }
 
-void __fastcall SendAddToMercenaryList(D2ClientStrc * pClient, D2GSPacketSrv0x4E * pPacket) {
-    D2GSPacketSrv0x4E abPacketTail;
+void __fastcall SendAddToMercenaryList(D2ClientStrc * pClient, D2SCmdAddToMercenaryListStrc * pPacket) {
+    D2SCmdAddToMercenaryListStrc abPacketTail;
     abPacketTail = *pPacket;
     sQueuePacketForClient(pClient, &abPacketTail.nPacketId, 7);
 }
 
 // 1.14d mac: 001b3771
-void __fastcall SendQuestSpecial(D2ClientStrc * pClient, D2GSPacketSrv0x50 * pPacket) {
+void __fastcall SendQuestSpecial(D2ClientStrc * pClient, D2SCmdQuestDataStrc * pPacket) {
     uint8_t aPacket[15];
     uint32_t dwStackCookie;
     *(uint32_t*)(char*)&aPacket = *(uint32_t*)pPacket;
@@ -1795,7 +1795,7 @@ void __fastcall SendQuestSpecial(D2ClientStrc * pClient, D2GSPacketSrv0x50 * pPa
 }
 
 // 1.14d mac: 001b37c8
-void __fastcall SendQuestPickS(D2ClientStrc * pClient, D2GSPacketSrv0x5E * pPacket0x5E) {
+void __fastcall SendQuestPickS(D2ClientStrc * pClient, D2SCmdQuestPicksStrc * pPacket0x5E) {
     sQueuePacketForClient(pClient, &pPacket0x5E->nPacketId, 0x26);
 }
 
@@ -1811,7 +1811,7 @@ void __fastcall SendPlayerQuestLog(D2ClientStrc * pClient, uint8_t * pPacket) {
 // The parameters byKillFlags / dwKilledUnitGUID_in / wKillParam are most likely overlay id / unit GUID /
 // duration; not established.
 void __fastcall SendUnitDoOverlay(D2ClientStrc * pClient, uint8_t byKillFlags, uint32_t dwKilledUnitGUID_in, uint16_t wKillParam) {
-    D2GSPacketSrv0x11 aPacket;
+    D2SCmdUnitDoOverlayStrc aPacket;
     aPacket.dwUnitGUID = dwKilledUnitGUID_in;
     aPacket.nUnitType = byKillFlags;
     aPacket.nPacketId = '\x11';
@@ -1821,7 +1821,7 @@ void __fastcall SendUnitDoOverlay(D2ClientStrc * pClient, uint8_t byKillFlags, u
 
 // 1.14d mac: 001b3837
 void __fastcall SendChangeMonsterUnit(D2ClientStrc * pClient, uint32_t dwUnitGUID, uint8_t byNpcClassOrType, uint16_t wNpcCodeParam, uint16_t wUMods01, uint16_t wUMod2, uint16_t wIsChampion) {
-    D2GSPacketSrv0x57 byOpcode;
+    D2SCmdChangeMonsterUnitStrc byOpcode;
     byOpcode.dwUnitGUID = dwUnitGUID;
     byOpcode.nParam5 = byNpcClassOrType;
     byOpcode.wNameSeed = wNpcCodeParam;
@@ -1832,15 +1832,15 @@ void __fastcall SendChangeMonsterUnit(D2ClientStrc * pClient, uint32_t dwUnitGUI
     sQueuePacketForClient(pClient, &byOpcode.nPacketId, 0xe);
 }
 
-void __fastcall SendItemAccept(D2ClientStrc * pClient, D2GSPacketSrv0x58 * pPacket) {
-    D2GSPacketSrv0x58 aPacket;
+void __fastcall SendItemAccept(D2ClientStrc * pClient, D2SCmdItemAcceptStrc * pPacket) {
+    D2SCmdItemAcceptStrc aPacket;
     aPacket = *pPacket;
     sQueuePacketForClient(pClient, &aPacket.nPacketId, 7);
 }
 
 // 1.14d mac: 001b38bc
 void __fastcall SendSetWarpDest(D2ClientStrc * pClient, D2UnitStrc * pUnit) {
-    D2GSPacketSrv0x60 aPacket;
+    D2SCmdSetWarpDestStrc aPacket;
     aPacket.nPacketId = '`';
     aPacket.nPortalFlags = D2Common::Units::GetObjectPortalFlags(pUnit);
     aPacket.nParam2 = pUnit->pUnitData.pUnitDataObject->nShrineId;
@@ -1855,7 +1855,7 @@ void __fastcall SendCanGoToAct(D2ClientStrc * pClient, uint8_t nAct) {
 }
 
 // 1.14d mac: 001b392c
-void __fastcall SendWaypointList(D2ClientStrc * pClient, D2GSPacketSrv0x63 * pWaypointData) {
+void __fastcall SendWaypointList(D2ClientStrc * pClient, D2SCmdWaypointListStrc * pWaypointData) {
     uint8_t aPacket[21];
     *(uint32_t*)(char*)&aPacket = *(uint32_t*)pWaypointData;
     *(uint32_t*)((char*)&aPacket + 4) = *(uint32_t*)((intptr_t)&pWaypointData->nUnitGUID + 3);
@@ -1867,7 +1867,7 @@ void __fastcall SendWaypointList(D2ClientStrc * pClient, D2GSPacketSrv0x63 * pWa
 }
 
 void __fastcall SendScoreUpdate(D2ClientStrc * pClient, uint32_t nUnitGUID, uint16_t wKillCountArg) {
-    D2GSPacketSrv0x65 aPacket;
+    D2SCmdScoreUpdateStrc aPacket;
     aPacket.dwUnitGUID = nUnitGUID;
     aPacket.nPacketId = 'e';
     aPacket.wKillCount = wKillCountArg;
@@ -1882,15 +1882,15 @@ void __stdcall Unknown2() {
 }
 
 // 1.14d mac: 001b39b2
-void __fastcall SendMissileData(D2ClientStrc * pClient, D2GSPacketSrv0x73 * pMissileData) {
+void __fastcall SendMissileData(D2ClientStrc * pClient, D2SCmdCreateMissileStrc * pMissileData) {
     int nCopyCount;
-    D2GSPacketSrv0x73* pDstCursor;
-    D2GSPacketSrv0x73 aPacketBuf = *pMissileData;
+    D2SCmdCreateMissileStrc* pDstCursor;
+    D2SCmdCreateMissileStrc aPacketBuf = *pMissileData;
     sQueuePacketForClient(pClient, &aPacketBuf.nPacketId, 0x20);
 }
 
 void __fastcall SendSynchDeadBody(D2ClientStrc * pClient, D2UnitStrc * pOwnerUnit, D2UnitStrc * pCorpseUnit, uint8_t byCorpseFlagArg) {
-    D2GSPacketSrv0x74 aPacket;
+    D2SCmdSynchDeadBodyStrc aPacket;
     aPacket.nPacketId = 't';
     aPacket.bAssign = byCorpseFlagArg;
     uint32_t dwPlayerGUIDValue;
@@ -1916,7 +1916,7 @@ void __fastcall SendSynchDeadBody(D2ClientStrc * pClient, D2UnitStrc * pOwnerUni
 // 1.14d mac: 001b101f
 void __fastcall SendUpdateRoster(D2UnitStrc * pUnit, D2UnitStrc * pTargetUnit) {
     D2ClientStrc* pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\GAME\\SCmd.cpp", 0xafa);
-    D2GSPacketSrv0x75 aPacket;
+    D2SCmdUpdateRosterStrc aPacket;
     memset(&aPacket, 0, sizeof(aPacket));
     aPacket.nPacketId = 'u';
     int nGUID;
@@ -1935,7 +1935,7 @@ void __fastcall SendUpdateRoster(D2UnitStrc * pUnit, D2UnitStrc * pTargetUnit) {
 }
 
 void __fastcall SendSyncHotkeys(D2ClientStrc * pClient, uint8_t nHotkeySlot, int32_t nSkillId, int32_t bIsLeftSkill, uint32_t dwHotkeyArg) {
-    D2GSPacketSrv0x7B sPacket;
+    D2SCmdSyncHotkeysStrc sPacket;
     sPacket.nPacketId = '{';
     sPacket.nHotkeySlot = nHotkeySlot;
     sPacket.wSkillId = (uint16_t)nSkillId & 0xfff;
@@ -1948,7 +1948,7 @@ void __fastcall SendSyncHotkeys(D2ClientStrc * pClient, uint8_t nHotkeySlot, int
 }
 
 void __fastcall SendLoadMonsterCof(D2ClientStrc * pClient, uint32_t dwMonSeed) {
-    D2GSPacketSrv0x7E aPacketBuf;
+    D2SCmdLoadMonsterCofsStrc aPacketBuf;
     aPacketBuf.nPacketId = '~';
     sQueuePacketForClient(pClient, &aPacketBuf.nPacketId, 5);
 }
@@ -1974,7 +1974,7 @@ void __fastcall SendPortalOwnership(::SGAMEDATA * pGame, D2ClientStrc * pClient,
 }
 
 void __fastcall SendUnknown1(D2ClientStrc * pClient, char * szText, uint16_t wDataLen, uint16_t wExtraFlag, uint16_t wParam, void * pData) {
-    D2GSPacketSrvTextData sPacket;
+    D2SCmdTextDataStrc sPacket;
     sPacket.nPacketId = 0x83;
     strcpy(sPacket.szText, szText);
 
@@ -1986,7 +1986,7 @@ void __fastcall SendUnknown1(D2ClientStrc * pClient, char * szText, uint16_t wDa
 }
 
 void __fastcall SendUnknown2(D2ClientStrc * pClient, uint8_t byFlag, uint16_t wDataLen, void * pData) {
-    D2GSPacketSrv0x84 sPacket;
+    D2SCmdFlagDataStrc sPacket;
     sPacket.nPacketId = 0x84;
     sPacket.nFlag = byFlag;
     memcpy(sPacket.aData, pData, (uint32_t)wDataLen);
@@ -1994,7 +1994,7 @@ void __fastcall SendUnknown2(D2ClientStrc * pClient, uint8_t byFlag, uint16_t wD
 }
 
 void __fastcall SendUnknown3(D2ClientStrc * pClient, char * szText, uint16_t wDataLen, uint16_t wExtraFlag, uint16_t wParam, void * pData) {
-    D2GSPacketSrvTextData sPacket;
+    D2SCmdTextDataStrc sPacket;
     sPacket.nPacketId = 0x88;
     strcpy(sPacket.szText, szText);
 
@@ -2007,7 +2007,7 @@ void __fastcall SendUnknown3(D2ClientStrc * pClient, char * szText, uint16_t wDa
 
 // 1.14d mac: 001b3b79
 void __fastcall SendPlayerRelationship(D2ClientStrc * pClient, uint32_t dwTargetArg, uint8_t byTypeArg) {
-    D2GSPacketSrv0x8B byPacketId;
+    D2SCmdPlayerButtonStrc byPacketId;
     byPacketId.nUnitGUID = dwTargetArg;
     byPacketId.nPacketId = 0x8b;
     byPacketId.bInParty = byTypeArg;
@@ -2016,13 +2016,13 @@ void __fastcall SendPlayerRelationship(D2ClientStrc * pClient, uint32_t dwTarget
 
 // @sourcefile .\GAME\SCmd.cpp
 // 1.14d mac: 001b3beb
-void __fastcall SendPlayerFlagsArgument(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2GSPacketSrv0x8C * pPacket) {
+void __fastcall SendPlayerFlagsArgument(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2SCmdPlayerFlagsStrc * pPacket) {
     sQueuePacketForClient(UNIT::SUnit::UnitGetClient(pUnit, ".\\GAME\\SCmd.cpp", 0xbae), &pPacket->nPacketId, 0xb);
 }
 
 // 1.14d mac: 001b3ba6
 void __fastcall SendRelationshipUpdateSender(::SGAMEDATA * pGame, uint32_t nUnitGUID, uint32_t nOtherUnitGUID, uint16_t wRelationFlags) {
-    D2GSPacketSrv0x8C packet;
+    D2SCmdPlayerFlagsStrc packet;
     packet.nUnitGUID = nUnitGUID;
     packet.nOtherUnitGUID = nOtherUnitGUID;
     packet.wRelationFlags = wRelationFlags;
@@ -2033,11 +2033,11 @@ void __fastcall SendRelationshipUpdateSender(::SGAMEDATA * pGame, uint32_t nUnit
 // @sourcefile .\GAME\SCmd.cpp
 // 1.14d mac: 001b3c2a
 void __fastcall SendPlayerFlags(D2UnitStrc * pUnit, uint32_t nUnitGUID, uint32_t nOtherUnitGUID, uint16_t wRelationFlags) {
-    D2GSPacketSrv0x8C packet;
+    D2SCmdPlayerFlagsStrc packet;
     packet.nUnitGUID = nUnitGUID;
     packet.nOtherUnitGUID = nOtherUnitGUID;
     size_t nSize = 0xb;
-    D2GSPacketSrv0x8C* pBytes = &packet;
+    D2SCmdPlayerFlagsStrc* pBytes = &packet;
     packet.wRelationFlags = wRelationFlags;
     packet.nPacketId = 0x8c;
     sQueuePacketForClient(UNIT::SUnit::UnitGetClient(pUnit, ".\\GAME\\SCmd.cpp", 0xbd0), &pBytes->nPacketId, nSize);
@@ -2051,7 +2051,7 @@ void __fastcall SendPlayerPartyArgument(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
 
 // 1.14d mac: 001b3c81
 void __fastcall SendAssignPlayerToPartySender(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    D2GSPacketSrv0x8D sPacket;
+    D2SCmdPlayerPartyStrc sPacket;
     sPacket.nPacketId = 0x8d;
     int32_t nUnitGUIDValue;
     if (!pUnit) {
@@ -2068,7 +2068,7 @@ void __fastcall SendAssignPlayerToPartySender(::SGAMEDATA * pGame, D2UnitStrc * 
 // @sourcefile .\GAME\SCmd.cpp
 // 1.14d mac: 001b3d13
 void __fastcall SendPlayerParty(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
-    D2GSPacketSrv0x8D aPacket;
+    D2SCmdPlayerPartyStrc aPacket;
     aPacket.nPacketId = 0x8d;
     int32_t nUnitGUIDValue;
     if (!pUnit2) {
@@ -2080,7 +2080,7 @@ void __fastcall SendPlayerParty(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
     aPacket.nUnitGUID = nUnitGUIDValue;
     aPacket.nPartyId = UNIT::SUnit::GetPartyId(pUnit2);
     size_t nSize = 7;
-    D2GSPacketSrv0x8D* pBytes = &aPacket;
+    D2SCmdPlayerPartyStrc* pBytes = &aPacket;
     sQueuePacketForClient(UNIT::SUnit::UnitGetClient(pUnit, ".\\GAME\\SCmd.cpp", 0xbf6), &pBytes->nPacketId, nSize);
 }
 
@@ -2092,7 +2092,7 @@ void __fastcall SendLinkDeadBodyArgument(::SGAMEDATA * pGame, D2UnitStrc * pUnit
 
 // 1.14d mac: 001b3d78
 void __fastcall SendCorpseAssignSender(::SGAMEDATA * pGame, int32_t nUnitGUID, int32_t nCorpseGUID, bool byCorpseFlagArg) {
-    D2GSPacketSrv0x8E sPacket;
+    D2SCmdLinkDeadBodyStrc sPacket;
     sPacket.nOwnerGUID = nUnitGUID;
     sPacket.nCorpseGUID = nCorpseGUID;
     sPacket.nAssign = byCorpseFlagArg;
@@ -2101,7 +2101,7 @@ void __fastcall SendCorpseAssignSender(::SGAMEDATA * pGame, int32_t nUnitGUID, i
 }
 
 void __fastcall SendCorpseAssign(D2ClientStrc * pClient, uint32_t dwUnitGUID_param, uint32_t dwCorpseGUIDArg, bool byCorpseFlagArg) {
-    D2GSPacketSrv0x8E aPacket;
+    D2SCmdLinkDeadBodyStrc aPacket;
     aPacket.nCorpseGUID = dwCorpseGUIDArg;
     aPacket.nOwnerGUID = dwUnitGUID_param;
     aPacket.nPacketId = 0x8e;
@@ -2110,36 +2110,36 @@ void __fastcall SendCorpseAssign(D2ClientStrc * pClient, uint32_t dwUnitGUID_par
 }
 
 // 1.14d mac: 001b3e2d
-void __fastcall SendQuestEventTrigger(D2ClientStrc * pClient, D2GSPacketClt0x89 * pPacket0x89) {
+void __fastcall SendQuestEventTrigger(D2ClientStrc * pClient, D2SCmdQuestEventTriggerStrc * pPacket0x89) {
     sQueuePacketForClient(pClient, &pPacket0x89->nPacketId, 2);
 }
 
 // 1.14d mac: 001b3e4a
-void __fastcall SendNpcWantsInteract(D2ClientStrc * pClient, D2GSPacketSrv0x8A * pPacket) {
-    D2GSPacketSrv0x8A aPacket;
+void __fastcall SendNpcWantsInteract(D2ClientStrc * pClient, D2SCmdNpcHailStartStrc * pPacket) {
+    D2SCmdNpcHailStartStrc aPacket;
     aPacket = *pPacket;
     sQueuePacketForClient(pClient, &aPacket.nPacketId, 6);
 }
 
 void __fastcall SendHeartbeatPing(D2ClientStrc * pClient, int32_t dwSendTick) {
-    D2GSPacketSrv0x8F aPacket;
+    D2SCmdHeartbeatPingStrc aPacket;
     memset(aPacket.adwZero, 0, sizeof(aPacket.adwZero));
     aPacket.nPacketId = 0x8f;
     sQueuePacketForClient(pClient, &aPacket.nPacketId, 0x21);
 }
 
 // 1.14d mac: 001b3eb6
-void __fastcall SendWelcomeBack(D2ClientStrc * pClient, D2GSPacketSrv0x91 * pD2GSPacketSrv0x91) {
+void __fastcall SendWelcomeBack(D2ClientStrc * pClient, D2SCmdWelcomeBackStrc * pD2GSPacketSrv0x91) {
     int i;
-    D2GSPacketSrv0x91* pDstPacket;
+    D2SCmdWelcomeBackStrc* pDstPacket;
     uint8_t byField;
     uint16_t wNpcID;
-    D2GSPacketSrv0x91 nD2GSPacketSrv0x91 = *pD2GSPacketSrv0x91;
+    D2SCmdWelcomeBackStrc nD2GSPacketSrv0x91 = *pD2GSPacketSrv0x91;
     sQueuePacketForClient(pClient, &nD2GSPacketSrv0x91.nPacketId, 0x1a);
 }
 
 void __fastcall SendSetSpawnerMonster(D2ClientStrc * pClient, uint32_t nUnitGUID, uint16_t wSpawnClassId) {
-    D2GSPacketSrv0x98 tPacket;
+    D2SCmdSetSpawnerMonsterStrc tPacket;
     memset(&tPacket, 0, sizeof(tPacket));
     tPacket.nPacketId = 0x98;
     tPacket.nUnitGUID = nUnitGUID;
@@ -2149,7 +2149,7 @@ void __fastcall SendSetSpawnerMonster(D2ClientStrc * pClient, uint32_t nUnitGUID
 
 // 1.14d mac: 001b3f50
 void __fastcall SendMercReviveCost(D2ClientStrc * pClient, uint16_t wMercNameId, uint32_t dwReviveCost) {
-    D2GSPacketSrv0x9B aPacket;
+    D2SCmdDeadHirelingStrc aPacket;
     aPacket.wMercNameId = wMercNameId;
     aPacket.nPacketId = 0x9b;
     aPacket.dwReviveCost = dwReviveCost;
@@ -2205,7 +2205,7 @@ void __fastcall SendDataTableUpdate(D2ClientStrc * pClient, bool bUnknown, int16
 }
 
 void __fastcall SendUnitStateOnEx(D2ClientStrc * pClient, uint8_t byUnitType, uint32_t nUnitGUID, uint32_t dwStateId) {
-    D2GSPacketSrv0xA7 aPacket;
+    D2SCmdUnitStateOnExStrc aPacket;
     aPacket.dwUnitGUID = nUnitGUID;
     aPacket.nUnitType = byUnitType;
     aPacket.nPacketId = 0xa7;
@@ -2214,7 +2214,7 @@ void __fastcall SendUnitStateOnEx(D2ClientStrc * pClient, uint8_t byUnitType, ui
 }
 
 void __fastcall SendUnitStateOffEx(D2ClientStrc * pClient, uint8_t byUnitType, uint32_t nUnitGUID, uint32_t dwStateId) {
-    D2GSPacketSrv0xA9 aPacket;
+    D2SCmdUnitStateOffExStrc aPacket;
     aPacket.dwUnitGUID = nUnitGUID;
     aPacket.nUnitType = byUnitType;
     aPacket.nPacketId = 0xa9;
@@ -2261,7 +2261,7 @@ static D2_FORCEINLINE D2ItemStatCostTxt * AddMonster_GetItemStatCostTxt(int nSta
 
 // The 0xAC add-monster packet: a fixed head, then the bit stream of mode, components, unique info and stats.
 #pragma pack(push, 1)
-struct D2GSPacketSrv0xAC {
+struct D2SCmdNewMonsterExStrc {
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint32_t nUnitGUID;
     /* 0x05 */ uint16_t nClassId;
@@ -2272,7 +2272,7 @@ struct D2GSPacketSrv0xAC {
     /* 0x0D */ uint8_t aBitStream[0xf4];
 };
 #pragma pack(pop)
-static_assert(sizeof(D2GSPacketSrv0xAC) == 0x101, "D2GSPacketSrv0xAC is 0x101 bytes");
+static_assert(sizeof(D2SCmdNewMonsterExStrc) == 0x101, "D2SCmdNewMonsterExStrc is 0x101 bytes");
 
 // Server-to-client packet builder/sender for D2GS message 0xAC (spawn/add a monster on the client). For a UNIT_MONSTER, bit-packs into a temp BitBuffer: animation mode (clamped to Attack2/Block/Kick/Death/Neutral), component/equipment indices, boss/champion/unique/superunique/minion/ghostly type flags, superunique boss number, the UMod list, the monster name seed, pet ownership (owner GUID when the owner is a player whose pet type==7), an optional owner GUID for player-owned units, and the network-visible stat list (only stats flagged ITEMSTATCOSTFLAG_SEND_OTHER, written using each stat's sendBits/sendParamBits). Prepends the 0xAC header (id, GUID, classId, X/Y, hp%, total size) and dispatches via NET_D2GS_SERVER_SendPacket_Helper to the given client. No-op for null/non-monster units. Stack-guarded.
 void __fastcall SendAddMonster(D2ClientStrc * pClient, D2UnitStrc * pUnit) {
@@ -2284,7 +2284,7 @@ void __fastcall SendAddMonster(D2ClientStrc * pClient, D2UnitStrc * pUnit) {
       return;
     }
 
-    D2GSPacketSrv0xAC tPacket;
+    D2SCmdNewMonsterExStrc tPacket;
     tPacket.nPacketId = 0xac;
     tPacket.nUnitGUID = UnitGetId(pUnit);
     tPacket.nClassId = (uint16_t)D2Common::Units::GetClassIdInline(pUnit);
@@ -2441,7 +2441,7 @@ void __fastcall SendAddMonster(D2ClientStrc * pClient, D2UnitStrc * pUnit) {
 // Likely disabled/removed in later patches after Warden was integrated into Battle.net realm.
 int __fastcall SendWardenData(D2ClientStrc * pClient, void * pData, uint32_t nDataSize) {
     if (nDataSize <= 0x1fd) {
-      D2GSPacketSrv0xAE sPacket;
+      D2SCmdWardenDataStrc sPacket;
       sPacket.nPacketId = 0xae;
       sPacket.nDataSize = (uint16_t)nDataSize;
       memcpy(sPacket.aData, pData, nDataSize);
@@ -2510,7 +2510,7 @@ void __fastcall SendStatChangeControlGoldByteDelta(D2ClientStrc * pClient, uint3
       return;
     }
 
-    D2GSPacketSrv0x1F aPacket;
+    D2SCmdStatChangeControlDwordStrc aPacket;
     aPacket.nPacketId = 0x1f;
     aPacket.nStatId = UNITSTAT_gold;
     aPacket.dwValue = nNewValue;
@@ -2545,10 +2545,10 @@ BOOL __fastcall SendAllSocketedItems(D2ClientStrc * pClient, D2UnitStrc * pUnit,
     return 0;
 }
 
-// Sends opcode 0x9C item-world packet to pClient. Fills D2GSPacketSrv0x9C with action, item GUID, container slot (relative to the client's player unit), then serialises the item into the bitstream with eItemFlag temporarily applied. Sends socketed children via Send0x9DItemInSocket. Halts if player unit is null or serialised size >= 0xFD.
+// Sends opcode 0x9C item-world packet to pClient. Fills D2SCmdItemExStrc with action, item GUID, container slot (relative to the client's player unit), then serialises the item into the bitstream with eItemFlag temporarily applied. Sends socketed children via Send0x9DItemInSocket. Halts if player unit is null or serialised size >= 0xFD.
 // 1.14d mac: 001b24ea
 void __fastcall SendItemEx(D2ClientStrc * pClient, D2UnitStrc * pUnit, uint8_t nItemAction, eD2ItemFlag eItemFlag, uint32_t bIsCrude) {
-    D2GSPacketSrv0x9C sPacket;
+    D2SCmdItemExStrc sPacket;
     int32_t nLine;
     D2UnitStrc* pPlayerUnit_lcl = Clients::ClientGetControlUnit(pClient, 0);
     if (!pPlayerUnit_lcl) {
@@ -2739,7 +2739,7 @@ BOOL __fastcall StringCheckIfStringLengthDoNotExceedSize(char * szText, int32_t 
 
 // JMP thunk
 // 1.14d mac: 001fff83
-void __fastcall SendEventMessagesThunk(D2ClientStrc * pClient, D2Packet0x5aEventStructure * pEventPacket) {
+void __fastcall SendEventMessagesThunk(D2ClientStrc * pClient, D2SCmdSystemMsgStrc * pEventPacket) {
     ::D2Game::GAME::SCmd::SendSystemMsg(pClient, pEventPacket);
 }
 

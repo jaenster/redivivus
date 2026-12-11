@@ -253,7 +253,7 @@
         "InitUI"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x01",
+        "D2SCmdNewGameStrc",
         "eD2ArenaFlags"
       ],
       "dh": "264d09a9",
@@ -279,7 +279,7 @@
         "AllocAct"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x03"
+        "D2SCmdNewActStrc"
       ],
       "dh": "624a54c3",
       "paramStorage": [
@@ -539,7 +539,7 @@
         "AnimResetMonsterFrameCache"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x09",
+        "D2SCmdNewUnitStrc",
         "D2UnitStrc"
       ],
       "dh": "a0a2b742",
@@ -565,7 +565,7 @@
         "CreateObject"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x51"
+        "D2SCmdNewObjectStrc"
       ],
       "dh": "d5d6eda5",
       "paramStorage": [
@@ -607,7 +607,7 @@
         "RemoveObjectFromServerObjectTable"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x0A",
+        "D2SCmdRemoveUnitStrc",
         "D2UnitStrc",
         "int32_t",
         "uint32_t"
@@ -662,7 +662,7 @@
         "HandleMessage"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x0C",
+        "D2SCmdUnitChangeStrc",
         "D2ServerMessageHandleStrc",
         "D2UnitStrc"
       ],
@@ -694,7 +694,7 @@
         "SetRosterPlayerHpPercent"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x0D",
+        "D2SCmdUnitChangeXYStrc",
         "D2ServerMessageHandleStrc",
         "D2UnitStrc",
         "uint32_t"
@@ -726,7 +726,7 @@
         "HandleMessage"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x0E",
+        "D2SCmdUnitChangeIDStrc",
         "D2ServerMessageHandleStrc",
         "D2UnitStrc"
       ],
@@ -758,7 +758,7 @@
         "HandleMessage"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x0F",
+        "D2SCmdUnitChangeXYPosStrc",
         "D2ServerMessageHandleStrc",
         "D2UnitStrc"
       ],
@@ -790,7 +790,7 @@
         "HandleMessage"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x10",
+        "D2SCmdUnitChangeIDPosStrc",
         "D2ServerMessageHandleStrc",
         "D2UnitStrc"
       ],
@@ -821,7 +821,7 @@
         "HandleMessage"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x67",
+        "D2SCmdUnitChangeMonsterXYPathStrc",
         "D2ServerMessageHandleStrc",
         "D2UnitStrc"
       ],
@@ -853,7 +853,7 @@
         "HandleMessage"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x68",
+        "D2SCmdUnitChangeMonsterIDPathStrc",
         "D2ServerMessageHandleStrc",
         "D2UnitStrc"
       ],
@@ -884,7 +884,7 @@
         "SCmdUnitChangeMonsterXYNoPath"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x69",
+        "D2SCmdUnitChangeMonsterXYNoPathStrc",
         "D2ServerMessageHandleStrc",
         "D2UnitStrc"
       ],
@@ -946,7 +946,7 @@
         "HandleMessage"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x6B",
+        "D2SCmdUnitChangeMonsterXYPositionStrc",
         "D2ServerMessageHandleStrc",
         "D2UnitStrc"
       ],
@@ -978,7 +978,7 @@
         "HandleMessage"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x6C",
+        "D2SCmdUnitChangeMonsterIDPositionStrc",
         "D2ServerMessageHandleStrc",
         "D2UnitStrc"
       ],
@@ -1012,7 +1012,7 @@
         "HandleMessage"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x6D",
+        "D2SCmdUnitChangeMonsterNeutralStrc",
         "D2ServerMessageHandleStrc",
         "D2UnitStrc",
         "int32_t"
@@ -1185,7 +1185,7 @@
         "UnitGetFromId"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x11",
+        "D2SCmdUnitDoOverlayStrc",
         "D2UnitStrc",
         "uint16_t"
       ],
@@ -1289,7 +1289,7 @@
         "ExtendTimeout"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x15",
+        "D2SCmdWarpXYStrc",
         "D2RoomStrc",
         "D2UnitStrc",
         "eAct",
@@ -1389,7 +1389,7 @@
         "HandleNpcInteractionPacket"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x28"
+        "D2SCmdInteractionEnableStrc"
       ],
       "dh": "b3f79c09",
       "paramStorage": [
@@ -1414,7 +1414,7 @@
         "HandleQuestItemPacket"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x62"
+        "D2SCmdInteractionStopStrc"
       ],
       "dh": "d05cccbf",
       "paramStorage": [
@@ -1439,7 +1439,7 @@
         "ReadGameQuestRecord"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x29"
+        "D2SCmdGameQuestRecordStrc"
       ],
       "dh": "a4b4d9bb",
       "paramStorage": [
@@ -1599,7 +1599,7 @@
         "ExecuteClientProgressFunc"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0xA3",
+        "D2SCmdProgressiveSkillStrc",
         "D2UnitStrc",
         "eD2Skills"
       ],
@@ -1630,7 +1630,7 @@
         "HandleTeleportLanding"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0xA5",
+        "D2SCmdForceStopSkillStrc",
         "D2UnitStrc",
         "eD2Skills",
         "uint16_t"
@@ -1716,7 +1716,7 @@
         "sHandleStatChangeEffect"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x20",
+        "D2SCmdStatChangePlayerStrc",
         "D2UnitStrc",
         "uint8_t"
       ],
@@ -1790,7 +1790,7 @@
       ],
       "usedTypes": [
         "D2BitBufferStrc",
-        "D2GSPacket0x18Decoded",
+        "D2SCmdPlayerCommonStatChangeBigDecodedStrc",
         "uint32_t"
       ],
       "dh": "2ee4618f",
@@ -1825,7 +1825,7 @@
         "ClearDeadSetAttackable"
       ],
       "usedTypes": [
-        "D2GSPacket0x18Decoded",
+        "D2SCmdPlayerCommonStatChangeBigDecodedStrc",
         "D2UnitStrc",
         "uint32_t"
       ],
@@ -1854,7 +1854,7 @@
       ],
       "usedTypes": [
         "D2BitBufferStrc",
-        "D2GSPacket0x95Decoded",
+        "D2SCmdPlayerCommonStatChangeMediumDecodedStrc",
         "uint32_t"
       ],
       "dh": "af292bff",
@@ -1889,7 +1889,7 @@
         "ClearDeadSetAttackable"
       ],
       "usedTypes": [
-        "D2GSPacket0x95Decoded",
+        "D2SCmdPlayerCommonStatChangeMediumDecodedStrc",
         "D2UnitStrc",
         "uint32_t"
       ],
@@ -1918,7 +1918,7 @@
       ],
       "usedTypes": [
         "D2BitBufferStrc",
-        "D2GSPacket0x96Decoded",
+        "D2SCmdPlayerCommonStatChangeSmallDecodedStrc",
         "uint32_t"
       ],
       "dh": "d08ea0a1",
@@ -1951,7 +1951,7 @@
         "MoveUnitToPoint"
       ],
       "usedTypes": [
-        "D2GSPacket0x96Decoded",
+        "D2SCmdPlayerCommonStatChangeSmallDecodedStrc",
         "D2UnitStrc",
         "uint32_t"
       ],
@@ -2035,7 +2035,7 @@
         "AddSkill"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x94SkillStrc",
+        "D2SCmdSetAllSkillsEntryStrc",
         "D2UnitStrc",
         "uint32_t",
         "uint8_t"
@@ -2068,7 +2068,7 @@
         "SetQuantity"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x22_0x23",
+        "D2SCmdSetSkillItemRefsStrc",
         "D2SkillStrc",
         "D2UnitStrc",
         "int32_t",
@@ -2099,7 +2099,7 @@
         "SelectSkillRight"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x23",
+        "D2SCmdSetSkillStrc",
         "D2UnitStrc",
         "uint16_t",
         "uint32_t"
@@ -2204,7 +2204,7 @@
         "HandleMessage"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x4C",
+        "D2SCmdSkillIDStrc",
         "D2ServerMessageHandleStrc",
         "D2UnitStrc"
       ],
@@ -2235,7 +2235,7 @@
         "HandleMessage"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x4D",
+        "D2SCmdSkillXYStrc",
         "D2ServerMessageHandleStrc",
         "D2UnitStrc"
       ],
@@ -2268,7 +2268,7 @@
         "ProcessChatMessage"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x26",
+        "D2SCmdChatStartStrc",
         "MessageStrc"
       ],
       "dh": "51186fc4",
@@ -2295,7 +2295,7 @@
       ],
       "usedTypes": [
         "D2GSPacketSrv0x",
-        "D2GSPacketSrv0x76"
+        "D2SCmdChatEndStrc"
       ],
       "dh": "ff130f2f",
       "paramStorage": [
@@ -2320,7 +2320,7 @@
         "HandleEventMessagePacket"
       ],
       "usedTypes": [
-        "D2Packet0x5aEventStructure"
+        "D2SCmdSystemMsgStrc"
       ],
       "dh": "1cbe2e94",
       "paramStorage": [
@@ -2346,7 +2346,7 @@
       ],
       "usedTypes": [
         "D2GSPacketSrv0x",
-        "D2GSPacketSrv0x27"
+        "D2SCmdPresetTalkStrc"
       ],
       "dh": "1174f6b4",
       "paramStorage": [
@@ -2371,7 +2371,7 @@
         "HandleTradePacket"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x2A"
+        "D2SCmdTransactionResultsStrc"
       ],
       "dh": "dc8b2f70",
       "paramStorage": [
@@ -2396,7 +2396,7 @@
         "PlaySoundForMercenary"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x2C"
+        "D2SCmdPlaySoundStrc"
       ],
       "dh": "c11c3a9b",
       "paramStorage": [
@@ -2451,7 +2451,7 @@
         "HandleItemCursorAssign"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x3F"
+        "D2SCmdSetSpellIconStrc"
       ],
       "dh": "d76488fe",
       "paramStorage": [
@@ -2477,7 +2477,7 @@
       ],
       "usedTypes": [
         "D2GSPacketSrv0x",
-        "D2GSPacketSrv0x40"
+        "D2SCmdItemSetFlagStrc"
       ],
       "dh": "fbd02fa5",
       "paramStorage": [
@@ -2603,7 +2603,7 @@
       ],
       "usedTypes": [
         "D2GSPacketSrv0x",
-        "D2GSPacketSrv0x53",
+        "D2SCmdActTimeOfDayStrc",
         "D2RoomStrc",
         "D2UnitStrc",
         "int32_t",
@@ -2633,7 +2633,7 @@
       ],
       "usedTypes": [
         "D2GSPacketSrv0x",
-        "D2GSPacketSrv0x50"
+        "D2SCmdQuestDataStrc"
       ],
       "dh": "73e0e2f1",
       "paramStorage": [
@@ -2688,7 +2688,7 @@
         "AddMercForHireToGlobalList"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x4E"
+        "D2SCmdAddToMercenaryListStrc"
       ],
       "dh": "ea06de89",
       "paramStorage": [
@@ -2717,7 +2717,7 @@
         "ApplyModifierEffects"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x57",
+        "D2SCmdChangeMonsterUnitStrc",
         "D2UnitStrc",
         "uint16_t",
         "uint8_t"
@@ -2792,7 +2792,7 @@
         "AllocOrUpdatePlayer"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x5B"
+        "D2SCmdNewClientStrc"
       ],
       "dh": "98cee71f",
       "paramStorage": [
@@ -2817,7 +2817,7 @@
         "PlayerLeft"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x5C"
+        "D2SCmdRemoveClientStrc"
       ],
       "dh": "968fb48f",
       "paramStorage": [
@@ -2842,8 +2842,8 @@
         "HandleQuestStatePacket"
       ],
       "usedTypes": [
-        "D2GSPacketClt0x5D",
-        "D2GSPacketSrv0x5D"
+        "D2CCmdPartyParamSendStrc",
+        "D2SCmdQuestAlertStrc"
       ],
       "dh": "d6fc156d",
       "paramStorage": [
@@ -2884,7 +2884,7 @@
       ],
       "usedTypes": [
         "D2GSPacketSrv0x",
-        "D2GSPacketSrv0x91",
+        "D2SCmdWelcomeBackStrc",
         "uint8_t"
       ],
       "dh": "0e4a7ad8",
@@ -2940,7 +2940,7 @@
         "SetPlayerPortalFlags"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x5F",
+        "D2SCmdPortalFlagsStrc",
         "D2UnitStrc",
         "int32_t"
       ],
@@ -3046,7 +3046,7 @@
         "SetArenaScore"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x65"
+        "D2SCmdScoreUpdateStrc"
       ],
       "dh": "f7962f6a",
       "paramStorage": [
@@ -3098,7 +3098,7 @@
         "RandomRandomNumberSelector"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x73",
+        "D2SCmdCreateMissileStrc",
         "D2SkillArgStrc",
         "D2UnitStrc",
         "eMissilesId",
@@ -3129,7 +3129,7 @@
       ],
       "usedTypes": [
         "D2GSPacketSrv0x",
-        "D2GSPacketSrv0x74"
+        "D2SCmdSynchDeadBodyStrc"
       ],
       "dh": "8c599953",
       "paramStorage": [
@@ -3219,7 +3219,7 @@
         "TradeHandleTradeComplete"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x79"
+        "D2SCmdTradeGoldStrc"
       ],
       "dh": "ca39031b",
       "paramStorage": [
@@ -3245,7 +3245,7 @@
         "RemoveRosterPet"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x7A"
+        "D2SCmdUpdatePetStrc"
       ],
       "dh": "ac7b70e6",
       "paramStorage": [
@@ -3270,7 +3270,7 @@
         "AddRosterPetMerc"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x81",
+        "D2SCmdUpdatePetParamsStrc",
         "D2RosterMercArg"
       ],
       "dh": "3c08594f",
@@ -3296,7 +3296,7 @@
         "SetSkillSlot"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x7B",
+        "D2SCmdSyncHotkeysStrc",
         "uint32_t"
       ],
       "dh": "386da748",
@@ -3347,7 +3347,7 @@
         "HandleItemRepairBreak"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x7D"
+        "D2SCmdSetItemBrokenStrc"
       ],
       "dh": "3fd722f3",
       "paramStorage": [
@@ -3376,7 +3376,7 @@
         "LoadMonsterCofArchive"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x7E",
+        "D2SCmdLoadMonsterCofsStrc",
         "D2RoomStrc",
         "D2UnitStrc",
         "eAct",
@@ -3407,7 +3407,7 @@
         "UpdateLifeAndArea"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x7F"
+        "D2SCmdPartyStatUpdateStrc"
       ],
       "dh": "74ac6443",
       "paramStorage": [
@@ -3432,7 +3432,7 @@
         "SetRosterPosition"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x90"
+        "D2SCmdPartyLocUpdateStrc"
       ],
       "dh": "bba65eb8",
       "paramStorage": [
@@ -3459,7 +3459,7 @@
         "SetRosterPortalGuidAndDestArea"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x82",
+        "D2SCmdLinkTownPortalStrc",
         "D2UnitStrc",
         "uint32_t"
       ],
@@ -3526,7 +3526,7 @@
         "SetRosterInParty"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x8B"
+        "D2SCmdPlayerButtonStrc"
       ],
       "dh": "6ea07078",
       "paramStorage": [
@@ -3551,7 +3551,7 @@
         "SetPlayerHostileFlag"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x8C"
+        "D2SCmdPlayerFlagsStrc"
       ],
       "dh": "cc96d300",
       "paramStorage": [
@@ -3576,7 +3576,7 @@
         "SetRosterPartyId"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x8D"
+        "D2SCmdPlayerPartyStrc"
       ],
       "dh": "bcee279c",
       "paramStorage": [
@@ -3602,7 +3602,7 @@
         "FreeAllRosterPlayer"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x8E"
+        "D2SCmdLinkDeadBodyStrc"
       ],
       "dh": "840cd294",
       "paramStorage": [
@@ -3627,7 +3627,7 @@
         "SetPlayersMercInfo"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x9B"
+        "D2SCmdDeadHirelingStrc"
       ],
       "dh": "29f74a70",
       "paramStorage": [
@@ -3798,7 +3798,7 @@
         "StatesDispatchSetFunc"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0xA7",
+        "D2SCmdUnitStateOnExStrc",
         "D2UnitStrc",
         "uint8_t"
       ],
@@ -3832,7 +3832,7 @@
       ],
       "usedTypes": [
         "D2BitBufferStrc",
-        "D2GSPacketSrv0xA8",
+        "D2SCmdUnitStateOnValExStrc",
         "D2ItemStatCostTxt",
         "D2StatListExStrc",
         "D2UnitStrc",
@@ -3867,7 +3867,7 @@
         "RemoveStateFromUnit"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0xA9",
+        "D2SCmdUnitStateOffExStrc",
         "D2UnitStrc",
         "uint8_t"
       ],
@@ -3901,7 +3901,7 @@
       ],
       "usedTypes": [
         "D2BitBufferStrc",
-        "D2GSPacketSrv0xAA",
+        "D2SCmdUnitStateAllExStrc",
         "D2ItemStatCostTxt",
         "D2StatListExStrc",
         "D2UnitStrc",
@@ -3937,7 +3937,7 @@
         "SetRosterPlayerHpPercent"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0xAB",
+        "D2SCmdHealthUpdateStrc",
         "D2UnitStrc"
       ],
       "dh": "cfcfdd5e",
@@ -4016,7 +4016,7 @@
         "HandleServerPacket"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0xAE"
+        "D2SCmdWardenDataStrc"
       ],
       "dh": "f3a293b0",
       "paramStorage": [

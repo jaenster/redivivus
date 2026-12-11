@@ -840,7 +840,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2Packet0x5aEventStructure",
+        "D2SCmdSystemMsgStrc",
         "D2UnitStrc",
         "uint8_t"
       ],

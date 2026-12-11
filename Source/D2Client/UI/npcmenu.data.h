@@ -12,7 +12,7 @@
 #endif
 
 #include "Source/D2Headers/d2_platform.h"
-#include "Source/D2Client/D2GSPacketSrv0x2A.h"
+#include "Source/D2Client/D2SCmdTransactionResultsStrc.h"
 #include "Source/D2Game/D2Game.h"
 
 // Forward declarations
@@ -104,7 +104,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2NpcMenuStateStrc {
     /* 0x113 */ D2DialogStrc * pMainMenuDialog;
     /* 0x117 */ uint32_t nTransactionCost;
     /* 0x11B */ ::ListBoxWrapper * pMercListBox;
-    /* 0x11F */ D2GSPacketSrv0x2A tTradePacket;
+    /* 0x11F */ D2SCmdTransactionResultsStrc tTradePacket;
     /* 0x12E */ uint32_t nActiveContainer;
     /* 0x132 */ short aHandledMessageIds[9];
     /* 0x144 */ uint16_t wUnk0x144;

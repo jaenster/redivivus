@@ -190,7 +190,7 @@
         "D2BitBufferStrc",
         "D2ClientStrc",
         "D2GSPacketSrv0x",
-        "D2GSPacketSrv0x27_TextStrc",
+        "D2SCmdPresetTalkMessageListStrc",
         "D2MonsterAiStrc",
         "D2MonsterAiSubStrc",
         "D2UnitStrc",

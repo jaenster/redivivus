@@ -4079,7 +4079,7 @@
         "HandleEventMessagePacket"
       ],
       "usedTypes": [
-        "D2Packet0x5aEventStructure",
+        "D2SCmdSystemMsgStrc",
         "D2UnitStrc"
       ],
       "dh": "1eefafcb"

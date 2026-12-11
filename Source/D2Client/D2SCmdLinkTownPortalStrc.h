@@ -15,16 +15,14 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Data types
-#ifndef D2_DEFINED_D2GSPacketSrv0x47
-#define D2_DEFINED_D2GSPacketSrv0x47
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketSrv0x47 {
-    /* 0x00 */ uint8_t nPacketId; // Packet identifier (0x47)
-    /* 0x01 */ uint8_t eUnitType; // Client-side unit type
-    /* 0x02 */ uint8_t nActionByte; // Incoming flag/opcode
-    /* 0x03 */ uint32_t nUnitGUID; // GUID of inventory owner
-    /* 0x07 */ uint8_t nReserved7; // Reserved/padding byte
-    /* 0x08 */ uint16_t wPad1; // Observed flags from packet stream
-    /* 0x0A */ uint8_t byPad2; // Trailing payload byte
+#ifndef D2_DEFINED_D2SCmdLinkTownPortalStrc
+#define D2_DEFINED_D2SCmdLinkTownPortalStrc
+D2_PACKED_BEGIN struct __attribute__((packed)) D2SCmdLinkTownPortalStrc {
+    /* 0x00 */ uint8_t nPacketId; // Packet opcode (always 0x82)
+    /* 0x01 */ uint32_t nOwnerGUID; // GUID of the roster entry/player
+    /* 0x05 */ char szOwnerName[16]; // Null-terminated owner display name
+    /* 0x15 */ uint32_t nSourceObjectGUID; // GUID of the portal or object being updated
+    /* 0x19 */ uint32_t nPortalDestinationGUID; // GUID of the portal destination/level object
 }; D2_PACKED_END
 
-#endif // D2_DEFINED_D2GSPacketSrv0x47
+#endif // D2_DEFINED_D2SCmdLinkTownPortalStrc

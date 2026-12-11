@@ -31,12 +31,12 @@ typedef BOOL (__fastcall *fpExecuteOnUnitFunction)(::SGAMEDATA * pGame, D2UnitSt
 
 namespace D2Game::PLAYER::PlayerScreen {
 
-// Builds and sends a 0x5A event-message packet to a client. Zeroes a D2Packet0x5aEventStructure, fills packet ID 0x5A, message type 0x07, the target unit GID, and maps bParam (event subtype 1-11) to a color code. Dispatches via NET_D2GS_SERVER_Send_0x5A_EventMessages. Used for party/relationship notifications.
+// Builds and sends a 0x5A event-message packet to a client. Zeroes a D2SCmdSystemMsgStrc, fills packet ID 0x5A, message type 0x07, the target unit GID, and maps bParam (event subtype 1-11) to a color code. Dispatches via NET_D2GS_SERVER_Send_0x5A_EventMessages. Used for party/relationship notifications.
 // 1.14d mac: 001f69c3
 void __thiscall SendPlayerEvent(D2ClientStrc * pThis, uint32_t pUnitGid, uint8_t nPartyEventCode) {
     // codegen-chosen: a volatile read of the event code, which the original loads once into a register.
     const uint8_t nEventCode = *(volatile uint8_t*)&nPartyEventCode;
-    D2Packet0x5aEventStructure sEventPacket;
+    D2SCmdSystemMsgStrc sEventPacket;
     memset(&sEventPacket, 0, sizeof(sEventPacket));
     sEventPacket.nArg = pUnitGid;
     sEventPacket.nPacketId = 'Z';

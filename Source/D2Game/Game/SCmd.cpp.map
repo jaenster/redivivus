@@ -214,7 +214,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2GSPacketSrv0x5F",
+        "D2SCmdPortalFlagsStrc",
         "uint32_t",
         "uint8_t"
       ],
@@ -250,7 +250,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2GSPacketSrv0x0C",
+        "D2SCmdUnitChangeStrc",
         "uint32_t",
         "uint8_t"
       ],
@@ -302,7 +302,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2GSPacketSrv0x0E",
+        "D2SCmdUnitChangeIDStrc",
         "uint32_t",
         "uint8_t"
       ],
@@ -357,7 +357,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2GSPacketSrv0x0D",
+        "D2SCmdUnitChangeXYStrc",
         "int32_t",
         "uint16_t",
         "uint32_t",
@@ -483,7 +483,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2GSPacketSrv0x0F",
+        "D2SCmdUnitChangeXYPosStrc",
         "int32_t",
         "uint16_t",
         "uint32_t",
@@ -819,7 +819,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2GSPacketSrv0x6A",
+        "D2SCmdUnitChangeMonsterIDNoPathStrc",
         "uint32_t",
         "uint8_t"
       ],
@@ -928,7 +928,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2GSPacketSrv0x6C",
+        "D2SCmdUnitChangeMonsterIDPositionStrc",
         "uint16_t",
         "uint32_t",
         "uint8_t"
@@ -989,7 +989,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2GSPacketSrv0x6B",
+        "D2SCmdUnitChangeMonsterXYPositionStrc",
         "uint16_t",
         "uint32_t",
         "uint8_t"
@@ -1054,7 +1054,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2GSPacketSrv0x6D",
+        "D2SCmdUnitChangeMonsterNeutralStrc",
         "uint16_t",
         "uint32_t",
         "uint8_t"
@@ -1352,7 +1352,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2GSPacketSrv0x0A",
+        "D2SCmdRemoveUnitStrc",
         "eD2UnitType",
         "uint32_t",
         "uint8_t"
@@ -1393,7 +1393,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2GSPacketSrv0x1C",
+        "D2SCmdStatChangeControlExpDwordStrc",
         "uint32_t"
       ],
       "dh": "dabef1d2",
@@ -1431,7 +1431,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2GSPacketSrv0x1F",
+        "D2SCmdStatChangeControlDwordStrc",
         "int32_t",
         "uint16_t",
         "uint32_t"
@@ -1627,7 +1627,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2GSPacketSrv0xAB",
+        "D2SCmdHealthUpdateStrc",
         "uint32_t",
         "uint8_t"
       ],
@@ -2205,7 +2205,7 @@
       "usedTypes": [
         "D2ClientStrc",
         "D2GSPacketSrv0x",
-        "D2GSPacketSrv0x26",
+        "D2SCmdChatStartStrc",
         "int32_t",
         "uint32_t"
       ],
@@ -2241,7 +2241,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2Packet0x5aEventStructure",
+        "D2SCmdSystemMsgStrc",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -2275,7 +2275,7 @@
       "usedTypes": [
         "D2ClientStrc",
         "D2GSPacketSrv0x",
-        "D2GSPacketSrv0x27"
+        "D2SCmdPresetTalkStrc"
       ],
       "dh": "5fe913b3",
       "paramStorage": [
@@ -2306,7 +2306,7 @@
       "usedTypes": [
         "D2ClientStrc",
         "D2GSPacketSrv0x",
-        "D2GSPacketSrv0x53"
+        "D2SCmdActTimeOfDayStrc"
       ],
       "dh": "1d260e8c",
       "paramStorage": [
@@ -2376,7 +2376,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2GSPacketSrv0x5B",
+        "D2SCmdNewClientStrc",
         "D2UnitDataPlayerStrc",
         "D2UnitStrc"
       ],
@@ -2412,7 +2412,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2GSPacketSrv0x5C",
+        "D2SCmdRemoveClientStrc",
         "uint32_t"
       ],
       "dh": "dcdeaaba",
@@ -2476,7 +2476,7 @@
       "usedTypes": [
         "D2ClientStrc",
         "D2GSPacketSrv0x",
-        "D2GSPacketSrv0x78"
+        "D2SCmdTradeNameStrc"
       ],
       "dh": "899c83a6",
       "paramStorage": [
@@ -2506,7 +2506,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2GSPacketSrv0x7A",
+        "D2SCmdUpdatePetStrc",
         "uint16_t",
         "uint32_t",
         "uint8_t"
@@ -2857,7 +2857,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2GSPacketSrv0x9D",
+        "D2SCmdItemUnitExStrc",
         "D2UnitStrc",
         "eD2ItemFlag",
         "int32_t",
@@ -3207,7 +3207,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2GSPacketSrv0x3F",
+        "D2SCmdSetSpellIconStrc",
         "D2UnitStrc",
         "int32_t",
         "uint16_t",
@@ -3553,7 +3553,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2GSPacketSrv0x7D",
+        "D2SCmdSetItemBrokenStrc",
         "D2UnitStrc",
         "uint32_t"
       ],
@@ -3636,7 +3636,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2GSPacketSrv0x4D",
+        "D2SCmdSkillXYStrc",
         "int32_t",
         "uint16_t",
         "uint32_t",
@@ -3705,7 +3705,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2GSPacketSrv0x4C_0x4D",
+        "D2SCmdSkillUnion",
         "D2RoomStrc",
         "D2RoomStrc *",
         "D2UnitStrc",
@@ -3896,7 +3896,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2GSPacketSrv0x5D"
+        "D2SCmdQuestAlertStrc"
       ],
       "dh": "072c2e0c",
       "paramStorage": [
@@ -3926,7 +3926,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2GSPacketSrv0x2A",
+        "D2SCmdTransactionResultsStrc",
         "int32_t",
         "uint8_t"
       ],
@@ -3974,7 +3974,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2GSPacketSrv0x2C"
+        "D2SCmdPlaySoundStrc"
       ],
       "dh": "c43e279f",
       "paramStorage": [
@@ -4004,7 +4004,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2GSPacketSrv0x4E"
+        "D2SCmdAddToMercenaryListStrc"
       ],
       "dh": "3cc54b5f",
       "paramStorage": [
@@ -4035,7 +4035,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2GSPacketSrv0x50",
+        "D2SCmdQuestDataStrc",
         "uint32_t",
         "uint8_t"
       ],
@@ -4067,7 +4067,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2GSPacketSrv0x5E"
+        "D2SCmdQuestPicksStrc"
       ],
       "dh": "02431068",
       "paramStorage": [
@@ -4223,7 +4223,7 @@
       "usedTypes": [
         "D2ClientStrc",
         "D2GSPacketSrv0x",
-        "D2GSPacketSrv0x58"
+        "D2SCmdItemAcceptStrc"
       ],
       "dh": "cc5d2990",
       "paramStorage": [
@@ -4317,7 +4317,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2GSPacketSrv0x63",
+        "D2SCmdWaypointListStrc",
         "uint8_t"
       ],
       "dh": "2e4d6d84",
@@ -4403,7 +4403,7 @@
       "usedTypes": [
         "D2ClientStrc",
         "D2GSPacketSrv0x",
-        "D2GSPacketSrv0x73"
+        "D2SCmdCreateMissileStrc"
       ],
       "dh": "3f951078",
       "paramStorage": [
@@ -4511,7 +4511,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2GSPacketSrv0x7B",
+        "D2SCmdSyncHotkeysStrc",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -4556,7 +4556,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2GSPacketSrv0x7E",
+        "D2SCmdLoadMonsterCofsStrc",
         "uint32_t"
       ],
       "dh": "592732fa",
@@ -4637,7 +4637,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2GSPacketSrvTextData",
+        "D2SCmdTextDataStrc",
         "uint16_t"
       ],
       "dh": "9dccba88",
@@ -4728,7 +4728,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2GSPacketSrvTextData",
+        "D2SCmdTextDataStrc",
         "uint16_t"
       ],
       "dh": "4e51859f",
@@ -4775,7 +4775,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2GSPacketSrv0x8B",
+        "D2SCmdPlayerButtonStrc",
         "uint32_t"
       ],
       "dh": "74384a17",
@@ -4811,7 +4811,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2GSPacketSrv0x8C",
+        "D2SCmdPlayerFlagsStrc",
         "D2UnitStrc",
         "SGAMEDATA"
       ],
@@ -4846,7 +4846,7 @@
         "IterateAllUnits"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x8C",
+        "D2SCmdPlayerFlagsStrc",
         "SGAMEDATA",
         "uint16_t",
         "uint32_t"
@@ -4888,7 +4888,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2GSPacketSrv0x8C",
+        "D2SCmdPlayerFlagsStrc",
         "D2UnitStrc",
         "uint16_t",
         "uint32_t"
@@ -4966,7 +4966,7 @@
         "IterateAllUnits"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x8D",
+        "D2SCmdPlayerPartyStrc",
         "D2UnitStrc",
         "SGAMEDATA"
       ],
@@ -5000,7 +5000,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2GSPacketSrv0x8D",
+        "D2SCmdPlayerPartyStrc",
         "D2UnitStrc"
       ],
       "dh": "f975f373",
@@ -5067,7 +5067,7 @@
         "IterateAllUnits"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x8E",
+        "D2SCmdLinkDeadBodyStrc",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -5107,7 +5107,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2GSPacketSrv0x8E",
+        "D2SCmdLinkDeadBodyStrc",
         "uint32_t"
       ],
       "dh": "e41eed46",
@@ -5146,7 +5146,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2GSPacketClt0x89"
+        "D2SCmdQuestEventTriggerStrc"
       ],
       "dh": "a2382d5e",
       "paramStorage": [
@@ -5176,7 +5176,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2GSPacketSrv0x8A"
+        "D2SCmdNpcHailStartStrc"
       ],
       "dh": "8015315b",
       "paramStorage": [
@@ -5206,7 +5206,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2GSPacketSrv0x8F",
+        "D2SCmdHeartbeatPingStrc",
         "int32_t"
       ],
       "dh": "9dfd603b",
@@ -5239,7 +5239,7 @@
       "usedTypes": [
         "D2ClientStrc",
         "D2GSPacketSrv0x",
-        "D2GSPacketSrv0x91",
+        "D2SCmdWelcomeBackStrc",
         "uint16_t",
         "uint8_t"
       ],
@@ -5307,7 +5307,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2GSPacketSrv0x9B",
+        "D2SCmdDeadHirelingStrc",
         "uint16_t",
         "uint32_t"
       ],
@@ -5651,7 +5651,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2GSPacketSrv0xAE",
+        "D2SCmdWardenDataStrc",
         "int32_t",
         "uint32_t"
       ],
@@ -5777,7 +5777,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2GSPacketSrv0x1F",
+        "D2SCmdStatChangeControlDwordStrc",
         "uint32_t"
       ],
       "dh": "8c97d2f8",
@@ -5864,7 +5864,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2GSPacketSrv0x9C",
+        "D2SCmdItemExStrc",
         "D2UnitStrc",
         "eD2ItemFlag",
         "int32_t",
@@ -6436,7 +6436,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2Packet0x5aEventStructure"
+        "D2SCmdSystemMsgStrc"
       ],
       "paramStorage": [
         [

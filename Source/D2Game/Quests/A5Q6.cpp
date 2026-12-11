@@ -373,7 +373,7 @@ BOOL __fastcall SendCompletionNotification(::SGAMEDATA * pGame, D2UnitStrc * pUn
     if (_bJustCompleted) {
       D2ClientStrc* pClient;
       pClient = UNIT::SUnit::UnitGetClient(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q6.cpp", 0x1d8);
-      D2GSPacketSrv0x5D abyQuestPacket;
+      D2SCmdQuestAlertStrc abyQuestPacket;
       memset(&abyQuestPacket, 0, sizeof(abyQuestPacket));
       abyQuestPacket.nPacketId = ']';
       abyQuestPacket.nQuestId = '$';
@@ -518,7 +518,7 @@ void __fastcall CompleteQuestCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
 // 1.14d mac: 002440e6
 static void sSendQuestSpecialPacket(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     int nSendResult;
-    D2GSPacketSrv0x50 sPacket;
+    D2SCmdQuestDataStrc sPacket;
     D2ClientStrc* pClient = UNIT::SUnit::UnitGetClient(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q6.cpp", 0x243);
     sPacket.nPacketId = 'P';
     sPacket.nMessageType = 0x24;

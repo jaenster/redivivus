@@ -14,13 +14,13 @@
 #define D2_NEW_POOL_AT(pPool, T, szFile, nLine) ((T*)D2_ALLOC_POOL_AT((pPool), sizeof(T), (szFile), (nLine)))
 #endif
 
-static_assert(sizeof(void*) != 4 || sizeof(::D2GSPacketSrv0x27_TextStrc) == 0xc, "D2_NEW_AT(D2GSPacketSrv0x27_TextStrc): the 32-bit layout must be the 0xc bytes 1.14d allocates");
+static_assert(sizeof(void*) != 4 || sizeof(::D2SCmdPresetTalkMessageListStrc) == 0xc, "D2_NEW_AT(D2SCmdPresetTalkMessageListStrc): the 32-bit layout must be the 0xc bytes 1.14d allocates");
 
 #ifndef D2_FREE_POOL_AT
 #define D2_FREE_POOL_AT(pPool, p, szFile, nLine) Fog::Memory::FreeServerMemory((pPool), (p), (szFile), (nLine), 0)
 #endif
 
-static_assert(sizeof(void*) != 4 || sizeof(::D2GSPacketSrv0x27_EntryStrc) == 0xc, "D2_NEW_AT(D2GSPacketSrv0x27_EntryStrc): the 32-bit layout must be the 0xc bytes 1.14d allocates");
+static_assert(sizeof(void*) != 4 || sizeof(::D2SCmdPresetTalkMessageStrc) == 0xc, "D2_NEW_AT(D2SCmdPresetTalkMessageStrc): the 32-bit layout must be the 0xc bytes 1.14d allocates");
 
 
 #ifndef RECON_FPTD_pfnTextMessageCompare
@@ -32,8 +32,8 @@ namespace D2Common::Text {
 
 // @sourcefile .\Text\Text.cpp
 // 1.14d mac: 0018aa67
-D2GSPacketSrv0x27_TextStrc * __stdcall AllocTxtMessageForPacket0x27(D2PoolManagerStrc * pMemory) {
-    D2GSPacketSrv0x27_TextStrc* pTxtMsg = D2_NEW_POOL_AT(pMemory, D2GSPacketSrv0x27_TextStrc, ".\\Text\\Text.cpp", 0x2b);
+D2SCmdPresetTalkMessageListStrc * __stdcall AllocTxtMessageForPacket0x27(D2PoolManagerStrc * pMemory) {
+    D2SCmdPresetTalkMessageListStrc* pTxtMsg = D2_NEW_POOL_AT(pMemory, D2SCmdPresetTalkMessageListStrc, ".\\Text\\Text.cpp", 0x2b);
     pTxtMsg->pMemory = pMemory;
     pTxtMsg->pMessage = 0;
     pTxtMsg->nCount = 0;
@@ -42,10 +42,10 @@ D2GSPacketSrv0x27_TextStrc * __stdcall AllocTxtMessageForPacket0x27(D2PoolManage
 
 // @sourcefile .\Text\Text.cpp
 // 1.14d mac: 0018aafd
-static void sFreeAllMessages(D2GSPacketSrv0x27_TextStrc * ppPoolManager) {
-    D2GSPacketSrv0x27_EntryStrc* pMemoryToFree = ppPoolManager->pMessage;
+static void sFreeAllMessages(D2SCmdPresetTalkMessageListStrc * ppPoolManager) {
+    D2SCmdPresetTalkMessageStrc* pMemoryToFree = ppPoolManager->pMessage;
     while (pMemoryToFree) {
-      D2GSPacketSrv0x27_EntryStrc* pNext;
+      D2SCmdPresetTalkMessageStrc* pNext;
       pNext = pMemoryToFree->pPrev;
       D2_FREE_POOL_AT(ppPoolManager->pMemory, pMemoryToFree, ".\\Text\\Text.cpp", 0x3c);
       pMemoryToFree = pNext;
@@ -56,10 +56,10 @@ static void sFreeAllMessages(D2GSPacketSrv0x27_TextStrc * ppPoolManager) {
 
 // @sourcefile .\Text\Text.cpp
 // 1.14d mac: 0018aab6
-void __stdcall FreeTxtMessageForPacket0x27(D2GSPacketSrv0x27_TextStrc * pGSPacketSrv0x27_Text) {
-    D2GSPacketSrv0x27_EntryStrc* pMemoryToFree = pGSPacketSrv0x27_Text->pMessage;
+void __stdcall FreeTxtMessageForPacket0x27(D2SCmdPresetTalkMessageListStrc * pGSPacketSrv0x27_Text) {
+    D2SCmdPresetTalkMessageStrc* pMemoryToFree = pGSPacketSrv0x27_Text->pMessage;
     while (pMemoryToFree) {
-      D2GSPacketSrv0x27_EntryStrc* pPrev;
+      D2SCmdPresetTalkMessageStrc* pPrev;
       pPrev = pMemoryToFree->pPrev;
       D2_FREE_POOL_AT(pGSPacketSrv0x27_Text->pMemory, pMemoryToFree, ".\\Text\\Text.cpp", 0x3c);
       pMemoryToFree = pPrev;
@@ -70,9 +70,9 @@ void __stdcall FreeTxtMessageForPacket0x27(D2GSPacketSrv0x27_TextStrc * pGSPacke
 }
 
 // @sourcefile .\Text\Text.cpp
-void __stdcall AddNewGossipText(D2GSPacketSrv0x27_TextStrc * pGossipText, int32_t nStringIndex, int32_t bMenu) {
-    D2GSPacketSrv0x27_EntryStrc* pOldHead = pGossipText->pMessage;
-    D2GSPacketSrv0x27_EntryStrc* pNewEntry = D2_NEW_POOL_AT(pGossipText->pMemory, D2GSPacketSrv0x27_EntryStrc, ".\\Text\\Text.cpp", 0x5a);
+void __stdcall AddNewGossipText(D2SCmdPresetTalkMessageListStrc * pGossipText, int32_t nStringIndex, int32_t bMenu) {
+    D2SCmdPresetTalkMessageStrc* pOldHead = pGossipText->pMessage;
+    D2SCmdPresetTalkMessageStrc* pNewEntry = D2_NEW_POOL_AT(pGossipText->pMemory, D2SCmdPresetTalkMessageStrc, ".\\Text\\Text.cpp", 0x5a);
     pNewEntry->pPrev = pOldHead;
     pNewEntry->nMessage = (short int)nStringIndex;
     pNewEntry->nType = bMenu;
@@ -81,9 +81,9 @@ void __stdcall AddNewGossipText(D2GSPacketSrv0x27_TextStrc * pGossipText, int32_
 }
 
 // @sourcefile .\Text\Text.cpp
-void __stdcall RemoveMessageById(D2GSPacketSrv0x27_TextStrc * ppPoolManager, int16_t nMessageId) {
-    D2GSPacketSrv0x27_EntryStrc* pPrev = 0;
-    for (D2GSPacketSrv0x27_EntryStrc* pEntry = ppPoolManager->pMessage; pEntry; pEntry = pEntry->pPrev) {
+void __stdcall RemoveMessageById(D2SCmdPresetTalkMessageListStrc * ppPoolManager, int16_t nMessageId) {
+    D2SCmdPresetTalkMessageStrc* pPrev = 0;
+    for (D2SCmdPresetTalkMessageStrc* pEntry = ppPoolManager->pMessage; pEntry; pEntry = pEntry->pPrev) {
       if (pEntry->nMessage == nMessageId) {
         if (pPrev) {
           pPrev->pPrev = pEntry->pPrev;
@@ -101,8 +101,8 @@ void __stdcall RemoveMessageById(D2GSPacketSrv0x27_TextStrc * ppPoolManager, int
 }
 
 // 1.14d mac: 0018abb2
-int32_t __stdcall CountMessagesOfType2(D2GSPacketSrv0x27_TextStrc * pMsgList) {
-    D2GSPacketSrv0x27_EntryStrc* pCurEntry;
+int32_t __stdcall CountMessagesOfType2(D2SCmdPresetTalkMessageListStrc * pMsgList) {
+    D2SCmdPresetTalkMessageStrc* pCurEntry;
     int nCount = 0;
     for (pCurEntry = pMsgList->pMessage; pCurEntry; pCurEntry = pCurEntry->pPrev) {
       if (pCurEntry->nType == 2) {
@@ -114,8 +114,8 @@ int32_t __stdcall CountMessagesOfType2(D2GSPacketSrv0x27_TextStrc * pMsgList) {
 }
 
 // 1.14d mac: 0018abd6
-uint16_t __stdcall GetMessageByIndex(D2GSPacketSrv0x27_TextStrc * pMsgList, int32_t nTargetIndex) {
-    D2GSPacketSrv0x27_EntryStrc* pCurEntry = pMsgList->pMessage;
+uint16_t __stdcall GetMessageByIndex(D2SCmdPresetTalkMessageListStrc * pMsgList, int32_t nTargetIndex) {
+    D2SCmdPresetTalkMessageStrc* pCurEntry = pMsgList->pMessage;
     int nIndex = 0;
     do {
       if (!pCurEntry) {
@@ -134,8 +134,8 @@ uint16_t __stdcall GetMessageByIndex(D2GSPacketSrv0x27_TextStrc * pMsgList, int3
 }
 
 // 1.14d mac: 0018ac0a
-uint16_t __stdcall OverheadGetMessageType0(D2GSPacketSrv0x27_TextStrc * pGSPacketSrv0x27_Text, int32_t nIndex) {
-    D2GSPacketSrv0x27_EntryStrc* pCurEntry = pGSPacketSrv0x27_Text->pMessage;
+uint16_t __stdcall OverheadGetMessageType0(D2SCmdPresetTalkMessageListStrc * pGSPacketSrv0x27_Text, int32_t nIndex) {
+    D2SCmdPresetTalkMessageStrc* pCurEntry = pGSPacketSrv0x27_Text->pMessage;
     int nMatchCount = 0;
     do {
       if (!pCurEntry) {
@@ -154,8 +154,8 @@ uint16_t __stdcall OverheadGetMessageType0(D2GSPacketSrv0x27_TextStrc * pGSPacke
 }
 
 // 1.14d mac: 0018ac3e
-uint16_t __stdcall OverheadGetMessageType1(D2GSPacketSrv0x27_TextStrc * pGSPacketSrv0x27_Text, int32_t nTargetIndex) {
-    D2GSPacketSrv0x27_EntryStrc* pCurEntry = pGSPacketSrv0x27_Text->pMessage;
+uint16_t __stdcall OverheadGetMessageType1(D2SCmdPresetTalkMessageListStrc * pGSPacketSrv0x27_Text, int32_t nTargetIndex) {
+    D2SCmdPresetTalkMessageStrc* pCurEntry = pGSPacketSrv0x27_Text->pMessage;
     int nType1Count = 0;
     do {
       if (!pCurEntry) {
@@ -174,9 +174,9 @@ uint16_t __stdcall OverheadGetMessageType1(D2GSPacketSrv0x27_TextStrc * pGSPacke
 }
 
 // 1.14d mac: 0018ac72
-void __stdcall BuildPacket0x27Messages(D2GSPacketSrv0x27_TextStrc * pTxtMsg, uint8_t * pOutMessageData) {
+void __stdcall BuildPacket0x27Messages(D2SCmdPresetTalkMessageListStrc * pTxtMsg, uint8_t * pOutMessageData) {
     int nSlot;
-    D2GSPacketSrv0x27_EntryStrc* pCurEntry;
+    D2SCmdPresetTalkMessageStrc* pCurEntry;
     if (!pTxtMsg) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0xed);
       exit(-1);
@@ -210,14 +210,14 @@ void __stdcall BuildPacket0x27Messages(D2GSPacketSrv0x27_TextStrc * pTxtMsg, uin
 
 // @sourcefile .\Text\Text.cpp
 // 1.14d mac: 0018ad30
-void __stdcall StoreMessages(D2GSPacketSrv0x27_TextStrc * pGSPacketSrv0x27_Text, uint8_t * pPacketData) {
-    D2GSPacketSrv0x27_EntryStrc* pNewEntry;
+void __stdcall StoreMessages(D2SCmdPresetTalkMessageListStrc * pGSPacketSrv0x27_Text, uint8_t * pPacketData) {
+    D2SCmdPresetTalkMessageStrc* pNewEntry;
     uint32_t byMsgType;
     short int nMsgCode;
     short int* pCurPacket;
-    D2GSPacketSrv0x27_EntryStrc* pOldHead;
+    D2SCmdPresetTalkMessageStrc* pOldHead;
     int nGSPacketSrv0x27_Text;
-    D2GSPacketSrv0x27_TextStrc* pTxtMsg = pGSPacketSrv0x27_Text;
+    D2SCmdPresetTalkMessageListStrc* pTxtMsg = pGSPacketSrv0x27_Text;
     if (!pGSPacketSrv0x27_Text) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x10b);
       exit(-1);
@@ -241,7 +241,7 @@ void __stdcall StoreMessages(D2GSPacketSrv0x27_TextStrc * pGSPacketSrv0x27_Text,
         byMsgType = *(uint8_t*)(pCurPacket + 1);
         nMsgCode = pCurPacket[2];
         pOldHead = pTxtMsg->pMessage;
-        pNewEntry = D2_NEW_POOL_AT(pTxtMsg->pMemory, D2GSPacketSrv0x27_EntryStrc, ".\\Text\\Text.cpp", 0x5a);
+        pNewEntry = D2_NEW_POOL_AT(pTxtMsg->pMemory, D2SCmdPresetTalkMessageStrc, ".\\Text\\Text.cpp", 0x5a);
         pNewEntry->pPrev = pOldHead;
         pNewEntry->nMessage = nMsgCode;
         pNewEntry->nType = byMsgType;
@@ -271,13 +271,13 @@ void __thiscall SortMessages(uint16_t nCount, uint16_t * pEntries, pfnTextMessag
       return;
     }
 
-    D2GSPacketSrv0x27_EntryStrc* pArray = (D2GSPacketSrv0x27_EntryStrc*)pEntries;
-    D2GSPacketSrv0x27_EntryStrc sPrev;
+    D2SCmdPresetTalkMessageStrc* pArray = (D2SCmdPresetTalkMessageStrc*)pEntries;
+    D2SCmdPresetTalkMessageStrc sPrev;
     sPrev.nMessage = pArray[0].nMessage;
     sPrev.nType = pArray[0].nType;
 
     for (uint32_t i = 1; i < nCount; ++i) {
-      D2GSPacketSrv0x27_EntryStrc sPivot;
+      D2SCmdPresetTalkMessageStrc sPivot;
       sPivot.nMessage = pArray[i].nMessage;
       sPivot.nType = pArray[i].nType;
       if ((*pfnCompare)((uint16_t*)&sPrev, (uint16_t*)&sPivot) > 0) {
@@ -286,7 +286,7 @@ void __thiscall SortMessages(uint16_t nCount, uint16_t * pEntries, pfnTextMessag
 
         uint32_t nInsertIndex = i - 1;
         while (nInsertIndex > 0) {
-          D2GSPacketSrv0x27_EntryStrc sInner;
+          D2SCmdPresetTalkMessageStrc sInner;
           sInner.nType = pArray[nInsertIndex - 1].nType;
           sInner.nMessage = pArray[nInsertIndex - 1].nMessage;
           if ((*pfnCompare)((uint16_t*)&sInner, (uint16_t*)&sPivot) <= 0) {
@@ -309,7 +309,7 @@ void __thiscall SortMessages(uint16_t nCount, uint16_t * pEntries, pfnTextMessag
 
 // @sourcefile .\Text\Text.cpp
 // 1.14d mac: 0018ae3e
-void __stdcall SortMessageList(D2GSPacketSrv0x27_TextStrc * pGSPacketSrv0x27_Text) {
+void __stdcall SortMessageList(D2SCmdPresetTalkMessageListStrc * pGSPacketSrv0x27_Text) {
     if (!pGSPacketSrv0x27_Text) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x165);
       exit(-1);
@@ -318,7 +318,7 @@ void __stdcall SortMessageList(D2GSPacketSrv0x27_TextStrc * pGSPacketSrv0x27_Tex
       return;
     }
 
-    D2GSPacketSrv0x27_EntryStrc* pCurEntry = pGSPacketSrv0x27_Text->pMessage;
+    D2SCmdPresetTalkMessageStrc* pCurEntry = pGSPacketSrv0x27_Text->pMessage;
     uint16_t* pSortBuf = (uint16_t*)D2_ALLOC_POOL_AT(pGSPacketSrv0x27_Text->pMemory, (uint32_t)(uint16_t)pGSPacketSrv0x27_Text->nCount * 0xc, ".\\Text\\Text.cpp", 0x16c);
     uint16_t* pBufSlot = pSortBuf;
     for (; pCurEntry; pCurEntry = pCurEntry->pPrev) {

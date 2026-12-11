@@ -212,7 +212,7 @@
       ],
       "usedTypes": [
         "D2ClientStrc",
-        "D2GSPacketSrv0x5D",
+        "D2SCmdQuestAlertStrc",
         "D2QuestArgStrc",
         "D2QuestDataStrc",
         "uint8_t"

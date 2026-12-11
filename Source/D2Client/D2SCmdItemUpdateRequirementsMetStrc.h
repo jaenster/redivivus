@@ -15,26 +15,16 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Data types
-#ifndef D2_DEFINED_D2GSPacketSrv0x27_Entry
-#define D2_DEFINED_D2GSPacketSrv0x27_Entry
-struct D2GSPacketSrv0x27_Entry {
-    operator uint32_t() const { return *reinterpret_cast<const uint32_t*>(this); }
-
-    /* 0x00 */ uint8_t bShow;
-    /* 0x01 */ uint8_t nColor; // Color/type byte for NPC chat message
-    /* 0x02 */ short nMessage;
-};
-
-#endif // D2_DEFINED_D2GSPacketSrv0x27_Entry
-#ifndef D2_DEFINED_D2GSPacketSrv0x27
-#define D2_DEFINED_D2GSPacketSrv0x27
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketSrv0x27 {
-    /* 0x00 */ uint8_t nId;
+#ifndef D2_DEFINED_D2SCmdItemUpdateRequirementsMetStrc
+#define D2_DEFINED_D2SCmdItemUpdateRequirementsMetStrc
+D2_PACKED_BEGIN struct __attribute__((packed)) D2SCmdItemUpdateRequirementsMetStrc {
+    /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint8_t eUnitType;
-    /* 0x02 */ int nUnitGUID;
-    /* 0x06 */ uint8_t nMessageCount;
-    /* 0x07 */ uint8_t field_0x7;
-    /* 0x08 */ D2GSPacketSrv0x27_Entry aMessages[8];
+    /* 0x02 */ uint8_t byActionByte; // Action byte set by sender (byActionByte param in Send_0x48)
+    /* 0x03 */ uint32_t nUnitGUID;
+    /* 0x07 */ uint8_t byPad0; // Zeroed padding byte
+    /* 0x08 */ uint16_t wPad1; // Zeroed padding word
+    /* 0x0A */ uint8_t byPad2; // Zeroed padding byte
 }; D2_PACKED_END
 
-#endif // D2_DEFINED_D2GSPacketSrv0x27
+#endif // D2_DEFINED_D2SCmdItemUpdateRequirementsMetStrc

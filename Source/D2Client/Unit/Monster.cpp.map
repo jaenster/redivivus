@@ -1431,7 +1431,7 @@
         "UnitGetFromId"
       ],
       "usedTypes": [
-        "D2GSPacketSrv0x98",
+        "D2SCmdSetSpawnerMonsterStrc",
         "D2UnitStrc",
         "uint32_t"
       ],

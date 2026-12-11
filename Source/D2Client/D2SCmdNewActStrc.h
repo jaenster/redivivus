@@ -15,12 +15,14 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Data types
-#ifndef D2_DEFINED_D2GSPacketSrv0x76
-#define D2_DEFINED_D2GSPacketSrv0x76
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GSPacketSrv0x76 {
+#ifndef D2_DEFINED_D2SCmdNewActStrc
+#define D2_DEFINED_D2SCmdNewActStrc
+D2_PACKED_BEGIN struct __attribute__((packed)) D2SCmdNewActStrc {
     /* 0x00 */ uint8_t nPacketId;
-    /* 0x01 */ uint8_t nUnitType;
-    /* 0x02 */ uint32_t nUnitGUID;
+    /* 0x01 */ uint8_t nAct;
+    /* 0x02 */ int nMapSeed;
+    /* 0x06 */ short nArea;
+    /* 0x08 */ int nAutomap;
 }; D2_PACKED_END
 
-#endif // D2_DEFINED_D2GSPacketSrv0x76
+#endif // D2_DEFINED_D2SCmdNewActStrc
