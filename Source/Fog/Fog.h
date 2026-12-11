@@ -677,6 +677,19 @@ BOOL __fastcall LoadPreviousCrashDump(uint8_t * pOutBuffer, int * pnBufferSize);
 namespace Fog::File {
 void __stdcall CONTAINER_InitializeBuffer(void * pBuffer, int32_t nTypeSize, int32_t nBufferSize, CONTAINER_TypeInitialValue fpInitValueCallback);
 } // namespace Fog::File
+// The crash reporter's entry points, declared where Fog.h declared them before they moved to
+// crashy: VC8 numbers every declaration a unit sees, and the units that include Fog.h break register
+// ties by that numbering, so 13 of them match only while these stay visible here.
+namespace Fog::_3rdparty::crashy {
+void __stdcall Initialize();
+} // namespace Fog::_3rdparty::crashy
+namespace Fog::_3rdparty::crashy::internal {
+int snprintf(char * szDest, int32_t nDestSize, char * szFormat, ...);
+bool __fastcall LaunchApplication(LPCSTR lpApplicationName, LPCSTR szCommandLine);
+bool __stdcall FileExists(LPCSTR lpMultiByteStr);
+FILE * __stdcall FileOpen(LPCSTR lpMultiByteStr);
+bool __stdcall MakeDir(LPCSTR szPathName);
+} // namespace Fog::_3rdparty::crashy::internal
 namespace Fog::Memory {
 void InitMemoryManagers(struct D2PoolManagerStrc * pMemory);
 void FreeMemoryPool(struct D2PoolManagerStrc * pMemory);
