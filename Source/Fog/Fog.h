@@ -610,7 +610,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SystemInfoStrc {
     /* 0x04 */ uint32_t eOSType; // 0 = Win9x, 1 = NT4, 2 = 2000, 3 = XP, 4 = later (GetVersionExA)
     /* 0x08 */ float fOSVersion; // major + minor/100 from GetVersionExA
     /* 0x0C */ uint32_t dwTotalPhysicalMemory; // MEMORYSTATUS.dwTotalPhys
-    /* 0x10 */ uint32_t dwUnknown10; // no reader or writer found
+    /* 0x10 */ uint32_t dwLogicalMemorySize; // Mac: Gestalt('lram')
     /* 0x14 */ _SYSTEM_INFO sWinSystemInfo; // GetSystemInfo result
 }; D2_PACKED_END
 #endif // D2_DEFINED_D2SystemInfoStrc
