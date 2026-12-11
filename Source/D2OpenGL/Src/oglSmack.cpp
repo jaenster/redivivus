@@ -92,18 +92,18 @@ static void OGLSMACK_ConvertIndexedToRGBA(BYTE * pIndices, uint32_t * pDst, BYTE
 
 static __attribute__((used)) uint8_t DAT_00334bc0 = -0x1; D2_STATIC_GUARD(DAT_00334bc0, "D2OpenGL::oglSmack::OGL_DecodeSmacker::DAT_00334bc0");
 static __attribute__((used)) uint8_t DAT_00334bb4 = -0x1; D2_STATIC_GUARD(DAT_00334bb4, "D2OpenGL::oglSmack::OGL_PlayerSmacker::DAT_00334bb4");
-static __attribute__((used)) uint32_t DAT_00552b90; D2_STATIC_GUARD_BSS(DAT_00552b90, "D2OpenGL::oglSmack::OGL_PlayerSmacker::DAT_00552b90");
-static __attribute__((used)) uint32_t DAT_00552b94; D2_STATIC_GUARD_BSS(DAT_00552b94, "D2OpenGL::oglSmack::OGL_PlayerSmacker::DAT_00552b94");
-static __attribute__((used)) uint32_t DAT_00552b98; D2_STATIC_GUARD_BSS(DAT_00552b98, "D2OpenGL::oglSmack::OGL_PlayerSmacker::DAT_00552b98");
-static __attribute__((used)) uint32_t DAT_00552b9c; D2_STATIC_GUARD_BSS(DAT_00552b9c, "D2OpenGL::oglSmack::OGL_PlayerSmacker::DAT_00552b9c");
-static __attribute__((used)) uint32_t DAT_00552ba0; D2_STATIC_GUARD_BSS(DAT_00552ba0, "D2OpenGL::oglSmack::OGL_PlayerSmacker::DAT_00552ba0");
-static __attribute__((used)) uint32_t DAT_00552ba4; D2_STATIC_GUARD_BSS(DAT_00552ba4, "D2OpenGL::oglSmack::OGL_PlayerSmacker::DAT_00552ba4");
-static __attribute__((used)) uint32_t DAT_00552ba8; D2_STATIC_GUARD_BSS(DAT_00552ba8, "D2OpenGL::oglSmack::OGL_PlayerSmacker::DAT_00552ba8");
-static __attribute__((used)) uint32_t DAT_00552bac; D2_STATIC_GUARD_BSS(DAT_00552bac, "D2OpenGL::oglSmack::OGL_PlayerSmacker::DAT_00552bac");
-static __attribute__((used)) uint32_t DAT_00552bb0; D2_STATIC_GUARD_BSS(DAT_00552bb0, "D2OpenGL::oglSmack::OGL_PlayerSmacker::DAT_00552bb0");
-static __attribute__((used)) uint32_t DAT_00552bb4; D2_STATIC_GUARD_BSS(DAT_00552bb4, "D2OpenGL::oglSmack::OGL_PlayerSmacker::DAT_00552bb4");
-static __attribute__((used)) uint32_t DAT_00552bb8; D2_STATIC_GUARD_BSS(DAT_00552bb8, "D2OpenGL::oglSmack::OGL_PlayerSmacker::DAT_00552bb8");
-static __attribute__((used)) uint32_t DAT_00552bbc; D2_STATIC_GUARD_BSS(DAT_00552bbc, "D2OpenGL::oglSmack::OGL_PlayerSmacker::DAT_00552bbc");
+static __attribute__((used)) GLfloat DAT_00552b90; D2_STATIC_GUARD_BSS(DAT_00552b90, "D2OpenGL::oglSmack::OGL_PlayerSmacker::DAT_00552b90");
+static __attribute__((used)) GLfloat DAT_00552b94; D2_STATIC_GUARD_BSS(DAT_00552b94, "D2OpenGL::oglSmack::OGL_PlayerSmacker::DAT_00552b94");
+static __attribute__((used)) GLfloat DAT_00552b98; D2_STATIC_GUARD_BSS(DAT_00552b98, "D2OpenGL::oglSmack::OGL_PlayerSmacker::DAT_00552b98");
+static __attribute__((used)) GLfloat DAT_00552b9c; D2_STATIC_GUARD_BSS(DAT_00552b9c, "D2OpenGL::oglSmack::OGL_PlayerSmacker::DAT_00552b9c");
+static __attribute__((used)) GLfloat DAT_00552ba0; D2_STATIC_GUARD_BSS(DAT_00552ba0, "D2OpenGL::oglSmack::OGL_PlayerSmacker::DAT_00552ba0");
+static __attribute__((used)) GLfloat DAT_00552ba4; D2_STATIC_GUARD_BSS(DAT_00552ba4, "D2OpenGL::oglSmack::OGL_PlayerSmacker::DAT_00552ba4");
+static __attribute__((used)) GLfloat DAT_00552ba8; D2_STATIC_GUARD_BSS(DAT_00552ba8, "D2OpenGL::oglSmack::OGL_PlayerSmacker::DAT_00552ba8");
+static __attribute__((used)) GLfloat DAT_00552bac; D2_STATIC_GUARD_BSS(DAT_00552bac, "D2OpenGL::oglSmack::OGL_PlayerSmacker::DAT_00552bac");
+static __attribute__((used)) GLfloat DAT_00552bb0; D2_STATIC_GUARD_BSS(DAT_00552bb0, "D2OpenGL::oglSmack::OGL_PlayerSmacker::DAT_00552bb0");
+static __attribute__((used)) GLfloat DAT_00552bb4; D2_STATIC_GUARD_BSS(DAT_00552bb4, "D2OpenGL::oglSmack::OGL_PlayerSmacker::DAT_00552bb4");
+static __attribute__((used)) GLfloat DAT_00552bb8; D2_STATIC_GUARD_BSS(DAT_00552bb8, "D2OpenGL::oglSmack::OGL_PlayerSmacker::DAT_00552bb8");
+static __attribute__((used)) GLfloat DAT_00552bbc; D2_STATIC_GUARD_BSS(DAT_00552bbc, "D2OpenGL::oglSmack::OGL_PlayerSmacker::DAT_00552bbc");
 
 // Allocates the oglSmack.cpp buffers and creates two textures with filter params.
 // Named from the Mac body: no Windows 1.14d twin (inlined there or Mac-only); description checked against this decompilation.
