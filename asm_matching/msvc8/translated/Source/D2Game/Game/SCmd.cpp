@@ -1876,7 +1876,7 @@ void __fastcall SendScoreUpdate(D2ClientStrc * pClient, uint32_t nUnitGUID, uint
 
 // Body is only the halt at line 2740.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-void __stdcall HaltLine2740() {
+void __stdcall Unknown2() {
     Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xab4);
     exit(-1);
 }

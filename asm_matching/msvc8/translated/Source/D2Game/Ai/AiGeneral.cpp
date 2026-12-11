@@ -688,10 +688,10 @@ void __fastcall RemoveMinionsFromAiIfFlag1Set2Not(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 001a22a1
-int32_t __fastcall MonsterGetUnitDataAiGeneralOffset0x3C(D2UnitStrc * pUnit) {
+int32_t __fastcall GetMinionSpawnClassId(D2UnitStrc * pUnit) {
     D2UnitDataMonsterStrc* pMonsterData = GetTypeInline(pUnit) == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : nullptr;
     D2AiGeneralStrc* pAiGeneral = pMonsterData ? pMonsterData->pAiGeneralOrClientFlags.pAiGeneral : nullptr;
-    return pAiGeneral->nGenericSpawnerSpecific;
+    return pAiGeneral->nMinionSpawnClassId;
 }
 
 // Propagates an AI command (from pAiArguments) to every minion in pOwner's owner's pMinionList. For each resolved minion, allocates a D2MonsterAiCmdStrc via CreateAiCmdStrc, copies the 5 command args from pAiArguments, and sets the minion's pCmdCurrent to the new node. Effectively issues a coordinated AI command to all minions of the owner chain.

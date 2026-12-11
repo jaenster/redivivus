@@ -2447,7 +2447,7 @@
       ]
     },
     {
-      "name": "QServerHaltLine4453",
+      "name": "Unknown26",
       "address": "0052dad0",
       "lines": [
         {
@@ -2457,7 +2457,7 @@
       ],
       "namespace": "D2Game::GAME::Server",
       "calledFunctions": [
-        "QServerHaltLine4453",
+        "Unknown26",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -2480,7 +2480,7 @@
       "dh": "04d4aeae"
     },
     {
-      "name": "Return1GameSetup1",
+      "name": "IsUploadedSaveAllowed",
       "address": "0052db00",
       "lines": [
         {
@@ -2490,7 +2490,7 @@
       ],
       "namespace": "D2Game::GAME::Server",
       "calledFunctions": [
-        "Return1GameSetup1"
+        "IsUploadedSaveAllowed"
       ],
       "dh": "1ea16bc1"
     },

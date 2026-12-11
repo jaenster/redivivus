@@ -2830,12 +2830,12 @@ int32_t __fastcall GetMissileSound(D2UnitStrc * pUnit, int32_t nSound) {
       exit(-1);
     }
 
-    BOOL BVar2 = GAME::Sound::IsInitializedDup();
+    BOOL BVar2 = GAME::Sound::IsInitialized2();
     if (!BVar2) {
       return 0;
     }
 
-    int nSoundId = Sound::SoundHdr::GetSoundField0x60(nSound);
+    int nSoundId = Sound::SoundHdr::GetSoundGroupStartIndex(nSound);
     uint8_t bVar1 = Sound::SoundHdr::GetSoundGroupSize(nSoundId);
     D2SoundListNodeStrc* pSfxNode = pUnit->uSideData.pClientSide.pUnitSfxData;
     int nSoundGroupSize = (int)bVar1;
@@ -3312,7 +3312,7 @@ void __fastcall StopAllSkillSounds(D2UnitStrc * pUnit) {
       nSfxChannelId = (int32_t)pCurrent->nItemKey;
       pNext = pCurrent->pNext;
       nSoundField60 = Sound::GetSoundIdByChannelHandle(nSfxChannelId);
-      nSoundField60 = Sound::SoundHdr::GetSoundField0x60(nSoundField60);
+      nSoundField60 = Sound::SoundHdr::GetSoundGroupStartIndex(nSoundField60);
       if (nSoundField60 == pMonSoundsLine->Skill[0] || nSoundField60 == pMonSoundsLine->Skill[1] || nSoundField60 == pMonSoundsLine->Skill[2] || nSoundField60 == pMonSoundsLine->Skill[3]) {
         Sound::StopUnitSoundByIndex(nSfxChannelId, pUnit, 1);
       }
@@ -3345,7 +3345,7 @@ void __stdcall UpdateNeutralSound(D2UnitStrc * pUnit, int32_t bForceStop) {
         }
 
         nLine = Sound::GetSoundIdByChannelHandle(nNeutralSoundId);
-        nLine = Sound::SoundHdr::GetSoundField0x60(nLine);
+        nLine = Sound::SoundHdr::GetSoundGroupStartIndex(nLine);
         if (nLine == nChanSoundBase) {
           if (!bForceStop || (nChanSoundBase = Sound::GetSoundChannel(nNeutralSoundId) , nChanSoundBase != 0)) {
             Sound::StopUnitSoundByIndex(nNeutralSoundId, pUnit, 1);
@@ -3384,7 +3384,7 @@ void __stdcall StopAllCombatSounds(D2UnitStrc * pUnit) {
       nSfxChannelId = (int32_t)pCurrent->nItemKey;
       pNext = pCurrent->pNext;
       nSoundField60 = Sound::GetSoundIdByChannelHandle(nSfxChannelId);
-      nSoundField60 = Sound::SoundHdr::GetSoundField0x60(nSoundField60);
+      nSoundField60 = Sound::SoundHdr::GetSoundGroupStartIndex(nSoundField60);
       if (nSoundField60 == pMonSoundsLine->Attack1 || nSoundField60 == pMonSoundsLine->Attack2 || nSoundField60 == pMonSoundsLine->HitSound || nSoundField60 == pMonSoundsLine->Neutral || nSoundField60 == pMonSoundsLine->Skill[0] || nSoundField60 == pMonSoundsLine->Skill[1] || nSoundField60 == pMonSoundsLine->Skill[2] || nSoundField60 == pMonSoundsLine->Skill[3] || nSoundField60 == pMonSoundsLine->Init || nSoundField60 == pMonSoundsLine->Taunt || nSoundField60 == pMonSoundsLine->Flee) {
         Sound::StopUnitSoundByIndex(nSfxChannelId, pUnit, 1);
       }

@@ -557,12 +557,12 @@ void __stdcall Unknown2() {
 
 }
 
-int32_t __stdcall GetAsyncFileCountReturnZero() {
+int32_t __stdcall Unknown8() {
     return 0;
 }
 
 // 1.14d mac: 002eab34
-int32_t __stdcall GetAsyncFileCountReturnZero2() {
+int32_t __stdcall GetAsyncFileCount() {
     return 0;
 }
 

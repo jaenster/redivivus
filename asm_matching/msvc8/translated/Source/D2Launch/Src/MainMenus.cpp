@@ -3701,7 +3701,7 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nExtraParam = */ 0x1b,
         /* .nLabelAsLocaleStringId = */ 0x13ef,
         /* .pDC6 = */ &DC6_FrontEnd_MediumButtonBlank,
-        /* .fpOnPressCallback = */ &D2Launch::MainMenus::OnPressShowDisconnectedFromBattleNet2Alt2,
+        /* .fpOnPressCallback = */ &D2Launch::MainMenus::OnPressShowDisconnectedFromBattleNet2ForBnetDisconnected,
         /* .pTypeArg1 = */ nullptr,
         /* .pTypeArg2 = */ nullptr,
         /* .nFlagsOrType = */ 0x0
@@ -5066,7 +5066,7 @@ int __stdcall CheckCharNameChar(::D2WinEditBox * pEditBox, int nTextLen, char * 
 
 // Edit-box key filter installed via SetMaxLength @004fdad0 into D2WinEditBox+0x268 (fpFilterCallback, fpD2WinEditBoxFilter). Body is MOV EAX,1 / RET 0xc - accepts every character. Signature proven by RET 0xc (3 stack args, callee cleans) and by the funcdef of the slot it is stored into.
 // 1.14d mac: 002c575c
-int __stdcall EditBoxFilterReturnTrueForMainMenuAgain(::D2WinEditBox * pEditBox, int nTextLen, char * pKeyChar) {
+int __stdcall EditBoxFilterLoginPassword(::D2WinEditBox * pEditBox, int nTextLen, char * pKeyChar) {
     return 1;
 }
 
@@ -5111,7 +5111,7 @@ int __stdcall EditBoxFilterCheckCharNameForBnetDisconnect(::D2WinEditBox * pEdit
 
 // Edit-box key filter installed via SetMaxLength @004fdad0 into D2WinEditBox+0x268 (fpFilterCallback, fpD2WinEditBoxFilter). Body is MOV EAX,1 / RET 0xc - accepts every character. Signature proven by RET 0xc (3 stack args, callee cleans).
 // 1.14d mac: 002c5d53
-int __stdcall EditBoxFilterReturnTrueForBnetAccountForms(::D2WinEditBox * pEditBox, int nTextLen, char * pKeyChar) {
+int __stdcall EditBoxFilterBnetAccountFormsPassword(::D2WinEditBox * pEditBox, int nTextLen, char * pKeyChar) {
     return 1;
 }
 
@@ -5229,7 +5229,7 @@ void __stdcall UIMenuCreateBattleNetAccount() {
     D2Win::Src::D2WinEditBox::SetMaxLength(gpBnetAccountEditBox, 0x10);
     D2Win::Src::D2WinEditBox::SetTextFromAnsi(gpBnetAccountEditBox, D2IniData_launcher->szLastBnetAccount);
     gpBnetPasswordEditBox = (::D2WinEditBox*)FormsCreateAnyFormFromListExEx(0x55);
-    D2Win::Src::D2WinEditBox::SetFilterCallback(gpBnetPasswordEditBox, EditBoxFilterReturnTrueForBnetAccountForms);
+    D2Win::Src::D2WinEditBox::SetFilterCallback(gpBnetPasswordEditBox, EditBoxFilterBnetAccountFormsPassword);
     D2Win::Src::D2WinEditBox::SetMaxLength(gpBnetPasswordEditBox, 0xd);
     D2Win::Src::D2WinEditBox::SetTextFromAnsi(gpBnetPasswordEditBox, D2IniData_launcher->szLastKnownIpTcpIp);
     gpBnetPasswordConfirmEditBox = (::D2WinEditBox*)FormsCreateAnyFormFromListExEx(0x56);
@@ -5702,7 +5702,7 @@ uint16_t * __stdcall LoadCreditsFile(uint32_t * pnCharCount) {
       Storm::Source::SSTR::SStrPrintf(szFilePath, sizeof(szFilePath), "%s\\UI\\%s\\%s", "DATA\\LOCAL", szLangAbbrev, szExpFileName);
     }
 
-    if (!Fog::Source::SFile::ArchiveOpenD2FileWrap(szFilePath, &pArchive)) {
+    if (!Fog::Source::SFile::SFileOpenFileThunk(szFilePath, &pArchive)) {
       return nullptr;
     }
 
@@ -6510,7 +6510,7 @@ void __stdcall UIMenuChangePassword() {
     D2Win::Src::D2WinEditBox::SetMaxLength(gpBnetAccountEditBox, 0x10);
     D2Win::Src::D2WinEditBox::SetTextFromAnsi(gpBnetAccountEditBox, D2IniData_launcher->szLastBnetAccount);
     gpBnetPasswordEditBox = (::D2WinEditBox*)FormsCreateAnyFormFromListExEx(0x5a);
-    D2Win::Src::D2WinEditBox::SetFilterCallback(gpBnetPasswordEditBox, EditBoxFilterReturnTrueForBnetAccountForms);
+    D2Win::Src::D2WinEditBox::SetFilterCallback(gpBnetPasswordEditBox, EditBoxFilterBnetAccountFormsPassword);
     D2Win::Src::D2WinEditBox::SetMaxLength(gpBnetPasswordEditBox, 0xd);
     gpCtlChangePasswordInput = (::D2WinEditBox*)FormsCreateAnyFormFromListExEx(0x5b);
     D2Win::Src::D2WinEditBox::SetMaxLength(gpCtlChangePasswordInput, 0xd);
@@ -8310,7 +8310,7 @@ void __stdcall UIMenuMainMenuAgain() {
     gpBnetPasswordEditBox = (::D2WinEditBox*)FormsCreateAnyFormFromListExEx(0x23);
     D2Win::Src::D2WinEditBox::SetMaxLength(gpBnetPasswordEditBox, 0xd);
     D2Win::Src::D2WinEditBox::SetChangeCallback(gpBnetPasswordEditBox, EditboxCallbackMainMenuValidatePasswordChangeForm);
-    D2Win::Src::D2WinEditBox::SetFilterCallback(gpBnetPasswordEditBox, EditBoxFilterReturnTrueForMainMenuAgain);
+    D2Win::Src::D2WinEditBox::SetFilterCallback(gpBnetPasswordEditBox, EditBoxFilterLoginPassword);
     if (Storm::Source::SReg::SRegLoadString("Diablo II", "Last BNet", 0, szLastBnetAccount, 0x400)) {
       D2Win::Src::D2WinEditBox::SetTextFromAnsi(gpBnetAccountEditBox, szLastBnetAccount);
       D2Win::Src::D2WinMain::SetFocusedControl(&gpBnetPasswordEditBox->sControl);
@@ -9192,7 +9192,7 @@ void __stdcall UIMenuEnterEmailAddress() {
 }
 
 // 1.14d mac: 002bbb4d
-int __stdcall ReturnOnePump(int nFrameIndex) {
+int __stdcall EnterEmailAddressPump(int nFrameIndex) {
     return 1;
 }
 
@@ -9486,7 +9486,7 @@ BOOL __stdcall OnPressSubmitEmailAddress(D2ControlMsg * pControlMsg) {
 }
 
 // 1.14d mac: 002bbf9d
-BOOL __stdcall OnPressShowDisconnectedFromBattleNet2Alt2(D2ControlMsg * pControlMsg) {
+BOOL __stdcall OnPressShowDisconnectedFromBattleNet2ForBnetDisconnected(D2ControlMsg * pControlMsg) {
     UIMenuYouWereDisconnectedFromBattleNet2();
     return 1;
 }

@@ -356,7 +356,7 @@ int __stdcall GetSkillMode(D2UnitStrc * pUnit, D2SkillStrc * pSkill) {
     return 0;
 }
 
-int32_t __stdcall GetSkillsTxtField0x14(D2SkillStrc * pSkill) {
+int32_t __stdcall GetRangeType(D2SkillStrc * pSkill) {
     if (!pSkill) {
       return 0;
     }
@@ -461,7 +461,7 @@ D2LightMapStrc * __stdcall SwapLightMap(D2UnitStrc * pUnit, D2LightMapStrc * pLi
     return pOldLight;
 }
 
-D2LightMapStrc * __stdcall GetUnitField0xa8And0x14(D2UnitStrc * pUnit) {
+D2LightMapStrc * __stdcall GetLightMap(D2UnitStrc * pUnit) {
     if (!pUnit) {
       return nullptr;
     }
@@ -986,7 +986,7 @@ int32_t __stdcall GetMode(D2SkillStrc * pSkill) {
     return pSkill->nMode;
 }
 
-int __stdcall GetField0x10(D2SkillStrc * pSkill) {
+int __stdcall GetUnknown1(D2SkillStrc * pSkill) {
     if (!pSkill) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa23);
       exit(-1);
@@ -995,7 +995,7 @@ int __stdcall GetField0x10(D2SkillStrc * pSkill) {
     return pSkill->dwTargetInfo;
 }
 
-void __stdcall SetField0x10(D2SkillStrc * pSkill, int32_t nTargetInfo) {
+void __stdcall SetUnknown1(D2SkillStrc * pSkill, int32_t nTargetInfo) {
     if (!pSkill) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa2c);
       exit(-1);
@@ -1004,7 +1004,7 @@ void __stdcall SetField0x10(D2SkillStrc * pSkill, int32_t nTargetInfo) {
     pSkill->dwTargetInfo = nTargetInfo;
 }
 
-int __stdcall GetField0x14(D2SkillStrc * pSkill) {
+int __stdcall GetUnknown2(D2SkillStrc * pSkill) {
     if (!pSkill) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa35);
       exit(-1);
@@ -1013,7 +1013,7 @@ int __stdcall GetField0x14(D2SkillStrc * pSkill) {
     return pSkill->dwTargetType;
 }
 
-void __stdcall SetField0x14(D2SkillStrc * pSkill, int32_t nTargetType) {
+void __stdcall SetUnknown2(D2SkillStrc * pSkill, int32_t nTargetType) {
     if (!pSkill) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa3e);
       exit(-1);
@@ -1022,7 +1022,7 @@ void __stdcall SetField0x14(D2SkillStrc * pSkill, int32_t nTargetType) {
     pSkill->dwTargetType = nTargetType;
 }
 
-void __stdcall ClearFields0x10And0x14(D2SkillStrc * pSkill) {
+void __stdcall ClearUnknown1(D2SkillStrc * pSkill) {
     if (!pSkill) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa47);
       exit(-1);

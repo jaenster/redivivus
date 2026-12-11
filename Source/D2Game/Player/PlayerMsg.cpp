@@ -3665,7 +3665,7 @@ eD2ServerIncomingStatus __fastcall ReceiveAllocSkillPoint(::SGAMEDATA * pGame, D
       return SERVERSTATUS_BAD_DATA;
     }
 
-    ITEMS::ItemMode::ReturnZero3(pGame, pUnit, 1);
+    ITEMS::ItemMode::OnInventoryRefreshed(pGame, pUnit, 1);
     SKILLS::SkillsServer::UpdatePassivesAndPets(pUnit);
     eCheckResult = SERVERSTATUS_OK;
     return eCheckResult;
@@ -4535,7 +4535,7 @@ static BOOL __stdcall sMercSwapEquippedItem(D2UnitStrc * pUnit, D2UnitStrc * pUn
         D2Common::Units::ChangeAnimMode(pOldItem, 1);
         D2Common::ITEMS::Items::SetItemDataPage(pOldItem, INVPAGE_None);
         ITEMS::ItemMode::AddStatsListForMercSwap(pGame, pOldItem, pUnit2, 0);
-        ITEMS::ItemMode::ReturnZero3(pGame, pUnit2, 0);
+        ITEMS::ItemMode::OnInventoryRefreshed(pGame, pUnit2, 0);
         return 0;
       }
 
@@ -4561,7 +4561,7 @@ static BOOL __stdcall sMercSwapEquippedItem(D2UnitStrc * pUnit, D2UnitStrc * pUn
     }
 
     ITEMS::ItemMode::RecalcAndRefreshInventory(pGame, pUnit2, 0, 0);
-    ITEMS::ItemMode::ReturnZero3(pGame, pUnit2, 0);
+    ITEMS::ItemMode::OnInventoryRefreshed(pGame, pUnit2, 0);
     GAME::Event::RemoveUnitTimersByType(pGame, pUnit2, UNITEVENTCALLBACK_STATREGEN, 0);
     GAME::Event::SetEvent(pGame, pUnit2, 3, pGame->dwGameFrame + 1, 0, 0);
     return 1;
@@ -4600,7 +4600,7 @@ static eD2ServerIncomingStatus __stdcall sEquipOrUnequipMercItem(D2UnitStrc * pU
     D2Common::ITEMS::Items::EditItemDataItemFlag(pEquippedItem, ITEMFLAG_REMOVED, 1);
     ITEMS::ItemMode::RecalcAndRefreshInventory(pGame, pUnit2, 0, 0);
     ITEMS::ItemMode::RecalcAllEquippedStats(pGame, pUnit2);
-    ITEMS::ItemMode::ReturnZero3(pGame, pUnit2, 0);
+    ITEMS::ItemMode::OnInventoryRefreshed(pGame, pUnit2, 0);
     return SERVERSTATUS_OK;
 }
 

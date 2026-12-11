@@ -278,7 +278,7 @@
       ]
     },
     {
-      "name": "SetMonsterDataField0x26",
+      "name": "SetBossNo",
       "address": "005a0200",
       "lines": [
         {
@@ -288,7 +288,7 @@
       ],
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
-        "SetMonsterDataField0x26"
+        "SetBossNo"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -3811,7 +3811,7 @@
         "SuperUniquesGetLine",
         "sSpawnMonsterInternal",
         "GetMonUModList",
-        "SetMonsterDataField0x26",
+        "SetBossNo",
         "memset",
         "CountActiveUMods",
         "sMonumodRollRandomModifier",

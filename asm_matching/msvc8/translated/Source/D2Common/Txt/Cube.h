@@ -135,7 +135,7 @@ void __fastcall FieldTblsInitTxtFiles(struct D2PoolManagerStrc * pMemory);
 void __stdcall FieldTblsFreeTables();
 // Body is only the halt at line 101.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-void __stdcall FieldTblsHaltLine101();
+void __stdcall Unknown2();
 int32_t __stdcall FieldTblsGetFieldDataTableWidth();
 int32_t __stdcall FieldTblsGetFieldDataTableHeight();
 void __stdcall FieldTblsFreeTables2();

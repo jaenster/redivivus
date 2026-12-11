@@ -937,7 +937,7 @@
       ]
     },
     {
-      "name": "EditBoxFilterReturnTrueForMainMenuAgain",
+      "name": "EditBoxFilterLoginPassword",
       "address": "0042fe60",
       "lines": [
         {
@@ -947,7 +947,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "EditBoxFilterReturnTrueForMainMenuAgain"
+        "EditBoxFilterLoginPassword"
       ],
       "usedTypes": [
         "D2WinEditBox"
@@ -1034,7 +1034,7 @@
       ]
     },
     {
-      "name": "EditBoxFilterReturnTrueForBnetAccountForms",
+      "name": "EditBoxFilterBnetAccountFormsPassword",
       "address": "0042ff00",
       "lines": [
         {
@@ -1044,7 +1044,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "EditBoxFilterReturnTrueForBnetAccountForms"
+        "EditBoxFilterBnetAccountFormsPassword"
       ],
       "usedTypes": [
         "D2WinEditBox"
@@ -2092,7 +2092,7 @@
         "TablesGetLangAbbreviation",
         "D2CheckExpansionGame",
         "SStrPrintf",
-        "ArchiveOpenD2FileWrap",
+        "SFileOpenFileThunk",
         "ErrorManagerFGetFileSize",
         "AllocClientMemory",
         "memset",
@@ -5723,7 +5723,7 @@
       "dh": "74b03213"
     },
     {
-      "name": "ReturnOnePump",
+      "name": "EnterEmailAddressPump",
       "address": "00436e90",
       "lines": [
         {
@@ -5733,7 +5733,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "ReturnOnePump"
+        "EnterEmailAddressPump"
       ],
       "dh": "8d7ae51d",
       "paramStorage": [
@@ -6132,7 +6132,7 @@
       ]
     },
     {
-      "name": "OnPressShowDisconnectedFromBattleNet2Alt2",
+      "name": "OnPressShowDisconnectedFromBattleNet2ForBnetDisconnected",
       "address": "00437710",
       "lines": [
         {
@@ -6142,7 +6142,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "OnPressShowDisconnectedFromBattleNet2Alt2",
+        "OnPressShowDisconnectedFromBattleNet2ForBnetDisconnected",
         "UIMenuYouWereDisconnectedFromBattleNet2"
       ],
       "usedTypes": [

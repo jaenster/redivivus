@@ -767,7 +767,7 @@
       ]
     },
     {
-      "name": "BuildPaletteTablesWrapper",
+      "name": "BuildPaletteTablesAndGetSize",
       "address": "006069f0",
       "lines": [
         {
@@ -777,7 +777,7 @@
       ],
       "namespace": "D2CMP::Draw",
       "calledFunctions": [
-        "BuildPaletteTablesWrapper",
+        "BuildPaletteTablesAndGetSize",
         "BuildAllPaletteTables"
       ],
       "usedTypes": [

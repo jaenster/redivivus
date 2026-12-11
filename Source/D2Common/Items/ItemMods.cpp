@@ -1253,7 +1253,7 @@ int32_t __fastcall PropertyFuncClassSkillsBonus(int32_t nType, D2UnitStrc * pUni
 
 // No-op property handler: ignores all args and returns 1 (success). Default/placeholder entry in the ItemMods property-function dispatch table for properties with no stat-apply behavior.
 // 1.14d mac: 0016e819
-int32_t __fastcall PropertyFuncReturnTrue(int32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pItemUnit, D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, D2UnitStrc * pContextUnit) {
+int32_t __fastcall PropertyFuncNoStat(int32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pItemUnit, D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, D2UnitStrc * pContextUnit) {
     return 1;
 }
 
@@ -2851,39 +2851,39 @@ static void __stdcall sApplyPropertyToUnitStats(uint32_t nType, D2UnitStrc * pUn
         /* .nStatCode = */ 0x6b
     },
     {
-        /* .pfnHandler = */ &D2Common::ITEMS::ItemMods::PropertyFuncReturnTrue,
+        /* .pfnHandler = */ &D2Common::ITEMS::ItemMods::PropertyFuncNoStat,
         /* .nStatCode = */ -0x1
     },
     {
-        /* .pfnHandler = */ &D2Common::ITEMS::ItemMods::PropertyFuncReturnTrue,
+        /* .pfnHandler = */ &D2Common::ITEMS::ItemMods::PropertyFuncNoStat,
         /* .nStatCode = */ -0x1
     },
     {
-        /* .pfnHandler = */ &D2Common::ITEMS::ItemMods::PropertyFuncReturnTrue,
+        /* .pfnHandler = */ &D2Common::ITEMS::ItemMods::PropertyFuncNoStat,
         /* .nStatCode = */ -0x1
     },
     {
-        /* .pfnHandler = */ &D2Common::ITEMS::ItemMods::PropertyFuncReturnTrue,
+        /* .pfnHandler = */ &D2Common::ITEMS::ItemMods::PropertyFuncNoStat,
         /* .nStatCode = */ -0x1
     },
     {
-        /* .pfnHandler = */ &D2Common::ITEMS::ItemMods::PropertyFuncReturnTrue,
+        /* .pfnHandler = */ &D2Common::ITEMS::ItemMods::PropertyFuncNoStat,
         /* .nStatCode = */ -0x1
     },
     {
-        /* .pfnHandler = */ &D2Common::ITEMS::ItemMods::PropertyFuncReturnTrue,
+        /* .pfnHandler = */ &D2Common::ITEMS::ItemMods::PropertyFuncNoStat,
         /* .nStatCode = */ -0x1
     },
     {
-        /* .pfnHandler = */ &D2Common::ITEMS::ItemMods::PropertyFuncReturnTrue,
+        /* .pfnHandler = */ &D2Common::ITEMS::ItemMods::PropertyFuncNoStat,
         /* .nStatCode = */ -0x1
     },
     {
-        /* .pfnHandler = */ &D2Common::ITEMS::ItemMods::PropertyFuncReturnTrue,
+        /* .pfnHandler = */ &D2Common::ITEMS::ItemMods::PropertyFuncNoStat,
         /* .nStatCode = */ -0x1
     },
     {
-        /* .pfnHandler = */ &D2Common::ITEMS::ItemMods::PropertyFuncReturnTrue,
+        /* .pfnHandler = */ &D2Common::ITEMS::ItemMods::PropertyFuncNoStat,
         /* .nStatCode = */ -0x1
     },
     {
@@ -3067,7 +3067,7 @@ static void __stdcall sApplyPropertyToUnitStats(uint32_t nType, D2UnitStrc * pUn
         /* .nStatCode = */ 0xfa
     },
     {
-        /* .pfnHandler = */ &D2Common::ITEMS::ItemMods::PropertyFuncReturnTrue,
+        /* .pfnHandler = */ &D2Common::ITEMS::ItemMods::PropertyFuncNoStat,
         /* .nStatCode = */ -0x1
     },
     {
@@ -3083,55 +3083,55 @@ static void __stdcall sApplyPropertyToUnitStats(uint32_t nType, D2UnitStrc * pUn
         /* .nStatCode = */ 0xfe
     },
     {
-        /* .pfnHandler = */ &D2Common::ITEMS::ItemMods::PropertyFuncReturnTrue,
+        /* .pfnHandler = */ &D2Common::ITEMS::ItemMods::PropertyFuncNoStat,
         /* .nStatCode = */ -0x1
     },
     {
-        /* .pfnHandler = */ &D2Common::ITEMS::ItemMods::PropertyFuncReturnTrue,
+        /* .pfnHandler = */ &D2Common::ITEMS::ItemMods::PropertyFuncNoStat,
         /* .nStatCode = */ -0x1
     },
     {
-        /* .pfnHandler = */ &D2Common::ITEMS::ItemMods::PropertyFuncReturnTrue,
+        /* .pfnHandler = */ &D2Common::ITEMS::ItemMods::PropertyFuncNoStat,
         /* .nStatCode = */ -0x1
     },
     {
-        /* .pfnHandler = */ &D2Common::ITEMS::ItemMods::PropertyFuncReturnTrue,
+        /* .pfnHandler = */ &D2Common::ITEMS::ItemMods::PropertyFuncNoStat,
         /* .nStatCode = */ -0x1
     },
     {
-        /* .pfnHandler = */ &D2Common::ITEMS::ItemMods::PropertyFuncReturnTrue,
+        /* .pfnHandler = */ &D2Common::ITEMS::ItemMods::PropertyFuncNoStat,
         /* .nStatCode = */ -0x1
     },
     {
-        /* .pfnHandler = */ &D2Common::ITEMS::ItemMods::PropertyFuncReturnTrue,
+        /* .pfnHandler = */ &D2Common::ITEMS::ItemMods::PropertyFuncNoStat,
         /* .nStatCode = */ -0x1
     },
     {
-        /* .pfnHandler = */ &D2Common::ITEMS::ItemMods::PropertyFuncReturnTrue,
+        /* .pfnHandler = */ &D2Common::ITEMS::ItemMods::PropertyFuncNoStat,
         /* .nStatCode = */ -0x1
     },
     {
-        /* .pfnHandler = */ &D2Common::ITEMS::ItemMods::PropertyFuncReturnTrue,
+        /* .pfnHandler = */ &D2Common::ITEMS::ItemMods::PropertyFuncNoStat,
         /* .nStatCode = */ -0x1
     },
     {
-        /* .pfnHandler = */ &D2Common::ITEMS::ItemMods::PropertyFuncReturnTrue,
+        /* .pfnHandler = */ &D2Common::ITEMS::ItemMods::PropertyFuncNoStat,
         /* .nStatCode = */ -0x1
     },
     {
-        /* .pfnHandler = */ &D2Common::ITEMS::ItemMods::PropertyFuncReturnTrue,
+        /* .pfnHandler = */ &D2Common::ITEMS::ItemMods::PropertyFuncNoStat,
         /* .nStatCode = */ -0x1
     },
     {
-        /* .pfnHandler = */ &D2Common::ITEMS::ItemMods::PropertyFuncReturnTrue,
+        /* .pfnHandler = */ &D2Common::ITEMS::ItemMods::PropertyFuncNoStat,
         /* .nStatCode = */ -0x1
     },
     {
-        /* .pfnHandler = */ &D2Common::ITEMS::ItemMods::PropertyFuncReturnTrue,
+        /* .pfnHandler = */ &D2Common::ITEMS::ItemMods::PropertyFuncNoStat,
         /* .nStatCode = */ -0x1
     },
     {
-        /* .pfnHandler = */ &D2Common::ITEMS::ItemMods::PropertyFuncReturnTrue,
+        /* .pfnHandler = */ &D2Common::ITEMS::ItemMods::PropertyFuncNoStat,
         /* .nStatCode = */ -0x1
     },
     {
@@ -3279,47 +3279,47 @@ static void __stdcall sApplyPropertyToUnitStats(uint32_t nType, D2UnitStrc * pUn
         /* .nStatCode = */ 0x12f
     },
     {
-        /* .pfnHandler = */ &D2Common::ITEMS::ItemMods::PropertyFuncReturnTrue,
+        /* .pfnHandler = */ &D2Common::ITEMS::ItemMods::PropertyFuncNoStat,
         /* .nStatCode = */ -0x1
     },
     {
-        /* .pfnHandler = */ &D2Common::ITEMS::ItemMods::PropertyFuncReturnTrue,
+        /* .pfnHandler = */ &D2Common::ITEMS::ItemMods::PropertyFuncNoStat,
         /* .nStatCode = */ -0x1
     },
     {
-        /* .pfnHandler = */ &D2Common::ITEMS::ItemMods::PropertyFuncReturnTrue,
+        /* .pfnHandler = */ &D2Common::ITEMS::ItemMods::PropertyFuncNoStat,
         /* .nStatCode = */ -0x1
     },
     {
-        /* .pfnHandler = */ &D2Common::ITEMS::ItemMods::PropertyFuncReturnTrue,
+        /* .pfnHandler = */ &D2Common::ITEMS::ItemMods::PropertyFuncNoStat,
         /* .nStatCode = */ -0x1
     },
     {
-        /* .pfnHandler = */ &D2Common::ITEMS::ItemMods::PropertyFuncReturnTrue,
+        /* .pfnHandler = */ &D2Common::ITEMS::ItemMods::PropertyFuncNoStat,
         /* .nStatCode = */ -0x1
     },
     {
-        /* .pfnHandler = */ &D2Common::ITEMS::ItemMods::PropertyFuncReturnTrue,
+        /* .pfnHandler = */ &D2Common::ITEMS::ItemMods::PropertyFuncNoStat,
         /* .nStatCode = */ -0x1
     },
     {
-        /* .pfnHandler = */ &D2Common::ITEMS::ItemMods::PropertyFuncReturnTrue,
+        /* .pfnHandler = */ &D2Common::ITEMS::ItemMods::PropertyFuncNoStat,
         /* .nStatCode = */ -0x1
     },
     {
-        /* .pfnHandler = */ &D2Common::ITEMS::ItemMods::PropertyFuncReturnTrue,
+        /* .pfnHandler = */ &D2Common::ITEMS::ItemMods::PropertyFuncNoStat,
         /* .nStatCode = */ -0x1
     },
     {
-        /* .pfnHandler = */ &D2Common::ITEMS::ItemMods::PropertyFuncReturnTrue,
+        /* .pfnHandler = */ &D2Common::ITEMS::ItemMods::PropertyFuncNoStat,
         /* .nStatCode = */ -0x1
     },
     {
-        /* .pfnHandler = */ &D2Common::ITEMS::ItemMods::PropertyFuncReturnTrue,
+        /* .pfnHandler = */ &D2Common::ITEMS::ItemMods::PropertyFuncNoStat,
         /* .nStatCode = */ -0x1
     },
     {
-        /* .pfnHandler = */ &D2Common::ITEMS::ItemMods::PropertyFuncReturnTrue,
+        /* .pfnHandler = */ &D2Common::ITEMS::ItemMods::PropertyFuncNoStat,
         /* .nStatCode = */ -0x1
     },
     {

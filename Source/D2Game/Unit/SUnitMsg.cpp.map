@@ -1173,7 +1173,7 @@
         "StatesHasHideFlagState",
         "SendAddMonster",
         "SetUnitStat",
-        "MonsterGetUnitDataAiGeneralOffset0x3C",
+        "GetMinionSpawnClassId",
         "SendSetSpawnerMonster",
         "MonStatsGetLine",
         "GetSkillByEnum",

@@ -81,7 +81,7 @@ void __fastcall Unknown1(uint32_t dwThreadId, HANDLE hThread) {
 
 }
 
-BOOL __stdcall ReturnZeroCallback(char * szFileName, void * pContext) {
+BOOL __stdcall FindSymbolFileDefaultCallback(char * szFileName, void * pContext) {
     return 0;
 }
 

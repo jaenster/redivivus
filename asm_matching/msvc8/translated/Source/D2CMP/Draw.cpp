@@ -815,7 +815,7 @@ LPPALETTEENTRY __stdcall BuildAllPaletteTables(tagPALETTEENTRY * pPaletteEntry) 
     return pPaletteData;
 }
 
-void __stdcall BuildPaletteTablesWrapper(tagPALETTEENTRY * pPaletteEntry, uint32_t * pdwSizeOut) {
+void __stdcall BuildPaletteTablesAndGetSize(tagPALETTEENTRY * pPaletteEntry, uint32_t * pdwSizeOut) {
     *pdwSizeOut = 0x6c327;
     BuildAllPaletteTables(pPaletteEntry);
 }

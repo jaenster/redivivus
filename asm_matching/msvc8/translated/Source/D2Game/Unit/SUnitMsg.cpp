@@ -973,7 +973,7 @@ void __fastcall SendInitUnitPacket(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Cl
           GAME::SCmd::SendAddMonster(pClient, pUnit);
           D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_pierce_idx, (uint16_t)(ptCoords.x + ptCoords.y), 0);
           if (UnitGetClass(pUnit) == MonsterUnitHut) {
-            GAME::SCmd::SendSetSpawnerMonster(pClient, UnitGetId(pUnit), Ai::AiGeneral::MonsterGetUnitDataAiGeneralOffset0x3C(pUnit));
+            GAME::SCmd::SendSetSpawnerMonster(pClient, UnitGetId(pUnit), Ai::AiGeneral::GetMinionSpawnClassId(pUnit));
           }
 
           D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(UnitGetClass(pUnit));

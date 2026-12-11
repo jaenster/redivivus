@@ -245,7 +245,7 @@
       "namespace": "D2Win::Src::D2Comp",
       "calledFunctions": [
         "sBuildCOFFilePath",
-        "ArchiveOpenD2FileWrap",
+        "SFileOpenFileThunk",
         "ErrorManagerFCloseFile",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",

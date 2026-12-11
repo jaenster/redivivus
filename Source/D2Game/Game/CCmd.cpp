@@ -132,7 +132,7 @@ void __fastcall ProcessClientMessageGameSetup(D2GSClientMsgEnvelopeStrc * pPacke
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1a8);
           exit(-1);
         }
-        if (Server::Return1GameSetup1(nClientId)) {
+        if (Server::IsUploadedSaveAllowed(nClientId)) {
           Server::ReceiveUploadedSave(nClientId, &((D2GSGameSetupMsgUnion*)pPacket)->sUploadSave);
         }
         break;

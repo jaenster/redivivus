@@ -1430,7 +1430,7 @@ void __fastcall Unlock(::SGAMEDATA * pGame) {
 
 // Body is only the halt at line 4453.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-void __stdcall QServerHaltLine4453() {
+void __stdcall Unknown26() {
     Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1165);
     exit(-1);
 }
@@ -1439,7 +1439,7 @@ BOOL __fastcall IsHostedGamesRequestAllowed(uint32_t nClientId) {
     return 1;
 }
 
-BOOL __fastcall Return1GameSetup1(uint32_t nClientId) {
+BOOL __fastcall IsUploadedSaveAllowed(uint32_t nClientId) {
     return 1;
 }
 

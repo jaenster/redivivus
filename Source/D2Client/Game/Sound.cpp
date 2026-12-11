@@ -26,19 +26,19 @@ namespace D2Client::GAME::Sound {
 // JMP thunk
 // 1.14d mac: 000dcc06
 BOOL __stdcall IsInitializedForSoundOptionsItem() {
-    return ::D2Client::GAME::Sound::IsInitializedDup();
+    return ::D2Client::GAME::Sound::IsInitialized2();
 }
 
 // JMP thunk
 // 1.14d mac: 000dc84c
 BOOL __stdcall IsInitializedForSoundVolumeItem() {
-    return ::D2Client::GAME::Sound::IsInitializedDup();
+    return ::D2Client::GAME::Sound::IsInitialized2();
 }
 
 // JMP thunk
 // 1.14d mac: 000dc93b
 BOOL __stdcall IsInitializedForMusicVolumeItem() {
-    return ::D2Client::GAME::Sound::IsInitializedDup();
+    return ::D2Client::GAME::Sound::IsInitialized2();
 }
 
 // JMP thunk
@@ -50,7 +50,7 @@ BOOL __stdcall Is3DMixerActiveFor3DBiasItem() {
 // JMP thunk
 // 1.14d mac: 000dcb6f
 BOOL __stdcall IsInitializedForNpcSpeechItem() {
-    return ::D2Client::GAME::Sound::IsInitializedDup();
+    return ::D2Client::GAME::Sound::IsInitialized2();
 }
 
 // 1.14d mac: 000939b3
@@ -189,7 +189,7 @@ BOOL __stdcall IsInitialized() {
     return pAudioMixerInterface;
 }
 
-BOOL __stdcall IsInitializedDup() {
+BOOL __stdcall IsInitialized2() {
     return pAudioMixerInterface;
 }
 

@@ -2760,7 +2760,7 @@
       ]
     },
     {
-      "name": "ReturnZero3",
+      "name": "OnInventoryRefreshed",
       "address": "0055f4f0",
       "lines": [
         {
@@ -2770,7 +2770,7 @@
       ],
       "namespace": "D2Game::ITEMS::ItemMode",
       "calledFunctions": [
-        "ReturnZero3"
+        "OnInventoryRefreshed"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -5656,7 +5656,7 @@
       ]
     },
     {
-      "name": "ReturnZero3B",
+      "name": "Unknown4",
       "address": "00570690",
       "lines": [
         {
@@ -5666,7 +5666,7 @@
       ],
       "namespace": "D2Game::ITEMS::ItemMode",
       "calledFunctions": [
-        "ReturnZero3B"
+        "Unknown4"
       ],
       "usedTypes": [
         "D2UnitStrc",

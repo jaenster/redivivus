@@ -36,7 +36,7 @@ namespace Fog {
 
 // Function declarations
 BOOL __stdcall D2CheckExpansionGame();
-int32_t __stdcall GetAsyncFileCountReturnZero2();
+int32_t __stdcall GetAsyncFileCount();
 void __stdcall Unknown7();
 float __stdcall MathSinTableF32GetOffset(int32_t findex);
 float __stdcall MathSinTableF32Get(uint32_t findex);
@@ -48,7 +48,7 @@ void __fastcall ThreadingDeleteCriticalSectionThunk(void * pElement);
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog)
 void __stdcall Unknown1();
 void __stdcall Unknown2();
-int32_t __stdcall GetAsyncFileCountReturnZero();
+int32_t __stdcall Unknown8();
 void __stdcall Unknown3();
 void __stdcall Unknown4();
 void __stdcall Unknown5();

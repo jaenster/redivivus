@@ -1760,7 +1760,7 @@
       ]
     },
     {
-      "name": "HandleUnitMessage0x16",
+      "name": "StartNormalAttackOnTarget",
       "address": "004c7630",
       "lines": [
         {
@@ -1770,7 +1770,7 @@
       ],
       "namespace": "D2Client::SKILLS::Skills",
       "calledFunctions": [
-        "HandleUnitMessage0x16",
+        "StartNormalAttackOnTarget",
         "HandleMessage"
       ],
       "usedTypes": [

@@ -1152,7 +1152,7 @@ int __fastcall FindSymbolFile(void * pfnFindCallback, int, char * szSearchPath, 
       }
     }
     if (pSymFindFileInPath) {
-      return (*pSymFindFileInPath)(ghCurrentProcessHandle, szSearchPath, szFileName, nId, dwTimestamp, nThree, dwFlags, szFoundFile, pfnFindCallback ? pfnFindCallback : (void*)Src::ErrorManager::ReturnZeroCallback, pUserContext);
+      return (*pSymFindFileInPath)(ghCurrentProcessHandle, szSearchPath, szFileName, nId, dwTimestamp, nThree, dwFlags, szFoundFile, pfnFindCallback ? pfnFindCallback : (void*)Src::ErrorManager::FindSymbolFileDefaultCallback, pUserContext);
     }
     return 0;
 }

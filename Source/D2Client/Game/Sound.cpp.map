@@ -9,7 +9,7 @@
       "lines": [],
       "namespace": "D2Client::GAME::Sound",
       "calledFunctions": [
-        "IsInitializedDup"
+        "IsInitialized2"
       ]
     },
     {
@@ -18,7 +18,7 @@
       "lines": [],
       "namespace": "D2Client::GAME::Sound",
       "calledFunctions": [
-        "IsInitializedDup"
+        "IsInitialized2"
       ]
     },
     {
@@ -27,7 +27,7 @@
       "lines": [],
       "namespace": "D2Client::GAME::Sound",
       "calledFunctions": [
-        "IsInitializedDup"
+        "IsInitialized2"
       ]
     },
     {
@@ -45,7 +45,7 @@
       "lines": [],
       "namespace": "D2Client::GAME::Sound",
       "calledFunctions": [
-        "IsInitializedDup"
+        "IsInitialized2"
       ]
     },
     {
@@ -229,7 +229,7 @@
       "dh": "0a3a9903"
     },
     {
-      "name": "IsInitializedDup",
+      "name": "IsInitialized2",
       "address": "004df880",
       "lines": [
         {
@@ -239,7 +239,7 @@
       ],
       "namespace": "D2Client::GAME::Sound",
       "calledFunctions": [
-        "IsInitializedDup"
+        "IsInitialized2"
       ],
       "dh": "bc8b4048"
     },

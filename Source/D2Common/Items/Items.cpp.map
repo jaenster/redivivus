@@ -2983,7 +2983,7 @@
       ]
     },
     {
-      "name": "GetItemData0x1Cand0x20",
+      "name": "GetUnknown1",
       "address": "00629e40",
       "lines": [
         {
@@ -2993,7 +2993,7 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "GetItemData0x1Cand0x20"
+        "GetUnknown1"
       ],
       "usedTypes": [
         "D2UnitDataItemStrc",
@@ -3016,7 +3016,7 @@
       ]
     },
     {
-      "name": "SetItemData0x1Cand0x20",
+      "name": "SetUnknown1",
       "address": "00629ea0",
       "lines": [
         {
@@ -3026,7 +3026,7 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "SetItemData0x1Cand0x20"
+        "SetUnknown1"
       ],
       "usedTypes": [
         "D2UnitDataItemStrc",
@@ -3941,7 +3941,7 @@
         "AllocStatList",
         "AttachStatListToUnit",
         "D2AddStatToStatsListEx",
-        "SetItemData0x1Cand0x20",
+        "SetUnknown1",
         "InitSeedParam666"
       ],
       "usedTypes": [
@@ -4136,7 +4136,7 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "GetItemData0x1Cand0x20"
+        "GetUnknown1"
       ],
       "usedTypes": [
         "D2BitBufferStrc",
@@ -5032,7 +5032,7 @@
         "GetSetItemsLine",
         "SetRarePrefix",
         "SetRareSuffix",
-        "SetItemData0x1Cand0x20",
+        "SetUnknown1",
         "ItemsGetLine",
         "SetUnitStat",
         "GetItemQuality",
@@ -6047,7 +6047,7 @@
         "GetRarePrefix",
         "GetRareSuffix",
         "CalcRunewordByItem",
-        "GetItemData0x1Cand0x20",
+        "GetUnknown1",
         "StatsGetCurrentStat",
         "GetUnitStat",
         "WriteClampedValueToBitBuffer",

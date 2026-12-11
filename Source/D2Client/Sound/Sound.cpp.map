@@ -193,7 +193,7 @@
       "namespace": "D2Client::Sound",
       "calledFunctions": [
         "SetLeftVolume",
-        "GetSoundField0x60",
+        "GetSoundGroupStartIndex",
         "SoundsGetLineBySoundId",
         "StopChannelGracefully"
       ],
@@ -226,7 +226,7 @@
       "namespace": "D2Client::Sound",
       "calledFunctions": [
         "SetRightVolume",
-        "GetSoundField0x60",
+        "GetSoundGroupStartIndex",
         "SoundsGetLineBySoundId",
         "StopChannelGracefully"
       ],

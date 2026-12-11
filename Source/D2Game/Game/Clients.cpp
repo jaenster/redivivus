@@ -653,7 +653,7 @@ void __fastcall UpdateSingleClient(::SGAMEDATA * pGame, D2ClientStrc * pClient) 
     D2Common::Stats::StatsEx::IterateChangedStats(pUnit, pUnit, PLAYER::PlayerMsg::SendAttributeUpdate);
     if (FlagBit_D2UnitStrc_eUnitFlagsEx_21(pUnit)) {
       ITEMS::ItemMode::RecalcAndRefreshInventory(pGame, pUnit, 1, 1);
-      ITEMS::ItemMode::ReturnZero3(pGame, pUnit, 1);
+      ITEMS::ItemMode::OnInventoryRefreshed(pGame, pUnit, 1);
     }
 
     pClient->dwRoomTicker++;
@@ -896,7 +896,7 @@ int __fastcall ReturnFFFFFFFF(D2ClientStrc * pClient) {
     return -1;
 }
 
-void __fastcall ReturnVoid(D2ClientStrc * pClient, int nUnused, int nParam) {
+void __fastcall Unknown1(D2ClientStrc * pClient, int nUnused, int nParam) {
 
 }
 
@@ -2296,7 +2296,7 @@ void __fastcall BroadcastMovementToAdjacentRooms(::SGAMEDATA * pGame, D2RoomStrc
     }
 }
 
-void __stdcall ReturnVoid2(uint32_t dwParam) {
+void __stdcall Unknown2(uint32_t dwParam) {
 
 }
 

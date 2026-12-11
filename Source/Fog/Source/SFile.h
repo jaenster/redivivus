@@ -73,7 +73,7 @@ namespace Fog::Source::SFile {
 
 // Function declarations
 void __fastcall InitFileSystem(BOOL bResult, BOOL bSeekOptimization);
-int32_t __fastcall ArchiveOpenD2FileWrap(char * szFilename, struct D2MPQFileStrc * * ppFile);
+int32_t __fastcall SFileOpenFileThunk(char * szFilename, struct D2MPQFileStrc * * ppFile);
 void __fastcall ErrorManagerFCloseFile(struct D2MPQFileStrc * pMPQFile);
 // NOTE: Register params: pFileHandle (ECX): D2MPQFileStrc *, pOutputBuffer (EDX): void *
 int __fastcall ErrorManagerFReadFile(struct D2MPQFileStrc * pFileHandle, void * pOutputBuffer, uint32_t nBytesToRead, uint32_t * pBytesRead, LPOVERLAPPED lpOverlapped, struct D2StormAsyncCompletionStrc * pCompletion, int dwReadFlags);

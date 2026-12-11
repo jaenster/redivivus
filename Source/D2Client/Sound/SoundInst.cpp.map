@@ -326,7 +326,7 @@
       "calledFunctions": [
         "CalcDistance",
         "SoundsGetLineBySoundId",
-        "GetSoundField0x60",
+        "GetSoundGroupStartIndex",
         "GetGlobal3"
       ],
       "usedTypes": [

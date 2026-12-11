@@ -731,7 +731,7 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "ArchiveOpenD2FileWrap",
+        "SFileOpenFileThunk",
         "SFileDdaBeginEx",
         "ErrorManagerFCloseFile"
       ],

@@ -1234,7 +1234,7 @@ D2ParsedTreasureClassStrc * __stdcall GetChestTreasureClass(int32_t nDifficulty,
 
 // Body is only the halt at line 1710.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-void __stdcall HaltLine1710() {
+void __stdcall Unknown1() {
     Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6ae);
     exit(-1);
 }

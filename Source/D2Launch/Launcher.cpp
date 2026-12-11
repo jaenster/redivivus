@@ -615,7 +615,7 @@ int __fastcall EnterEmailMessagePumper(D2IniConfigStrc * pIniConfig, int32_t bCr
       bNeedsEmail = gpBNetCallbacks->pfnIsEmailRequested();
       if (bNeedsEmail) {
         MainMenus::UIMenuEnterEmailAddress();
-        D2Win::Src::D2WinMain::MessagePump(MainMenus::ReturnOnePump);
+        D2Win::Src::D2WinMain::MessagePump(MainMenus::EnterEmailAddressPump);
         MainMenus::FormsFreeListJmp();
         bSocketConnected = MainMenus::EnterEmailCallback();
         if (bSocketConnected) {

@@ -139,7 +139,7 @@ char __fastcall D2FileVerifyFileSignature(LPCSTR szText) {
 // 1.14d mac: 002b6584
 BOOL __fastcall CheckIfFileExists(D2PoolManagerStrc * pMemory, char * szFilename, D2MPQFileStrc * * ppFile, BOOL bDontLogError) {
     BOOL bFileExists;
-    int32_t hFileHandle = Fog::Source::SFile::ArchiveOpenD2FileWrap(szFilename, ppFile);
+    int32_t hFileHandle = Fog::Source::SFile::SFileOpenFileThunk(szFilename, ppFile);
     if (hFileHandle) {
       bFileExists = 1;
     } else {

@@ -3317,7 +3317,7 @@
       "calledFunctions": [
         "GetSummonMonsterClassId",
         "SummonOrSpawnMode",
-        "MonsterGetUnitDataAiGeneralOffset0x3C"
+        "GetMinionSpawnClassId"
       ],
       "usedTypes": [
         "D2UnitStrc",

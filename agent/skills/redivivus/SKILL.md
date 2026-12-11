@@ -171,7 +171,7 @@ destructors and operators follow C++. Every other name is ours, and the rules be
   it: the tree defines it `static` and the 1.14d database gives it a custom register convention. Storm
   statics stay bare.
 - No variable markers on a function: no leading `fp`, `pfn` or `sz`.
-- Two numbers never touch: `GetUnitField0xa8And0x14`, `TimedSpecial1Every7To12s`.
+- Two numbers never touch: `TimedSpecial1Every7To12s`.
 - Every word of the old name stays, apart from what these rules remove or replace.
 
 **One word per role.** The word is the one the developers use most in the names we have from them:

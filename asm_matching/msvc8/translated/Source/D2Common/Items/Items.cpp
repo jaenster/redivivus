@@ -1721,7 +1721,7 @@ void __stdcall SetItemDataFileIndex(D2UnitStrc * pUnit, DWORD dwFileIndex) {
 }
 
 // 1.14d mac: 00174930
-void __stdcall GetItemData0x1Cand0x20(D2UnitStrc * pUnit, int * pnParam1, int * pnParam2) {
+void __stdcall GetUnknown1(D2UnitStrc * pUnit, int * pnParam1, int * pnParam2) {
     if (pUnit && UnitGetType(pUnit) == UNIT_ITEM) {
       D2UnitDataItemStrc* pItemData;
       pItemData = pUnit->pUnitData.pUnitDataItem;
@@ -1740,7 +1740,7 @@ void __stdcall GetItemData0x1Cand0x20(D2UnitStrc * pUnit, int * pnParam1, int * 
     *pnParam2 = 0;
 }
 
-void __stdcall SetItemData0x1Cand0x20(D2UnitStrc * pUnit, int32_t pWaypoint0, int32_t pWaypoint1) {
+void __stdcall SetUnknown1(D2UnitStrc * pUnit, int32_t pWaypoint0, int32_t pWaypoint1) {
     if (!(pUnit && UnitGetType(pUnit) == UNIT_ITEM)) {
       return;
     }
@@ -2438,7 +2438,7 @@ static int __stdcall sDeserializeItemHeader(int32_t bIsOnGround, uint32_t nFileV
 
     if (bIsOnGround && nFileVersion > 0x56 && BitManipReadInline(pBitBuffer, 1)) {
       uint32_t dwFirst = BitManipReadInline(pBitBuffer, 32);
-      SetItemData0x1Cand0x20(pItem, dwFirst, BitManipReadInline(pBitBuffer, 32));
+      SetUnknown1(pItem, dwFirst, BitManipReadInline(pBitBuffer, 32));
       if (nFileVersion > 0x5d) {
         BitManipReadInline(pBitBuffer, 32);
       }
@@ -2675,7 +2675,7 @@ static void __stdcall SerializeSimpleItem(D2UnitStrc * pItem, D2BitBufferStrc * 
     if (pStatListEx) {
       int nRealmData0 = 0;
       int nRealmData1 = 0;
-      GetItemData0x1Cand0x20(pItem, &nRealmData0, &nRealmData1);
+      GetUnknown1(pItem, &nRealmData0, &nRealmData1);
       if (nRealmData1) {
         ITEMS_WriteClampedValueInline(pBitBuffer, 1, 1);
         ITEMS_WriteClampedValueInline(pBitBuffer, nRealmData0, 32);
@@ -3978,7 +3978,7 @@ static int32_t __stdcall DeserializeFromBitBuffer(D2UnitStrc * pUnit, D2BitBuffe
       if (nFileVersion > 0x5d) {
         BitManipReadInline(pBitBuffer, 0x20);
       }
-      SetItemData0x1Cand0x20(pUnit, nRealmData0, nRealmData1);
+      SetUnknown1(pUnit, nRealmData0, nRealmData1);
     }
 
     int nStatIndex = 0;
@@ -5796,7 +5796,7 @@ static void __stdcall SerializeComplexItem(D2UnitStrc * pItemUnit, D2BitBufferSt
     if (pStatListEx) {
       int nRealmData0 = 0;
       int nRealmData1 = 0;
-      GetItemData0x1Cand0x20(pItemUnit, &nRealmData0, &nRealmData1);
+      GetUnknown1(pItemUnit, &nRealmData0, &nRealmData1);
       if (nRealmData1) {
         ITEMS_WriteBitsInline(pBitBuffer, 1, 1);
         ITEMS_WriteBitsInline(pBitBuffer, nRealmData0, 32);

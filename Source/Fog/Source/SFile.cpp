@@ -33,7 +33,7 @@ void __fastcall InitFileSystem(BOOL bResult, BOOL bSeekOptimization) {
 }
 
 // 1.14d mac: 002ef50d
-int32_t __fastcall ArchiveOpenD2FileWrap(char * szFilename, D2MPQFileStrc * * ppFile) {
+int32_t __fastcall SFileOpenFileThunk(char * szFilename, D2MPQFileStrc * * ppFile) {
     int32_t nResult = Storm::Source::SFile::SFileOpenFile(szFilename, ppFile);
     return nResult;
 }

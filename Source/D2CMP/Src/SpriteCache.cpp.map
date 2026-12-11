@@ -468,7 +468,7 @@
         "AllocEntry",
         "GetOrAlloc",
         "memset",
-        "ArchiveOpenD2FileWrap",
+        "SFileOpenFileThunk",
         "ErrorManagerFReadFile",
         "ErrorManagerFGetFileSize",
         "ErrorManagerFCloseFile",

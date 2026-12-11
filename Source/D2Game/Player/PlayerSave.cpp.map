@@ -1829,7 +1829,7 @@
         "RemoveAiAndRegenTimers",
         "PlrSaveDispatchItemLoadByFormat",
         "RecalcAndRefreshInventory",
-        "ReturnZero3",
+        "OnInventoryRefreshed",
         "GetMaxLifeFromUnit",
         "SendMercPackets"
       ],
@@ -1938,7 +1938,7 @@
         "SetUnitStat",
         "GetStashGoldLimit",
         "OldSaveGameLoadingPart6",
-        "LoadOldSavegameReturnZero",
+        "Unknown1",
         "SelectSkill",
         "GetPlayerData",
         "PlrSaveDispatchItemLoadByFormat",

@@ -195,7 +195,7 @@
         "GetCofCacheMemUsage",
         "GetCacheSize",
         "GetMemUsage",
-        "GetAsyncFileCountReturnZero2",
+        "GetAsyncFileCount",
         "CelDataCacheGetMemLimit",
         "CelDataCacheGetMemUsage",
         "Unknown1",

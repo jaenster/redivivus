@@ -37,7 +37,7 @@ void __stdcall Shutdown();
 void __fastcall SetGlobal4(uint32_t nMaxBytes);
 void __stdcall Unknown1();
 struct D2SoundsTxt * __fastcall SoundsGetLineBySoundId(int32_t nSoundId);
-int __fastcall GetSoundField0x60(int32_t nSoundId);
+int __fastcall GetSoundGroupStartIndex(int32_t nSoundId);
 uint8_t __fastcall GetSoundGroupSize(int32_t nSoundId);
 uint32_t __fastcall GetSoundLoopFlag(int32_t nSoundId);
 struct D2SoundEnvironTxt * __fastcall GetSoundEnvironLine(int32_t nSoundEnviron);

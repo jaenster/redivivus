@@ -87,7 +87,7 @@
         "GetNextUpdate",
         "GetMercType",
         "RecalcAndRefreshInventory",
-        "ReturnZero3"
+        "OnInventoryRefreshed"
       ],
       "usedTypes": [
         "D2ClientStrc",

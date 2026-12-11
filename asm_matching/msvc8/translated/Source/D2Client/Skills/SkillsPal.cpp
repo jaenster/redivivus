@@ -301,7 +301,7 @@ void __fastcall DrawChargeTrail(D2UnitStrc * pUnit, uint32_t nGamma, int32_t nDi
     pUnit->nGfxCurrentFrame = nStartFrame << 8;
 }
 
-// Client-side skill start-function (StFunc) for the Paladin Charge-type movement skill. Validates the unit's current skill matches eSkill and (for the local player) that the skill is flagged active and has a dynamic path. If a target is already in melee range, hands off to HandleUnitMessage0x16 and returns. Otherwise plays the skill's start sound (player dosounda, or a monster charge variant), sets skill Param1/Param2 to the target's type+GUID (or 6/0 if target is uninterruptable/none), Param4=7 (or 0xF for class 0xD3), computes charge velocity from char/monstats Run velocity scaled by velocitypercent and the skill mana-cost multiplier, applies it to the path, calculates the path, faces the target, sets skill flags 0x1001, and creates the active-skill stat list. Returns TRUE on setup.
+// Client-side skill start-function (StFunc) for the Paladin Charge-type movement skill. Validates the unit's current skill matches eSkill and (for the local player) that the skill is flagged active and has a dynamic path. If a target is already in melee range, hands off to StartNormalAttackOnTarget and returns. Otherwise plays the skill's start sound (player dosounda, or a monster charge variant), sets skill Param1/Param2 to the target's type+GUID (or 6/0 if target is uninterruptable/none), Param4=7 (or 0xF for class 0xD3), computes charge velocity from char/monstats Run velocity scaled by velocitypercent and the skill mana-cost multiplier, applies it to the path, calculates the path, faces the target, sets skill flags 0x1001, and creates the active-skill stat list. Returns TRUE on setup.
 // 1.14d mac: 000917b9
 BOOL __fastcall CltStFuncInitHolyChargeMovement(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillStrc* pSkill = D2Common::Units::GetCurrentSkill(pUnit);
@@ -325,7 +325,7 @@ BOOL __fastcall CltStFuncInitHolyChargeMovement(D2UnitStrc * pUnit, eD2Skills eS
 
     D2UnitStrc* pTarget = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
     if (D2Common::Units::GetTypeInline(pUnit) == UNIT_PLAYER && pTarget && D2Common::Units::IsInMeleeRange(pUnit, pTarget, 0)) {
-      return Skills::HandleUnitMessage0x16(pUnit, pTarget);
+      return Skills::StartNormalAttackOnTarget(pUnit, pTarget);
     }
 
     if (D2Common::Units::GetTypeInline(pUnit) == UNIT_PLAYER) {

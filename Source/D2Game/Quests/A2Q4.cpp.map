@@ -446,7 +446,7 @@
       ]
     },
     {
-      "name": "SequenceFilterInlined",
+      "name": "CallNextSequenceFilter",
       "address": "0059b4a0",
       "lines": [
         {
@@ -456,7 +456,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q4",
       "calledFunctions": [
-        "SequenceFilterInlined",
+        "CallNextSequenceFilter",
         "GetQuestDataByQuestNoInternal",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -486,7 +486,7 @@
       "calledFunctions": [
         "SequenceFilter",
         "SetStateFlag",
-        "SequenceFilterInlined"
+        "CallNextSequenceFilter"
       ],
       "usedTypes": [
         "D2QuestDataStrc"

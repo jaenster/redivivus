@@ -58743,7 +58743,7 @@ void __fastcall SliderApplyNpcSpeech(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc
 void __fastcall SliderLoadAndApplyNpcSpeech(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
     int nNpcSpeech = D2Sound::Src::D2SoundFast::GetNpcSpeech();
     pItem->nImageIndex = nNpcSpeech;
-    BOOL BVar1 = GAME::Sound::IsInitializedDup();
+    BOOL BVar1 = GAME::Sound::IsInitialized2();
     if (!BVar1) {
       return;
     }

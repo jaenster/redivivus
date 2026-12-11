@@ -4369,7 +4369,7 @@
       ]
     },
     {
-      "name": "HaltLine2740",
+      "name": "Unknown2",
       "address": "0053d9f0",
       "lines": [
         {
@@ -4379,7 +4379,7 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "HaltLine2740",
+        "Unknown2",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"

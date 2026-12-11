@@ -63,7 +63,7 @@ D2SkillDescDamageFunc gapSkillDamageDescFuncTable[36] = {
     &D2Client::UI::SkillDesc::DrawSkillDmgAura,
     &D2Client::UI::SkillDesc::DrawSkillDmgComplex,
     &D2Client::UI::SkillDesc::DrawSkillDmgRanged,
-    &D2Client::UI::SkillDesc::DrawSkillDmgElem2HAlt,
+    &D2Client::UI::SkillDesc::DrawSkillDmgElem2H2,
     nullptr,
     nullptr,
     nullptr,
@@ -1712,7 +1712,7 @@ static void __stdcall sDrawElemDamageWithRange(D2UnitStrc * pUnit, int * pnMinDa
     *pnMaxDamage += nCalcMaxDmg * nSrcDamage / 128;
 }
 
-// sDrawElemDamageWithRange with the skill passed last, for DrawSkillDmgElem2HAlt
+// sDrawElemDamageWithRange with the skill passed last, for DrawSkillDmgElem2H2
 // only. VC8 gives a static helper a register convention from its parameter order, and that
 // caller's registers match the original only under this order, while the other callers need
 // the one above. codegen-chosen: second copy of the static helper
@@ -2329,7 +2329,7 @@ void __fastcall DrawSkillDmgElem2H(D2UnitStrc * pUnit, D2SkillStrc * pSkill, D2S
 }
 
 // 1.14d mac: 000e521d
-void __fastcall DrawSkillDmgElem2HAlt(D2UnitStrc * pUnit, D2SkillStrc * pSkill, D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight) {
+void __fastcall DrawSkillDmgElem2H2(D2UnitStrc * pUnit, D2SkillStrc * pSkill, D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight) {
     if (!pSkill || !pSkillsTxt) {
       return;
     }

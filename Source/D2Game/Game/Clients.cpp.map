@@ -625,7 +625,7 @@
         "SendAdjacentRoomUpdates",
         "IterateChangedStats",
         "RecalcAndRefreshInventory",
-        "ReturnZero3",
+        "OnInventoryRefreshed",
         "DrlgRoomGetLevelIdFromRoom",
         "OnPlayerEnteredArea",
         "IterateNpcIntroUnits",
@@ -1050,7 +1050,7 @@
       "dh": "16379f87"
     },
     {
-      "name": "ReturnVoid",
+      "name": "Unknown1",
       "address": "005385d0",
       "lines": [
         {
@@ -1060,7 +1060,7 @@
       ],
       "namespace": "D2Game::GAME::Clients",
       "calledFunctions": [
-        "ReturnVoid"
+        "Unknown1"
       ],
       "usedTypes": [
         "D2ClientStrc"
@@ -3611,7 +3611,7 @@
       ]
     },
     {
-      "name": "ReturnVoid2",
+      "name": "Unknown2",
       "address": "0053c740",
       "lines": [
         {
@@ -3621,7 +3621,7 @@
       ],
       "namespace": "D2Game::GAME::Clients",
       "calledFunctions": [
-        "ReturnVoid2"
+        "Unknown2"
       ],
       "dh": "060c6e89",
       "paramStorage": [

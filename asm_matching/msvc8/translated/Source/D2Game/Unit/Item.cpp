@@ -358,7 +358,7 @@ void __fastcall SendUpdatedItemsToClient(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     }
 
     ITEMS::ItemMode::RecalcAndRefreshInventory(pGame, pUnit, 0, 1);
-    ITEMS::ItemMode::ReturnZero3(pGame, pUnit, 1);
+    ITEMS::ItemMode::OnInventoryRefreshed(pGame, pUnit, 1);
 }
 
 // 1.14d mac: 001b5833

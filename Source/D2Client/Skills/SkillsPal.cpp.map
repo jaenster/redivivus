@@ -253,7 +253,7 @@
         "GetFlags",
         "GetConfirmedTargetUnit",
         "IsInMeleeRange",
-        "HandleUnitMessage0x16",
+        "StartNormalAttackOnTarget",
         "CalcChargeSkillDuration",
         "SoundPlaySound",
         "StatsGetState",

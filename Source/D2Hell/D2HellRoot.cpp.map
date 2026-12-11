@@ -70,7 +70,7 @@
       "namespace": "D2Hell",
       "calledFunctions": [
         "CheckIfFileExists",
-        "ArchiveOpenD2FileWrap",
+        "SFileOpenFileThunk",
         "LogFileWriteStringToFile"
       ],
       "usedTypes": [

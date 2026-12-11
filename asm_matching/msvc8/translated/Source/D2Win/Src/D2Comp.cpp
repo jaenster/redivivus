@@ -1805,7 +1805,7 @@ static void __stdcall sBuildCOFFilePath(int32_t nPlayerClassId, int32_t nAnimMod
     szMode[2] = (char)(uModeCode >> 16) == ' ' ? 0 : (char)(uModeCode >> 16);
     szMode[3] = 0;
     wsprintfA(pszDestPath, "%s\\%s\\COF\\%s%s%s.COF", (uint32_t)nPlayerClassId < 7 ? (char*)"DATA\\GLOBAL\\CHARS" : (char*)"DATA\\GLOBAL\\MONSTERS", szClass, szClass, szMode, szHitClass);
-    if (Fog::Source::SFile::ArchiveOpenD2FileWrap(pszDestPath, (D2MPQFileStrc**)&pArchiveHandle)) {
+    if (Fog::Source::SFile::SFileOpenFileThunk(pszDestPath, (D2MPQFileStrc**)&pArchiveHandle)) {
       Fog::Source::SFile::ErrorManagerFCloseFile((D2MPQFileStrc*)pArchiveHandle);
       return;
     }

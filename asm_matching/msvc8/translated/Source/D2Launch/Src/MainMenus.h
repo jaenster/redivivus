@@ -172,12 +172,12 @@ void __stdcall UIMenuMainScreenBeforeMenu();
 void __stdcall CloseAndLaunchCharSelect();
 int __stdcall CheckCharNameChar(::D2WinEditBox * pEditBox, int nTextLen, char * pKeyChar);
 // Edit-box key filter installed via SetMaxLength @004fdad0 into D2WinEditBox+0x268 (fpFilterCallback, fpD2WinEditBoxFilter). Body is MOV EAX,1 / RET 0xc - accepts every character. Signature proven by RET 0xc (3 stack args, callee cleans) and by the funcdef of the slot it is stored into.
-int __stdcall EditBoxFilterReturnTrueForMainMenuAgain(::D2WinEditBox * pEditBox, int nTextLen, char * pKeyChar);
+int __stdcall EditBoxFilterLoginPassword(::D2WinEditBox * pEditBox, int nTextLen, char * pKeyChar);
 int __stdcall CheckGameNameChar(::D2WinEditBox * pEditBox, int nTextLen, char * pKeyChar);
 // Tail-JMP thunk to CheckCharNameChar @0042fde0; propagates that function's EAX result. Installed as the edit-box key filter (D2WinEditBox+0x268) for the char-select account and password fields. Return type was void, which discarded the accept/reject result.
 int __stdcall EditBoxFilterCheckCharNameForBnetDisconnect(::D2WinEditBox * pEditBox, int nTextLen, char * pKeyChar);
 // Edit-box key filter installed via SetMaxLength @004fdad0 into D2WinEditBox+0x268 (fpFilterCallback, fpD2WinEditBoxFilter). Body is MOV EAX,1 / RET 0xc - accepts every character. Signature proven by RET 0xc (3 stack args, callee cleans).
-int __stdcall EditBoxFilterReturnTrueForBnetAccountForms(::D2WinEditBox * pEditBox, int nTextLen, char * pKeyChar);
+int __stdcall EditBoxFilterBnetAccountFormsPassword(::D2WinEditBox * pEditBox, int nTextLen, char * pKeyChar);
 void __fastcall SetGlobalValue3(uint32_t bShowBNetRealmPanel);
 void __stdcall UpdateIPAddressDisplay();
 BOOL __stdcall OnPressUpdateIpAddressDisplay(struct D2ControlMsg * pControlMsg);
@@ -372,7 +372,7 @@ void __stdcall EnterEmailCleanup();
 // Edit-box change callback installed via D2WINEDITBOX_SetInputMode @004fdb00 into D2WinEditBox+0x26c (fpChangeCallback). Signature proven by RET 0x4 (1 stack arg, callee cleans) and MOV EAX,1.
 int __stdcall EditboxCallbackMainMenuEnterEmailCleanup(void * pUnknown);
 void __stdcall UIMenuEnterEmailAddress();
-int __stdcall ReturnOnePump(int nFrameIndex);
+int __stdcall EnterEmailAddressPump(int nFrameIndex);
 BOOL __stdcall EnterEmailCallback();
 void __stdcall ShowDisconnectMessage();
 // Edit-box change callback installed via D2WINEDITBOX_SetInputMode @004fdb00 into D2WinEditBox+0x26c (fpChangeCallback). Signature proven by RET 0x4 (1 stack arg, callee cleans) and MOV EAX,1.
@@ -395,7 +395,7 @@ void __stdcall UIMenuConnectinToBattleNetWitProgressDots();
 // declared variable the slot surfaces as an untyped pointer and renders as code *, which no
 // OnPress parameter will accept. Do not delete it to silence the warning.
 BOOL __stdcall OnPressSubmitEmailAddress(struct D2ControlMsg * pControlMsg);
-BOOL __stdcall OnPressShowDisconnectedFromBattleNet2Alt2(struct D2ControlMsg * pControlMsg);
+BOOL __stdcall OnPressShowDisconnectedFromBattleNet2ForBnetDisconnected(struct D2ControlMsg * pControlMsg);
 BOOL __stdcall UIMenuYouWereDisconnectedFromBattleNet3Thunk(struct D2ControlMsg * pControlMsg);
 BOOL __stdcall HandleEmailChange(struct D2ControlStrc * pControl);
 BOOL __stdcall OnSubmitResetPassword(struct D2ControlStrc * pControl);

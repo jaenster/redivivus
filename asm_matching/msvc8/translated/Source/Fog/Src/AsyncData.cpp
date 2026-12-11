@@ -191,7 +191,7 @@ D2AsyncData_Line0x128 * __fastcall AllocAsyncDataLine0x128(D2PoolManagerStrc * p
     D2AsyncData_Line0x128* pAsyncData = D2_NEW_POOL_AT(pMemory, D2AsyncData_Line0x128, ".\\Src\\AsyncData.cpp", 0x128);
     memset(pAsyncData, 0, sizeof(*pAsyncData));
     pAsyncData->nFlags = 0x41737960;
-    if (!Source::SFile::ArchiveOpenD2FileWrap(szText1, &pAsyncData->pFile)) {
+    if (!Source::SFile::SFileOpenFileThunk(szText1, &pAsyncData->pFile)) {
       D2_FREE_POOL_AT(pMemory, pAsyncData, ".\\Src\\AsyncData.cpp", 0x135);
       return nullptr;
     }

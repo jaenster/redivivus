@@ -231,7 +231,7 @@ D2SoundChannelStrc * __fastcall CalcDistance(int32_t pThis, int, D2SoundChannelS
     D2SoundsTxt* pSoundsTxt = SoundHdr::SoundsGetLineBySoundId(pThis);
     for (D2SoundChannelNodeStrc* pNode = gpActiveSoundChannelsHead; pNode; pNode = pNode->pNext) {
       D2SoundChannelStrc* pChannel = pNode->pChannel;
-      if (SoundHdr::GetSoundField0x60(pChannel->nSoundId) == pSoundsTxt->nGroupStartIndex && pChannel != nExcludeChannel && !pChannel->bStopFlag) {
+      if (SoundHdr::GetSoundGroupStartIndex(pChannel->nSoundId) == pSoundsTxt->nGroupStartIndex && pChannel != nExcludeChannel && !pChannel->bStopFlag) {
         if (pSoundsTxt->Compound < 0 || SoundHdr::GetGlobal3() - pChannel->nScheduledTime <= (uint32_t)(int)pSoundsTxt->Compound) {
           return pChannel;
         }
@@ -1109,9 +1109,9 @@ void __fastcall SetLeftVolume(int32_t nKeepGroup1, int32_t nKeepGroup2) {
     do {
       int nSoundGroup;
       nChanDataPtr = pDVar1->pChannel;
-      nSoundGroup = SoundHdr::GetSoundField0x60(nChanDataPtr->nSoundId);
+      nSoundGroup = SoundHdr::GetSoundGroupStartIndex(nChanDataPtr->nSoundId);
       if (nSoundGroup != nKeepGroup1) {
-        nSoundGroup = SoundHdr::GetSoundField0x60(nChanDataPtr->nSoundId);
+        nSoundGroup = SoundHdr::GetSoundGroupStartIndex(nChanDataPtr->nSoundId);
         if (nSoundGroup != nKeepGroup2) {
           if (nChanDataPtr->nSoundId >= 0x34 && nChanDataPtr->nSoundId <= 0x47) {
             pSoundsTxtLine = SoundHdr::SoundsGetLineBySoundId(nChanDataPtr->nSoundId);
@@ -1137,9 +1137,9 @@ void __fastcall SetRightVolume(int32_t nKeepGroup1, int32_t nKeepGroup2) {
     do {
       int nSoundGroup;
       nChanDataPtr = pDVar1->pChannel;
-      nSoundGroup = SoundHdr::GetSoundField0x60(nChanDataPtr->nSoundId);
+      nSoundGroup = SoundHdr::GetSoundGroupStartIndex(nChanDataPtr->nSoundId);
       if (nSoundGroup != nKeepGroup1) {
-        nSoundGroup = SoundHdr::GetSoundField0x60(nChanDataPtr->nSoundId);
+        nSoundGroup = SoundHdr::GetSoundGroupStartIndex(nChanDataPtr->nSoundId);
         if (nSoundGroup != nKeepGroup2) {
           if (nChanDataPtr->nSoundId >= 0x48 && nChanDataPtr->nSoundId <= 0xc9) {
             pSoundsTxtLine = SoundHdr::SoundsGetLineBySoundId(nChanDataPtr->nSoundId);

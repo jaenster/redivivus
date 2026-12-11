@@ -143,7 +143,7 @@ void __fastcall DetachUnit(struct D2ClientSoundChannelStrc * pSoundEntry);
 void __fastcall StopAndDetach(struct D2ClientSoundChannelStrc * ppnParam);
 void __stdcall CleanUpGame();
 BOOL __stdcall IsInitialized();
-BOOL __stdcall IsInitializedDup();
+BOOL __stdcall IsInitialized2();
 void __stdcall UpdateNonLoopingStreams();
 uint32_t __fastcall GetStreamProgress(struct D2ClientSoundChannelStrc * pChannel);
 void __stdcall GetSoundMixerThunk();

@@ -52,7 +52,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2AsyncDataSlotStrc {
 #ifndef D2_DEFINED_D2AsyncData_Line0x128
 #define D2_DEFINED_D2AsyncData_Line0x128
 D2_PACKED_BEGIN struct __attribute__((packed)) D2AsyncData_Line0x128 {
-    /* 0x00 */ struct D2MPQFileStrc * pFile; // open MPQ file handle (set by ArchiveOpenD2FileWrap, read as struct D2MPQFileStrc* for seek/read/close)
+    /* 0x00 */ struct D2MPQFileStrc * pFile; // open MPQ file handle (set by SFileOpenFileThunk, read as struct D2MPQFileStrc* for seek/read/close)
     /* 0x04 */ struct D2PoolManagerStrc * pMemory;
     /* 0x08 */ _OVERLAPPED tOverlapped; // Offset = file position, hEvent = slot event (0040a77d/0040a787)
     /* 0x1C */ D2AsyncDataCallbackStrc tCallback; // copy of the caller's completion block

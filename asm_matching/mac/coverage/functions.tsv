@@ -2552,7 +2552,7 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 00083a8e	00083be0	338	D2Client::SKILLS::Skills::ProcessActiveStateEffects		004c72f0		D2Client/SKILLS/Skills.cpp
 00083be0	00083d2f	335	D2Client::SKILLS::Skills::CreateMissileScatter		004c7480		D2Client/SKILLS/Skills.cpp
 00083d2f	00083d50	33	D2Client::SKILLS::Skills::SetMissileDirectionCallback		004c7470		D2Client/SKILLS/Skills.cpp
-00083d50	00083dc9	121	D2Client::SKILLS::Skills::HandleUnitMessage0x16		004c7630		D2Client/SKILLS/Skills.cpp
+00083d50	00083dc9	121	D2Client::SKILLS::Skills::StartNormalAttackOnTarget		004c7630		D2Client/SKILLS/Skills.cpp
 00083dca	00083dfa	48	D2Client::SKILLS::Skills::ApplyDamageReduction		004c76d0		D2Client/SKILLS/Skills.cpp
 00083dfa	00083fa5	427	D2Client::SKILLS::Skills::SpawnRandomMissilesInArea		004c7700		D2Client/SKILLS/Skills.cpp
 00083fa5	00084024	127	D2Client::SKILLS::Skills::CreateActiveSkillStatList		004c7950		D2Client/SKILLS/Skills.cpp
@@ -2746,7 +2746,7 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 000942d4	00094326	82	D2Client::GAME::Sound::CleanUpGame		004df800		
 00094326	00094351	43	D2Client::GAME::Sound::Is3DMixerActive		004df980		
 00094351	00094363	18	D2Client::GAME::Sound::IsInitialized		004df870		
-00094363	00094375	18	D2Client::GAME::Sound::IsInitializedDup		004df880		
+00094363	00094375	18	D2Client::GAME::Sound::IsInitialized2		004df880		
 00094375	000943f3	126	D2Client::GAME::Sound::UpdateNonLoopingStreams		004df890		
 000943f3	0009440b	24	D2Client::GAME::Sound::GetStreamProgress		004df900		
 0009440b	0009453e	307	D2Client::GAME::Sound::SetSoundMixer		004e0000		
@@ -2764,7 +2764,7 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 00094c52	00094c78	38	D2Client::Sound::GetRainIntensity		004e4200		
 00094c78	00094cc6	78	D2Client::Sound::sSetVolumeForChannel		004e4240		
 00094cc6	00094cf8	50	D2Client::DataTbls::DataTbls::SoundsGetLineBySoundId		00481860		
-00094cf8	00094d1e	38	D2Client::Sound::SoundHdr::GetSoundField0x60		00481890		
+00094cf8	00094d1e	38	D2Client::Sound::SoundHdr::GetSoundGroupStartIndex		00481890		
 00094d1e	00094d47	41	D2Client::Sound::SoundHdr::GetSoundGroupSize		004818c0		D2Client/Sound/SoundHdr.cpp
 00094d47	00094d6e	39	D2Client::Sound::SoundHdr::GetSoundLoopFlag		004818f0		D2Client/Sound/SoundHdr.cpp
 00094d6e	00094d9a	44	D2Client::Sound::GetCurrentLevelId		00481780		
@@ -3758,7 +3758,7 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 000e4909	000e4d66	1117	D2Client::UI::SkillDesc::DrawSkillDmgAura		004ea790		D2Client/UI/SkillDesc.cpp
 000e4d66	000e502b	709	D2Client::UI::SkillDesc::DrawSkillDmgComplex		004eaaa0		D2Client/UI/SkillDesc.cpp
 000e502b	000e521d	498	D2Client::UI::SkillDesc::DrawSkillDmgRanged		004eaf90		D2Client/UI/SkillDesc.cpp
-000e521d	000e53f4	471	D2Client::UI::SkillDesc::DrawSkillDmgElem2HAlt		004eae70		D2Client/UI/SkillDesc.cpp
+000e521d	000e53f4	471	D2Client::UI::SkillDesc::DrawSkillDmgElem2H2		004eae70		D2Client/UI/SkillDesc.cpp
 000e5408	000e545f	87	D2Client::UI::SkillDesc::CalcEquippedAttackRate		004e9000		D2Client/UI/SkillDesc.cpp
 000e545f	000e54df	128	D2Client::UI::SkillDesc::CalcDualWieldWithAR		004e9510		D2Client/UI/SkillDesc.cpp
 000e54df	000e562b	332	D2Client::UI::SkillDesc::CalcDualWieldWithARState		004e9590		D2Client/UI/SkillDesc.cpp
@@ -5651,7 +5651,7 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 0016e684	0016e716	146	D2Common::ITEMS::ItemMods::PropertyFuncElemSkillBonus		0065e230		D2Common/ITEMS/ItemMods.cpp
 0016e716	0016e761	75	D2Common::ITEMS::ItemMods::PropertyFuncAllSkills		0065db90		
 0016e761	0016e819	184	D2Common::ITEMS::ItemMods::PropertyFuncSingleSkillBonus		0065e170		D2Common/ITEMS/ItemMods.cpp
-0016e819	0016e823	10	D2Common::ITEMS::ItemMods::PropertyFuncReturnTrue		0065e440		
+0016e819	0016e823	10	D2Common::ITEMS::ItemMods::PropertyFuncNoStat		0065e440		
 0016e823	0016e88f	108	D2Common::ITEMS::ItemMods::ApplySocketCount		0065d220		D2Common/ITEMS/ItemMods.cpp
 0016e88f	0016ec21	914	D2Common::ITEMS::ItemMods::PropertyFuncMinMaxDamagePair		0065de40		D2Common/ITEMS/ItemMods.cpp
 0016ec21	0016ee3c	539	D2Common::ITEMS::ItemMods::ApplyTripleStat		0065e070		D2Common/ITEMS/ItemMods.cpp
@@ -6668,7 +6668,7 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 001a2002	001a208c	138	D2Game::Ai::AiGeneral::GetAndRemoveMinionList		0058f440		D2Game/Ai/AiGeneral.cpp
 001a208c	001a20f7	107	D2Game::Ai::AiGeneral::ReplaceMinionList		0058f4d0		D2Game/Ai/AiGeneral.cpp
 001a20f7	001a22a1	426	D2Game::Ai::AiGeneral::RemoveMinionsFromAiIfFlag1Set2Not		0058f6c0		D2Game/Ai/AiGeneral.cpp
-001a22a1	001a22b2	17	D2Game::Ai::AiGeneral::MonsterGetUnitDataAiGeneralOffset0x3C		0058f710		D2Game/Ai/AiGeneral.cpp
+001a22a1	001a22b2	17	D2Game::Ai::AiGeneral::GetMinionSpawnClassId		0058f710		D2Game/Ai/AiGeneral.cpp
 001a22b2	001a249c	490	D2Game::Monster::AI::GetTargetWithWander		005de890		D2Game/Ai/AiTatics.cpp
 001a249c	001a25f7	347	D2Game::Monster::AI::WalkRandomOffset		005de200		D2Game/Ai/AiTatics.cpp
 001a25f7	001a26a0	169	D2Game::Monster::AI::PlanNextAiMove		005de080		D2Game/Ai/AiTatics.cpp
@@ -7178,7 +7178,7 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 001ba082	001ba157	213	D2Game::ITEMS::ItemMode::ITEMMODE_ValidateItemQuality		0055da70		D2Game/ITEMS/ItemMode.cpp
 001ba157	001ba17b	36	D2Game::ITEMS::ItemMode::RecalcAndRefreshInventory		0055df00		D2Game/ITEMS/ItemMode.cpp
 001ba17b	001ba446	715	D2Game::ITEMS::ItemMode::EquipItemToBodyLoc	D2Game/ITEMS/ItemMode.cpp	005606b0		D2Game/ITEMS/ItemMode.cpp
-001ba446	001ba44b	5	D2Game::ITEMS::ItemMode::ReturnZero3		0055f4f0		D2Game/ITEMS/ItemMode.cpp
+001ba446	001ba44b	5	D2Game::ITEMS::ItemMode::OnInventoryRefreshed		0055f4f0		D2Game/ITEMS/ItemMode.cpp
 001ba44b	001ba618	461	D2Game::ITEMS::ItemMode::sCheckWeaponSkills		0055c5c0		D2Game/ITEMS/ItemMode.cpp
 001ba618	001baa4a	1074	D2Game::ITEMS::ItemMode::EquipItemToSwapBodyLoc	D2Game/ITEMS/ItemMode.cpp	00563d20		D2Game/ITEMS/ItemMode.cpp
 001baa4a	001bad4c	770	D2Game::ITEMS::ItemMode::RemoveItemFromBelt	D2Game/ITEMS/ItemMode.cpp	005608c0		D2Game/ITEMS/ItemMode.cpp
@@ -7679,7 +7679,7 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 001ec51c	001ec714	504	D2Game::Objects::Objects::PlaceAtRandomPosition		00550380		D2Game/OBJECTS/Objects.cpp
 001ec714	001ec7f1	221	D2Game::Objects::Objects::OBJECT_SpawnBonusChest		00551150		D2Game/OBJECTS/Objects.cpp
 001ec7f1	001ec8d3	226	D2Game::Objects::Objects::sSelectRandomShrineType		0054f770		D2Game/OBJECTS/Objects.cpp
-001ec8d3	001ec8dd	10	D2Game::Objects::AlwaysReturnOne		00551ff0		D2Game/OBJECTS/Objects.cpp
+001ec8d3	001ec8dd	10	D2Game::Objects::PopulateFuncNone		00551ff0		D2Game/OBJECTS/Objects.cpp
 001ec8dd	001ecad8	507	D2Game::Objects::Objects::PopulateGridObjects		00552000		D2Game/OBJECTS/Objects.cpp
 001ecad8	001ecc1d	325	D2Game::Objects::Objects::PopulateGridItems		00552140		D2Game/OBJECTS/Objects.cpp
 001ecc1d	001ecc46	41	D2Game::Objects::Objects::ArmorWeapon::RollArmorStand		005523c0		D2Game/OBJECTS/Objects.cpp
@@ -8114,7 +8114,7 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 0020a7a1	0020a91b	378	D2Game::PLAYER::PlayerSave::sCreatePlayerUnit		00532590		
 0020a91b	0020a9b6	155	D2Game::PLAYER::PlayerSave::LoadPlayerFromSaveFile		00534330		
 0020a9b6	0020ac18	610	D2Game::PLAYER::PlayerSave::LoadOrCreatePlayerUnit		005345a0		
-0020ac18	0020ac1f	7	D2Game::PLAYER::PlayerSave2::LoadOldSavegameReturnZero		00568db0		
+0020ac18	0020ac1f	7	D2Game::PLAYER::PlayerSave2::Unknown1		00568db0		
 0020ac1f	0020acba	155	D2Game::PLAYER::PlayerSave2::GetItemIndexInList		00568dc0		D2Game/PLAYER/PlrSave2.cpp
 0020acba	0020adb0	246	D2Game::PLAYER::PlayerSave2::SaveMercData		00568e60		
 0020adb0	0020b27f	1231	D2Game::PLAYER::PlayerSave2::SaveHeader	D2Game/PLAYER/PlrSave2.cpp	00568f20		D2Game/PLAYER/PlrSave2.cpp
@@ -10220,13 +10220,13 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 002bb91d	002bbace	433	D2Launch::MainMenus::UIMenuEnterEmailAddress		00436d50		
 002bbace	002bbae3	21	D2Launch::MainMenus::EditboxCallbackMainMenuEnterEmailCleanup		00436d40		
 002bbae3	002bbb4d	106	D2Launch::MainMenus::EnterEmailCleanup		00436cf0		
-002bbb4d	002bbb57	10	D2Launch::MainMenus::ReturnOnePump		00436e90		
+002bbb4d	002bbb57	10	D2Launch::MainMenus::EnterEmailAddressPump		00436e90		
 002bbb57	002bbb69	18	D2Launch::MainMenus::EnterEmailCallback		00436ea0		
 002bbb69	002bbd8d	548	D2Launch::MainMenus::UIMenuYouWereDisconnectedFromBattleNet		00436f30		
 002bbd8d	002bbda2	21	D2Launch::MainMenus::EditboxCallbackMainMenuShowDisconnectMessage		00436f20		
 002bbda2	002bbe39	151	D2Launch::MainMenus::ShowDisconnectMessage		00436eb0		
 002bbe39	002bbf9d	356	D2Launch::MainMenus::MAINMENU_Unused21		004378d0		
-002bbf9d	002bbfb2	21	D2Launch::MainMenus::OnPressShowDisconnectedFromBattleNet2Alt2		00437710		
+002bbf9d	002bbfb2	21	D2Launch::MainMenus::OnPressShowDisconnectedFromBattleNet2ForBnetDisconnected		00437710		
 002bbfb2	002bbfc7	21	FUN_002bbfb2		004370b0		
 002bbfc7	002bc13a	371	D2Launch::MainMenus::UIMenuYouWereDisconnectedFromBattleNet2		004370c0		
 002bc13a	002bc14f	21	D2Launch::MainMenus::OnPressChangePassword2		004371b0		
@@ -10393,14 +10393,14 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 002c56cd	002c570a	61	D2Launch::MainMenus::FUN_002c56cd				D2Launch/Src/MainMenus.cpp
 002c570a	002c5747	61	D2Launch::MainMenus::CheckCharNameChar		0042fde0		
 002c5747	002c575c	21	D2Launch::MainMenus::EditboxCallbackMainMenuValidatePasswordChangeForm		00433be0		D2Launch/Src/MainMenus.cpp
-002c575c	002c5766	10	D2Launch::MainMenus::EditBoxFilterReturnTrueForMainMenuAgain		0042fe60		
+002c575c	002c5766	10	D2Launch::MainMenus::EditBoxFilterLoginPassword		0042fe60		
 002c5766	002c57e4	126	D2Launch::MainMenus::ValidatePasswordChangeForm		004306c0		
 002c57e4	002c57f8	20	D2Launch::MainMenus::SetGlobalValue3		0042ff10		D2Launch/Src/MainMenus.cpp
 002c57f8	002c58e5	237	D2Launch::MainMenus::UpdateIPAddressDisplay		0042ff20		
 002c58e5	002c5a7b	406	D2Launch::MainMenus::UIMenuTCPIPOptions		0042ffe0		
 002c5a7b	002c5d16	667	D2Launch::MainMenus::UIMenuCreateBattleNetAccount		004301a0		
 002c5d16	002c5d53	61	D2Launch::MainMenus::CheckGameNameChar		0042fe70		
-002c5d53	002c5d5d	10	D2Launch::MainMenus::EditBoxFilterReturnTrueForBnetAccountForms		0042ff00		
+002c5d53	002c5d5d	10	D2Launch::MainMenus::EditBoxFilterBnetAccountFormsPassword		0042ff00		
 002c5d5d	002c6282	1317	D2Launch::MainMenus::UIMenuShowTermsOfService	D2Launch/Src/MainMenus.cpp	00433810		D2Launch/Src/MainMenus.cpp
 002c6282	002c62b6	52	D2Launch::MainMenus::PollRevisionCheckPump		00430400		D2Launch/Src/MainMenus.cpp
 002c62b6	002c632a	116	D2Launch::MainMenus::UIMenuBackgroundAndExpansionText		00430390		D2Launch/Src/MainMenus.cpp
@@ -11027,7 +11027,7 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 002ea8d9	002ea97b	162	Fog::Src::AsyncData::GetResult		0040a9e0		Fog/Src/AsyncData.cpp
 002ea97b	002ea9e5	106	Fog::Src::AsyncData::GetReadSize		0040aa40		Fog/Src/AsyncData.cpp
 002ea9e5	002eab34	335	Fog::Src::AsyncData::Free	Fog/Src/AsyncData.cpp	0040ab00		Fog/Src/AsyncData.cpp
-002eab34	002eab3b	7	Fog::GetAsyncFileCountReturnZero2		0040abe0		
+002eab34	002eab3b	7	Fog::GetAsyncFileCount		0040abe0		
 002eab3c	002eb296	1587	Fog::Skills::SKILLS_CompileSkillFormula		006c0bc0		
 002eb300	002ec5b1	1389	Fog::ParseCalcExpression		006c1ae0		
 002ec6d4	002ec6ff	43	Fog::BitBuffer::SetBitAtOffset		00410b10		
@@ -11101,7 +11101,7 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 002ef35f	002ef3cd	110	Fog::ErrorManager::FOG_GetModuleDirectory		0040c220		Fog/Src/ErrorManager.cpp
 002ef3cd	002ef3d4	7	Fog::Src::ErrorManager::ERRORMANAGER_ReturnFalse			1	Fog/Src/ErrorManager.cpp
 002ef3d4	002ef50d	313	Fog::Source::SFile::InitFileSystem		00406870		Fog/Src/ErrorManager.cpp
-002ef50d	002ef516	9	Fog::Source::SFile::ArchiveOpenD2FileWrap		004068e0		Fog/Src/ErrorManager.cpp
+002ef50d	002ef516	9	Fog::Source::SFile::SFileOpenFileThunk		004068e0		Fog/Src/ErrorManager.cpp
 002ef516	002ef51f	9	Fog::Source::SFile::ErrorManagerFCloseFile		004068f0		Fog/Src/ErrorManager.cpp
 002ef51f	002ef55f	64	Fog::Source::SFile::ErrorManagerFReadFile		00406900		Fog/Src/ErrorManager.cpp
 002ef55f	002ef568	9	Fog::Source::SFile::ErrorManagerFGetFileSize		00406930		Fog/Src/ErrorManager.cpp

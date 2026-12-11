@@ -720,7 +720,7 @@ BOOL __fastcall CltStFuncFindTeleportPositionForTarget(D2UnitStrc * pUnit, eD2Sk
       if (pPlayerUnit_lcl) {
         bInMeleeRange = D2Common::Units::IsInMeleeRange(pUnit, pPlayerUnit_lcl, 0);
         if (bInMeleeRange) {
-          bInMeleeRange = Skills::HandleUnitMessage0x16(pUnit, pPlayerUnit_lcl);
+          bInMeleeRange = Skills::StartNormalAttackOnTarget(pUnit, pPlayerUnit_lcl);
           return bInMeleeRange;
         }
       }
@@ -878,7 +878,7 @@ BOOL __fastcall CltStFuncCalcWhirlwindDestViaPathfind(D2UnitStrc * pUnit, eD2Ski
 
     D2UnitStrc* pTarget = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
     if (pTarget && D2Common::Units::IsInMeleeRange(pUnit, pTarget, 0)) {
-      return Skills::HandleUnitMessage0x16(pUnit, pTarget);
+      return Skills::StartNormalAttackOnTarget(pUnit, pTarget);
     }
 
     BOOL bIsPlayer = D2Common::Units::GetTypeInline(pUnit) == UNIT_PLAYER;

@@ -4724,7 +4724,7 @@
         "GetSkillLevel",
         "GetMaxLevelForSkill",
         "AllocSkillPoint",
-        "ReturnZero3",
+        "OnInventoryRefreshed",
         "UpdatePassivesAndPets"
       ],
       "usedTypes": [
@@ -6272,7 +6272,7 @@
         "SetCursorItem",
         "PutItemOnCursor",
         "RecalcAndRefreshInventory",
-        "ReturnZero3",
+        "OnInventoryRefreshed",
         "SetEvent",
         "RemoveItem",
         "Unknown5",
@@ -6340,7 +6340,7 @@
         "EditItemDataItemFlag",
         "RecalcAndRefreshInventory",
         "RecalcAllEquippedStats",
-        "ReturnZero3"
+        "OnInventoryRefreshed"
       ],
       "usedTypes": [
         "D2InventoryStrc",

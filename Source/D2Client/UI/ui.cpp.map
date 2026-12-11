@@ -340,7 +340,7 @@
       ]
     },
     {
-      "name": "GoldInputCallbackReturnZero",
+      "name": "Unknown5",
       "address": "00437d10",
       "lines": [
         {
@@ -350,7 +350,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "GoldInputCallbackReturnZero"
+        "Unknown5"
       ],
       "dh": "8db8909c"
     },
@@ -1747,7 +1747,7 @@
       "dh": "1210761a"
     },
     {
-      "name": "GoldInputCallbackReturnZero2",
+      "name": "GoldInputOnEnterCallback",
       "address": "00453fd0",
       "lines": [
         {
@@ -1757,7 +1757,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "GoldInputCallbackReturnZero2"
+        "GoldInputOnEnterCallback"
       ],
       "dh": "0fe6e601"
     },

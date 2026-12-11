@@ -93,7 +93,7 @@ int __fastcall SetLineCellTextW(::D2WinTextBox * pnTextBox, uint16_t * wszText, 
 void __fastcall SetActive(::D2WinTextBox * pTextBox, BOOL bActive);
 // Body is only the halt at D2WinTextBox.cpp line 814.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-void __stdcall HaltLine814();
+void __stdcall Unknown1();
 // Returns GetMaxValue of the text box's scrollbar; halts (lines 1400/1401) on NULL or a non-FORM_TextBox control.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 int __fastcall GetScrollbarMaxValue(::D2WinTextBox * pTextBox);

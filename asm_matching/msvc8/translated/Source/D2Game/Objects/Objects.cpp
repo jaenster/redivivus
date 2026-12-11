@@ -243,7 +243,7 @@ D2ObjectPopulateEntryStrc gaObjectPopulateTable[7] = {
     },
     {
         /* .nEnabled = */ 0x1,
-        /* .pfnPopulate = */ &D2Game::Objects::AlwaysReturnOne
+        /* .pfnPopulate = */ &D2Game::Objects::PopulateFuncNone
     },
     {
         /* .nEnabled = */ 0x1,
@@ -1806,7 +1806,7 @@ D2UnitStrc * __fastcall PopulateFuncCrate(::SGAMEDATA * pGame, D2RoomStrc * pRoo
 }
 
 // 1.14d mac: 001ec8d3
-int32_t __fastcall AlwaysReturnOne(::SGAMEDATA * pGame, D2RoomStrc * pRoom, D2DrlgRoomCoordsStrc * pRoomCoords) {
+int32_t __fastcall PopulateFuncNone(::SGAMEDATA * pGame, D2RoomStrc * pRoom, D2DrlgRoomCoordsStrc * pRoomCoords) {
     return 1;
 }
 

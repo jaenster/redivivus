@@ -2191,7 +2191,7 @@ void __fastcall CreateMissileScatter(D2UnitStrc * pUnit, D2SkillArgStrc * pSkill
 }
 
 // 1.14d mac: 00083d50
-BOOL __fastcall HandleUnitMessage0x16(D2UnitStrc * pUnit, D2UnitStrc * pTargetUnit) {
+BOOL __fastcall StartNormalAttackOnTarget(D2UnitStrc * pUnit, D2UnitStrc * pTargetUnit) {
     D2ServerMessageHandleStrc nMsgHandle;
     memset(&nMsgHandle, 0, sizeof(nMsgHandle));
     nMsgHandle.nSkillId = 0;

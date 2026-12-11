@@ -689,7 +689,7 @@ D2_INLINE void __fastcall SetMonsterDataFlags(D2UnitStrc * pUnit, uint16_t nFlag
     pMonDataPtr->eMonsterType &= ~nFlagMask;
 }
 
-// SetMonsterDataField0x26 as SpawnMonster expands it.
+// SetBossNo as SpawnMonster expands it.
 static inline void MONSTER_SetBossNoInline(D2UnitStrc * pUnit, int16_t nBossNo) {
     if (::D2Common::Units::GetTypeInline(pUnit) != UNIT_MONSTER) {
       return;
@@ -711,7 +711,7 @@ int16_t __fastcall GetBossNo(D2UnitStrc * pUnit) {
     return pUnit->pUnitData.pUnitDataMonster->nBossNo;
 }
 
-void __fastcall SetMonsterDataField0x26(D2UnitStrc * pUnit, int16_t nBossNo) {
+void __fastcall SetBossNo(D2UnitStrc * pUnit, int16_t nBossNo) {
     MONSTER_SetBossNoInline(pUnit, nBossNo);
 }
 
@@ -3593,7 +3593,7 @@ D2UnitStrc * __fastcall SpawnUniqueMonster(::SGAMEDATA * pGame, D2RoomStrc * pRo
       }
     }
 
-    SetMonsterDataField0x26(pUnit, (int16_t)nClassId);
+    SetBossNo(pUnit, (int16_t)nClassId);
     memset(abUsedUMods, 0, D2Common::ITEMS::Items::sgptDataTable->nTxtMonUmodSize);
     bHasAuraEnchant = FALSE;
     nUModCount = CountActiveUMods(pUModList);

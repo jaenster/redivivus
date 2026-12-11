@@ -578,7 +578,7 @@ void __fastcall SetActive(::D2WinTextBox * pTextBox, BOOL bActive) {
 
 // Body is only the halt at D2WinTextBox.cpp line 814.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-void __stdcall HaltLine814() {
+void __stdcall Unknown1() {
     Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x32e);
     exit(-1);
 }

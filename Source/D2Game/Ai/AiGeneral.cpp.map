@@ -870,7 +870,7 @@
       ]
     },
     {
-      "name": "MonsterGetUnitDataAiGeneralOffset0x3C",
+      "name": "GetMinionSpawnClassId",
       "address": "0058f710",
       "lines": [
         {
@@ -880,7 +880,7 @@
       ],
       "namespace": "D2Game::Ai::AiGeneral",
       "calledFunctions": [
-        "MonsterGetUnitDataAiGeneralOffset0x3C"
+        "GetMinionSpawnClassId"
       ],
       "usedTypes": [
         "D2UnitStrc",

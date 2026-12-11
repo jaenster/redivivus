@@ -593,7 +593,7 @@
       ]
     },
     {
-      "name": "HaltLine814",
+      "name": "Unknown1",
       "address": "004fbdc0",
       "lines": [
         {
@@ -603,7 +603,7 @@
       ],
       "namespace": "D2Win::Src::D2WinTextBox",
       "calledFunctions": [
-        "HaltLine814",
+        "Unknown1",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"

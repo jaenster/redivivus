@@ -124,7 +124,7 @@ void * __fastcall MoveArgumentToEAX14(void * pParam);
 void * __fastcall MoveArgumentToEAX15(void * pParam);
 void * __fastcall MoveArgumentToEAX16(void * pParam);
 void * __fastcall MoveArgumentToEAX17(void * pParam);
-int GoldInputCallbackReturnZero();
+int Unknown5();
 void __stdcall InputClearChatMessages(struct D2UIMouseMsgStrc * pMsg);
 struct DC6 * __fastcall ArchiveLoadOverlayImageUsedInGame(char * pFilename);
 void __stdcall InitGlobalsWithColors();
@@ -166,7 +166,7 @@ uint16_t * __fastcall GetLevelNameByLevelId(eD2LevelId eLevel);
 void __stdcall DropCursorItemOnGround();
 void __stdcall CloseCurrentDialog();
 int __stdcall DialogCloseCallback();
-int GoldInputCallbackReturnZero2();
+int GoldInputOnEnterCallback();
 int __stdcall GoldDialogScrollCallback();
 // Activate callback of the gold dialog's confirm button: closes the dialog and sends the gold transaction for the entered amount. No arguments and a plain RET, so it fits the cdecl fpButtonOnActivate slot.
 int GoldDialogConfirmCallback();

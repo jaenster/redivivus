@@ -2919,7 +2919,7 @@ uint32_t * __fastcall Unknown1(uint32_t * pObject) {
     return pObject;
 }
 
-int GoldInputCallbackReturnZero() {
+int Unknown5() {
     return 0;
 }
 
@@ -4297,7 +4297,7 @@ int __stdcall DialogCloseCallback() {
     return 0;
 }
 
-int GoldInputCallbackReturnZero2() {
+int GoldInputOnEnterCallback() {
     return 0;
 }
 
@@ -4476,7 +4476,7 @@ void __fastcall ShowGoldTransactionDialog(int32_t nTransactionType) {
 
     gpCurrentDialog = (::SpinnerWrapper*)new SpinnerWrapperClass(0xdf, 0xdb, 0, (fpSpinnerRepeatAction)GoldDialogScrollCallback);
     Dialog::AllocDialogSub(Dialog::gpDialog, gpCurrentDialog, 0, 0);
-    gpDialogDefaultActionCallback = (::EditBoxWrapper*)new EditBoxWrapperClass(0x102, 0xe4, 100, 1, pnCurrentGold, 10, GoldInputCallbackReturnZero2, 1);
+    gpDialogDefaultActionCallback = (::EditBoxWrapper*)new EditBoxWrapperClass(0x102, 0xe4, 100, 1, pnCurrentGold, 10, GoldInputOnEnterCallback, 1);
     Dialog::AllocDialogSub(Dialog::gpDialog, gpDialogDefaultActionCallback, 0, 0);
     if (gpDialogDefaultActionCallback) {
         gpDialogDefaultActionCallback->pVtable->SetKeyRepeat(gpDialogDefaultActionCallback, 1);

@@ -72,7 +72,7 @@
       ]
     },
     {
-      "name": "LoadOldSavegameReturnZero",
+      "name": "Unknown1",
       "address": "00568db0",
       "lines": [
         {
@@ -82,7 +82,7 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerSave2",
       "calledFunctions": [
-        "LoadOldSavegameReturnZero"
+        "Unknown1"
       ],
       "dh": "0a96c52a"
     },
@@ -911,7 +911,7 @@
         "GetPlayerClassId",
         "CreateUnit",
         "LinkPlayerToUnit",
-        "ReturnVoid",
+        "Unknown1",
         "SendInitUnitPacket",
         "GetAct",
         "PlayerInitBaseStats",
@@ -1544,7 +1544,7 @@
         "LoadMerc2",
         "PlrSaveLoadItemsFromBuffer",
         "RecalcAndRefreshInventory",
-        "ReturnZero3",
+        "OnInventoryRefreshed",
         "CheckForModeZeroDeath",
         "GetMaxLifeFromUnit",
         "SetUnitStat"

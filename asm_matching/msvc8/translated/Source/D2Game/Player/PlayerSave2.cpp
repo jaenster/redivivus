@@ -59,7 +59,7 @@ int32_t __fastcall FindEndOfString(char * szString, int32_t nMaxSize) {
 }
 
 // 1.14d mac: 0020ac18
-int __fastcall LoadOldSavegameReturnZero(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+int __fastcall Unknown1(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     return 0;
 }
 
@@ -693,7 +693,7 @@ static int32_t __stdcall sCreateNewCharacter(::SGAMEDATA * pGameStrc, D2ClientSt
     uint32_t nClassId = GAME::Clients::GetPlayerClassId(pSaveContext);
     D2UnitStrc* pUnit = UNIT::SUnit::CreateUnit(UNIT_PLAYER, nClassId, 0, 0, pGameStrc, nullptr, 0, 0, 0);
     LinkPlayerToUnit(pGameStrc, pUnit, pSaveContext);
-    GAME::Clients::ReturnVoid(pSaveContext, 0, 1);
+    GAME::Clients::Unknown1(pSaveContext, 0, 1);
     UNIT::SUnitMsg::SendInitUnitPacket(pGameStrc, pUnit, pSaveContext);
     uint8_t byAct = GAME::Clients::GetAct(pSaveContext);
     UNIT::SUnitMsg::PlayerInitBaseStats(pGameStrc, pUnit, byAct);
@@ -1246,7 +1246,7 @@ int __fastcall LoadMerc2(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2UnitStrc *
       }
 
       ITEMS::ItemMode::RecalcAndRefreshInventory(pGame, pUnit, 0, 0);
-      ITEMS::ItemMode::ReturnZero3(pGame, pUnit, 0);
+      ITEMS::ItemMode::OnInventoryRefreshed(pGame, pUnit, 0);
       bIsDead = UNIT::SUnit::CheckForModeZeroDeath(pUnit);
       if (!bIsDead) {
         D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_hitpoints, D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pUnit), (uint16_t)bIsDead);

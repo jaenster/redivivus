@@ -424,8 +424,8 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "IsInitializedDup",
-        "GetSoundField0x60",
+        "IsInitialized2",
+        "GetSoundGroupStartIndex",
         "GetSoundGroupSize",
         "GetSoundIdByChannelHandle"
       ],
@@ -1153,7 +1153,7 @@
         "UnrecoverableInternalErrorHalt",
         "exit",
         "GetSoundIdByChannelHandle",
-        "GetSoundField0x60",
+        "GetSoundGroupStartIndex",
         "StopUnitSoundByIndex"
       ],
       "usedTypes": [
@@ -1184,7 +1184,7 @@
         "UpdateNeutralSound",
         "sTxtGetSoundIdLineFromUnit",
         "GetSoundIdByChannelHandle",
-        "GetSoundField0x60",
+        "GetSoundGroupStartIndex",
         "GetSoundChannel",
         "StopUnitSoundByIndex",
         "StopChannelGracefully",
@@ -1228,7 +1228,7 @@
         "UnrecoverableInternalErrorHalt",
         "exit",
         "GetSoundIdByChannelHandle",
-        "GetSoundField0x60",
+        "GetSoundGroupStartIndex",
         "StopUnitSoundByIndex"
       ],
       "usedTypes": [

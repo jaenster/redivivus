@@ -78,7 +78,7 @@ void __fastcall GetAndRemoveMinionList(struct D2UnitStrc * pUnit, int * pOwnerId
 void __fastcall ReplaceMinionList(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nUnitGUID, eD2UnitType eUnitType, int32_t nParam, BOOL bTransferBoss, struct D2MonsterDataMinionList * pMinionList);
 // Conditionally manages minion ownership based on AI flags 1 and 2. If flag 1 is set and flag 2 is NOT set, detaches all minions from the owner (resets their nOwnerGUIDEx to -1). If both flags are set, calls AddMinionToAi instead. No-ops when flag 1 is clear.
 void __fastcall RemoveMinionsFromAiIfFlag1Set2Not(struct D2UnitStrc * pUnit);
-int32_t __fastcall MonsterGetUnitDataAiGeneralOffset0x3C(struct D2UnitStrc * pUnit);
+int32_t __fastcall GetMinionSpawnClassId(struct D2UnitStrc * pUnit);
 // Propagates an AI command (from pAiArguments) to every minion in pOwner's owner's pMinionList. For each resolved minion, allocates a D2MonsterAiCmdStrc via CreateAiCmdStrc, copies the 5 command args from pAiArguments, and sets the minion's pCmdCurrent to the new node. Effectively issues a coordinated AI command to all minions of the owner chain.
 void __fastcall CreateMinion(::SGAMEDATA * pGame, struct D2UnitStrc * pOwner, struct D2MonsterAiCmdStrc * pAiArguments);
 // @sourcefile .\Ai\AiGeneral.cpp

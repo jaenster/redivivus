@@ -2967,7 +2967,7 @@ int32_t __fastcall GetUnitWalkVelocity(D2UnitStrc * pUnit) {
 int32_t __fastcall GetSummonMonsterClassId(D2UnitStrc * pUnit, int32_t bUseMonsterSpawnData, int32_t nSkillId, int32_t nSummonParam, int * pPtr, int * pnSpawnX, int * pnSpawnY) {
     int32_t nMonsterClassId = D2Common::Monsters::MONSTERS::SummonOrSpawnMode(pUnit, bUseMonsterSpawnData, nSkillId, nSummonParam, pPtr, pnSpawnX, pnSpawnY);
     if (nMonsterClassId < 0 || nMonsterClassId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
-      nMonsterClassId = Ai::AiGeneral::MonsterGetUnitDataAiGeneralOffset0x3C(pUnit);
+      nMonsterClassId = Ai::AiGeneral::GetMinionSpawnClassId(pUnit);
       if (nMonsterClassId <= 0 || nMonsterClassId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
         nMonsterClassId = -1;
       }

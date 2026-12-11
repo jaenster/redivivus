@@ -224,7 +224,7 @@ D2SoundsTxt * __fastcall SoundsGetLineBySoundId(int32_t nSoundId) {
 }
 
 // 1.14d mac: 00094cf8
-int __fastcall GetSoundField0x60(int32_t nSoundId) {
+int __fastcall GetSoundGroupStartIndex(int32_t nSoundId) {
     D2SoundsTxt* pSound = pTxtSounds;
     if (!pSound) {
       return 0;
@@ -773,7 +773,7 @@ void __fastcall LoadSoundFile(int32_t nSoundId, int32_t bForceSync, int32_t bRes
     char szPath[0x50];
     D2MPQFileStrc* pMpqFile;
     BuildSoundPath(nSoundId, szPath);
-    if (!Fog::Source::SFile::ArchiveOpenD2FileWrap(szPath, &pMpqFile)) {
+    if (!Fog::Source::SFile::SFileOpenFileThunk(szPath, &pMpqFile)) {
       pSound->bFileNotFound = 1;
       return;
     }

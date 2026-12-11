@@ -1808,7 +1808,7 @@
       ]
     },
     {
-      "name": "AlwaysReturnOne",
+      "name": "PopulateFuncNone",
       "address": "00551ff0",
       "lines": [
         {
@@ -1818,7 +1818,7 @@
       ],
       "namespace": "D2Game::Objects::Objects",
       "calledFunctions": [
-        "AlwaysReturnOne"
+        "PopulateFuncNone"
       ],
       "usedTypes": [
         "D2DrlgRoomCoordsStrc",

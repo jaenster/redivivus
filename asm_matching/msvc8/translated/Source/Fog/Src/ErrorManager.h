@@ -89,7 +89,7 @@ void __fastcall InitErrorManager(char * dwUnused1, char * szText, BOOL bLogGameS
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog) || defined(D2_MODULE_crashy)
 void __fastcall Unknown1(uint32_t dwThreadId, HANDLE hThread);
-BOOL __stdcall ReturnZeroCallback(char * szFileName, void * pContext);
+BOOL __stdcall FindSymbolFileDefaultCallback(char * szFileName, void * pContext);
 void __fastcall Unknown2(uint32_t dwThreadId, HANDLE hThread);
 void __fastcall Unknown3(uint32_t dwThreadId, HANDLE hThread);
 void __fastcall Unknown4(uint32_t dwThreadId, HANDLE hThread);

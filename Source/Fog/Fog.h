@@ -105,7 +105,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2AsyncDataCallbackStrc {
 #ifndef D2_DEFINED_D2AsyncData_Line0x128
 #define D2_DEFINED_D2AsyncData_Line0x128
 D2_PACKED_BEGIN struct __attribute__((packed)) D2AsyncData_Line0x128 {
-    /* 0x00 */ struct D2MPQFileStrc * pFile; // open MPQ file handle (set by ArchiveOpenD2FileWrap, read as struct D2MPQFileStrc* for seek/read/close)
+    /* 0x00 */ struct D2MPQFileStrc * pFile; // open MPQ file handle (set by SFileOpenFileThunk, read as struct D2MPQFileStrc* for seek/read/close)
     /* 0x04 */ struct D2PoolManagerStrc * pMemory;
     /* 0x08 */ _OVERLAPPED tOverlapped; // Offset = file position, hEvent = slot event (0040a77d/0040a787)
     /* 0x1C */ D2AsyncDataCallbackStrc tCallback; // copy of the caller's completion block
@@ -648,7 +648,7 @@ struct QServer {
 // Functions
 namespace Fog {
 BOOL __stdcall D2CheckExpansionGame();
-int32_t __stdcall GetAsyncFileCountReturnZero2();
+int32_t __stdcall GetAsyncFileCount();
 void __stdcall Unknown7();
 float __stdcall MathSinTableF32GetOffset(int32_t findex);
 float __stdcall MathSinTableF32Get(uint32_t findex);
@@ -718,7 +718,7 @@ uint16_t __stdcall HashForName(char * szText);
 } // namespace Fog::SMem
 namespace Fog::Source::SFile {
 void __fastcall InitFileSystem(BOOL bResult, BOOL bSeekOptimization);
-int32_t __fastcall ArchiveOpenD2FileWrap(char * szFilename, struct D2MPQFileStrc * * ppFile);
+int32_t __fastcall SFileOpenFileThunk(char * szFilename, struct D2MPQFileStrc * * ppFile);
 void __fastcall ErrorManagerFCloseFile(struct D2MPQFileStrc * pMPQFile);
 // NOTE: Register params: pFileHandle (ECX): D2MPQFileStrc *, pOutputBuffer (EDX): void *
 int __fastcall ErrorManagerFReadFile(struct D2MPQFileStrc * pFileHandle, void * pOutputBuffer, uint32_t nBytesToRead, uint32_t * pBytesRead, LPOVERLAPPED lpOverlapped, struct D2StormAsyncCompletionStrc * pCompletion, int dwReadFlags);

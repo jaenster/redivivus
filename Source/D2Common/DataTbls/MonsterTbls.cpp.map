@@ -1096,7 +1096,7 @@
       ]
     },
     {
-      "name": "HaltLine1710",
+      "name": "Unknown1",
       "address": "00654f00",
       "lines": [
         {
@@ -1106,7 +1106,7 @@
       ],
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "calledFunctions": [
-        "HaltLine1710",
+        "Unknown1",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"

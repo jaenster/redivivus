@@ -661,7 +661,7 @@ addr	class	win_addr	evidence
 002ba5e9	shared-unpaired	0043b890	same BNet pump body (pfnWaitForLogonResponse, IsSocketConnected, GetGlobalValue2); win PollBNConnectionPump
 002ba636	shared-unpaired	0043b8e0	pfnWaitForCreateAccountResponse + pfnDisconnect, same flow; win HandleBnetConnect1 identical shape
 002ba694	shared-unpaired	0043b940	pfnWaitForChangePasswordResponse + pfnDisconnect, same flow; win PumpChangePasswordResponse identical shape
-002bbb4d	shared-unpaired	00436e90	ReturnOnePump: returns 1
+002bbb4d	shared-unpaired	00436e90	EnterEmailAddressPump: returns 1
 002bc7d4	shared-unpaired	00437a70	SStrHash lookup walking gpRealmCharListCache with expiry tick; win GetCachedRealmData same job
 002bcb53	mac-only		wrapper: CHARSEL_PopulateCharList(&DAT_0054a2e8) + ResetCharListUI; win 0043b490 is a different function
 002bcce5	mac-only		UI-only reset after FreeSelectedChar; no Windows twin per decompile

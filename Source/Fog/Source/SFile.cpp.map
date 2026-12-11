@@ -37,7 +37,7 @@
       ]
     },
     {
-      "name": "ArchiveOpenD2FileWrap",
+      "name": "SFileOpenFileThunk",
       "address": "004068e0",
       "lines": [
         {
@@ -47,7 +47,7 @@
       ],
       "namespace": "Fog::Source::SFile",
       "calledFunctions": [
-        "ArchiveOpenD2FileWrap",
+        "SFileOpenFileThunk",
         "SFileOpenFile"
       ],
       "usedTypes": [

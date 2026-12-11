@@ -2065,7 +2065,7 @@ static int32_t __stdcall sOldSaveGameLoadingPart8(D2UnitStrc * pUnit, uint8_t * 
           }
 
           ITEMS::ItemMode::RecalcAndRefreshInventory(pGame, pMerc, 0, 0);
-          ITEMS::ItemMode::ReturnZero3(pGame, pMerc, 0);
+          ITEMS::ItemMode::OnInventoryRefreshed(pGame, pMerc, 0);
           D2Common::Stats::StatsEx::SetUnitStat(pMerc, UNITSTAT_hitpoints, D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pMerc), 0);
           Monster::MonsterAI::SendMercPackets(pGame, pUnit, 1);
           *pnBytesConsumed = pdwReadPos + nItemBytes - pStart;
@@ -2201,7 +2201,7 @@ int32_t __fastcall SeverLoadFromOldSavegame(::SGAMEDATA * pGame, D2ClientStrc * 
       return nResult;
     }
 
-    PlayerSave2::LoadOldSavegameReturnZero(pGame, pUnit);
+    PlayerSave2::Unknown1(pGame, pUnit);
     if (eLeftSkill != SKILL_Attack) {
       SKILLS::SkillsServer::SelectSkill(pUnit, 1, eLeftSkill, -1);
     }

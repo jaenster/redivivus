@@ -32,7 +32,7 @@
       ]
     },
     {
-      "name": "ReturnZeroCallback",
+      "name": "FindSymbolFileDefaultCallback",
       "address": "00402370",
       "lines": [
         {
@@ -42,7 +42,7 @@
       ],
       "namespace": "Fog::Src::ErrorManager",
       "calledFunctions": [
-        "ReturnZeroCallback"
+        "FindSymbolFileDefaultCallback"
       ],
       "dh": "bf7234d0",
       "paramStorage": [

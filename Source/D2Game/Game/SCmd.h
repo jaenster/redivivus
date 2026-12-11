@@ -573,7 +573,7 @@ void __fastcall SendWaypointList(struct D2ClientStrc * pClient, struct D2GSPacke
 void __fastcall SendScoreUpdate(struct D2ClientStrc * pClient, uint32_t nUnitGUID, uint16_t wKillCountArg);
 // Body is only the halt at line 2740.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-void __stdcall HaltLine2740();
+void __stdcall Unknown2();
 void __fastcall SendMissileData(struct D2ClientStrc * pClient, struct D2GSPacketSrv0x73 * pMissileData);
 void __fastcall SendSynchDeadBody(struct D2ClientStrc * pClient, struct D2UnitStrc * pOwnerUnit, struct D2UnitStrc * pCorpseUnit, uint8_t byCorpseFlagArg);
 // @sourcefile .\GAME\SCmd.cpp

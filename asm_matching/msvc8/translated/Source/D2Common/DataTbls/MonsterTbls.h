@@ -266,7 +266,7 @@ void __stdcall FreeParsedTC();
 struct D2ParsedTreasureClassStrc * __stdcall TcFindTreasureClassByName(char * szText);
 // Body is only the halt at line 1710.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-void __stdcall HaltLine1710();
+void __stdcall Unknown1();
 // Compile body locations txt - monster hit location armor percentages
 void __fastcall LoadMonItemPercentTxt(struct D2PoolManagerStrc * pMemory);
 void __stdcall UnloadMonItemPercentTxt();

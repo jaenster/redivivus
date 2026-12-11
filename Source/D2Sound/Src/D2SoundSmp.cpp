@@ -626,7 +626,7 @@ BOOL __fastcall OpenAndStreamFile(struct D2SoundSmpStrc * pSoundSmp, char * szTe
       exit(-1);
     }
 
-    nLine = Fog::Source::SFile::ArchiveOpenD2FileWrap(szText, &pArchive);
+    nLine = Fog::Source::SFile::SFileOpenFileThunk(szText, &pArchive);
     if (!nLine) {
       return 0;
     }

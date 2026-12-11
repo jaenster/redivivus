@@ -369,7 +369,7 @@
       "calledFunctions": [
         "SliderLoadAndApplyNpcSpeech",
         "GetNpcSpeech",
-        "IsInitializedDup",
+        "IsInitialized2",
         "SliderApplyNpcSpeech"
       ],
       "usedTypes": [

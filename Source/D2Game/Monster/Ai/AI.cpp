@@ -5083,7 +5083,7 @@ void __fastcall ThinkSandMaggotQueen(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
       return;
     }
 
-    D2Common::Monsters::MONSTERS::GetSpawnParameters(pUnit, (int*)&nClassId, &nSpawnOffset, (uint32_t*)&nAiParam, &eAnimMode, 0, Ai::AiGeneral::MonsterGetUnitDataAiGeneralOffset0x3C);
+    D2Common::Monsters::MONSTERS::GetSpawnParameters(pUnit, (int*)&nClassId, &nSpawnOffset, (uint32_t*)&nAiParam, &eAnimMode, 0, Ai::AiGeneral::GetMinionSpawnClassId);
     int32_t nSpawnY = nAiParam;
     D2RoomStrc* pDVar4 = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pUnit), nSpawnOffset, nSpawnY);
     if (pDVar4) {

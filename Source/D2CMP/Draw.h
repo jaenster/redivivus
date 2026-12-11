@@ -93,7 +93,7 @@ void __stdcall BuildDarkenTable(LPPALETTEENTRY pPalette);
 void __stdcall BuildBrightenTable(LPPALETTEENTRY pPalette);
 void __stdcall BuildHSLTransformTables(LPPALETTEENTRY pPalette, struct D2HSLColorStrc * pHSLPalette);
 LPPALETTEENTRY __stdcall BuildAllPaletteTables(tagPALETTEENTRY * pPaletteEntry);
-void __stdcall BuildPaletteTablesWrapper(tagPALETTEENTRY * pPaletteEntry, uint32_t * pdwSizeOut);
+void __stdcall BuildPaletteTablesAndGetSize(tagPALETTEENTRY * pPaletteEntry, uint32_t * pdwSizeOut);
 #endif // D2_MODULE_D2CMP
 // 2 internal functions (defined in .cpp)
 

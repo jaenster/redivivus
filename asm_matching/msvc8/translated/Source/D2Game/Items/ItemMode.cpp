@@ -2922,7 +2922,7 @@ uint32_t __fastcall ResolveEquipConflict(D2UnitStrc * pUnit, D2UnitStrc * pUnit2
 
 // Registers: pGame (ECX) and pUnit (EDX) are passed by the callers but not read.
 // 1.14d mac: 001ba446
-void __fastcall ReturnZero3(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t dwParam) {
+void __fastcall OnInventoryRefreshed(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t dwParam) {
 
 }
 
@@ -6042,7 +6042,7 @@ void __fastcall InitListHead(void * pListHead) {
     ((D2LinkNodeStrc*)pListHead)->pPrev = (D2LinkNodeStrc*)pListHead;
 }
 
-void __fastcall ReturnZero3B(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t dwParam) {
+void __fastcall Unknown4(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t dwParam) {
 
 }
 

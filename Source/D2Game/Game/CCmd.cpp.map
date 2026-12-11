@@ -75,7 +75,7 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "Return1GameSetup1",
+        "IsUploadedSaveAllowed",
         "ReceiveUploadedSave",
         "SendPong",
         "FindMe6EHandler",

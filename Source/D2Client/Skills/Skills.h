@@ -116,7 +116,7 @@ void __fastcall CreateMissileAtCoords(struct D2UnitStrc * pUnit, eMissilesId pMi
 void __fastcall SetMissileDirectionCallback(struct D2UnitStrc * pUnit, intptr_t nDirection);
 // Spawns nCount missiles scattered randomly within a square of half-side nRadius around the skill target (pSkillArg->nX/nY). Advances the caster unit's RNG seed to pick a starting quadrant, then for each missile picks independent random X/Y offsets in [0, 2*nRadius), sets nUnitX/nUnitY to a quadrant-biased aim point (±16 tiles), assigns SetMissileDirectionCallback, and calls MakeMissile. Restores nX/nY in pSkillArg after all missiles are created.
 void __fastcall CreateMissileScatter(struct D2UnitStrc * pUnit, struct D2SkillArgStrc * pSkillArg, int32_t nRadius, int32_t nCount);
-BOOL __fastcall HandleUnitMessage0x16(struct D2UnitStrc * pUnit, struct D2UnitStrc * pTargetUnit);
+BOOL __fastcall StartNormalAttackOnTarget(struct D2UnitStrc * pUnit, struct D2UnitStrc * pTargetUnit);
 uint32_t __fastcall GetWeaponClassMask(struct D2UnitStrc * pUnit);
 void __fastcall ApplyDamageReduction(struct D2UnitStrc * pUnit, int32_t nReductionPercent);
 // Spawns nCount missiles at random positions within nRadius of the casting unit. Seeds the unit's RNG from its current map coordinates, then for each spawn picks a random (X,Y) offset within the diameter, rejects positions within 3 distance units of the caster, and calls CreateFromUnitWithOffset with the given missile ID array, skill, and skill level. Returns 1 on success, 0 if coordinates could not be retrieved.

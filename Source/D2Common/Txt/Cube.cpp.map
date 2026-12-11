@@ -729,7 +729,7 @@
       "dh": "3ad8bcd4"
     },
     {
-      "name": "FieldTblsHaltLine101",
+      "name": "Unknown2",
       "address": "0066a290",
       "lines": [
         {
@@ -739,7 +739,7 @@
       ],
       "namespace": "D2Common::Txt::Cube",
       "calledFunctions": [
-        "FieldTblsHaltLine101",
+        "Unknown2",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"

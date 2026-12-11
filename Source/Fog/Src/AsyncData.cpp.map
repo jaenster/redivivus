@@ -117,7 +117,7 @@
         "AllocAsyncDataLine0x128",
         "AllocServerMemory",
         "memset",
-        "ArchiveOpenD2FileWrap",
+        "SFileOpenFileThunk",
         "SetFilePointerThunk",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",

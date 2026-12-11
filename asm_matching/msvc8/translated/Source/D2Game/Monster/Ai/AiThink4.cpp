@@ -3301,7 +3301,7 @@ static D2_FORCEINLINE uint32_t MonStatsGenericSpawnFlag(int nClassId) {
     return (uint32_t)pMonStatsTxt->aFlagBytes[(int)TxtMonStatsField0x0c_ns::genericSpawn >> 3] & Fog::BitBuffer::gadwBitMasks[TxtMonStatsField0x0c_ns::genericSpawn & 7];
 }
 
-// Picks a random spawnable monster class from the current level's MonsterRegion table for use by generic-spawner AI. Uses pUnit's RNG seed to select an entry with genericSpawn=1; falls back to a linear scan if the random pick is invalid. Writes the chosen classId to *pClassId (the caller passes the AI's nGenericSpawnerSpecific). Always returns true.
+// Picks a random spawnable monster class from the current level's MonsterRegion table for use by generic-spawner AI. Uses pUnit's RNG seed to select an entry with genericSpawn=1; falls back to a linear scan if the random pick is invalid. Writes the chosen classId to *pClassId (the caller passes the AI's nMinionSpawnClassId). Always returns true.
 // 1.14d mac: 002a3c73
 bool __fastcall GetRandomMonsterClassForLevel(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int * pClassId) {
     *pClassId = D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize <= 0x1c5 ? -1 : 0x1c5;
@@ -3328,7 +3328,7 @@ bool __fastcall GetRandomMonsterClassForLevel(::SGAMEDATA * pGame, D2UnitStrc * 
 // 1.14d mac: 002a3dcc
 void __fastcall InitGenericSpawner(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     InitSpawnTimerInit(pGame, pUnit, pAiParam);
-    pAiParam->pMonsterAiGeneral->nGenericSpawnerSpecific = -1;
+    pAiParam->pMonsterAiGeneral->nMinionSpawnClassId = -1;
 }
 
 // AI Function1 for generic nest/spawner monsters. On first tick picks a random level-appropriate monster class via GetRandomMonsterClassForLevel. While target is in range and spawn cap (dwArg1) not reached, fires SKILL_Nest on a cooldown (dwArg0) to spawn a minion. Idles if no target or cooldown active.
@@ -3341,8 +3341,8 @@ void __fastcall ThinkGenericSpawner(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2A
     D2AiGeneralStrc* pAiGeneral = pAiParam->pMonsterAiGeneral;
     if (pTarget) {
       bool bFound;
-      if (pAiGeneral->nGenericSpawnerSpecific == -1) {
-        bFound = GetRandomMonsterClassForLevel(pGame, pUnit, &pAiGeneral->nGenericSpawnerSpecific);
+      if (pAiGeneral->nMinionSpawnClassId == -1) {
+        bFound = GetRandomMonsterClassForLevel(pGame, pUnit, &pAiGeneral->nMinionSpawnClassId);
         if (!bFound) {
           if (pUnit) {
             pUnit->eUnitFlags |= UNITFLAG_NOTC;
@@ -8126,7 +8126,7 @@ void __fastcall InitNihlathak(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParam
 
 }
 
-// Per-think server AI for the boss Nihlathak (__fastcall: pGame, pUnit, pAiParam). First runs the A5Q4 quest hook (OnNihlathakAI) and clears its inferno state if set. Skill priority by seed-RNG rolls and difficulty-indexed MonStats chances: Skill1 (cast at random offset when idle-attacking or in combat), a short-range gap-closer (WalkTowardsUnitOffset), Skill3 corpse-explosion-style (finds a nearby corpse via FindNearbyCorpse and casts on it), Skill4 (close-range nova/teleport, gated by distance), and Skill2 minion-heal: scans for a wounded minion via ForEach+AI_Baal_FindMinionToHeal and casts the heal, or spawns a minion (Skill5) at a valid nearby location (CanSpawnMonsterAt) seeding nGenericSpawnerSpecific with the chosen monster base id. Falls back to ResetCombatTargetAndIdle/PlanNextAiMove. Uses pUnit->sSeed LCG for all probability rolls.
+// Per-think server AI for the boss Nihlathak (__fastcall: pGame, pUnit, pAiParam). First runs the A5Q4 quest hook (OnNihlathakAI) and clears its inferno state if set. Skill priority by seed-RNG rolls and difficulty-indexed MonStats chances: Skill1 (cast at random offset when idle-attacking or in combat), a short-range gap-closer (WalkTowardsUnitOffset), Skill3 corpse-explosion-style (finds a nearby corpse via FindNearbyCorpse and casts on it), Skill4 (close-range nova/teleport, gated by distance), and Skill2 minion-heal: scans for a wounded minion via ForEach+AI_Baal_FindMinionToHeal and casts the heal, or spawns a minion (Skill5) at a valid nearby location (CanSpawnMonsterAt) seeding nMinionSpawnClassId with the chosen monster base id. Falls back to ResetCombatTargetAndIdle/PlanNextAiMove. Uses pUnit->sSeed LCG for all probability rolls.
 // 1.14d mac: 002aed6b
 void __fastcall ThinkNihlathak(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     D2SkillStrc* pSkill;
@@ -8212,7 +8212,7 @@ void __fastcall ThinkNihlathak(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPara
         if (pMonStats->aSkill[4] > 0) {
           int32_t nMonsterId = D2Common::DATATBLS::MonsterTbls::ValidateClassIdInline(528);
           if (CanSpawnMonsterAt(nMonsterId, D2Common::Units::UnitGetRoom(pUnit), D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), 0)) {
-            pAiParam->pMonsterAiGeneral->nGenericSpawnerSpecific = D2Common::Monsters::MONSTERS::GetMonsterBaseId(D2Common::Units::UnitGetRoom(pUnit), D2Common::DATATBLS::MonsterTbls::ValidateClassIdInline(453));
+            pAiParam->pMonsterAiGeneral->nMinionSpawnClassId = D2Common::Monsters::MONSTERS::GetMonsterBaseId(D2Common::Units::UnitGetRoom(pUnit), D2Common::DATATBLS::MonsterTbls::ValidateClassIdInline(453));
             UnitCastSkill(pGame, pUnit, pMonStats->aSkMode[4], (int)pMonStats->aSkill[4], pTarget, 0, 0);
             return;
           }

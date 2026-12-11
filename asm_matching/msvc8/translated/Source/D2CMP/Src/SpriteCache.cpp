@@ -557,7 +557,7 @@ static D2CelFileCacheEntryStrc * __stdcall sLoadDCC(D2GfxDataStrc * pGfxData, ch
           pCacheEntry->byCacheFlags |= 1;
         }
       } else {
-        Fog::Source::SFile::ArchiveOpenD2FileWrap(szText, (D2MPQFileStrc**)&szText);
+        Fog::Source::SFile::SFileOpenFileThunk(szText, (D2MPQFileStrc**)&szText);
         if (szText) {
           uint32_t aHeader[7];
           memset(aHeader, 0, sizeof(aHeader));

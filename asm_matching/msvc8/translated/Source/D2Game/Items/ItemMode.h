@@ -124,7 +124,7 @@ struct D2UnitStrc * __fastcall CanEquipOnBodyLoc(struct D2InventoryStrc * pInven
 // Decides whether item pUnit2 can be equipped to body-loc *pdwParam on unit pUnit given up-to-two items (*ppConflict1/*ppConflict2) already occupying the slot/alt-slot. Normalizes which conflict is "the other hand" (swapping to the alternate body-loc via GetAlternateBodyLoc when needed). For arm slots (R/L/swapped R/L) it enforces missile-weapon rules: bow/xbow ("shoots") needs a matching-ammo conflict, quiver/arrows must match the other hand's shoots type, and two one-handed weapons may coexist only for dual-wield-capable units (monster, class 4 = Barbarian, or class 6 with two hand-to-hand weapons), rejecting illegal two-handed combos via IsTwoHanded/BARBARIAN_CheckItemData. Returns 1 if the equip is allowed, 0 otherwise. Note: pSwappedConflict is read before assignment (likely intended NULL) — minor decompiler artifact.
 uint32_t __fastcall ResolveEquipConflict(struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, struct D2UnitStrc * * ppConflict1, struct D2UnitStrc * * ppConflict2, eD2BodyLocDWORD * peBodyLoc);
 // Registers: pGame (ECX) and pUnit (EDX) are passed by the callers but not read.
-void __fastcall ReturnZero3(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t dwParam);
+void __fastcall OnInventoryRefreshed(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t dwParam);
 void __fastcall RecalcAllEquippedStats(::SGAMEDATA * pGameStrc, struct D2UnitStrc * pUnit);
 BOOL __fastcall HasSocketedItems(struct D2UnitStrc * pUnit, char * szFile, int32_t nLine);
 // For a scroll unit, searches the owner unit's inventory for a matching book. The second parameter is the OWNER UNIT, a whole pointer in EDX - typed from DL alone it was a truncated byte the body then used as an address, reaching for the inventory at +0x60 of a one-byte value.
@@ -242,7 +242,7 @@ BOOL __fastcall EquipItemToSwapBodyLoc(::SGAMEDATA * pGame, struct D2UnitStrc * 
 // Explicit GuardStack(0)/GuardStack(1) tails on the two normal-completion paths; all error paths tail into a noreturn halt.
 BOOL __fastcall Transmorgify(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pItem);
 void __fastcall InitListHead(void * pListHead);
-void __fastcall ReturnZero3B(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t dwParam);
+void __fastcall Unknown4(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t dwParam);
 BOOL __stdcall RemoveStackItem2(uint32_t dwParam1, uint32_t dwParam2);
 #endif // D2_MODULE_D2Game
 // 30 internal functions (defined in .cpp)

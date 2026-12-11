@@ -3326,7 +3326,7 @@
       ]
     },
     {
-      "name": "DrawSkillDmgElem2HAlt",
+      "name": "DrawSkillDmgElem2H2",
       "address": "004eae70",
       "lines": [
         {
@@ -3336,7 +3336,7 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "DrawSkillDmgElem2HAlt",
+        "DrawSkillDmgElem2H2",
         "sElemTypeToColorIndex",
         "CalcMinDamage",
         "CalcMaxDamage",

@@ -2156,7 +2156,7 @@
       ]
     },
     {
-      "name": "PropertyFuncReturnTrue",
+      "name": "PropertyFuncNoStat",
       "address": "0065e440",
       "lines": [
         {
@@ -2166,7 +2166,7 @@
       ],
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
-        "PropertyFuncReturnTrue"
+        "PropertyFuncNoStat"
       ],
       "usedTypes": [
         "D2SetsTxtFStrc",

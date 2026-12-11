@@ -85,7 +85,7 @@ void __fastcall InitUnitForClient(struct D2ClientStrc * pClient, struct D2UnitSt
 void __fastcall RemoveUnitForClient(struct D2ClientStrc * pClient, struct D2UnitStrc * pUnit);
 int32_t __fastcall GetClientNo(struct D2ClientStrc * pClient);
 int __fastcall ReturnFFFFFFFF(struct D2ClientStrc * pClient);
-void __fastcall ReturnVoid(struct D2ClientStrc * pClient, int nUnused, int nParam);
+void __fastcall Unknown1(struct D2ClientStrc * pClient, int nUnused, int nParam);
 uint32_t __fastcall GetPlayerClassId(struct D2ClientStrc * pClient);
 void __fastcall SetClassOfClient(struct D2ClientStrc * pClient, int nClass);
 void __fastcall SetFileFlags(struct D2ClientStrc * pClient, int16_t nCharStatus);
@@ -183,7 +183,7 @@ void __fastcall UpdateFuncForUnits(struct D2RoomStrc * pRoom, struct D2ClientStr
 void __fastcall FreePendingDrlgDeletes(::SGAMEDATA * pGame);
 void __fastcall MovementUpdateForClient(::SGAMEDATA * pGame, struct D2RoomStrc * * ppRoom, struct D2UnitStrc * pUnit);
 void __fastcall BroadcastMovementToAdjacentRooms(::SGAMEDATA * pGame, struct D2RoomStrc * pRoom, struct D2UnitStrc * pUnit);
-void __stdcall ReturnVoid2(uint32_t dwParam);
+void __stdcall Unknown2(uint32_t dwParam);
 #endif // D2_MODULE_D2Game
 // 7 internal functions (defined in .cpp)
 

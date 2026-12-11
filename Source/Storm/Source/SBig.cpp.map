@@ -883,7 +883,7 @@
       ]
     },
     {
-      "name": "BigBufferIsLowestBitClearWrapper",
+      "name": "BigBufferIsLowestBitClearThunk",
       "address": "00421540",
       "lines": [
         {
@@ -893,7 +893,7 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "BigBufferIsLowestBitClearWrapper",
+        "BigBufferIsLowestBitClearThunk",
         "BigBufferIsLowestBitClear"
       ],
       "usedTypes": [

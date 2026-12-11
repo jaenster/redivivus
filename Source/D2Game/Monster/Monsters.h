@@ -86,7 +86,7 @@ uint32_t __fastcall CheckMonsterType(struct D2UnitStrc * pUnit, uint16_t eMonste
 void __fastcall SetMonsterDataFlags(struct D2UnitStrc * pUnit, uint16_t nFlagMask, int32_t nFlagValue);
 // 2022.01.09 - dzik
 int16_t __fastcall GetBossNo(struct D2UnitStrc * pUnit);
-void __fastcall SetMonsterDataField0x26(struct D2UnitStrc * pUnit, int16_t nBossNo);
+void __fastcall SetBossNo(struct D2UnitStrc * pUnit, int16_t nBossNo);
 int32_t __fastcall CountActiveUMods(uint8_t * pUModList);
 // 2022.01.09 - dzik
 uint32_t __fastcall CheckMonUModList(struct D2UnitStrc * pUnit);
