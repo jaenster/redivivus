@@ -1949,6 +1949,7 @@ uint32_t __fastcall AddSkillTabBonus(uint32_t nType, D2UnitStrc * pUnit, D2UnitS
 // Properties func 11 (att-skill/hit-skill/gethit-skill/kill-skill/death-skill/levelup-skill): resolves the skill level (derived from item level vs. skill req level when <= 0, clamped to max), takes the chance (default 5), and adds the stat with param skill<<6 | level via AddStatToItem. No RNG draw.
 // 1.14d mac: 0016ccfb
 uint32_t __fastcall AddSkillOnEvent(uint32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pUnit2, D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, uint32_t nRolledValue, int32_t nState, uint32_t dwFlags, D2UnitStrc * pContextUnit) {
+    int32_t nSkillLevel = 0;
     int32_t nReqLevel;
     int32_t nItemLevel;
     if (!pProperty) {
@@ -1965,7 +1966,7 @@ uint32_t __fastcall AddSkillOnEvent(uint32_t nType, D2UnitStrc * pUnit, D2UnitSt
       nMaxCharges = 5;
     }
 
-    int32_t nSkillLevel = pProperty->fmax;
+    nSkillLevel = pProperty->fmax;
     if (!nSkillLevel) {
       nReqLevel = Skills::GetReqLevel(eSkill);
       nItemLevel = Items::GetItemDataItemLevel(pUnit2);
