@@ -1007,7 +1007,6 @@ Source/D2Game/Quests/A3Q7	UD2SeedStrc::$D2_SeedRoll::operator?	14 insns
 Source/D2Game/Quests/A4Q2	D2Common::Units::GetClassIdInline	6 insns
 Source/D2Game/Quests/A4Q3	UD2SeedStrc::$D2_SeedRoll::operator?	14 insns
 Source/D2Game/Quests/A5Q1	D2Common::Units::GetGUIDInline	6 insns
-Source/D2Game/Quests/A5Q1	D2Game::Quests::QUESTS::A5Q1::HandleLarzukRewardState	31 insns
 Source/D2Game/Quests/A5Q2	D2Common::Units::GetTypeInline	6 insns
 Source/D2Game/Quests/A5Q2	D2Common::Units::GetGUIDInline	6 insns
 Source/D2Game/Quests/A5Q2	D2Common::Units::GetClassIdInline	6 insns

@@ -7873,7 +7873,7 @@ start	end	name	tu	symbol	method	detail
 00540460	005404be	D2Game::UNIT::Party::CountPartyControlSubSize	Source/D2Game/Unit/Party	?CountPartyControlSubSize@Party@UNIT@D2Game@@YIHPAUSGAMEDATA@@F@Z	sourcemap	sourcemap Party.cpp.map
 005404c0	005404e4	D2Game::UNIT::Party::CountAliveUnitsLevelSum	Source/D2Game/Unit/Party	?CountAliveUnitsLevelSum@Party@UNIT@D2Game@@YIHHPAUD2UnitStrc@@PAH@Z	sourcemap	sourcemap Party.cpp.map
 005404f0	0054050c	D2Game::UNIT::Party::CountLivingUnitsCallback	Source/D2Game/Unit/Party	?CountLivingUnitsCallback@Party@UNIT@D2Game@@YIXPAHPAUD2UnitStrc@@0@Z	sourcemap	sourcemap Party.cpp.map
-00540510	00540596	D2Game::UNIT::Party::ExecuteFuncForEveryPartyMember	Source/D2Game/Unit/Party	?ExecuteFuncForEveryPartyMember@Party@UNIT@D2Game@@YIXPAUSGAMEDATA@@GP6IH0PAUD2UnitStrc@@PAX@Z2@Z	sourcemap	sourcemap Party.cpp.map
+00540510	00540596	D2Game::UNIT::Party::ExecuteFuncForEveryPartyMember	Source/D2Game/Unit/Party	?ExecuteFuncForEveryPartyMember@Party@UNIT@D2Game@@YIXPAUSGAMEDATA@@GP6IX0PAUD2UnitStrc@@PAX@Z2@Z	sourcemap	sourcemap Party.cpp.map
 005405a0	00540649	D2Game::UNIT::Party::IteratePartyMembersInSameLevel	Source/D2Game/Unit/Party	?IteratePartyMembersInSameLevel@Party@UNIT@D2Game@@YIXPAUSGAMEDATA@@PAUD2UnitStrc@@P6IX01PAX@Z2@Z	sourcemap	sourcemap Party.cpp.map
 00540650	00540692	D2Game::UNIT::Party::sGoldCalculations	Source/D2Game/Unit/Party	?sGoldCalculations@Party@UNIT@D2Game@@YGXPAUD2UnitStrc@@PAH1H@Z	sourcemap	sourcemap Party.cpp.map
 005406a0	0054070e	D2Game::UNIT::Party::BroadcastAutomapAllyPartyInfo	Source/D2Game/Unit/Party	?BroadcastAutomapAllyPartyInfo@Party@UNIT@D2Game@@YIXPAUSGAMEDATA@@PAUD2UnitStrc@@@Z	sourcemap	sourcemap Party.cpp.map
@@ -9234,7 +9234,7 @@ start	end	name	tu	symbol	method	detail
 005873e0	005874d5	D2Game::Quests::QUESTS::A5Q1::ChangedLevelCallback	Source/D2Game/Quests/A5Q1	?ChangedLevelCallback@A5Q1@QUESTS@Quests@D2Game@@YIXPAUD2QuestDataStrc@@PAUD2QuestArgStrc@@@Z	sourcemap	sourcemap A5Q1.cpp.map
 005874e0	0058755a	D2Game::Quests::QUESTS::A5Q1::ActiveFilter	Source/D2Game/Quests/A5Q1	?ActiveFilter@A5Q1@QUESTS@Quests@D2Game@@YI_NPAUD2QuestDataStrc@@HPAUD2UnitStrc@@PAUD2BitBufferStrc@@1@Z	sourcemap	sourcemap A5Q1.cpp.map
 00587560	005875c6	D2Game::Quests::QUESTS::A5Q1::SequenceFilter	Source/D2Game/Quests/A5Q1	?SequenceFilter@A5Q1@QUESTS@Quests@D2Game@@YI_NPAUD2QuestDataStrc@@@Z	sourcemap	sourcemap A5Q1.cpp.map
-005875d0	005875e1	D2Game::Quests::QUESTS::A5Q1::Unknown1	Source/D2Game/Quests/A5Q1	?Unknown1@A5Q1@QUESTS@Quests@D2Game@@YIXPAE@Z	sourcemap	sourcemap A5Q1.cpp.map
+005875d0	005875e1	D2Game::Quests::QUESTS::A5Q1::Unknown1	Source/D2Game/Quests/A5Q1	?Unknown1@A5Q1@QUESTS@Quests@D2Game@@YIXPAUD2QuestDataStrc@@@Z	sourcemap	sourcemap A5Q1.cpp.map
 005875f0	005876dd	D2Game::Quests::QUESTS::A5Q1::PlayerStartedGameCallback	Source/D2Game/Quests/A5Q1	?PlayerStartedGameCallback@A5Q1@QUESTS@Quests@D2Game@@YIXPAUD2QuestDataStrc@@PAUD2QuestArgStrc@@@Z	sourcemap	sourcemap A5Q1.cpp.map
 005876e0	005877b3	D2Game::Quests::QUESTS::A5Q1::InitData	Source/D2Game/Quests/A5Q1	?InitData@A5Q1@QUESTS@Quests@D2Game@@YIXPAUD2QuestDataStrc@@@Z	sourcemap	sourcemap A5Q1.cpp.map
 005877c0	00587824	D2Game::Quests::QUESTS::A5Q1::ClaimReward	Source/D2Game/Quests/A5Q1	?ClaimReward@A5Q1@QUESTS@Quests@D2Game@@YIXPAUSGAMEDATA@@PAUD2UnitStrc@@@Z	sourcemap	sourcemap A5Q1.cpp.map
@@ -9543,7 +9543,7 @@ start	end	name	tu	symbol	method	detail
 00592d50	00592e1b	D2Game::Quests::QUESTS::A1Q4::SpawnTristramPortal	Source/D2Game/Quests/A1Q4	?SpawnTristramPortal@A1Q4@QUESTS@Quests@D2Game@@YIEPAUSGAMEDATA@@PAUD2QuestDataStrc@@@Z	sourcemap	sourcemap A1Q4.cpp.map
 00592e20	00592e53	D2Game::Quests::QUESTS::A1Q4::ItemPickedUpCallback	Source/D2Game/Quests/A1Q4	?ItemPickedUpCallback@A1Q4@QUESTS@Quests@D2Game@@YIXPAUD2QuestDataStrc@@PAUD2QuestArgStrc@@@Z	sourcemap	sourcemap A1Q4.cpp.map
 00592e60	00592e8d	D2Game::Quests::QUESTS::A1Q4::CallbackUnknown1	Source/D2Game/Quests/A1Q4	?CallbackUnknown1@A1Q4@QUESTS@Quests@D2Game@@YIXPAUD2QuestDataStrc@@PAUD2QuestArgStrc@@@Z	sourcemap	sourcemap A1Q4.cpp.map
-00592e90	00592f74	D2Game::Quests::QUESTS::A1Q4::RollStonesOrder	Source/D2Game/Quests/A1Q4	?RollStonesOrder@A1Q4@QUESTS@Quests@D2Game@@YIXPAUD2QuestDataA1Q4Strc@@@Z	sourcemap	sourcemap A1Q4.cpp.map
+00592e90	00592f74	D2Game::Quests::QUESTS::A1Q4::RollStonesOrder	Source/D2Game/Quests/A1Q4	?RollStonesOrder@A1Q4@QUESTS@Quests@D2Game@@YIXPAUD2QuestDataStrc@@@Z	sourcemap	sourcemap A1Q4.cpp.map
 00592f80	00592fa5	D2Game::Quests::QUESTS::A1Q4::SetRescueTrigger	Source/D2Game/Quests/A1Q4	?SetRescueTrigger@A1Q4@QUESTS@Quests@D2Game@@YIXPAUSGAMEDATA@@PAUD2QuestDataStrc@@PAUD2UnitStrc@@@Z	sourcemap	sourcemap A1Q4.cpp.map
 00592fb0	005930aa	D2Game::Quests::QUESTS::A1Q4::ActiveFilter	Source/D2Game/Quests/A1Q4	?ActiveFilter@A1Q4@QUESTS@Quests@D2Game@@YI_NPAUD2QuestDataStrc@@HPAUD2UnitStrc@@PAUD2BitBufferStrc@@1@Z	sourcemap	sourcemap A1Q4.cpp.map
 005930b0	00593124	D2Game::Quests::QUESTS::A1Q4::AutoCompleteForActIPlayer	Source/D2Game/Quests/A1Q4	?AutoCompleteForActIPlayer@A1Q4@QUESTS@Quests@D2Game@@YIXPAUSGAMEDATA@@PAUD2UnitStrc@@PAX@Z	sourcemap	sourcemap A1Q4.cpp.map
@@ -9591,7 +9591,7 @@ start	end	name	tu	symbol	method	detail
 00594960	00594bae	D2Game::Quests::QUESTS::A1Q5::ScrollMessageCallback	Source/D2Game/Quests/A1Q5	?ScrollMessageCallback@A1Q5@QUESTS@Quests@D2Game@@YIXPAUD2QuestDataStrc@@PAUD2QuestArgStrc@@@Z	sourcemap	sourcemap A1Q5.cpp.map
 00594bb0	00594c4e	D2Game::Quests::QUESTS::A1Q5::PlayerLeavesGameCallback	Source/D2Game/Quests/A1Q5	?PlayerLeavesGameCallback@A1Q5@QUESTS@Quests@D2Game@@YIXPAUD2QuestDataStrc@@PAUD2QuestArgStrc@@@Z	sourcemap	sourcemap A1Q5.cpp.map
 00594c50	00594db0	D2Game::Quests::QUESTS::A1Q5::NpcActivateCallback	Source/D2Game/Quests/A1Q5	?NpcActivateCallback@A1Q5@QUESTS@Quests@D2Game@@YIXPAUD2QuestDataStrc@@PAUD2QuestArgStrc@@@Z	sourcemap	sourcemap A1Q5.cpp.map
-00594db0	00594dc2	D2Game::Quests::QUESTS::A1Q5::Unknown1	Source/D2Game/Quests/A1Q5	?Unknown1@A1Q5@QUESTS@Quests@D2Game@@YIXPAX0@Z	sourcemap	sourcemap A1Q5.cpp.map
+00594db0	00594dc2	D2Game::Quests::QUESTS::A1Q5::Unknown1	Source/D2Game/Quests/A1Q5	?Unknown1@A1Q5@QUESTS@Quests@D2Game@@YIXPAUD2QuestDataStrc@@PAUD2ObjectInitFnArg@@@Z	sourcemap	sourcemap A1Q5.cpp.map
 00594dd0	00594e6b	D2Game::Quests::QUESTS::A1Q5::SetRewardForPlayersInTower	Source/D2Game/Quests/A1Q5	?SetRewardForPlayersInTower@A1Q5@QUESTS@Quests@D2Game@@YIHPAUSGAMEDATA@@PAUD2UnitStrc@@PAX@Z	sourcemap	sourcemap A1Q5.cpp.map
 00594e70	00594f08	D2Game::Quests::QUESTS::A1Q5::OperateFuncReadTowerTome	Source/D2Game/Quests/A1Q5	?OperateFuncReadTowerTome@A1Q5@QUESTS@Quests@D2Game@@YIHPAUD2ObjectOperateFnArg@@@Z	sourcemap	sourcemap A1Q5.cpp.map
 00594f10	00594fc7	D2Game::Quests::QUESTS::A1Q5::MarkCompleteForPlayersInTower	Source/D2Game/Quests/A1Q5	?MarkCompleteForPlayersInTower@A1Q5@QUESTS@Quests@D2Game@@YIHPAUSGAMEDATA@@PAUD2UnitStrc@@PAX@Z	sourcemap	sourcemap A1Q5.cpp.map
