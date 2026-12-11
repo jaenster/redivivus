@@ -86,7 +86,8 @@ TEST_CASE("d2common: a room's collision grid copies its coordinates and starts e
     CHECK(g->sCoords.dwYStart == 200);
     CHECK(g->sCoords.dwXSize == 20);
     CHECK(g->sCoords.dwYSize == 20);
-    CHECK(g->pMapStart == g->aMap);
+    uint16_t * pCells = g->aMap;   // packed: copy before CHECK takes a reference
+    CHECK(g->pMapStart == pCells);
     CHECK(r.Count(0xffff) == 0);
 
     D2RoomStrc c;
