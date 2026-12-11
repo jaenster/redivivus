@@ -1,0 +1,300 @@
+# D2GS command ids of 1.14d: server->client (SCMD_*, D2SRVSYS_*) and client->server (CCMD_*, D2CLTSYS_*).
+# name: the enumerator in Source/D2Headers/D2PacketIds.h (empty = no 1.14d handler or sender, left unnamed).
+# source: D2R = the D2R command name at this id, taken because the 1.14d body does what it says;
+#   D2R-shifted = a D2R name from another id whose behaviour this 1.14d id has; house = named from the 1.14d
+#   behaviour because D2R uses the slot for something else; none = unnamed. agrees: the D2R name at this id fits.
+direction	id	name	source	agrees	evidence
+server	0x00	SCMD_GAMEINITDONE	D2R	yes	client ignores (ReceiveIgnoreShared3); server SendStateCommand(0) right after SendNewGame(1) in Server.cpp game-join path; size 1
+server	0x01	SCMD_NEWGAME	D2R	yes	SCmdNewGame sets difficulty/expansion/ladder/arena flags, InitUI; sender SendNewGame size 8
+server	0x02	SCMD_ACTINITDONE	D2R	yes	SCmdLoadSuccess -> Msg::SendEnterGameEnvironment; server SendStateCommand(2) after act load; size 1
+server	0x03	SCMD_NEWACT	D2R	yes	SCmdNewAct -> Game::AllocAct(act, map seed, automap, area); sender SendNewAct (Level.cpp) size 12
+server	0x04	SCMD_STARTACT	D2R	yes	SCmdStartAct sets ServerLoadingComplete=1, clears pending interact/skill/target; SendStateCommand(4); size 1
+server	0x05	SCMD_ENDACT	D2R	yes	SCmdUnloadComplete frees weather DC6, resets mem pools, ServerLoadingComplete=0; SendStateCommand(5) Level.cpp/Server.cpp; size 1
+server	0x06	SCMD_ENDGAME	D2R	yes	SCmdEndGame sets exit flag, ConnectionRefused(7/8) by game type; SendStateCommand(6) after 5 on game end; size 1
+server	0x07	SCMD_NEWROOM	D2R	yes	SCmdNewRoom reads x/y/level, Dungeon::AddRoomData on sgpDrlgAct; sender SendMapReveal size 6
+server	0x08	SCMD_REMOVEROOM	D2R	yes	SCmdRemoveRoom reads x/y/level, Dungeon::RemoveRoomData; sender SendRemoveRoom size 6
+server	0x09	SCMD_NEWUNIT	D2R	yes	SCmdAssignLevelWarp -> CUnit::CreateWarp = AllocUnit(any type)+init at x/y; server SendNewUnit only in default case (room tiles/warps); size 11
+server	0x0A	SCMD_REMOVEUNIT	D2R	yes	SCmdRemoveObject reads type+GUID, RemoveObjectFromServerObjectTable (skips own pet); sender SendRemoveUnit(10) size 6
+server	0x0B	SCMD_UNITCTRL	D2R	yes	SCmdUnitCtrl looks up unit type+GUID, Player::HandshakeSetClientPlayerUnit (assigns controlled unit); SendCmdByteInt(0xb) Clients.cpp; size 6
+server	0x0C	SCMD_UNITCHANGE	D2R	yes	unit cb SCmdUnitChange: HandleMessage(msgType) with hitclass/hp%; sender SendUnitChange (Item.cpp) size 9
+server	0x0D	SCMD_UNITCHANGE_XY	D2R	yes	unit cb SCmdUnitChangeXY: HandleMessage with x/y/hitclass, player roster hp%; sender SendUnitChangeXY size 13
+server	0x0E	SCMD_UNITCHANGE_ID	D2R	yes	unit cb SCmdUnitChangeID: HandleMessage with param byte + dword; sender SendUnitChangeID (ObjectsMode) size 12
+server	0x0F	SCMD_UNITCHANGE_XYPOS	D2R	yes	unit cb SCmdUnitChangeXYPos: MoveUnitToPoint(x2,y2) then HandleMessage with x/y; sender SendUnitChangeXYPos size 16
+server	0x10	SCMD_UNITCHANGE_IDPOS	D2R	yes	unit cb SCmdUnitChangeIDPos: MoveUnitToPoint(x,y) then HandleMessage with target type/GUID; sender SendUnitChangeIDPos size 16
+server	0x11	SCMD_UNIT_DOOVERLAY	D2R	yes	SCmdUnitDoOverlay: unit by type+GUID, overlay id checked vs Overlay.txt count, UnitDoOverlay; sender SendUnitDoOverlay size 8
+server	0x12		none	n/a	SCmdIgnore empty body (size 26), no 1.14d sender found
+server	0x13		none	n/a	SCmdIgnore2 empty body (size 14), no 1.14d sender found
+server	0x14		none	n/a	SCmdIgnore3 empty body (size 18), no 1.14d sender found
+server	0x15	SCMD_WARP_XY	D2R	yes	SCmdWarpXY: unit type+GUID, TeleportUnitToPosition(x,y,fade), fixes act/collision; sender SendWarpXY size 11
+server	0x16	SCMD_UPDATE	D2R	yes	SCmdUpdate: count byte + 9-byte entries (type,GUID,x,y) -> MoveUnitToPoint each; sender SendNearbyUnitPositionPacket; var size
+server	0x17	SCMD_UNITPATH	D2R	yes	unit cb SCmdUnitPath: non-local unit, path point x/y + HandleMessage(byte7) with byte6>>1; no 1.14d sender found; var size
+server	0x18	SCMD_PLAYERCOMMONSTATCHANGE_BIG	D2R	yes	SCmdPlayerCommonStatChangeBig bit-decodes hp/mana/stamina/regen/x/y, sets control-unit stats + moves; sender writes 0x18 size 15
+server	0x19	SCMD_STATCHANGE_CONTROL_GOLD_BYTE_DELTA	D2R	yes	SCmdStatChangeControlGoldByteDelta case 0x19: gold += byte on control unit; sender SendStatChangeControlGoldByteDelta size 2
+server	0x1A	SCMD_STATCHANGE_CONTROL_EXP_BYTE_DELTA	D2R	yes	shared handler case 0x1a: experience += byte; sender SendExperience size 2
+server	0x1B	SCMD_STATCHANGE_CONTROL_EXP_WORD_DELTA	D2R	yes	shared handler case 0x1b: experience += word; sender SendExperience size 3
+server	0x1C	SCMD_STATCHANGE_CONTROL_EXP_DWORD	D2R	yes	shared handler case 0x1c: experience = dword (absolute); sender SendExperience size 5
+server	0x1D	SCMD_STATCHANGE_CONTROL_BYTE	D2R	yes	shared handler case 0x1d: stat id byte, value byte on control unit; SendSetAttribute/SendStatChange... size 3
+server	0x1E	SCMD_STATCHANGE_CONTROL_WORD	D2R	yes	shared handler case 0x1e: stat id byte, value word; SendSetAttribute size 4
+server	0x1F	SCMD_STATCHANGE_CONTROL_DWORD	D2R	yes	shared handler case 0x1f: stat id byte, value dword; SendSetAttribute size 6
+server	0x20	SCMD_STATCHANGE_PLAYER	D2R	yes	SCmdSetPlayerStat: player by GUID, SetUnitStat(attr,value)+effect; sender SendStatChangePlayer size 10
+server	0x21	SCMD_SETSKILLLEVEL	D2R	yes	SCmdSetSkillLevel: unit type+GUID, Skills::AddSkill(skill, level, bonus); sender SendSetSkillLevel size 12
+server	0x22	SCMD_SETSKILLITEMREFS	D2R	yes	SCmdSetSkillItemRefS: player skill by id, Skills::SetQuantity(count of granting items/charges); sender SendUpdateItemSkill size 12
+server	0x23	SCMD_SETSKILL	D2R	yes	SCmdSetSkill: player GUID, SelectSkillLeft/Right(skill, owner item GUID) by slot; sender SendSetSkill size 13
+server	0x24		none	n/a	ReceiveIgnoreShared3, no unit cb, no 1.14d sender found
+server	0x25		none	n/a	ReceiveIgnoreShared3, no unit cb, no 1.14d sender found
+server	0x26	SCMD_CHATSTART	D2R	yes	SCmdChatStart: msg type/lang/color/GUID + name + text -> Text::ProcessChatMessage (whole message); senders ReceiveChatMessage etc; var size
+server	0x27	SCMD_PRESETTALK	D2R	yes	SCmdPresetTalk -> HandleOverheadTextPacket: NPC/object preset string-id message list, overhead/scroll text; sender SendNpcInfo size 40
+server	0x28	SCMD_INTERACTION_ENABLE	D2R	yes	SCmdInteractionEnable -> HandleNpcInteractionPacket: reads quest record, opens NPC menu, replies 0x2f/0x30; sender SendPlayerQuestInfo size 103
+server	0x29	SCMD_GAMEQUESTRECORD	D2R	yes	SCmdGameQuestRecord -> npcmenu::ReadGameQuestRecord(quest bits); sender SendGameQuestRecordPrepare size 97
+server	0x2A	SCMD_TRANSACTION_RESULTS	D2R	yes	SCmdTransactionResults -> npcmenu::HandleTradePacket (result, gold, GUID); sender SendNpcTransaction size 15
+server	0x2B		none	n/a	ReceiveIgnoreShared3 size 0, no 1.14d sender found
+server	0x2C	SCMD_PLAY_SOUND	D2R	yes	SCmdPlaySound -> PlaySoundForMercenary(GUID, type, sound id); sender SendSoundPacketToClient size 8
+server	0x2D		none	n/a	ReceiveIgnoreShared3 size 0, no 1.14d sender found
+server	0x2E		none	n/a	ReceiveIgnoreShared3 size 0, no 1.14d sender found
+server	0x2F		none	n/a	ReceiveIgnoreShared3 size 0, no 1.14d sender found
+server	0x30		none	n/a	ReceiveIgnoreShared3 size 0, no 1.14d sender found
+server	0x31		none	n/a	ReceiveIgnoreShared3 size 0, no 1.14d sender found
+server	0x32		none	n/a	ReceiveIgnoreShared3 size 0, no 1.14d sender found
+server	0x33		none	n/a	ReceiveIgnoreShared3 size 0, no 1.14d sender found
+server	0x34		none	n/a	ReceiveIgnoreShared3 size 0, no 1.14d sender found
+server	0x35		none	n/a	ReceiveIgnoreShared3 size 0, no 1.14d sender found
+server	0x36		none	n/a	ReceiveIgnoreShared3 size 0, no 1.14d sender found
+server	0x37		none	n/a	ReceiveIgnoreShared3 size 0, no 1.14d sender found
+server	0x38		none	n/a	ReceiveIgnoreShared3 size 0, no 1.14d sender found
+server	0x39		none	n/a	ReceiveIgnoreShared3 size 0, no 1.14d sender found
+server	0x3A		none	n/a	ReceiveIgnoreShared3 size 0, no 1.14d sender found
+server	0x3B		none	n/a	ReceiveIgnoreShared3 size 0, no 1.14d sender found
+server	0x3C		none	n/a	ReceiveIgnoreShared3 size 0, no 1.14d sender found
+server	0x3D		none	n/a	ReceiveIgnoreShared3 size 0, no 1.14d sender found
+server	0x3E	SCMD_ITEMUPDATESTAT	D2R	yes	SCmdItemUpdateStat bit-decodes GUID/stat/value/param -> HandleStatUpdatePacket; sender SendUpdateItemStats always passes an item unit; var size
+server	0x3F	SCMD_SETSPELLICON	D2R	yes	SCmdAssignCursorItem -> HandleItemCursorAssign: skill!=0xffff sets item-spell cursor, else clears; sender SendSetSpellIcon (SkillItem.cpp) size 8
+server	0x40	SCMD_ITEMSETFLAG	D2R	yes	SCmdSetItemFlag -> HandleItemFlagEditPacket (item GUID, flag, set/clear); sender SendItemSetFlag size 13
+server	0x41		none	n/a	ReceiveIgnoreShared3 size 0, no 1.14d sender found
+server	0x42	SCMD_DESTROYHANDITEM	D2R	yes	SCmdRemoveCursorItem -> HandleCursorItemRemoval (unit type+GUID); sender SendDestroyHandItem size 6
+server	0x43		none	n/a	ReceiveIgnoreShared3 size 0, no 1.14d sender found
+server	0x44		none	n/a	ReceiveIgnoreShared3 size 0, no 1.14d sender found
+server	0x45		none	n/a	SCmdIgnore4 empty body (size 13), no 1.14d sender found
+server	0x46		none	n/a	ReceiveIgnoreShared3 size 0, no 1.14d sender found
+server	0x47	SCMD_ITEMUPDATEMODIFIERS	D2R	yes	D2GSReceiveRecalcEquippedItems -> CltRecalcAllEquippedItems: unit type+GUID, re-applies equipped item stats; sender SendItemUpdateModifiers size 11
+server	0x48	SCMD_ITEMUPDATEREQUIREMENTSMET	D2R	yes	D2GSReceiveRecalcEquippedItems2 -> CltRecalcAllEquippedItems2 (same recalc, requirement states); sender SendItemUpdateRequirementsMet size 11
+server	0x49		none	n/a	ReceiveIgnoreShared3 size 0, no 1.14d sender found
+server	0x4A		none	n/a	ReceiveIgnoreShared3 size 0, no 1.14d sender found
+server	0x4B		none	n/a	ReceiveIgnoreShared3 size 0, no 1.14d sender found
+server	0x4C	SCMD_SKILL_ID	D2R	yes	unit cb SCmdSkillID: HandleMessage(0x16) skill+level on target type/GUID; sender packet0x4C (0x99 variant) size 16
+server	0x4D	SCMD_SKILL_XY	D2R	yes	unit cb SCmdSkillXY: HandleMessage(0x15) skill+level at target x/y; sender SendSkillXY (0x9a variant) size 17
+server	0x4E	SCMD_ADDTOMERCENARYLIST	D2R	yes	SCmdAddToMercenaryList -> Merc::AddMercForHireToGlobalList; sender SendMercForHireList size 7
+server	0x4F	SCMD_INITMERCENARYLIST	D2R	yes	SCmdInitMercenaryList clears all 10 aMercForHire slots; SendStateCommand(0x4f) SUNITNPC.cpp; size 1
+server	0x50	SCMD_QUESTDATA	D2R	yes	SCmdQuestSpecial copies 15-byte quest payload to quest handler; senders RefreshQuestDataForUnit, A1Q4 stones, A2Q6 tomb; size 15
+server	0x51	SCMD_NEWOBJECT	D2R	yes	SCmdNewObject -> CUnit::CreateObject(GUID, class, x, y, type, state, interaction); sender SendNewObject size 14
+server	0x52	SCMD_QUESTSTATUS	D2R	yes	SCmdQuestStatus -> QuestLog::SCmdQuestStatus (quest log state); sender SendPlayerQuestLog size 42
+server	0x53	SCMD_ACTTIMEOFDAY	D2R	yes	SCmdUpdateEnvironment: DrlgEnvInitEnvironment(cycle index, ticks, eclipse), relight objects; senders UpdateActEnvironments, A2Q3 darkness; size 10
+server	0x54		none	n/a	SCmdIgnore5 -> Env ReceiveUnknown1, empty body (size 3); only possible sender QueueThreeBytePacket 0053c930 has no xrefs
+server	0x55		none	n/a	ReceiveIgnoreShared3 size 0, no 1.14d sender found
+server	0x56		none	n/a	ReceiveIgnoreShared3 size 0, no 1.14d sender found
+server	0x57	SCMD_CHANGEMONSTERUNIT	D2R	yes	SCmdChangeMonsterUnit: monster GUID, sets name seed + umod list, champion/unique type, ApplyModifierEffects; sender SendChangeMonsterUnit size 14
+server	0x58	SCMD_ITEMACCEPT	D2R	yes	HandleHoradricCubePacket: opens item-drop dialog (imbue/socket/personalize/obelisk/orifice), sub 5 accept sound, 6/7 close; sent by SendItemAccept 0053d8d0, UseMenu
+server	0x59	SCMD_NEWPLAYERUNIT	D2R	yes	SCmdNewPlayerUnit: CUnit::CreatePlayer(guid, class, x, y, name); sender SendAssignPlayer 0053e8f0
+server	0x5A	SCMD_SYSTEMMSG	D2R	yes	SCmdEventMessage: copies 40-byte event struct and prints join/leave/slain/trade system text; sender SendSystemMsg 0053c850
+server	0x5B	SCMD_NEWCLIENT	D2R	yes	SCmdPlayerJoined: Roster::AllocOrUpdatePlayer(guid, class, name, level, party, guild); sender SendPlayerJoin 0053c940
+server	0x5C	SCMD_REMOVECLIENT	D2R	yes	SCmdPlayerLeft: Roster::PlayerLeft(guid); sender SendRemoveClient 0053ca90
+server	0x5D	SCMD_QUESTALERT	D2R	yes	HandleQuestStatePacket: on alert flag runs per-quest client effect (text, sound, eclipse, precache); sender SendQuestState 0053d710
+server	0x5E	SCMD_QUESTPICKS	D2R	yes	SCmdQuestPickS: stores 37 per-quest bIsNotIntroduction bytes (quests picked up); sender QUESTS OnPlayerJoinGame
+server	0x5F	SCMD_PORTALFLAGS	D2R	yes	SCmdPortalFlags: SetPlayerPortalFlags(control unit, dwFlags); sender SendPortalFlags 0053b400
+server	0x60	SCMD_SETWARPDEST	D2R	yes	WaypointHandleActivation: on town-portal object (class 0x3b/0x3c) sets destination level and portal flags; sender SendSetWarpDest 0053d900
+server	0x61	SCMD_VIDEOPLAY	D2R	yes	SCmdPlayCutScene: ExitGamePlayCutScene(act byte) plays act-end video; sender SendCanGoToAct 0053d940
+server	0x62	SCMD_INTERACTION_STOP	D2R	yes	HandleQuestItemPacket: closes NPC menu/shop/panels for the interacted unit; sender SendInteractionStop 0053d6d0
+server	0x63	SCMD_WAYPOINTLIST	D2R	yes	SCmdWaypointMenu: UI::Waypoint::Init with 20-byte activated-waypoint mask; sender SendWaypointList 0053d960
+server	0x64		none	n/a	client ReceiveIgnoreShared3 (empty), size 0; no 1.14d sender found
+server	0x65	SCMD_SCORE_UPDATE	D2R	yes	SCmdScoreUpdate: Roster::SetArenaScore(guid, kill count); sender SendScoreUpdate 0053d9c0
+server	0x66		none	n/a	SCmdIgnore6 is an empty body; no 1.14d sender found
+server	0x67	SCMD_UNITCHANGE_MONSTERXYPATH	D2R	yes	SCmdUnitChangeMonsterXYPath: HandleMessage(move type) with target x/y, path type, velocity; sender 0053b710
+server	0x68	SCMD_UNITCHANGE_MONSTERIDPATH	D2R	yes	SCmdUnitChangeMonsterIDPath: MoveUnitToPoint then HandleMessage with target type+GUID, path type, velocity; sender 0053b5f0
+server	0x69	SCMD_UNITCHANGE_MONSTERXYNOPATH	D2R	yes	SCmdUnitChangeMonsterXYNoPath: HandleMessage(mode) with x/y, no path call; sender 0053ba40
+server	0x6A	SCMD_UNITCHANGE_MONSTERIDNOPATH	D2R	yes	D2GSReceiveNpcStateToEntity: HandleMessage(mode) with target type+GUID, no path call; sender 0053b9f0
+server	0x6B	SCMD_UNITCHANGE_MONSTERXYPOSITION	D2R	yes	SCmdUnitChangeMonsterXYPosition: MoveUnitToPoint(pos) then HandleMessage(mode) at target x/y; sender 0053bb00
+server	0x6C	SCMD_UNITCHANGE_MONSTERIDPOSITION	D2R	yes	SCmdUnitChangeMonsterIDPosition: MoveUnitToPoint(pos) then HandleMessage(mode) on target GUID; sender 0053baa0
+server	0x6D	SCMD_UNITCHANGE_MONSTERNEUTRAL	D2R	yes	SCmdUnitChangeMonsterNeutral: MoveUnitToPoint(x,y), hp%, HandleMessage(7) end state; sender SendUnitChangeMonsterNeutral 0053bb70
+server	0x6E		none	n/a	unit handler SCmdUnitIgnore empty, size 1; no 1.14d sender found
+server	0x6F		none	n/a	unit handler SCmdUnitIgnore2 empty, size 1; no 1.14d sender found
+server	0x70		none	n/a	unit handler SCmdUnitIgnore3 empty; D2Net 0x70 is a C->S client-freed self-queue, not S->C
+server	0x71		none	n/a	unit handler SCmdUnitIgnore4 empty, size 1; no 1.14d sender found
+server	0x72		none	n/a	unit handler SCmdUnitIgnore5 empty, size 1; no 1.14d sender found
+server	0x73	SCMD_CREATEMISSILE	D2R	yes	SCmdCreateMissile: builds D2SkillArgStrc, CreateMissile, owner, pierce_idx, frame; sender SendMissileData 0053da10
+server	0x74	SCMD_SYNCHDEADBODY	D2R	yes	HandlePlayerDeath: sets Death mode, syncs corpse pos/facing, strips equipped items; sender SendSynchDeadBody 0053da40
+server	0x75	SCMD_UPDATEROSTER	D2R	yes	SCmdUpdateRoster: Roster::UpdatePlayerPartyInfo(guid, party, level, ...); sender SendUpdateRoster 0053da90
+server	0x76	SCMD_CHATEND	D2R	yes	ClearUnitHoverText(type, guid) clears overhead chat; server sends 0x76 when the unit has no hover text (SUnitMsg)
+server	0x77	SCMD_TRADEREQUEST	D2R	yes	UI::Trade::SCmdTradeRequest: trade request/accept/cancel state machine (also stash/cube close codes); sender SendTradeRequest 0053cab0
+server	0x78	SCMD_TRADENAME	D2R	yes	copies 16-char trade partner name + GUID (callee misnamed HandleTradeGoldUpdate); sender SendTradeName 0053cad0
+server	0x79	SCMD_TRADEGOLD	D2R	yes	TradeHandleTradeComplete: stores offered gold (or accept flags); sender SendTradeGold 0053cbe0
+server	0x7A	SCMD_UPDATEPET	D2R	yes	SCmdUpdatePet: AddRosterPet / RemoveRosterPet by action; sender SendUpdatePet 0053cb30
+server	0x7B	SCMD_SYNCHOTKEYS	D2R	yes	SCmdSyncHotkeys: SpellSel::SetSkillSlot(slot, skill, hand bit); sender SendSyncHotkeys 0053db20
+server	0x7C	SCMD_SETITEMUNUSED	D2R	yes	HandleServerItemAction: clears uninterruptable in-use state on the item; sent via SendCmdByteInt after scroll/charge use (ItemMode, SkillItem)
+server	0x7D	SCMD_SETITEMBROKEN	D2R	yes	HandleItemRepairBreak: 0x100 set ITEMFLAG_BROKEN and unequip, 0x200 repair; sender SendSetItemBroken 0053d440
+server	0x7E	SCMD_LOADMONSTERCOFS	house	no	SCmdLoadMonsterCofs ignores payload, LoadMonsterCofArchive(act); SendLoadMonsterCof 0053db70 never writes a seed. D2R reuses 0x7E as POPULATESEED
+server	0x7F	SCMD_PARTYSTATUPDATE	D2R	yes	SCmdPartyMemberUpdate: SetRosterHpAndArea or pet UpdateLifeAndArea; sender SendAllyPartyInfo 0053cdf0
+server	0x80		none	n/a	table handler nullptr, size 4; no 1.14d sender found
+server	0x81	SCMD_UPDATEPETPARAMS	D2R	yes	SCmdAssignMerc: AddRosterPetMerc(merc guid, owner, name id, type, seeds); sender SendUpdatePetParams 0053cb80
+server	0x82	SCMD_LINKTOWNPORTAL	D2R	yes	SCmdLinkTownPortal: sets owner name on both portal objects, SetRosterPortalGuidAndDestArea; sender SendPortalOwnership 0053db90
+server	0x83	SCMD_TEXTDATA	house	no	client ignores; SendUnknown1 0053dc20 (no callers) sends text + flag/len/param + data blob. D2R reuses 0x83 as UNITLINKSHAREDSTASH
+server	0x84	SCMD_FLAGDATA	house	no	client ignores; SendUnknown2 0053dcc0 (no callers) sends flag byte + raw data blob. D2R reuses 0x84 as SEND_PLATFORM_SESSION_ID
+server	0x85		none	n/a	client ReceiveIgnoreShared3, size 0; no 1.14d sender found
+server	0x86		none	n/a	client ReceiveIgnoreShared3, size 0; no 1.14d sender found
+server	0x87		none	n/a	client ReceiveIgnoreShared3, size 0; no 1.14d sender found
+server	0x88	SCMD_TEXTDATA2	house	no	client ignores; SendUnknown3 0053dd20 (no callers) same text+data layout as 0x83. D2R reuses 0x88 as GUILDROSTER
+server	0x89	SCMD_QUESTEVENTTRIGGER	D2R	yes	SCmdQuestEventTrigger: DispatchQuestEvent(event byte); sender QUESTS SendQuestInfoAndEventTrigger
+server	0x8A	SCMD_NPCHAILSTART	D2R	yes	HandleMercListPacket (misnamed): adds npcalert overlay to NPC that wants to talk; sender SendNpcWantsInteract 0053dff0
+server	0x8B	SCMD_PLAYERBUTTON	D2R	yes	Roster::SetRosterInParty sets party-button state, ResetPartyUi; sender SendPlayerRelationship 0053ddc0
+server	0x8C	SCMD_PLAYERFLAGS	D2R	yes	Roster::SetPlayerHostileFlag(guid, other guid, relation flags); sender SendPlayerFlags 0053de50
+server	0x8D	SCMD_PLAYERPARTY	D2R	yes	Roster::SetRosterPartyId(guid, party id); sender SendPlayerParty 0053df00
+server	0x8E	SCMD_LINKDEADBODY	D2R	yes	SCmdLinkDeadBody: AllocRosterOther / FreeAllRosterPlayer(owner, corpse guid); sender SendCorpseAssign 0053dfb0
+server	0x8F	SCMD_HEARTBEAT_PING	D2R	yes	Game::SCmdHeartbeatPing: stores server tick words, computes ping and average; sender SendHeartbeatPing 0053e020
+server	0x90	SCMD_PARTYLOCUPDATE	D2R	yes	Roster::SetRosterPosition(guid, x, y) for automap; sender SendAllyPartyInfo 0053cdf0 (distant players)
+server	0x91	SCMD_WELCOME_BACK	D2R	yes	MarkNpcSpeechesUpdated: flags 12 act NPC ids' greeting speech as updated; sender SendWelcomeBack 0053e060
+server	0x92	SCMD_CLEARINVENTORY	D2R	yes	HandleUnsocketItems: unequips and frees the unit's inventory; sent by PlrTrade on aborted trade before restore
+server	0x93	SCMD_DELTAALLSKILLS	D2R	yes	D2GSReceiveSkillTabBonusDelta: CltAdjustSkillTabBonuses(delta, element, page); sender SendSkillTabBonusDelta 0053c6f0 (no callers)
+server	0x94	SCMD_SETALLSKILLS	D2R	yes	SCmdSetAllSkills: AddSkill per (id, level) entry; sender SendSetAllSkills 0053c5d0
+server	0x95	SCMD_PLAYERCOMMONSTATCHANGE_MEDIUM	D2R	yes	SCmdPlayerCommonStatChangeMedium: bit-decoded hp/mana/stamina + position; sender 0053c320
+server	0x96	SCMD_PLAYERCOMMONSTATCHANGE_SMALL	D2R	yes	SCmdUpdateStaminaAndPosition: bit-decoded stamina + position only; sender 0053c3f0
+server	0x97	SCMD_WEAPONSWAP	D2R	yes	D2GSIncoming0x9: UI::Inv::ToggleExpansionTab (weapon swap); sender SendWeaponSwitch 0053e110
+server	0x98	SCMD_SETSPAWNERMONSTER	D2R	yes	CMonstersSetSpawnerMonsterClass: stores spawn class word on monster data; sender SendSetSpawnerMonster 0053e0a0
+server	0x99	SCMD_ITEM_SKILL_ID	D2R	yes	SCmdItemSkillID: SkillsPal::ExecuteItemCastOnUnit(unit, skill, level, target); sent from SUnitMsg queue / SCmd 0x4C path
+server	0x9A	SCMD_ITEM_SKILL_XY	D2R	yes	SCmdItemSkillXY: SkillsPal::ExecuteItemCastAtCoords(unit, skill, level, x, y); sent from SUnitMsg / SCmd 0x4D path
+server	0x9B	SCMD_DEAD_HIRELING	D2R	yes	SCmdDeadHireling: SetPlayersMercInfo(merc name id, revive cost); sender SendMercReviveCost 0053e0e0
+server	0x9C	SCMD_ITEMEX	D2R	yes	SCmdItemEx: decodes item bitstream and dispatches world/container item action; sender SendItemEx 0053eae0
+server	0x9D	SCMD_ITEMUNITEX	D2R	yes	SCmdItemAction: decodes owned-item (owner type+GUID) packet; sender SendItemUnitEx 0053cef0
+server	0x9E	SCMD_STATCHANGE_MONSTER_BYTE	D2R	yes	SCmdUpdateMonsterStat: SetUnitStat on monster, byte value; sender SendMercAttribute 0053bee0
+server	0x9F	SCMD_STATCHANGE_MONSTER_WORD	D2R	yes	SCmdUpdateMonsterStat: SetUnitStat on monster, word value; sender SendMercAttribute 0053bee0
+server	0xA0	SCMD_STATCHANGE_MONSTER_DWORD	D2R	yes	SCmdUpdateMonsterStat: SetUnitStat on monster, dword value; sender SendMercAttribute/Experience
+server	0xA1	SCMD_STATCHANGE_MONSTER_BYTE_DELTA	D2R	yes	SCmdUpdateMonsterStat: AddUnitStat on monster, byte value; sender SendMercExperience 0053bfd0
+server	0xA2	SCMD_STATCHANGE_MONSTER_WORD_DELTA	D2R	yes	SCmdUpdateMonsterStat: AddUnitStat on monster, word value; sender SendMercExperience 0053bfd0
+server	0xA3	SCMD_PROGRESSIVE_SKILL	D2R	yes	SCmdProgressiveSkill: ExecuteClientProgressFunc / WithAura(caster, target, skill, level, x, y); sender 0053c0e0
+server	0xA4	SCMD_PRELOAD_MONSTER	D2R	yes	SCmdPreloadMonster: PrecacheMonsterAllModes(monstats id); sender SendPreloadMonster 0053e1a0 (Baal waves)
+server	0xA5	SCMD_FORCESTOPSKILL	D2R	yes	SCmdForceStopSkill: stops skill by srvdofunc, clears STATE_skill_move; sender SendForceStopSkill 0053c190
+server	0xA6	SCMD_DATATABLEUPDATE	D2R	yes	SCmdCopyRunewordRecord: CopyRunewordRecord(index, record) from stream; sender SendDataTableUpdate 0053e1c0
+server	0xA7	SCMD_UNITSTATE_ON_EX	D2R	yes	SCmdSetUnitState: StatesSetStateOnUnit + DispatchSetFunc; sender SendUnitStateOnEx 0053e260
+server	0xA8	SCMD_UNITSTATE_ONVAL_EX	D2R	yes	SCmdUnitStateOnValEx: sets state plus bit-packed stat list; sender PlayerSendStateDeltaToClient
+server	0xA9	SCMD_UNITSTATE_OFF_EX	D2R	yes	SCmdUnitStateOffEx: clears one state on unit; sender SendUnitStateOffEx 0053e290
+server	0xAA	SCMD_UNITSTATE_ALL_EX	D2R	yes	SCmdUnitStateAllEx: applies full state list; sender PlayerSendStateListToClient
+server	0xAB	SCMD_HEALTH_UPDATE	D2R	yes	SCmdUpdateLifePercent: sets unit life percent; sender SendHealthUpdate 0053c150
+server	0xAC	SCMD_NEWMONSTER_EX	D2R	yes	sSCmd_NewMonsterEx: creates monster with mode, uniques, mods, stats; sender SendAddMonster 0053e2e0
+server	0xAD		none	n/a	client ReceiveIgnoreShared3, size 0; no 1.14d sender found
+server	0xAE	SCMD_WARDENDATA	D2R	yes	SCmdWardenData: feeds Warden module data to client Warden; sender SendWardenData 0053e840 (no callers)
+server	0xAF	D2SRVSYS_CONNECT	D2R	yes	SCmdConnectionState 0xaf: D2GS_Connected=1; sender SendStartLogon/Compressed 0052b780/0052b720
+server	0xB0	D2SRVSYS_DISCONNECT	D2R	yes	SCmdConnectionState 0xb0: D2GS_Connected=0; sender SendConnectionTerminated 0053b220
+server	0xB1		none	n/a	no case in SCmdConnectionState and no 1.14d S->C sender found
+server	0xB2	D2SRVSYS_JOINENTRY	D2R	yes	SendBufferToClient: one hosted game (token, client count, name) per packet, 0xffff terminator, from RequestHostedGames; no client case
+server	0xB3	D2SRVSYS_OPENSAVE	D2R	yes	SCmdConnectionState 0xb3: sDownloadSave; sender SendSendSaveFile 0052e110 streams the save in chunks
+server	0xB4	D2SRVSYS_ERROR	D2R	yes	SCmdConnectionState 0xb4: HandleConnectionRefusedPacket maps reason to error; sender SendConnectionRefused 0053b260
+client	0x00		none	n/a	nullptr handler; client size table 0; no sender
+client	0x01	CCMD_WALKXY	D2R	yes	ReceiveWalkToLocation @0x005497e0: range check then MoveToLocation mode 2 (walk) to x,y
+client	0x02	CCMD_WALKID	D2R	yes	ReceiveWalkToEntity @0x00549890: StartModeID mode 2 (walk) to unit type+GUID
+client	0x03	CCMD_RUNXY	D2R	yes	ReceiveRunToLocation @0x005498d0: MoveToLocation mode 3 (run) to x,y
+client	0x04	CCMD_RUNID	D2R	yes	ReceiveRunToEntity @0x00549920: StartModeID mode 3 (run) to unit
+client	0x05	CCMD_LSKILLXY	D2R	yes	ReceiveLeftSkillOnLocation @0x00549d00: left skill cast at x,y
+client	0x06	CCMD_LSTARTSKILLID	D2R	yes	ReceiveLeftSkillOnEntity @0x00549d80: left skill on unit, approach=1
+client	0x07	CCMD_LSTARTSKILLIDSHIFT	D2R	yes	ReceiveLeftSkillOnEntityEx @0x00549e00: left skill on unit, approach=0 (shift, hold position)
+client	0x08	CCMD_LPATHSKILLXY	D2R	yes	ReceiveLeftSkillOnLocationEx @0x00549e80: held-mouse repeat of left skill at x,y (delegates to 0x05)
+client	0x09	CCMD_LPATHSKILLID	D2R	yes	ReceiveCheckRangeThenLeftSkillOnEntity @0x00549ee0: held-mouse repeat, delegates to 0x06
+client	0x0A	CCMD_LPATHSKILLIDSHIFT	D2R	yes	ReceiveLeftSkillOnEntityEx3 @0x00549f40: held+shift repeat, delegates to 0x07
+client	0x0B		none	n/a	ReceiveKeepalive @0x00549fa0: size==1 check only, no effect; no client sender found (D2R uses slot for CCMD_ATTACKSKILLXY)
+client	0x0C	CCMD_RSKILLXY	D2R	yes	ReceiveRightSkillOnLocation @0x00549fc0: right skill cast at x,y
+client	0x0D	CCMD_RSTARTSKILLID	D2R	yes	ReceiveRightSkillOnEntity @0x0054a040: right skill on unit, approach=1
+client	0x0E	CCMD_RSTARTSKILLIDSHIFT	D2R	yes	ReceiveRightSkillOnEntityEx @0x0054a0c0: right skill on unit, approach=0 (shift)
+client	0x0F	CCMD_RPATHSKILLXY	D2R	yes	ReceiveRightSkillOnLocationEx @0x0054a140: held-mouse repeat of right skill at x,y
+client	0x10	CCMD_RPATHSKILLID	D2R	yes	ReceiveCheckRangeThenRightSkillOnEntity @0x0054a1a0: held-mouse repeat, right skill on unit
+client	0x11	CCMD_RPATHSKILLIDSHIFT	D2R	yes	ReceiveRightSkillOnEntityEx3 @0x0054a200: held+shift repeat, right skill on unit
+client	0x12	CCMD_STOPCHANNELSKILL	house	no	ReceiveCancelChanneledSkill @0x0054a260: 1 byte, clears STATE_inferno (ends channelled skill); no client sender found. D2R slot: CCMD_ATTACKSKILLID
+client	0x13	CCMD_INTERACT	house	no	ReceiveInteractWithEntity @0x0054aa90: InteractOrPick on any unit type+GUID (NPC, object, warp...); client sends it. D2R slot: CCMD_LOOTCORPSE
+client	0x14	CCMD_OVERHEADMESSAGE	house	no	ReceiveOverheadMessage @0x0054a290: hover text over the player (D2HoverTextStrc, FREEHOVER event). D2R slot: CCMD_SWAPITEMSHAREDSTASH
+client	0x15	CCMD_CHATMESSAGE	house	no	ReceiveChatMessage @0x0054a5d0: game chat/whisper broadcast, no cheat parsing. D2R slot: CCMD_DEBUGCHEAT
+client	0x16	CCMD_OPERATEITEM	D2R	yes	ReceiveInteractWithEntityEx @0x0054aad0: InteractOrPick with flag; client sends it for UNIT_ITEM pickup (inventory-open flag)
+client	0x17	CCMD_DROPITEMGROUND	D2R	yes	ReceiveDropItem @0x0054ab40: cursor item dropped to ground (DropItemFromPlayer)
+client	0x18	CCMD_INSERTITEMINVGRID	D2R	yes	ReceiveItemToInventory @0x0054abb0: cursor item into grid x,y of buffer (inv/trade/stash/cube)
+client	0x19	CCMD_REMOVEITEMINVGRID	D2R	yes	ReceivePickUpToCursor @0x0054acd0: grid item to cursor (TakeItemToCursor)
+client	0x1A	CCMD_INSERTITEMBODY	D2R	yes	ReceiveEquipItem @0x0054ad90: cursor item to body location (EquipItemToBodyLoc)
+client	0x1B	CCMD_INSERTRMVOPPITEMBODY	D2R	yes	ReceiveEquipToSwapSlot @0x0054ae30: EquipItemToSwapBodyLoc puts cursor item in an arm and moves the opposite-arm item to cursor
+client	0x1C	CCMD_REMOVEITEMBODY	D2R	yes	ReceiveUnequipToCursor @0x0054aec0: body location item to cursor (TakeItemFromBodyLoc)
+client	0x1D	CCMD_SWAPITEMBODY	D2R	yes	ReceiveSwapBodyItem @0x0054af50: swap cursor item with equipped item (Swap2HandItem)
+client	0x1E	CCMD_DOUBLESWAPITEMBODY	D2R	yes	ReceiveEquipToWeaponSwap @0x0054b030: arms 4/5 only, EquipItemToBodyLoc2 frees both arm slots for the cursor item
+client	0x1F	CCMD_SWAPITEMINVGRID	D2R	yes	ReceiveSwapCursorAndGridItem @0x0054b0f0: ExchangeInventoryItem cursor <-> grid item
+client	0x20	CCMD_USEITEMINVGRID	house	no	ReceiveUseItemAtLocation @0x0054b1e0: use (right-click) an inventory item, SpecialItemsBonuses at x,y. D2R slot: CCMD_TRANSMUTE
+client	0x21	CCMD_STACKITEM	D2R	yes	ReceiveMergeStackables @0x0054b300: StackItem merges two stacks
+client	0x22	CCMD_UNSTACKITEM	house	no	ReceiveRemoveStackItem @0x0054b380: ownership checks then RemoveStackItem (a stub returning 0); no client sender. D2R slot: CCMD_DISPLACEITEMS
+client	0x23	CCMD_INSERTITEMBELT	D2R	yes	ReceiveItemToBelt @0x0054b3e0: cursor item into belt slot (TryPlaceInBelt)
+client	0x24	CCMD_REMOVEITEMBELT	D2R	yes	ReceiveItemFromBelt @0x0054b450: belt item to cursor (BeltTakeItem)
+client	0x25	CCMD_SWAPITEMBELT	D2R	yes	ReceiveSwapBeltItem @0x0054b4e0: swap cursor with belt item (BeltSwapItem)
+client	0x26	CCMD_USEITEM	D2R	yes	ReceiveUseItemAtPlayerCoords @0x0054b560: use owned (belt) item at player position, merc arg (UseItemAtCoords)
+client	0x27	CCMD_USEITEMONITEM	house	no	ReceiveUseItemOnItem @0x0054b280: apply item to item (identify scroll etc., UseItemOnItem). D2R slot: CCMD_BANKGOLD
+client	0x28	CCMD_INSERTITEMITEMINV	D2R	yes	ReceiveSocketItem @0x0054b650: cursor item into another item (PutItemInItem, sockets)
+client	0x29	CCMD_INVADDSCROLLTOBOOK	D2R	yes	ReceiveScrollIntoBook @0x0054b710: InsertScrollIntoBook
+client	0x2A	CCMD_INVTRANSMOGRIFYBOX	D2R	yes	ReceiveItemToCube @0x0054b790: PlaceItemInCube
+client	0x2B		none	n/a	nullptr handler; size table 0; no sender (D2R slot: CCMD_TRADEOFFER)
+client	0x2C		none	n/a	ReceiveReturnBadParams @0x0054b810: always BAD_PARAMS; size table 0; no sender (D2R slot: CCMD_TRADESETTING)
+client	0x2D		none	n/a	ReceiveReturnBadParams2 @0x0054b820: always BAD_PARAMS; no sender (D2R slot: CCMD_ATTACKSKILLIDSHIFT)
+client	0x2E		none	n/a	ReceiveReturnOk @0x0054b920: always OK, no effect; no sender (D2R slot: CCMD_UPGRADEITEM)
+client	0x2F	CCMD_GET_QUEST_DIALOG	D2R	yes	ReceiveNpcInteract @0x0054b930: range 10, NpcStateMoveState0To1 opens the NPC dialog
+client	0x30	CCMD_END_QUEST_DIALOG	D2R	yes	ReceiveNpcCancelDialog @0x0054b9f0: FreeAndResetAiSub closes the NPC dialog
+client	0x31	CCMD_QUEST_DIALOG	D2R	yes	ReceiveNpcGossip @0x0054ba90: OnNpcGossip(npc, gossip id) quest dialog message
+client	0x32	CCMD_PURCHASE_TRANSACTION	D2R	yes	ReceiveNpcBuyConfirm @0x0054bac0: buy item from NPC
+client	0x33	CCMD_SELL_TRANSACTION	D2R	yes	ReceiveNpcSell @0x0054bb20: SUNITNPC::SellItem
+client	0x34	CCMD_IDENTIFY_TRANSACTION	D2R	yes	ReceiveCainIdentify @0x0054bba0: SUNITNPC::HandleIdentify (paid identify all)
+client	0x35	CCMD_REPAIR_TRANSACTION	D2R	yes	ReceiveNpcRepair @0x0054bb60: SUNITNPC::ProcessRepair
+client	0x36	CCMD_HIRE_MERCENARY_TRANSACTION	D2R	yes	ReceiveHireMerc @0x0054bbd0: CheckAndProcessMercHire
+client	0x37	CCMD_IDENTIFY_GAMBLE_TRANSACTION	house	no	ReceiveGambleConfirm @0x0054bc30: reveals the bought gamble item (CheckCanIdentify). D2R slot: CCMD_TRAVEL
+client	0x38	CCMD_SUBSCRIBE_TO_VENDOR	D2R	yes	ReceiveNpcMenuSelect @0x0054bca0: SUNITNPC::UseMenu opens trade/gamble/hire store of the NPC
+client	0x39		none	n/a	ReceiveReturnBadParams3 @0x0054bd00: always BAD_PARAMS; no sender (D2R slot: CCMD_RESPEC)
+client	0x3A	CCMD_STATCHANGE	D2R	yes	ReceiveAllocStatPoint @0x0054bd10: PlayerAssignStatPoint, stat 0-15, repeat up to 100
+client	0x3B	CCMD_NEWSKILL	D2R	yes	ReceiveAllocSkillPoint @0x0054bd90: SkillsServer::AllocSkillPoint
+client	0x3C	CCMD_SETSKILL	D2R	yes	ReceiveSelectSkill @0x0054be70: SelectSkill left/right hand
+client	0x3D	CCMD_CHECKDOORCOLLISION	house	no	ReceiveActivateObject @0x0054bf10: client sends on door hover; UpdateCollisionOnModeChange re-sets door mode by collision. D2R slot: CCMD_PLAYSOUND
+client	0x3E	CCMD_READQUESTSCROLL	house	no	ReceiveQuestItemPickup @0x0054bf60: sent on opening quest scroll; HandleClientQuestMessage sends stone order/tomb info. D2R slot: CCMD_REQUESTQUESTSTATUS
+client	0x3F	CCMD_PLAYSOUND	D2R-shifted	no	ReceivePlayEmote @0x0054c070: plays character phrase sound 0x19-0x20 on player. D2R id 0x3D
+client	0x40	CCMD_REQUESTQUESTSTATUS	D2R-shifted	no	ReceiveRefreshQuestData @0x0054c0c0: RefreshQuestDataForUnit (quest log open). D2R id 0x3E
+client	0x41	CCMD_RESTART	D2R-shifted	no	ReceiveResurrect @0x0054c0e0: dead player restored and moved to act town. D2R id 0x3F
+client	0x42		none	n/a	ReceiveStaffInOrifice1 @0x0054c360: always OK, no effect; no sender (D2R slot: CCMD_MOVE_IN_DIRECTION)
+client	0x43		none	n/a	ReceiveStaffInOrifice2 @0x0054c370: always OK, no effect; no sender (D2R slot: CCMD_UNITREMOVEDBYCLIENT)
+client	0x44	CCMD_INSERTITEMOBJECT	house	no	ReceiveStaffInOrifice @0x0054c380: ReceiveItemToObject puts item into object (staff in orifice). D2R slot: CCMD_HEARD_WELCOME
+client	0x45		none	n/a	ReceiveChangeTp @0x0054c420: always BAD_PARAMS; no sender (D2R slot: CCMD_INSERTSHAREDSTASHITEM)
+client	0x46	CCMD_HIREABLEINTERACT	house	no	ReceiveNpcInteractMerc @0x0054c4b0: merc AI cmd 0xC to interact with a unit. D2R slot: CCMD_REMOVESHAREDSTASHITEM
+client	0x47	CCMD_HIREABLEMOVE	house	no	ReceiveCommandMercenary @0x0054c520: merc AI cmd 0xD move to x,y. D2R slot: CCMD_PLAYERDROPGOLD
+client	0x48	CCMD_CUTSCENEDONE	house	no	ReceiveCutsceneOver @0x0054c590: clears cutscene-pending flag after act cutscene. D2R slot: CCMD_SETHOTKEY
+client	0x49	CCMD_WARP_TO_WAYPOINT	D2R-shifted	no	ReceiveTakeWaypoint @0x0054c5d0: ObjectsMode::TakeWaypoint to waypoint id. D2R id 0x4B
+client	0x4A		none	n/a	nullptr handler; size table 0; no sender (D2R slot: CCMD_RUNTOWALK)
+client	0x4B	CCMD_REQUESTUNITUPDATE	house	no	ReceiveForceUnitUpdate @0x0054c6d0: relinks nearby unit to update list, sets TELEPORTED (resend). D2R slot: CCMD_WARP_TO_WAYPOINT
+client	0x4C	CCMD_TRANSMOGRIFYITEM	house	no	ReceiveTransmogrifyItem2 @0x0054c760: right-click items.txt transmogrify item, SkillsServer::Transmorgify. D2R slot: CCMD_QUESTCOMPLETESEEN
+client	0x4D	CCMD_HEARD_WELCOME	D2R-shifted	no	ReceiveResetNpcIntroFlag @0x0054c690: sent after NPC greeting played; clears NPC intro bit. D2R id 0x44
+client	0x4E		none	n/a	nullptr handler; size table 0; no sender (D2R slot: CCMD_REARRANGE_INVENTORY)
+client	0x4F	CCMD_CLICKBUTTON	house	no	ReceiveClickButton @0x0054c7c0: PlayerTrade::ClickButton (trade accept/cancel, stash gold, cube transmute). D2R slot: CCMD_PARTYPARAM
+client	0x50	CCMD_PLAYERDROPGOLD	D2R-shifted	no	ReceiveDropGold @0x0054c800: GoldDropGoldFromInventory. D2R id 0x47
+client	0x51	CCMD_SETHOTKEY	D2R-shifted	no	ReceiveSetHotkey @0x0054c870: Player::SetHotkey skill to hotkey. D2R id 0x48
+client	0x52		none	n/a	ReceiveUnknown1 @0x0054c930: always BAD_PARAMS; no sender (D2R slot: CCMD_REZZ_MERCENARY_TRANSACTION)
+client	0x53	CCMD_WALKTORUN	D2R-shifted	no	ReceiveStartRunning @0x0054c940: walk mode -> run mode if stamina. D2R id 0x49
+client	0x54	CCMD_RUNTOWALK	D2R-shifted	no	ReceiveStopRunning @0x0054c990: run mode -> walk mode. D2R id 0x4A
+client	0x55		none	n/a	nullptr handler; no sender (D2R slot: CCMD_GRIDSHAREDSTASHTRANSACTION)
+client	0x56		none	n/a	nullptr handler; no sender (D2R slot: CCMD_GRIDTOBODY)
+client	0x57		none	n/a	nullptr handler; no sender (D2R slot: CCMD_GRIDTOBODYRMVOPP)
+client	0x58	CCMD_QUESTCOMPLETESEEN	D2R-shifted	no	ReceiveMarkQuestDone @0x0054c9c0: sets quest state BoxGrayed (completion seen). D2R id 0x4C
+client	0x59	CCMD_MOVENPC	house	no	ReceiveCommandNPC @0x0054ca10: interactable NPC within 0x32 gets AI move to x,y. D2R slot: CCMD_SWAPGRIDTOBODY
+client	0x5A		none	n/a	nullptr handler; no sender (D2R slot: CCMD_DOUBLESWAPGRIDTOBODY)
+client	0x5B		none	n/a	nullptr handler; no sender (D2R slot: CCMD_GRIDHIREABLETRANSACTION)
+client	0x5C		none	n/a	nullptr handler; no sender (D2R slot: CCMD_BODYORGRIDTOGROUND)
+client	0x5D	CCMD_PARTYPARAM	D2R-shifted	no	ReceivePartyScreenToggle @0x0054c2a0: party-screen relation toggle (loot/mute/squelch/hostile) on/off. D2R id 0x4F
+client	0x5E	CCMD_PARTYACTION	house	no	ReceivePartyScreenAction @0x0054c300: party invite/cancel/accept/leave. D2R slot: CCMD_BELTTOGRIDORGROUND
+client	0x5F	CCMD_SYNCPOSITION	house	no	ReceiveSyncPosition @0x0054cd50: client position resync, relocate/sync-warp or reassign. D2R slot: CCMD_UNUSED_0X5F
+client	0x60	CCMD_WEAPONSWAP	D2R-shifted	no	ReceiveWeaponSwap @0x0054ce70: ItemMode::WeaponSwap (expansion). D2R id 0x50
+client	0x61	CCMD_SWAPITEMHIREABLE	house	no	ReceiveMercEquipItem @0x0054d430: give cursor item to merc or take merc body item to cursor. D2R 0x51 GIVETOHIREABLE is only the give half
+client	0x62	CCMD_REZZ_MERCENARY_TRANSACTION	D2R-shifted	no	ReceiveResurrectMerc @0x0054bc00: SUNITNPC::ResurrectMerc (expansion). D2R id 0x52
+client	0x63	CCMD_GRIDTOBELT	D2R-shifted	no	ReceiveItemToBeltAuto @0x0054d520: inventory item moved to a free belt slot. D2R id 0x53
+client	0x64		none	n/a	nullptr handler; size table 0; no sender
+client	0x65		none	n/a	nullptr handler; size table 0; no sender
+client	0x66	CCMD_WARDENRESPONSE	house	no	ReceiveWardenResponseReturnOk @0x0054d740: returns OK, but client SendWardenResponse sends it (variable size). D2R slot unused
+client	0x67	D2CLTSYS_NEWGAME	D2R	yes	ProcessClientMessageGameSetup case 'g': InitGameChecks + CreateSingleplayerGame; client SendCreateGame
+client	0x68	D2CLTSYS_JOINGAME	D2R	yes	case 'h': game logon (token, class, name) -> SrvJoinGame; client SendGameLogon
+client	0x69	D2CLTSYS_ENDGAME	D2R	yes	case 'i': LeaveServer2; client SendLeaveGame
+client	0x6A	D2CLTSYS_REQUESTGAMELIST	house	no	case 'j': RequestHostedGames sends hosted game names/counts; client sends 1 byte 0x6A. D2R slot unused
+client	0x6B	D2CLTSYS_JOINACT	house	no	case 'k': SrvJoinAct loads char, act, places player; client SendEnterGameEnvironment. D2R slot unused
+client	0x6C	D2CLTSYS_OPENCHAR	D2R	yes	case 'l': ReceiveUploadedSave accumulates .d2s chunks; client SendSaveFile
+client	0x6D	D2CLTSYS_HEARTBEAT	D2R	yes	case 'm': SendPong; client SendPing every 5 s
+client	0x6E	D2CLTSYS_DISCONNECT	house	no	case 'n': if client has a name, QServerAlternativeDisconnect drops it from its game; no client sender found. D2R slot unused
+client	0x6F		none	n/a	no case in switch; size table 0 rejects it (D2R slot: D2CLTSYS_CLOOP)
+client	0x70	D2CLTSYS_QSDISCONNECTCALLBACK	D2R	yes	case 'p': sets nForceTimeoutDisconnect; enqueued by QServer remove-client callback SendRemoveClient
