@@ -238,6 +238,7 @@
 #include "Source/D2Game/Monster/Ai/AI.h"
 #include "Source/D2Game/Skills/SkillAss.h"
 #include "Source/D2Headers/D2UnitAccess.h"
+#include "Source/D2Headers/D2PacketIds.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -263,883 +264,883 @@ static_assert(sizeof(::D2SCmdItemUpdateModifiersStrc) == 11 && sizeof(::D2SCmdIt
 typedef void (__fastcall *D2NET_CLIENT_D2GStoCLT_Unit)(D2UnitStrc * pUnit, char * pBytes);
 #endif
 
-static D2NET_CLIENT_D2GS_ServerToClient NET_D2GS_CLIENT_INCOMING[175] = {
-    {
+static D2NET_CLIENT_D2GS_ServerToClient NET_D2GS_CLIENT_INCOMING[] = {
+    /* [0x00] SCMD_GAMEINITDONE */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::ReceiveIgnoreShared3,
         /* .nExpectedSize = */ 0x1,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x01] SCMD_NEWGAME */ {
         /* .fpIncomingHandler = */ (D2NET_CLIENT_D2GStoCLT)&D2Client::GAME::SCmd::SCmdNewGame,
         /* .nExpectedSize = */ 0x8,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x02] SCMD_ACTINITDONE */ {
         /* .fpIncomingHandler = */ (D2NET_CLIENT_D2GStoCLT)&D2Client::GAME::SCmd::SCmdLoadSuccess,
         /* .nExpectedSize = */ 0x1,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x03] SCMD_NEWACT */ {
         /* .fpIncomingHandler = */ (D2NET_CLIENT_D2GStoCLT)&D2Client::GAME::SCmd::SCmdNewAct,
         /* .nExpectedSize = */ 0xc,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x04] SCMD_STARTACT */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::SCmdStartAct,
         /* .nExpectedSize = */ 0x1,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x05] SCMD_ENDACT */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::SCmdUnloadComplete,
         /* .nExpectedSize = */ 0x1,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x06] SCMD_ENDGAME */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::SCmdEndGame,
         /* .nExpectedSize = */ 0x1,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x07] SCMD_NEWROOM */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::SCmdNewRoom,
         /* .nExpectedSize = */ 0x6,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x08] SCMD_REMOVEROOM */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::SCmdRemoveRoom,
         /* .nExpectedSize = */ 0x6,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x09] SCMD_NEWUNIT */ {
         /* .fpIncomingHandler = */ (D2NET_CLIENT_D2GStoCLT)&D2Client::GAME::SCmd::SCmdAssignLevelWarp,
         /* .nExpectedSize = */ 0xb,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x0A] SCMD_REMOVEUNIT */ {
         /* .fpIncomingHandler = */ (D2NET_CLIENT_D2GStoCLT)&D2Client::GAME::SCmd::SCmdRemoveObject,
         /* .nExpectedSize = */ 0x6,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x0B] SCMD_UNITCTRL */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::SCmdUnitCtrl,
         /* .nExpectedSize = */ 0x6,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x0C] SCMD_UNITCHANGE */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::ReceiveIgnoreShared3,
         /* .nExpectedSize = */ 0x9,
         /* .fpIncomingHandlerUnit = */ (D2NET_CLIENT_D2GStoCLT_Unit)&D2Client::GAME::SCmd::SCmdUnitChange
     },
-    {
+    /* [0x0D] SCMD_UNITCHANGE_XY */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::ReceiveIgnoreShared3,
         /* .nExpectedSize = */ 0xd,
         /* .fpIncomingHandlerUnit = */ (D2NET_CLIENT_D2GStoCLT_Unit)&D2Client::GAME::SCmd::SCmdUnitChangeXY
     },
-    {
+    /* [0x0E] SCMD_UNITCHANGE_ID */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::ReceiveIgnoreShared3,
         /* .nExpectedSize = */ 0xc,
         /* .fpIncomingHandlerUnit = */ (D2NET_CLIENT_D2GStoCLT_Unit)&D2Client::GAME::SCmd::SCmdUnitChangeID
     },
-    {
+    /* [0x0F] SCMD_UNITCHANGE_XYPOS */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::ReceiveIgnoreShared3,
         /* .nExpectedSize = */ 0x10,
         /* .fpIncomingHandlerUnit = */ (D2NET_CLIENT_D2GStoCLT_Unit)&D2Client::GAME::SCmd::SCmdUnitChangeXYPos
     },
-    {
+    /* [0x10] SCMD_UNITCHANGE_IDPOS */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::ReceiveIgnoreShared3,
         /* .nExpectedSize = */ 0x10,
         /* .fpIncomingHandlerUnit = */ (D2NET_CLIENT_D2GStoCLT_Unit)&D2Client::GAME::SCmd::SCmdUnitChangeIDPos
     },
-    {
+    /* [0x11] SCMD_UNIT_DOOVERLAY */ {
         /* .fpIncomingHandler = */ (D2NET_CLIENT_D2GStoCLT)&D2Client::GAME::SCmd::SCmdUnitDoOverlay,
         /* .nExpectedSize = */ 0x8,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x12] */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::SCmdIgnore,
         /* .nExpectedSize = */ 0x1a,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x13] */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::SCmdIgnore2,
         /* .nExpectedSize = */ 0xe,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x14] */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::SCmdIgnore3,
         /* .nExpectedSize = */ 0x12,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x15] SCMD_WARP_XY */ {
         /* .fpIncomingHandler = */ (D2NET_CLIENT_D2GStoCLT)&D2Client::GAME::SCmd::SCmdWarpXY,
         /* .nExpectedSize = */ 0xb,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x16] SCMD_UPDATE */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::SCmdUpdate,
         /* .nExpectedSize = */ -0x1,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x17] SCMD_UNITPATH */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::ReceiveIgnoreShared3,
         /* .nExpectedSize = */ -0x1,
         /* .fpIncomingHandlerUnit = */ &D2Client::GAME::SCmd::SCmdUnitPath
     },
-    {
+    /* [0x18] SCMD_PLAYERCOMMONSTATCHANGE_BIG */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::SCmdPlayerCommonStatChangeBig,
         /* .nExpectedSize = */ 0xf,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x19] SCMD_STATCHANGE_CONTROL_GOLD_BYTE_DELTA */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::SCmdStatChangeControlGoldByteDelta,
         /* .nExpectedSize = */ 0x2,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x1A] SCMD_STATCHANGE_CONTROL_EXP_BYTE_DELTA */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::SCmdStatChangeControlGoldByteDelta,
         /* .nExpectedSize = */ 0x2,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x1B] SCMD_STATCHANGE_CONTROL_EXP_WORD_DELTA */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::SCmdStatChangeControlGoldByteDelta,
         /* .nExpectedSize = */ 0x3,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x1C] SCMD_STATCHANGE_CONTROL_EXP_DWORD */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::SCmdStatChangeControlGoldByteDelta,
         /* .nExpectedSize = */ 0x5,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x1D] SCMD_STATCHANGE_CONTROL_BYTE */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::SCmdStatChangeControlGoldByteDelta,
         /* .nExpectedSize = */ 0x3,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x1E] SCMD_STATCHANGE_CONTROL_WORD */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::SCmdStatChangeControlGoldByteDelta,
         /* .nExpectedSize = */ 0x4,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x1F] SCMD_STATCHANGE_CONTROL_DWORD */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::SCmdStatChangeControlGoldByteDelta,
         /* .nExpectedSize = */ 0x6,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x20] SCMD_STATCHANGE_PLAYER */ {
         /* .fpIncomingHandler = */ (D2NET_CLIENT_D2GStoCLT)&D2Client::GAME::SCmd::SCmdSetPlayerStat,
         /* .nExpectedSize = */ 0xa,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x21] SCMD_SETSKILLLEVEL */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::SCmdSetSkillLevel,
         /* .nExpectedSize = */ 0xc,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x22] SCMD_SETSKILLITEMREFS */ {
         /* .fpIncomingHandler = */ (D2NET_CLIENT_D2GStoCLT)&D2Client::GAME::SCmd::SCmdSetSkillItemRefS,
         /* .nExpectedSize = */ 0xc,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x23] SCMD_SETSKILL */ {
         /* .fpIncomingHandler = */ (D2NET_CLIENT_D2GStoCLT)&D2Client::GAME::SCmd::SCmdSetSkill,
         /* .nExpectedSize = */ 0xd,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x24] */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::ReceiveIgnoreShared3,
         /* .nExpectedSize = */ 0x5a,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x25] */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::ReceiveIgnoreShared3,
         /* .nExpectedSize = */ 0x5a,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x26] SCMD_CHATSTART */ {
         /* .fpIncomingHandler = */ (D2NET_CLIENT_D2GStoCLT)&D2Client::GAME::SCmd::SCmdChatStart,
         /* .nExpectedSize = */ -0x1,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x27] SCMD_PRESETTALK */ {
         /* .fpIncomingHandler = */ (D2NET_CLIENT_D2GStoCLT)&D2Client::GAME::SCmd::SCmdPresetTalk,
         /* .nExpectedSize = */ 0x28,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x28] SCMD_INTERACTION_ENABLE */ {
         /* .fpIncomingHandler = */ (D2NET_CLIENT_D2GStoCLT)&D2Client::GAME::SCmd::SCmdInteractionEnable,
         /* .nExpectedSize = */ 0x67,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x29] SCMD_GAMEQUESTRECORD */ {
         /* .fpIncomingHandler = */ (D2NET_CLIENT_D2GStoCLT)&D2Client::GAME::SCmd::SCmdGameQuestRecord,
         /* .nExpectedSize = */ 0x61,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x2A] SCMD_TRANSACTION_RESULTS */ {
         /* .fpIncomingHandler = */ (D2NET_CLIENT_D2GStoCLT)&D2Client::GAME::SCmd::SCmdTransactionResults,
         /* .nExpectedSize = */ 0xf,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x2B] */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::ReceiveIgnoreShared3,
         /* .nExpectedSize = */ 0x0,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x2C] SCMD_PLAY_SOUND */ {
         /* .fpIncomingHandler = */ (D2NET_CLIENT_D2GStoCLT)&D2Client::GAME::SCmd::SCmdPlaySound,
         /* .nExpectedSize = */ 0x8,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x2D] */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::ReceiveIgnoreShared3,
         /* .nExpectedSize = */ 0x0,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x2E] */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::ReceiveIgnoreShared3,
         /* .nExpectedSize = */ 0x0,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x2F] */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::ReceiveIgnoreShared3,
         /* .nExpectedSize = */ 0x0,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x30] */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::ReceiveIgnoreShared3,
         /* .nExpectedSize = */ 0x0,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x31] */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::ReceiveIgnoreShared3,
         /* .nExpectedSize = */ 0x0,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x32] */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::ReceiveIgnoreShared3,
         /* .nExpectedSize = */ 0x0,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x33] */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::ReceiveIgnoreShared3,
         /* .nExpectedSize = */ 0x0,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x34] */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::ReceiveIgnoreShared3,
         /* .nExpectedSize = */ 0x0,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x35] */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::ReceiveIgnoreShared3,
         /* .nExpectedSize = */ 0x0,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x36] */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::ReceiveIgnoreShared3,
         /* .nExpectedSize = */ 0x0,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x37] */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::ReceiveIgnoreShared3,
         /* .nExpectedSize = */ 0x0,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x38] */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::ReceiveIgnoreShared3,
         /* .nExpectedSize = */ 0x0,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x39] */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::ReceiveIgnoreShared3,
         /* .nExpectedSize = */ 0x0,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x3A] */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::ReceiveIgnoreShared3,
         /* .nExpectedSize = */ 0x0,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x3B] */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::ReceiveIgnoreShared3,
         /* .nExpectedSize = */ 0x0,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x3C] */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::ReceiveIgnoreShared3,
         /* .nExpectedSize = */ 0x0,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x3D] */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::ReceiveIgnoreShared3,
         /* .nExpectedSize = */ 0x0,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x3E] SCMD_ITEMUPDATESTAT */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::SCmdItemUpdateStat,
         /* .nExpectedSize = */ -0x1,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x3F] SCMD_SETSPELLICON */ {
         /* .fpIncomingHandler = */ (D2NET_CLIENT_D2GStoCLT)&D2Client::GAME::SCmd::SCmdAssignCursorItem,
         /* .nExpectedSize = */ 0x8,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x40] SCMD_ITEMSETFLAG */ {
         /* .fpIncomingHandler = */ (D2NET_CLIENT_D2GStoCLT)&D2Client::GAME::SCmd::SCmdSetItemFlag,
         /* .nExpectedSize = */ 0xd,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x41] */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::ReceiveIgnoreShared3,
         /* .nExpectedSize = */ 0x0,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x42] SCMD_DESTROYHANDITEM */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::SCmdRemoveCursorItem,
         /* .nExpectedSize = */ 0x6,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x43] */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::ReceiveIgnoreShared3,
         /* .nExpectedSize = */ 0x0,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x44] */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::ReceiveIgnoreShared3,
         /* .nExpectedSize = */ 0x0,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x45] */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::SCmdIgnore4,
         /* .nExpectedSize = */ 0xd,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x46] */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::ReceiveIgnoreShared3,
         /* .nExpectedSize = */ 0x0,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x47] SCMD_ITEMUPDATEMODIFIERS */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::D2GSReceiveRecalcEquippedItems,
         /* .nExpectedSize = */ 0xb,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x48] SCMD_ITEMUPDATEREQUIREMENTSMET */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::D2GSReceiveRecalcEquippedItems2,
         /* .nExpectedSize = */ 0xb,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x49] */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::ReceiveIgnoreShared3,
         /* .nExpectedSize = */ 0x0,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x4A] */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::ReceiveIgnoreShared3,
         /* .nExpectedSize = */ 0x0,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x4B] */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::ReceiveIgnoreShared3,
         /* .nExpectedSize = */ 0x0,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x4C] SCMD_SKILL_ID */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::ReceiveIgnoreShared3,
         /* .nExpectedSize = */ 0x10,
         /* .fpIncomingHandlerUnit = */ (D2NET_CLIENT_D2GStoCLT_Unit)&D2Client::GAME::SCmd::SCmdSkillID
     },
-    {
+    /* [0x4D] SCMD_SKILL_XY */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::ReceiveIgnoreShared3,
         /* .nExpectedSize = */ 0x11,
         /* .fpIncomingHandlerUnit = */ (D2NET_CLIENT_D2GStoCLT_Unit)&D2Client::GAME::SCmd::SCmdSkillXY
     },
-    {
+    /* [0x4E] SCMD_ADDTOMERCENARYLIST */ {
         /* .fpIncomingHandler = */ (D2NET_CLIENT_D2GStoCLT)&D2Client::GAME::SCmd::SCmdAddToMercenaryList,
         /* .nExpectedSize = */ 0x7,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x4F] SCMD_INITMERCENARYLIST */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::SCmdInitMercenaryList,
         /* .nExpectedSize = */ 0x1,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x50] SCMD_QUESTDATA */ {
         /* .fpIncomingHandler = */ (D2NET_CLIENT_D2GStoCLT)&D2Client::GAME::SCmd::SCmdQuestSpecial,
         /* .nExpectedSize = */ 0xf,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x51] SCMD_NEWOBJECT */ {
         /* .fpIncomingHandler = */ (D2NET_CLIENT_D2GStoCLT)&D2Client::GAME::SCmd::SCmdNewObject,
         /* .nExpectedSize = */ 0xe,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x52] SCMD_QUESTSTATUS */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::SCmdQuestStatus,
         /* .nExpectedSize = */ 0x2a,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x53] SCMD_ACTTIMEOFDAY */ {
         /* .fpIncomingHandler = */ (D2NET_CLIENT_D2GStoCLT)&D2Client::GAME::SCmd::SCmdUpdateEnvironment,
         /* .nExpectedSize = */ 0xa,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x54] */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::SCmdIgnore5,
         /* .nExpectedSize = */ 0x3,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x55] */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::ReceiveIgnoreShared3,
         /* .nExpectedSize = */ 0x0,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x56] */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::ReceiveIgnoreShared3,
         /* .nExpectedSize = */ 0x0,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x57] SCMD_CHANGEMONSTERUNIT */ {
         /* .fpIncomingHandler = */ (D2NET_CLIENT_D2GStoCLT)&D2Client::GAME::SCmd::SCmdChangeMonsterUnit,
         /* .nExpectedSize = */ 0xe,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x58] SCMD_ITEMACCEPT */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::SCmdHoradricCube,
         /* .nExpectedSize = */ 0x7,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x59] SCMD_NEWPLAYERUNIT */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::SCmdNewPlayerUnit,
         /* .nExpectedSize = */ 0x1a,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x5A] SCMD_SYSTEMMSG */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::SCmdEventMessage,
         /* .nExpectedSize = */ 0x28,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x5B] SCMD_NEWCLIENT */ {
         /* .fpIncomingHandler = */ (D2NET_CLIENT_D2GStoCLT)&D2Client::GAME::SCmd::SCmdPlayerJoined,
         /* .nExpectedSize = */ -0x1,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x5C] SCMD_REMOVECLIENT */ {
         /* .fpIncomingHandler = */ (D2NET_CLIENT_D2GStoCLT)&D2Client::GAME::SCmd::SCmdPlayerLeft,
         /* .nExpectedSize = */ 0x5,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x5D] SCMD_QUESTALERT */ {
         /* .fpIncomingHandler = */ (D2NET_CLIENT_D2GStoCLT)&D2Client::GAME::SCmd::SCmdQuestState,
         /* .nExpectedSize = */ 0x6,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x5E] SCMD_QUESTPICKS */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::SCmdQuestPicks,
         /* .nExpectedSize = */ 0x26,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x5F] SCMD_PORTALFLAGS */ {
         /* .fpIncomingHandler = */ (D2NET_CLIENT_D2GStoCLT)&D2Client::GAME::SCmd::SCmdPortalFlags,
         /* .nExpectedSize = */ 0x5,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x60] SCMD_SETWARPDEST */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::SCmdSetWarpDest,
         /* .nExpectedSize = */ 0x7,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x61] SCMD_VIDEOPLAY */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::SCmdPlayCutScene,
         /* .nExpectedSize = */ 0x2,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x62] SCMD_INTERACTION_STOP */ {
         /* .fpIncomingHandler = */ (D2NET_CLIENT_D2GStoCLT)&D2Client::GAME::SCmd::SCmdInteractionStop,
         /* .nExpectedSize = */ 0x7,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x63] SCMD_WAYPOINTLIST */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::SCmdWaypointMenu,
         /* .nExpectedSize = */ 0x15,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x64] */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::ReceiveIgnoreShared3,
         /* .nExpectedSize = */ 0x0,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x65] SCMD_SCORE_UPDATE */ {
         /* .fpIncomingHandler = */ (D2NET_CLIENT_D2GStoCLT)&D2Client::GAME::SCmd::SCmdScoreUpdate,
         /* .nExpectedSize = */ 0x7,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x66] */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::SCmdIgnore6,
         /* .nExpectedSize = */ 0x7,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x67] SCMD_UNITCHANGE_MONSTERXYPATH */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::ReceiveIgnoreShared3,
         /* .nExpectedSize = */ 0x10,
         /* .fpIncomingHandlerUnit = */ (D2NET_CLIENT_D2GStoCLT_Unit)&D2Client::GAME::SCmd::SCmdUnitChangeMonsterXYPath
     },
-    {
+    /* [0x68] SCMD_UNITCHANGE_MONSTERIDPATH */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::ReceiveIgnoreShared3,
         /* .nExpectedSize = */ 0x15,
         /* .fpIncomingHandlerUnit = */ (D2NET_CLIENT_D2GStoCLT_Unit)&D2Client::GAME::SCmd::SCmdUnitChangeMonsterIDPath
     },
-    {
+    /* [0x69] SCMD_UNITCHANGE_MONSTERXYNOPATH */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::ReceiveIgnoreShared3,
         /* .nExpectedSize = */ 0xc,
         /* .fpIncomingHandlerUnit = */ (D2NET_CLIENT_D2GStoCLT_Unit)&D2Client::GAME::SCmd::SCmdUnitChangeMonsterXYNoPath
     },
-    {
+    /* [0x6A] SCMD_UNITCHANGE_MONSTERIDNOPATH */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::ReceiveIgnoreShared3,
         /* .nExpectedSize = */ 0xc,
         /* .fpIncomingHandlerUnit = */ &D2Client::GAME::SCmd::D2GSReceiveNpcStateToEntity
     },
-    {
+    /* [0x6B] SCMD_UNITCHANGE_MONSTERXYPOSITION */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::ReceiveIgnoreShared3,
         /* .nExpectedSize = */ 0x10,
         /* .fpIncomingHandlerUnit = */ (D2NET_CLIENT_D2GStoCLT_Unit)&D2Client::GAME::SCmd::SCmdUnitChangeMonsterXYPosition
     },
-    {
+    /* [0x6C] SCMD_UNITCHANGE_MONSTERIDPOSITION */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::ReceiveIgnoreShared3,
         /* .nExpectedSize = */ 0x10,
         /* .fpIncomingHandlerUnit = */ (D2NET_CLIENT_D2GStoCLT_Unit)&D2Client::GAME::SCmd::SCmdUnitChangeMonsterIDPosition
     },
-    {
+    /* [0x6D] SCMD_UNITCHANGE_MONSTERNEUTRAL */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::ReceiveIgnoreShared3,
         /* .nExpectedSize = */ 0xa,
         /* .fpIncomingHandlerUnit = */ (D2NET_CLIENT_D2GStoCLT_Unit)&D2Client::GAME::SCmd::SCmdUnitChangeMonsterNeutral
     },
-    {
+    /* [0x6E] */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::ReceiveIgnoreShared3,
         /* .nExpectedSize = */ 0x1,
         /* .fpIncomingHandlerUnit = */ &D2Client::GAME::SCmd::SCmdUnitIgnore
     },
-    {
+    /* [0x6F] */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::ReceiveIgnoreShared3,
         /* .nExpectedSize = */ 0x1,
         /* .fpIncomingHandlerUnit = */ &D2Client::GAME::SCmd::SCmdUnitIgnore2
     },
-    {
+    /* [0x70] */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::ReceiveIgnoreShared3,
         /* .nExpectedSize = */ 0x1,
         /* .fpIncomingHandlerUnit = */ &D2Client::GAME::SCmd::SCmdUnitIgnore3
     },
-    {
+    /* [0x71] */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::ReceiveIgnoreShared3,
         /* .nExpectedSize = */ 0x1,
         /* .fpIncomingHandlerUnit = */ &D2Client::GAME::SCmd::SCmdUnitIgnore4
     },
-    {
+    /* [0x72] */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::ReceiveIgnoreShared3,
         /* .nExpectedSize = */ 0x1,
         /* .fpIncomingHandlerUnit = */ &D2Client::GAME::SCmd::SCmdUnitIgnore5
     },
-    {
+    /* [0x73] SCMD_CREATEMISSILE */ {
         /* .fpIncomingHandler = */ (D2NET_CLIENT_D2GStoCLT)&D2Client::GAME::SCmd::SCmdCreateMissile,
         /* .nExpectedSize = */ 0x20,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x74] SCMD_SYNCHDEADBODY */ {
         /* .fpIncomingHandler = */ (D2NET_CLIENT_D2GStoCLT)&D2Client::GAME::SCmd::SCmdAssignPlayerToCorpse,
         /* .nExpectedSize = */ 0xa,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x75] SCMD_UPDATEROSTER */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::SCmdUpdateRoster,
         /* .nExpectedSize = */ 0xd,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x76] SCMD_CHATEND */ {
         /* .fpIncomingHandler = */ (D2NET_CLIENT_D2GStoCLT)&D2Client::GAME::SCmd::SCmdClearHoverText,
         /* .nExpectedSize = */ 0x6,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x77] SCMD_TRADEREQUEST */ {
         /* .fpIncomingHandler = */ (D2NET_CLIENT_D2GStoCLT)&D2Client::GAME::SCmd::SCmdTradeRequest,
         /* .nExpectedSize = */ 0x2,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x78] SCMD_TRADENAME */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::SCmdTradeName,
         /* .nExpectedSize = */ 0x15,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x79] SCMD_TRADEGOLD */ {
         /* .fpIncomingHandler = */ (D2NET_CLIENT_D2GStoCLT)&D2Client::GAME::SCmd::SCmdTradeGold,
         /* .nExpectedSize = */ 0x6,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x7A] SCMD_UPDATEPET */ {
         /* .fpIncomingHandler = */ (D2NET_CLIENT_D2GStoCLT)&D2Client::GAME::SCmd::SCmdUpdatePet,
         /* .nExpectedSize = */ 0xd,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x7B] SCMD_SYNCHOTKEYS */ {
         /* .fpIncomingHandler = */ (D2NET_CLIENT_D2GStoCLT)&D2Client::GAME::SCmd::SCmdSyncHotkeys,
         /* .nExpectedSize = */ 0x8,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x7C] SCMD_SETITEMUNUSED */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::SCmdSetItemUnused,
         /* .nExpectedSize = */ 0x6,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x7D] SCMD_SETITEMBROKEN */ {
         /* .fpIncomingHandler = */ (D2NET_CLIENT_D2GStoCLT)&D2Client::GAME::SCmd::SCmdSetItemState,
         /* .nExpectedSize = */ 0x12,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x7E] SCMD_LOADMONSTERCOFS */ {
         /* .fpIncomingHandler = */ (D2NET_CLIENT_D2GStoCLT)&D2Client::GAME::SCmd::SCmdLoadMonsterCofs,
         /* .nExpectedSize = */ 0x5,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x7F] SCMD_PARTYSTATUPDATE */ {
         /* .fpIncomingHandler = */ (D2NET_CLIENT_D2GStoCLT)&D2Client::GAME::SCmd::SCmdPartyMemberUpdate,
         /* .nExpectedSize = */ 0xa,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x80] */ {
         /* .fpIncomingHandler = */ nullptr,
         /* .nExpectedSize = */ 0x4,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x81] SCMD_UPDATEPETPARAMS */ {
         /* .fpIncomingHandler = */ (D2NET_CLIENT_D2GStoCLT)&D2Client::GAME::SCmd::SCmdAssignMerc,
         /* .nExpectedSize = */ 0x14,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x82] SCMD_LINKTOWNPORTAL */ {
         /* .fpIncomingHandler = */ (D2NET_CLIENT_D2GStoCLT)&D2Client::GAME::SCmd::SCmdLinkTownPortal,
         /* .nExpectedSize = */ 0x1d,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x83] SCMD_TEXTDATA */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::ReceiveIgnoreShared3,
         /* .nExpectedSize = */ 0x0,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x84] SCMD_FLAGDATA */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::ReceiveIgnoreShared3,
         /* .nExpectedSize = */ 0x0,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x85] */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::ReceiveIgnoreShared3,
         /* .nExpectedSize = */ 0x0,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x86] */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::ReceiveIgnoreShared3,
         /* .nExpectedSize = */ 0x0,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x87] */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::ReceiveIgnoreShared3,
         /* .nExpectedSize = */ 0x0,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x88] SCMD_TEXTDATA2 */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::ReceiveIgnoreShared3,
         /* .nExpectedSize = */ 0x0,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x89] SCMD_QUESTEVENTTRIGGER */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::SCmdQuestEventTrigger,
         /* .nExpectedSize = */ 0x2,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x8A] SCMD_NPCHAILSTART */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::SCmdNpcInteract,
         /* .nExpectedSize = */ 0x6,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x8B] SCMD_PLAYERBUTTON */ {
         /* .fpIncomingHandler = */ (D2NET_CLIENT_D2GStoCLT)&D2Client::GAME::SCmd::SCmdPlayerButton,
         /* .nExpectedSize = */ 0x6,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x8C] SCMD_PLAYERFLAGS */ {
         /* .fpIncomingHandler = */ (D2NET_CLIENT_D2GStoCLT)&D2Client::GAME::SCmd::SCmdPlayerFlags,
         /* .nExpectedSize = */ 0xb,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x8D] SCMD_PLAYERPARTY */ {
         /* .fpIncomingHandler = */ (D2NET_CLIENT_D2GStoCLT)&D2Client::GAME::SCmd::SCmdPlayerParty,
         /* .nExpectedSize = */ 0x7,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x8E] SCMD_LINKDEADBODY */ {
         /* .fpIncomingHandler = */ (D2NET_CLIENT_D2GStoCLT)&D2Client::GAME::SCmd::SCmdLinkDeadBody,
         /* .nExpectedSize = */ 0xa,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x8F] SCMD_HEARTBEAT_PING */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::SCmdPong,
         /* .nExpectedSize = */ 0x21,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x90] SCMD_PARTYLOCUPDATE */ {
         /* .fpIncomingHandler = */ (D2NET_CLIENT_D2GStoCLT)&D2Client::GAME::SCmd::SCmdPartyLocUpdate,
         /* .nExpectedSize = */ 0xd,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x91] SCMD_WELCOME_BACK */ {
         /* .fpIncomingHandler = */ (D2NET_CLIENT_D2GStoCLT)&D2Client::GAME::SCmd::SCmdWelcomeBack,
         /* .nExpectedSize = */ 0x1a,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x92] SCMD_CLEARINVENTORY */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::SCmdClearInventory,
         /* .nExpectedSize = */ 0x6,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x93] SCMD_DELTAALLSKILLS */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::D2GSReceiveSkillTabBonusDelta,
         /* .nExpectedSize = */ 0x8,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x94] SCMD_SETALLSKILLS */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::SCmdSetAllSkills,
         /* .nExpectedSize = */ -0x1,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x95] SCMD_PLAYERCOMMONSTATCHANGE_MEDIUM */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::SCmdPlayerCommonStatChangeMedium,
         /* .nExpectedSize = */ 0xd,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x96] SCMD_PLAYERCOMMONSTATCHANGE_SMALL */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::SCmdUpdateStaminaAndPosition,
         /* .nExpectedSize = */ 0x9,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x97] SCMD_WEAPONSWAP */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::D2GSIncoming0x9,
         /* .nExpectedSize = */ 0x1,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x98] SCMD_SETSPAWNERMONSTER */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::SCmdSetSpawnerMonster,
         /* .nExpectedSize = */ 0x7,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x99] SCMD_ITEM_SKILL_ID */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::SCmdItemSkillID,
         /* .nExpectedSize = */ 0x10,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x9A] SCMD_ITEM_SKILL_XY */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::SCmdItemSkillXY,
         /* .nExpectedSize = */ 0x11,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x9B] SCMD_DEAD_HIRELING */ {
         /* .fpIncomingHandler = */ (D2NET_CLIENT_D2GStoCLT)&D2Client::GAME::SCmd::SCmdDeadHireling,
         /* .nExpectedSize = */ 0x7,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x9C] SCMD_ITEMEX */ {
         /* .fpIncomingHandler = */ (D2NET_CLIENT_D2GStoCLT)&D2Client::GAME::SCmd::SCmdItemEx,
         /* .nExpectedSize = */ -0x1,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x9D] SCMD_ITEMUNITEX */ {
         /* .fpIncomingHandler = */ (D2NET_CLIENT_D2GStoCLT)&D2Client::GAME::SCmd::SCmdItemAction,
         /* .nExpectedSize = */ -0x1,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x9E] SCMD_STATCHANGE_MONSTER_BYTE */ {
         /* .fpIncomingHandler = */ (D2NET_CLIENT_D2GStoCLT)&D2Client::GAME::SCmd::SCmdUpdateMonsterStat,
         /* .nExpectedSize = */ 0x7,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0x9F] SCMD_STATCHANGE_MONSTER_WORD */ {
         /* .fpIncomingHandler = */ (D2NET_CLIENT_D2GStoCLT)&D2Client::GAME::SCmd::SCmdUpdateMonsterStat,
         /* .nExpectedSize = */ 0x8,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0xA0] SCMD_STATCHANGE_MONSTER_DWORD */ {
         /* .fpIncomingHandler = */ (D2NET_CLIENT_D2GStoCLT)&D2Client::GAME::SCmd::SCmdUpdateMonsterStat,
         /* .nExpectedSize = */ 0xa,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0xA1] SCMD_STATCHANGE_MONSTER_BYTE_DELTA */ {
         /* .fpIncomingHandler = */ (D2NET_CLIENT_D2GStoCLT)&D2Client::GAME::SCmd::SCmdUpdateMonsterStat,
         /* .nExpectedSize = */ 0x7,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0xA2] SCMD_STATCHANGE_MONSTER_WORD_DELTA */ {
         /* .fpIncomingHandler = */ (D2NET_CLIENT_D2GStoCLT)&D2Client::GAME::SCmd::SCmdUpdateMonsterStat,
         /* .nExpectedSize = */ 0x8,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0xA3] SCMD_PROGRESSIVE_SKILL */ {
         /* .fpIncomingHandler = */ (D2NET_CLIENT_D2GStoCLT)&D2Client::GAME::SCmd::SCmdProgressiveSkill,
         /* .nExpectedSize = */ 0x18,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0xA4] SCMD_PRELOAD_MONSTER */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::SCmdPreloadMonster,
         /* .nExpectedSize = */ 0x3,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0xA5] SCMD_FORCESTOPSKILL */ {
         /* .fpIncomingHandler = */ (D2NET_CLIENT_D2GStoCLT)&D2Client::GAME::SCmd::SCmdForceStopSkill,
         /* .nExpectedSize = */ 0x8,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0xA6] SCMD_DATATABLEUPDATE */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::SCmdCopyRunewordRecord,
         /* .nExpectedSize = */ -0x1,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0xA7] SCMD_UNITSTATE_ON_EX */ {
         /* .fpIncomingHandler = */ (D2NET_CLIENT_D2GStoCLT)&D2Client::GAME::SCmd::SCmdSetUnitState,
         /* .nExpectedSize = */ 0x7,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0xA8] SCMD_UNITSTATE_ONVAL_EX */ {
         /* .fpIncomingHandler = */ (D2NET_CLIENT_D2GStoCLT)&D2Client::GAME::SCmd::SCmdUnitStateOnValEx,
         /* .nExpectedSize = */ -0x1,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0xA9] SCMD_UNITSTATE_OFF_EX */ {
         /* .fpIncomingHandler = */ (D2NET_CLIENT_D2GStoCLT)&D2Client::GAME::SCmd::SCmdUnitStateOffEx,
         /* .nExpectedSize = */ 0x7,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0xAA] SCMD_UNITSTATE_ALL_EX */ {
         /* .fpIncomingHandler = */ (D2NET_CLIENT_D2GStoCLT)&D2Client::GAME::SCmd::SCmdUnitStateAllEx,
         /* .nExpectedSize = */ -0x1,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0xAB] SCMD_HEALTH_UPDATE */ {
         /* .fpIncomingHandler = */ (D2NET_CLIENT_D2GStoCLT)&D2Client::GAME::SCmd::SCmdUpdateLifePercent,
         /* .nExpectedSize = */ 0x7,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0xAC] SCMD_NEWMONSTER_EX */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::sSCmd_NewMonsterEx,
         /* .nExpectedSize = */ -0x1,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0xAD] */ {
         /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::ReceiveIgnoreShared3,
         /* .nExpectedSize = */ 0x0,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
-    {
+    /* [0xAE] SCMD_WARDENDATA */ {
         /* .fpIncomingHandler = */ (D2NET_CLIENT_D2GStoCLT)&D2Client::GAME::SCmd::SCmdWardenData,
         /* .nExpectedSize = */ -0x1,
         /* .fpIncomingHandlerUnit = */ nullptr
     }
-}; D2_STATIC_GUARD(NET_D2GS_CLIENT_INCOMING, "NET_D2GS_CLIENT_INCOMING");
+}; D2_STATIC_GUARD(NET_D2GS_CLIENT_INCOMING, "NET_D2GS_CLIENT_INCOMING"); static_assert(sizeof(NET_D2GS_CLIENT_INCOMING) / sizeof(NET_D2GS_CLIENT_INCOMING[0]) == SCMD_COUNT, "one row per game command");
 namespace D2Game::Save {
 static uint8_t * pRawSaveBuffer = 0; D2_STATIC_GUARD(pRawSaveBuffer, "D2Game::Save::pRawSaveBuffer");
 static uint32_t nRawSaveBufferSize = 0; D2_STATIC_GUARD(nRawSaveBufferSize, "D2Game::Save::nRawSaveBufferSize");

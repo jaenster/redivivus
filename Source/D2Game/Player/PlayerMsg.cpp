@@ -161,6 +161,7 @@
 #include "Source/D2Game/Skills/SkillAss.h"
 #include "Source/D2Common/DataTbls/DataTbls.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
+#include "Source/D2Headers/D2PacketIds.h"
 
 using ::D2Common::Units::GetGUIDInline;
 
@@ -176,420 +177,420 @@ typedef void (__fastcall *pfnPlayerModeNetMsg)(::SGAMEDATA * pGame, D2UnitStrc *
 typedef void (__fastcall *fpForEachClientFn)(D2ClientStrc * pClient, void * pContext);
 #endif
 
-D2NET_SERVER_D2GS_ClientToServer NET_D2GS_SERVER_INCOMING[103] = {
-    {
+D2NET_SERVER_D2GS_ClientToServer NET_D2GS_SERVER_INCOMING[] = {
+    /* [0x00] */ {
         /* .fpHandler = */ nullptr,
         /* .field1_0x4 = */ 0x0
     },
-    {
+    /* [0x01] CCMD_WALKXY */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceiveWalkToLocation,
         /* .field1_0x4 = */ 0x0
     },
-    {
+    /* [0x02] CCMD_WALKID */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceiveWalkToEntity,
         /* .field1_0x4 = */ 0x0
     },
-    {
+    /* [0x03] CCMD_RUNXY */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceiveRunToLocation,
         /* .field1_0x4 = */ 0x0
     },
-    {
+    /* [0x04] CCMD_RUNID */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceiveRunToEntity,
         /* .field1_0x4 = */ 0x0
     },
-    {
+    /* [0x05] CCMD_LSKILLXY */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceiveLeftSkillOnLocation,
         /* .field1_0x4 = */ 0x0
     },
-    {
+    /* [0x06] CCMD_LSTARTSKILLID */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceiveLeftSkillOnEntity,
         /* .field1_0x4 = */ 0x0
     },
-    {
+    /* [0x07] CCMD_LSTARTSKILLIDSHIFT */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceiveLeftSkillOnEntityEx,
         /* .field1_0x4 = */ 0x0
     },
-    {
+    /* [0x08] CCMD_LPATHSKILLXY */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceiveLeftSkillOnLocationEx,
         /* .field1_0x4 = */ 0x0
     },
-    {
+    /* [0x09] CCMD_LPATHSKILLID */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceiveCheckRangeThenLeftSkillOnEntity,
         /* .field1_0x4 = */ 0x0
     },
-    {
+    /* [0x0A] CCMD_LPATHSKILLIDSHIFT */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceiveLeftSkillOnEntityEx3,
         /* .field1_0x4 = */ 0x0
     },
-    {
+    /* [0x0B] */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceiveKeepalive,
         /* .field1_0x4 = */ 0x0
     },
-    {
+    /* [0x0C] CCMD_RSKILLXY */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceiveRightSkillOnLocation,
         /* .field1_0x4 = */ 0x0
     },
-    {
+    /* [0x0D] CCMD_RSTARTSKILLID */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceiveRightSkillOnEntity,
         /* .field1_0x4 = */ 0x0
     },
-    {
+    /* [0x0E] CCMD_RSTARTSKILLIDSHIFT */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceiveRightSkillOnEntityEx,
         /* .field1_0x4 = */ 0x0
     },
-    {
+    /* [0x0F] CCMD_RPATHSKILLXY */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceiveRightSkillOnLocationEx,
         /* .field1_0x4 = */ 0x0
     },
-    {
+    /* [0x10] CCMD_RPATHSKILLID */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceiveCheckRangeThenRightSkillOnEntity,
         /* .field1_0x4 = */ 0x0
     },
-    {
+    /* [0x11] CCMD_RPATHSKILLIDSHIFT */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceiveRightSkillOnEntityEx3,
         /* .field1_0x4 = */ 0x0
     },
-    {
+    /* [0x12] CCMD_STOPCHANNELSKILL */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceiveCancelChanneledSkill,
         /* .field1_0x4 = */ 0x0
     },
-    {
+    /* [0x13] CCMD_INTERACT */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceiveInteractWithEntity,
         /* .field1_0x4 = */ 0x1
     },
-    {
+    /* [0x14] CCMD_OVERHEADMESSAGE */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceiveOverheadMessage,
         /* .field1_0x4 = */ 0x0
     },
-    {
+    /* [0x15] CCMD_CHATMESSAGE */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceiveChatMessage,
         /* .field1_0x4 = */ 0x0
     },
-    {
+    /* [0x16] CCMD_OPERATEITEM */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceiveInteractWithEntityEx,
         /* .field1_0x4 = */ 0x1
     },
-    {
+    /* [0x17] CCMD_DROPITEMGROUND */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceiveDropItem,
         /* .field1_0x4 = */ 0x1
     },
-    {
+    /* [0x18] CCMD_INSERTITEMINVGRID */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceiveItemToInventory,
         /* .field1_0x4 = */ 0x1
     },
-    {
+    /* [0x19] CCMD_REMOVEITEMINVGRID */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceivePickUpToCursor,
         /* .field1_0x4 = */ 0x1
     },
-    {
+    /* [0x1A] CCMD_INSERTITEMBODY */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceiveEquipItem,
         /* .field1_0x4 = */ 0x1
     },
-    {
+    /* [0x1B] CCMD_INSERTRMVOPPITEMBODY */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceiveEquipToSwapSlot,
         /* .field1_0x4 = */ 0x1
     },
-    {
+    /* [0x1C] CCMD_REMOVEITEMBODY */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceiveUnequipToCursor,
         /* .field1_0x4 = */ 0x1
     },
-    {
+    /* [0x1D] CCMD_SWAPITEMBODY */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceiveSwapBodyItem,
         /* .field1_0x4 = */ 0x1
     },
-    {
+    /* [0x1E] CCMD_DOUBLESWAPITEMBODY */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceiveEquipToWeaponSwap,
         /* .field1_0x4 = */ 0x1
     },
-    {
+    /* [0x1F] CCMD_SWAPITEMINVGRID */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceiveSwapCursorAndGridItem,
         /* .field1_0x4 = */ 0x1
     },
-    {
+    /* [0x20] CCMD_USEITEMINVGRID */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceiveUseItemAtLocation,
         /* .field1_0x4 = */ 0x1
     },
-    {
+    /* [0x21] CCMD_STACKITEM */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceiveMergeStackables,
         /* .field1_0x4 = */ 0x1
     },
-    {
+    /* [0x22] CCMD_UNSTACKITEM */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceiveRemoveStackItem,
         /* .field1_0x4 = */ 0x1
     },
-    {
+    /* [0x23] CCMD_INSERTITEMBELT */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceiveItemToBelt,
         /* .field1_0x4 = */ 0x1
     },
-    {
+    /* [0x24] CCMD_REMOVEITEMBELT */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceiveItemFromBelt,
         /* .field1_0x4 = */ 0x1
     },
-    {
+    /* [0x25] CCMD_SWAPITEMBELT */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceiveSwapBeltItem,
         /* .field1_0x4 = */ 0x1
     },
-    {
+    /* [0x26] CCMD_USEITEM */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceiveUseItemAtPlayerCoords,
         /* .field1_0x4 = */ 0x1
     },
-    {
+    /* [0x27] CCMD_USEITEMONITEM */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceiveUseItemOnItem,
         /* .field1_0x4 = */ 0x1
     },
-    {
+    /* [0x28] CCMD_INSERTITEMITEMINV */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceiveSocketItem,
         /* .field1_0x4 = */ 0x1
     },
-    {
+    /* [0x29] CCMD_INVADDSCROLLTOBOOK */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceiveScrollIntoBook,
         /* .field1_0x4 = */ 0x1
     },
-    {
+    /* [0x2A] CCMD_INVTRANSMOGRIFYBOX */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceiveItemToCube,
         /* .field1_0x4 = */ 0x1
     },
-    {
+    /* [0x2B] */ {
         /* .fpHandler = */ nullptr,
         /* .field1_0x4 = */ 0x0
     },
-    {
+    /* [0x2C] */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceiveReturnBadParams,
         /* .field1_0x4 = */ 0x0
     },
-    {
+    /* [0x2D] */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceiveReturnBadParams2,
         /* .field1_0x4 = */ 0x0
     },
-    {
+    /* [0x2E] */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceiveReturnOk,
         /* .field1_0x4 = */ 0x1
     },
-    {
+    /* [0x2F] CCMD_GET_QUEST_DIALOG */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceiveNpcInteract,
         /* .field1_0x4 = */ 0x1
     },
-    {
+    /* [0x30] CCMD_END_QUEST_DIALOG */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceiveNpcCancelDialog,
         /* .field1_0x4 = */ 0x0
     },
-    {
+    /* [0x31] CCMD_QUEST_DIALOG */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceiveNpcGossip,
         /* .field1_0x4 = */ 0x0
     },
-    {
+    /* [0x32] CCMD_PURCHASE_TRANSACTION */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceiveNpcBuyConfirm,
         /* .field1_0x4 = */ 0x1
     },
-    {
+    /* [0x33] CCMD_SELL_TRANSACTION */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceiveNpcSell,
         /* .field1_0x4 = */ 0x1
     },
-    {
+    /* [0x34] CCMD_IDENTIFY_TRANSACTION */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceiveCainIdentify,
         /* .field1_0x4 = */ 0x1
     },
-    {
+    /* [0x35] CCMD_REPAIR_TRANSACTION */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceiveNpcRepair,
         /* .field1_0x4 = */ 0x1
     },
-    {
+    /* [0x36] CCMD_HIRE_MERCENARY_TRANSACTION */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceiveHireMerc,
         /* .field1_0x4 = */ 0x1
     },
-    {
+    /* [0x37] CCMD_IDENTIFY_GAMBLE_TRANSACTION */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceiveGambleConfirm,
         /* .field1_0x4 = */ 0x1
     },
-    {
+    /* [0x38] CCMD_SUBSCRIBE_TO_VENDOR */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceiveNpcMenuSelect,
         /* .field1_0x4 = */ 0x1
     },
-    {
+    /* [0x39] */ {
         /* .fpHandler = */ &D2Game::PLAYER::PlayerMsg::ReceiveReturnBadParams3,
         /* .field1_0x4 = */ 0x0
     },
-    {
+    /* [0x3A] CCMD_STATCHANGE */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceiveAllocStatPoint,
         /* .field1_0x4 = */ 0x0
     },
-    {
+    /* [0x3B] CCMD_NEWSKILL */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceiveAllocSkillPoint,
         /* .field1_0x4 = */ 0x0
     },
-    {
+    /* [0x3C] CCMD_SETSKILL */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceiveSelectSkill,
         /* .field1_0x4 = */ 0x0
     },
-    {
+    /* [0x3D] CCMD_CHECKDOORCOLLISION */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceiveActivateObject,
         /* .field1_0x4 = */ 0x1
     },
-    {
+    /* [0x3E] CCMD_READQUESTSCROLL */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceiveQuestItemPickup,
         /* .field1_0x4 = */ 0x0
     },
-    {
+    /* [0x3F] CCMD_PLAYSOUND */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceivePlayEmote,
         /* .field1_0x4 = */ 0x0
     },
-    {
+    /* [0x40] CCMD_REQUESTQUESTSTATUS */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceiveRefreshQuestData,
         /* .field1_0x4 = */ 0x0
     },
-    {
+    /* [0x41] CCMD_RESTART */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceiveResurrect,
         /* .field1_0x4 = */ 0x1
     },
-    {
+    /* [0x42] */ {
         /* .fpHandler = */ &D2Game::PLAYER::PlayerMsg::ReceiveStaffInOrifice1,
         /* .field1_0x4 = */ 0x1
     },
-    {
+    /* [0x43] */ {
         /* .fpHandler = */ &D2Game::PLAYER::PlayerMsg::ReceiveStaffInOrifice2,
         /* .field1_0x4 = */ 0x1
     },
-    {
+    /* [0x44] CCMD_INSERTITEMOBJECT */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceiveStaffInOrifice,
         /* .field1_0x4 = */ 0x1
     },
-    {
+    /* [0x45] */ {
         /* .fpHandler = */ &D2Game::PLAYER::PlayerMsg::ReceiveChangeTp,
         /* .field1_0x4 = */ 0x1
     },
-    {
+    /* [0x46] CCMD_HIREABLEINTERACT */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceiveNpcInteractMerc,
         /* .field1_0x4 = */ 0x0
     },
-    {
+    /* [0x47] CCMD_HIREABLEMOVE */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceiveCommandMercenary,
         /* .field1_0x4 = */ 0x0
     },
-    {
+    /* [0x48] CCMD_CUTSCENEDONE */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceiveCutsceneOver,
         /* .field1_0x4 = */ 0x1
     },
-    {
+    /* [0x49] CCMD_WARP_TO_WAYPOINT */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceiveTakeWaypoint,
         /* .field1_0x4 = */ 0x0
     },
-    {
+    /* [0x4A] */ {
         /* .fpHandler = */ nullptr,
         /* .field1_0x4 = */ 0x1
     },
-    {
+    /* [0x4B] CCMD_REQUESTUNITUPDATE */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceiveForceUnitUpdate,
         /* .field1_0x4 = */ 0x0
     },
-    {
+    /* [0x4C] CCMD_TRANSMOGRIFYITEM */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceiveTransmogrifyItem2,
         /* .field1_0x4 = */ 0x1
     },
-    {
+    /* [0x4D] CCMD_HEARD_WELCOME */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceiveResetNpcIntroFlag,
         /* .field1_0x4 = */ 0x0
     },
-    {
+    /* [0x4E] */ {
         /* .fpHandler = */ nullptr,
         /* .field1_0x4 = */ 0x1
     },
-    {
+    /* [0x4F] CCMD_CLICKBUTTON */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceiveClickButton,
         /* .field1_0x4 = */ 0x1
     },
-    {
+    /* [0x50] CCMD_PLAYERDROPGOLD */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceiveDropGold,
         /* .field1_0x4 = */ 0x1
     },
-    {
+    /* [0x51] CCMD_SETHOTKEY */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceiveSetHotkey,
         /* .field1_0x4 = */ 0x0
     },
-    {
+    /* [0x52] */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceiveUnknown1,
         /* .field1_0x4 = */ 0x1
     },
-    {
+    /* [0x53] CCMD_WALKTORUN */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceiveStartRunning,
         /* .field1_0x4 = */ 0x0
     },
-    {
+    /* [0x54] CCMD_RUNTOWALK */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceiveStopRunning,
         /* .field1_0x4 = */ 0x0
     },
-    {
+    /* [0x55] */ {
         /* .fpHandler = */ nullptr,
         /* .field1_0x4 = */ 0x1
     },
-    {
+    /* [0x56] */ {
         /* .fpHandler = */ nullptr,
         /* .field1_0x4 = */ 0x1
     },
-    {
+    /* [0x57] */ {
         /* .fpHandler = */ nullptr,
         /* .field1_0x4 = */ 0x1
     },
-    {
+    /* [0x58] CCMD_QUESTCOMPLETESEEN */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceiveMarkQuestDone,
         /* .field1_0x4 = */ 0x0
     },
-    {
+    /* [0x59] CCMD_MOVENPC */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceiveCommandNPC,
         /* .field1_0x4 = */ 0x0
     },
-    {
+    /* [0x5A] */ {
         /* .fpHandler = */ nullptr,
         /* .field1_0x4 = */ 0x1
     },
-    {
+    /* [0x5B] */ {
         /* .fpHandler = */ nullptr,
         /* .field1_0x4 = */ 0x1
     },
-    {
+    /* [0x5C] */ {
         /* .fpHandler = */ nullptr,
         /* .field1_0x4 = */ 0x1
     },
-    {
+    /* [0x5D] CCMD_PARTYPARAM */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceivePartyScreenToggle,
         /* .field1_0x4 = */ 0x0
     },
-    {
+    /* [0x5E] CCMD_PARTYACTION */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceivePartyScreenAction,
         /* .field1_0x4 = */ 0x0
     },
-    {
+    /* [0x5F] CCMD_SYNCPOSITION */ {
         /* .fpHandler = */ &D2Game::PLAYER::PlayerMsg::ReceiveSyncPosition,
         /* .field1_0x4 = */ 0x0
     },
-    {
+    /* [0x60] CCMD_WEAPONSWAP */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceiveWeaponSwap,
         /* .field1_0x4 = */ 0x1
     },
-    {
+    /* [0x61] CCMD_SWAPITEMHIREABLE */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceiveMercEquipItem,
         /* .field1_0x4 = */ 0x1
     },
-    {
+    /* [0x62] CCMD_REZZ_MERCENARY_TRANSACTION */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceiveResurrectMerc,
         /* .field1_0x4 = */ 0x1
     },
-    {
+    /* [0x63] CCMD_GRIDTOBELT */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceiveItemToBeltAuto,
         /* .field1_0x4 = */ 0x1
     },
-    {
+    /* [0x64] */ {
         /* .fpHandler = */ nullptr,
         /* .field1_0x4 = */ 0x0
     },
-    {
+    /* [0x65] */ {
         /* .fpHandler = */ nullptr,
         /* .field1_0x4 = */ 0x0
     },
-    {
+    /* [0x66] CCMD_WARDENRESPONSE */ {
         /* .fpHandler = */ (D2NET_SERVER_CLTtoD2GS)&D2Game::PLAYER::PlayerMsg::ReceiveWardenResponseReturnOk,
         /* .field1_0x4 = */ 0x0
     }
-}; D2_GLOBAL_GUARD(NET_D2GS_SERVER_INCOMING, "NET_D2GS_SERVER_INCOMING");
+}; D2_GLOBAL_GUARD(NET_D2GS_SERVER_INCOMING, "NET_D2GS_SERVER_INCOMING"); static_assert(sizeof(NET_D2GS_SERVER_INCOMING) / sizeof(NET_D2GS_SERVER_INCOMING[0]) == CCMD_COUNT, "one row per game command");
 static D2PlayerModeNetMsgStrc gaPlayerModeNetMsgTable[20] = {
     {
         /* .pfnSend = */ &D2Game::PLAYER::PlayerMsg::SendPlayerStopAndAtributeUpdate,
