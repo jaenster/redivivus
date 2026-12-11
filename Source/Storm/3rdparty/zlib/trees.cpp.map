@@ -4,7 +4,7 @@
   "file": "Source/Storm/3rdparty/zlib/trees.cpp",
   "functions": [
     {
-      "name": "tr_static_init_Unref_00421040",
+      "name": "tr_static_init2",
       "address": "00421040",
       "lines": [
         {
@@ -14,12 +14,12 @@
       ],
       "namespace": "Storm::_3rdparty::zlib::trees",
       "calledFunctions": [
-        "tr_static_init_Unref_00421040"
+        "tr_static_init2"
       ],
       "dh": "dc808ec1"
     },
     {
-      "name": "tr_static_init_Unref_00421060",
+      "name": "tr_static_init3",
       "address": "00421060",
       "lines": [
         {
@@ -29,12 +29,12 @@
       ],
       "namespace": "Storm::_3rdparty::zlib::trees",
       "calledFunctions": [
-        "tr_static_init_Unref_00421060"
+        "tr_static_init3"
       ],
       "dh": "3d73605f"
     },
     {
-      "name": "tr_static_init_Unref_00421070",
+      "name": "tr_static_init4",
       "address": "00421070",
       "lines": [
         {
@@ -44,12 +44,12 @@
       ],
       "namespace": "Storm::_3rdparty::zlib::trees",
       "calledFunctions": [
-        "tr_static_init_Unref_00421070"
+        "tr_static_init4"
       ],
       "dh": "a2d28304"
     },
     {
-      "name": "tr_static_init_Unref_00421080",
+      "name": "tr_static_init5",
       "address": "00421080",
       "lines": [
         {
@@ -59,12 +59,12 @@
       ],
       "namespace": "Storm::_3rdparty::zlib::trees",
       "calledFunctions": [
-        "tr_static_init_Unref_00421080"
+        "tr_static_init5"
       ],
       "dh": "3a09bc87"
     },
     {
-      "name": "tr_static_init_Unref_004212b0",
+      "name": "tr_static_init6",
       "address": "004212b0",
       "lines": [
         {
@@ -74,7 +74,7 @@
       ],
       "namespace": "Storm::_3rdparty::zlib::trees",
       "calledFunctions": [
-        "tr_static_init_Unref_004212b0"
+        "tr_static_init6"
       ],
       "dh": "0d970019"
     },

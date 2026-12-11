@@ -1009,11 +1009,11 @@ start	end	name	tu	symbol	method	detail
 00421010	00421014	Storm::Source::SBig::BigBufferGetDataPtr	Source/Storm/Source/SBig	?BigBufferGetDataPtr@SBig@Source@Storm@@YIPAIPAUBigBuffer@@@Z	sourcemap	sourcemap SBig.cpp.map
 00421020	0042102d	Storm::Source::SBig::TSBaseArrayUcConstructor	Source/Storm/Source/SBig	?TSBaseArrayUcConstructor@SBig@Source@Storm@@YIPAUBigBuffer@@PAU4@@Z	sourcemap	sourcemap SBig.cpp.map
 00421030	0042103d	Storm::Source::SBig::TSBaseArrayUcAltConstructor	Source/Storm/Source/SBig	?TSBaseArrayUcAltConstructor@SBig@Source@Storm@@YIPAUBigBuffer@@PAU4@@Z	sourcemap	sourcemap SBig.cpp.map
-00421040	00421041	Storm::_3rdparty::zlib::trees::tr_static_init_Unref_00421040	Source/Storm/3rdparty/zlib/trees	?tr_static_init_Unref_00421040@trees@zlib@_3rdparty@Storm@@YAXXZ	sourcemap	sourcemap trees.cpp.map
+00421040	00421041	Storm::_3rdparty::zlib::trees::tr_static_init2	Source/Storm/3rdparty/zlib/trees	?tr_static_init2@trees@zlib@_3rdparty@Storm@@YAXXZ	sourcemap	sourcemap trees.cpp.map
 00421050	00421059	Storm::Source::SBig::ConstructCopyUc	Source/Storm/Source/SBig	?ConstructCopyUc@SBig@Source@Storm@@YIXPAE0@Z	sourcemap	sourcemap SBig.cpp.map
-00421060	00421061	Storm::_3rdparty::zlib::trees::tr_static_init_Unref_00421060	Source/Storm/3rdparty/zlib/trees	?tr_static_init_Unref_00421060@trees@zlib@_3rdparty@Storm@@YAXXZ	sourcemap	sourcemap trees.cpp.map
-00421070	00421071	Storm::_3rdparty::zlib::trees::tr_static_init_Unref_00421070	Source/Storm/3rdparty/zlib/trees	?tr_static_init_Unref_00421070@trees@zlib@_3rdparty@Storm@@YAXXZ	sourcemap	sourcemap trees.cpp.map
-00421080	00421081	Storm::_3rdparty::zlib::trees::tr_static_init_Unref_00421080	Source/Storm/3rdparty/zlib/trees	?tr_static_init_Unref_00421080@trees@zlib@_3rdparty@Storm@@YAXXZ	sourcemap	sourcemap trees.cpp.map
+00421060	00421061	Storm::_3rdparty::zlib::trees::tr_static_init3	Source/Storm/3rdparty/zlib/trees	?tr_static_init3@trees@zlib@_3rdparty@Storm@@YAXXZ	sourcemap	sourcemap trees.cpp.map
+00421070	00421071	Storm::_3rdparty::zlib::trees::tr_static_init4	Source/Storm/3rdparty/zlib/trees	?tr_static_init4@trees@zlib@_3rdparty@Storm@@YAXXZ	sourcemap	sourcemap trees.cpp.map
+00421080	00421081	Storm::_3rdparty::zlib::trees::tr_static_init5	Source/Storm/3rdparty/zlib/trees	?tr_static_init5@trees@zlib@_3rdparty@Storm@@YAXXZ	sourcemap	sourcemap trees.cpp.map
 00421090	00421099	Storm::Source::SBig::ConstructCopyUc2	Source/Storm/Source/SBig	?ConstructCopyUc2@SBig@Source@Storm@@YIXPAE0@Z	sourcemap	sourcemap SBig.cpp.map
 004210a0	004210d9	Storm::Source::SBig::TSGrowableArray<>::CalcChunkSize	Source/Storm/Source/SBig	?CalcChunkSize@?$TSGrowableArray@I@SBig@Source@Storm@@QAEII@Z	sourcemap	sourcemap SBig.cpp.map
 004210e0	004210ff	Storm::Source::SBig::TSGrowableArrayUiRoundToChunk	Source/Storm/Source/SBig	?TSGrowableArrayUiRoundToChunk@SBig@Source@Storm@@YGIII@Z	sourcemap	sourcemap SBig.cpp.map
@@ -1026,7 +1026,7 @@ start	end	name	tu	symbol	method	detail
 00421240	0042127b	Storm::Source::SBig::TSGrowableArrayUcAltCalcChunkSize	Source/Storm/Source/SBig	?TSGrowableArrayUcAltCalcChunkSize@SBig@Source@Storm@@YIIPAUBigBuffer@@HI@Z	sourcemap	sourcemap SBig.cpp.map
 00421280	0042129f	Storm::Source::SBig::TSGrowableArrayUcAltRoundToChunk	Source/Storm/Source/SBig	?TSGrowableArrayUcAltRoundToChunk@SBig@Source@Storm@@YGIII@Z	sourcemap	sourcemap SBig.cpp.map
 004212a0	004212a9	Storm::Source::SBig::ConstructCopyUi	Source/Storm/Source/SBig	?ConstructCopyUi@SBig@Source@Storm@@YIXPAI0@Z	sourcemap	sourcemap SBig.cpp.map
-004212b0	004212b1	Storm::_3rdparty::zlib::trees::tr_static_init_Unref_004212b0	Source/Storm/3rdparty/zlib/trees	?tr_static_init_Unref_004212b0@trees@zlib@_3rdparty@Storm@@YAXXZ	sourcemap	sourcemap trees.cpp.map
+004212b0	004212b1	Storm::_3rdparty::zlib::trees::tr_static_init6	Source/Storm/3rdparty/zlib/trees	?tr_static_init6@trees@zlib@_3rdparty@Storm@@YAXXZ	sourcemap	sourcemap trees.cpp.map
 004212c0	004212cb	Storm::Source::SBig::SwapUc	Source/Storm/Source/SBig	?SwapUc@SBig@Source@Storm@@YIXPAE0@Z	sourcemap	sourcemap SBig.cpp.map
 004212d0	004212f0	Storm::Source::SBig::BigBufferGetWord	Source/Storm/Source/SBig_Mul	?BigBufferGetWord@SBig@Source@Storm@@YIIPAUBigBuffer@@HH@Z	sourcemap	sourcemap SBig_Mul.cpp.map
 004212f0	004213a7	Storm::Source::SBig::BigBufferCompare	Source/Storm/Source/SBig	?BigBufferCompare@SBig@Source@Storm@@YGHPAUBigBuffer@@0@Z	sourcemap	sourcemap SBig.cpp.map

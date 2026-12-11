@@ -34,11 +34,11 @@ namespace Storm::_3rdparty::zlib::trees {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Storm)
-void tr_static_init_Unref_00421040();
-void tr_static_init_Unref_00421060();
-void tr_static_init_Unref_00421070();
-void tr_static_init_Unref_00421080();
-void tr_static_init_Unref_004212b0();
+void tr_static_init2();
+void tr_static_init3();
+void tr_static_init4();
+void tr_static_init5();
+void tr_static_init6();
 void tr_static_init();
 uint32_t __fastcall _tr_tally(deflate_state * s, int32_t dist, int32_t lc);
 uint32_t __fastcall bi_reverse(uint32_t code, int len);

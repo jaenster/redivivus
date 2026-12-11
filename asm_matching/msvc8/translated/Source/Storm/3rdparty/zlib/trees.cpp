@@ -2174,23 +2174,23 @@ uint8_t _length_code[256] = {
 
 namespace Storm { namespace _3rdparty { namespace zlib { namespace trees {
 
-void tr_static_init_Unref_00421040() {
+void tr_static_init2() {
 
 }
 
-void tr_static_init_Unref_00421060() {
+void tr_static_init3() {
 
 }
 
-void tr_static_init_Unref_00421070() {
+void tr_static_init4() {
 
 }
 
-void tr_static_init_Unref_00421080() {
+void tr_static_init5() {
 
 }
 
-void tr_static_init_Unref_004212b0() {
+void tr_static_init6() {
 
 }
 
