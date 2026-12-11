@@ -975,7 +975,7 @@ bool __fastcall StatusFilter(D2QuestDataStrc * pThis, int, uint32_t param_1, D2B
     /* GetQuestState(Blackened Temple=0x15, Step0x04=4): in-progress -> status byte
                          0x4 or 0xd by council-tracking flag */ bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheBlackenedTemple, QUESTSTATE_Step0x04);
     if (bQuestState) {
-      *szText = pThis->pQuestSpecificData.pA2Q4->bJerhynAiActive != '\0' ? 0xd : 0x4;
+      *szText = pThis->pQuestSpecificData.pA3Q5->bOrbSmashed ? 0xd : 0x4;
     }
     if (pThis->bIsNotIntroduction == '\0') {
       *szText = '\0';
