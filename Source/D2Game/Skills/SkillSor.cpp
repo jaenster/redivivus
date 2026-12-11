@@ -703,7 +703,7 @@ void __fastcall BlazePath(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
       nSkillLvlSaved = 1;
     }
 
-    D2SkillsTxt* pSkillTxt = D2Common::Skills::SkillsGetLine(eSkill);
+    D2SkillsTxt* pSkillTxt = D2Common::Skills::GetLine(eSkill);
     if (!pSkillTxt) {
       return;
     }
@@ -1168,7 +1168,7 @@ BOOL __fastcall ItemEventSorAuraManaAbsorb(::SGAMEDATA * pGame, uint32_t nUnitEv
     return 1;
 }
 
-// Server-side skill DoFunc 144 (Hydra). Spawns the 3 Hydra heads for caster pUnit. Validates the skill row, resolves the summon monster class via GetSummonMonsterClassId and the pettype, finds the cast target/cursor position and a valid (non-town) room nearby. If the caster is a mercenary it retargets to the merc's owner. Computes the Hydra lifetime (SkillsGetSkillRange + current game frame) and a per-head skill calc (petmax), then loops 3 times creating a summon via CreateSummon at offsets from gnSkillMissileCount_Hydra / gnAuraDamageScale_ManaAbsorb, assigning each its skill (SetSkill), summon buffs, an expiry timer (SetDwArgsIfNotNeg0x29a), and alignment inherited from a monster caster. Returns TRUE if at least one head was created, else FALSE.
+// Server-side skill DoFunc 144 (Hydra). Spawns the 3 Hydra heads for caster pUnit. Validates the skill row, resolves the summon monster class via GetSummonMonsterClassId and the pettype, finds the cast target/cursor position and a valid (non-town) room nearby. If the caster is a mercenary it retargets to the merc's owner. Computes the Hydra lifetime (GetSkillRange + current game frame) and a per-head skill calc (petmax), then loops 3 times creating a summon via CreateSummon at offsets from gnSkillMissileCount_Hydra / gnAuraDamageScale_ManaAbsorb, assigning each its skill (SetSkill), summon buffs, an expiry timer (SetDwArgsIfNotNeg0x29a), and alignment inherited from a monster caster. Returns TRUE if at least one head was created, else FALSE.
 // 1.14d mac: 00271acf
 BOOL __fastcall SrvDoFuncHydra(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     // Static local variables (originally global data)
@@ -1212,7 +1212,7 @@ BOOL __fastcall SrvDoFuncHydra(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skill
       }
     }
 
-    const int32_t nExpireFrame = pGame->dwGameFrame + D2Common::Skills::SkillsGetSkillRange(eSkill, nSkillLvl);
+    const int32_t nExpireFrame = pGame->dwGameFrame + D2Common::Skills::GetSkillRange(eSkill, nSkillLvl);
     D2MonsterCastPetStrc sSummonParams;
     memset(&sSummonParams, 0, sizeof(sSummonParams));
     sSummonParams.nFlags |= 1;

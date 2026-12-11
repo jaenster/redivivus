@@ -1358,7 +1358,7 @@ D2ItemRatioTxt * __stdcall QualityRatioGetLine(uint32_t nItemClassId, uint32_t d
     uint16_t wMinVal;
     int nBestMatchIdx = -1;
     uint32_t nBestMinVal = -1;
-    uint32_t uVar1 = ITEMS::Items::ItemsCheckIfHasClass(nItemClassId);
+    uint32_t uVar1 = ITEMS::Items::CheckIfHasClass(nItemClassId);
     uint32_t bIsUpgradeable = ITEMS::Items::CheckIfUpgradeable(nItemClassId);
     if (nQualityTier && nQualityTier != 100) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x61d);

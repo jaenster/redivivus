@@ -78,7 +78,7 @@ BOOL __fastcall PlayerCheckKhalimsWillItems(::SGAMEDATA * pGame, struct D2UnitSt
 void __fastcall PlayerCompleteKhalimsWill(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
 // A3Q5 Compelling Orb operate fn (OperateFn 53, Travincal): the player smashes the orb with Khalim's Will (flail 'qf2'). Needs Khalim's Will equipped and two uses (counter at 0x38); on the second use it completes Khalim's Will, removes the flail, promotes The Blackened Temple from step 4 to completed and triggers the orb effect.
 // Slot from objects.txt OperateFn 53.
-BOOL __fastcall ObjOpSmashCompellingOrb(struct D2ObjectOperateFnArg * pOperation);
+BOOL __fastcall OperateFuncSmashCompellingOrb(struct D2ObjectOperateFnArg * pOperation);
 // Objects_InitFn53 (BLACKENED TEMPLE) — object InitFn for the Compelling Orb altar. If Jerhyn/Ormus AI is active (bJerhynAiActive in quest-specific data), sets the object's update flag 2 (post-completion appearance). No quest-record state calls.
 void __fastcall InitFuncMephistoDoor(struct D2ObjectInitFnArg * pInitArg);
 // Objects_InitFn60 (BLACKENED TEMPLE) — object InitFn that spawns the Compelling-Orb amulet/guardian. If the in-memory init flag (field_0x0C) is set, marks the object updated. If the amulet hasn't been spawned yet (bHasViperAmulet false), spawns monster class 0x16e (the orb/amulet unit) Neutral, flags it, records its GUID, and marks bHasViperAmulet. No quest-record state calls.

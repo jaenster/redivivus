@@ -447,7 +447,7 @@ void __fastcall ShowElementalHitOverlay(D2UnitStrc * pUnit, int32_t nAnimMode) {
 
 // 1.14d mac: 0012870c
 static BOOL __stdcall sSetModeAndLoadCof(int32_t nAnimMode, D2UnitStrc * pUnit) {
-    _Utils::OnUnitModeChangeNoOp(pUnit);
+    _Utils::OnUnitModeChange(pUnit);
     if (pUnit) {
       pUnit->eUnitFlags &= ~UNITFLAG_SKSRVDOFUNC;
     }
@@ -463,7 +463,7 @@ static BOOL __stdcall sSetModeAndLoadCof(int32_t nAnimMode, D2UnitStrc * pUnit) 
 
 // 1.14d mac: 001286ca
 void __fastcall SetAnimMode(D2UnitStrc * pUnit, eD2PlayerAnimMode nAnimMode) {
-    _Utils::OnUnitModeChangeNoOp(pUnit);
+    _Utils::OnUnitModeChange(pUnit);
     if (pUnit) {
       pUnit->eUnitFlags &= ~UNITFLAG_SKSRVDOFUNC;
     }
@@ -480,7 +480,7 @@ void __fastcall SetAnimMode(D2UnitStrc * pUnit, eD2PlayerAnimMode nAnimMode) {
 
 // 1.14d mac: 0012875b
 void __fastcall SetAnimModeSilent(D2UnitStrc * pUnit, int32_t nAnimMode) {
-    _Utils::OnUnitModeChangeNoOp(pUnit);
+    _Utils::OnUnitModeChange(pUnit);
     if (pUnit) {
       pUnit->eUnitFlags &= ~UNITFLAG_SKSRVDOFUNC;
     }

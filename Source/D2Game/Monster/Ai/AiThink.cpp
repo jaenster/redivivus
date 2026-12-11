@@ -465,7 +465,7 @@ BOOL __fastcall SummonCheckOwnerAlive(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
         return 0;
       }
 
-      AiTacticsSetPathOverrides(pUnit, 7, 0, '(');
+      SetPathOverrides(pUnit, 7, 0, '(');
     }
 
     WalkRandomOffsetAroundUnit(pGame, pUnit, pOwner, 0x13);

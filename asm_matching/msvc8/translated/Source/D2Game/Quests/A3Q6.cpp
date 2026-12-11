@@ -591,7 +591,7 @@ void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     D2QuestDataA3Q6Strc* pQuestSpecificData = pQuestData->pQuestSpecificData.pA3Q6;
     if (pQuestData->bIsNotIntroduction) {
       if (pQuestArgs->pPlayer && !D2Common::QuestRecord::GetQuestState(GetQuestBitBuffer(pQuestData->pGame, pQuestArgs->pPlayer), QUEST_TheGuardian, QUESTSTATE_Completed)) {
-        StubEmpty(pQuestData, pQuestArgs, 0x3e);
+        Unknown4(pQuestData, pQuestArgs, 0x3e);
         if (!D2Common::QuestRecord::GetQuestState(GetQuestBitBuffer(pQuestData->pGame, pQuestArgs->pPlayer), QUEST_TheGuardian, QUESTSTATE_Step0x11)) {
           pQuestData->pQuestSpecificData.pA3Q6->nPlayerCount++;
         }

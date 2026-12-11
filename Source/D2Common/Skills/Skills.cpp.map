@@ -4,7 +4,7 @@
   "file": "Source/D2Common/Skills/Skills.cpp",
   "functions": [
     {
-      "name": "SkillsGetLine",
+      "name": "GetLine",
       "address": "0045c4b0",
       "lines": [
         {
@@ -15,7 +15,7 @@
       "namespace": "D2Common::Skills::Skills",
       "definedIn": "D2Common/Txt/Skills.inline.h",
       "calledFunctions": [
-        "SkillsGetLine"
+        "GetLine"
       ],
       "usedTypes": [
         "D2SkillsTxt",
@@ -176,7 +176,7 @@
       ]
     },
     {
-      "name": "SkillsGetSkillRange",
+      "name": "GetSkillRange",
       "address": "004e6ca0",
       "lines": [
         {
@@ -187,7 +187,7 @@
       "namespace": "D2Common::Skills::Skills",
       "definedIn": "D2Common/Txt/Skills.inline.h",
       "calledFunctions": [
-        "SkillsGetSkillRange"
+        "GetSkillRange"
       ],
       "usedTypes": [
         "D2SkillsTxt",
@@ -448,7 +448,7 @@
       ]
     },
     {
-      "name": "SkillsGetPassiveState",
+      "name": "GetPassiveState",
       "address": "00643690",
       "lines": [
         {
@@ -458,7 +458,7 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SkillsGetPassiveState"
+        "GetPassiveState"
       ],
       "dh": "c1965fa3",
       "paramStorage": [
@@ -2202,7 +2202,7 @@
       ]
     },
     {
-      "name": "SkillsGetReqLevel",
+      "name": "GetReqLevel",
       "address": "00644710",
       "lines": [
         {
@@ -2212,7 +2212,7 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SkillsGetReqLevel"
+        "GetReqLevel"
       ],
       "usedTypes": [
         "eD2Skills",
@@ -2306,7 +2306,7 @@
         "GetRequiredLevel",
         "sUnitGetSkillBySkillId",
         "GetSkillByIdAndOwner",
-        "SkillsGetLine",
+        "GetLine",
         "GetSkillLevelById"
       ],
       "usedTypes": [
@@ -3963,7 +3963,7 @@
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
         "EvalDescCalcValue",
-        "SkillsGetSkillRange",
+        "GetSkillRange",
         "GetParam01WithDiminishing",
         "MissileGetBoltSpeed",
         "GetParam23WithDiminishing",
@@ -4309,7 +4309,7 @@
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
         "sRemoveSkill",
-        "SkillsGetPassiveState",
+        "GetPassiveState",
         "SetState",
         "SelectSkillLeft",
         "SelectSkillRight",
@@ -4390,7 +4390,7 @@
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
         "AllocSkill",
-        "SkillsGetPassiveState",
+        "GetPassiveState",
         "SetState",
         "GetFirstSkill",
         "GetMaxLevelForSkill",

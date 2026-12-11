@@ -274,7 +274,7 @@ void __fastcall StatsListExFuncCallback(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
       case UNITSTAT_item_nonclassskill:
       case UNITSTAT_item_singleskill: {
         eD2Skills eItemSkill = (eD2Skills)(uint16_t)eSkill;
-        D2SkillsTxt* pSkillsTxt = D2Common::Skills::SkillsGetLine(eItemSkill);
+        D2SkillsTxt* pSkillsTxt = D2Common::Skills::GetLine(eItemSkill);
         if (eItemSkill != SKILL_Attack && (eStat != UNITSTAT_item_singleskill || UnitGetType(pUnit) == UNIT_PLAYER && (!pUnit ? -1 : UnitGetClass(pUnit)) == (int)pSkillsTxt->charclass)) {
           D2SkillStrc* pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, eItemSkill, -1);
           if (!pSkill) {
@@ -623,7 +623,7 @@ static D2_FORCEINLINE D2InventoryStrc* ITEMMODE_GetInventoryInline(D2UnitStrc * 
     return pInventory;
 }
 
-// Applies a socketed item (gem/rune/jewel) to its host item then refreshes the owner. If the inserted item is a Gem or Rune, looks up its gems.txt line and calls ApplyRuneAndGemStats (mode 2 for gems, 5 for runes); a quality-5 (set) item instead runs ItemProcessSetItemEquip. Then re-applies the host item to the owner unit, handles dual-wield/broken-weapon checks to decide if the stats become active (SetItemStatActive), and updates anim speed. No-op unless pUnit is an ITEM and the owner is not a player with the playerbody state set.
+// Applies a socketed item (gem/rune/jewel) to its host item then refreshes the owner. If the inserted item is a Gem or Rune, looks up its gems.txt line and calls ApplyRuneAndGemStats (mode 2 for gems, 5 for runes); a quality-5 (set) item instead runs ProcessSetItemEquip. Then re-applies the host item to the owner unit, handles dual-wield/broken-weapon checks to decide if the stats become active (SetItemStatActive), and updates anim speed. No-op unless pUnit is an ITEM and the owner is not a player with the playerbody state set.
 // @sourcefile .\ITEMS\ItemMode.cpp
 // @blizzard sITEMSAddStatsList
 // 1.14d mac: 001b6823
@@ -668,7 +668,7 @@ void __fastcall sITEMSAddStatsList(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Un
 
       D2Common::ITEMS::ItemMods::ApplyRuneAndGemStats(5, pUnit2, pUnit, (D2MagicAffixTxt*)pGemsTxt, D2Common::ITEMS::Items::GetItemsTxtGemApplyType(pUnit2), 0);
     } else if (D2Common::ITEMS::Items::GetItemQuality(pUnit) == QUALITY_SET) {
-      D2Common::ItemProcessSetItemEquip(pUnit2, pUnit, 0, 0);
+      D2Common::ProcessSetItemEquip(pUnit2, pUnit, 0, 0);
     }
 
     ApplyItemToOwner(pUnit2, pUnit);
@@ -907,7 +907,7 @@ void __fastcall UnequipItemStats(::SGAMEDATA * pGame, D2UnitStrc * pItem, D2Unit
       return;
     }
     if (D2Common::ITEMS::Items::GetItemQuality(pItem) == QUALITY_SET) {
-      D2Common::ItemProcessSetItemEquip(pUnit, pItem, 1, 0);
+      D2Common::ProcessSetItemEquip(pUnit, pItem, 1, 0);
     }
 
     const eD2UnitType eUnitType = D2Common::Units::GetTypeInline(pUnit);
@@ -2523,7 +2523,7 @@ BOOL __fastcall BeltSwapItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nIte
         exit(-1);
       } else {
         nLine = D2Common::Units::GetXPosFromDynamicPathUnit(pExistingBeltItem);
-        D2Common::INVENTORY::Inventory::OnBeltChangedNoOp(pInventory, nLine);
+        D2Common::INVENTORY::Inventory::OnBeltChanged(pInventory, nLine);
         D2Common::INVENTORY::Inventory::SetCursorItem(pInventory, pExistingBeltItem);
         RemoveItemStates(pUnit, pExistingBeltItem);
         pExistingBeltItem->eUnitFlags &= ~UNITFLAG_TARGETABLE;
@@ -2592,7 +2592,7 @@ void __fastcall RemoveInventoryItem(::SGAMEDATA * pGame, D2UnitStrc * pOwnerUnit
         nPosX = 0;
       }
 
-      D2Common::INVENTORY::Inventory::OnBeltChangedNoOp(pInventory, nPosX);
+      D2Common::INVENTORY::Inventory::OnBeltChanged(pInventory, nPosX);
       Items::Drop::DeleteItemAndFreeUnit(pGame, pItem);
       return;
     }
@@ -2629,7 +2629,7 @@ void __fastcall SortBeltColumn(::SGAMEDATA * pGameStrc, D2UnitStrc * pUnit, int 
 
           D2Common::Units::RefreshInventory(pUnit, 1);
           D2Common::INVENTORY::Inventory::UpsertToUpdateList(pInventory, pBeltItem);
-          D2Common::INVENTORY::Inventory::OnBeltChangedNoOp(pInventory, nCurSlot);
+          D2Common::INVENTORY::Inventory::OnBeltChanged(pInventory, nCurSlot);
         }
 
         nColumn++;
@@ -3085,7 +3085,7 @@ void __fastcall BreakItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * 
     D2Common::Units::RefreshInventory(pUnit, 1);
     D2Common::Stats::StatsEx::SetUnitStat(pItem, UNITSTAT_durability, 0, 0);
     GAME::SCmd::SendUpdateItemStats(UNIT::SUnit::UnitGetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x191e), pItem, true, 0x48, 0, 0);
-    D2Common::ItemProcessSetItemEquip(pUnit, pItem, 1, 1);
+    D2Common::ProcessSetItemEquip(pUnit, pItem, 1, 1);
     UNIT::SUnit::InitUpdateEventAttachEventSound(pUnit, UNITEVENTCALLBACK_PERIODICSTATS, pUnit);
 }
 
@@ -3119,7 +3119,7 @@ void __fastcall ProcessItemFlags(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Unit
       }
     }
 
-    D2Common::ItemProcessSetItemEquip(pUnit, pItem, 0, 0);
+    D2Common::ProcessSetItemEquip(pUnit, pItem, 0, 0);
     if (!pUnit) {
       return;
     }
@@ -3968,7 +3968,7 @@ void __fastcall RemoveItemFromBelt(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Un
         exit(-1);
       }
 
-      D2Common::INVENTORY::Inventory::OnBeltChangedNoOp(pInventory, D2Common::Units::GetXPosFromDynamicPathUnitInline(pItem));
+      D2Common::INVENTORY::Inventory::OnBeltChanged(pInventory, D2Common::Units::GetXPosFromDynamicPathUnitInline(pItem));
       D2Common::Units::ChangeAnimMode(pRemoved, 4);
       RemoveItemStates(pUnit, pItem);
       D2Common::ITEMS::Items::SetItemDataPage(pItem, INVPAGE_INVENTORY);
@@ -4847,7 +4847,7 @@ BOOL __fastcall BeltTakeItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nIte
         SendStackableUsagePackets(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x126d);
         nBeltSlotTmp = D2Common::Units::GetXPosFromDynamicPathUnit(pItem);
         D2Common::INVENTORY::Inventory::RemoveItem(pInventory, pItem);
-        D2Common::INVENTORY::Inventory::OnBeltChangedNoOp(pInventory, nBeltSlotTmp);
+        D2Common::INVENTORY::Inventory::OnBeltChanged(pInventory, nBeltSlotTmp);
         D2Common::INVENTORY::Inventory::SetCursorItem(pInventory, pItem);
         RemoveItemStates(pUnit, pItem);
         pItem->eUnitFlags &= ~UNITFLAG_TARGETABLE;

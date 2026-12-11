@@ -116,7 +116,7 @@
       "namespace": "Fog::Debug",
       "calledFunctions": [
         "EnumModulesToolhelp32",
-        "LogManagerTraceToModuleLog",
+        "TraceToModuleLog",
         "__security_check_cookie",
         "AllocClientMemory",
         "memset"
@@ -150,7 +150,7 @@
       "calledFunctions": [
         "EnumModulesPsapi",
         "__security_check_cookie",
-        "LogManagerTraceToModuleLog",
+        "TraceToModuleLog",
         "AllocClientMemory",
         "memset",
         "FreeModuleList"
@@ -186,7 +186,7 @@
         "sEnumAndLogModules",
         "EnumModulesToolhelp32",
         "EnumModulesPsapi",
-        "LogManagerTraceToModuleLog"
+        "TraceToModuleLog"
       ],
       "usedTypes": [
         "D2FogModuleNodeStrc",
@@ -245,7 +245,7 @@
       "namespace": "Fog::Debug",
       "calledFunctions": [
         "DumpAnnotatedStackMemory",
-        "LogManagerTraceToModuleLog",
+        "TraceToModuleLog",
         "FindModuleContainingAddress",
         "LogWithCategoryVarArgs",
         "SStrCopy",
@@ -293,7 +293,7 @@
       "calledFunctions": [
         "sLoadSymbolsForAllModules",
         "sEnumAndLogModules",
-        "LogManagerTraceToModuleLog",
+        "TraceToModuleLog",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -354,7 +354,7 @@
         "sBuildSymbolSearchPath",
         "FileToolsGetExecutableFolderPath",
         "_stricmp",
-        "LogManagerTraceToModuleLog",
+        "TraceToModuleLog",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -422,7 +422,7 @@
       "calledFunctions": [
         "s_DoSymInitialize",
         "sBuildSymbolSearchPath",
-        "LogManagerTraceToModuleLog",
+        "TraceToModuleLog",
         "sLoadSymbolsForAllModules",
         "FreeClientMemory"
       ],
@@ -471,7 +471,7 @@
         "s_DoSymInitialize",
         "memset",
         "sGetSourceLineWithRetry",
-        "LogManagerTraceToModuleLog",
+        "TraceToModuleLog",
         "StripPathPrefixToRelative",
         "SStrLen",
         "FreeSymbolsWithRefcount",
@@ -514,7 +514,7 @@
       "calledFunctions": [
         "sShowStack",
         "SRegLoadValue",
-        "LogManagerTraceToModuleLog",
+        "TraceToModuleLog",
         "__security_check_cookie",
         "sBuildSymbolSearchPath",
         "sLoadSymbolsForAllModules",
@@ -654,7 +654,7 @@
       "namespace": "Fog::Debug",
       "calledFunctions": [
         "ExceptionHandler",
-        "LogManagerTraceToModuleLog",
+        "TraceToModuleLog",
         "sShowStack"
       ],
       "usedTypes": [

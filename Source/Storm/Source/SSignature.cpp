@@ -20,7 +20,7 @@
 
 // Storm's own placement new (STORM.H), with no matching placement delete: a constructor run
 // through it leaves the caller no EH state, which is what SSignatureGenerate and
-// SSignatureVerifyStreamFinish show around RsaKey. <new> would add the delete and the state.
+// VerifyStreamFinish show around RsaKey. <new> would add the delete and the state.
 #if defined(_MSC_VER)
 #ifndef __PLACEMENT_NEW_INLINE
 #define __PLACEMENT_NEW_INLINE
@@ -70,8 +70,8 @@ static void __stdcall HashData(uint32_t nDataLen, uint8_t * pData, uint8_t * pDi
 
 // @sourcefile .\SOURCE\SSignature.cpp
 // @oracle 2026-08-28 pass 5. Oracle: Mac PPC 1.10b Storm.
-// Was SSIG_AllocContext. Storm export, exact string "SSignatureVerifyStreamBegin" (PPC export vector 100cdfc4 -> code 100a3c90). Basis: callee set {operator new / SMemAlloc, Sha1::Initialize} == 1.14d {SMemAlloc, Sha1Init}, and PPC reads exactly r3,r4,r5 = 3 args, matching this function's 3 params. Allocates the 0x78-byte verify-stream context and a nModulusLen+4 data buffer, and inits the embedded Sha1 at ctx+0x18.
-void __fastcall SSignatureVerifyStreamBegin(D2SsigContextStrc * * ppContext, uint32_t nModulusLen, uint32_t nExponentLen) {
+// Was SSIG_AllocContext. Storm export, exact string "VerifyStreamBegin" (PPC export vector 100cdfc4 -> code 100a3c90). Basis: callee set {operator new / SMemAlloc, Sha1::Initialize} == 1.14d {SMemAlloc, Sha1Init}, and PPC reads exactly r3,r4,r5 = 3 args, matching this function's 3 params. Allocates the 0x78-byte verify-stream context and a nModulusLen+4 data buffer, and inits the embedded Sha1 at ctx+0x18.
+void __fastcall VerifyStreamBegin(D2SsigContextStrc * * ppContext, uint32_t nModulusLen, uint32_t nExponentLen) {
     D2SsigContextStrc* pContext = (D2SsigContextStrc*)SMem::SMemAlloc(sizeof(D2SsigContextStrc), "new", -1, 0);
     *ppContext = pContext;
     pContext->nModulusLen = nModulusLen;
@@ -85,13 +85,13 @@ void __fastcall SSignatureVerifyStreamBegin(D2SsigContextStrc * * ppContext, uin
 
 // @oracle 2026-08-28 pass 5. Oracle: Mac PPC 1.10b Storm.
 // Was SSIG_GetBufferSize. Storm export (PPC vector 100cdfcc -> 100a3c40). Basis: the PPC body is literally two instructions, "lwz r3,0xc(r3); blr" - one argument, returns field +0xc. This function is 4 bytes, 1 param, returns the same field. No other SSignature function has that shape.
-uint32_t __fastcall SSignatureVerifyStreamGetSignatureLength(D2SsigContextStrc * pContext) {
+uint32_t __fastcall VerifyStreamGetSignatureLength(D2SsigContextStrc * pContext) {
     return pContext->nBufferSize;
 }
 
 // @oracle 2026-08-28 pass 5. Oracle: Mac PPC 1.10b Storm.
 // Was SSIG_UpdateHash. Storm export (PPC vector 100cdfd4 -> 100a3af0). Basis: callee set {Sha1::Append, BlockMoveData} == 1.14d {Sha1Append, SSYSTEM_Memmove, STORM_Memcpy}; PPC reads r3,r4,r5 = 3 args == 3 params here.
-void __fastcall SSignatureVerifyStreamProvideData(D2SsigContextStrc * pContext, uint8_t * pData, uint32_t nDataLen) {
+void __fastcall VerifyStreamProvideData(D2SsigContextStrc * pContext, uint8_t * pData, uint32_t nDataLen) {
     uint32_t nRemaining = nDataLen - pContext->nBufferSize;
     if ((int)nRemaining >= 0) {
       if (pContext->nBytesBuffered > 0) {
@@ -123,7 +123,7 @@ void __fastcall SSignatureVerifyStreamProvideData(D2SsigContextStrc * pContext, 
 int __fastcall SSignatureGenerate(uint8_t * pData, uint32_t * pnDataLen, void * pModulusBytes, int32_t nKeySize, void * pPrivateExponent, uint32_t nPrivateExponentLen, void * pPublicExponent, uint32_t nPublicExponentLen) {
     // Hand-supplied body. Ghidra address 0041d590.
     //
-    // Same cause as SSignatureVerifyStreamFinish: three _alloca regions
+    // Same cause as VerifyStreamFinish: three _alloca regions
     // (__alloca_probe_16 @006869d0) make the stack spacebase untrackable, so the
     // outgoing-argument PUSHes and the CALL return-address pushes leak into the
     // body as stores to &stack0xffffffcc + <runtime>. Here Ghidra DOES track all
@@ -195,7 +195,7 @@ int __fastcall SSignatureGenerate(uint8_t * pData, uint32_t * pnDataLen, void * 
 // @oracle 2026-08-28 pass 5. Oracle: Mac PPC 1.10b Storm.
 // Was SSIG_VerifySignature. Storm export (PPC vector 100cdfdc -> 100a3960). Basis: exact callee-set fingerprint. PPC {Sha1::Finalize, BlockMoveData, SBigNew, Crypt::RSA::Prepare, Crypt::RSA::Process, SBigDel, SMemFree} == 1.14d {Sha1Finalize, STORM_Memcpy, RsaKey::RsaKey (SBigNew), CryptRSAPrepare, CryptRSAProcess, RsaKey::~RsaKey (SBigDel), SMemFree}. PPC reads r3,r4,r5 = 3 args == 3 params here. Both builds also test the little-endian "SIGN" magic 0x5349474e before verifying. It is the only SSignature function that frees the context, which is what makes it Finish rather than the one-shot Verify.
 // [override: replace]
-int __fastcall SSignatureVerifyStreamFinish(D2SsigContextStrc * pContext, void * pModulusBytes, void * pExponentBytes) {
+int __fastcall VerifyStreamFinish(D2SsigContextStrc * pContext, void * pModulusBytes, void * pExponentBytes) {
     // Hand-supplied body. Ghidra address 0041d6d0.
     //
     // The decompiler cannot express this function: it allocates two variable-length
@@ -258,14 +258,14 @@ int __fastcall SSignatureVerifyStreamFinish(D2SsigContextStrc * pContext, void *
 }
 
 // @oracle 2026-08-28 pass 5. Oracle: Mac PPC 1.10b Storm.
-// Was SSIG_SignDataBlock. Storm export (PPC vector 100cdfe4 -> 100a3890). It is a VERIFY, not a sign. Basis: PPC body = inline Begin (operator new + SMemAlloc + Sha1::Initialize) then bl SSignatureVerifyStreamProvideData then bl SSignatureVerifyStreamFinish; this function = SSignatureVerifyStreamBegin -> ...ProvideData -> ...Finish, the same three steps with MSVC keeping Begin out of line. PPC reads r3..r8 = 6 args == 6 params here.
+// Was SSIG_SignDataBlock. Storm export (PPC vector 100cdfe4 -> 100a3890). It is a VERIFY, not a sign. Basis: PPC body = inline Begin (operator new + SMemAlloc + Sha1::Initialize) then bl VerifyStreamProvideData then bl VerifyStreamFinish; this function = VerifyStreamBegin -> ...ProvideData -> ...Finish, the same three steps with MSVC keeping Begin out of line. PPC reads r3..r8 = 6 args == 6 params here.
 // Returns Finish's result in EAX (tail at 0041d7fe..0041d806 leaves it untouched): nonzero if the signature verifies. The nExponentLen stack slot is reused as the Begin context out-parameter.
 int __fastcall SSignatureVerify(uint8_t * pData, uint32_t nDataLen, void * pModulusBytes, uint32_t nModulusLen, void * pExponentBytes, uint32_t nExponentLen) {
     D2SsigContextStrc* pSsigContext;
-    SSignatureVerifyStreamBegin((D2SsigContextStrc**)&pSsigContext, nModulusLen, nExponentLen);
+    VerifyStreamBegin((D2SsigContextStrc**)&pSsigContext, nModulusLen, nExponentLen);
     D2SsigContextStrc* pSsigContext2 = pSsigContext;
-    SSignatureVerifyStreamProvideData(pSsigContext, pData, nDataLen);
-    int bVerified = SSignatureVerifyStreamFinish(pSsigContext2, pModulusBytes, pExponentBytes);
+    VerifyStreamProvideData(pSsigContext, pData, nDataLen);
+    int bVerified = VerifyStreamFinish(pSsigContext2, pModulusBytes, pExponentBytes);
     return bVerified;
 }
 

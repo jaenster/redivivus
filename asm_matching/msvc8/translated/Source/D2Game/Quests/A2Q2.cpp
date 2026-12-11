@@ -524,7 +524,7 @@ BOOL __fastcall LacksHoradricStaff(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 // A2Q2 Horadric Scroll chest operate fn (OperateFn 40). Opens the chest, sets the drop item code 'rt1 ', counts eligible players via Q10_OnScrollPickup, drops that many scrolls, then rolls gold. No QuestRecord writes.
 // Slot from objects.txt OperateFn 40.
 // 1.14d mac: 00223e51
-BOOL __fastcall ObjOpOpenHoradricScrollChest(D2ObjectOperateFnArg * pOperation) {
+BOOL __fastcall OperateFuncOpenHoradricScrollChest(D2ObjectOperateFnArg * pOperation) {
     D2QuestDataA2Q2Strc* pA1Q1Scratch;
     BOOL bPortalActive = OpenQuestChest(pOperation);
     if (bPortalActive) {
@@ -565,7 +565,7 @@ BOOL __fastcall ObjOpOpenHoradricScrollChest(D2ObjectOperateFnArg * pOperation) 
 // A2Q2 Staff of Kings chest operate fn (OperateFn 41). Opens the chest, sets the drop item code 'msf ', counts eligible players via Q10_OnStaffOrViperPickup, drops that many identified reward items (bumps nMsfCount/bHasViperAmulet), then rolls gold. No QuestRecord writes.
 // Slot from objects.txt OperateFn 41.
 // 1.14d mac: 00223ffa
-BOOL __fastcall ObjOpOpenStaffOfKingsChest(D2ObjectOperateFnArg * pOperation) {
+BOOL __fastcall OperateFuncOpenStaffOfKingsChest(D2ObjectOperateFnArg * pOperation) {
     if (OpenQuestChest(pOperation)) {
       pOperation->sArg.pVictim->dwDropItemCode = 0x2066736d;
       D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pOperation->sArg.pGame, QUESTINT_TheHoradricStaff);
@@ -597,7 +597,7 @@ BOOL __fastcall ObjOpOpenStaffOfKingsChest(D2ObjectOperateFnArg * pOperation) {
 // A2Q2 Horadric Cube chest operate fn (OperateFn 39). Opens the chest, counts eligible players via Q10_OnHoradricCubePickup, drops that many cubes ('box ', bumps nBoxCount/bHasCube), then rolls gold. No QuestRecord writes.
 // Slot from objects.txt OperateFn 39.
 // 1.14d mac: 002241df
-BOOL __fastcall ObjOpOpenHoradricCubeChest(D2ObjectOperateFnArg * pOperation) {
+BOOL __fastcall OperateFuncOpenHoradricCubeChest(D2ObjectOperateFnArg * pOperation) {
     D2ObjectOperateFnArg* pOperationLocal;
     D2QuestDataA2Q2Strc* pA2Q2Data;
     BOOL nDropIdx = OpenQuestChest(pOperation);

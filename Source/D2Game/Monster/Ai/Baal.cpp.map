@@ -344,7 +344,7 @@
       ]
     },
     {
-      "name": "sBaalSelectActionWeighted",
+      "name": "sSelectActionWeighted",
       "address": "005fc450",
       "lines": [
         {
@@ -354,7 +354,7 @@
       ],
       "namespace": "D2Game::Monster::AI::Baal",
       "calledFunctions": [
-        "sBaalSelectActionWeighted",
+        "sSelectActionWeighted",
         "GetDistance",
         "GetCurrentLifePercentage",
         "UnitGetRoom",
@@ -413,7 +413,7 @@
       ]
     },
     {
-      "name": "sBaalEvaluateCombatAction",
+      "name": "sEvaluateCombatAction",
       "address": "005fc630",
       "lines": [
         {
@@ -424,8 +424,8 @@
       "namespace": "D2Game::Monster::AI::Baal",
       "calledFunctions": [
         "sCloneChooseAction",
-        "sBaalSelectActionWeighted",
-        "sBaalEvaluateCombatAction",
+        "sSelectActionWeighted",
+        "sEvaluateCombatAction",
         "GetYPos",
         "GetXPos",
         "UnitGetRoom",
@@ -519,7 +519,7 @@
       ]
     },
     {
-      "name": "sBaalSpawnClone",
+      "name": "sSpawnClone",
       "address": "005fc860",
       "lines": [
         {
@@ -529,7 +529,7 @@
       ],
       "namespace": "D2Game::Monster::AI::Baal",
       "calledFunctions": [
-        "sBaalSpawnClone",
+        "sSpawnClone",
         "CallForEachMinion",
         "GetOwnerUnit",
         "CheckForModeZeroDeath",
@@ -580,7 +580,7 @@
       ]
     },
     {
-      "name": "BaalExecuteAction",
+      "name": "ExecuteAction",
       "address": "005fcb60",
       "lines": [
         {
@@ -590,7 +590,7 @@
       ],
       "namespace": "D2Game::Monster::AI::Baal",
       "calledFunctions": [
-        "BaalExecuteAction",
+        "ExecuteAction",
         "PlanNextAiMove",
         "CommandWalkToDistance",
         "SetCombatStateAndApproachTarget",
@@ -604,7 +604,7 @@
         "GetCollisionDistance",
         "UnitGetRoom",
         "FindRandomPositionForMonster",
-        "sBaalSpawnClone",
+        "sSpawnClone",
         "GetMaxLifeFromUnit",
         "GetMaxManaFromUnit"
       ],
@@ -706,8 +706,8 @@
         "GetXPos",
         "GetYPos",
         "CreateAiCmdAndFill",
-        "sBaalEvaluateCombatAction",
-        "BaalExecuteAction",
+        "sEvaluateCombatAction",
+        "ExecuteAction",
         "RestartAiThink"
       ],
       "usedTypes": [
@@ -737,7 +737,7 @@
       ]
     },
     {
-      "name": "BaalSpawnTentacle",
+      "name": "SpawnTentacle",
       "address": "005fd0f0",
       "lines": [
         {
@@ -747,7 +747,7 @@
       ],
       "namespace": "D2Game::Monster::AI::Baal",
       "calledFunctions": [
-        "BaalSpawnTentacle",
+        "SpawnTentacle",
         "GetXPos",
         "GetYPos",
         "UnitGetRoom",
@@ -831,8 +831,8 @@
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
         "CreateAiCmdAndFill",
-        "sBaalEvaluateCombatAction",
-        "BaalExecuteAction",
+        "sEvaluateCombatAction",
+        "ExecuteAction",
         "RestartAiThink",
         "PlanNextAiMove",
         "KillMonster"

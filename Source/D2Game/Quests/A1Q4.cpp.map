@@ -1003,7 +1003,7 @@
       ]
     },
     {
-      "name": "ObjOpOpenCainGibbet",
+      "name": "OperateFuncOpenCainGibbet",
       "address": "00593480",
       "lines": [
         {
@@ -1013,7 +1013,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q4",
       "calledFunctions": [
-        "ObjOpOpenCainGibbet",
+        "OperateFuncOpenCainGibbet",
         "GetQuestDataByQuestNoInternal",
         "GetPlayerData",
         "GetQuestState",
@@ -1121,7 +1121,7 @@
       ]
     },
     {
-      "name": "ObjOpActivateCairnStone",
+      "name": "OperateFuncActivateCairnStone",
       "address": "00593710",
       "lines": [
         {
@@ -1131,7 +1131,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q4",
       "calledFunctions": [
-        "ObjOpActivateCairnStone",
+        "OperateFuncActivateCairnStone",
         "GetQuestDataByQuestNoInternal",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -1181,7 +1181,7 @@
       ]
     },
     {
-      "name": "ObjOpActivateInifussTree",
+      "name": "OperateFuncActivateInifussTree",
       "address": "00593af0",
       "lines": [
         {
@@ -1191,7 +1191,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q4",
       "calledFunctions": [
-        "ObjOpActivateInifussTree",
+        "OperateFuncActivateInifussTree",
         "GetQuestDataByQuestNoInternal",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -1372,7 +1372,7 @@
         "GetQuestState",
         "SetQuestState",
         "IteratePlayerOrMonsterUnits",
-        "StubEmpty",
+        "Unknown4",
         "RewardItemToDrop"
       ],
       "usedTypes": [

@@ -25,8 +25,8 @@ BOOL __stdcall SetSystemOption(uint32_t nOptionId, uint32_t * pValue, int32_t nV
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Storm)
 int __stdcall Shutdown(uint32_t nShutdownCode);
 void __stdcall Init();
-// @blizzard StormGetInstance (STORM.CPP)
-HMODULE __stdcall StormGetInstance();
+// @blizzard GetInstance (STORM.CPP)
+HMODULE __stdcall GetInstance();
 BOOL __stdcall GetSystemOption(uint32_t nOptionId, uint32_t * pOutValue, uint32_t * pnBufferSize);
 uint32_t __fastcall InitAndReturn(uint32_t nFlags);
 char * ILT_strpbrk(char * _Str, char * _Control);

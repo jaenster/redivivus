@@ -2302,13 +2302,13 @@ static void __stdcall sAllocDrlgLevelFromLevelIdToLevelId(D2DrlgStrc * pDrlg, eD
     }
 }
 
-static void DrlgActMiscInitAct1(D2DrlgStrc * pDrlg) {
+static void ActMiscInitAct1(D2DrlgStrc * pDrlg) {
     sParseLevelData(&ACT1_D2DrlgLevelData1, (fpLevelDataFn1)CheckPlacementList1, (fpLevelDataFn2)SetWildernessLevelFlags, pDrlg);
     sParseLevelData(&ACT1_D2DrlgLevelData2, (fpLevelDataFn1)CheckPlacementList2WithGap, (fpLevelDataFn2)SetWildernessLevelFlags, pDrlg);
     sAllocDrlgLevelFromLevelIdToLevelId(pDrlg, LEVEL_BurialGrounds, LEVEL_RogueEncampment);
 }
 
-static void DrlgActMiscInitAct2(D2DrlgStrc * pDrlg) {
+static void ActMiscInitAct2(D2DrlgStrc * pDrlg) {
     sParseLevelData(&ACT2_D2DrlgLevelData1, (fpLevelDataFn1)CheckPlacementList1B, nullptr, pDrlg);
     sParseLevelData(&ACT2_D2DrlgLevelData2, (fpLevelDataFn1)CheckPlacementList2, nullptr, pDrlg);
     sAllocDrlgLevelFromLevelIdToLevelId(pDrlg, LEVEL_CanyonOfTheMagi, LEVEL_LutGholein);
@@ -2861,7 +2861,7 @@ D2DrlgLevelStrc * __stdcall FixDrlgLevelForLowerKurast(D2DrlgLevelStrc * pLevel)
     return pSubLevel;
 }
 
-static void sDrlgActMiscInitAct3(D2DrlgStrc * pDrlg) {
+static void sActMiscInitAct3(D2DrlgStrc * pDrlg) {
     D2DrlgLevelStrc* pLevel = GetLevelAndAlloc(pDrlg, 0x4b);
     D2LevelDefsTxt* pLevelDefs = DATATBLS::LvlTbls::LevelDefsGetLine(LEVEL_KurastDocktown);
     pLevel->sCoordinatesAndSize.WorldPosition.x = pLevelDefs->OffsetX;
@@ -2874,7 +2874,7 @@ static void sDrlgActMiscInitAct3(D2DrlgStrc * pDrlg) {
     sAllocDrlgLevelFromLevelIdToLevelId(pDrlg, LEVEL_Travincal, LEVEL_KurastDocktown);
 }
 
-static void DrlgActMiscInitAct4(D2DrlgStrc * pDrlg) {
+static void ActMiscInitAct4(D2DrlgStrc * pDrlg) {
     sParseLevelData(&ACT4_D2DrlgLevelData1, (fpLevelDataFn1)CheckPlacementList1C, nullptr, pDrlg);
     sParseLevelData(&ACT4_D2DrlgLevelData2, (fpLevelDataFn1)CheckPlacementList2B, nullptr, pDrlg);
     D2DrlgLevelStrc* pDVar1 = GetLevelAndAlloc(pDrlg, 0x68);
@@ -2882,7 +2882,7 @@ static void DrlgActMiscInitAct4(D2DrlgStrc * pDrlg) {
     sAllocDrlgLevelFromLevelIdToLevelId(pDrlg, LEVEL_CityOfTheDamned, LEVEL_ThePandemoniumFortress);
 }
 
-static void DrlgActMiscInitAct5(D2DrlgStrc * pDrlg) {
+static void ActMiscInitAct5(D2DrlgStrc * pDrlg) {
     sParseLevelData(&ACT5_D2DrlgLevelData1, nullptr, nullptr, pDrlg);
     sParseLevelData(&ACT5_D2DrlgLevelData2, nullptr, nullptr, pDrlg);
     sSetWarpConnectionsBetweenTwoAreas(pDrlg, LEVEL_FrigidHighlands, 0x70);
@@ -2892,25 +2892,25 @@ static void DrlgActMiscInitAct5(D2DrlgStrc * pDrlg) {
     sParseLevelData(&ACT5_D2DrlgLevelData3, (fpLevelDataFn1)CheckPlacementList3, nullptr, pDrlg);
 }
 
-// Act-specific level setup dispatcher: moves pDrlg to EAX and tail-jumps through a 5-entry table to DrlgActMiscInitAct1..InitAct5 by nActNo; nActNo above 4 returns.
+// Act-specific level setup dispatcher: moves pDrlg to EAX and tail-jumps through a 5-entry table to ActMiscInitAct1..InitAct5 by nActNo; nActNo above 4 returns.
 // 1.14d: jump table at 00678afc, stubs 00678ae1..00678af5.
 // 1.14d mac: 00158be4
 void __fastcall AllocDrlgLevelForAct(D2DrlgStrc * pDrlg, eAct nActNo) {
     switch (nActNo) {
       case ACT_I:
-        DrlgActMiscInitAct1(pDrlg);
+        ActMiscInitAct1(pDrlg);
         return;
       case ACT_II:
-        DrlgActMiscInitAct2(pDrlg);
+        ActMiscInitAct2(pDrlg);
         return;
       case ACT_III:
-        sDrlgActMiscInitAct3(pDrlg);
+        sActMiscInitAct3(pDrlg);
         return;
       case ACT_IV:
-        DrlgActMiscInitAct4(pDrlg);
+        ActMiscInitAct4(pDrlg);
         return;
       case ACT_V:
-        DrlgActMiscInitAct5(pDrlg);
+        ActMiscInitAct5(pDrlg);
         return;
     }
 }

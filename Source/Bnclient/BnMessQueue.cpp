@@ -27,13 +27,13 @@ static_assert(sizeof(void*) != 4 || sizeof(::BnMessQueue) == 0x12c, "D2_NEW_AT(B
 namespace Bnclient {
 
 // JMP thunk
-void __stdcall BNMessQueueShutdownThunk() {
-    ::Bnclient::BNMessQueueShutdown();
+void __stdcall ShutdownThunk() {
+    ::Bnclient::Shutdown();
 }
 
 // Initializes Battle.net message queue. Resets global queue pointers (nLobbyChatCurrentMessage, nLobbyChatQueueMessages), connection state flag, and critical section for thread-safe queue access.
 // 1.14d mac: 000557ec
-void __stdcall BNMessQueueInit() {
+void __stdcall Init() {
     /* LPCRITICAL_SECTION lpCriticalSection for InitializeCriticalSection */ nLobbyChatCurrentMessage = 0;
     nLobbyChatQueueMessages = 0;
     g_nBattleNetConnectionState = 0;
@@ -41,12 +41,12 @@ void __stdcall BNMessQueueInit() {
 }
 
 // Shuts down Battle.net message queue. Deletes critical section at lpCriticalSection_00882004.
-void __stdcall BNMessQueueShutdown() {
+void __stdcall Shutdown() {
     /* LPCRITICAL_SECTION lpCriticalSection for DeleteCriticalSection */ DeleteCriticalSection(&lpCriticalSection_00882004);
 }
 
 // 1.14d mac: 00055848
-int __fastcall BNMessQueueEnqueueBytes(int32_t nEventType, char * pBytes, uint32_t nSize) {
+int __fastcall EnqueueBytes(int32_t nEventType, char * pBytes, uint32_t nSize) {
     ::BnMessQueue* pNewMessage = D2_NEW_AT(::BnMessQueue, ".\\BnMessQueue.cpp", 0x37);
     if (nSize > 0x120) {
       nSize = 0x120;
@@ -78,7 +78,7 @@ int __fastcall BNMessQueueEnqueueBytes(int32_t nEventType, char * pBytes, uint32
 }
 
 // 1.14d mac: 0005594b
-BOOL __fastcall BNMessQueueEnqueueString(int32_t nEventType, char * szMessage) {
+BOOL __fastcall EnqueueString(int32_t nEventType, char * szMessage) {
     ::BnMessQueue* pNewMessage = D2_NEW_AT(::BnMessQueue, ".\\BnMessQueue.cpp", 0x5c);
     Storm::Source::SSTR::SStrCopy(pNewMessage->bBuffer, szMessage, 0x120);
     size_t nDataSize = strlen(pNewMessage->bBuffer) + 1;
@@ -104,7 +104,7 @@ BOOL __fastcall BNMessQueueEnqueueString(int32_t nEventType, char * szMessage) {
 
 // Dequeues next Battle.net lobby chat message. Thread-safe dequeue from global linked list (nLobbyChatCurrentMessage). Copies message buffer to output, returns data size. Returns 0 if queue empty.
 // 1.14d mac: 00055a29
-uint32_t __fastcall BNMessQueueDequeueMessage(int * pMessageTypeOut, void * pBufferOut) {
+uint32_t __fastcall DequeueMessage(int * pMessageTypeOut, void * pBufferOut) {
     uint32_t nMessageSize;
     EnterCriticalSection(&lpCriticalSection_00882004);
     ::BnMessQueue* pMessage = nLobbyChatCurrentMessage;
@@ -124,7 +124,7 @@ uint32_t __fastcall BNMessQueueDequeueMessage(int * pMessageTypeOut, void * pBuf
 }
 
 // 1.14d mac: 00055ac9
-int __stdcall BNMessQueueClearAll() {
+int __stdcall ClearAll() {
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_00882004);
     ::BnMessQueue* pBVar1 = nLobbyChatCurrentMessage;
     while (nLobbyChatCurrentMessage) {
@@ -137,7 +137,7 @@ int __stdcall BNMessQueueClearAll() {
     return 1;
 }
 
-BOOL __fastcall BNMessQueueSetStateIfZero(int32_t nState) {
+BOOL __fastcall SetStateIfZero(int32_t nState) {
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_00882004);
     if (!g_nBattleNetConnectionState) {
       g_nBattleNetConnectionState = nState;
@@ -148,7 +148,7 @@ BOOL __fastcall BNMessQueueSetStateIfZero(int32_t nState) {
 }
 
 // 1.14d mac: 00055b84
-int __fastcall BNMessQueueSetStateWithString(int32_t nState, char * szMessage) {
+int __fastcall SetStateWithString(int32_t nState, char * szMessage) {
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_00882004);
     if (!g_nBattleNetConnectionState) {
       g_nBattleNetConnectionState = nState;
@@ -159,7 +159,7 @@ int __fastcall BNMessQueueSetStateWithString(int32_t nState, char * szMessage) {
     return 1;
 }
 
-BOOL __fastcall SIDSetStateFlag1(int32_t nState) {
+BOOL __fastcall SetStateFlag1(int32_t nState) {
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_00882004);
     g_nBattleNetConnectionState = nState;
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00882004);
@@ -167,7 +167,7 @@ BOOL __fastcall SIDSetStateFlag1(int32_t nState) {
 }
 
 // 1.14d mac: 00055c1f
-int __fastcall SIDSetStateFlag2(uintptr_t nData) {
+int __fastcall SetStateFlag2(uintptr_t nData) {
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_00882004);
     _net_sid::g_nBattleNetConnectionData = nData;
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00882004);

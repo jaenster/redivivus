@@ -192,7 +192,7 @@ void __stdcall SaveDatabaseCharacterCallback(uint32_t dwArg1, uint32_t dwArg2, u
 
 }
 
-void __stdcall ServerLogMessageCallback() {
+void __stdcall LogMessageCallback() {
 
 }
 
@@ -1499,9 +1499,9 @@ uint32_t __stdcall ReturnArgument(uint32_t dwParam) {
 
 // Returns the dword at 00731008 (initialised to 100, never written). Nothing calls or references this getter and it is the global's only reader; the meaning of the 100 is not proven.
 // Provenance: 1.14d asm 0052dc10 MOV EAX,[0x00731008]; RET, no code or data reference to 0052dc10 (byte scan).
-uint32_t __stdcall GetUnusedServerConstant() {
+uint32_t __stdcall GetServerConstant() {
     // Static local variables (originally global data)
-    static uint32_t gnUnusedServerConstant = 0x64; D2_STATIC_GUARD(gnUnusedServerConstant, "D2Game::GAME::Server::GetUnusedServerConstant::gnUnusedServerConstant");
+    static uint32_t gnUnusedServerConstant = 0x64; D2_STATIC_GUARD(gnUnusedServerConstant, "D2Game::GAME::Server::GetServerConstant::gnUnusedServerConstant");
 
     /* Unreachable getter: MOV EAX,[0x731008]; RET, INT3-padded. No call, jump,
                          rel32 or stored pointer reaches 0x52dc10 in 1.14d (image scans empty), and
@@ -3176,7 +3176,7 @@ uint32_t __stdcall CreateBattleNetGame(char * szGameName, char * szGamePassword,
     UNIT::sunitproxy::AllocNpcControl(pGame);
     Quests::QUESTS::AllocQuestControl(pGame);
     QServerPutNewGameOnTokenList(nHashToken, (uint16_t)nQServerToken);
-    uint32_t nHighResTime = Fog::Src::LogManager::LogMgrGetHighResolutionTime();
+    uint32_t nHighResTime = Fog::Src::LogManager::GetHighResolutionTime();
     pGame->dwLastActivityTime = nHighResTime;
     if (nHighResTime <= 1) {
       pGame->dwLastActivityTime = 2;
@@ -3256,7 +3256,7 @@ void __fastcall CreateSingleplayerGame(int32_t nClientId, char * szGameName, eD2
     SCmd::SendStateCommand(pClient, 0);
     Clients::SetConnectionState(pClient, 1);
     Clients::SetAct(pClient, StartingAct);
-    pGame->dwLastActivityTime = Fog::Src::LogManager::LogMgrGetHighResolutionTime();
+    pGame->dwLastActivityTime = Fog::Src::LogManager::GetHighResolutionTime();
     if (pGame->dwLastActivityTime <= 1) {
       pGame->dwLastActivityTime = 2;
     }

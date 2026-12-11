@@ -402,7 +402,7 @@ DWORD __stdcall WaitForEvent(D2QSSocketStrc * pQSSocket, DWORD dwTimeout) {
 }
 
 // 1.14d mac: 002ed887
-D2NetDataStrc * __stdcall D2QSocketGetSafesock(D2QSSocketStrc * pQSSocket) {
+D2NetDataStrc * __stdcall GetSafesock(D2QSSocketStrc * pQSSocket) {
     if (!pQSSocket) {
       return nullptr;
     }

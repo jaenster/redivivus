@@ -409,7 +409,7 @@
       ]
     },
     {
-      "name": "QServerClientPacketFreeAllPackets",
+      "name": "ClientPacketFreeAllPackets",
       "address": "006be650",
       "lines": [
         {
@@ -419,8 +419,8 @@
       ],
       "namespace": "Fog::Src::QServer::QServer",
       "calledFunctions": [
-        "QServerClientPacketFreeAllPackets",
-        "QServerLog",
+        "ClientPacketFreeAllPackets",
+        "Log",
         "FreeClientMemory"
       ],
       "usedTypes": [
@@ -448,7 +448,7 @@
       "calledFunctions": [
         "LogHackList",
         "GetTickCount",
-        "LogManagerTraceToModuleLog"
+        "TraceToModuleLog"
       ],
       "dh": "5710743d",
       "paramStorage": [
@@ -471,7 +471,7 @@
       "calledFunctions": [
         "SweepExpiredHackEntries",
         "GetTickCount",
-        "LogManagerTraceToModuleLog"
+        "TraceToModuleLog"
       ],
       "usedTypes": [
         "D2QServerHacklistEntryStrc",
@@ -500,7 +500,7 @@
         "HacklRemoveIpFromHacklist",
         "FreeClientMemory",
         "GetTickCount",
-        "LogManagerTraceToModuleLog"
+        "TraceToModuleLog"
       ],
       "usedTypes": [
         "D2QServerHacklistEntryStrc",
@@ -986,7 +986,7 @@
       "namespace": "Fog::Src::QServer::QServer",
       "calledFunctions": [
         "QSHackUnlistIP",
-        "LogManagerTraceToModuleLog",
+        "TraceToModuleLog",
         "HacklRemoveIpFromHacklist"
       ],
       "usedTypes": [
@@ -1026,7 +1026,7 @@
       "namespace": "Fog::Src::QServer::QServer",
       "calledFunctions": [
         "QSHackListSize",
-        "LogManagerTraceToModuleLog"
+        "TraceToModuleLog"
       ],
       "usedTypes": [
         "D2QServerStrc"
@@ -1258,7 +1258,7 @@
       ]
     },
     {
-      "name": "sQServerDecrementPerIpConnectionCount",
+      "name": "sDecrementPerIpConnectionCount",
       "address": "006bf1f0",
       "lines": [
         {
@@ -1268,7 +1268,7 @@
       ],
       "namespace": "Fog::Src::QServer::QServer",
       "calledFunctions": [
-        "sQServerDecrementPerIpConnectionCount",
+        "sDecrementPerIpConnectionCount",
         "FreeClientMemory"
       ],
       "usedTypes": [
@@ -1342,7 +1342,7 @@
       ]
     },
     {
-      "name": "QServerEnqueueClientPacket",
+      "name": "EnqueueClientPacket",
       "address": "006bf370",
       "lines": [
         {
@@ -1352,7 +1352,7 @@
       ],
       "namespace": "Fog::Src::QServer::QServer",
       "calledFunctions": [
-        "QServerEnqueueClientPacket",
+        "EnqueueClientPacket",
         "AllocClientMemory",
         "memcpy",
         "GetTickCount"
@@ -1701,7 +1701,7 @@
         "QSInit",
         "AllocClientMemory",
         "memset",
-        "QServerLog",
+        "Log",
         "IsWindowsNT",
         "CreateSocketOnline",
         "CreateSocketLocal",
@@ -1808,9 +1808,9 @@
         "QSrvAddClient",
         "AllocClientMemory",
         "memset",
-        "LogMgrGetHighResolutionTime",
+        "GetHighResolutionTime",
         "sIncrementPerIpConnCount",
-        "QServerLog"
+        "Log"
       ],
       "usedTypes": [
         "D2QServerClientContainerStrc",
@@ -1847,12 +1847,12 @@
       "calledFunctions": [
         "sRemoveClient",
         "TraceError",
-        "QServerLog",
+        "Log",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "LogMgrGetHighResolutionTime",
-        "sQServerDecrementPerIpConnectionCount"
+        "GetHighResolutionTime",
+        "sDecrementPerIpConnectionCount"
       ],
       "usedTypes": [
         "D2QServerClientConnectionStrc",
@@ -1949,7 +1949,7 @@
       ]
     },
     {
-      "name": "QSSpamCheck",
+      "name": "SpamCheck",
       "address": "006c00a0",
       "lines": [
         {
@@ -1959,7 +1959,7 @@
       ],
       "namespace": "Fog::Src::QServer::QServer",
       "calledFunctions": [
-        "QSSpamCheck",
+        "SpamCheck",
         "GetTickCount",
         "MatchesGameTokenFilter"
       ],
@@ -2051,7 +2051,7 @@
       "calledFunctions": [
         "RemoveClientAndClearLog",
         "sRemoveClient",
-        "QServerClientPacketFreeAllPackets"
+        "ClientPacketFreeAllPackets"
       ],
       "usedTypes": [
         "D2QServerClientConnectionStrc",
@@ -2124,7 +2124,7 @@
         "FindClientByClientId",
         "CloseSocket",
         "WSAGetLastError",
-        "LogManagerTraceToModuleLog",
+        "TraceToModuleLog",
         "RemoveClientAndClearLog"
       ],
       "usedTypes": [
@@ -2164,7 +2164,7 @@
       "namespace": "Fog::Src::QServer::QServer",
       "calledFunctions": [
         "QSHackList",
-        "LogManagerTraceToModuleLog",
+        "TraceToModuleLog",
         "QSrvCloseRemoteConnection",
         "BanIpAddress"
       ],
@@ -2206,7 +2206,7 @@
       "namespace": "Fog::Src::QServer::QServer",
       "calledFunctions": [
         "QSHackListIP",
-        "LogManagerTraceToModuleLog",
+        "TraceToModuleLog",
         "QSrvCloseRemoteConnection",
         "BanIpAddress"
       ],
@@ -2284,7 +2284,7 @@
       "namespace": "Fog::Src::QServer::QServer",
       "calledFunctions": [
         "QSDisconnectIP",
-        "LogManagerTraceToModuleLog",
+        "TraceToModuleLog",
         "QSrvCloseRemoteConnection"
       ],
       "usedTypes": [
@@ -2366,7 +2366,7 @@
       "calledFunctions": [
         "QSBanByAddr",
         "MatchesGameTokenFilter",
-        "LogManagerTraceToModuleLog",
+        "TraceToModuleLog",
         "HacklDisconnectAndBanClient"
       ],
       "usedTypes": [
@@ -2408,8 +2408,8 @@
       "namespace": "Fog::Src::QServer::QServer",
       "calledFunctions": [
         "QSrvProcessMsg",
-        "QSSpamCheck",
-        "LogManagerTraceToModuleLog",
+        "SpamCheck",
+        "TraceToModuleLog",
         "HacklDisconnectAndBanClient",
         "AllocClientMemory",
         "memcpy",

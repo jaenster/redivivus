@@ -27,11 +27,11 @@ namespace D2Game { namespace UNIT {
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
 // Iterates the inventory's pending-update list and sends 0x9C/0x9D item packets to pClient for each dirty item via Pre0x9DAnd0x9CPacket. For items with UNITFLAGEX_HASINV, also iterates their socketed-item update lists and sends packets for each socketed item. After processing, if the unit has a mercenary, recalculates and refreshes the mercenary's inventory stats.
 void __fastcall SendUpdatedItemsToClient(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2ClientStrc * pClient, struct D2InventoryStrc * pInventory);
-void __fastcall ItemClearFlagsAndCommands(::SGAMEDATA * pGameStrc, struct D2UnitStrc * pUnit);
-BOOL __fastcall ItemHasPendingInventoryUpdates(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
-// Drains the pending-update queue on pUnit's inventory. For each queued GUID, looks up the item unit and clears body-loc overrides for TAKE/SET/EXCHANGE commands, then calls ItemClearFlagsAndCommands. Recursively processes socketed-item sub-inventories. Finally deletes items marked ITEMCMD_DELETE. Called server-side after inventory transactions to apply deferred state changes.
+void __fastcall ClearFlagsAndCommands(::SGAMEDATA * pGameStrc, struct D2UnitStrc * pUnit);
+BOOL __fastcall HasPendingInventoryUpdates(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
+// Drains the pending-update queue on pUnit's inventory. For each queued GUID, looks up the item unit and clears body-loc overrides for TAKE/SET/EXCHANGE commands, then calls ClearFlagsAndCommands. Recursively processes socketed-item sub-inventories. Finally deletes items marked ITEMCMD_DELETE. Called server-side after inventory transactions to apply deferred state changes.
 // @sourcefile .\INVENTORY\InvMode.cpp
-void __fastcall ItemProcessInventoryUpdates(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
+void __fastcall ProcessInventoryUpdates(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
 // Server-side per-unit update flush: emits all pending network packets for one unit to one client (pClient) based on the unit's eUnitFlags/eUnitFlagsEx. Sends a 0x15 reassign packet on UNITFLAGEX_TELEPORTED (with current x/y) and refreshes room visibility; flushes monster update (DOUPDATE), queued unit messages, hover text, proxy/merc inventory items (HASINV), sound, NPC health, and (when nIsNew==0) state/overlay/enchant updates. Reads StatesHasAnyGfxFlag / STATLIST_HasChangedStats to decide state/overlay sends, and clears UNITFLAG_MONMODEISCHANGING.
 void __fastcall PacketUpdateForClient(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2ClientStrc * pClient, int32_t nIsNew);
 #endif // D2_MODULE_D2Game

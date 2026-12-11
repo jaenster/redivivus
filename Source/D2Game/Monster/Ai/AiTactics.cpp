@@ -386,7 +386,7 @@ void __fastcall ScheduleAiThink(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t
 }
 
 // 1.14d mac: 001a2cc0
-D2_INLINE void __fastcall AiTacticsSetPathOverrides(D2UnitStrc * pUnit, int32_t nPathType, int32_t nVelocity, uint8_t nSteps) {
+D2_INLINE void __fastcall SetPathOverrides(D2UnitStrc * pUnit, int32_t nPathType, int32_t nVelocity, uint8_t nSteps) {
     if (nVelocity + 0x7eU <= 0xfc) {
       if (nPathType == 1) {
         nPathType = 7;
@@ -844,7 +844,7 @@ void __fastcall CommandRunToUnitDirect(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
 // Sets combat state then tail-calls StartMonsterMove (already fixed to return int32_t), dropping the result.
 // 1.14d mac: 001a2fbd
 int32_t __fastcall CommandWalkToUnitPathType13(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget, uint16_t nFlags) {
-    AiTacticsSetPathOverrides(pUnit, 0xd, 0, 0);
+    SetPathOverrides(pUnit, 0xd, 0, 0);
     int32_t nResult = StartMonsterMove(pGame, pUnit, pTarget, Walk, 0, 0, '\x01', nFlags);
     return nResult;
 }
@@ -976,7 +976,7 @@ int32_t __fastcall WalkTowardsUnitOffset(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     int32_t nDestX = nUnitX + nOffset * nDeltaX;
     int32_t nDestY = nUnitY + nOffset * nDeltaY;
     if (nOffset > 5) {
-      AiTacticsSetPathOverrides(pUnit, 0, 0, nOffset);
+      SetPathOverrides(pUnit, 0, 0, nOffset);
     }
 
     int32_t nMoveFlags;
@@ -1157,7 +1157,7 @@ namespace D2Game::Monster::AI::BloodRaven {
 
 // Tail-calls ExecuteLifecycleTransition (already fixed to return int32_t) as its final statement, dropping the result.
 // 1.14d mac: 001a37bc
-int32_t __fastcall BloodRavenMoveRandomNearTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget, uint32_t nRadius) {
+int32_t __fastcall MoveRandomNearTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget, uint32_t nRadius) {
     int32_t nTargetX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pTarget);
     int32_t nTargetY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pTarget);
     int32_t nOffsetX;
@@ -1207,7 +1207,7 @@ int __fastcall SetCombatStateAndApproachTarget(::SGAMEDATA * pGame, D2UnitStrc *
       nCombatDist = 5;
     }
 
-    AiTacticsSetPathOverrides(pUnit, nCombatDist, 0, nState);
+    SetPathOverrides(pUnit, nCombatDist, 0, nState);
     int32_t nMoveFlags;
     if (directionFlags) {
       nMoveFlags = 4;

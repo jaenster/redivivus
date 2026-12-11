@@ -8016,7 +8016,7 @@ struct D2UnitDataObjectStrc {
     /* 0x06 */ uint8_t pad0x06; // Alignment padding before pTxtShrinesLine pointer
     /* 0x07 */ uint8_t pad0x07; // Alignment padding before pTxtShrinesLine pointer
     /* 0x08 */ struct D2ShrinesTxt * pTxtShrinesLine; // Pointer to Shrines.txt record
-    /* 0x0C */ int32_t nActivatingPlayerGUID; // Player GUID+1 who activated shrine (0=inactive). Set by ObjOpActivateShrine, cleared by ObjmodeDeactivateShrine. Sent via 0x4D UnitCastSkill packet.
+    /* 0x0C */ int32_t nActivatingPlayerGUID; // Player GUID+1 who activated shrine (0=inactive). Set by OperateFuncActivateShrine, cleared by ObjmodeDeactivateShrine. Sent via 0x4D UnitCastSkill packet.
     /* 0x10 */ int32_t unk0x10;
     /* 0x14 */ int32_t unk0x14;
     /* 0x18 */ int32_t nX; // Object X subtile coordinate, used in FindRoomBySubtileCoordinates
@@ -8097,7 +8097,7 @@ struct D2WaypointStrc {
 
 // Functions
 namespace D2Common {
-BOOL __stdcall ItemProcessSetItemEquip(struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, int32_t nEquipMode, int32_t bUpdateStates);
+BOOL __stdcall ProcessSetItemEquip(struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, int32_t nEquipMode, int32_t bUpdateStates);
 } // namespace D2Common
 namespace D2Common::Chat {
 // @sourcefile .\Chat\Chat.cpp
@@ -8558,7 +8558,7 @@ struct D2UnitStrc * __stdcall FindEquippedItemForStack(struct D2InventoryStrc * 
 struct D2UnitStrc * __stdcall FindMatchingScrollBook(struct D2InventoryStrc * pInventory, struct D2UnitStrc * pScrollItem, struct D2UnitStrc * pStartAfterItem);
 // @sourcefile .\INVENTORY\Inventory.cpp
 BOOL __stdcall CanPlaceItemInBelt(struct D2InventoryStrc * pInventory, struct D2UnitStrc * pUnit, uint32_t nBeltSlot);
-void __stdcall OnBeltChangedNoOp(struct D2InventoryStrc * pInventory, uint32_t dwParam2);
+void __stdcall OnBeltChanged(struct D2InventoryStrc * pInventory, uint32_t dwParam2);
 // Finds the best belt slot index for pUnit (a potion item) and writes it to *dwParam. Prefers a column already containing the same potion type (stacking behaviour), falling back to any empty slot if the item's txt entry has bAutoBelt set. Only considers 1x1 beltable items; slot count is capped by the equipped belt's nBoxes. Does nothing if no valid slot is found.
 // @sourcefile .\INVENTORY\Inventory.cpp
 BOOL __stdcall FindBeltSlotForPotion(struct D2InventoryStrc * pInventory, struct D2UnitStrc * pUnit, int * pnOutSlotIndex);
@@ -8689,7 +8689,7 @@ uint32_t __stdcall GetItemsTxtCode(struct D2UnitStrc * pUnit);
 int32_t __stdcall GetItemsTxtAlternateGfxIfExists(struct D2UnitStrc * pUnit);
 uint8_t __stdcall GetItemsTxtComponent(struct D2UnitStrc * pUnit);
 void __stdcall GetItemsTxtWidthAndHeight(struct D2UnitStrc * pUnit, char * pWidth, char * pHeight, char * szSourceFile, int32_t dwUnused2);
-eD2ItemTypes __stdcall ItemsGetType(uint32_t nItemClassId);
+eD2ItemTypes __stdcall GetType(uint32_t nItemClassId);
 uint8_t __stdcall GetItemsTxtLevel(struct D2UnitStrc * pUnit);
 uint32_t __stdcall CheckFlag(eD2ItemFlag neD2ItemFlag, eD2ItemFlag eD2ItemFlag2);
 void __stdcall SetServerSideFlag(uint32_t * bFlagsByte, uint32_t nFlagMask, int32_t bSet);
@@ -8721,8 +8721,8 @@ uint32_t __stdcall ItemTypesCheckEquivalence(uint32_t nItemClassId, eD2ItemTypes
 uint32_t __stdcall CheckItemTypeEquivalence(eD2ItemTypes eItemType1, eD2ItemTypes eItemType2);
 // @blizzard ITEMSIsA
 uint32_t __stdcall ITEMSIsA(struct D2UnitStrc * pUnit, eD2ItemTypes eItemType);
-uint32_t __stdcall ItemsGetBitFieldAnd0x01(uint32_t nItemClassId);
-uint32_t __stdcall ItemsGetBitFieldAnd0x02(uint32_t nItemClassId);
+uint32_t __stdcall GetBitFieldAnd0x01(uint32_t nItemClassId);
+uint32_t __stdcall GetBitFieldAnd0x02(uint32_t nItemClassId);
 // Returns dwFileIndex (offset 0x28) from D2UnitDataItemStrc. Halts if unit is null, not an item, or has no item data.
 int __stdcall GetItemDataFileIndex(struct D2UnitStrc * pUnit);
 void __stdcall SetItemDataFileIndex(struct D2UnitStrc * pUnit, DWORD dwFileIndex);
@@ -8860,7 +8860,7 @@ uint32_t __stdcall UnitIsMarkedBoss(struct D2MonStatsTxt * pMonStatsTxt, struct 
 BOOL __stdcall CheckIfMonsterIsDead(struct D2UnitStrc * pUnit);
 // Resolves the monster class ID, world position, and animation mode to use when summoning or spawning a unit. If pUnit is a live monster and nParam1 is set, reads spawn data (spawn/spawnx/spawny/spawnmode) from MonStats.txt. Otherwise reads summon/summode from Skills.txt for skill nParam2. Writes results to pnMode, pnParam1 (X), pnParam2 (Y); returns the monster class ID or -1 if not found.
 int32_t __stdcall SummonOrSpawnMode(struct D2UnitStrc * pUnit, int32_t bUseMonStatsSpawn, int32_t nSkillId, int32_t nMode, int * pnMode, int * pnSpawnX, int * pnSpawnY);
-void __stdcall OnInitMonsterNoOp3(struct D2UnitStrc * pUnit, uint32_t dwParam2);
+void __stdcall OnInitMonster3(struct D2UnitStrc * pUnit, uint32_t dwParam2);
 // Iterates the 16 component overlay slots of a monster unit (which may carry equipment like a SuperUnique), looks up each component's item code in items.txt, and returns the maximum bLightRadius value found across all equipped components. Returns 0 for non-monster units or monsters without component data.
 uint8_t __stdcall GetMaxLightRadiusFromEquipment(struct D2UnitStrc * pUnit);
 // Resolves which monster class ID should actually spawn in a room for a given nMonsterId, accounting for level-specific monster tables and difficulty upgrades. Looks up the base class ID via D2MonStatsTxt.BaseId, scans the level's valid monster array (LevelsTxt.mon) for a match, and if not found walks the NextInClass chain up to nUpgradeCount steps as long as the upgraded monster's level does not exceed the level cap. Returns the best matching class ID, or the original nMonsterId if no suitable upgrade is found.
@@ -8996,20 +8996,20 @@ void __fastcall SetSeed(struct D2SeedStrc * pSeed, uint32_t nSeedLow, uint32_t n
 void __fastcall GetSeed(struct D2SeedStrc * pSeed, uint32_t * nSeedLow, uint32_t * nSeedHigh);
 } // namespace D2Common::Seed
 namespace D2Common::Skills {
-__attribute__((noinline)) inline struct D2SkillsTxt * __fastcall SkillsGetLine(eD2Skills eSkill);
+__attribute__((noinline)) inline struct D2SkillsTxt * __fastcall GetLine(eD2Skills eSkill);
 __attribute__((noinline)) inline void __fastcall StoreLastSkillHit(eSkillEType pSkill, struct D2UnitStrc * pUnit, eD2UnitType nUnitType, uint32_t nUid);
 inline struct D2SkillDescTxt * __fastcall GetSkillDescription(eD2Skills eSkillId);
 __attribute__((noinline)) inline int32_t __fastcall GetMaxLevelForSkill(int32_t skillId);
 inline int32_t __fastcall GetManaCostMultiplier(int32_t nSkillId);
 inline int32_t __fastcall MissileGetBoltSpeed(int32_t nSkillId, int32_t nSkillLevel);
-__attribute__((noinline)) inline int32_t __fastcall SkillsGetSkillRange(eD2Skills eSkill, int32_t pnSkillLevel);
+__attribute__((noinline)) inline int32_t __fastcall GetSkillRange(eD2Skills eSkill, int32_t pnSkillLevel);
 inline int32_t __fastcall GetSkilParam1(eD2Skills eSkill);
 __attribute__((noinline)) inline int32_t __fastcall GetSkilParam2(eD2Skills eSkill);
 __attribute__((noinline)) inline int32_t __fastcall GetSkilParam3(eD2Skills eSkill);
 inline int32_t __fastcall GetSkillParam4(int32_t nSkillId, int32_t nSkillLevel);
 __attribute__((noinline)) inline int32_t __fastcall GetTxtSkillParam5(int32_t nSkillId);
 // Returns the passivestate field from D2SkillsTxt for the given skill ID. Returns 0 if invalid or no passive state.
-int __stdcall SkillsGetPassiveState(int nSkillId);
+int __stdcall GetPassiveState(int nSkillId);
 int __stdcall GetSkillMode(struct D2UnitStrc * pUnit, struct D2SkillStrc * pSkill);
 // @sourcefile .\SKILLS\Skills.cpp
 struct D2SkillListStrc * __stdcall CreateSkillsList(struct D2PoolManagerStrc * pMemory);
@@ -9689,7 +9689,7 @@ __attribute__((noinline)) inline uint32_t __fastcall RandomRandomNumberSelector(
 namespace D2Common::Skills {
 #ifndef D2_DEFINED_INLINE_0045c4b0
 #define D2_DEFINED_INLINE_0045c4b0
-__attribute__((noinline)) inline D2SkillsTxt * __fastcall SkillsGetLine(eD2Skills eSkill) {
+__attribute__((noinline)) inline D2SkillsTxt * __fastcall GetLine(eD2Skills eSkill) {
     if ((int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
       return ITEMS::Items::sgptDataTable->pTxtSkills + eSkill;
     }
@@ -9751,7 +9751,7 @@ inline int32_t __fastcall MissileGetBoltSpeed(int32_t nSkillId, int32_t nSkillLe
 #endif // D2_DEFINED_INLINE_004cc7c0
 #ifndef D2_DEFINED_INLINE_004e6ca0
 #define D2_DEFINED_INLINE_004e6ca0
-__attribute__((noinline)) inline int32_t __fastcall SkillsGetSkillRange(eD2Skills eSkill, int32_t pnSkillLevel) {
+__attribute__((noinline)) inline int32_t __fastcall GetSkillRange(eD2Skills eSkill, int32_t pnSkillLevel) {
     D2SkillsTxt* pSkillsTxtLine = (int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxtLine) {
       return 0;

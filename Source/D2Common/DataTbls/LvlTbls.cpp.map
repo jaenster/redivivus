@@ -532,7 +532,7 @@
       ]
     },
     {
-      "name": "LvlTblsFree",
+      "name": "Free",
       "address": "0061f030",
       "lines": [
         {
@@ -542,7 +542,7 @@
       ],
       "namespace": "D2Common::DATATBLS::LvlTbls",
       "calledFunctions": [
-        "LvlTblsFree",
+        "Free",
         "ReleaseDrlgFile",
         "FreeClientMemory",
         "UnloadBin"

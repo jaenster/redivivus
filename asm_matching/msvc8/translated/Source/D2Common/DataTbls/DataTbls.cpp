@@ -2064,7 +2064,7 @@ void __stdcall FreeTables() {
     LvlTbls::FreeLevelsTxt();
     LvlTbls::FreeLevelDefsTxt();
     LvlTbls::UnloadLevelTypesTxt();
-    LvlTbls::LvlTblsFree();
+    LvlTbls::Free();
     LvlTbls::LvlWarpFree();
     LvlTbls::FreeTxtLvlMaze();
     LvlTbls::FreeLvlTypeTileLibraries();
@@ -2081,7 +2081,7 @@ void __stdcall FreeTables() {
     ArenaTbls::FreeArenaTxt();
     Txt::Cube::FreeCubeMainTable();
     ArenaTbls::FreeCharTemplateTxt();
-    Txt::Cube::FieldTblsFreeTablesNoOp();
+    Txt::Cube::FieldTblsFreeTables();
     if (!MonsterTbls::sgtDataTable.pTxtDifficultyLevels) {
       return;
     }
@@ -2148,7 +2148,7 @@ void __stdcall InitTxtFiles(D2PoolManagerStrc * pMemory, int32_t nZero2, int32_t
     FieldTbls::LoadExpFieldFile(pMemory);
     BeltsTbls::LoadBeltsTxt(pMemory);
     MonsterTbls::LoadMonItemPercentTxt(pMemory);
-    Txt::Cube::FieldTblsInitTxtFilesNoOp(pMemory);
+    Txt::Cube::FieldTblsInitTxtFiles(pMemory);
     Txt::Cube::LoadCubeMainTable(pMemory);
     AllocTxtDifficultylevels(pMemory);
     MonsterTbls::FreeTxtSounds();

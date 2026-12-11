@@ -53,8 +53,8 @@ void __stdcall SLogDump(uint32_t nHandle, uint8_t * pData, uint32_t nLength);
 void __stdcall SLogFlush(uint32_t nHandle);
 // @blizzard SLogFlushAll (SLOG.CPP)
 void __stdcall SLogFlushAll();
-// @blizzard SLogInit (SLOG.CPP)
-void __stdcall SLogInit();
+// @blizzard Init (SLOG.CPP)
+void __stdcall Init();
 // @blizzard SLogPend (SLOG.CPP)
 void SLogPend(uint32_t nHandle, char * szFormat, ...);
 // Sets the log's indent (D2SLogStrc.nIndent) to nIndent and returns the previous indent; 0 if nHandle has no log.

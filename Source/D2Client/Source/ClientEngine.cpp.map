@@ -231,7 +231,7 @@
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
         "QuestEventStartGameEndCountdown",
-        "LogMgrGetHighResolutionTime"
+        "GetHighResolutionTime"
       ],
       "usedTypes": [
         "uint32_t"
@@ -917,7 +917,7 @@
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
         "SetQuestGameEndTimer",
-        "LogMgrGetHighResolutionTime"
+        "GetHighResolutionTime"
       ],
       "usedTypes": [
         "int32_t",
@@ -980,7 +980,7 @@
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
         "DrawOverlaySecondsLeftToGame",
-        "LogMgrGetHighResolutionTime",
+        "GetHighResolutionTime",
         "UnitGetFromId",
         "GetLocaleString",
         "sprintf",

@@ -20,7 +20,7 @@
         "SStrLen",
         "GetTickCount",
         "XSHA1",
-        "SIDSend",
+        "Send",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -57,7 +57,7 @@
         "SStrLen",
         "GetTickCount",
         "XSHA1",
-        "SIDSend",
+        "Send",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -92,7 +92,7 @@
         "SStrCopy",
         "SStrLen",
         "XSHA1",
-        "SIDSend",
+        "Send",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -127,7 +127,7 @@
         "SStrLen",
         "GetTickCount",
         "XSHA1",
-        "SIDSend",
+        "Send",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -166,7 +166,7 @@
         "memset",
         "D2CheckExpansionGame",
         "SStrCopy",
-        "SIDSend",
+        "Send",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -205,14 +205,14 @@
         "ResetRequireResponse",
         "SetPatchFilename",
         "D2CheckExpansionGame",
-        "SIDSend",
+        "Send",
         "HasPatchFilename",
         "GetRequiredAnswer",
-        "SIDGetReadyFlag",
+        "GetReadyFlag",
         "ResetState",
         "memset",
         "PerformCheckRevision",
-        "BNMessQueueSetStateIfZero",
+        "SetStateIfZero",
         "__security_check_cookie",
         "SendRawBytes",
         "SendReportVersion",
@@ -283,7 +283,7 @@
       "calledFunctions": [
         "SendQueryAdURL",
         "ResetRequireResponse",
-        "SIDSend",
+        "Send",
         "WaitForPacketId"
       ],
       "usedTypes": [
@@ -311,7 +311,7 @@
       "calledFunctions": [
         "SendQueryRealms2",
         "ResetRequireResponse",
-        "SIDSend",
+        "Send",
         "WaitForPacketId"
       ],
       "usedTypes": [
@@ -349,7 +349,7 @@
         "SendGetChannelList",
         "D2CheckExpansionGame",
         "ResetRequireResponse",
-        "SIDSend",
+        "Send",
         "WaitForPacketId"
       ],
       "usedTypes": [
@@ -379,7 +379,7 @@
         "memset",
         "D2CheckExpansionGame",
         "SStrCopy",
-        "SIDSend",
+        "Send",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -444,7 +444,7 @@
       "calledFunctions": [
         "SendGetChannelList0x0AEnterChat",
         "D2CheckExpansionGame",
-        "SIDSend",
+        "Send",
         "memset",
         "SStrCopy",
         "__security_check_cookie"
@@ -481,7 +481,7 @@
       "namespace": "Bnclient::BnSend",
       "calledFunctions": [
         "SendLeaveChat",
-        "SIDSend"
+        "Send"
       ],
       "usedTypes": [
         "int32_t",
@@ -503,7 +503,7 @@
         "SendChatCommand",
         "TransTblLatin1ToUnicode",
         "SUniConvertUTF16to8",
-        "SIDSend",
+        "Send",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -533,7 +533,7 @@
         "SendCheckAd",
         "D2CheckExpansionGame",
         "_time32",
-        "SIDSend"
+        "Send"
       ],
       "usedTypes": [
         "SID_C2S_CheckAd"
@@ -553,7 +553,7 @@
       "calledFunctions": [
         "SendDisplayAd",
         "D2CheckExpansionGame",
-        "SIDSend",
+        "Send",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -585,7 +585,7 @@
       "calledFunctions": [
         "SendStartAdVex3",
         "SStrCopy",
-        "SIDSend",
+        "Send",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -625,7 +625,7 @@
       "namespace": "Bnclient::BnSend",
       "calledFunctions": [
         "SendKeepAlive",
-        "SIDSend"
+        "Send"
       ],
       "dh": "2614c197"
     },
@@ -641,7 +641,7 @@
       "namespace": "Bnclient::BnSend",
       "calledFunctions": [
         "SIDSendThunk",
-        "SIDSend"
+        "Send"
       ],
       "usedTypes": [
         "uint8_t"
@@ -671,7 +671,7 @@
       "calledFunctions": [
         "SendLeaveGame",
         "GetIgnorelist",
-        "SIDSend"
+        "Send"
       ],
       "usedTypes": [
         "IgnoreList"
@@ -690,7 +690,7 @@
       "namespace": "Bnclient::BnSend",
       "calledFunctions": [
         "GetEnterChatResponseFlags",
-        "SIDGetPacketResponseFlag",
+        "GetPacketResponseFlag",
         "GetRequiredAnswer"
       ],
       "usedTypes": [
@@ -734,7 +734,7 @@
         "SendGetAdvListEx",
         "SStrCopy",
         "ResetRequireResponse",
-        "SIDSend",
+        "Send",
         "WaitForPacketId",
         "__security_check_cookie"
       ],
@@ -776,7 +776,7 @@
         "SendNotifyJoin",
         "D2CheckExpansionGame",
         "SStrCopy",
-        "SIDSend",
+        "Send",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -795,7 +795,7 @@
       ]
     },
     {
-      "name": "BNSendFreeUserProfileData",
+      "name": "FreeUserProfileData",
       "address": "0051b3b0",
       "lines": [
         {
@@ -805,7 +805,7 @@
       ],
       "namespace": "Bnclient",
       "calledFunctions": [
-        "BNSendFreeUserProfileData",
+        "FreeUserProfileData",
         "FreeClientMemory"
       ],
       "dh": "3a97fd61"
@@ -858,7 +858,7 @@
         "XSHA1",
         "SStrCopy",
         "ResetRequireResponse",
-        "SIDSend",
+        "Send",
         "WaitForPacketId",
         "__security_check_cookie"
       ],
@@ -890,7 +890,7 @@
       "calledFunctions": [
         "SendLocaleInfo",
         "memset",
-        "SIDSend",
+        "Send",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -913,7 +913,7 @@
       "namespace": "Bnclient::BnSend",
       "calledFunctions": [
         "SendClickAd",
-        "SIDSend"
+        "Send"
       ],
       "usedTypes": [
         "SID_C2S_ClickAd",
@@ -948,7 +948,7 @@
         "AllocClientMemory",
         "SStrCopy",
         "ResetRequireResponse",
-        "SIDSend",
+        "Send",
         "FreeClientMemory"
       ],
       "usedTypes": [
@@ -1023,7 +1023,7 @@
         "AllocClientMemory",
         "SStrCopy",
         "ResetRequireResponse",
-        "SIDSend",
+        "Send",
         "FreeClientMemory"
       ],
       "usedTypes": [
@@ -1107,7 +1107,7 @@
         "SendSetEmail",
         "SStrLen",
         "memcpy",
-        "SIDSend",
+        "Send",
         "__security_check_cookie",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -1140,7 +1140,7 @@
         "__security_check_cookie",
         "SStrLen",
         "memcpy",
-        "SIDSend",
+        "Send",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1176,7 +1176,7 @@
         "__security_check_cookie",
         "SStrLen",
         "memcpy",
-        "SIDSend",
+        "Send",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1215,7 +1215,7 @@
         "SendReportCrash",
         "LoadPreviousCrashDump",
         "__security_check_cookie",
-        "SIDSend"
+        "Send"
       ],
       "usedTypes": [
         "int32_t",
@@ -1620,10 +1620,10 @@
       "namespace": "Bnclient::BnSend",
       "calledFunctions": [
         "WaitForLogonResponse",
-        "SIDGetReadyFlag",
+        "GetReadyFlag",
         "GetBNetClientToken",
         "GetRequiredAnswer",
-        "BNMessQueueSetStateIfZero"
+        "SetStateIfZero"
       ],
       "dh": "46d0aaee"
     },
@@ -1755,14 +1755,14 @@
       "namespace": "Bnclient::BnSend",
       "calledFunctions": [
         "EnterChatAndJoinChannel",
-        "BNNewsSetNewsChannel",
+        "NewsSetNewsChannel",
         "ResetRequireResponse",
         "SendGetChannelList0x0AEnterChat",
         "SendJoinChannel",
         "WaitForPacketId",
-        "SIDGetReadyFlag",
-        "BNMessQueueSetStateIfZero",
-        "SIDSetStateFlag1"
+        "GetReadyFlag",
+        "SetStateIfZero",
+        "SetStateFlag1"
       ],
       "usedTypes": [
         "uint32_t"
@@ -1822,9 +1822,9 @@
         "FreeChannelListData",
         "FreeGameListData",
         "FreeAll",
-        "BNMessQueueClearAll",
+        "ClearAll",
         "FreeSRP",
-        "SIDSetReadyFlag",
+        "SetReadyFlag",
         "Free",
         "SetCancelFlag",
         "HasActiveDownloads"
@@ -1858,7 +1858,7 @@
       ]
     },
     {
-      "name": "SIDSend",
+      "name": "Send",
       "address": "0051c5c0",
       "lines": [
         {
@@ -1868,11 +1868,11 @@
       ],
       "namespace": "Bnclient::BnSend",
       "calledFunctions": [
-        "SIDSend",
+        "Send",
         "SMemCopy",
         "WSASocket2Send",
         "__security_check_cookie",
-        "SIDSetReadyFlag"
+        "SetReadyFlag"
       ],
       "usedTypes": [
         "D2NetDataStrc",
@@ -1908,7 +1908,7 @@
       "namespace": "Bnclient::BnSend",
       "calledFunctions": [
         "EnqueueMessage",
-        "BNMessQueueEnqueueString"
+        "EnqueueString"
       ],
       "dh": "cfad8acd",
       "paramStorage": [
@@ -1932,7 +1932,7 @@
         "ParseAndEnqueueChatMessages",
         "strchr",
         "memcpy",
-        "BNMessQueueEnqueueString",
+        "EnqueueString",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -1947,7 +1947,7 @@
       ]
     },
     {
-      "name": "SIDIncomingPacketHandlerLoop",
+      "name": "IncomingPacketHandlerLoop",
       "address": "0051c760",
       "lines": [
         {
@@ -1957,7 +1957,7 @@
       ],
       "namespace": "Bnclient::BnSend",
       "calledFunctions": [
-        "SIDIncomingPacketHandlerLoop",
+        "IncomingPacketHandlerLoop",
         "memcpy",
         "IncomingPacketHandler"
       ],
@@ -1992,9 +1992,9 @@
         "GetTickCount",
         "PollReadReady",
         "WSASocket2Read",
-        "SIDSetReadyFlag",
-        "SIDIncomingPacketHandlerLoop",
-        "SIDSend"
+        "SetReadyFlag",
+        "IncomingPacketHandlerLoop",
+        "Send"
       ],
       "usedTypes": [
         "D2NetDataStrc",
@@ -2116,8 +2116,8 @@
       "namespace": "Bnclient::BnSend",
       "calledFunctions": [
         "IsSocketConnected",
-        "SIDGetState",
-        "SIDGetReadyFlag"
+        "GetState",
+        "GetReadyFlag"
       ],
       "dh": "f7faf338"
     },
@@ -2158,7 +2158,7 @@
       ]
     },
     {
-      "name": "SIDLogonSequence",
+      "name": "LogonSequence",
       "address": "0051ca90",
       "lines": [
         {
@@ -2168,7 +2168,7 @@
       ],
       "namespace": "Bnclient::BnSend",
       "calledFunctions": [
-        "SIDLogonSequence",
+        "LogonSequence",
         "BnclientDebugTrace3",
         "memset",
         "ResetState",
@@ -2179,8 +2179,8 @@
         "Create",
         "WSAGetLastError",
         "Free",
-        "SIDGetState",
-        "SIDGetReadyFlag",
+        "GetState",
+        "GetReadyFlag",
         "GetPeerNameDoesReturn",
         "SetSocketNonBlocking",
         "WSASocket2Send",
@@ -2188,9 +2188,9 @@
         "SendAuthInfo",
         "WaitForPacketId",
         "SendAuthCheck",
-        "SIDGetPacketResponseFlag",
+        "GetPacketResponseFlag",
         "SendGetFileTime",
-        "SIDSetStateFlag1"
+        "SetStateFlag1"
       ],
       "usedTypes": [
         "D2NetDataStrc",
@@ -2230,8 +2230,8 @@
         "WriteLine",
         "StartUp",
         "GetDnsRecordSync",
-        "SIDSetStateFlag1",
-        "SIDLogonSequence"
+        "SetStateFlag1",
+        "LogonSequence"
       ],
       "dh": "0da65468"
     },
@@ -2250,7 +2250,7 @@
         "WriteLine",
         "Disconnect",
         "Open",
-        "SIDInitProtocolState",
+        "InitProtocolState",
         "InitSRP",
         "BnclientDebugTrace3"
       ],
@@ -2269,9 +2269,9 @@
       "calledFunctions": [
         "SendNewsInfo",
         "SMemFree",
-        "BNNewsLoadCachedNews",
-        "BNNewsInvokeCallbacks",
-        "SIDSend"
+        "NewsLoadCachedNews",
+        "NewsInvokeCallbacks",
+        "Send"
       ],
       "usedTypes": [
         "pfnNewsEntryCallback",
@@ -2353,7 +2353,7 @@
       ]
     },
     {
-      "name": "sBNNewsTransformCDKeyCharacter",
+      "name": "sNewsTransformCDKeyCharacter",
       "address": "0051dcd0",
       "lines": [
         {
@@ -2363,7 +2363,7 @@
       ],
       "namespace": "Bnclient::BnSend",
       "calledFunctions": [
-        "sBNNewsTransformCDKeyCharacter",
+        "sNewsTransformCDKeyCharacter",
         "toupper"
       ],
       "usedTypes": [
@@ -2525,7 +2525,7 @@
       ]
     },
     {
-      "name": "BNNewsDecodeCDKey26Char",
+      "name": "NewsDecodeCDKey26Char",
       "address": "0051df90",
       "lines": [
         {
@@ -2535,7 +2535,7 @@
       ],
       "namespace": "Bnclient::BnSend",
       "calledFunctions": [
-        "BNNewsDecodeCDKey26Char",
+        "NewsDecodeCDKey26Char",
         "TransformCdKeyToken"
       ],
       "usedTypes": [
@@ -2628,7 +2628,7 @@
         "GetServerToken",
         "sPrepareCDKeyHash",
         "SStrCopy",
-        "SIDSend",
+        "Send",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -2654,12 +2654,12 @@
         "DecodeAndLoadKeys",
         "SendCDKey3",
         "FreeKeys",
-        "SIDSetStateFlag1"
+        "SetStateFlag1"
       ],
       "dh": "f45fdfb9"
     },
     {
-      "name": "BNNewsDecodeCDKeys",
+      "name": "NewsDecodeCDKeys",
       "address": "0051e270",
       "lines": [
         {
@@ -2669,7 +2669,7 @@
       ],
       "namespace": "Bnclient::BnSend",
       "calledFunctions": [
-        "BNNewsDecodeCDKeys",
+        "NewsDecodeCDKeys",
         "DecodeAndLoadKeys",
         "GetCdKeyByType",
         "SStrLen",
@@ -2782,7 +2782,7 @@
       "calledFunctions": [
         "SendGetFileTime",
         "SStrCopy",
-        "SIDSend",
+        "Send",
         "__security_check_cookie"
       ],
       "usedTypes": [

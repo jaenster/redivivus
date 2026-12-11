@@ -619,7 +619,7 @@ BOOL __stdcall GlideDestroyWindow() {
       glFloorCache::Destroy(&glBlocks::gGlideFloorTextureCache, (GlFloorCacheStrc*)0x1);
       glSubtileCache::Destroy(&glBlocks::gGlideSubtileTextureCache, 1);
     } else {
-      GlSmackFreeNoop();
+      GlSmackFree();
     }
 
     glTextureCache::GlTexCacheDestroy(gGlideVertex0.aTextureCache, (GlTextureCacheStrc*)0x1);

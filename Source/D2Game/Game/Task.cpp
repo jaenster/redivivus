@@ -332,7 +332,7 @@ void __stdcall GameTickCallback(uint32_t nParam, D2TaskNodeStrc * pTaskNode) {
     // codegen-chosen: the unused second argument is passed as the original does
     Server::FlushAllClientPackets(pGame, 0);
     uint32_t nHighResTime;
-    nHighResTime = Fog::Src::LogManager::LogMgrGetHighResolutionTime();
+    nHighResTime = Fog::Src::LogManager::GetHighResolutionTime();
     // codegen-chosen: the I/O timeout disconnect comes first, entered by goto from the never-synced test
     const uint32_t nLastActivity = pGame->dwLastActivityTime;
     if (nLastActivity == 1) {

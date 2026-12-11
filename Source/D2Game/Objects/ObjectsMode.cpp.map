@@ -526,7 +526,7 @@
       ]
     },
     {
-      "name": "ObjOpUseTeleportPad",
+      "name": "OperateFuncUseTeleportPad",
       "address": "00581bf0",
       "lines": [
         {
@@ -536,7 +536,7 @@
       ],
       "namespace": "D2Game::Objects::ObjectsMode",
       "calledFunctions": [
-        "ObjOpUseTeleportPad",
+        "OperateFuncUseTeleportPad",
         "UnitGetRoom",
         "sObjmodeWarpPlayerToObject",
         "DrlgRoomGetAdjacentRoomsList"
@@ -557,7 +557,7 @@
       ]
     },
     {
-      "name": "ObjOpExplodingTrap",
+      "name": "OperateFuncExplodingTrap",
       "address": "00581cd0",
       "lines": [
         {
@@ -567,7 +567,7 @@
       ],
       "namespace": "D2Game::Objects::ObjectsMode",
       "calledFunctions": [
-        "ObjOpExplodingTrap",
+        "OperateFuncExplodingTrap",
         "CalcCounterAttackDamage",
         "ChangeAnimMode",
         "ObjectsGetLine",
@@ -587,7 +587,7 @@
       ]
     },
     {
-      "name": "ObjOpToggleDoor",
+      "name": "OperateFuncToggleDoor",
       "address": "00581d40",
       "lines": [
         {
@@ -597,7 +597,7 @@
       ],
       "namespace": "D2Game::Objects::ObjectsMode",
       "calledFunctions": [
-        "ObjOpToggleDoor",
+        "OperateFuncToggleDoor",
         "UnitGetRoom",
         "GetCoords",
         "GetUnitSizeX",
@@ -629,7 +629,7 @@
       ]
     },
     {
-      "name": "ObjOpUseStairway",
+      "name": "OperateFuncUseStairway",
       "address": "00581eb0",
       "lines": [
         {
@@ -639,7 +639,7 @@
       ],
       "namespace": "D2Game::Objects::ObjectsMode",
       "calledFunctions": [
-        "ObjOpUseStairway",
+        "OperateFuncUseStairway",
         "UnitGetRoom",
         "GetCoords",
         "GetUnitSizeX",
@@ -667,7 +667,7 @@
       ]
     },
     {
-      "name": "ObjOpUseWaygate",
+      "name": "OperateFuncUseWaygate",
       "address": "00581f60",
       "lines": [
         {
@@ -677,7 +677,7 @@
       ],
       "namespace": "D2Game::Objects::ObjectsMode",
       "calledFunctions": [
-        "ObjOpUseWaygate",
+        "OperateFuncUseWaygate",
         "UnitGetRoom",
         "GetCoords",
         "GetUnitSizeX",
@@ -707,7 +707,7 @@
       ]
     },
     {
-      "name": "ObjOpOpenTimedDoor",
+      "name": "OperateFuncOpenTimedDoor",
       "address": "00582080",
       "lines": [
         {
@@ -717,7 +717,7 @@
       ],
       "namespace": "D2Game::Objects::ObjectsMode",
       "calledFunctions": [
-        "ObjOpOpenTimedDoor",
+        "OperateFuncOpenTimedDoor",
         "UnitGetRoom",
         "GetCoords",
         "GetUnitSizeX",
@@ -746,7 +746,7 @@
       ]
     },
     {
-      "name": "ObjOpUseStairAlias",
+      "name": "OperateFuncUseStairAlias",
       "address": "00582180",
       "lines": [
         {
@@ -756,8 +756,8 @@
       ],
       "namespace": "D2Game::Objects::ObjectsMode",
       "calledFunctions": [
-        "ObjOpUseStairAlias",
-        "ObjOpUseWaygate"
+        "OperateFuncUseStairAlias",
+        "OperateFuncUseWaygate"
       ],
       "usedTypes": [
         "D2ObjectOperateFnArg",
@@ -773,7 +773,7 @@
       ]
     },
     {
-      "name": "ObjOpOpenSlimeDoor",
+      "name": "OperateFuncOpenSlimeDoor",
       "address": "005821a0",
       "lines": [
         {
@@ -783,7 +783,7 @@
       ],
       "namespace": "D2Game::Objects::ObjectsMode",
       "calledFunctions": [
-        "ObjOpOpenSlimeDoor",
+        "OperateFuncOpenSlimeDoor",
         "ChangeAnimMode",
         "RemoveCollisionVector",
         "ObjectsGetLine",
@@ -1198,7 +1198,7 @@
       ]
     },
     {
-      "name": "ObjOpUseObelisk",
+      "name": "OperateFuncUseObelisk",
       "address": "00582610",
       "lines": [
         {
@@ -1208,7 +1208,7 @@
       ],
       "namespace": "D2Game::Objects::ObjectsMode",
       "calledFunctions": [
-        "ObjOpUseObelisk",
+        "OperateFuncUseObelisk",
         "GetInteractedNpc",
         "UnitGetClient",
         "GetPlayerTradeTickOrBusy",
@@ -2245,7 +2245,7 @@
       ]
     },
     {
-      "name": "ObjOpActivateShrine",
+      "name": "OperateFuncActivateShrine",
       "address": "00583c70",
       "lines": [
         {
@@ -2255,7 +2255,7 @@
       ],
       "namespace": "D2Game::Objects::ObjectsMode",
       "calledFunctions": [
-        "ObjOpActivateShrine",
+        "OperateFuncActivateShrine",
         "__security_check_cookie",
         "RoomLinkUnitToUpdateList",
         "ChangeAnimMode",
@@ -2290,7 +2290,7 @@
       ]
     },
     {
-      "name": "ObjOpSpawnRewardItem",
+      "name": "OperateFuncSpawnRewardItem",
       "address": "00583e70",
       "lines": [
         {
@@ -2300,7 +2300,7 @@
       ],
       "namespace": "D2Game::Objects::ObjectsMode",
       "calledFunctions": [
-        "ObjOpSpawnRewardItem",
+        "OperateFuncSpawnRewardItem",
         "RewardItemToDrop",
         "ChangeAnimMode",
         "ObjectsGetLine",
@@ -2321,7 +2321,7 @@
       ]
     },
     {
-      "name": "ObjOpTimedDestructible",
+      "name": "OperateFuncTimedDestructible",
       "address": "00583f10",
       "lines": [
         {
@@ -2331,7 +2331,7 @@
       ],
       "namespace": "D2Game::Objects::ObjectsMode",
       "calledFunctions": [
-        "ObjOpTimedDestructible",
+        "OperateFuncTimedDestructible",
         "ChangeAnimMode",
         "ObjectsGetLine",
         "SetEvent",
@@ -2355,7 +2355,7 @@
       ]
     },
     {
-      "name": "ObjOpOpenSecretDoor",
+      "name": "OperateFuncOpenSecretDoor",
       "address": "00583ff0",
       "lines": [
         {
@@ -2365,7 +2365,7 @@
       ],
       "namespace": "D2Game::Objects::ObjectsMode",
       "calledFunctions": [
-        "ObjOpOpenSecretDoor",
+        "OperateFuncOpenSecretDoor",
         "ChangeAnimMode",
         "ObjectsGetLine",
         "SetEvent",
@@ -2386,7 +2386,7 @@
       ]
     },
     {
-      "name": "ObjOpSearchBookshelf",
+      "name": "OperateFuncSearchBookshelf",
       "address": "00584060",
       "lines": [
         {
@@ -2396,7 +2396,7 @@
       ],
       "namespace": "D2Game::Objects::ObjectsMode",
       "calledFunctions": [
-        "ObjOpSearchBookshelf",
+        "OperateFuncSearchBookshelf",
         "ChangeAnimMode",
         "GetCoords",
         "RewardItemToDrop"
@@ -2418,7 +2418,7 @@
       ]
     },
     {
-      "name": "ObjOpSpawnArmorDrop",
+      "name": "OperateFuncSpawnArmorDrop",
       "address": "00584160",
       "lines": [
         {
@@ -2428,7 +2428,7 @@
       ],
       "namespace": "D2Game::Objects::ObjectsMode",
       "calledFunctions": [
-        "ObjOpSpawnArmorDrop",
+        "OperateFuncSpawnArmorDrop",
         "GetCoords",
         "UnitGetRoom",
         "SpawnArmorItem",
@@ -2451,7 +2451,7 @@
       ]
     },
     {
-      "name": "ObjOpSpawnWeaponDrop",
+      "name": "OperateFuncSpawnWeaponDrop",
       "address": "005841d0",
       "lines": [
         {
@@ -2461,7 +2461,7 @@
       ],
       "namespace": "D2Game::Objects::ObjectsMode",
       "calledFunctions": [
-        "ObjOpSpawnWeaponDrop",
+        "OperateFuncSpawnWeaponDrop",
         "GetCoords",
         "UnitGetRoom",
         "SpawnWeaponItem",
@@ -2499,7 +2499,7 @@
         "IsUnitInRange",
         "CalcCounterAttackDamage",
         "GetCollisionDistance",
-        "ObjOpDetonateExplosiveBarrel"
+        "OperateFuncDetonateExplosiveBarrel"
       ],
       "usedTypes": [
         "D2ObjectOperateFnArg",
@@ -2518,7 +2518,7 @@
       ]
     },
     {
-      "name": "ObjOpDetonateExplosiveBarrel",
+      "name": "OperateFuncDetonateExplosiveBarrel",
       "address": "00584330",
       "lines": [
         {
@@ -2528,7 +2528,7 @@
       ],
       "namespace": "D2Game::Objects::ObjectsMode",
       "calledFunctions": [
-        "ObjOpDetonateExplosiveBarrel",
+        "OperateFuncDetonateExplosiveBarrel",
         "ChangeAnimMode",
         "sObjmodeApplyCounterAttackToNearbyUnits",
         "RemoveCollisionVector",
@@ -2549,7 +2549,7 @@
       ]
     },
     {
-      "name": "ObjOpActivateSimple",
+      "name": "OperateFuncActivateSimple",
       "address": "005843a0",
       "lines": [
         {
@@ -2559,7 +2559,7 @@
       ],
       "namespace": "D2Game::Objects::ObjectsMode",
       "calledFunctions": [
-        "ObjOpActivateSimple",
+        "OperateFuncActivateSimple",
         "ChangeAnimMode"
       ],
       "usedTypes": [
@@ -2576,7 +2576,7 @@
       ]
     },
     {
-      "name": "ObjOpOperateFunction11",
+      "name": "OperateFuncUnknown1",
       "address": "005843d0",
       "lines": [
         {
@@ -2586,7 +2586,7 @@
       ],
       "namespace": "D2Game::Objects::ObjectsMode",
       "calledFunctions": [
-        "ObjOpOperateFunction11",
+        "OperateFuncUnknown1",
         "ChangeAnimMode"
       ],
       "usedTypes": [
@@ -2747,7 +2747,7 @@
       ]
     },
     {
-      "name": "ObjOpA2Q4ArcaneSanctuaryPortal",
+      "name": "OperateFuncA2Q4ArcaneSanctuaryPortal",
       "address": "005846b0",
       "lines": [
         {
@@ -2757,7 +2757,7 @@
       ],
       "namespace": "D2Game::Objects::ObjectsMode",
       "calledFunctions": [
-        "ObjOpA2Q4ArcaneSanctuaryPortal",
+        "OperateFuncA2Q4ArcaneSanctuaryPortal",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
         "InitLevel",
@@ -2946,7 +2946,7 @@
       ]
     },
     {
-      "name": "ObjOpActivatePortalObject",
+      "name": "OperateFuncActivatePortalObject",
       "address": "00584d00",
       "lines": [
         {
@@ -2956,7 +2956,7 @@
       ],
       "namespace": "D2Game::Objects::ObjectsMode",
       "calledFunctions": [
-        "ObjOpActivatePortalObject",
+        "OperateFuncActivatePortalObject",
         "GetObjectPortalFlags",
         "SetObjectPortalFlags",
         "GetActNoFromLevelNumber",
@@ -2989,7 +2989,7 @@
       ]
     },
     {
-      "name": "ObjOpActivateWaypoint",
+      "name": "OperateFuncActivateWaypoint",
       "address": "00584e30",
       "lines": [
         {
@@ -2999,7 +2999,7 @@
       ],
       "namespace": "D2Game::Objects::ObjectsMode",
       "calledFunctions": [
-        "ObjOpActivateWaypoint",
+        "OperateFuncActivateWaypoint",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
         "GetPlayerData",
@@ -3688,7 +3688,7 @@
       ]
     },
     {
-      "name": "ObjOpActivateHealingWell",
+      "name": "OperateFuncActivateHealingWell",
       "address": "005858a0",
       "lines": [
         {
@@ -3698,7 +3698,7 @@
       ],
       "namespace": "D2Game::Objects::ObjectsMode",
       "calledFunctions": [
-        "ObjOpActivateHealingWell",
+        "OperateFuncActivateHealingWell",
         "GetObjectTxtRecordFromObject",
         "sObjmodeApplyWellHealing",
         "GetDoubledTxtSize",
@@ -3957,7 +3957,7 @@
       ]
     },
     {
-      "name": "ObjOpOpenSparklyChest",
+      "name": "OperateFuncOpenSparklyChest",
       "address": "00585f60",
       "lines": [
         {
@@ -3967,7 +3967,7 @@
       ],
       "namespace": "D2Game::Objects::ObjectsMode",
       "calledFunctions": [
-        "ObjOpOpenSparklyChest",
+        "OperateFuncOpenSparklyChest",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
         "ObjectsGetLine",
@@ -4008,7 +4008,7 @@
       ]
     },
     {
-      "name": "ObjOpOpenChestSpawnMonster",
+      "name": "OperateFuncOpenChestSpawnMonster",
       "address": "00586410",
       "lines": [
         {
@@ -4018,7 +4018,7 @@
       ],
       "namespace": "D2Game::Objects::ObjectsMode",
       "calledFunctions": [
-        "ObjOpOpenChestSpawnMonster",
+        "OperateFuncOpenChestSpawnMonster",
         "RollChestDrops",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
@@ -4048,7 +4048,7 @@
       ]
     },
     {
-      "name": "ObjOpOpenBossChestSpawnUniques",
+      "name": "OperateFuncOpenBossChestSpawnUniques",
       "address": "00586520",
       "lines": [
         {
@@ -4059,7 +4059,7 @@
       "namespace": "D2Game::Objects::ObjectsMode",
       "calledFunctions": [
         "RollChestDrops",
-        "ObjOpOpenBossChestSpawnUniques",
+        "OperateFuncOpenBossChestSpawnUniques",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
         "ChangeAnimMode",
@@ -4123,7 +4123,7 @@
       ]
     },
     {
-      "name": "ObjOpOpenChestNoMonster",
+      "name": "OperateFuncOpenChestNoMonster",
       "address": "005866c0",
       "lines": [
         {
@@ -4133,7 +4133,7 @@
       ],
       "namespace": "D2Game::Objects::ObjectsMode",
       "calledFunctions": [
-        "ObjOpOpenChestNoMonster",
+        "OperateFuncOpenChestNoMonster",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
         "ChangeAnimMode",
@@ -4160,7 +4160,7 @@
       ]
     },
     {
-      "name": "ObjOpOpenContainer",
+      "name": "OperateFuncOpenContainer",
       "address": "005867a0",
       "lines": [
         {
@@ -4170,7 +4170,7 @@
       ],
       "namespace": "D2Game::Objects::ObjectsMode",
       "calledFunctions": [
-        "ObjOpOpenContainer",
+        "OperateFuncOpenContainer",
         "RollChestDrops",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
@@ -4232,7 +4232,7 @@
       ]
     },
     {
-      "name": "ObjOpOpenTrapChestSkillTrigger",
+      "name": "OperateFuncOpenTrapChestSkillTrigger",
       "address": "005868a0",
       "lines": [
         {
@@ -4242,7 +4242,7 @@
       ],
       "namespace": "D2Game::Objects::ObjectsMode",
       "calledFunctions": [
-        "ObjOpOpenTrapChestSkillTrigger",
+        "OperateFuncOpenTrapChestSkillTrigger",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
         "GetSkillByIdAndOwner",
@@ -4277,7 +4277,7 @@
       ]
     },
     {
-      "name": "ObjOpOpenUnlockedChest",
+      "name": "OperateFuncOpenUnlockedChest",
       "address": "005869f0",
       "lines": [
         {
@@ -4288,7 +4288,7 @@
       "namespace": "D2Game::Objects::ObjectsMode",
       "calledFunctions": [
         "RollChestDrops",
-        "ObjOpOpenUnlockedChest",
+        "OperateFuncOpenUnlockedChest",
         "ObjectsGetLine",
         "ChangeAnimMode",
         "SetEvent"

@@ -244,7 +244,7 @@ addr	name	bytes	orig_file	file_evidence	redivivus	class	status	body_file	at_path
 00011f20	Storm::TSLIST_UnlinkAll	71	StormMac/Storm Mac/SOURCE/SEVT.CPP|StormMac/Storm Mac/SOURCE/SFILE.CPP	between	Source/StormMac/SOURCE/SEVT.CPP|Source/StormMac/SOURCE/SFILE.CPP	blizzard-mac	match	Source/StormMac/SOURCE/SEVT.CPP	range			
 00011f70	Storm::SEVT_InitStatics	124	StormMac/Storm Mac/SOURCE/SEVT.CPP|StormMac/Storm Mac/SOURCE/SFILE.CPP	between	Source/StormMac/SOURCE/SEVT.CPP|Source/StormMac/SOURCE/SFILE.CPP	blizzard-mac	nonmatch	Source/StormMac/SOURCE/SEVT.CPP	range		pic-ref	
 00011fec	Storm::Source::SFile::SFileAuthenticateArchive	98	StormMac/Storm Mac/SOURCE/SFILE.CPP	ppc-storm	Source/StormMac/SOURCE/SFILE.CPP	blizzard-mac	match	Source/StormMac/SOURCE/SFILE.CPP	yes			
-0001204e	Storm::Source::SFile::SFileAuthenticateArchiveEx	534	StormMac/Storm Mac/SOURCE/SFILE.CPP	__FILE__	Source/StormMac/SOURCE/SFILE.CPP	blizzard-mac	nonmatch	Source/StormMac/SOURCE/SFILE.CPP	yes	00415bb0	pic-ref	
+0001204e	Storm::Source::SFile::AuthenticateArchiveEx	534	StormMac/Storm Mac/SOURCE/SFILE.CPP	__FILE__	Source/StormMac/SOURCE/SFILE.CPP	blizzard-mac	nonmatch	Source/StormMac/SOURCE/SFILE.CPP	yes	00415bb0	pic-ref	
 00012264	Storm::Source::SFile::CancelAsyncRequestNoReturn	41	StormMac/Storm Mac/SOURCE/SFILE.CPP	file-map	Source/StormMac/SOURCE/SFILE.CPP	blizzard-mac	match	Source/StormMac/SOURCE/SFILE.CPP	yes	0041a930		
 0001228d	Storm::Source::SFile::SFILE_CancelAsyncRequest	271	StormMac/Storm Mac/SOURCE/SFILE.CPP	file-map	Source/StormMac/SOURCE/SFILE.CPP	blizzard-mac	nonmatch	Source/StormMac/SOURCE/SFILE.CPP	yes	0041a300	sched	
 0001239c	Storm::Source::SFile::SFileCloseArchive	101	StormMac/Storm Mac/SOURCE/SFILE.CPP	file-map	Source/StormMac/SOURCE/SFILE.CPP	blizzard-mac	match	Source/StormMac/SOURCE/SFILE.CPP	yes			
@@ -499,10 +499,10 @@ addr	name	bytes	orig_file	file_evidence	redivivus	class	status	body_file	at_path
 0001cfaf	Storm::Source::SSTR::SStrHashHT	787	StormMac/Storm Mac/SOURCE/SSTR.CPP	file-map	Source/StormMac/SOURCE/SSTR.CPP	blizzard-mac	nonmatch	Source/StormMac/SOURCE/SSTR.CPP	yes	00414150	regalloc	
 0001d2f0	Storm::Source::SSTR::SStrUpper	9	StormMac/Storm Mac/SOURCE/SSTR.CPP	file-map	Source/StormMac/SOURCE/SSTR.CPP	blizzard-mac	match	Source/StormMac/SOURCE/SSTR.CPP	yes	004141e0		
 0001d2f9	Storm::Source::SSTR::SStrLower	9	StormMac/Storm Mac/SOURCE/SSTR.CPP|StormMac/Storm Mac/SOURCE/SSignature.cpp	between	Source/StormMac/SOURCE/SSTR.CPP|Source/StormMac/SOURCE/SSignature.cpp	blizzard-mac	match	Source/StormMac/SOURCE/SSTR.CPP	range	00414200		
-0001d302	Storm::Source::SSignature::SSignatureVerifyStreamBegin	114	StormMac/Storm Mac/SOURCE/SSignature.cpp	__FILE__	Source/StormMac/SOURCE/SSignature.cpp	blizzard-mac	match	Source/StormMac/SOURCE/SSignature.cpp	yes	0041d3b0		
-0001d374	Storm::Source::SSignature::SSignatureVerifyStreamGetSignatureLength	11	StormMac/Storm Mac/SOURCE/SSignature.cpp	file-map	Source/StormMac/SOURCE/SSignature.cpp	blizzard-mac	match	Source/StormMac/SOURCE/SSignature.cpp	yes	0041d410		
-0001d37f	Storm::Source::SSignature::SSignatureVerifyStreamProvideData	217	StormMac/Storm Mac/SOURCE/SSignature.cpp	file-map	Source/StormMac/SOURCE/SSignature.cpp	blizzard-mac	match	Source/StormMac/SOURCE/SSignature.cpp	yes	0041d420		
-0001d458	Storm::Source::SSignature::SSignatureVerifyStreamFinish	486	StormMac/Storm Mac/SOURCE/SSignature.cpp	__FILE__	Source/StormMac/SOURCE/SSignature.cpp	blizzard-mac	nonmatch	Source/StormMac/SOURCE/SSignature.cpp	yes	0041d6d0	sched	
+0001d302	Storm::Source::SSignature::VerifyStreamBegin	114	StormMac/Storm Mac/SOURCE/SSignature.cpp	__FILE__	Source/StormMac/SOURCE/SSignature.cpp	blizzard-mac	match	Source/StormMac/SOURCE/SSignature.cpp	yes	0041d3b0		
+0001d374	Storm::Source::SSignature::VerifyStreamGetSignatureLength	11	StormMac/Storm Mac/SOURCE/SSignature.cpp	file-map	Source/StormMac/SOURCE/SSignature.cpp	blizzard-mac	match	Source/StormMac/SOURCE/SSignature.cpp	yes	0041d410		
+0001d37f	Storm::Source::SSignature::VerifyStreamProvideData	217	StormMac/Storm Mac/SOURCE/SSignature.cpp	file-map	Source/StormMac/SOURCE/SSignature.cpp	blizzard-mac	match	Source/StormMac/SOURCE/SSignature.cpp	yes	0041d420		
+0001d458	Storm::Source::SSignature::VerifyStreamFinish	486	StormMac/Storm Mac/SOURCE/SSignature.cpp	__FILE__	Source/StormMac/SOURCE/SSignature.cpp	blizzard-mac	nonmatch	Source/StormMac/SOURCE/SSignature.cpp	yes	0041d6d0	sched	
 0001d69e	StormMac::STRANS::STRANS_DeleteTransRecord	130	StormMac/Storm Mac/SOURCE/STRANS.CPP	__FILE__	Source/StormMac/SOURCE/STRANS.CPP	blizzard-mac	match	Source/StormMac/SOURCE/STRANS.CPP	yes			
 0001d720	Storm::Source::STrans::STransDestroy	228	StormMac/Storm Mac/SOURCE/STRANS.CPP	__FILE__	Source/StormMac/SOURCE/STRANS.CPP	blizzard-mac	match	Source/StormMac/SOURCE/STRANS.CPP	yes			
 0001d804	Storm::TSList_Destructor_STrans	33	StormMac/Storm Mac/SOURCE/STRANS.CPP|StormMac/Storm Mac/SOURCE/SVID.CPP	between	Source/StormMac/SOURCE/STRANS.CPP|Source/StormMac/SOURCE/SVID.CPP	blizzard-mac	match	Source/StormMac/SOURCE/STRANS.CPP	range			
@@ -1022,7 +1022,7 @@ addr	name	bytes	orig_file	file_evidence	redivivus	class	status	body_file	at_path
 00035351	Storm::STORM_IsCDVolume	364	StormMac/Storm Mac/?	unit	Source/StormMac/?	blizzard-mac	match	Source/StormMac/unknown_appinfo.cpp	dir			
 000354bd	Storm::StormMacInit	55	StormMac/Storm Mac/?	unit	Source/StormMac/?	blizzard-mac	match	Source/StormMac/unknown_appinfo.cpp	dir			
 000354f4	Storm::Source::MyRuntimeTerminate	81	StormMac/Storm Mac/?	unit	Source/StormMac/?	blizzard-mac	match	Source/StormMac/unknown_appinfo.cpp	dir			
-00035545	Storm::Source::SSystem::StormGetInstance	23	StormMac/Storm Mac/?	unit	Source/StormMac/?	blizzard-mac	match	Source/StormMac/unknown_appinfo.cpp	dir	0041bef0		
+00035545	Storm::Source::SSystem::GetInstance	23	StormMac/Storm Mac/?	unit	Source/StormMac/?	blizzard-mac	match	Source/StormMac/unknown_appinfo.cpp	dir	0041bef0		
 0003555c	Storm::Dlg_DisableMenusForModal	387	StormMac/Storm Mac/?	unit	Source/StormMac/?	blizzard-mac	nonmatch	Source/StormMac/unknown_dialog.cpp	dir		regalloc	
 000356df	Storm::Dlg_UpdateEditMenu	543	StormMac/Storm Mac/?	unit	Source/StormMac/?	blizzard-mac	nonmatch	Source/StormMac/unknown_dialog.cpp	dir		regalloc	
 000358fe	Storm::Dlg_RestoreMenus	229	StormMac/Storm Mac/?	unit	Source/StormMac/?	blizzard-mac	nonmatch	Source/StormMac/unknown_dialog.cpp	dir		regalloc	

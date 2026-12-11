@@ -128,7 +128,7 @@ void __stdcall FreeMCP() {
 // 1.14d mac: 002cca7a
 D2_INLINE int32_t __stdcall HasPeerName() {
     sockaddr sPeerAddr;
-    D2NetDataStrc* pNetData = Fog::Src::D2QSSocket::D2QSocketGetSafesock(MCPD2QSSocket);
+    D2NetDataStrc* pNetData = Fog::Src::D2QSSocket::GetSafesock(MCPD2QSSocket);
     if (!pNetData) {
       return 0;
     }
@@ -178,60 +178,60 @@ int32_t __stdcall GetD2GSJoinResult() {
 }
 
 // 1.14d mac: 002ccba7
-BOOL __stdcall MCPStateGetConnectionEstablished() {
+BOOL __stdcall GetConnectionEstablished() {
     return g_bMCPConnectionEstablished;
 }
 
 // 1.14d mac: 002ccbb8
-void __stdcall MCPStateSetConnectionEstablished(BOOL bEstablished) {
+void __stdcall SetConnectionEstablished(BOOL bEstablished) {
     g_bMCPConnectionEstablished = bEstablished;
 }
 
 // 1.14d mac: 002ccbcc
-BOOL __stdcall MCPStateGetCharLogonSuccess() {
+BOOL __stdcall GetCharLogonSuccess() {
     return g_bMCPCharLogonSuccess;
 }
 
 // 1.14d mac: 002ccbdd
-void __stdcall MCPStateSetCharLogonSuccess(BOOL bSuccess) {
+void __stdcall SetCharLogonSuccess(BOOL bSuccess) {
     g_bMCPCharLogonSuccess = bSuccess;
 }
 
 // 1.14d mac: 002ccbf1
-BOOL __stdcall MCPStateGetJoinGameSuccess() {
+BOOL __stdcall GetJoinGameSuccess() {
     return g_bMCPJoinGameSuccess;
 }
 
 // 1.14d mac: 002ccc02
-void __stdcall MCPStateSetJoinGameSuccess(BOOL bSuccess) {
+void __stdcall SetJoinGameSuccess(BOOL bSuccess) {
     g_bMCPJoinGameSuccess = bSuccess;
 }
 
 // 1.14d mac: 002ccc16
-BOOL __stdcall MCPStateGetCreateGameSuccess() {
+BOOL __stdcall GetCreateGameSuccess() {
     return g_bMCPCreateGameSuccess;
 }
 
 // 1.14d mac: 002ccc27
-void __stdcall MCPStateSetCreateGameSuccess(BOOL bSuccess) {
+void __stdcall SetCreateGameSuccess(BOOL bSuccess) {
     g_bMCPCreateGameSuccess = bSuccess;
 }
 
 // 1.14d mac: 002ccc3b
-void __stdcall MCPStateSetListGameSuccess(BOOL bSuccess) {
+void __stdcall SetListGameSuccess(BOOL bSuccess) {
     g_bMCPListGameSuccess = bSuccess;
 }
 
-BOOL __stdcall MCPStateGetListGameSuccess() {
+BOOL __stdcall GetListGameSuccess() {
     return g_bMCPListGameSuccess;
 }
 
-BOOL __stdcall MCPStateGetCharDeleteSuccess() {
+BOOL __stdcall GetCharDeleteSuccess() {
     return g_bMCPCharDeleteSuccess;
 }
 
 // 1.14d mac: 002ccc4f
-void __stdcall MCPStateSetCharDeleteSuccess(BOOL bSuccess) {
+void __stdcall SetCharDeleteSuccess(BOOL bSuccess) {
     g_bMCPCharDeleteSuccess = bSuccess;
 }
 
@@ -273,21 +273,21 @@ void __stdcall ClearCharSelectBuffer() {
     memset(&g_CharSelectBuffer, 0, sizeof(D2McpGameInfoStrc));
 }
 
-uint32_t __stdcall MCPStateGetCharUpgradeSuccess() {
+uint32_t __stdcall GetCharUpgradeSuccess() {
     return g_bMCPCharUpgradeSuccess;
 }
 
 // 1.14d mac: 002ccce1
-void __stdcall MCPStateSetCharUpgradeSuccess(BOOL bSuccess) {
+void __stdcall SetCharUpgradeSuccess(BOOL bSuccess) {
     g_bMCPCharUpgradeSuccess = bSuccess;
 }
 
-uint32_t __stdcall MCPStateGetCharCreateSuccess() {
+uint32_t __stdcall GetCharCreateSuccess() {
     return g_bMCPCharCreateSuccess;
 }
 
 // 1.14d mac: 002cccf5
-void __stdcall MCPStateSetCharCreateSuccess(BOOL bSuccess) {
+void __stdcall SetCharCreateSuccess(BOOL bSuccess) {
     g_bMCPCharCreateSuccess = bSuccess;
 }
 
@@ -295,7 +295,7 @@ uint32_t __stdcall GetD2GSConnectReady() {
     return g_bMCPD2GSConnectReady;
 }
 
-void __stdcall MCPStateSetD2GSConnectReady(BOOL bReady) {
+void __stdcall SetD2GSConnectReady(BOOL bReady) {
     g_bMCPD2GSConnectReady = bReady;
 }
 
@@ -314,12 +314,12 @@ void __stdcall SendCharLogonThunk(char * szText) {
     SendCharLogon(szText);
 }
 
-uint32_t __stdcall MCPStateGetJoinTimestamp() {
+uint32_t __stdcall GetJoinTimestamp() {
     return g_nMCPJoinTimestamp;
 }
 
 // 1.14d mac: 002ccd51
-void __stdcall MCPStateSetJoinTimestamp(uint32_t nJoinTimestamp) {
+void __stdcall SetJoinTimestamp(uint32_t nJoinTimestamp) {
     g_nMCPJoinTimestamp = nJoinTimestamp;
 }
 
@@ -449,7 +449,7 @@ uint32_t __stdcall ThreadHandler() {
     Fog::Src::D2QSSocket::SetCallbackHandler1(NET_MCP_CLIENT_D2QSSocket, (void*)SocketCallbackDispatch, nullptr);
     Fog::Src::D2QSSocket::MCPCreateConnectionThread(NET_MCP_CLIENT_D2QSSocket);
     int nSocketStatus = 0;
-    D2NetDataStrc* pNetData = Fog::Src::D2QSSocket::D2QSocketGetSafesock(NET_MCP_CLIENT_D2QSSocket);
+    D2NetDataStrc* pNetData = Fog::Src::D2QSSocket::GetSafesock(NET_MCP_CLIENT_D2QSSocket);
     if (pNetData) {
       int nWsaResult;
       Fog::Src::Safesock::GetSocketStatusAndWsaResultToArguments(pNetData, &nSocketStatus, &nWsaResult);

@@ -362,10 +362,10 @@ void __fastcall SendUpdatedItemsToClient(::SGAMEDATA * pGame, D2UnitStrc * pUnit
 }
 
 // 1.14d mac: 001b5833
-void __fastcall ItemClearFlagsAndCommands(::SGAMEDATA * pGameStrc, D2UnitStrc * pUnit) {
+void __fastcall ClearFlagsAndCommands(::SGAMEDATA * pGameStrc, D2UnitStrc * pUnit) {
     // Static local variables (originally global data)
-    static uint32_t gaItemClearFlagTable[8] = { 0x20, 0x2, 0x8, 0x80, 0x40, 0x1, 0x200, 0x40000 }; D2_STATIC_GUARD(gaItemClearFlagTable, "D2Game::UNIT::ItemClearFlagsAndCommands::gaItemClearFlagTable");
-    static uint32_t gnItemClearFlagCount = 0x8; D2_STATIC_GUARD(gnItemClearFlagCount, "D2Game::UNIT::ItemClearFlagsAndCommands::gnItemClearFlagCount");
+    static uint32_t gaItemClearFlagTable[8] = { 0x20, 0x2, 0x8, 0x80, 0x40, 0x1, 0x200, 0x40000 }; D2_STATIC_GUARD(gaItemClearFlagTable, "D2Game::UNIT::ClearFlagsAndCommands::gaItemClearFlagTable");
+    static uint32_t gnItemClearFlagCount = 0x8; D2_STATIC_GUARD(gnItemClearFlagCount, "D2Game::UNIT::ClearFlagsAndCommands::gnItemClearFlagCount");
     static uint32_t gaItemClearCommandTable[21] = {
     0x2,
     0x4,
@@ -388,8 +388,8 @@ void __fastcall ItemClearFlagsAndCommands(::SGAMEDATA * pGameStrc, D2UnitStrc * 
     0x80000,
     0x100000,
     0x200000
-}; D2_STATIC_GUARD(gaItemClearCommandTable, "D2Game::UNIT::ItemClearFlagsAndCommands::gaItemClearCommandTable");
-    static uint32_t gnItemClearCommandCount = 0x15; D2_STATIC_GUARD(gnItemClearCommandCount, "D2Game::UNIT::ItemClearFlagsAndCommands::gnItemClearCommandCount");
+}; D2_STATIC_GUARD(gaItemClearCommandTable, "D2Game::UNIT::ClearFlagsAndCommands::gaItemClearCommandTable");
+    static uint32_t gnItemClearCommandCount = 0x15; D2_STATIC_GUARD(gnItemClearCommandCount, "D2Game::UNIT::ClearFlagsAndCommands::gnItemClearCommandCount");
 
     uint32_t nIdx;
     if (pUnit) {
@@ -422,7 +422,7 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_23(D2UnitStrc * p
 }
 
 // 1.14d mac: 001b58ac
-BOOL __fastcall ItemHasPendingInventoryUpdates(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+BOOL __fastcall HasPendingInventoryUpdates(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     if (!FlagBit_D2UnitStrc_eUnitFlagsEx_22(pUnit) && !FlagBit_D2UnitStrc_eUnitFlagsEx_23(pUnit)) {
       D2InventoryToBeUpdatedStrc* pUpdateEntry = D2Common::INVENTORY::Inventory::GetUpdates(pUnit->pInventory);
       while (pUpdateEntry) {
@@ -441,7 +441,7 @@ BOOL __fastcall ItemHasPendingInventoryUpdates(::SGAMEDATA * pGame, D2UnitStrc *
     return TRUE;
 }
 
-static void __stdcall ItemClearBodyLocForPendingCmd(D2UnitStrc * pItem) {
+static void __stdcall ClearBodyLocForPendingCmd(D2UnitStrc * pItem) {
     uint32_t uVar1;
     uVar1 = D2Common::ITEMS::Items::CheckItemDataD2ItemCmd(pItem, ITEMCMD_BODYLOC_TAKE_ITEM);
     if (!uVar1) {
@@ -475,10 +475,10 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_0(D2UnitStrc * p)
     return p->eUnitFlagsEx >> 0 & 1;
 }
 
-// Drains the pending-update queue on pUnit's inventory. For each queued GUID, looks up the item unit and clears body-loc overrides for TAKE/SET/EXCHANGE commands, then calls ItemClearFlagsAndCommands. Recursively processes socketed-item sub-inventories. Finally deletes items marked ITEMCMD_DELETE. Called server-side after inventory transactions to apply deferred state changes.
+// Drains the pending-update queue on pUnit's inventory. For each queued GUID, looks up the item unit and clears body-loc overrides for TAKE/SET/EXCHANGE commands, then calls ClearFlagsAndCommands. Recursively processes socketed-item sub-inventories. Finally deletes items marked ITEMCMD_DELETE. Called server-side after inventory transactions to apply deferred state changes.
 // @sourcefile .\INVENTORY\InvMode.cpp
 // 1.14d mac: 001b5919
-void __fastcall ItemProcessInventoryUpdates(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+void __fastcall ProcessInventoryUpdates(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     D2InventoryStrc* pInventory = pUnit->pInventory;
     if (!pInventory) {
       return;
@@ -497,7 +497,7 @@ void __fastcall ItemProcessInventoryUpdates(::SGAMEDATA * pGame, D2UnitStrc * pU
         D2Common::ITEMS::Items::SetBodyLoc(pItem, BODYLOC_NONE);
       }
 
-      ItemClearFlagsAndCommands(pGame, pItem);
+      ClearFlagsAndCommands(pGame, pItem);
       if (FlagBit_D2UnitStrc_eUnitFlagsEx_0(pItem)) {
         D2Common::Units::RefreshInventory(pItem, 0);
         D2InventoryStrc* pSubInventory = pItem->pInventory;
@@ -509,7 +509,7 @@ void __fastcall ItemProcessInventoryUpdates(::SGAMEDATA * pGame, D2UnitStrc * pU
         for (D2InventoryToBeUpdatedStrc* pSubEntry = D2Common::INVENTORY::Inventory::GetUpdates(pSubInventory); pSubEntry; pSubEntry = D2Common::INVENTORY::Inventory::GetNextUpdate(pSubEntry)) {
           D2UnitStrc* pSocketedItem = SUnit::FindUnitFromTable(pGame, UNIT_ITEM, D2Common::INVENTORY::Inventory::GetUpdatesUUid(pSubEntry));
           if (pSocketedItem) {
-            ItemClearFlagsAndCommands(pGame, pSocketedItem);
+            ClearFlagsAndCommands(pGame, pSocketedItem);
           }
         }
 
@@ -692,6 +692,6 @@ void __fastcall PacketUpdateForClient(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
     sMonsterSendNpcEnchantsToClient(pClient, pUnit);
 }
 
-static void * keep_00597aa0 = (0 ? (ItemClearBodyLocForPendingCmd(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
+static void * keep_00597aa0 = (0 ? (ClearBodyLocForPendingCmd(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
 
 }} // namespace D2Game::UNIT

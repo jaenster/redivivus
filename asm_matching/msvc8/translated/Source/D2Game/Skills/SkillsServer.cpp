@@ -1080,7 +1080,7 @@ void __fastcall UpdatePetMax(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nS
       pSkillId = (short int*)pPetTypeTxt->nSkillId;
       do {
         eSkill = (eD2Skills)*pSkillId;
-        pPetSkillTxt = D2Common::Skills::SkillsGetLine(eSkill);
+        pPetSkillTxt = D2Common::Skills::GetLine(eSkill);
         if (pPetSkillTxt) {
           pSkill = D2Common::Skills::GetSkillByEnum(pUnit, eSkill);
           if (pSkill) {
@@ -2551,7 +2551,7 @@ void __fastcall ForEachUnitBaalWave(::SGAMEDATA * pGame, D2BaalWaveParamStrc * p
 
       nDistance = pBaalWaveParam->nDistance;
       if (!nDistance) {
-        nDistance = D2Common::Skills::SkillsGetSkillRange(pBaalWaveParam->eSkillId, pBaalWaveParam->nSkillLevel);
+        nDistance = D2Common::Skills::GetSkillRange(pBaalWaveParam->eSkillId, pBaalWaveParam->nSkillLevel);
       }
 
       memset(&sSkillParam, 0, sizeof(sSkillParam));
@@ -2684,7 +2684,7 @@ void __fastcall ApplyAllPassiveStates(D2UnitStrc * pUnit) {
     for (pSkill = D2Common::Skills::GetFirstSkill(pUnit->pSkillsList); pSkill; pSkill = D2Common::Skills::GetNext(pSkill)) {
       eD2Skills eSkill;
       eSkill = D2Common::Skills::GetSkillId(pSkill, ".\\SKILLS\\Skills.cpp", 0x1153);
-      eState = D2Common::Skills::SkillsGetPassiveState(eSkill);
+      eState = D2Common::Skills::GetPassiveState(eSkill);
       if ((int)eState > 0) {
         D2Common::DATATBLS::ItemStats::SetState(pUnit, eState, 1);
         D2Common::Skills::UpdatePassiveSkillStats(pUnit, eSkill);
@@ -4188,7 +4188,7 @@ BOOL __fastcall AllocSkillPoint(D2UnitStrc * pUnit, eD2Skills eSkill) {
 
     int nNewLevel = D2Common::Skills::GetSkillLevel(pUnit, pSkill, 0);
     GAME::SCmd::SendSetSkillLevel(UNIT::SUnit::UnitGetClient(pUnit, ".\\SKILLS\\Skills.cpp", 0xd73), pUnit, eSkill, nNewLevel, 0);
-    eD2States eState = D2Common::Skills::SkillsGetPassiveState(eSkill);
+    eD2States eState = D2Common::Skills::GetPassiveState(eSkill);
     if (eState != STATE_none) {
       D2Common::DATATBLS::ItemStats::SetState(pUnit, eState, 1);
     }
@@ -4247,7 +4247,7 @@ void __fastcall SelectSkill(D2UnitStrc * pUnit, int32_t leftOrRight, eD2Skills e
     }
     if (pPrevRightSkill) {
       ePrevSkillId = D2Common::Skills::GetSkillId(pPrevRightSkill, ".\\SKILLS\\Skills.cpp", 0xdb3);
-      pSkillTxt = D2Common::Skills::SkillsGetLine(ePrevSkillId);
+      pSkillTxt = D2Common::Skills::GetLine(ePrevSkillId);
       if (pSkillTxt && pSkillTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[5]) {
         ePrevAuraState = pSkillTxt->aurastate;
         if (ePrevAuraState >= 0 || (int)ePrevAuraState < D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize) {

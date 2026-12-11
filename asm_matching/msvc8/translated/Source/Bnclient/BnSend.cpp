@@ -115,7 +115,7 @@ int __fastcall SendLogonResponse(char * szText1, char * szText2) {
     _net_sid::XSHA1(&dwClientToken.sPasswordHash, (char*)&dwTickCount, 0x1c);
     uint32_t nUsernameLen = Storm::Source::SSTR::SStrCopy(dwClientToken.szUsername, szText1, 0x100);
     nUsernameLen += 0x1d;
-    SIDSend(0x29, (char*)&dwClientToken, nUsernameLen);
+    Send(0x29, (char*)&dwClientToken, nUsernameLen);
     return 1;
 }
 
@@ -136,7 +136,7 @@ int __fastcall SendLogonResponse2(char * szText1, char * szText2) {
     _net_sid::XSHA1(&dwClientToken.sPasswordHash, (char*)&dwTickCount, 0x1c);
     uint32_t nUsernameLen = Storm::Source::SSTR::SStrCopy(dwClientToken.szUsername, szText1, 0x100);
     nUsernameLen += 0x1d;
-    SIDSend(0x3a, (char*)&dwClientToken, nUsernameLen);
+    Send(0x3a, (char*)&dwClientToken, nUsernameLen);
     return 1;
 }
 
@@ -151,7 +151,7 @@ int __fastcall SendCreateAccount2(char * szText1, char * szText2) {
     _net_sid::XSHA1(&sha1Password, szPasswordLower, nLen);
     uint32_t nUsernameLen = Storm::Source::SSTR::SStrCopy(szUsername, szText1, 0x100);
     nUsernameLen += 0x15;
-    SIDSend(0x3d, (char*)&sha1Password, nUsernameLen);
+    Send(0x3d, (char*)&sha1Password, nUsernameLen);
     return 1;
 }
 
@@ -185,7 +185,7 @@ int __fastcall SendChangePassword(char * szText1, char * szText2, char * szNewPa
     _net_sid::XSHA1(&__frame0.sha1NewPassword, __frame0.szPasswordLower, nStrLen);
     nStrLen = Storm::Source::SSTR::SStrCopy(__frame0.szUsername, szText1, 0x100);
     nStrLen += 0x31;
-    SIDSend(0x31, (char*)&__frame0.dwClientToken, nStrLen);
+    Send(0x31, (char*)&__frame0.dwClientToken, nStrLen);
     return 1;
 }
 
@@ -202,7 +202,7 @@ BOOL __fastcall SendReportVersion(uint32_t dwExeHash, uint32_t dwExeChecksum, ch
     Storm::Source::SSTR::SStrCopy(sPacket.szExeInfo, szExeInfoStr, 0x100);
     char* szFilenameCursor = sPacket.szExeInfo;
     szFilenameCursor = szFilenameCursor + strlen(szFilenameCursor) + 1;
-    int32_t nSendLen = SIDSend(7, (char*)&sPacket, (uint32_t)(uintptr_t)(szFilenameCursor + (0x15 - (intptr_t)(sPacket.szExeInfo + 1))));
+    int32_t nSendLen = Send(7, (char*)&sPacket, (uint32_t)(uintptr_t)(szFilenameCursor + (0x15 - (intptr_t)(sPacket.szExeInfo + 1))));
     return (uint32_t)(nSendLen >= 0);
 }
 
@@ -219,7 +219,7 @@ int __fastcall SendStartVersioning() {
     sPacket.dwProductId = bIsExpansion ? 0x44325850 : 0x44324456;
     sPacket.dwVersionByte = 0xe;
     _net_sid::ResetRequireResponse(6);
-    int32_t nCRCOk = SIDSend(6, (char*)&sPacket, 0x10);
+    int32_t nCRCOk = Send(6, (char*)&sPacket, 0x10);
     if (nCRCOk < 0) {
       return 0;
     }
@@ -235,7 +235,7 @@ int __fastcall SendStartVersioning() {
         break;
       }
 
-      bIsExpansion = _net_sid::SIDGetReadyFlag();
+      bIsExpansion = _net_sid::GetReadyFlag();
       if (bIsExpansion) {
         return 0;
       }
@@ -250,7 +250,7 @@ int __fastcall SendStartVersioning() {
       char szExeInfo[256] = { 0 };
       nCRCOk = BnDownload::PerformCheckRevision(&dwExeVerOut, &dwExeChecksum, (uint8_t*)szExeInfo);
       if (!nCRCOk) {
-        BNMessQueueSetStateIfZero(1);
+        SetStateIfZero(1);
         return 0;
       }
 
@@ -287,7 +287,7 @@ void FreeRealmQueryData() {
 char * __fastcall SendQueryAdURL(uint32_t dwAdId) {
     uint32_t dwAdType = dwAdId;
     _net_sid::ResetRequireResponse(0x41);
-    int32_t nSendResult = SIDSend(0x41, (char*)&dwAdType, 4);
+    int32_t nSendResult = Send(0x41, (char*)&dwAdType, 4);
     if (nSendResult < 0) {
       return nullptr;
     }
@@ -304,7 +304,7 @@ char * __fastcall SendQueryAdURL(uint32_t dwAdId) {
 // 1.14d mac: 00056754
 void * __stdcall SendQueryRealms2() {
     _net_sid::ResetRequireResponse(0x40);
-    int32_t nSendResult = SIDSend(0x40, nullptr, 0);
+    int32_t nSendResult = Send(0x40, nullptr, 0);
     if (nSendResult < 0) {
       return nullptr;
     }
@@ -331,7 +331,7 @@ char * __fastcall SendGetChannelList(int32_t bIsExpansionChar) {
     }
 
     _net_sid::ResetRequireResponse(0xb);
-    SIDSend(0xb, (char*)&dwChannelFlags, 4);
+    Send(0xb, (char*)&dwChannelFlags, 4);
     _net_sid::WaitForPacketId(0xb);
     return g_pBNetChannelListData;
 }
@@ -357,7 +357,7 @@ BOOL __fastcall SendJoinChannel(char * szText, int32_t bForceJoin, int32_t nJoin
       Storm::Source::SSTR::SStrCopy(sPacket.szChannel, "Diablo II", sizeof(sPacket.szChannel));
     }
 
-    SIDSend(0xc, (char*)&sPacket, strlen(sPacket.szChannel) + 5);
+    Send(0xc, (char*)&sPacket, strlen(sPacket.szChannel) + 5);
     return TRUE;
 }
 
@@ -395,16 +395,16 @@ BOOL __fastcall EncodePacketEscape(char * szText, uint32_t nByteCount) {
 // 1.14d mac: 0005698a
 BOOL __fastcall SendGetChannelList0x0AEnterChat(char * szText1, char * szText2, char * dwProductCode) {
     int dwProductVersion = BnSend::D2CheckExpansionGame() ? 0x44325850 : 0x44324456;
-    SIDSend(0xb, (char*)&dwProductVersion, 4);
+    Send(0xb, (char*)&dwProductVersion, 4);
     char szPacketBuf[512] = {0};
     Storm::Source::SSTR::SStrCopy(szPacketBuf, szText1, 0x100);
     Storm::Source::SSTR::SStrCopy(szPacketBuf + strlen(szPacketBuf) + 1, szText2, 0x100);
-    return SIDSend(10, szPacketBuf, (uint32_t)(strlen(szPacketBuf) + 1 + strlen(szPacketBuf + strlen(szPacketBuf) + 1) + 1)) >= 0;
+    return Send(10, szPacketBuf, (uint32_t)(strlen(szPacketBuf) + 1 + strlen(szPacketBuf + strlen(szPacketBuf) + 1) + 1)) >= 0;
 }
 
 // 1.14d mac: 00056a7a
 uint32_t __fastcall SendLeaveChat() {
-    int32_t nSendResult = SIDSend(0x10, nullptr, 0);
+    int32_t nSendResult = Send(0x10, nullptr, 0);
     return (uint32_t)(nSendResult >= 0);
 }
 
@@ -427,7 +427,7 @@ BOOL __fastcall SendChatCommand(uint8_t * szChatText) {
     }
 
     szUtf8Buf[nLength] = 0;
-    return SIDSend(0xe, (char*)szUtf8Buf, nLength) >= 0;
+    return Send(0xe, (char*)szUtf8Buf, nLength) >= 0;
 }
 
 // 1.14d mac: 00056b83
@@ -442,7 +442,7 @@ int __stdcall SendCheckAd() {
     aGameTag.dwProductId = bIsExpansion ? 0x44325850 : 0x44324456;
     aGameTag.dwLastAdId = g_dwLastAdId;
     aGameTag.dwTimestamp = _time32(nullptr);
-    SIDSend(0x15, (char*)&aGameTag, 0x10);
+    Send(0x15, (char*)&aGameTag, 0x10);
     return 1;
 }
 
@@ -471,7 +471,7 @@ int __fastcall SendDisplayAd(char * szDestPath, void * pPoolMgr) {
     __frame0.uStack_50c = g_dwLastAdId;
     __frame0.uStack_508 = 0;
     __frame0.uStack_507 = 0;
-    SIDSend(0x21, __frame0.acStack_514, 0xe);
+    Send(0x21, __frame0.acStack_514, 0xe);
     return 1;
 }
 
@@ -500,19 +500,19 @@ BOOL __fastcall SendStartAdVex3(char * szGameName, char * szGamePassword, char *
     pCursor += Storm::Source::SSTR::SStrCopy(pCursor, szGameName, 0x100) + 1;
     pCursor += Storm::Source::SSTR::SStrCopy(pCursor, szGamePassword, 0x100) + 1;
     size_t nPacketSize = pCursor - adwHeader.szStrings + Storm::Source::SSTR::SStrCopy(pCursor, szGameDescription, 0x100) + 0x15;
-    SIDSend(0x1c, (char*)&adwHeader, (uint32_t)nPacketSize);
+    Send(0x1c, (char*)&adwHeader, (uint32_t)nPacketSize);
     return 1;
 }
 
 // 1.14d mac: 00056d9a
 DWORD __stdcall SendKeepAlive() {
-    SIDSend(2, nullptr, 0);
+    Send(2, nullptr, 0);
     return 1;
 }
 
 uint32_t __fastcall SIDSendThunk(uint8_t nPacketId, char * szText) {
     uint32_t nPayloadSize;
-    SIDSend(nPacketId, szText, nPayloadSize);
+    Send(nPacketId, szText, nPayloadSize);
     return 1;
 }
 
@@ -520,13 +520,13 @@ uint32_t __fastcall SIDSendThunk(uint8_t nPacketId, char * szText) {
 int __stdcall SendLeaveGame() {
     ::IgnoreList* ppIgnoreList = D2Common::Chat::Ignorelist::GetIgnorelist();
     ppIgnoreList->ClearAccountMappings();
-    SIDSend(0x1f, nullptr, 0);
+    Send(0x1f, nullptr, 0);
     return 1;
 }
 
 // 1.14d mac: 00056dff
 BOOL __fastcall GetEnterChatResponseFlags(uint32_t * pOutFlags) {
-    uint32_t dwFlags = _net_sid::SIDGetPacketResponseFlag(0x1c);
+    uint32_t dwFlags = _net_sid::GetPacketResponseFlag(0x1c);
     *pOutFlags = dwFlags;
     BOOL BVar1 = _net_sid::GetRequiredAnswer(0x1c);
     return BVar1;
@@ -561,7 +561,7 @@ void * __fastcall SendGetAdvListEx(char * szText1, char * szText2, uint32_t dwPa
     }
     size_t nPacketSize = pCursor - aPacketBuf.szData + Storm::Source::SSTR::SStrCopy(pCursor, "", 0x100) + 0x11;
     _net_sid::ResetRequireResponse(9);
-    SIDSend(9, (char*)&aPacketBuf, (uint32_t)nPacketSize);
+    Send(9, (char*)&aPacketBuf, (uint32_t)nPacketSize);
     _net_sid::WaitForPacketId(9);
     return g_pBNetGameListData;
 }
@@ -577,7 +577,7 @@ BOOL __fastcall SendNotifyJoin(char * szText1, char * szText2) {
     pCursor += Storm::Source::SSTR::SStrCopy(pCursor, szText1, 0x100) + 1;
     uint32_t nLength = Storm::Source::SSTR::SStrCopy(pCursor, szText2, 0x100);
     nLength += (pCursor - szData) + 9;
-    SIDSend(0x22, (char*)adwHeader, nLength);
+    Send(0x22, (char*)adwHeader, nLength);
     return 1;
 }
 
@@ -587,7 +587,7 @@ namespace Bnclient {
 
 // @sourcefile .\BnSend.cpp
 // 1.14d mac: 00057161
-void BNSendFreeUserProfileData() {
+void FreeUserProfileData() {
     if (gpBNetWriteUserData) {
       D2_FREE_AT(gpBNetWriteUserData, ".\\BnSend.cpp", 0x3b2);
     }
@@ -642,7 +642,7 @@ void * __fastcall SendLogonRealmEx(char * szRealmName, char * szPassword) {
     _net_sid::XSHA1((D2XSHA1Strc*)(abPacketBuf + 4), abHashInput, 0x1c);
     int nRealmLen = Storm::Source::SSTR::SStrCopy(abPacketBuf + 0x18, szRealmName, 0x100) + 1;
     _net_sid::ResetRequireResponse(0x3e);
-    nSendLen = SIDSend(0x3e, abPacketBuf, nRealmLen + 0x18);
+    nSendLen = Send(0x3e, abPacketBuf, nRealmLen + 0x18);
     if (nSendLen < 0) {
       return nullptr;
     }
@@ -680,7 +680,7 @@ void __stdcall SendLocaleInfo() {
     pszLocaleCursor = pszLocaleCursor + strlen(pszLocaleCursor) + 1;
     /* int cchData for GetLocaleInfoA */ /* LPSTR lpLCData for GetLocaleInfoA */ /* LCTYPE LCType for GetLocaleInfoA */ /* LCID Locale for GetLocaleInfoA */ GetLocaleInfoA(0x400, 0x1002, pszLocaleCursor, 0x40);
     pszLocaleCursor = pszLocaleCursor + strlen(pszLocaleCursor) + 1;
-    SIDSend(0x12, (char*)&ftSystemTime, (uint32_t)(uintptr_t)(pszLocaleCursor + (0x20 - (intptr_t)ftSystemTime.szStrings)));
+    Send(0x12, (char*)&ftSystemTime, (uint32_t)(uintptr_t)(pszLocaleCursor + (0x20 - (intptr_t)ftSystemTime.szStrings)));
 }
 #endif
 
@@ -689,7 +689,7 @@ int __fastcall SendClickAd(uint32_t dwAdId, int32_t bRequestType) {
     SID_C2S_ClickAd sPacket;
     sPacket.dwAdId = dwAdId;
     sPacket.dwRequestType = (uint32_t)(bRequestType != 0);
-    SIDSend(0x16, (char*)&sPacket, 8);
+    Send(0x16, (char*)&sPacket, 8);
     return 1;
 }
 
@@ -717,7 +717,7 @@ uint32_t __fastcall SendWriteUserData(char * szAccount, uint32_t nCount, char * 
     }
 
     _net_sid::ResetRequireResponse(0x27);
-    uint32_t bSent = SIDSend(0x27, (char*)pPacketBuf, (uint32_t)(szBufferOutput - (char*)pPacketBuf)) >= 0;
+    uint32_t bSent = Send(0x27, (char*)pPacketBuf, (uint32_t)(szBufferOutput - (char*)pPacketBuf)) >= 0;
     D2_FREE_AT(pPacketBuf, ".\\BnSend.cpp", 0x4e0);
     return bSent;
 }
@@ -757,7 +757,7 @@ uint32_t __fastcall SendReadUserData(char * szAccount, uint32_t nCount, uint32_t
     }
 
     _net_sid::ResetRequireResponse(0x26);
-    BOOL bResult = SIDSend(0x26, pPacketBuf, (uint32_t)((intptr_t)szBufferOutput - (intptr_t)pPacketBuf)) >= 0;
+    BOOL bResult = Send(0x26, pPacketBuf, (uint32_t)((intptr_t)szBufferOutput - (intptr_t)pPacketBuf)) >= 0;
     D2_FREE_AT(pPacketBuf, ".\\BnSend.cpp", 0x521);
     return bResult != FALSE;
 }
@@ -804,7 +804,7 @@ BOOL __fastcall SendSetEmail(char * szText) {
 
       memcpy(szEmailBuf, szText, nStrLen);
       szEmailBuf[nStrLen] = '\0';
-      nLine = SIDSend(0x59, szEmailBuf, nStrLen + 1);
+      nLine = Send(0x59, szEmailBuf, nStrLen + 1);
       return (uint32_t)(nLine >= 0);
     }
 }
@@ -843,7 +843,7 @@ BOOL __fastcall SendResetPassword(char * szText1, char * szText2) {
     }
 
     memcpy(szPacketBuf + nSize1, szText2, nSize2);
-    nSendResult = SIDSend(0x5a, szPacketBuf, nSize2 + nSize1);
+    nSendResult = Send(0x5a, szPacketBuf, nSize2 + nSize1);
     return (uint32_t)(nSendResult >= 0);
 }
 
@@ -894,7 +894,7 @@ BOOL __fastcall SendChangeEmail(char * szText1, char * szText2, char * szNewEmai
     }
 
     memcpy(pCursor, szNewEmail, nSize3);
-    return SIDSend(0x5b, szPacketBuf, nSize3 + nSize2 + nSize1) >= 0;
+    return Send(0x5b, szPacketBuf, nSize3 + nSize2 + nSize1) >= 0;
 }
 
 #if !defined(_WIN32)
@@ -921,7 +921,7 @@ BOOL __stdcall SendReportCrash() {
       return 0;
     }
 
-    int32_t nSendResult = SIDSend(0x5d, szCrashDumpBuf, nCrashDumpSize);
+    int32_t nSendResult = Send(0x5d, szCrashDumpBuf, nCrashDumpSize);
     return (uint32_t)(nSendResult >= 0);
 }
 
@@ -1147,8 +1147,8 @@ int __fastcall SendLogonRequest(char * szUsername, char * szPassword) {
 
 // 1.14d mac: 00050ee8
 BOOL __stdcall WaitForLogonResponse() {
-    if (_net_sid::SIDGetReadyFlag()) {
-      BNMessQueueSetStateIfZero(0x12);
+    if (_net_sid::GetReadyFlag()) {
+      SetStateIfZero(0x12);
       return 0;
     }
 
@@ -1260,7 +1260,7 @@ BOOL __fastcall WaitForChangePasswordResponse(uint32_t * pOutResponseCount) {
 
 // 1.14d mac: 00051067
 int __fastcall EnterChatAndJoinChannel(char * szUsername, char * szStatstring, char * szAccountName, char * szChannelName, uint32_t dwFlags) {
-    BNNewsSetNewsChannel(dwFlags & 1);
+    NewsSetNewsChannel(dwFlags & 1);
     _net_sid::ResetRequireResponse(10);
     SendGetChannelList0x0AEnterChat(szUsername, szStatstring, szAccountName);
     if (dwFlags & 2) {
@@ -1268,11 +1268,11 @@ int __fastcall EnterChatAndJoinChannel(char * szUsername, char * szStatstring, c
     }
 
     _net_sid::WaitForPacketId(10);
-    BOOL bReadyFlag = _net_sid::SIDGetReadyFlag();
+    BOOL bReadyFlag = _net_sid::GetReadyFlag();
     if (bReadyFlag) {
-      BNMessQueueSetStateIfZero(0xe);
+      SetStateIfZero(0xe);
     } else {
-      SIDSetStateFlag1(0);
+      SetStateFlag1(0);
     }
 
     return 1;
@@ -1289,7 +1289,7 @@ BOOL __stdcall Disconnect() {
     FreeChannelListData();
     FreeGameListData();
     Cache::FreeAll();
-    BNMessQueueClearAll();
+    ClearAll();
     _net_sid::FreeSRP();
     /* LONG Value for InterlockedExchange */ /* LONG * Target for InterlockedExchange */ InterlockedExchange(&Target_00881bfc, 1);
     int nAtomicVal = InterlockedCompareExchange(&Destination_00881bf4, 0, 0);
@@ -1301,7 +1301,7 @@ BOOL __stdcall Disconnect() {
     D2NetDataStrc* pNetData = (D2NetDataStrc*)InterlockedCompareExchangePointer((PVOID*)&g_pBNetSocketData, 0, 0); // steer-ok: winbase.h InterlockedCompareExchangePointer
     if (pNetData) {
       D2NetDataStrc* pOldNetData;
-      _net_sid::SIDSetReadyFlag();
+      _net_sid::SetReadyFlag();
       /* LONG Comperand for InterlockedCompareExchange */ /* LONG Exchange for InterlockedCompareExchange */ /* LONG * Destination for InterlockedCompareExchange */ nAtomicVal = InterlockedCompareExchange(&Destination_00881c00, 0, 0);
       while (nAtomicVal) {
         /* DWORD dwMilliseconds for Sleep */ Sleep(10);
@@ -1350,7 +1350,7 @@ int __fastcall SendTextLine(char * szText) {
 }
 
 // 1.14d mac: 00051110
-int32_t __fastcall SIDSend(uint8_t nPacketId, char * pBytes, uint32_t nSizeNoHeader) {
+int32_t __fastcall Send(uint8_t nPacketId, char * pBytes, uint32_t nSizeNoHeader) {
     int32_t nBytesSent;
     uint32_t nAllocaGuard;
     char chHeader[4];
@@ -1379,12 +1379,12 @@ int32_t __fastcall SIDSend(uint8_t nPacketId, char * pBytes, uint32_t nSizeNoHea
       }
     }
 
-    _net_sid::SIDSetReadyFlag();
+    _net_sid::SetReadyFlag();
     return 0;
 }
 
 void __fastcall EnqueueMessage(char * szText) {
-    BNMessQueueEnqueueString(1, szText);
+    EnqueueString(1, szText);
 }
 
 void __fastcall ParseAndEnqueueChatMessages(char * szMessageText) {
@@ -1395,7 +1395,7 @@ void __fastcall ParseAndEnqueueChatMessages(char * szMessageText) {
 
       memcpy(szChunk, szMessageText, nChunkLen);
       szChunk[nChunkLen] = '\0';
-      BNMessQueueEnqueueString(1, szChunk);
+      EnqueueString(1, szChunk);
       szMessageText = pCrPos + 1;
       if (pCrPos[1] == '\n') {
         ++szMessageText;
@@ -1408,7 +1408,7 @@ void __fastcall ParseAndEnqueueChatMessages(char * szMessageText) {
 // BATTLE.NET PACKET DISPATCH LOOP
 // Iterates over received network buffer, scanning for 0xFF packet start markers and dispatching complete packets to IncomingPacketHandler. For each packet: validates 4-byte header (0xFF, ID, size_lo, size_hi), checks if buffer contains full packet based on 2-byte little-endian size field, dispatches packet data (excluding 4-byte header) to handler, advances buffer pointer by packet size. Returns pointer to remaining unparsed buffer data for next iteration.
 // 1.14d mac: 00051203
-uint32_t __fastcall SIDIncomingPacketHandlerLoop(char * pBytes, uint32_t nSize) {
+uint32_t __fastcall IncomingPacketHandlerLoop(char * pBytes, uint32_t nSize) {
     int nBytesProcessed;
     char* pScanPtr = pBytes;
     do {
@@ -1486,17 +1486,17 @@ DWORD __stdcall BnetReadFunc(uint32_t dwThreadParam) {
       if (nPollResult) {
         nBytesRead = Fog::Src::Safesock::WSASocket2Read(pSafesock, chRecvBuf + pBufPos, 0x2000 - pBufPos);
         if (nBytesRead <= 0) {
-          _net_sid::SIDSetReadyFlag();
+          _net_sid::SetReadyFlag();
           dwResult = 0;
           break;
         }
 
-        pBufPos = SIDIncomingPacketHandlerLoop(chRecvBuf, nBytesRead + pBufPos);
+        pBufPos = IncomingPacketHandlerLoop(chRecvBuf, nBytesRead + pBufPos);
       }
 
       dwCurrentTick = GetTickCount();
       if (dwCurrentTick - dwLastKeepaliveTick >= 180000) {
-        SIDSend(0, nullptr, 0);
+        Send(0, nullptr, 0);
         dwLastKeepaliveTick = dwCurrentTick;
       }
 
@@ -1549,8 +1549,8 @@ char __stdcall GetProtocolVersionChar() {
 // 1.14d mac: 00050692
 D2_INLINE BOOL __stdcall IsSocketConnected() {
     intptr_t nSIDState[2];
-    _net_sid::SIDGetState(nSIDState);
-    BOOL nReadyFlag = _net_sid::SIDGetReadyFlag();
+    _net_sid::GetState(nSIDState);
+    BOOL nReadyFlag = _net_sid::GetReadyFlag();
     if (!nReadyFlag && !nSIDState[0]) {
       D2NetDataStrc* pSocketData = (D2NetDataStrc*)InterlockedCompareExchangePointer((PVOID*)&g_pBNetSocketData, 0, 0); // steer-ok: winbase.h InterlockedCompareExchangePointer
       if (pSocketData) {
@@ -1572,7 +1572,7 @@ void __fastcall SetGlobalFlag(DWORD dwThreadInitFlag) {
 
 // Battle.net connection orchestrator. Manages full logon sequence: server selection via fastest-connect test (select() on 64 candidate sockets, 5-second timeout per batch), protocol init (0x01 byte), SID_AUTHINFO (0x50) handshake, SID_AUTHCHECK (0x51) version/CD-key verification. Uses non-blocking socket multiplexing across up to 32 server candidates. Connection state machine: 2=searching, 3=accessing accounts, 4=checking version. Stores final socket in g_pBNetSocketData via InterlockedCompareExchange.
 // 1.14d mac: 0004fdf7
-BOOL __stdcall SIDLogonSequence(char * szServerList) {
+BOOL __stdcall LogonSequence(char * szServerList) {
     // One server being raced: its host name and the socket opened to it.
     struct D2BnServerCandidateStrc {
       char szHost[0x100];
@@ -1718,8 +1718,8 @@ BOOL __stdcall SIDLogonSequence(char * szServerList) {
       return 0;
     }
 
-    if (_net_sid::SIDGetReadyFlag()) {
-      SIDSetStateFlag1(0xb);
+    if (_net_sid::GetReadyFlag()) {
+      SetStateFlag1(0xb);
       return 1;
     }
 
@@ -1736,8 +1736,8 @@ BOOL __stdcall SIDLogonSequence(char * szServerList) {
     }
 
     intptr_t nSIDState[2];
-    _net_sid::SIDGetState(nSIDState);
-    if (!nSIDState[0] && _net_sid::SIDGetPacketResponseFlag(0x51)) {
+    _net_sid::GetState(nSIDState);
+    if (!nSIDState[0] && _net_sid::GetPacketResponseFlag(0x51)) {
       SendGetFileTime("bnserver-D2DV.ini", 0x80000004);
       Bnet::WriteLine("Connected to Battle.net");
     }
@@ -1770,20 +1770,20 @@ int __stdcall BattleConnectFastest() {
     }
     if (EntireDnsRecordOfServers[0] == '\0') {
       /* LONG * lpAddend for InterlockedDecrement */ InterlockedDecrement(&Destination_00881c00);
-      SIDSetStateFlag1(0xc);
+      SetStateFlag1(0xc);
       Debug::BnclientDebugTrace3("   failed to get server list");
       Bnet::LogIndent(2, -4);
       return 0;
     }
 
-    SIDSetStateFlag1(0);
-    SIDLogonSequence(EntireDnsRecordOfServers);
+    SetStateFlag1(0);
+    LogonSequence(EntireDnsRecordOfServers);
     Bnet::LogIndent(2, -4);
     /* LONG Comperand for InterlockedCompareExchange */ /* LONG Exchange for InterlockedCompareExchange */ /* LONG * Destination for InterlockedCompareExchange */ D2NetDataStrc* pSocketResult = CompareExchangeSocketData(0, 0);
     if (!pSocketResult) {
       /* LONG Comperand for InterlockedCompareExchange */ /* LONG Exchange for InterlockedCompareExchange */ /* LONG * Destination for InterlockedCompareExchange */ lInterlockedResult = InterlockedCompareExchange(&Target_00881bfc, 0, 0);
       if (!lInterlockedResult) {
-        SIDSetStateFlag1(0xc);
+        SetStateFlag1(0xc);
       }
     }
 
@@ -1807,7 +1807,7 @@ HANDLE __fastcall ConnectingToBattleNet() {
         /* DWORD dwMilliseconds for Sleep */ g_nBNetConnectionState = 0;
         Sleep(10);
         Cache::Open();
-        _net_sid::SIDInitProtocolState();
+        _net_sid::InitProtocolState();
         _net_sid::InitSRP();
         /* LPDWORD lpThreadId for CreateThread */ /* DWORD dwCreationFlags for CreateThread */ /* LPVOID lpParameter for CreateThread */ /* LPTHREAD_START_ROUTINE lpStartAddress for CreateThread */ /* SIZE_T dwStackSize for CreateThread */ /* LPSECURITY_ATTRIBUTES lpThreadAttributes for CreateThread */ g_nBNetThreadInitFlag = 0;
 #if !defined(_WIN32) && D2_MAC_CARBON
@@ -1837,13 +1837,13 @@ int __fastcall SendNewsInfo(pfnNewsEntryCallback pfnMotdCallback, pfnVoidNoArgCa
     g_nNewsMaxCacheSize.pEntries = 0;
     g_dwNewsTimestamp = 0;
     g_nFirstUnreadNewsIndex = 0;
-    BOOL bCacheLoaded = BNNewsLoadCachedNews();
+    BOOL bCacheLoaded = NewsLoadCachedNews();
     if (bCacheLoaded) {
-      BNNewsInvokeCallbacks();
+      NewsInvokeCallbacks();
     }
 
     uint32_t dwTimestampPacket = g_dwNewsTimestamp;
-    SIDSend(0x46, (char*)&dwTimestampPacket, 4);
+    Send(0x46, (char*)&dwTimestampPacket, 4);
     return 1;
 }
 
@@ -1862,7 +1862,7 @@ void __fastcall HashCDKeyData(void * pOutHash, void * pTokenData, uint32_t nData
     vc8_thiscall(Storm::Source::SSignature::Sha1Finalize)(&aSHA1Ctx, (uint8_t*)pOutHash);
 }
 
-static void __stdcall sBNNewsTransformCDKeyCharacter(int nKeyIndex, uint32_t * pValue, uint8_t * pOutChar) {
+static void __stdcall sNewsTransformCDKeyCharacter(int nKeyIndex, uint32_t * pValue, uint8_t * pOutChar) {
     int nUpperChar = toupper((int)(char)*pOutChar);
     uint8_t bUpperChar = (uint8_t)nUpperChar;
     *pOutChar = bUpperChar;
@@ -2243,7 +2243,7 @@ int __fastcall DecodeCDKeyString(uint32_t * pOutProduct, uint32_t * pOutPublic, 
     return 1;
 }
 
-BOOL __fastcall BNNewsDecodeCDKey26Char(char * szCDKey, uint32_t * pOutValue1, uint32_t * pOutValue2, uint16_t * pOutValue3) {
+BOOL __fastcall NewsDecodeCDKey26Char(char * szCDKey, uint32_t * pOutValue1, uint32_t * pOutValue2, uint16_t * pOutValue3) {
     if (!szCDKey) {
       return 0;
     }
@@ -2340,7 +2340,7 @@ BOOL __stdcall SendCDKey3() {
       tPacket.dwClientToken = gnBNetCDKeyHashSize;
       tPacket.nKeyCount = 2;
       tPacket.dwExeHash = dwExeHash;
-      if (SIDSend(0x42, (char*)&tPacket, Storm::Source::SSTR::SStrCopy(tPacket.szExeInfo, szExeInfo, sizeof(tPacket.szExeInfo)) + offsetof(BnAuthCheckExpansionPacket, szExeInfo) + 1) < 0) {
+      if (Send(0x42, (char*)&tPacket, Storm::Source::SSTR::SStrCopy(tPacket.szExeInfo, szExeInfo, sizeof(tPacket.szExeInfo)) + offsetof(BnAuthCheckExpansionPacket, szExeInfo) + 1) < 0) {
         return 0;
       }
     } else {
@@ -2352,7 +2352,7 @@ BOOL __stdcall SendCDKey3() {
         return 0;
       }
 
-      if (SIDSend(0x42, (char*)&tPacket, Storm::Source::SSTR::SStrCopy(tPacket.szExeInfo, szExeInfo, sizeof(tPacket.szExeInfo)) + offsetof(BnAuthCheckClassicPacket, szExeInfo) + 1) < 0) {
+      if (Send(0x42, (char*)&tPacket, Storm::Source::SSTR::SStrCopy(tPacket.szExeInfo, szExeInfo, sizeof(tPacket.szExeInfo)) + offsetof(BnAuthCheckClassicPacket, szExeInfo) + 1) < 0) {
         return 0;
       }
     }
@@ -2365,13 +2365,13 @@ int DecodeAndSendCDKey3() {
     BOOL BVar1 = SendCDKey3();
     _net_sid::FreeKeys();
     if (!BVar1) {
-      SIDSetStateFlag1(3);
+      SetStateFlag1(3);
     }
 
     return BVar1;
 }
 
-// Decodes the CD key of one type into its product and public values. BNNewsDecodeCDKeys expands it
+// Decodes the CD key of one type into its product and public values. NewsDecodeCDKeys expands it
 // inline for the classic and the expansion key.
 static inline BOOL BNSEND_DecodeCDKeyOfType(int nCDKeyType, uint32_t * pOutProduct, uint32_t * pOutPublic, uint32_t * pOutPrivate, uint16_t * pOutHash) {
     char* szCDKey = _net_sid::GetCdKeyByType(nCDKeyType);
@@ -2392,7 +2392,7 @@ static inline BOOL BNSEND_DecodeCDKeyOfType(int nCDKeyType, uint32_t * pOutProdu
 }
 
 // 1.14d mac: 00055d39
-BOOL __stdcall BNNewsDecodeCDKeys() {
+BOOL __stdcall NewsDecodeCDKeys() {
     uint32_t nProduct;
     uint32_t nPublic;
     uint32_t nPrivate;
@@ -2432,7 +2432,7 @@ BOOL __fastcall SendGetFileTime(char * szText, uint32_t dwRequestId) {
     dwFileTimeParam.dwRequestId = dwRequestId;
     dwFileTimeParam.dwUnknown = 0;
     char* pEnd = dwFileTimeParam.szFilename + Storm::Source::SSTR::SStrCopy(dwFileTimeParam.szFilename, szText, 0x104) + 1;
-    SIDSend(0x33, (char*)&dwFileTimeParam, (uint32_t)(pEnd - (char*)&dwFileTimeParam));
+    Send(0x33, (char*)&dwFileTimeParam, (uint32_t)(pEnd - (char*)&dwFileTimeParam));
     return 1;
 }
 
@@ -2449,7 +2449,7 @@ void StaticFiniGpBNetNewsCache() {
 }
 
 static void * keep_0051dc70 = (0 ? (GetTime32(*(__time32_t * *)0), (void *)0) : (void *)0);
-static void * keep_0051dcd0 = (0 ? (sBNNewsTransformCDKeyCharacter(*(int *)0, *(uint32_t * *)0, *(uint8_t * *)0), (void *)0) : (void *)0);
+static void * keep_0051dcd0 = (0 ? (sNewsTransformCDKeyCharacter(*(int *)0, *(uint32_t * *)0, *(uint8_t * *)0), (void *)0) : (void *)0);
 static void * keep_0051dd10 = (0 ? (NibbleToHexDigit(*(uint32_t *)0), (void *)0) : (void *)0);
 static void * keep_0051dd20 = (0 ? (HexDigitToNibble(*(char *)0), (void *)0) : (void *)0);
 

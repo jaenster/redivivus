@@ -212,7 +212,7 @@ static inline D2StatListExStrc * __stdcall sGetOrAllocStateStatList(int32_t bAll
 
 // Returns the passivestate field from D2SkillsTxt for the given skill ID. Returns 0 if invalid or no passive state.
 // 1.14d mac: 00184ecc
-int __stdcall SkillsGetPassiveState(int nSkillId) {
+int __stdcall GetPassiveState(int nSkillId) {
     D2SkillsTxt* pSkillsTxt = nSkillId >= 0 && nSkillId < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
     if (!pSkillsTxt) {
       return 0;
@@ -1151,7 +1151,7 @@ static int32_t sUnitGetSkillBySkillId(D2UnitStrc * pUnit, D2SkillsTxt * pSkillsT
 }
 
 // 1.14d mac: 00188074
-int32_t __stdcall SkillsGetReqLevel(eD2Skills eSkill) {
+int32_t __stdcall GetReqLevel(eD2Skills eSkill) {
     D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxt) {
       return 0x7fffffff;
@@ -1225,7 +1225,7 @@ BOOL __stdcall SkillCalcIfWeCanSkillThisSkill(D2UnitStrc * pUnit, eD2Skills eSki
     }
 
     if (pSkillTxt->reqskill[1] >= 0) {
-      D2SkillsTxt* pReqSkillTxt = SkillsGetLine((eD2Skills)pSkillTxt->reqskill[1]);
+      D2SkillsTxt* pReqSkillTxt = GetLine((eD2Skills)pSkillTxt->reqskill[1]);
       if (!pReqSkillTxt) {
         return 0;
       }
@@ -1238,7 +1238,7 @@ BOOL __stdcall SkillCalcIfWeCanSkillThisSkill(D2UnitStrc * pUnit, eD2Skills eSki
     }
 
     if (pSkillTxt->reqskill[2] >= 0) {
-      D2SkillsTxt* pReqSkillTxt = SkillsGetLine((eD2Skills)pSkillTxt->reqskill[2]);
+      D2SkillsTxt* pReqSkillTxt = GetLine((eD2Skills)pSkillTxt->reqskill[2]);
       if (!pReqSkillTxt) {
         return 0;
       }
@@ -2454,7 +2454,7 @@ uint32_t __stdcall EvalDescCalcValue(D2UnitStrc * pUnit, uint8_t byCalcType, eD2
     uint32_t nCalcIndex = byCalcType;
     switch (nCalcIndex) {
       case 0x0:
-        nResult = SkillsGetSkillRange(eSkill, nSkillLevel);
+        nResult = GetSkillRange(eSkill, nSkillLevel);
         break;
       case 0x1:
         nResult = GetParam01WithDiminishing(nSkillLevel, eSkill);
@@ -2883,7 +2883,7 @@ static void __stdcall sRemoveSkill(D2UnitStrc * pUnitStrc, eD2Skills eSkill, BOO
       return;
     }
 
-    eD2States ePassiveState = SkillsGetPassiveState(eSkill);
+    eD2States ePassiveState = GetPassiveState(eSkill);
     if (ePassiveState != STATE_none) {
       DATATBLS::ItemStats::SetState(pUnitStrc, ePassiveState, 0);
     }
@@ -2949,7 +2949,7 @@ D2SkillStrc * __stdcall AllocSkill(D2UnitStrc * pUnit, eD2Skills eSkill) {
       return nullptr;
     }
 
-    eD2States ePassiveState = SkillsGetPassiveState(eSkill);
+    eD2States ePassiveState = GetPassiveState(eSkill);
     if (ePassiveState != STATE_none) {
       DATATBLS::ItemStats::SetState(pUnit, ePassiveState, 1);
     }

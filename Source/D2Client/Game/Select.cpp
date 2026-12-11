@@ -576,7 +576,7 @@ static D2UnitStrc * __stdcall sSkillFindTargetInRange(D2SkillStrc * pSkill, D2Un
     if (eSkillId == SKILL_IronGolem) {
       if (pUnit && UnitGetType(pUnit) == UNIT_ITEM) {
         int32_t nItemClassId = UnitGetClass(pUnit);
-        bHitTest = D2Common::ITEMS::Items::ItemsGetBitFieldAnd0x02(nItemClassId);
+        bHitTest = D2Common::ITEMS::Items::GetBitFieldAnd0x02(nItemClassId);
         if (bHitTest) {
           return pUnit;
         }

@@ -261,7 +261,7 @@ int __fastcall PlrModesTryCancelModeAndMoveToLocation(::SGAMEDATA * pGame, D2Uni
     }
 
     eD2Skills eActiveSkillId = D2Common::Skills::GetSkillId(pActiveSkill, ".\\PLAYER\\PlrModes.cpp", 0xb9);
-    D2SkillsTxt* pSkillTxt = D2Common::Skills::SkillsGetLine(eActiveSkillId);
+    D2SkillsTxt* pSkillTxt = D2Common::Skills::GetLine(eActiveSkillId);
     if (!pSkillTxt) {
       return 1;
     }
@@ -541,7 +541,7 @@ static void __stdcall sPlrModesUnequipAndPrepareItemForDrop(::SGAMEDATA * pGame,
         ITEMS::ItemMode::Unknown3(pUnit, pUnit2, 0);
       }
 
-      D2Common::ItemProcessSetItemEquip(pUnit, pUnit2, 1, 1);
+      D2Common::ProcessSetItemEquip(pUnit, pUnit2, 1, 1);
       D2Common::Units::RefreshInventory(pUnit, 1);
       return;
     }

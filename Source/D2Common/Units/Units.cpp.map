@@ -2016,7 +2016,7 @@
         "exit",
         "GetCurrentSkill",
         "GetSkillId",
-        "SkillsGetLine"
+        "GetLine"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -2094,7 +2094,7 @@
         "sIsAnimSpeedSetByCastRate",
         "GetCurrentSkill",
         "GetSkillId",
-        "SkillsGetLine"
+        "GetLine"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -2932,7 +2932,7 @@
         "CreateBitBuffer",
         "Alloc",
         "GetPortalFlagFromLevelId",
-        "FieldTblsAllocPlayerDataNoOp2",
+        "FieldTblsAllocPlayerData2",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -3309,7 +3309,7 @@
         "StatsGetState",
         "GetStatsByState",
         "GetBaseStatValue",
-        "SkillsGetLine",
+        "GetLine",
         "GetEquippedShield",
         "D2GetSkillCalc",
         "D2ApplyPercent"

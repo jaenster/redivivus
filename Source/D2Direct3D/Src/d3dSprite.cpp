@@ -112,7 +112,7 @@ void __stdcall ReleaseTexturePools() {
     } while (nByteOffset < (int)sizeof(gD3DGenericTextureCache.apSpriteTextures));
 }
 
-void __fastcall D3DPixelDataFreeCallbackClearCacheNodes(int * pCacheIndices) {
+void __fastcall PixelDataFreeCallbackClearCacheNodes(int * pCacheIndices) {
     int nCacheIndex;
     int nNodeIndex;
     nCacheIndex = static_cast<int>(pCacheIndices[0] - 1u);
@@ -223,7 +223,7 @@ static int32_t __stdcall UploadTextureToCache(D2D3DSpriteInfoStrc * pTexInfo, BY
     D3DTextureCacheStrc* pCache = &gD3DGenericTextureCache.aCaches[pModeCache->nSizeClass - 1];
     HRESULT hResult;
     if (pModeCache->nCacheNode && (pCache->pNodeBuffer[pModeCache->nCacheNode - 1].field_0x0C == pPalette || nOrigMode == 4)) {
-      d3dTextureCache::D3DTexCacheInvalidateByIndex(pCache, pModeCache->nCacheNode);
+      d3dTextureCache::InvalidateByIndex(pCache, pModeCache->nCacheNode);
       D3DTextureCacheNodeStrc* pHitNode = &pCache->pNodeBuffer[pModeCache->nCacheNode - 1];
       hResult = g_pD3DDevice->SetTexture(0, pHitNode->pTexture);
       if (hResult) {
@@ -235,7 +235,7 @@ static int32_t __stdcall UploadTextureToCache(D2D3DSpriteInfoStrc * pTexInfo, BY
     IDirectDrawSurface7* pMemorySurface = (IDirectDrawSurface7*)gD3DGenericTextureCache.apSpriteTextures[pModeCache->nSizeClass + 2];
     IDirect3DTexture2* pMemoryTexture = gD3DGenericTextureCache.apSpriteTextures[pModeCache->nSizeClass - 1];
     if (!pModeCache->nCacheNode) {
-      pModeCache->nCacheNode = d3dTextureCache::D3DTexCacheEnsureAvailableNode(pCache);
+      pModeCache->nCacheNode = d3dTextureCache::EnsureAvailableNode(pCache);
     }
     if (!(pModeCache->nCacheNode - 1 >= 0)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x164);
@@ -934,7 +934,7 @@ void __stdcall InitTexturePools() {
           }
 
           gd3dVertexBufferOffset = 0;
-          D2CMP::SRC::CelCmp::SetPixelDataFreeCallback(D3DPixelDataFreeCallbackClearCacheNodes);
+          D2CMP::SRC::CelCmp::SetPixelDataFreeCallback(PixelDataFreeCallbackClearCacheNodes);
           return;
         }
       }

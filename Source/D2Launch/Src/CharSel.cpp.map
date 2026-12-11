@@ -1758,7 +1758,7 @@
       "dh": "64b219b0"
     },
     {
-      "name": "CharSelOnPressLoadCharListForPreferredRealm",
+      "name": "OnPressLoadCharListForPreferredRealm",
       "address": "0043b490",
       "lines": [
         {
@@ -1768,7 +1768,7 @@
       ],
       "namespace": "D2Launch::Launcher",
       "calledFunctions": [
-        "CharSelOnPressLoadCharListForPreferredRealm",
+        "OnPressLoadCharListForPreferredRealm",
         "LoadCharList",
         "FormsFreeList",
         "ResetCharListUI"
@@ -1785,7 +1785,7 @@
       ]
     },
     {
-      "name": "CharSelHandleRealmChange",
+      "name": "HandleRealmChange",
       "address": "0043b4c0",
       "lines": [
         {
@@ -1795,7 +1795,7 @@
       ],
       "namespace": "D2Launch::Launcher",
       "calledFunctions": [
-        "CharSelHandleRealmChange",
+        "HandleRealmChange",
         "GetSelectedLineText",
         "WideCharToUTF8",
         "LoadCharList",

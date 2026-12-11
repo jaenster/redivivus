@@ -358,7 +358,7 @@
       "dh": "3aa8d8ac"
     },
     {
-      "name": "SLogInit",
+      "name": "Init",
       "address": "00420040",
       "lines": [
         {
@@ -368,7 +368,7 @@
       ],
       "namespace": "Storm::Source::SLog",
       "calledFunctions": [
-        "SLogInit"
+        "Init"
       ],
       "usedTypes": [
         "CRITICAL_SECTION",

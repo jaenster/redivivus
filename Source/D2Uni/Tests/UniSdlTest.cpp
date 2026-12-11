@@ -41,7 +41,7 @@ int __stdcall GetOrLoadSprite(D2GfxDataStrc * pGfxData, int32_t bCheckOnly, int3
     if (!pGfxData || !pGfxData->pDC6) {
         return 0;
     }
-    pGfxData->pDC6Block = D2CMP::SRC::CelCmp::CelCmpGetDC6BlockFromGfxData(pGfxData);
+    pGfxData->pDC6Block = D2CMP::SRC::CelCmp::GetDC6BlockFromGfxData(pGfxData);
     return 1;
 }
 BOOL __stdcall AllocEntry(D2TileLibraryEntryStrc * pTile, uint32_t dwFlags, uint32_t dwReserved) {

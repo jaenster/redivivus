@@ -1824,7 +1824,7 @@ static int32_t __stdcall sGetItemQuality(::SGAMEDATA * pGame, D2UnitStrc * pUnit
       return 0;
     }
 
-    D2ItemTypesTxt* pItemTypeTxt = D2Common::ITEMS::Items::ItemTypes_GetLineInline(D2Common::ITEMS::Items::ItemsGetType(nItemClassId));
+    D2ItemTypesTxt* pItemTypeTxt = D2Common::ITEMS::Items::ItemTypes_GetLineInline(D2Common::ITEMS::Items::GetType(nItemClassId));
     if (!pItemTypeTxt) {
       return 0;
     }
@@ -2431,7 +2431,7 @@ D2UnitStrc * __fastcall SpawnWeaponItem(::SGAMEDATA * pGame, D2RoomStrc * pRoom,
     int nItemClassId = -1;
     for (int i = 0; i < 6; ++i) {
       nItemClassId = RollWeaponItemClass(pGame, pRoomSeed, nItemLevel, nItemTypeFilter, bSkipRarityRoll);
-      if (nItemClassId >= 0 && D2Common::ITEMS::Items::ItemsGetBitFieldAnd0x02(nItemClassId)) {
+      if (nItemClassId >= 0 && D2Common::ITEMS::Items::GetBitFieldAnd0x02(nItemClassId)) {
         break;
       }
     }
@@ -2913,7 +2913,7 @@ D2UnitStrc * __fastcall DuplicateFromSerializedData(::SGAMEDATA * pGame, D2UnitS
       GAME::Event::SetEvent(pGame, pClonedItem, 3, pGame->dwGameFrame + 0x9c4 / nReplenishQuantity + 1, 0, 0);
     }
 
-    UNIT::ItemClearFlagsAndCommands(pGame, pClonedItem);
+    UNIT::ClearFlagsAndCommands(pGame, pClonedItem);
     D2Common::ITEMS::Items::EditItemDataD2ItemCmd(pClonedItem, ITEMCMD_DELETE, 0);
     return pClonedItem;
 }
@@ -3245,7 +3245,7 @@ void __fastcall RollItemToDrop(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitSt
           if (nChance > 0 && (D2_SeedRoll(&pUnit->sSeed) & 0x3ff) < nChance) {
             nDropFlags |= 0x10;
           }
-          if (!pGame->bExpansion && D2Common::ITEMS::Items::ItemTypesCheckIfTypeIsThrowable(D2Common::ITEMS::Items::ItemsGetType(nItemClassId))) {
+          if (!pGame->bExpansion && D2Common::ITEMS::Items::ItemTypesCheckIfTypeIsThrowable(D2Common::ITEMS::Items::GetType(nItemClassId))) {
             if (nThrowableCount++ < 10) {
               ++*pPicks;
               continue;

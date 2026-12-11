@@ -1,7 +1,7 @@
 // The QServer trace stubs: their own 1.14d object (006be2f0..006be301), between DataArrays and
 // QServer. Both are bare RETs, yet QServer's RemoveClient reloads its token argument after each
 // call and keeps none in a register across it, which a caller that sees these empty bodies in
-// its own unit does not do. On the Mac QServerLog (002f731d) sits on its own after the
+// its own unit does not do. On the Mac Log (002f731d) sits on its own after the
 // high-res timer's run, away from QServer at 002f45xx. The name is from the content; no
 // __FILE__ names it.
 
@@ -23,7 +23,7 @@ void __cdecl TraceError(const char* szModule, const char* szFormat, ...) {
 
 }
 
-void QServerLog(char * szModul, char * szFormatString, ...) {
+void Log(char * szModul, char * szFormatString, ...) {
 
 }
 

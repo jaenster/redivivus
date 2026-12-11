@@ -762,7 +762,7 @@ void __stdcall ClientSideGameLoop() {
     D2RoomStrc* pRoom = UNIT::CUnit::GetCurrentRoom();
     D2Common::DUNGEON::Dungeon::AnimateTiles(pRoom);
     Source::ClientEngine::UpdateLightTimers();
-    Engine::Gfx::GfxProcessGameGfxLists(1);
+    Engine::Gfx::ProcessGameGfxLists(1);
     pRoom = UNIT::CUnit::GetCurrentRoom();
     BOOL periodChanged = D2Common::Environment::DrlgEnvUpdatePeriodOfDay(sgpDrlgAct, pRoom);
     if (periodChanged) {
@@ -830,7 +830,7 @@ void __stdcall FreeClientSideStructures() {
     View::FreeGameView(D2GameView);
     D2GameView = 0;
     UI::Draw::FreeDraw();
-    D2Client::Draw::Weather::EnvFreeClientSideNoOp();
+    D2Client::Draw::Weather::EnvFreeClientSide();
     D2Client::Draw::LightMap::FreeAll();
     D2Client::Draw::Weather::Free();
     Fog::Memory::FreeMemoryPool(gClientGameData.gpClientPoolManager);
@@ -2145,7 +2145,7 @@ void __fastcall AllocAct(uint8_t nActNo, int32_t nMapSeed, int32_t nAutomap, eD2
 
     gbActInitExpansionFlag = 0;
     UI::ui::SetActNo((uint32_t)nActNo);
-    UI::Draw::UILoadGame(1);
+    UI::Draw::LoadGame(1);
     *D2GameGame0x546 = D2Game_Line0x546();
     D2GameGame0x546->nInitSeed = nMapSeed;
     D2GameGame0x546->nAutomap = nAutomap;
@@ -2185,7 +2185,7 @@ void __stdcall InitClientSide() {
 
     UI::MiniPanel::InitMiniPanel();
     UI::Draw::LoadingsScreen();
-    UI::Draw::UILoadGame(1);
+    UI::Draw::LoadGame(1);
     if (eD2GSGameType_007a0610 == GAMETYPE_OBNET_JOIN || eD2GSGameType_007a0610 == GAMETYPE_LAN_JOIN || eD2GSGameType_007a0610 == GAMETYPE_OBNET_HOST || eD2GSGameType_007a0610 == GAMETYPE_LAN_HOST) {
       Msg::SendSaveFile(1);
     }
@@ -2205,7 +2205,7 @@ void __stdcall InitClientSide() {
     UI::Path::TypeOfUiOverlayOverWorld(0);
     gClientGameData.gnGameDataValue04fc = 0;
     Source::ClientEngine::ClearActiveUnitSlotArray();
-    D2Client::Draw::Weather::EnvInitClientSideNoOp2();
+    D2Client::Draw::Weather::EnvInitClientSide2();
     Source::ClientEngine::InitQuestStateGlobals();
     D2GameGame0x546 = D2_NEW_AT(D2Game_Line0x546, ".\\GAME\\Game.cpp", 0x546);
     UNIT::Player::ClearServerAndClientUnitLists();

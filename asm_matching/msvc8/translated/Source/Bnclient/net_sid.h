@@ -143,7 +143,7 @@ void __stdcall IdeaDestroy();
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Bnclient)
 int __fastcall GetStateAndClear(intptr_t * pOutState);
-int __fastcall SIDGetState(intptr_t * pOutState);
+int __fastcall GetState(intptr_t * pOutState);
 int __fastcall SetChannelName(char * szChannelName);
 void * __stdcall GetChannelNamePtr();
 // BATTLE.NET SID_CHATEVENT (0x0F) HANDLER
@@ -156,17 +156,17 @@ void __fastcall XSHA1Transform(struct D2XSHA1ContextStrc * pShaCtx);
 // XSHA1 one-shot hash: SHA-1 IV, zero-padded final block with no 0x80 and no bit length, XSHA1Transform per block.
 // Name per redivivus issue #36 (asm-verified hash variant).
 void __fastcall XSHA1(struct D2XSHA1Strc * pOutput, char * szInput, uint32_t nInputSize);
-BOOL __stdcall SIDSetReadyFlag();
-BOOL __stdcall SIDGetReadyFlag();
-BOOL __stdcall SIDGetRealmLogonResult();
+BOOL __stdcall SetReadyFlag();
+BOOL __stdcall GetReadyFlag();
+BOOL __stdcall GetRealmLogonResult();
 void * __stdcall GetCDKeyInUseByUsernamePtr();
 uint32_t __stdcall GetResponseCount2();
 uint32_t __stdcall GetResponseCount1();
-int __stdcall SIDInitProtocolState();
+int __stdcall InitProtocolState();
 BOOL __fastcall WaitForPacketId(uint8_t nPacketId);
 BOOL __fastcall GetRequiredAnswer(uint8_t nPacketId);
 void __fastcall ResetRequireResponse(uint8_t nPacketId);
-uint32_t __fastcall SIDGetPacketResponseFlag(uint8_t nPacketId);
+uint32_t __fastcall GetPacketResponseFlag(uint8_t nPacketId);
 int __fastcall SetPacketResponseFlag(uint8_t byPacketId, int nValue);
 BOOL __fastcall IncomingReturn(char * pBytes, uint32_t nSize);
 // SID_CREATEACCOUNT (0x2A) response handler. Legacy account creation result. Receives (DWORD)Status where 0=success, 1=name too short, 2=invalid characters, 3=prohibited word, 4=already exists, 5=still processing. Stores status in global g_dwSIDCreateAccountStatus.
@@ -194,7 +194,7 @@ BOOL __fastcall IncomingReportVersion(char * pBytes, uint32_t nSize);
 // SID_STARTVERSIONING (0x06) response handler. Version check challenge from server. Receives (FILETIME)FileTime, (STRING)MPQFilename, (STRING)ValueString for CheckRevision algorithm. Initiates MPQ file download (mode 0x80000001, type 3) for version verification. ValueString passed to SendString for client-side checksum computation.
 BOOL __fastcall IncomingStartVersioning(char * pBytes, uint32_t nSize);
 // BATTLE.NET SID_PING (0x25) HANDLER
-// Receives keepalive ping from Battle.net server containing a 4-byte token value. Immediately echoes the ping packet back to the server using SIDSend with the same packet ID (0x25) and token data, maintaining the connection alive and measuring round-trip latency.
+// Receives keepalive ping from Battle.net server containing a 4-byte token value. Immediately echoes the ping packet back to the server using Send with the same packet ID (0x25) and token data, maintaining the connection alive and measuring round-trip latency.
 BOOL __fastcall IncomingPing(char * pBytes, uint32_t nSize);
 // SID_CDKEY3 (0x42) response handler. CD key validation result. Receives (DWORD)Result where 0=accepted, 3=invalid key, 4=key in use by (STRING)Username, 5=banned key, 6=wrong product. Stores result in gnCDKey3ValidationResult. For result==4, copies username to gszCDKeyInUseByUsername buffer (256 bytes) and routes to BnMessQueue state. Sets gbCDKeyValidationSuccess=1 on success.
 BOOL __fastcall IncomingCDKey3(char * pBytes, uint32_t nSize);

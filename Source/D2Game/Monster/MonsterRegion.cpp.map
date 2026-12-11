@@ -4,7 +4,7 @@
   "file": "Source/D2Game/Monster/MonsterRegion.cpp",
   "functions": [
     {
-      "name": "sMonRegionPopulateMonsterTypes",
+      "name": "sPopulateMonsterTypes",
       "address": "005475e0",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Game::Monster::MonsterRegion",
       "calledFunctions": [
-        "sMonRegionPopulateMonsterTypes",
+        "sPopulateMonsterTypes",
         "memmove",
         "__security_check_cookie"
       ],
@@ -65,7 +65,7 @@
         "AllocServerMemory",
         "memset",
         "LevelsGetLine",
-        "sMonRegionPopulateMonsterTypes",
+        "sPopulateMonsterTypes",
         "SeedRollChampionPack",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",

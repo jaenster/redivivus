@@ -63,7 +63,7 @@ uint32_t __thiscall RollAttackHit(void * pThis, struct D2UnitStrc * pUnit, struc
 // - 5 Elemental: fire/lightning/magic/cold/poison + masteries
 // - Bonuses: demon/undead %, critical strike (2x)
 // - Drains: life/mana/stamina leech
-// Packet flows to MissModeApplyMissileHitDamage:
+// Packet flows to ApplyMissileHitDamage:
 // → ToHit → Absorb → Resist → DR → HP update
 // Connects skill calculation → actual damage dealt.
 // Registers: pGame (ECX) and pOwner (EDX) are passed by every caller but not read.
@@ -115,19 +115,19 @@ BOOL __fastcall SrvHitFuncApplyTerrorToMonster(::SGAMEDATA * pGame, struct D2Uni
 BOOL __fastcall SrvHitFuncApplyWarCryBuff(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget);
 // Server hit callback: applies the skill's auratargetstate to pTarget for an auralencalc-derived duration (min 5 frames). Allocates a timed stat list if state absent, sets aura stats via D2SetAurastatsFromSkills, refreshes timeout and schedules expire event 0xC. Returns 3 (pierce/continue) on success, 1 on invalid skill/state/owner/target.
 BOOL __fastcall SrvHitFuncApplyTimedAuraState(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget);
-uint32_t __fastcall MissModeCreateSubMissileAtFrame(struct D2SkillCallbackContextStrc * pContext, struct D2UnitStrc * pTargetUnit);
-// Server-side missile hit callback that spawns sub-missiles in an area-of-effect pattern on the frame the parent missile hits. Reads HitSubMissile1, sHitPar1 (radius, else aurarangecalc), sHitPar2 (max sub-missile count, else calc[0]), and aurafilter from the missile/skill txt tables, then calls ApplyAreaEffect with MissModeCreateSubMissileAtFrame as the per-target callback. Returns 3 on success, 1 if preconditions fail (no owner, bad missile class, no HitSubMissile1).
+uint32_t __fastcall CreateSubMissileAtFrame(struct D2SkillCallbackContextStrc * pContext, struct D2UnitStrc * pTargetUnit);
+// Server-side missile hit callback that spawns sub-missiles in an area-of-effect pattern on the frame the parent missile hits. Reads HitSubMissile1, sHitPar1 (radius, else aurarangecalc), sHitPar2 (max sub-missile count, else calc[0]), and aurafilter from the missile/skill txt tables, then calls ApplyAreaEffect with CreateSubMissileAtFrame as the per-target callback. Returns 3 on success, 1 if preconditions fail (no owner, bad missile class, no HitSubMissile1).
 // @sourcefile .\MISSILES\MissMode.cpp
 BOOL __fastcall SrvHitFuncSpawnSubMissileAtFrameInArea(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget);
 // Server hit callback: like ApplyTimedAuraState but first applies an aurafilter target-flag check (mask 0xA783 if aurafilter is set). Only applies the auratargetstate if the target passes CheckTargetFlags. Uses SetStateWithExpiryTime helper and D2SetAurastatsFromSkills. Returns 0 on success, 1 on bad owner/target/skill/state or filter failure.
 BOOL __fastcall SrvHitFuncApplyTimedAuraStateFiltered(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget);
-uint32_t __fastcall MissModeCreateSubMissileInvertFrame(struct D2SkillCallbackContextStrc * pContext, struct D2UnitStrc * pTargetUnit);
+uint32_t __fastcall CreateSubMissileInvertFrame(struct D2SkillCallbackContextStrc * pContext, struct D2UnitStrc * pTargetUnit);
 // Spawns a burst of directional sub-missiles aimed at a target unit's position. Iterates gaMissileSpreadOffsets_DirectionalMissiles in steps of nParam2*4, producing up to 8 spread missiles (table size 0x20). Velocity is overridden from Missiles.txt Param1 (shifted left 7). Returns 1 on success, 0 if missile ID is out of range.
-BOOL __fastcall MissModeCreateDirectionalMissiles(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pTargetUnit, eMissilesId eMissileId, eD2Skills eSkill, int32_t nSkillLevel, int32_t nStride);
+BOOL __fastcall CreateDirectionalMissiles(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pTargetUnit, eMissilesId eMissileId, eD2Skills eSkill, int32_t nSkillLevel, int32_t nStride);
 BOOL __fastcall SrvHitFuncSpawnDirectionalSubMissiles(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget);
 // Server hit callback: spawns the missile's HitSubMissile1 as a stationary child at the parent missile's current map position. Duration comes from Missiles.txt sHitPar1 or skill calc[0] (min 5 frames). Uses flag 0x8001 (stationary + fixed lifetime). Always returns 1 (missile continues/pierces after spawning child).
 BOOL __fastcall SrvHitFuncSpawnStationarySubMissileAtPos(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget);
-BOOL __fastcall SrvHitFuncNoOp(::SGAMEDATA * pGame, struct D2UnitStrc * pMissile, struct D2UnitStrc * pTarget);
+BOOL __fastcall SrvHitFuncUnknown1(::SGAMEDATA * pGame, struct D2UnitStrc * pMissile, struct D2UnitStrc * pTarget);
 BOOL __fastcall SrvHitFuncApplyTerrorNearMinion(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget);
 // Server-side missile hit-function: on the missile's first frame only (CurrentFrame==0), spawns a fan of HitSubMissile1 child missiles in a fixed spread around the impact, stepping through the static spread X/Y offset tables (gaSubMissileSpread*_Srv029) with stride sHitPar1. Each child is created via CreatingMissile and given the spread offset as its target direction. Returns 2 if invoked on a later frame (no-op), 3 after spawning, 1 if missile/owner invalid or HitSubMissile1<0.
 BOOL __fastcall SrvHitFuncSpawnSpreadSubMissilesOnFirstFrame(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget);
@@ -178,7 +178,7 @@ void __fastcall SrvDmgFuncCopyColdLengthToFreezeLength(::SGAMEDATA * pGame, stru
 // Damage modifier that applies bonus elemental damage against undead (dParam1%) and/or demons (dParam2%) separately. Calls CalcElementalDamage first, then AddElementalDamageBonus for each matching monster type. Used by holy-bolt-style missiles.
 void __fastcall SrvDmgFuncElementalBonusVsUndeadDemon(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget, struct D2DamageStrc * pDamage);
 void __fastcall SrvDmgFuncSetTargetNotControlled(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget, struct D2DamageStrc * pDamage);
-// MISSILESSRVDMGFUNCS entry (Hits passes the D2DamageStrc that SetDamage filled). Sets pDamage->dwStunLen (+0x44) to MissilesTxt dParam1 or, when dParam1 < 1, SkillsGetSkillRange(eSkill, nSkillLevel), and dwHitClass (+0x60) to 0x60.
+// MISSILESSRVDMGFUNCS entry (Hits passes the D2DamageStrc that SetDamage filled). Sets pDamage->dwStunLen (+0x44) to MissilesTxt dParam1 or, when dParam1 < 1, GetSkillRange(eSkill, nSkillLevel), and dwHitClass (+0x60) to 0x60.
 void __fastcall SrvDmgFuncSetStunLengthFromParam1(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget, struct D2DamageStrc * pDamage);
 void __fastcall SrvDmgFuncApplyProgOverlayToTarget(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget, struct D2DamageStrc * pDamage);
 // MISSILESSRVDMGFUNCS entry (Hits passes the D2DamageStrc that SetDamage filled). Sets pDamage->dwStunLen (+0x44) to MissilesTxt dParam1, or when that is < 1 to the missile skill's SkillsTxt Param[1] (0 if the skill is invalid), and dwHitClass (+0x60) to 0x60.
@@ -189,17 +189,17 @@ void __fastcall SrvDmgFuncScaleByDamagePctThenElemBonus(::SGAMEDATA * pGame, str
 // Missile damage callback that applies a size-dependent knockback chance. Reads dParam1 from the missile's txt entry to determine the size mode: 0=any size, 1=small only (double chance for small, skip large), 2+=tiered (3x for small, 2x for medium, skip large). Reads base knockback chance from dParam2, rolls against the unit seed, and if the roll succeeds sets bit 3 (0x8) of pDamage->wResultFlags (+4) to flag knockback. Skips players if dParam1 < 1; skips non-player/non-monster targets entirely.
 void __fastcall SrvDmgFuncRollMonsterSizeKnockbackChance(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget, struct D2DamageStrc * pDamage);
 // Applies missile hit result flags and damage to the target. Sets wResultFlags bit 0 (hit occurred). If target is not in STATE_uninterruptable, applies stun (flag 0x40->bit2) or knock-back (flag 0x80->bit14) from MissilesTxt flags, and rolls KnockBack chance. Calls DamageCheckBlockAndEvasion to determine block/evade/deflect and folds those into wResultFlags. Copies the missile's hit-class into pEvent->dwHitClass. Applies critical damage, pierce percent (from UNITSTAT_damage_framerate), and finally calls DamageApplyDamageToUnit and GetHitCalculation.
-void __fastcall MissModeApplyMissileHitDamage(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget, struct D2DamageStrc * pEvent);
-BOOL __fastcall MissModeRedemptionHitNoMana(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget, int nEvent, uint32_t dwReserved);
-BOOL __fastcall MissModeRedemptionHitWithMana(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget, int nEvent, uint32_t dwReserved);
+void __fastcall ApplyMissileHitDamage(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget, struct D2DamageStrc * pEvent);
+BOOL __fastcall RedemptionHitNoMana(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget, int nEvent, uint32_t dwReserved);
+BOOL __fastcall RedemptionHitWithMana(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget, int nEvent, uint32_t dwReserved);
 BOOL __fastcall SrvHitFuncSpawnTyraelAndOpenPortal(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget);
-void __fastcall MissModeExpireAndFree(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t bOnExpire);
+void __fastcall ExpireAndFree(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t bOnExpire);
 void __fastcall StatExpireCallbackClearState(struct D2UnitStrc * pUnit, eD2States eState, struct D2StatListExStrc * pStatList);
 void __fastcall DefaultCallback(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nIndex);
-// Server-side missile hit function: on impact, resolves the owning unit and skill parameters, looks up the HitSubMissile1 entry from MissilesTxt, computes AoE radius and max-count (from HitPar or skill calcs), applies damage to the primary target via sMissModeHitWithArmorReduction, then calls ApplyAreaEffect with MissModeCreateSubMissileInvertFrame as the area callback to spawn inverted-frame sub-missiles around the impact point. Returns TRUE in all non-error paths.
+// Server-side missile hit function: on impact, resolves the owning unit and skill parameters, looks up the HitSubMissile1 entry from MissilesTxt, computes AoE radius and max-count (from HitPar or skill calcs), applies damage to the primary target via sHitWithArmorReduction, then calls ApplyAreaEffect with CreateSubMissileInvertFrame as the area callback to spawn inverted-frame sub-missiles around the impact point. Returns TRUE in all non-error paths.
 // @sourcefile .\MISSILES\MissMode.cpp
 BOOL __fastcall SrvHitFuncSpawnSubMissileInvertFrameInArea(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget);
-// Server-side missile collision/hit resolver. For a missile pUnit hitting pTarget (or terrain when pTarget is null), checks Missiles.txt flags (NextHit/justhit dedupe, owner check, friendly-fire/CollideFriend, ToHit roll, pierce), applies next-hit state, dispatches hit events, invokes the missile's server hit/damage functions (MISSILESSRVHITFUNCS/MISSILESSRVDMGFUNCS by index) and damage via sMissModeHitWithArmorReduction, and removes the missile's collision footprint from its room. Returns 1 = missile survives/continues, 2 = missile consumed/expires.
+// Server-side missile collision/hit resolver. For a missile pUnit hitting pTarget (or terrain when pTarget is null), checks Missiles.txt flags (NextHit/justhit dedupe, owner check, friendly-fire/CollideFriend, ToHit roll, pierce), applies next-hit state, dispatches hit events, invokes the missile's server hit/damage functions (MISSILESSRVHITFUNCS/MISSILESSRVDMGFUNCS by index) and damage via sHitWithArmorReduction, and removes the missile's collision footprint from its room. Returns 1 = missile survives/continues, 2 = missile consumed/expires.
 int __fastcall Hits(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget, int32_t bForceHit);
 // Server-side per-frame "do" routine for a moving collision missile (fastcall pGame,pMissile). Validates the missile classid against MissilesTxt; advances movement (ProcessUnitMovement) and decrements the missile's frame counter, calling Hits (explode/expire, returns its code) when movement blocks, the timer runs out, or it leaves a valid room / hits a wall. While alive and not in Death/TownWalk mode, after the activation frame it walks the path's init-coords, runs CheckCollisionBlockAllWidth at each, and on collision invokes the per-anim-mode collision callback (gaMissileSrvDoFuncTable[mode]); if it returns a victim unit it calls Hits on that target (return code), and a wall collision triggers Hits(null)+return 2. Returns 1 normally, 2 on block/wall.
 int __fastcall SrvDoFuncBasicMissile(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
@@ -262,15 +262,15 @@ int __fastcall SrvDoFuncRoyalStrikeChaosIce(::SGAMEDATA * pGame, struct D2UnitSt
 BOOL __fastcall SrvHitFuncSpawnHitSubMissilesAndHit(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget);
 // On-hit handler: iterates all four HitSubMissile slots in missiles.txt and spawns each valid one via CreatingMissile. If sHitPar1&gt;0 applies Hits() to each spawned missile against pTarget. Returns TRUE (1) unconditionally — differs from SpawnHitSubMissilesAndHit only in return value (1 vs 3).
 BOOL __fastcall SrvHitFuncSpawnHitSubMissiles(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget);
-// Per-tick server update for Redemption aura missile. Branches on current frame: frames 2–24 use MissModeRedemptionHitNoMana; frame 1 uses MissModeRedemptionHitWithMana. Calls InitBaalWaveParams (token 0x3002, skill=Redemption) with the missile's position and the selected hit callback, then SrvDoFunc_001.
+// Per-tick server update for Redemption aura missile. Branches on current frame: frames 2–24 use RedemptionHitNoMana; frame 1 uses RedemptionHitWithMana. Calls InitBaalWaveParams (token 0x3002, skill=Redemption) with the missile's position and the selected hit callback, then SrvDoFunc_001.
 int __fastcall SrvDoFuncRadamentDeath(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
 int __fastcall SrvDoFuncBaalFxControl(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
 // Server-side missile per-frame do-function for missile type 037. On each frame, checks up to three sub-missiles (SubMissile1/2/3 from the missile txt row): if the missile's remaining frames match the corresponding ParamN threshold, spawns the sub-missile at the missile's current position via CreateMissileAtTarget, inheriting the owner, skill ID, and level. After sub-missile checks, calls Missiles_SrvDoFunc_001 for standard movement/collision processing.
 int __fastcall SrvDoFuncTimedSubMissiles(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
 int __fastcall SrvDoFuncBasicMissileThunk(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
-BOOL __fastcall SrvHitFuncNoOp2(::SGAMEDATA * pGame, struct D2UnitStrc * pMissile, struct D2UnitStrc * pTarget);
-BOOL __fastcall SrvHitFuncNoOp3(::SGAMEDATA * pGame, struct D2UnitStrc * pMissile, struct D2UnitStrc * pTarget);
-BOOL __fastcall SrvHitFuncNoOp4(::SGAMEDATA * pGame, struct D2UnitStrc * pMissile, struct D2UnitStrc * pTarget);
+BOOL __fastcall SrvHitFuncUnknown2(::SGAMEDATA * pGame, struct D2UnitStrc * pMissile, struct D2UnitStrc * pTarget);
+BOOL __fastcall SrvHitFuncUnknown3(::SGAMEDATA * pGame, struct D2UnitStrc * pMissile, struct D2UnitStrc * pTarget);
+BOOL __fastcall SrvHitFuncUnknown4(::SGAMEDATA * pGame, struct D2UnitStrc * pMissile, struct D2UnitStrc * pTarget);
 #endif // D2_MODULE_D2Game
 // 13 internal functions (defined in .cpp)
 

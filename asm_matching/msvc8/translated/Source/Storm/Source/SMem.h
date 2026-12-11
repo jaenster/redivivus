@@ -91,8 +91,8 @@ struct D2SMemTablesStrc {
 struct SMemHeapStatsStrc {
     /* 0x00 */ int field_0x0;
     /* 0x04 */ int field_0x4;
-    /* 0x08 */ int nIntervalStat0; // cleared every interval by SMemResetHeapStats (00411291)
-    /* 0x0C */ int nIntervalStat1; // cleared every interval by SMemResetHeapStats (00411293)
+    /* 0x08 */ int nIntervalStat0; // cleared every interval by ResetHeapStats (00411291)
+    /* 0x0C */ int nIntervalStat1; // cleared every interval by ResetHeapStats (00411293)
     /* 0x10 */ int field_0x10;
     /* 0x14 */ int field_0x14;
 };
@@ -166,7 +166,7 @@ void __stdcall SMemZero(void * pMemory, size_t nSize);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Storm)
 void * __fastcall GetPtrByBlockPtr(struct D2FogHeapBlockHdrStrc * pBlockHdr);
-uint32_t __stdcall SMemExtractBucketIndex(uint32_t nHeapId);
+uint32_t __stdcall ExtractBucketIndex(uint32_t nHeapId);
 // @blizzard ComputePageSize (SMEM.CPP)
 void __stdcall ComputePageSize();
 // @blizzard FreeHeap (SMEM.CPP)
@@ -187,7 +187,7 @@ HSHEAP __stdcall SMemHeapCreate(int32_t nReserved, uint32_t nMaxSize, uint32_t d
 int32_t __stdcall SMemHeapDestroy(HSHEAP nHeapId);
 BOOL __stdcall SMemHeapFree(HSHEAP nHeapId, uint32_t dwFlags, void * pObject);
 int32_t __stdcall SMemHeapSize(HSHEAP nHeapId, uint32_t dwFlags, void * pObject);
-BOOL __stdcall SMemDumpState(pfnSMemDumpCallback pfnCallback, void * pCallbackArg);
+BOOL __stdcall DumpState(pfnSMemDumpCallback pfnCallback, void * pCallbackArg);
 // @blizzard SMemHeapAlloc (SMEM.CPP)
 uint32_t * __stdcall SMemHeapAlloc(HSHEAP nHeapId, uint32_t dwAllocFlags, uint32_t nAllocSize);
 // @blizzard SMemHeapReAlloc (Storm assert string)

@@ -811,7 +811,7 @@
       ]
     },
     {
-      "name": "ObjOpSmashCompellingOrb",
+      "name": "OperateFuncSmashCompellingOrb",
       "address": "005bb980",
       "lines": [
         {
@@ -821,7 +821,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q5",
       "calledFunctions": [
-        "ObjOpSmashCompellingOrb",
+        "OperateFuncSmashCompellingOrb",
         "GetEquipedWeapon",
         "GetItemsTxtCode",
         "GetQuestDataByQuestNoInternal",

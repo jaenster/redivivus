@@ -280,7 +280,7 @@
       "namespace": "D2Client::GAME::Msg",
       "calledFunctions": [
         "LoadingAnimateProgressBar",
-        "UILoadGame"
+        "LoadGame"
       ],
       "usedTypes": [
         "int32_t"

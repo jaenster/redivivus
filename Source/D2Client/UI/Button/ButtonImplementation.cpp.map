@@ -416,7 +416,7 @@
         "Constructor",
         "memset",
         "GetBuySellBtnDC6",
-        "CelCmpGetDC6BlockFromGfxData",
+        "GetDC6BlockFromGfxData",
         "GetDC6Height",
         "GetDC6Width"
       ],

@@ -1598,7 +1598,7 @@ void __stdcall InputSkillTreeLeftClick(D2UIMouseMsgStrc * pMsg) {
       if (D2Common::Stats::StatsEx::GetUnitStat(pPlayer, UNITSTAT_newskills, 0) <= 0) {
         for (int i = 0; i < D2Common::Skills::AmountOfSkillsByClassId(nClassId); i++) {
           eD2Skills eSkill = D2Common::Skills::GetClassSkillByIndex(nClassId, i);
-          D2SkillsTxt* pSkillTxt = D2Common::Skills::SkillsGetLine(eSkill);
+          D2SkillsTxt* pSkillTxt = D2Common::Skills::GetLine(eSkill);
           if (!pSkillTxt) {
             continue;
           }
@@ -1674,7 +1674,7 @@ void __stdcall InputSkillTreeLeftClick(D2UIMouseMsgStrc * pMsg) {
       if (D2Common::Stats::StatsEx::GetUnitStat(pPlayer, UNITSTAT_newskills, 0) > 0) {
         for (int i = 0; i < D2Common::Skills::AmountOfSkillsByClassId(nClassId); i++) {
           eD2Skills eSkill = D2Common::Skills::GetClassSkillByIndex(nClassId, i);
-          if (!D2Common::Skills::SkillsGetLine(eSkill)) {
+          if (!D2Common::Skills::GetLine(eSkill)) {
             continue;
           }
 
@@ -1771,7 +1771,7 @@ void __stdcall ClickOnScreenSkillWindow(D2UIMouseMsgStrc * pMsg) {
       if (nNewSkills > 0) {
         for (int skillIdOfClass = 0; skillIdOfClass < D2Common::Skills::AmountOfSkillsByClassId(classId); skillIdOfClass++) {
           const eD2Skills eSkill = D2Common::Skills::GetClassSkillByIndex(classId, skillIdOfClass);
-          D2SkillsTxt* pSkillTxt = D2Common::Skills::SkillsGetLine(eSkill);
+          D2SkillsTxt* pSkillTxt = D2Common::Skills::GetLine(eSkill);
           if (!pSkillTxt) {
             continue;
           }

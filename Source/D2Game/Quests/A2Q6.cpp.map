@@ -32,7 +32,7 @@
       ]
     },
     {
-      "name": "OnPlayerJoinNoop",
+      "name": "OnPlayerJoin",
       "address": "0059c3b0",
       "lines": [
         {
@@ -42,7 +42,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q6",
       "calledFunctions": [
-        "OnPlayerJoinNoop"
+        "OnPlayerJoin"
       ],
       "usedTypes": [
         "D2QuestDataStrc",
@@ -729,7 +729,7 @@
         "SetQuestState",
         "GetPartyId",
         "ExecuteFuncForEveryPartyMember",
-        "StubEmpty",
+        "Unknown4",
         "UnitGetRoom",
         "NotifyPlayersAboutEvent",
         "IteratePlayerOrMonsterUnits",
@@ -1304,7 +1304,7 @@
       ]
     },
     {
-      "name": "ObjOpUseHoradricOrifice",
+      "name": "OperateFuncUseHoradricOrifice",
       "address": "0059dc70",
       "lines": [
         {
@@ -1314,7 +1314,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q6",
       "calledFunctions": [
-        "ObjOpUseHoradricOrifice",
+        "OperateFuncUseHoradricOrifice",
         "GetQuestDataByQuestNoInternal",
         "GetInteractedNpc",
         "UnitGetClient",

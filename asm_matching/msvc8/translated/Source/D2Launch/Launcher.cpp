@@ -69,7 +69,7 @@ int __fastcall InitNetworkLobbyQueue(D2IniConfigStrc * pIniConfig) {
 
 void __stdcall ClearBNetCallbacksAndShutdown() {
     gpBNetCallbacks = 0;
-    Bnclient::BNMessQueueShutdownThunk();
+    Bnclient::ShutdownThunk();
 }
 
 // 1.14d mac: 002ba568

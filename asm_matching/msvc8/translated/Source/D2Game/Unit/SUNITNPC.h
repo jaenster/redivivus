@@ -90,7 +90,7 @@ void __fastcall RemovePurchasedItemFromStore(::SGAMEDATA * pGame, struct D2UnitS
 void __fastcall ResetNpcHireListIfEmpty(::SGAMEDATA * pGame, int32_t nNpcClassId, struct D2GameNpcStrc * nFilledSlots);
 // Server-side handler for hiring a mercenary from a town NPC. Validates the NPC and that quest gates are met (Qualkehk/0x203 requires RescueOnMountArreat; Akara/0x96 requires SistersBurialGrounds before higher-cost mercs). Looks up the game NPC record and the requested merc by name id (range-checked against GetHirelingNamesAndSize), rolls the merc's stats/cost (RollMercStats), checks the player can afford it (CheckIfPlayerCanAffordCost), then spawns the merc monster (SpawnMonster) and binds it to the player (MercHireAndReplaceMerc). On success marks the hire slot taken, refreshes the for-hire list, and sends an NPC-transaction result (0x2A, code 5). On any failure sends 0x2A with an error code (9/0xb/0xc/0xf) and current gold. Side effects: spawns a unit, mutates NPC hire slots, sends packets to the player's client.
 // @sourcefile .\UNIT\SUNITNPC.CPP
-void __fastcall NPCProcessMercHire(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pNPC, uint16_t nMarcNameId);
+void __fastcall ProcessMercHire(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pNPC, uint16_t nMarcNameId);
 void __fastcall UpdateHirelingPosition(::SGAMEDATA * pGame, struct D2UnitStrc * pPlayer);
 BOOL __fastcall RefreshHirelingItemStats(struct D2UnitStrc * pHireling);
 // Creates and hires a mercenary unit for player pUnit. Validates act/expansion eligibility, resolves the HirelingTxt row (by nNameIdOverride or the act/difficulty table), clamps nMercNameId to the valid name range, marks the seller NPC slot, spawns a UNIT_MONSTER via CreateUnit, then finalises hiring via MercHireAndReplaceMerc. Returns the new merc unit or null on failure.
@@ -106,7 +106,7 @@ BOOL __fastcall BuyItem(::SGAMEDATA * pGame, struct D2UnitStrc * pPlayer, struct
 // @sourcefile .\UNIT\SUNITNPC.CPP
 BOOL __fastcall HandleBuyConfirmation(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, DWORD nNpcGUID, uint32_t nItemGUID, int32_t nClientGUID, uint16_t nBuyMode, int32_t nCursorItemGUID, uint32_t bStackBuy);
 // @sourcefile .\UNIT\SUNITNPC.CPP
-void __fastcall NPCCheckAndProcessMercHire(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nNpcGUID, uint16_t nMercNameId);
+void __fastcall CheckAndProcessMercHire(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nNpcGUID, uint16_t nMercNameId);
 // Server-side NPC item-repair transaction handler (SUNITNPC.CPP). Validates that the interacted unit is a repair-capable smith NPC (classId 0x9A/0xB2/0xFD/0x101/0x1FF) and that the player is gambling/interacting. If nParam high bit set, performs a repair-all (CalcRepairAllCost); otherwise repairs the single item with nItemGUID: checks it is repairable, not a full stack/throwable/ethereal, computes per-durability cost (CalculateTransactionCost), verifies the player can afford it, then partially restores durability (SetUnitStat UNITSTAT_durability) and sends 0x3E item-stat update. In all paths replies to the client with NET 0x2A NpcTransaction carrying a result code (2=ok, 9=fail, 0xC=cannot afford), the player's gold, and a cost/error. Halts if pGame is null.
 // @sourcefile .\UNIT\SUNITNPC.CPP
 int32_t __fastcall ProcessRepair(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, DWORD nNpcGUID, DWORD nItemGUID, uint32_t dwParam, uint32_t nRepairFlags);

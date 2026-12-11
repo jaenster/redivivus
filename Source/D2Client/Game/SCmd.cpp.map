@@ -634,7 +634,7 @@
         "SCmdUnitCtrl",
         "UnitGetFromId",
         "HandshakeSetClientPlayerUnit",
-        "GfxNoop"
+        "Unknown1"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -1461,7 +1461,7 @@
       "namespace": "D2Client::GAME::SCmd",
       "calledFunctions": [
         "sItemCltRecalcEquippedFromUnit",
-        "ItemCltRecalcAllEquippedItems"
+        "CltRecalcAllEquippedItems"
       ],
       "usedTypes": [
         "D2GSPacketSrv0x",
@@ -1528,7 +1528,7 @@
         "GetPlayerUnitUI",
         "sItemCltRecalcEquippedFromUnit",
         "RecalcInventoryItemStats",
-        "ItemRecalcAllEquippedItemsECX"
+        "RecalcAllEquippedItemsECX"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -2420,7 +2420,7 @@
         "SCmdItemUpdateStat",
         "InitBitBuffer",
         "ReadUnsigned",
-        "ItemHandleStatUpdatePacket"
+        "HandleStatUpdatePacket"
       ],
       "usedTypes": [
         "D2BitBufferStrc",
@@ -2448,7 +2448,7 @@
       "namespace": "D2Client::GAME::SCmd",
       "calledFunctions": [
         "SCmdAssignCursorItem",
-        "ItemHandleItemCursorAssign"
+        "HandleItemCursorAssign"
       ],
       "usedTypes": [
         "D2GSPacketSrv0x3F"
@@ -2473,7 +2473,7 @@
       "namespace": "D2Client::GAME::SCmd",
       "calledFunctions": [
         "SCmdSetItemFlag",
-        "ItemHandleItemFlagEditPacket"
+        "HandleItemFlagEditPacket"
       ],
       "usedTypes": [
         "D2GSPacketSrv0x",
@@ -2499,7 +2499,7 @@
       "namespace": "D2Client::GAME::SCmd",
       "calledFunctions": [
         "SCmdRemoveCursorItem",
-        "ItemHandleCursorItemRemoval"
+        "HandleCursorItemRemoval"
       ],
       "usedTypes": [
         "D2SCmdPayload_u32_u"
@@ -2545,7 +2545,7 @@
       "namespace": "D2Client::GAME::SCmd",
       "calledFunctions": [
         "D2GSReceiveRecalcEquippedItems",
-        "ItemCltRecalcAllEquippedItems"
+        "CltRecalcAllEquippedItems"
       ],
       "usedTypes": [
         "D2GSPacketSrv0x"
@@ -2570,7 +2570,7 @@
       "namespace": "D2Client::GAME::SCmd",
       "calledFunctions": [
         "D2GSReceiveRecalcEquippedItems2",
-        "ItemCltRecalcAllEquippedItems2"
+        "CltRecalcAllEquippedItems2"
       ],
       "usedTypes": [
         "D2GSPacketSrv0x"
@@ -2599,7 +2599,7 @@
         "GetCurrentRoom",
         "DrlgEnvInitEnvironment",
         "UpdateObjectAutoLightOnPeriodChange",
-        "ItemCltRecalcAllEquippedItems"
+        "CltRecalcAllEquippedItems"
       ],
       "usedTypes": [
         "D2GSPacketSrv0x",
@@ -2649,7 +2649,7 @@
       "lines": [],
       "namespace": "D2Client::GAME::SCmd",
       "calledFunctions": [
-        "ReceiveNoOp"
+        "ReceiveUnknown1"
       ],
       "paramStorage": [
         [
@@ -2908,7 +2908,7 @@
       "calledFunctions": [
         "SCmdClearInventory",
         "UnitGetFromId",
-        "ItemHandleUnsocketItems"
+        "HandleUnsocketItems"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -3319,7 +3319,7 @@
       "namespace": "D2Client::GAME::SCmd",
       "calledFunctions": [
         "SCmdSetItemUnused",
-        "ItemHandleServerItemAction"
+        "HandleServerItemAction"
       ],
       "usedTypes": [
         "D2SCmdPayload_u32_u"
@@ -3344,7 +3344,7 @@
       "namespace": "D2Client::GAME::SCmd",
       "calledFunctions": [
         "SCmdSetItemState",
-        "ItemHandleItemRepairBreak"
+        "HandleItemRepairBreak"
       ],
       "usedTypes": [
         "D2GSPacketSrv0x7D"
@@ -3742,9 +3742,9 @@
         "HandleItemSwapBodyItem",
         "HandleItemAutoUnequip",
         "HandleItemInSocket",
-        "ItemHandleItemMoveToBodyLoc",
+        "HandleItemMoveToBodyLoc",
         "HandleItemUpdateStats",
-        "ItemHandleItemCopyToCursor",
+        "HandleItemCopyToCursor",
         "HandleItemWeaponSwitch"
       ],
       "usedTypes": [

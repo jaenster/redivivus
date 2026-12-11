@@ -3532,7 +3532,7 @@ eD2ServerIncomingStatus __fastcall ReceiveHireMerc(::SGAMEDATA * pGame, D2UnitSt
       return SERVERSTATUS_BAD_PARAMS;
     }
 
-    UNIT::SUNITNPC::NPCCheckAndProcessMercHire(pGame, pUnit, pPacket->nNpcGUID, pPacket->nMercId);
+    UNIT::SUNITNPC::CheckAndProcessMercHire(pGame, pUnit, pPacket->nNpcGUID, pPacket->nMercId);
     return SERVERSTATUS_OK;
 }
 
@@ -4881,7 +4881,7 @@ eD2ServerIncomingStatus __fastcall HandleIncomingPacketAfterClientCheck(::SGAMED
 
     if (!bIgnore) {
       if (pGame->dwLastActivityTime > 1) {
-        pGame->dwLastActivityTime = Fog::Src::LogManager::LogMgrGetHighResolutionTime();
+        pGame->dwLastActivityTime = Fog::Src::LogManager::GetHighResolutionTime();
       }
       if (IsBadCodePtr((FARPROC)NET_D2GS_SERVER_INCOMING[nOpcode].fpHandler)) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x19a4);

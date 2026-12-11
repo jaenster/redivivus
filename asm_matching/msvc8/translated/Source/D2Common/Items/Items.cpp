@@ -733,7 +733,7 @@ void __stdcall GetItemsTxtWidthAndHeight(D2UnitStrc * pUnit, char * pWidth, char
 }
 
 // 1.14d mac: 00170829
-eD2ItemTypes __stdcall ItemsGetType(uint32_t nItemClassId) {
+eD2ItemTypes __stdcall GetType(uint32_t nItemClassId) {
     D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::ItemsGetLine(nItemClassId);
     if (!pItemsTxt) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x68d);
@@ -854,7 +854,7 @@ uint8_t __stdcall GetItemsTxtRangeAdder(D2UnitStrc * pUnit) {
     return 0;
 }
 
-BOOL __stdcall ItemsConfirmWClass(uint32_t nClassId, int32_t dwWClass) {
+BOOL __stdcall ConfirmWClass(uint32_t nClassId, int32_t dwWClass) {
     D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::ItemsGetLine(nClassId);
     if (!pItemsTxt) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8eb);
@@ -868,7 +868,7 @@ BOOL __stdcall HasWeaponClass(D2UnitStrc * pUnit, int32_t dwWClass) {
     if (pUnit && UnitGetType(pUnit) == UNIT_ITEM) {
       BOOL bResult;
       int nClassId = UnitGetClass(pUnit);
-      bResult = ItemsConfirmWClass(nClassId, dwWClass);
+      bResult = ConfirmWClass(nClassId, dwWClass);
       return bResult;
     }
 
@@ -876,7 +876,7 @@ BOOL __stdcall HasWeaponClass(D2UnitStrc * pUnit, int32_t dwWClass) {
 }
 
 // 1.14d mac: 001716c8
-BOOL __stdcall ItemsGetb2Handed(uint32_t nClassId) {
+BOOL __stdcall Getb2Handed(uint32_t nClassId) {
     D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::ItemsGetLine(nClassId);
     if (!pItemsTxt) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x906);
@@ -891,7 +891,7 @@ BOOL __stdcall IsTwoHanded(D2UnitStrc * pUnit) {
     if (pUnit && UnitGetType(pUnit) == UNIT_ITEM) {
       BOOL BVar1;
       int nClassId = UnitGetClass(pUnit);
-      BVar1 = ItemsGetb2Handed(nClassId);
+      BVar1 = Getb2Handed(nClassId);
       return BVar1;
     }
 
@@ -1319,7 +1319,7 @@ int __stdcall GetMaxStack(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 00173d4b
-int32_t __stdcall ItemsGetSpawnStack(uint32_t nItemClassId) {
+int32_t __stdcall GetSpawnStack(uint32_t nItemClassId) {
     D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::ItemsGetLine(nItemClassId);
     if (!pItemsTxt) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd6c);
@@ -1343,14 +1343,14 @@ int32_t __stdcall GetItemsTxtSpawnStack(D2UnitStrc * pUnit) {
 
       {
         int nClassId = UnitGetClass(pUnit);
-        nLine = ItemsGetSpawnStack(nClassId);
+        nLine = GetSpawnStack(nClassId);
         return nLine;
       }
     }
 }
 
 // 1.14d mac: 00173e0b
-int32_t __stdcall ItemsGetMinStack(uint32_t nItemClassId) {
+int32_t __stdcall GetMinStack(uint32_t nItemClassId) {
     D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::ItemsGetLine(nItemClassId);
     if (!pItemsTxt) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd8a);
@@ -1374,13 +1374,13 @@ int32_t __stdcall GetItemsTxtMinStack(D2UnitStrc * pUnit) {
 
       {
         int nClassId = UnitGetClass(pUnit);
-        nLine = ItemsGetMinStack(nClassId);
+        nLine = GetMinStack(nClassId);
         return nLine;
       }
     }
 }
 
-uint32_t __stdcall ItemsGetBitFieldAnd0x08(D2UnitStrc * pUnit) {
+uint32_t __stdcall GetBitFieldAnd0x08(D2UnitStrc * pUnit) {
     D2ItemsTxt* pItemsTxt;
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd9d);
@@ -1470,7 +1470,7 @@ int16_t __stdcall GetItemsTxtDexBonus(D2UnitStrc * pUnit) {
     return pItemsTxt->nDexBonus;
 }
 
-BOOL __stdcall ItemsGetHavInv(uint32_t nItemClassId) {
+BOOL __stdcall GetHavInv(uint32_t nItemClassId) {
     D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::ItemsGetLine(nItemClassId);
     if (!pItemsTxt) {
       return 0;
@@ -1515,7 +1515,7 @@ uint32_t __stdcall CheckIfItemHasDurability(D2UnitStrc * pUnit) {
     return 0;
 }
 
-uint8_t __stdcall ItemsGetGemSockets(uint32_t nItemClassId) {
+uint8_t __stdcall GetGemSockets(uint32_t nItemClassId) {
     D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::ItemsGetLine(nItemClassId);
     if (!pItemsTxt) {
       return 0;
@@ -1541,7 +1541,7 @@ uint8_t __stdcall GetSocketsCount(D2UnitStrc * pUnit) {
     }
 }
 
-uint32_t __stdcall ItemsGetGemApplyType(uint32_t nItemClassId) {
+uint32_t __stdcall GetGemApplyType(uint32_t nItemClassId) {
     D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::ItemsGetLine(nItemClassId);
     if (!pItemsTxt) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf28);
@@ -1565,7 +1565,7 @@ uint32_t __stdcall GetItemsTxtGemApplyType(D2UnitStrc * pUnit) {
 
       {
         int nClassId = UnitGetClass(pUnit);
-        uVar1 = ItemsGetGemApplyType(nClassId);
+        uVar1 = GetGemApplyType(nClassId);
         return uVar1;
       }
     }
@@ -1582,7 +1582,7 @@ uint32_t __stdcall ItemTypesCheckEquivalence(uint32_t nItemClassId, eD2ItemTypes
       return 0;
     }
 
-    eD2ItemTypes eType1 = ItemsGetType(nItemClassId);
+    eD2ItemTypes eType1 = GetType(nItemClassId);
     if (!((int)eType1 >= 0 && (int)eType1 < sgptDataTable->nTxtItemTypesSize)) {
       return 0;
     }
@@ -1617,7 +1617,7 @@ uint32_t __stdcall ITEMSIsA(D2UnitStrc * pUnit, eD2ItemTypes eItemType) {
     }
     if ((int)eItemType >= 0 && (int)eItemType < sgptDataTable->nTxtItemTypesSize) {
       eD2ItemTypes eItemType1;
-      eItemType1 = ItemsGetType(GetClassIdInline(pUnit));
+      eItemType1 = GetType(GetClassIdInline(pUnit));
       if (Fog::BitBuffer::gadwBitMasks[eItemType & ITEMTYPE_Hammer] & *(uint32_t*)((uint8_t*)sgptDataTable->pTxtItemTypesUnknown + (sgptDataTable->nItemTypesEquivRowDwords * eItemType1 + ((int)eItemType >> 5)) * 4)) {
         return 1;
       }
@@ -1637,7 +1637,7 @@ uint32_t __stdcall ITEMSIsA(D2UnitStrc * pUnit, eD2ItemTypes eItemType) {
 }
 
 // 1.14d mac: 001747a7
-uint32_t __stdcall ItemsGetBitFieldAnd0x01(uint32_t nItemClassId) {
+uint32_t __stdcall GetBitFieldAnd0x01(uint32_t nItemClassId) {
     D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::ItemsGetLine(nItemClassId);
     if (!pItemsTxt) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1040);
@@ -1648,7 +1648,7 @@ uint32_t __stdcall ItemsGetBitFieldAnd0x01(uint32_t nItemClassId) {
 }
 
 // 1.14d mac: 001747f5
-uint32_t __stdcall ItemsGetBitFieldAnd0x02(uint32_t nItemClassId) {
+uint32_t __stdcall GetBitFieldAnd0x02(uint32_t nItemClassId) {
     D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::ItemsGetLine(nItemClassId);
     if (!pItemsTxt) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x104a);
@@ -1658,7 +1658,7 @@ uint32_t __stdcall ItemsGetBitFieldAnd0x02(uint32_t nItemClassId) {
     return pItemsTxt->dwBitfield1 & 2;
 }
 
-uint32_t __stdcall ItemsGetBitFieldAnd0x04(uint32_t nItemClassId) {
+uint32_t __stdcall GetBitFieldAnd0x04(uint32_t nItemClassId) {
     D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::ItemsGetLine(nItemClassId);
     if (!pItemsTxt) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1054);
@@ -1669,7 +1669,7 @@ uint32_t __stdcall ItemsGetBitFieldAnd0x04(uint32_t nItemClassId) {
 }
 
 // 1.14d mac: 00174845
-uint32_t __stdcall ItemsIsNotQuestOrHammerType(uint32_t nItemClassId) {
+uint32_t __stdcall IsNotQuestOrHammerType(uint32_t nItemClassId) {
     D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::ItemsGetLine(nItemClassId);
     if (!pItemsTxt) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x105e);
@@ -1791,7 +1791,7 @@ int32_t __stdcall GetItemDataPlayerGUID(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 00174b05
-BOOL __stdcall ItemsCheckIfHasClass(uint32_t nItemClassId) {
+BOOL __stdcall CheckIfHasClass(uint32_t nItemClassId) {
     D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::ItemsGetLine(nItemClassId);
     if (!pItemsTxt) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x68d);
@@ -1869,7 +1869,7 @@ uint16_t __stdcall GetWeaponAnimClass(D2UnitStrc * pUnit) {
     return 0;
 }
 
-BOOL __stdcall ItemsCheckTransmogrify(uint32_t nItemClassId) {
+BOOL __stdcall CheckTransmogrify(uint32_t nItemClassId) {
     D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::ItemsGetLine(nItemClassId);
     if (!pItemsTxt) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1155);
@@ -1893,7 +1893,7 @@ int32_t __stdcall CheckItemsTxtTransmogrify(D2UnitStrc * pUnit) {
 
       {
         int nClassId = UnitGetClass(pUnit);
-        BVar1 = ItemsCheckTransmogrify(nClassId);
+        BVar1 = CheckTransmogrify(nClassId);
         return BVar1;
       }
     }
@@ -1915,7 +1915,7 @@ int32_t __stdcall CheckItemDataItemQualityIsMagicOrBetter(D2UnitStrc * pUnit) {
 static inline BOOL CheckItemFlagInline(D2UnitStrc * pUnit, eD2ItemFlag eItemFlag);
 
 BOOL __stdcall CheckItemDataD2ItemFlagMonster(D2UnitStrc * pUnit) {
-    if (!CheckItemFlagInline(pUnit, ITEMFLAG_MONSTER) && ItemsIsNotQuestOrHammerType(!pUnit ? -1 : UnitGetClass(pUnit))) {
+    if (!CheckItemFlagInline(pUnit, ITEMFLAG_MONSTER) && IsNotQuestOrHammerType(!pUnit ? -1 : UnitGetClass(pUnit))) {
       return 1;
     }
 
@@ -2713,7 +2713,7 @@ D2_INLINE eD2ItemTypes __stdcall GetItemDataType(D2UnitStrc * pUnit) {
     }
 
     int nClassId = UnitGetClass(pUnit);
-    eD2ItemTypes eItemType = ItemsGetType(nClassId);
+    eD2ItemTypes eItemType = GetType(nClassId);
     return eItemType;
 }
 
@@ -2991,7 +2991,7 @@ D2_INLINE int32_t __stdcall GetTxtItemTypesStaffmods(D2UnitStrc * pUnit) {
     return CLASS_COUNT;
 }
 
-// ItemsGetGemSockets as its callers inlined it: the byte, or 0 without a record.
+// GetGemSockets as its callers inlined it: the byte, or 0 without a record.
 static inline uint8_t GetGemSocketsInline(int nClassId) {
     D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::ItemsGetLine(nClassId);
     if (!pItemsTxt) {
@@ -3432,7 +3432,7 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_25(D2UnitStrc * p
 BOOL __stdcall IsValidImbumeItem(D2UnitStrc * pUnit) {
     if (GetItemDataType(pUnit) != ITEMTYPE_Gold && !CheckItemFlagInline(pUnit, ITEMFLAG_MONSTER)) {
       const int nClassId = UnitGetClass(pUnit);
-      if (!ItemsGetBitFieldAnd0x01(nClassId)) {
+      if (!GetBitFieldAnd0x01(nClassId)) {
         return 0;
       }
       if (!FlagBit_D2UnitStrc_eUnitFlagsEx_25(pUnit) && GetTxtItemTypesThrowable(pUnit)) {

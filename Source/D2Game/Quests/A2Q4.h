@@ -57,9 +57,9 @@ void __fastcall PlayerStartedGameCallback(struct D2QuestDataStrc * pQuestData, s
 // A2Q4 - OnHoradricStaffAssembled. Entry point fired when the Horadric Staff is assembled (the prerequisite that unlocks the Arcane Sanctuary). If quest not yet introduced -> OnJournalActivate (open the Sanctuary entrance). Otherwise set stateFlag 1 if zero, and if no prior progress broadcast quest state 1 via SetStateAndBroadcast(NotifyArcaneComplete).
 void __fastcall OnHoradricStaffAssembled(::SGAMEDATA * pGame);
 // A2Q4 - StubNoop1. Empty quest-table slot stub (returns nothing). No quest-state effect.
-void __fastcall OnJerhynCreatedNoOp(::SGAMEDATA * pGame, struct D2RoomStrc * pRoom, int32_t nX, int32_t nY);
+void __fastcall OnJerhynCreated(::SGAMEDATA * pGame, struct D2RoomStrc * pRoom, int32_t nX, int32_t nY);
 // A2Q4 - StubNoop2. Empty quest-table slot stub. No quest-state effect.
-void __fastcall OnAct2Guard2CreatedNoOp(::SGAMEDATA * pGame, struct D2RoomStrc * pRoom, int32_t nX, int32_t nY);
+void __fastcall OnAct2Guard2Created(::SGAMEDATA * pGame, struct D2RoomStrc * pRoom, int32_t nX, int32_t nY);
 // A2Q4 - CheckJerhynGateOpen. One-shot edge detector: returns 1 the first time Jerhyn's initial-talk flag is set and the gate has not yet been opened (then latches bJerhynGateOpened). Used to open the Lut Gholein palace harem gate once Jerhyn has been spoken to.
 BOOL __fastcall CheckJerhynGateOpen(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
 // A2Q4 - BlockHaremRoomForPlayerAccess. Spawns a blocking object (classId 0x13e) just in front of the player to wall off the harem/palace room until the quest opens it. Tries player-pos offset, then a fallback offset; on success marks the substruct occupied and records the object GUID.
@@ -77,7 +77,7 @@ BOOL __fastcall GetSummonerCoords(::SGAMEDATA * pGame, struct D2CoordStrc * pCoo
 BOOL __fastcall CheckJustCompleted(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
 // A2Q4 Horazon's Journal operate fn (OperateFn 42, Arcane Sanctuary). Sets the object death/update event, sends NPC-info packet 0x18c, records the room, and if the quest is introduced and below state 5 advances it to 5 and runs the per-player iterators CheckArcaneAndReward, SetCannotComplete and CheckJustCompleted. Reading it opens the way to the Canyon of the Magi.
 // Slot from objects.txt OperateFn 42.
-BOOL __fastcall ObjOpReadHorazonsJournal(struct D2ObjectOperateFnArg * pOperation);
+BOOL __fastcall OperateFuncReadHorazonsJournal(struct D2ObjectOperateFnArg * pOperation);
 // A2Q4 \"The Arcane Sanctuary\" — object init-fn for the Sanctuary portal and Palace Cellar Level 3 objects. Reads the A1Q4 quest-specific sSub to determine whether the object is in LEVEL_ArcaneSanctuary (syncs nPortalGUID[1] slot) or LEVEL_PalaceCellarLevel3 (syncs field_0x2C slot). Sets the object update flag and schedules its first activation event using the object's FrameCnt[1]. No quest-record state writes.
 void __fastcall InitFuncArcaneSanctuaryPortal(struct D2ObjectInitFnArg * pInitArg);
 // A2Q4 - SetObjectOperateState. Toggles the two paired Sanctuary-portal substate fields when an object is operated. nParam 0x4a: if Cellar field unset, set it to 1 and mark portal substate 2. nParam 0x36: if portal substate unset, set portal 1 and Cellar field 2. Keeps the Cellar<->Sanctuary portal pair consistent. No quest-record writes.

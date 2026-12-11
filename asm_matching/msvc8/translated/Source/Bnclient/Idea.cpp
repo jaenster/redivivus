@@ -172,7 +172,7 @@ namespace Bnclient {
 
 // IDEA cipher encrypt/decrypt dispatch: selects the key schedule at index nKeyScheduleIdx from g_IDEAKeySchedules (stride 0x68) and calls IDEACrypt on pPlaintext→pCiphertext. Used for SID/BNCS session encryption.
 // 1.14d mac: 0005b913
-void __fastcall SIDIDEAEncryptDecrypt(int32_t nKeyScheduleIdx, uint16_t * pPlaintext, short * pCiphertext) {
+void __fastcall IDEAEncryptDecrypt(int32_t nKeyScheduleIdx, uint16_t * pPlaintext, short * pCiphertext) {
     _net_sid::IDEACrypt(pPlaintext, pCiphertext, (uint16_t*)(g_IDEAKeySchedules + nKeyScheduleIdx * 0x68));
 }
 

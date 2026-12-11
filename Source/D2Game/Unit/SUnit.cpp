@@ -509,7 +509,7 @@ void __fastcall ClearUpdateData(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
       pUnit->eUnitFlags &= ~(UNITFLAG_UPGRLIFENHITCLASS | UNITFLAG_HASEVENTSOUND);
       pUnit->eUnitFlagsEx &= -2168833;
       D2Common::DATATBLS::ItemStats::StatesClearGfxFlags(pUnit);
-      ItemProcessInventoryUpdates(pGame, pUnit);
+      ProcessInventoryUpdates(pGame, pUnit);
       bHasChangedStats = D2Common::Stats::StatsEx::IsOverlayPending(pUnit);
       if (bHasChangedStats) {
         D2Common::Stats::StatsEx::RemoveAllStatsFromOverlay(pUnit);
@@ -1815,7 +1815,7 @@ uint32_t __fastcall CanUseSkillOnTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
       return 0;
     }
 
-    D2SkillsTxt* pSkillsTxt = D2Common::Skills::SkillsGetLine(eSkill);
+    D2SkillsTxt* pSkillsTxt = D2Common::Skills::GetLine(eSkill);
     if (!(pSkillsTxt && pSkillsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2])) {
       return 0;
     }

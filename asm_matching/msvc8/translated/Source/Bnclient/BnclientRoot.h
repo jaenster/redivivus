@@ -21,7 +21,7 @@ struct D2Srp;
 namespace Bnclient {
 
 // Function declarations
-// Initializes the BNet lobby chat message queue via BNMessQueueInit, then returns a pointer to the global sgBNetClientCallbacks structure used for lobby chat callbacks.
+// Initializes the BNet lobby chat message queue via Init, then returns a pointer to the global sgBNetClientCallbacks structure used for lobby chat callbacks.
 struct D2BNetClientCallbacksStrc * __fastcall GetCallbacks();
 // Returns a pointer to the global sgBNetClientCallbacks structure (lobby chat message queue) without initialization; use GetCallbacks on first access.
 struct D2BNetClientCallbacksStrc * __stdcall GetCallbackTable();
@@ -31,9 +31,9 @@ int * __fastcall InitFilestream(int * pStream, int, char * szFilePath);
 void * __fastcall FreeCompressor(void * pCompressor, int, uint8_t bFreeMemory);
 void * __stdcall GetBnetLogFilestream();
 // @sourcefile .\BnSend.cpp
-void BNSendFreeUserProfileData();
+void FreeUserProfileData();
 // IDEA cipher encrypt/decrypt dispatch: selects the key schedule at index nKeyScheduleIdx from g_IDEAKeySchedules (stride 0x68) and calls IDEACrypt on pPlaintext→pCiphertext. Used for SID/BNCS session encryption.
-void __fastcall SIDIDEAEncryptDecrypt(int32_t nKeyScheduleIdx, uint16_t * pPlaintext, short * pCiphertext);
+void __fastcall IDEAEncryptDecrypt(int32_t nKeyScheduleIdx, uint16_t * pPlaintext, short * pCiphertext);
 // Initializes an IDEA key schedule from a 128-bit key (4 dwords at pdwKeyMaterial) into slot nKeyScheduleIdx of g_IDEAKeySchedules. bEncryptMode!=0: expand key directly (encrypt schedule); ==0: expand then invert (decrypt schedule). Stack-cookie guarded.
 void __fastcall IdeaInitialize(int32_t nKeyScheduleIdx, int32_t bEncryptMode, uint32_t * pdwKeyMaterial);
 void __fastcall SrpFreeContext(struct D2Srp * * ppContext);

@@ -190,7 +190,7 @@
       "calledFunctions": [
         "SendClientId2",
         "SRegLoadValue",
-        "SIDSend",
+        "Send",
         "__security_check_cookie"
       ],
       "usedTypes": [

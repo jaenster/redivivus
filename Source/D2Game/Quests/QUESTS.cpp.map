@@ -234,8 +234,8 @@
         "GetQuestDataByQuestNoInternal",
         "SetRescueTrigger",
         "sAttachToUnit",
-        "OnPlayerJoinNoop",
-        "OnPlayerJoinNoop"
+        "OnPlayerJoin",
+        "OnPlayerJoin"
       ],
       "usedTypes": [
         "D2QuestDataStrc",
@@ -1494,8 +1494,8 @@
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
         "DispatchMonsterCreateToA2Q4",
-        "OnJerhynCreatedNoOp",
-        "OnAct2Guard2CreatedNoOp"
+        "OnJerhynCreated",
+        "OnAct2Guard2Created"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -2790,7 +2790,7 @@
       ]
     },
     {
-      "name": "StubEmpty",
+      "name": "Unknown4",
       "address": "00545990",
       "lines": [
         {
@@ -2800,7 +2800,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "StubEmpty"
+        "Unknown4"
       ],
       "usedTypes": [
         "D2QuestArgStrc",

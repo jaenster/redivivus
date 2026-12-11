@@ -887,7 +887,7 @@ uint32_t __stdcall BnetDownloadFileII(void * lpThreadParam) {
         }
       }
 
-      BNFTPProcessFile(pDownloadCtx->nConnMode, pDownloadCtx->nFileType, pHeader->dwAdBannerId, pHeader->dwAdBannerExt, (LPCSTR)&pHeader->ftFileTime, pHeader->szFileName, pDownloadCtx->szOutputPath, pFileData, pHeader->dwFileSize, 0);
+      ProcessFile(pDownloadCtx->nConnMode, pDownloadCtx->nFileType, pHeader->dwAdBannerId, pHeader->dwAdBannerExt, (LPCSTR)&pHeader->ftFileTime, pHeader->szFileName, pDownloadCtx->szOutputPath, pFileData, pHeader->dwFileSize, 0);
       break;
 
     next_attempt:
@@ -951,7 +951,7 @@ void __fastcall InitiateFileDownload(int32_t pDownloadCtx, uint32_t dwDownloadFl
           sWriteFileWithTimestamp(szBufferInput, (LPCVOID)pCachedBuf, nCachedSize, pFileTime);
         }
 
-        BNFTPProcessFile(pDownloadCtx, dwDownloadFlags, eFileType, nOpcode, (LPCSTR)pFileTime, szBufferInput, szText2, pCachedBuf, (int32_t)nCachedSize, 1);
+        ProcessFile(pDownloadCtx, dwDownloadFlags, eFileType, nOpcode, (LPCSTR)pFileTime, szBufferInput, szText2, pCachedBuf, (int32_t)nCachedSize, 1);
         Cache::FreeMem(pCachedBuf, nCachedSize);
         return;
       }
@@ -999,7 +999,7 @@ void __fastcall InitiateFileDownload(int32_t pDownloadCtx, uint32_t dwDownloadFl
 // Processes downloaded BNFTP files: version info, cache files, ads, bnserver.ini, and ExtraWork DLLs. Handles extraction, loading, and cleanup.
 // EDX nDownloadFlags: download context +0x22c (file download) or 2 (patch download); not read here.
 // 1.14d mac: 000527c1
-void __fastcall BNFTPProcessFile(int32_t nOpcode, uint32_t nDownloadFlags, uint32_t eFileType, uint32_t pModTime, LPCSTR szSourcePath, char * szDestPath, char * pPoolMgr, void * nSize, int32_t bDeleteSource, int32_t bIsExtraWork) {
+void __fastcall ProcessFile(int32_t nOpcode, uint32_t nDownloadFlags, uint32_t eFileType, uint32_t pModTime, LPCSTR szSourcePath, char * szDestPath, char * pPoolMgr, void * nSize, int32_t bDeleteSource, int32_t bIsExtraWork) {
     switch (nOpcode) {
       case -0x7ffffffd: {
         D2BnAdInfoStrc sAdInfo;
@@ -1033,8 +1033,8 @@ void __fastcall BNFTPProcessFile(int32_t nOpcode, uint32_t nDownloadFlags, uint3
         BnSend::SendDisplayAd(szDestPath, pPoolMgr);
         char szMessage[512];
         sprintf(szMessage, "<Received Ad: %s, %s>\n", sAdInfo.szFileName, sAdInfo.szUrl);
-        BNMessQueueEnqueueString(1, szMessage);
-        BNMessQueueEnqueueBytes(3, (char*)&sAdInfo, sizeof(sAdInfo));
+        EnqueueString(1, szMessage);
+        EnqueueBytes(3, (char*)&sAdInfo, sizeof(sAdInfo));
         break;
       }
       case -0x7ffffffe: {
@@ -1104,7 +1104,7 @@ void __fastcall BNFTPProcessFile(int32_t nOpcode, uint32_t nDownloadFlags, uint3
             sExtraWork.wLength = 4;
             *(uint32_t*)sExtraWork.abWorkData = nLocale;
             if (pExtraWork(&sExtraWork)) {
-              BnSend::SIDSend(0x4b, (char*)&sExtraWork, sExtraWork.wLength + 4);
+              BnSend::Send(0x4b, (char*)&sExtraWork, sExtraWork.wLength + 4);
             } else {
               Debug::BnclientDebugTrace3("<ERROR: ExtraWork DLL indicated failure!>");
             }
@@ -1167,7 +1167,7 @@ uintptr_t __fastcall InitiatePatchDownload(BYTE * pPatchList, uint32_t nSize) {
       /* FILETIME * lpFileTime2 for CompareFileTime */ /* FILETIME * lpFileTime1 for CompareFileTime */ nTimeCmp = CompareFileTime(&ftZero, &ftCacheTime);
       if (!nTimeCmp) {
         sWriteFileWithTimestamp((LPCSTR)pPatchList, (LPCVOID)pCacheData, dwCachedSize, &ftZero);
-        BNFTPProcessFile(-0x7ffffffe, 2, 0, 0, (LPCSTR)&ftZero, (char*)pPatchList, nullptr, pCacheData, dwCachedSize, 1);
+        ProcessFile(-0x7ffffffe, 2, 0, 0, (LPCSTR)&ftZero, (char*)pPatchList, nullptr, pCacheData, dwCachedSize, 1);
         Cache::FreeMem(pCacheData, dwCachedSize);
         return 0;
       }

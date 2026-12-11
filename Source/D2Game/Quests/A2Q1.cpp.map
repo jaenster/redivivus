@@ -552,7 +552,7 @@
       ]
     },
     {
-      "name": "OnPlayerJoinNoop",
+      "name": "OnPlayerJoin",
       "address": "005991b0",
       "lines": [
         {
@@ -562,7 +562,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q1",
       "calledFunctions": [
-        "OnPlayerJoinNoop"
+        "OnPlayerJoin"
       ],
       "usedTypes": [
         "D2QuestDataStrc",

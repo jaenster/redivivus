@@ -965,7 +965,7 @@
         "CltDoFuncBowShootArrow",
         "HasWeaponDrawn",
         "GetConfirmedTargetUnit",
-        "AnimOnSkillCastStub",
+        "AnimOnSkillCast",
         "GetArrowModifierSkill",
         "CreateMissileAtSkillTarget"
       ],

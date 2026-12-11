@@ -139,7 +139,7 @@
       "namespace": "D2MCPClient::McpConnect",
       "calledFunctions": [
         "HasPeerName",
-        "D2QSocketGetSafesock",
+        "GetSafesock",
         "GetPeerNameDoesReturn"
       ],
       "usedTypes": [
@@ -264,7 +264,7 @@
       "dh": "a191825f"
     },
     {
-      "name": "MCPStateGetConnectionEstablished",
+      "name": "GetConnectionEstablished",
       "address": "00449c10",
       "lines": [
         {
@@ -274,12 +274,12 @@
       ],
       "namespace": "D2MCPClient::McpConnect",
       "calledFunctions": [
-        "MCPStateGetConnectionEstablished"
+        "GetConnectionEstablished"
       ],
       "dh": "f9533be7"
     },
     {
-      "name": "MCPStateSetConnectionEstablished",
+      "name": "SetConnectionEstablished",
       "address": "00449c20",
       "lines": [
         {
@@ -289,7 +289,7 @@
       ],
       "namespace": "D2MCPClient::McpConnect",
       "calledFunctions": [
-        "MCPStateSetConnectionEstablished"
+        "SetConnectionEstablished"
       ],
       "dh": "e9543864",
       "paramStorage": [
@@ -300,7 +300,7 @@
       ]
     },
     {
-      "name": "MCPStateGetCharLogonSuccess",
+      "name": "GetCharLogonSuccess",
       "address": "00449c30",
       "lines": [
         {
@@ -310,12 +310,12 @@
       ],
       "namespace": "D2MCPClient::McpConnect",
       "calledFunctions": [
-        "MCPStateGetCharLogonSuccess"
+        "GetCharLogonSuccess"
       ],
       "dh": "aabdc53e"
     },
     {
-      "name": "MCPStateSetCharLogonSuccess",
+      "name": "SetCharLogonSuccess",
       "address": "00449c40",
       "lines": [
         {
@@ -325,7 +325,7 @@
       ],
       "namespace": "D2MCPClient::McpConnect",
       "calledFunctions": [
-        "MCPStateSetCharLogonSuccess"
+        "SetCharLogonSuccess"
       ],
       "dh": "040ec99f",
       "paramStorage": [
@@ -336,7 +336,7 @@
       ]
     },
     {
-      "name": "MCPStateGetJoinGameSuccess",
+      "name": "GetJoinGameSuccess",
       "address": "00449c50",
       "lines": [
         {
@@ -346,12 +346,12 @@
       ],
       "namespace": "D2MCPClient::McpConnect",
       "calledFunctions": [
-        "MCPStateGetJoinGameSuccess"
+        "GetJoinGameSuccess"
       ],
       "dh": "5a91f99e"
     },
     {
-      "name": "MCPStateSetJoinGameSuccess",
+      "name": "SetJoinGameSuccess",
       "address": "00449c60",
       "lines": [
         {
@@ -361,7 +361,7 @@
       ],
       "namespace": "D2MCPClient::McpConnect",
       "calledFunctions": [
-        "MCPStateSetJoinGameSuccess"
+        "SetJoinGameSuccess"
       ],
       "dh": "e5684b84",
       "paramStorage": [
@@ -372,7 +372,7 @@
       ]
     },
     {
-      "name": "MCPStateGetCreateGameSuccess",
+      "name": "GetCreateGameSuccess",
       "address": "00449c70",
       "lines": [
         {
@@ -382,12 +382,12 @@
       ],
       "namespace": "D2MCPClient::McpConnect",
       "calledFunctions": [
-        "MCPStateGetCreateGameSuccess"
+        "GetCreateGameSuccess"
       ],
       "dh": "ca894a8b"
     },
     {
-      "name": "MCPStateSetCreateGameSuccess",
+      "name": "SetCreateGameSuccess",
       "address": "00449c80",
       "lines": [
         {
@@ -397,7 +397,7 @@
       ],
       "namespace": "D2MCPClient::McpConnect",
       "calledFunctions": [
-        "MCPStateSetCreateGameSuccess"
+        "SetCreateGameSuccess"
       ],
       "dh": "394e1ddf",
       "paramStorage": [
@@ -408,7 +408,7 @@
       ]
     },
     {
-      "name": "MCPStateSetListGameSuccess",
+      "name": "SetListGameSuccess",
       "address": "00449c90",
       "lines": [
         {
@@ -418,7 +418,7 @@
       ],
       "namespace": "D2MCPClient::McpConnect",
       "calledFunctions": [
-        "MCPStateSetListGameSuccess"
+        "SetListGameSuccess"
       ],
       "dh": "c083a8aa",
       "paramStorage": [
@@ -429,7 +429,7 @@
       ]
     },
     {
-      "name": "MCPStateGetListGameSuccess",
+      "name": "GetListGameSuccess",
       "address": "00449ca0",
       "lines": [
         {
@@ -439,12 +439,12 @@
       ],
       "namespace": "D2MCPClient::McpConnect",
       "calledFunctions": [
-        "MCPStateGetListGameSuccess"
+        "GetListGameSuccess"
       ],
       "dh": "9d47ca70"
     },
     {
-      "name": "MCPStateGetCharDeleteSuccess",
+      "name": "GetCharDeleteSuccess",
       "address": "00449cb0",
       "lines": [
         {
@@ -454,12 +454,12 @@
       ],
       "namespace": "D2MCPClient::McpConnect",
       "calledFunctions": [
-        "MCPStateGetCharDeleteSuccess"
+        "GetCharDeleteSuccess"
       ],
       "dh": "e493e03c"
     },
     {
-      "name": "MCPStateSetCharDeleteSuccess",
+      "name": "SetCharDeleteSuccess",
       "address": "00449cc0",
       "lines": [
         {
@@ -469,7 +469,7 @@
       ],
       "namespace": "D2MCPClient::McpConnect",
       "calledFunctions": [
-        "MCPStateSetCharDeleteSuccess"
+        "SetCharDeleteSuccess"
       ],
       "dh": "b666c250",
       "paramStorage": [
@@ -574,7 +574,7 @@
       "dh": "560edf88"
     },
     {
-      "name": "MCPStateGetCharUpgradeSuccess",
+      "name": "GetCharUpgradeSuccess",
       "address": "00449d80",
       "lines": [
         {
@@ -584,7 +584,7 @@
       ],
       "namespace": "D2MCPClient::McpConnect",
       "calledFunctions": [
-        "MCPStateGetCharUpgradeSuccess"
+        "GetCharUpgradeSuccess"
       ],
       "usedTypes": [
         "uint32_t"
@@ -592,7 +592,7 @@
       "dh": "1c940373"
     },
     {
-      "name": "MCPStateSetCharUpgradeSuccess",
+      "name": "SetCharUpgradeSuccess",
       "address": "00449d90",
       "lines": [
         {
@@ -602,7 +602,7 @@
       ],
       "namespace": "D2MCPClient::McpConnect",
       "calledFunctions": [
-        "MCPStateSetCharUpgradeSuccess"
+        "SetCharUpgradeSuccess"
       ],
       "dh": "cd42a0da",
       "paramStorage": [
@@ -613,7 +613,7 @@
       ]
     },
     {
-      "name": "MCPStateGetCharCreateSuccess",
+      "name": "GetCharCreateSuccess",
       "address": "00449da0",
       "lines": [
         {
@@ -623,7 +623,7 @@
       ],
       "namespace": "D2MCPClient::McpConnect",
       "calledFunctions": [
-        "MCPStateGetCharCreateSuccess"
+        "GetCharCreateSuccess"
       ],
       "usedTypes": [
         "uint32_t"
@@ -631,7 +631,7 @@
       "dh": "8bea795b"
     },
     {
-      "name": "MCPStateSetCharCreateSuccess",
+      "name": "SetCharCreateSuccess",
       "address": "00449db0",
       "lines": [
         {
@@ -641,7 +641,7 @@
       ],
       "namespace": "D2MCPClient::McpConnect",
       "calledFunctions": [
-        "MCPStateSetCharCreateSuccess"
+        "SetCharCreateSuccess"
       ],
       "dh": "0720cdaa",
       "paramStorage": [
@@ -670,7 +670,7 @@
       "dh": "5680e835"
     },
     {
-      "name": "MCPStateSetD2GSConnectReady",
+      "name": "SetD2GSConnectReady",
       "address": "00449dd0",
       "lines": [
         {
@@ -680,7 +680,7 @@
       ],
       "namespace": "D2MCPClient::McpConnect",
       "calledFunctions": [
-        "MCPStateSetD2GSConnectReady"
+        "SetD2GSConnectReady"
       ],
       "dh": "c41d219d",
       "paramStorage": [
@@ -761,7 +761,7 @@
       ]
     },
     {
-      "name": "MCPStateGetJoinTimestamp",
+      "name": "GetJoinTimestamp",
       "address": "00449e20",
       "lines": [
         {
@@ -771,7 +771,7 @@
       ],
       "namespace": "D2MCPClient::McpConnect",
       "calledFunctions": [
-        "MCPStateGetJoinTimestamp"
+        "GetJoinTimestamp"
       ],
       "usedTypes": [
         "uint32_t"
@@ -779,7 +779,7 @@
       "dh": "d2c31f37"
     },
     {
-      "name": "MCPStateSetJoinTimestamp",
+      "name": "SetJoinTimestamp",
       "address": "00449e30",
       "lines": [
         {
@@ -789,7 +789,7 @@
       ],
       "namespace": "D2MCPClient::McpConnect",
       "calledFunctions": [
-        "MCPStateSetJoinTimestamp"
+        "SetJoinTimestamp"
       ],
       "dh": "9ced6a7a",
       "paramStorage": [
@@ -900,7 +900,7 @@
         "McpConnectionLoop",
         "SendStartUp",
         "GetTickCount",
-        "D2QSocketGetSafesock",
+        "GetSafesock",
         "GetPeerNameDoesReturn"
       ],
       "usedTypes": [
@@ -932,7 +932,7 @@
         "D2QSSocketInit",
         "SetCallbackHandler1",
         "MCPCreateConnectionThread",
-        "D2QSocketGetSafesock",
+        "GetSafesock",
         "GetSocketStatusAndWsaResultToArguments",
         "BlockSocketIfValid",
         "SendWithTimeout",

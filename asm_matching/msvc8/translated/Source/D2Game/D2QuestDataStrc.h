@@ -624,7 +624,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2QuestDataA4Q2Strc {
 #ifndef D2_DEFINED_D2QuestDataA4Q3Strc
 #define D2_DEFINED_D2QuestDataA4Q3Strc
 struct D2QuestDataA4Q3Strc {
-    /* 0x00 */ uint16_t nForgeStage; // Hellforge object stage: 0 untouched, 2 when the soulstone is placed, 3 when the 3rd hammer strike smashes it (ObjOpHellforgeSmash 0x005b5c10)
+    /* 0x00 */ uint16_t nForgeStage; // Hellforge object stage: 0 untouched, 2 when the soulstone is placed, 3 when the 3rd hammer strike smashes it (OperateFuncHellforgeSmash 0x005b5c10)
     /* 0x02 */ uint8_t bForgeQuestAccepted; // Cain talked - quest accepted
     /* 0x03 */ uint8_t bDropActive; // Forge rune drop sequence active
     /* 0x04 */ uint8_t bSetupUpdateFlag; // Unit setup update flag set
@@ -632,7 +632,7 @@ struct D2QuestDataA4Q3Strc {
     /* 0x06 */ uint8_t field_0x06; // padding
     /* 0x07 */ uint8_t field_0x07; // padding
     /* 0x08 */ int nGemQuality; // Gem quality level for drops (4->1)
-    /* 0x0C */ int nHammerStrikeCount; // Number of Hellforge Hammer strikes on the anvil; smash only fires on the 3rd (ObjOpHellforgeSmash 0x005b5c10)
+    /* 0x0C */ int nHammerStrikeCount; // Number of Hellforge Hammer strikes on the anvil; smash only fires on the 3rd (OperateFuncHellforgeSmash 0x005b5c10)
     /* 0x10 */ int nHammerDropCount; // Count of Hfh items dropped/held
     /* 0x14 */ int nItemsToDrop; // Items to drop per quality iteration
     /* 0x18 */ int field_0x18; // reserved

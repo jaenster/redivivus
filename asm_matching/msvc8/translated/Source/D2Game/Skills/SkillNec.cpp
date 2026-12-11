@@ -208,7 +208,7 @@ BOOL __fastcall SrvStFuncIsGroundItemForIronGolem(::SGAMEDATA * pGame, D2UnitStr
       return 0;
     }
 
-    uint32_t nItemType = D2Common::ITEMS::Items::ItemsGetBitFieldAnd0x02(UnitGetClass(pTarget));
+    uint32_t nItemType = D2Common::ITEMS::Items::GetBitFieldAnd0x02(UnitGetClass(pTarget));
     if (!nItemType) {
       return 0;
     }
@@ -1809,7 +1809,7 @@ BOOL __fastcall ItemEventAuraThornsWithLifeSteal(::SGAMEDATA * pGame, uint32_t n
     }
 
     int32_t nLevel = nSkillLvl;
-    D2SkillsTxt* pSkillTxt = D2Common::Skills::SkillsGetLine(eSkill);
+    D2SkillsTxt* pSkillTxt = D2Common::Skills::GetLine(eSkill);
     if (!pSkillTxt) {
       return 0;
     }
@@ -1917,7 +1917,7 @@ BOOL __fastcall ItemEventAuraHealTarget(::SGAMEDATA * pGame, uint32_t nUnitEvent
     }
 
     int32_t nSkillLvlCast = nSkillLvl;
-    D2SkillsTxt* pSkillTxt = D2Common::Skills::SkillsGetLine(eSkill);
+    D2SkillsTxt* pSkillTxt = D2Common::Skills::GetLine(eSkill);
     if (!pSkillTxt) {
       return 0;
     }

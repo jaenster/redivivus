@@ -22,9 +22,9 @@ namespace D2Client { namespace _Utils {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
-void __fastcall OnUnitModeChangeNoOp(struct D2UnitStrc * pUnit);
-void __stdcall OnUnitModeChangeNoOp2();
-void __fastcall AnimOnSkillCastStub(struct D2UnitStrc * pUnit, struct D2UnitStrc * pTargetUnit);
+void __fastcall OnUnitModeChange(struct D2UnitStrc * pUnit);
+void __stdcall OnUnitModeChange2();
+void __fastcall AnimOnSkillCast(struct D2UnitStrc * pUnit, struct D2UnitStrc * pTargetUnit);
 float __stdcall SqrtFloat(float fInput);
 float CIsqrtThunk(float fValue);
 int32_t __fastcall RollRandomNumerUpToArgument(int32_t nNumber);
@@ -32,8 +32,8 @@ int32_t __fastcall RollRandomNumber(int32_t nMin, int32_t nMax);
 int32_t __fastcall RollRandomNumberTimesTwo(int32_t nRange);
 float __stdcall CalcHypotenuse(float a, float b);
 float __stdcall CalcHypotenusePowered(float fX, float fY);
-void __stdcall AnimOnSkillCastStub2();
-void __stdcall AnimOnSkillCastStub3();
+void __stdcall AnimOnSkillCast2();
+void __stdcall AnimOnSkillCast3();
 #endif // D2_MODULE_D2Client
 
 }} // namespace D2Client::_Utils

@@ -446,7 +446,7 @@
         "sprintf",
         "ImageLoadDC6Ex",
         "memset",
-        "CelCmpGetDC6BlockFromGfxData",
+        "GetDC6BlockFromGfxData",
         "GetDC6Height",
         "GetDC6Width"
       ],

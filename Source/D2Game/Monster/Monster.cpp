@@ -624,7 +624,7 @@ static void __stdcall sInitStats(::SGAMEDATA * pGame, D2RoomStrc * pRoom, D2Mons
       }
     }
 
-    D2Common::Monsters::MONSTERS::OnInitMonsterNoOp3(pUnit, monLevelData.nMonsterSkillBonus);
+    D2Common::Monsters::MONSTERS::OnInitMonster3(pUnit, monLevelData.nMonsterSkillBonus);
     if (pMonStats2Txt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1]) {
       pUnit->eUnitFlags |= UNITFLAG_CANBEATTACKED;
     }

@@ -21,7 +21,7 @@ namespace D2Common { namespace Skills {
 
 #ifndef D2_DEFINED_INLINE_0045c4b0
 #define D2_DEFINED_INLINE_0045c4b0
-__declspec(noinline) inline D2SkillsTxt * __fastcall SkillsGetLine(eD2Skills eSkill) {
+__declspec(noinline) inline D2SkillsTxt * __fastcall GetLine(eD2Skills eSkill) {
     if ((int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
       return ITEMS::Items::sgptDataTable->pTxtSkills + eSkill;
     }
@@ -30,7 +30,7 @@ __declspec(noinline) inline D2SkillsTxt * __fastcall SkillsGetLine(eD2Skills eSk
 }
 #endif // D2_DEFINED_INLINE_0045c4b0
 
-// SkillsGetLine as the game inlines it at its call sites.
+// GetLine as the game inlines it at its call sites.
 static inline D2SkillsTxt * TXT_Skills_GetLineInline(eD2Skills eSkill) {
     if ((int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
       return ITEMS::Items::sgptDataTable->pTxtSkills + eSkill;
@@ -108,7 +108,7 @@ inline int32_t __fastcall MissileGetBoltSpeed(int32_t nSkillId, int32_t nSkillLe
 
 #ifndef D2_DEFINED_INLINE_004e6ca0
 #define D2_DEFINED_INLINE_004e6ca0
-__declspec(noinline) inline int32_t __fastcall SkillsGetSkillRange(eD2Skills eSkill, int32_t pnSkillLevel) {
+__declspec(noinline) inline int32_t __fastcall GetSkillRange(eD2Skills eSkill, int32_t pnSkillLevel) {
     D2SkillsTxt* pSkillsTxtLine = (int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxtLine) {
       return 0;

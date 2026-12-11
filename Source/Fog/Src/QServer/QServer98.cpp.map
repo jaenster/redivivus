@@ -121,7 +121,7 @@
         "HacklCheckAndResetHacklistEntry",
         "IsPerIpLimitReached",
         "CheckIpConnectionRate",
-        "LogManagerTraceToModuleLog",
+        "TraceToModuleLog",
         "BanIpAddress",
         "CloseSocket",
         "QSrvAddClient",

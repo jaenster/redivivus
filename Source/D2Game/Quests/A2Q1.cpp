@@ -480,7 +480,7 @@ void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
 
 // A2Q1 on-player-join hook: no-op (ret). A2Q1 does its join-time record reconciliation in callback[0xd] (Q09_Callback_13) instead, so this slot is intentionally empty.
 // 1.14d mac: 0022226a
-void __fastcall OnPlayerJoinNoop(::SGAMEDATA * pGame, D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit) {
+void __fastcall OnPlayerJoin(::SGAMEDATA * pGame, D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit) {
 
 }
 

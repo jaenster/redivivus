@@ -122,7 +122,7 @@ inline void * __fastcall GetPtrByBlockPtr(D2FogHeapBlockHdrStrc * pBlockHdr) {
     return pDVar1;
 }
 
-uint32_t __stdcall SMemExtractBucketIndex(uint32_t nHeapId) {
+uint32_t __stdcall ExtractBucketIndex(uint32_t nHeapId) {
     return nHeapId & 0xff;
 }
 
@@ -179,7 +179,7 @@ static D2FogHeapDescStrc * __stdcall LockHeapByBlockPtr(uint32_t * pnOutBucket, 
     return nHeapDescOffset;
 }
 
-static inline D2FogHeapDescStrc * __stdcall SMemFindHeapByHash(int * pnOutBucket, int32_t nFlags, uint32_t nHash) {
+static inline D2FogHeapDescStrc * __stdcall FindHeapByHash(int * pnOutBucket, int32_t nFlags, uint32_t nHash) {
     uint32_t uBucketIndex = nHash & 0xff;
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(DebugMemoryCriticalSection + uBucketIndex);
     *pnOutBucket = uBucketIndex;
@@ -332,7 +332,7 @@ static uint32_t FreeBinIndex(uint32_t nSize) {
     return nBinIndex;
 }
 
-static void __stdcall SMemCalcAllocationLayout(uint32_t nSize, int * pnOutProtected, int * pnOutTotalSize, int * pnOutPadding, int * pnOutDebug) {
+static void __stdcall CalcAllocationLayout(uint32_t nSize, int * pnOutProtected, int * pnOutTotalSize, int * pnOutPadding, int * pnOutDebug) {
     *pnOutProtected = ProtectMemory || nSize > 0xfe87;
     *pnOutDebug = DebugMemory && !*pnOutProtected;
     int nHeaderSize = 8 + (*pnOutDebug ? 2 : 0) + (*pnOutProtected ? sizeof(void*) : nSize);
@@ -448,7 +448,7 @@ static void FreeHeapBlock(D2FogHeapBlockHdrStrc * pwBlock, D2FogHeapDescStrc * n
     g_SMemPendingCleanupHeap = nHeap;
 }
 
-static void SMemGetBlockDataAndSize(D2FogHeapBlockHdrStrc * pwBlockHdr, uint8_t * nBlockAddr, int * pnOutDataSize, int * pnOutHeaderSize) {
+static void GetBlockDataAndSize(D2FogHeapBlockHdrStrc * pwBlockHdr, uint8_t * nBlockAddr, int * pnOutDataSize, int * pnOutHeaderSize) {
     if (pwBlockHdr->byFlags & 4) {
       *pnOutDataSize = *reinterpret_cast<const int*>(nBlockAddr - (intptr_t)sizeof(D2FogLargeBlockHdrStrc));
       *pnOutHeaderSize = pwBlockHdr->byPadding + (int)(sizeof(D2FogHeapBlockHdrStrc) + sizeof(D2FogLargeBlockHdrStrc) + sizeof(void*));
@@ -490,7 +490,7 @@ static void __stdcall SatisfyFreeRequest(void * pObject, D2FogHeapDescStrc * pHe
     FreeHeapBlock(pBlock, pHeap);
 }
 
-static void __stdcall SMemCoalesceFreeBlocks(int * pnFreeTotal, D2FogHeapDescStrc * pHeap, D2FogHeapBlockHdrStrc * pBlock, int * pnUsedSize) {
+static void __stdcall CoalesceFreeBlocks(int * pnFreeTotal, D2FogHeapDescStrc * pHeap, D2FogHeapBlockHdrStrc * pBlock, int * pnUsedSize) {
     int nUsedSizeSnap = *pnUsedSize;
     D2FogHeapBlockHdrStrc* nBlockEnd = (D2FogHeapBlockHdrStrc*)((intptr_t)&pBlock->wBlockSize + (uint32_t)pBlock->wBlockSize);
     uint32_t nFreeSize = (uint32_t)pBlock->wBlockSize - nUsedSizeSnap;
@@ -684,12 +684,12 @@ void __stdcall FreeEmptyHeaps() {
 }
 
 // Grow, shrink or merge a heap block in place. The heap descriptor arrives in EAX.
-static int32_t __stdcall SMemReallocInPlace(D2FogHeapBlockHdrStrc * pBlock, int32_t nOldSize, uint32_t nNewSize, D2FogHeapDescStrc * pHeap) {
+static int32_t __stdcall ReallocInPlace(D2FogHeapBlockHdrStrc * pBlock, int32_t nOldSize, uint32_t nNewSize, D2FogHeapDescStrc * pHeap) {
     int nLayoutFlag;
     int nLayoutHigh;
     uint32_t nTotalSize;
     int nUsedSize;
-    SMemCalcAllocationLayout(nNewSize, &nLayoutHigh, (int*)&nTotalSize, &nUsedSize, &nLayoutFlag);
+    CalcAllocationLayout(nNewSize, &nLayoutHigh, (int*)&nTotalSize, &nUsedSize, &nLayoutFlag);
     if (nTotalSize > 0xffff || nLayoutHigh) {
       return 0;
     }
@@ -729,7 +729,7 @@ static int32_t __stdcall SMemReallocInPlace(D2FogHeapBlockHdrStrc * pBlock, int3
         pHeap->pWriteCursor = pGrowEnd;
       }
       pBlock->wBlockSize = (uint16_t)nMergedSize;
-      SMemCoalesceFreeBlocks(&nUsedSize, pHeap, pBlock, (int*)&nTotalSize);
+      CoalesceFreeBlocks(&nUsedSize, pHeap, pBlock, (int*)&nTotalSize);
       pBlock->wBlockSize = (uint16_t)nTotalSize;
       if ((void*)pGrowEnd != pHeap->pWriteCursor) {
         pGrowEnd->byFlags &= 0xef;
@@ -744,14 +744,14 @@ static int32_t __stdcall SMemReallocInPlace(D2FogHeapBlockHdrStrc * pBlock, int3
     return 1;
 }
 
-static void __stdcall SMemShrinkBlock(D2FogHeapBlockHdrStrc * pBlock, int32_t nOldSize, uint32_t nNewSize, D2FogHeapDescStrc * pHeap) {
+static void __stdcall ShrinkBlock(D2FogHeapBlockHdrStrc * pBlock, int32_t nOldSize, uint32_t nNewSize, D2FogHeapDescStrc * pHeap) {
     int nLayoutHigh;
     int nLayoutFlag;
     int32_t nTotalSize;
     int32_t nUsedSize;
-    SMemCalcAllocationLayout(nNewSize, &nLayoutHigh, &nTotalSize, &nUsedSize, &nLayoutFlag);
+    CalcAllocationLayout(nNewSize, &nLayoutHigh, &nTotalSize, &nUsedSize, &nLayoutFlag);
     uint8_t byHeaderFlags = pBlock->byFlags & 0xfe | nLayoutFlag != 0;
-    SMemCoalesceFreeBlocks(&nUsedSize, pHeap, pBlock, &nTotalSize);
+    CoalesceFreeBlocks(&nUsedSize, pHeap, pBlock, &nTotalSize);
     FillBlockHeaderAndSignatures(pHeap, pBlock, nTotalSize, nUsedSize, byHeaderFlags);
     pHeap->nBytesInUse += nNewSize - nOldSize;
 }
@@ -872,12 +872,12 @@ int32_t __stdcall SMemFindNextBlock(HSHEAP nHeapId, uint8_t * pPrevBlock, uint8_
     pnInfo[2] = ~(uint32_t)(pFoundBlock->byFlags >> 1) & 1;
     BOOL nValid = CheckValidBlock(pBlockData, 0, nullptr, 0);
     pnInfo[3] = nValid;
-    SMemGetBlockDataAndSize(pFoundBlock, pBlockData, pnInfo + 4, pnInfo + 5);
+    GetBlockDataAndSize(pFoundBlock, pBlockData, pnInfo + 4, pnInfo + 5);
 #elif D2_ARCH_X64 || D2_ARCH_ARM64
     pInfo->pBlock = pBlockData;
     pInfo->bAllocated = ~(uint32_t)(pFoundBlock->byFlags >> 1) & 1;
     pInfo->bValid = CheckValidBlock(pBlockData, 0, nullptr, 0);
-    SMemGetBlockDataAndSize(pFoundBlock, pBlockData, (int*)&pInfo->nBlockSize, (int*)&pInfo->nOverhead);
+    GetBlockDataAndSize(pFoundBlock, pBlockData, (int*)&pInfo->nBlockSize, (int*)&pInfo->nOverhead);
 #endif
     LeaveCriticalSection(DebugMemoryCriticalSection + nSlot);
     return 1;
@@ -1036,7 +1036,7 @@ int32_t __stdcall SMemGetSize(void * pObject, char * szSourceFile, int32_t nSour
     }
     pBlock = BlockFromObject(pObject);
 
-    SMemGetBlockDataAndSize(pBlock, (uint8_t*)pObject, &nSourceLine, (int*)&szSourceFile);
+    GetBlockDataAndSize(pBlock, (uint8_t*)pObject, &nSourceLine, (int*)&szSourceFile);
     return nSourceLine;
 }
 
@@ -1098,7 +1098,7 @@ HSHEAP __stdcall SMemHeapCreate(int32_t nReserved, uint32_t nMaxSize, uint32_t d
       }
 
       int nLockedBucket;
-      if (!SMemFindHeapByHash(&nLockedBucket, 1, gnSMemHeapIdCounter)) {
+      if (!FindHeapByHash(&nLockedBucket, 1, gnSMemHeapIdCounter)) {
         break;
       }
       if (nLockedBucket != -1) {
@@ -1213,7 +1213,7 @@ int32_t __stdcall SMemHeapSize(HSHEAP nHeapId, uint32_t dwFlags, void * pObject)
     }
 #endif
 
-    SMemGetBlockDataAndSize(pBlock, (uint8_t*)nBlockAddr, (int*)&nObject, (int*)&nHeapId);
+    GetBlockDataAndSize(pBlock, (uint8_t*)nBlockAddr, (int*)&nObject, (int*)&nHeapId);
     return nObject;
 }
 
@@ -1223,7 +1223,7 @@ static uint32_t * __stdcall AllocateHeapBlock(D2FogHeapDescStrc * pHeap, uint32_
     int nIsLargeAlloc;
     int32_t nUsedSize;
     uint32_t nTotalSize;
-    SMemCalcAllocationLayout(nSize, &nIsLargeAlloc, (int*)&nTotalSize, &nUsedSize, &nLayoutHigh);
+    CalcAllocationLayout(nSize, &nIsLargeAlloc, (int*)&nTotalSize, &nUsedSize, &nLayoutHigh);
     const uint32_t nShifted = nTotalSize >> 5;
     uint32_t nBinIndex = nShifted < 8 ? nShifted : 8;
     if ((uint32_t)pHeap->nFragCount >= 4 && !pHeap->aFreeBins[nBinIndex]) {
@@ -1295,7 +1295,7 @@ static uint32_t * __stdcall AllocateHeapBlock(D2FogHeapDescStrc * pHeap, uint32_
         pHeap->nFragCount--;
       }
 
-      SMemCoalesceFreeBlocks(&nUsedSize, pHeap, pAllocBlock, (int*)&nTotalSize);
+      CoalesceFreeBlocks(&nUsedSize, pHeap, pAllocBlock, (int*)&nTotalSize);
     } else {
       void** ppWriteCursor = &pHeap->pWriteCursor;
       uint32_t nNeededTotal = (char*)*ppWriteCursor - (char*)pHeap + nTotalSize;
@@ -1427,13 +1427,13 @@ static uint32_t * __stdcall SatisfyAllocRequest(D2FogHeapDescStrc * pHeap, uint3
 static uint32_t * __stdcall SatisfyReAllocRequest(int * pnLockIndex, D2FogHeapDescStrc * pHeap, void * pOldObject, D2FogHeapBlockHdrStrc * pBlock, uint8_t byFlags, uint32_t nNewSize) {
     int nHeaderOffset;
     uint32_t nOldSize;
-    SMemGetBlockDataAndSize(pBlock, (uint8_t*)pOldObject, (int*)&nOldSize, &nHeaderOffset);
+    GetBlockDataAndSize(pBlock, (uint8_t*)pOldObject, (int*)&nOldSize, &nHeaderOffset);
     void* pNewObject = nullptr;
     if (!(pBlock->byFlags & 4)) {
       if (nNewSize < nOldSize) {
-        SMemShrinkBlock(pBlock, nOldSize, nNewSize, pHeap);
+        ShrinkBlock(pBlock, nOldSize, nNewSize, pHeap);
         pNewObject = pOldObject;
-      } else if (nNewSize > nOldSize && SMemReallocInPlace(pBlock, nOldSize, nNewSize, pHeap)) {
+      } else if (nNewSize > nOldSize && ReallocInPlace(pBlock, nOldSize, nNewSize, pHeap)) {
         pNewObject = pOldObject;
       }
     }
@@ -1480,7 +1480,7 @@ void * __stdcall SMemAlloc(uint32_t nSize, char * szFile, uint32_t nLine, uint32
 
     uint32_t nHeapId = GetHandleByCaller(szFile, nLine);
     int nLockedBucket;
-    pHeap = SMemFindHeapByHash(&nLockedBucket, 0, nHeapId);
+    pHeap = FindHeapByHash(&nLockedBucket, 0, nHeapId);
     if (!pHeap) {
       pHeap = AllocateHeap(szFile, nLine, nHeapId, nHeapId & 0xff, 0x1000, 0x1000, 0x10000);
     }
@@ -1496,7 +1496,7 @@ void * __stdcall SMemAlloc(uint32_t nSize, char * szFile, uint32_t nLine, uint32
     return pMemory;
 }
 
-BOOL __stdcall SMemDumpState(pfnSMemDumpCallback pfnCallback, void * pCallbackArg) {
+BOOL __stdcall DumpState(pfnSMemDumpCallback pfnCallback, void * pCallbackArg) {
     SMemHeapDetailsStrc heapStats;
     char szLineBuffer[256];
     if (!g_SMemInitialized) {
@@ -1629,7 +1629,7 @@ void * __stdcall SMemReAlloc(void * pBlock, uint32_t nSize, char * szSourceFile,
     return pResult;
 }
 
-static void * keep_00411740 = (0 ? (SMemFindHeapByHash(*(int * *)0, *(int32_t *)0, *(uint32_t *)0), (void *)0) : (void *)0);
+static void * keep_00411740 = (0 ? (FindHeapByHash(*(int * *)0, *(int32_t *)0, *(uint32_t *)0), (void *)0) : (void *)0);
 static void * keep_00411640 = (0 ? (BlockFromObject(*(void * *)0), (void *)0) : (void *)0);
 static void * keep_00411660 = (0 ? (HeapHashFromBlock(*(D2FogHeapBlockHdrStrc * *)0), (void *)0) : (void *)0);
 static void * keep_004119a0 = (0 ? (FreeBinIndex(*(uint32_t *)0), (void *)0) : (void *)0);

@@ -100,7 +100,7 @@
       ]
     },
     {
-      "name": "OnKeyDownEndNoOp",
+      "name": "OnKeyDownEnd",
       "address": "00457510",
       "lines": [
         {
@@ -110,7 +110,7 @@
       ],
       "namespace": "D2Client::UI::Automap",
       "calledFunctions": [
-        "OnKeyDownEndNoOp"
+        "OnKeyDownEnd"
       ],
       "usedTypes": [
         "D2UIMouseMsgStrc"

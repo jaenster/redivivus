@@ -624,7 +624,7 @@
         "BnclientDebugTrace3",
         "sGetCachedFileSize",
         "sReceiveFileFromSocket",
-        "BNFTPProcessFile",
+        "ProcessFile",
         "sBnetDownloadFile"
       ],
       "usedTypes": [
@@ -659,7 +659,7 @@
         "InitiateFileDownload",
         "ReadData",
         "sWriteFileWithTimestamp",
-        "BNFTPProcessFile",
+        "ProcessFile",
         "FreeMem",
         "SMemAlloc",
         "memset",
@@ -704,7 +704,7 @@
       ]
     },
     {
-      "name": "BNFTPProcessFile",
+      "name": "ProcessFile",
       "address": "0051fab0",
       "lines": [
         {
@@ -714,7 +714,7 @@
       ],
       "namespace": "Bnclient::BnDownload",
       "calledFunctions": [
-        "BNFTPProcessFile",
+        "ProcessFile",
         "BnclientDebugTrace3",
         "__security_check_cookie",
         "_stricmp",
@@ -722,8 +722,8 @@
         "memcpy",
         "SendDisplayAd",
         "sprintf",
-        "BNMessQueueEnqueueString",
-        "BNMessQueueEnqueueBytes",
+        "EnqueueString",
+        "EnqueueBytes",
         "SStrLen",
         "SMemAlloc",
         "SStrCopy",
@@ -739,7 +739,7 @@
         "SFileOpenFile",
         "SFileReadFile",
         "SFileCloseFile",
-        "SIDSend",
+        "Send",
         "SFileCloseArchive"
       ],
       "usedTypes": [
@@ -812,7 +812,7 @@
         "SRegSaveData",
         "ReadData",
         "sWriteFileWithTimestamp",
-        "BNFTPProcessFile",
+        "ProcessFile",
         "FreeMem",
         "SMemAlloc",
         "memset",

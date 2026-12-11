@@ -824,7 +824,7 @@ bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassI
 // For each Act I party member who hasn't Completed/RewardAwaits yet: if they are
 // currently somewhere in Act I, mark their quest record JustCompleted AND RewardAwaits
 // (credit the rescue to the whole party) and push the quest info to their client.
-// Driven by CompleteOnEnterTristram / ObjOpActivateInifussTree party loops.
+// Driven by CompleteOnEnterTristram / OperateFuncActivateInifussTree party loops.
 // 1.14d mac: 0021a5e2
 void __fastcall AutoCompleteForActIPlayer(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pDVar1 = D2Common::Units::GetPlayerData(pUnit);
@@ -1015,7 +1015,7 @@ void __fastcall CreateTownPortalFromScroolTree(::SGAMEDATA * pGame, D2UnitStrc *
 // A1Q4 Gibbet operate fn (OperateFn 10), the cage holding Deckard Cain in Tristram. If the quest is active and not done: plays the open animation, schedules its event frames, toggles the room's has-portal flag, marks JustCompleted and RewardAwaits, pushes quest info, credits the party via AutoCompleteForActIPlayer and records the attacker's GUID. Freeing Cain completes The Search for Cain.
 // Slot from objects.txt OperateFn 10.
 // 1.14d mac: 0021ac6e
-BOOL __fastcall ObjOpOpenCainGibbet(D2ObjectOperateFnArg * pOperation) {
+BOOL __fastcall OperateFuncOpenCainGibbet(D2ObjectOperateFnArg * pOperation) {
     BOOL _bQuestState;
     uint16_t nPartyId;
     bool bQuestState;
@@ -1150,7 +1150,7 @@ void __fastcall HandleNpcInteraction(::SGAMEDATA * pGame, D2UnitStrc * pUnit, vo
 // Slot from objects.txt OperateFn 9.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a1q4.cpp
 // 1.14d mac: 0021b0e5
-BOOL __fastcall ObjOpActivateCairnStone(D2ObjectOperateFnArg * pOperation) {
+BOOL __fastcall OperateFuncActivateCairnStone(D2ObjectOperateFnArg * pOperation) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pOperation->sArg.pGame, QUESTINT_TheSearchForCain);
     if (!pQuestData) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x761);
@@ -1312,7 +1312,7 @@ BOOL __fastcall ObjOpActivateCairnStone(D2ObjectOperateFnArg * pOperation) {
 // Slot from objects.txt OperateFn 12.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a1q4.cpp
 // 1.14d mac: 0021b669
-BOOL __fastcall ObjOpActivateInifussTree(D2ObjectOperateFnArg * pOperation) {
+BOOL __fastcall OperateFuncActivateInifussTree(D2ObjectOperateFnArg * pOperation) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pOperation->sArg.pGame, QUESTINT_TheSearchForCain);
     if (!pQuestData) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x828);
@@ -1494,7 +1494,7 @@ void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     }
 
     UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestArgs->pGame, 0, pQuestArgs->pTarget, (::fpExecuteOnUnitFunction)SetSecretCowLevelDiscovered);
-    StubEmpty(pQuestData, pQuestArgs, 0x40);
+    Unknown4(pQuestData, pQuestArgs, 0x40);
     pQuestArgs->pTarget->dwDropItemCode = 0x20737076;
     for (int i = 0; i < 8; i++) {
       int32_t nItemLevel;

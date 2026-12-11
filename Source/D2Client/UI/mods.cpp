@@ -1487,7 +1487,7 @@ static BOOL __stdcall sItemStatCostDescFuncDGrpFunc(D2UnitStrc * pUnit, D2StatLi
           break;
         }
 
-        uSkillSlot.pSkillsTxt = D2Common::Skills::SkillsGetLine(nStatParam);
+        uSkillSlot.pSkillsTxt = D2Common::Skills::GetLine(nStatParam);
         if (!uSkillSlot.pSkillsTxt) {
           break;
         }

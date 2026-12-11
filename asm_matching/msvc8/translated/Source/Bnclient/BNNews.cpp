@@ -46,7 +46,7 @@ typedef void (__stdcall *pfnVoidNoArgCallback)();
 namespace Bnclient { namespace BnSend {
 
 // 1.14d mac: 0005c273
-void __fastcall BNNewsSetNewsChannel(int bIsClassic) {
+void __fastcall NewsSetNewsChannel(int bIsClassic) {
     if (g_pfnNewsChannelCallback) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2f);
       exit(-1);
@@ -60,11 +60,11 @@ void __fastcall BNNewsSetNewsChannel(int bIsClassic) {
     szBnNewsChannelName = "BNNews-D2XP";
 }
 
-D2BnNewsEntryStrc * __fastcall BNNewsGetNewsEntryByIndex(D2BnNewsTableStrc * pNewsTable, int, int nIndex) {
+D2BnNewsEntryStrc * __fastcall NewsGetNewsEntryByIndex(D2BnNewsTableStrc * pNewsTable, int, int nIndex) {
     return &pNewsTable->pEntries[nIndex];
 }
 
-uint32_t __fastcall BNNewsRoundToPowerOfTwo(D2BnNewsTableStrc * pNewsTable, int, uint32_t dwSize) {
+uint32_t __fastcall NewsRoundToPowerOfTwo(D2BnNewsTableStrc * pNewsTable, int, uint32_t dwSize) {
     if (dwSize < 8) {
       while (dwSize & dwSize - 1) {
         dwSize &= dwSize - 1;
@@ -81,7 +81,7 @@ uint32_t __fastcall BNNewsRoundToPowerOfTwo(D2BnNewsTableStrc * pNewsTable, int,
     return dwSize;
 }
 
-DWORD __stdcall BNNewsRoundUpToMultiple(DWORD dwValue, DWORD dwMultiple) {
+DWORD __stdcall NewsRoundUpToMultiple(DWORD dwValue, DWORD dwMultiple) {
     if (dwValue % dwMultiple) {
       dwValue += dwMultiple - dwValue % dwMultiple;
     }
@@ -99,7 +99,7 @@ void __fastcall CopyNewsEntry(uint32_t * pDst, uint32_t * pSrc) {
 
 // @sourcefile .\BNNews.cpp
 // Adds one news entry's cache record to *pnSize: its timestamp and its text with the terminator.
-// Fails for text of the whole buffer or longer. Expanded inline by BNNewsSaveToCache.
+// Fails for text of the whole buffer or longer. Expanded inline by NewsSaveToCache.
 static inline BOOL BNNEWS_AddEntrySize(const D2BnNewsEntryStrc * pEntry, int * pnSize) {
     *pnSize += sizeof(uint32_t);
     int nTextLen = strlen(pEntry->szText);
@@ -111,7 +111,7 @@ static inline BOOL BNNEWS_AddEntrySize(const D2BnNewsEntryStrc * pEntry, int * p
     return TRUE;
 }
 
-BOOL __stdcall BNNewsSaveToCache() {
+BOOL __stdcall NewsSaveToCache() {
     uint32_t nEnd = g_nNewsMaxCacheSize.nCount;
     uint32_t nFirst = g_nFirstUnreadNewsIndex;
     uint32_t nCount = g_nNewsMaxCacheSize.nCount;
@@ -158,7 +158,7 @@ BOOL __stdcall BNNewsSaveToCache() {
 
 // Calls g_pfnMotdCallback(dwEntryId in ECX, szMessage in EDX) once per unread news entry.
 // 1.14d mac: 0005c580
-void __stdcall BNNewsInvokeCallbacks() {
+void __stdcall NewsInvokeCallbacks() {
     if (g_pfnNewsCallback) {
       (*g_pfnNewsCallback)();
     }
@@ -188,7 +188,7 @@ void __fastcall TSFixedArrayUiDestructor(D2BnNewsTableStrc * pArray) {
 }
 
 // 1.14d mac: 0005ca08
-void * __fastcall BNNewsFreeNewsTable(D2BnNewsTableStrc * pNewsTable, int, uint8_t bFreeMemory) {
+void * __fastcall NewsFreeNewsTable(D2BnNewsTableStrc * pNewsTable, int, uint8_t bFreeMemory) {
     if (pNewsTable->pEntries) {
       Storm::Source::SMem::SMemFree(pNewsTable->pEntries, s___AUItem_NewsTable___0072ff8c, -2, 0);
     }
@@ -199,7 +199,7 @@ void * __fastcall BNNewsFreeNewsTable(D2BnNewsTableStrc * pNewsTable, int, uint8
     return pNewsTable;
 }
 
-void __fastcall BNNewsReallocateNewsTable(D2BnNewsTableStrc * pNewsTable, int, uint32_t dwNewCapacity) {
+void __fastcall NewsReallocateNewsTable(D2BnNewsTableStrc * pNewsTable, int, uint32_t dwNewCapacity) {
     D2BnNewsEntryStrc* pBlock = pNewsTable->pEntries;
     pNewsTable->nCapacity = dwNewCapacity;
     D2BnNewsEntryStrc* pFallbackAlloc = (D2BnNewsEntryStrc*)Storm::Source::SMem::SMemReAlloc(&pBlock->dwFlags, dwNewCapacity * sizeof(D2BnNewsEntryStrc), s___AUItem_NewsTable___0072ff8c, -2, 0x10);
@@ -245,7 +245,7 @@ D2BnNewsTableStrc * __fastcall Unknown1(D2BnNewsTableStrc * pData) {
     return pData;
 }
 
-void __fastcall BNNewsClearNewsTable(D2BnNewsTableStrc * pNewsTable) {
+void __fastcall NewsClearNewsTable(D2BnNewsTableStrc * pNewsTable) {
     if (pNewsTable->pEntries) {
       Storm::Source::SMem::SMemFree(pNewsTable->pEntries, s___AUItem_NewsTable___0072ff8c, -2, 0);
     }
@@ -264,7 +264,7 @@ static inline uint32_t D2_RoundUp(uint32_t n, uint32_t g) {
 }
 
 // 1.14d mac: 0005ca4a
-void __fastcall BNNewsEnsureCapacityWithGrowth(D2BnNewsTableStrc * pTable, int, uint32_t dwAdditionalCount, int bGrow) {
+void __fastcall NewsEnsureCapacityWithGrowth(D2BnNewsTableStrc * pTable, int, uint32_t dwAdditionalCount, int bGrow) {
     dwAdditionalCount = dwAdditionalCount + pTable->nCount;
     if (dwAdditionalCount <= pTable->nCapacity) {
       return;
@@ -273,13 +273,13 @@ void __fastcall BNNewsEnsureCapacityWithGrowth(D2BnNewsTableStrc * pTable, int, 
       uint32_t nGrowStep;
       nGrowStep = pTable->nGrowStep;
       if (!nGrowStep) {
-        nGrowStep = vc8_thiscall(BNNewsRoundToPowerOfTwo)(pTable, dwAdditionalCount);
+        nGrowStep = vc8_thiscall(NewsRoundToPowerOfTwo)(pTable, dwAdditionalCount);
       }
 
       dwAdditionalCount = D2_RoundUp(dwAdditionalCount, nGrowStep);
     }
 
-    vc8_thiscall(BNNewsReallocateNewsTable)(pTable, dwAdditionalCount);
+    vc8_thiscall(NewsReallocateNewsTable)(pTable, dwAdditionalCount);
 }
 
 D2BnNewsTableStrc * __fastcall Unknown2(D2BnNewsTableStrc * pData) {
@@ -299,7 +299,7 @@ void __fastcall FreeNewsTableBuffer(D2BnNewsTableStrc * pArray) {
 }
 
 // 1.14d mac: 0005c5f4
-BOOL __stdcall BNNewsShutdown() {
+BOOL __stdcall NewsShutdown() {
     g_pfnMotdCallback = 0;
     g_pfnNewsCallback = 0;
     if (g_nNewsMaxCacheSize.pEntries) {
@@ -313,12 +313,12 @@ BOOL __stdcall BNNewsShutdown() {
     return 1;
 }
 
-D2BnNewsEntryStrc * __fastcall BNNewsAllocNewsEntry(D2BnNewsTableStrc * pTable) {
+D2BnNewsEntryStrc * __fastcall NewsAllocNewsEntry(D2BnNewsTableStrc * pTable) {
     uint32_t nNewCount = pTable->nCount + 1;
     if (nNewCount > pTable->nCapacity) {
       uint32_t nPageSize = pTable->nGrowStep;
       if (!nPageSize) {
-        nPageSize = vc8_thiscall(BNNewsRoundToPowerOfTwo)(pTable, nNewCount);
+        nPageSize = vc8_thiscall(NewsRoundToPowerOfTwo)(pTable, nNewCount);
       }
 
       uint32_t nNewCapacity = nNewCount;
@@ -326,28 +326,28 @@ D2BnNewsEntryStrc * __fastcall BNNewsAllocNewsEntry(D2BnNewsTableStrc * pTable) 
         nNewCapacity = nPageSize - nNewCount % nPageSize + nNewCount;
       }
 
-      vc8_thiscall(BNNewsReallocateNewsTable)(pTable, nNewCapacity);
+      vc8_thiscall(NewsReallocateNewsTable)(pTable, nNewCapacity);
     }
 
     return &pTable->pEntries[pTable->nCount++];
 }
 
-void __fastcall BNNewsEnsureCapacity(D2BnNewsTableStrc * pNewsTable, int, uint32_t dwAdditionalCount) {
+void __fastcall NewsEnsureCapacity(D2BnNewsTableStrc * pNewsTable, int, uint32_t dwAdditionalCount) {
     uint32_t nRequired = pNewsTable->nCount + dwAdditionalCount;
     if (nRequired <= pNewsTable->nCapacity) {
       return;
     }
 
-    vc8_thiscall(BNNewsReallocateNewsTable)(pNewsTable, nRequired);
+    vc8_thiscall(NewsReallocateNewsTable)(pNewsTable, nRequired);
 }
 
-void __fastcall BNNewsSetNewsEntryCount(D2BnNewsTableStrc * pNewsTable, int, uint32_t dwNewCount) {
+void __fastcall NewsSetNewsEntryCount(D2BnNewsTableStrc * pNewsTable, int, uint32_t dwNewCount) {
     uint32_t nAlignedCount;
     if (dwNewCount > pNewsTable->nCount && dwNewCount > pNewsTable->nCapacity) {
       uint32_t nPageSize;
       nPageSize = pNewsTable->nGrowStep;
       if (!nPageSize) {
-        nPageSize = vc8_thiscall(BNNewsRoundToPowerOfTwo)(pNewsTable, dwNewCount);
+        nPageSize = vc8_thiscall(NewsRoundToPowerOfTwo)(pNewsTable, dwNewCount);
       }
 
       nAlignedCount = dwNewCount;
@@ -355,7 +355,7 @@ void __fastcall BNNewsSetNewsEntryCount(D2BnNewsTableStrc * pNewsTable, int, uin
         nAlignedCount = nPageSize - dwNewCount % nPageSize + dwNewCount;
       }
 
-      vc8_thiscall(BNNewsReallocateNewsTable)(pNewsTable, nAlignedCount);
+      vc8_thiscall(NewsReallocateNewsTable)(pNewsTable, nAlignedCount);
     }
 
     pNewsTable->nCount = dwNewCount;
@@ -411,7 +411,7 @@ BOOL __fastcall ReceiveNewsInfo(char * pBytes, uint32_t nSize) {
 
       insert_news_entry:
         ++nIndex;
-        vc8_thiscall(BNNewsSetNewsEntryCount)(&g_nNewsMaxCacheSize, g_nNewsMaxCacheSize.nCount + 1);
+        vc8_thiscall(NewsSetNewsEntryCount)(&g_nNewsMaxCacheSize, g_nNewsMaxCacheSize.nCount + 1);
         for (uint32_t nMove = g_nNewsMaxCacheSize.nCount - 1; nMove > nIndex; --nMove) {
           g_nNewsMaxCacheSize.pEntries[nMove] = g_nNewsMaxCacheSize.pEntries[nMove - 1];
         }
@@ -434,13 +434,13 @@ BOOL __fastcall ReceiveNewsInfo(char * pBytes, uint32_t nSize) {
     }
 
     g_nFirstUnreadNewsIndex = nFirstUnread;
-    BNNewsSaveToCache();
-    BNNewsInvokeCallbacks();
+    NewsSaveToCache();
+    NewsInvokeCallbacks();
     return 1;
 }
 
 // @sourcefile .\BNNews.cpp
-BOOL __stdcall BNNewsLoadCachedNews() {
+BOOL __stdcall NewsLoadCachedNews() {
     BOOL bLoadSuccess = FALSE;
     uint32_t* pCacheData = NULL;
     DWORD dwCacheDataSize;
@@ -452,9 +452,9 @@ BOOL __stdcall BNNewsLoadCachedNews() {
       uint32_t nEntryCount = *(uint32_t*)pCursor;
       pCursor += sizeof(uint32_t);
       if (nEntryCount <= 0x100) {
-        vc8_thiscall(BNNewsSetNewsEntryCount)(&g_nNewsMaxCacheSize, 0);
+        vc8_thiscall(NewsSetNewsEntryCount)(&g_nNewsMaxCacheSize, 0);
         if (g_nNewsMaxCacheSize.nCount + nEntryCount > g_nNewsMaxCacheSize.nCapacity) {
-          vc8_thiscall(BNNewsReallocateNewsTable)(&g_nNewsMaxCacheSize, g_nNewsMaxCacheSize.nCount + nEntryCount);
+          vc8_thiscall(NewsReallocateNewsTable)(&g_nNewsMaxCacheSize, g_nNewsMaxCacheSize.nCount + nEntryCount);
         }
 
         g_nFirstUnreadNewsIndex = 0;
@@ -465,10 +465,10 @@ BOOL __stdcall BNNewsLoadCachedNews() {
           if (nNewCount > g_nNewsMaxCacheSize.nCapacity) {
             uint32_t nPageSize = g_nNewsMaxCacheSize.nGrowStep;
             if (!nPageSize) {
-              nPageSize = vc8_thiscall(BNNewsRoundToPowerOfTwo)(&g_nNewsMaxCacheSize, nNewCount);
+              nPageSize = vc8_thiscall(NewsRoundToPowerOfTwo)(&g_nNewsMaxCacheSize, nNewCount);
             }
             nNewCount = D2_RoundUp(nNewCount, nPageSize);
-            vc8_thiscall(BNNewsReallocateNewsTable)(&g_nNewsMaxCacheSize, nNewCount);
+            vc8_thiscall(NewsReallocateNewsTable)(&g_nNewsMaxCacheSize, nNewCount);
           }
 
           D2BnNewsEntryStrc* pNewEntry = &g_nNewsMaxCacheSize.pEntries[g_nNewsMaxCacheSize.nCount++];

@@ -2105,7 +2105,7 @@ eD2ServerIncomingStatus __fastcall ClickButton(::SGAMEDATA * pGame, D2UnitStrc *
         switch (nButtonId) {
           case 2: {
             if ((pPlayerData->dwTradeState != 2 && pPlayerData->dwTradeState != 1) || (pPartnerData->dwTradeState != 2 && pPartnerData->dwTradeState != 1)) {
-              if (UNIT::ItemHasPendingInventoryUpdates(pGame, pUnit) || UNIT::ItemHasPendingInventoryUpdates(pGame, pTradePartner)) {
+              if (UNIT::HasPendingInventoryUpdates(pGame, pUnit) || UNIT::HasPendingInventoryUpdates(pGame, pTradePartner)) {
                 return SERVERSTATUS_OK;
               }
 
@@ -2122,7 +2122,7 @@ eD2ServerIncomingStatus __fastcall ClickButton(::SGAMEDATA * pGame, D2UnitStrc *
             break;
           }
           case 3: {
-            if (UNIT::ItemHasPendingInventoryUpdates(pGame, pUnit) || UNIT::ItemHasPendingInventoryUpdates(pGame, pTradePartner)) {
+            if (UNIT::HasPendingInventoryUpdates(pGame, pUnit) || UNIT::HasPendingInventoryUpdates(pGame, pTradePartner)) {
               const int32_t nTradeState = pPlayerData->dwTradeState;
               if (nTradeState == 7) {
                 pPlayerData->dwTradeState = 0xe;
@@ -2173,7 +2173,7 @@ eD2ServerIncomingStatus __fastcall ClickButton(::SGAMEDATA * pGame, D2UnitStrc *
           }
           case 8: {
             if (nGoldAmount > D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_gold, 0)) {
-              if (!UNIT::ItemHasPendingInventoryUpdates(pGame, pUnit) && !UNIT::ItemHasPendingInventoryUpdates(pGame, pTradePartner)) {
+              if (!UNIT::HasPendingInventoryUpdates(pGame, pUnit) && !UNIT::HasPendingInventoryUpdates(pGame, pTradePartner)) {
                 PlrTradeCancelTradeAndCleanup(pGame, pUnit, pTradePartner, pPlayerData, pPartnerData, 9);
               }
             } else {
@@ -2192,7 +2192,7 @@ eD2ServerIncomingStatus __fastcall ClickButton(::SGAMEDATA * pGame, D2UnitStrc *
             break;
           }
           case 4: {
-            if (!UNIT::ItemHasPendingInventoryUpdates(pGame, pUnit) && !UNIT::ItemHasPendingInventoryUpdates(pGame, pTradePartner)) {
+            if (!UNIT::HasPendingInventoryUpdates(pGame, pUnit) && !UNIT::HasPendingInventoryUpdates(pGame, pTradePartner)) {
               if (Quests::QUESTS::A4Q3::IsClassicGameCompleted(pGame)) {
                 PlrTradeCancelTradeAndCleanup(pGame, pUnit, pTradePartner, pPlayerData, pPartnerData, 9);
                 return SERVERSTATUS_OK;
@@ -2242,7 +2242,7 @@ eD2ServerIncomingStatus __fastcall ClickButton(::SGAMEDATA * pGame, D2UnitStrc *
             break;
         }
       } else {
-        if (!UNIT::ItemHasPendingInventoryUpdates(pGame, pUnit)) {
+        if (!UNIT::HasPendingInventoryUpdates(pGame, pUnit)) {
           GAME::SCmd::SendTradeRequest(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xc06), 0xc);
         }
       }
@@ -2414,7 +2414,7 @@ void __fastcall PlrTradeProcessTradeStateTick(::SGAMEDATA * pGame, D2UnitStrc * 
             pPartnerData->nAcceptTradeTick = dwTick;
             pUnitData->nAcceptTradeTick = dwTick;
             return;
-          } else if (!UNIT::ItemHasPendingInventoryUpdates(pGame, pUnit) && !UNIT::ItemHasPendingInventoryUpdates(pGame, pPartner)) {
+          } else if (!UNIT::HasPendingInventoryUpdates(pGame, pUnit) && !UNIT::HasPendingInventoryUpdates(pGame, pPartner)) {
             PlrTradeCancelTradeAndCleanup(pGame, pUnit, pPartner, pUnitData, pPartnerData, TRADESTATE_ABORT_BEGIN);
             const DWORD dwTick = GetTickCount();
             pPartnerData->nAcceptTradeTick = dwTick;

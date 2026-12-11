@@ -1162,7 +1162,7 @@
       ]
     },
     {
-      "name": "Mode10OnEndFrameNoOp",
+      "name": "Mode10OnEndFrame",
       "address": "005a74d0",
       "lines": [
         {
@@ -1172,7 +1172,7 @@
       ],
       "namespace": "D2Game::Monster::MonsterMode",
       "calledFunctions": [
-        "Mode10OnEndFrameNoOp"
+        "Mode10OnEndFrame"
       ],
       "usedTypes": [
         "D2UnitStrc",

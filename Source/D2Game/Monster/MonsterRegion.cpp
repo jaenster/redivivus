@@ -58,7 +58,7 @@ static D2_FORCEINLINE int MONREGION_TestMonStatsFlag(const D2MonStatsTxt * pMonS
 }
 
 // Picks the per-region monster type roster for a level. Copies the level's normal (mon) or nightmare/hell (nmon) candidate class-id pool into a stack buffer, then draws up to NumMon (capped 13) distinct entries using the seed RNG, removing each picked id from the pool. For the first pick on a rangedspawn level it retries (up to ~4 attempts) until it lands a ranged (rangedtype) monster. Each accepted spawnable (isSpawn) MonStats id is written into pMonsterRegion->pMonData with its Rarity, accumulating nTotalRarity/nSpawnCount/nCounter. Server-side seed-deterministic so all clients agree on the region's monster set.
-static void __stdcall sMonRegionPopulateMonsterTypes(D2SeedStrc * pSeed, BOOL bIsNotNormalDifficulty, D2LevelsTxt * pTxtLevels, D2MonsterRegionStrc * pMonsterRegion) {
+static void __stdcall sPopulateMonsterTypes(D2SeedStrc * pSeed, BOOL bIsNotNormalDifficulty, D2LevelsTxt * pTxtLevels, D2MonsterRegionStrc * pMonsterRegion) {
     int nMaxMons = pTxtLevels->NumMon;
     if (nMaxMons > 0xd) {
       nMaxMons = 0xd;
@@ -115,7 +115,7 @@ static void __stdcall sMonRegionPopulateMonsterTypes(D2SeedStrc * pSeed, BOOL bI
     }
 }
 
-// Allocates and populates a D2MonsterRegionStrc for every level (index 1..nTxtLevelsSize-1) in the game. Per level: pool-allocates a zeroed region, fills monster density/boss counts/wander/quest flags from LevelsTxt, rolls monster types via sMonRegionPopulateMonsterTypes, then seeds champion-pack data for each monster slot. Halts with fatal error 0x83 if DifficultyLevels txt lookup fails.
+// Allocates and populates a D2MonsterRegionStrc for every level (index 1..nTxtLevelsSize-1) in the game. Per level: pool-allocates a zeroed region, fills monster density/boss counts/wander/quest flags from LevelsTxt, rolls monster types via sPopulateMonsterTypes, then seeds champion-pack data for each monster slot. Halts with fatal error 0x83 if DifficultyLevels txt lookup fails.
 // @sourcefile .\MONSTER\MonsterRegion.cpp
 // 1.14d mac: 001dfb23
 void __fastcall AllocMonsterRegion(D2PoolManagerStrc * pMemory, D2MonsterRegionStrc * * pMonsterRegionList, D2SeedStrc * pSeed, int32_t nSeedLow, eD2Difficulty nDifficulty, BOOL bExpansion) {
@@ -147,7 +147,7 @@ void __fastcall AllocMonsterRegion(D2PoolManagerStrc * pMemory, D2MonsterRegionS
         pMonsterRegion->dwDungeonLevelEx = pLevelTxt->MonLvl[nDifficulty];
       }
 
-      sMonRegionPopulateMonsterTypes(pSeed, nDifficulty > DIFFICULTY_NORMAL, pLevelTxt, pMonsterRegion);
+      sPopulateMonsterTypes(pSeed, nDifficulty > DIFFICULTY_NORMAL, pLevelTxt, pMonsterRegion);
       D2MonsterRegionFieldStrc* pMonField = pMonsterRegion->pMonData;
       for (int i = 0; i < pMonsterRegion->nCounter; ++i) {
         SKILLS::SkillItem::SeedRollChampionPack(pSeed, pMonField, 3);

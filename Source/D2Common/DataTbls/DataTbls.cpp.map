@@ -1636,7 +1636,7 @@
         "FreeLevelsTxt",
         "FreeLevelDefsTxt",
         "UnloadLevelTypesTxt",
-        "LvlTblsFree",
+        "Free",
         "LvlWarpFree",
         "FreeTxtLvlMaze",
         "FreeLvlTypeTileLibraries",
@@ -1653,7 +1653,7 @@
         "FreeArenaTxt",
         "FreeCubeMainTable",
         "FreeCharTemplateTxt",
-        "FieldTblsFreeTablesNoOp"
+        "FieldTblsFreeTables"
       ],
       "usedTypes": [
         "D2CharStatsTxt",
@@ -1725,7 +1725,7 @@
         "LoadExpFieldFile",
         "LoadBeltsTxt",
         "LoadMonItemPercentTxt",
-        "FieldTblsInitTxtFilesNoOp",
+        "FieldTblsInitTxtFiles",
         "LoadCubeMainTable",
         "AllocTxtDifficultylevels",
         "FreeTxtSounds"

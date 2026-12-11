@@ -4,7 +4,7 @@
   "file": "Source/Bnclient/BNNews.cpp",
   "functions": [
     {
-      "name": "BNNewsSetNewsChannel",
+      "name": "NewsSetNewsChannel",
       "address": "0051d260",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "Bnclient::BnSend",
       "calledFunctions": [
-        "BNNewsSetNewsChannel",
+        "NewsSetNewsChannel",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -31,7 +31,7 @@
       ]
     },
     {
-      "name": "BNNewsGetNewsEntryByIndex",
+      "name": "NewsGetNewsEntryByIndex",
       "address": "0051d2a0",
       "lines": [
         {
@@ -41,7 +41,7 @@
       ],
       "namespace": "Bnclient::BnSend",
       "calledFunctions": [
-        "BNNewsGetNewsEntryByIndex"
+        "NewsGetNewsEntryByIndex"
       ],
       "dh": "1ff49d17",
       "paramStorage": [
@@ -56,7 +56,7 @@
       ]
     },
     {
-      "name": "BNNewsRoundToPowerOfTwo",
+      "name": "NewsRoundToPowerOfTwo",
       "address": "0051d2f0",
       "lines": [
         {
@@ -66,7 +66,7 @@
       ],
       "namespace": "Bnclient::BnSend",
       "calledFunctions": [
-        "BNNewsRoundToPowerOfTwo"
+        "NewsRoundToPowerOfTwo"
       ],
       "usedTypes": [
         "D2BnNewsTableStrc",
@@ -85,7 +85,7 @@
       ]
     },
     {
-      "name": "BNNewsRoundUpToMultiple",
+      "name": "NewsRoundUpToMultiple",
       "address": "0051d330",
       "lines": [
         {
@@ -95,7 +95,7 @@
       ],
       "namespace": "Bnclient::BnSend",
       "calledFunctions": [
-        "BNNewsRoundUpToMultiple"
+        "NewsRoundUpToMultiple"
       ],
       "dh": "b53e891a",
       "paramStorage": [
@@ -138,7 +138,7 @@
       ]
     },
     {
-      "name": "BNNewsSaveToCache",
+      "name": "NewsSaveToCache",
       "address": "0051d370",
       "lines": [
         {
@@ -148,7 +148,7 @@
       ],
       "namespace": "Bnclient::BnSend",
       "calledFunctions": [
-        "BNNewsSaveToCache",
+        "NewsSaveToCache",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -165,7 +165,7 @@
       "dh": "8590764a"
     },
     {
-      "name": "BNNewsInvokeCallbacks",
+      "name": "NewsInvokeCallbacks",
       "address": "0051d510",
       "lines": [
         {
@@ -175,7 +175,7 @@
       ],
       "namespace": "Bnclient::BnSend",
       "calledFunctions": [
-        "BNNewsInvokeCallbacks"
+        "NewsInvokeCallbacks"
       ],
       "dh": "da70752e"
     },
@@ -202,7 +202,7 @@
       ]
     },
     {
-      "name": "BNNewsFreeNewsTable",
+      "name": "NewsFreeNewsTable",
       "address": "0051d590",
       "lines": [
         {
@@ -212,7 +212,7 @@
       ],
       "namespace": "Bnclient::BnSend",
       "calledFunctions": [
-        "BNNewsFreeNewsTable",
+        "NewsFreeNewsTable",
         "SMemFree"
       ],
       "usedTypes": [
@@ -232,7 +232,7 @@
       ]
     },
     {
-      "name": "BNNewsReallocateNewsTable",
+      "name": "NewsReallocateNewsTable",
       "address": "0051d5d0",
       "lines": [
         {
@@ -242,7 +242,7 @@
       ],
       "namespace": "Bnclient::BnSend",
       "calledFunctions": [
-        "BNNewsReallocateNewsTable",
+        "NewsReallocateNewsTable",
         "SMemReAlloc",
         "SMemAlloc",
         "SMemFree"
@@ -311,7 +311,7 @@
       ]
     },
     {
-      "name": "BNNewsClearNewsTable",
+      "name": "NewsClearNewsTable",
       "address": "0051d6a0",
       "lines": [
         {
@@ -321,7 +321,7 @@
       ],
       "namespace": "Bnclient::BnSend",
       "calledFunctions": [
-        "BNNewsClearNewsTable",
+        "NewsClearNewsTable",
         "SMemFree"
       ],
       "usedTypes": [
@@ -336,7 +336,7 @@
       ]
     },
     {
-      "name": "BNNewsEnsureCapacityWithGrowth",
+      "name": "NewsEnsureCapacityWithGrowth",
       "address": "0051d6d0",
       "lines": [
         {
@@ -346,9 +346,9 @@
       ],
       "namespace": "Bnclient::BnSend",
       "calledFunctions": [
-        "BNNewsEnsureCapacityWithGrowth",
-        "BNNewsRoundToPowerOfTwo",
-        "BNNewsReallocateNewsTable"
+        "NewsEnsureCapacityWithGrowth",
+        "NewsRoundToPowerOfTwo",
+        "NewsReallocateNewsTable"
       ],
       "usedTypes": [
         "uint32_t"
@@ -416,7 +416,7 @@
       ]
     },
     {
-      "name": "BNNewsShutdown",
+      "name": "NewsShutdown",
       "address": "0051d750",
       "lines": [
         {
@@ -426,13 +426,13 @@
       ],
       "namespace": "Bnclient::BnSend",
       "calledFunctions": [
-        "BNNewsShutdown",
+        "NewsShutdown",
         "SMemFree"
       ],
       "dh": "90a8c939"
     },
     {
-      "name": "BNNewsAllocNewsEntry",
+      "name": "NewsAllocNewsEntry",
       "address": "0051d7a0",
       "lines": [
         {
@@ -442,9 +442,9 @@
       ],
       "namespace": "Bnclient::BnSend",
       "calledFunctions": [
-        "BNNewsAllocNewsEntry",
-        "BNNewsRoundToPowerOfTwo",
-        "BNNewsReallocateNewsTable"
+        "NewsAllocNewsEntry",
+        "NewsRoundToPowerOfTwo",
+        "NewsReallocateNewsTable"
       ],
       "usedTypes": [
         "uint32_t"
@@ -458,7 +458,7 @@
       ]
     },
     {
-      "name": "BNNewsEnsureCapacity",
+      "name": "NewsEnsureCapacity",
       "address": "0051d7f0",
       "lines": [
         {
@@ -468,8 +468,8 @@
       ],
       "namespace": "Bnclient::BnSend",
       "calledFunctions": [
-        "BNNewsEnsureCapacity",
-        "BNNewsReallocateNewsTable"
+        "NewsEnsureCapacity",
+        "NewsReallocateNewsTable"
       ],
       "usedTypes": [
         "D2BnNewsTableStrc",
@@ -488,7 +488,7 @@
       ]
     },
     {
-      "name": "BNNewsSetNewsEntryCount",
+      "name": "NewsSetNewsEntryCount",
       "address": "0051d810",
       "lines": [
         {
@@ -498,9 +498,9 @@
       ],
       "namespace": "Bnclient::BnSend",
       "calledFunctions": [
-        "BNNewsSetNewsEntryCount",
-        "BNNewsRoundToPowerOfTwo",
-        "BNNewsReallocateNewsTable"
+        "NewsSetNewsEntryCount",
+        "NewsRoundToPowerOfTwo",
+        "NewsReallocateNewsTable"
       ],
       "usedTypes": [
         "D2BnNewsTableStrc",
@@ -534,9 +534,9 @@
         "UnrecoverableInternalErrorHalt",
         "exit",
         "strncpy",
-        "BNNewsSetNewsEntryCount",
-        "BNNewsSaveToCache",
-        "BNNewsInvokeCallbacks"
+        "NewsSetNewsEntryCount",
+        "NewsSaveToCache",
+        "NewsInvokeCallbacks"
       ],
       "usedTypes": [
         "int32_t",
@@ -555,7 +555,7 @@
       ]
     },
     {
-      "name": "BNNewsLoadCachedNews",
+      "name": "NewsLoadCachedNews",
       "address": "0051da30",
       "lines": [
         {
@@ -565,11 +565,11 @@
       ],
       "namespace": "Bnclient::BnSend",
       "calledFunctions": [
-        "BNNewsLoadCachedNews",
+        "NewsLoadCachedNews",
         "ReadData",
-        "BNNewsSetNewsEntryCount",
-        "BNNewsReallocateNewsTable",
-        "BNNewsRoundToPowerOfTwo",
+        "NewsSetNewsEntryCount",
+        "NewsReallocateNewsTable",
+        "NewsRoundToPowerOfTwo",
         "SMemFree"
       ],
       "usedTypes": [

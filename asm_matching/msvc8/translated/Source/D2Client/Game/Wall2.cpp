@@ -1277,19 +1277,19 @@ intptr_t __fastcall Unknown1(intptr_t param_1) {
     return param_1;
 }
 
-void __stdcall OnAllocGameViewNoOp() {
+void __stdcall OnAllocGameView() {
 
 }
 
-void __fastcall OnAllocGameViewNoOp2(uint8_t * * pPalPointerTable, uint8_t * pPalByteTable32x16) {
+void __fastcall OnAllocGameView2(uint8_t * * pPalPointerTable, uint8_t * pPalByteTable32x16) {
 
 }
 
-void __stdcall OnAllocGameViewNoOp3() {
+void __stdcall OnAllocGameView3() {
 
 }
 
-void __stdcall OnAllocGameViewNoOp4() {
+void __stdcall OnAllocGameView4() {
 
 }
 

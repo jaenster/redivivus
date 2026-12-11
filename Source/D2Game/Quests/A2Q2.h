@@ -89,13 +89,13 @@ void __fastcall AdjustStaffPieceCount(struct D2QuestDataStrc * pQuestArg, int nC
 BOOL __fastcall LacksHoradricStaff(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
 // A2Q2 Horadric Scroll chest operate fn (OperateFn 40). Opens the chest, sets the drop item code 'rt1 ', counts eligible players via Q10_OnScrollPickup, drops that many scrolls, then rolls gold. No QuestRecord writes.
 // Slot from objects.txt OperateFn 40.
-BOOL __fastcall ObjOpOpenHoradricScrollChest(struct D2ObjectOperateFnArg * pOperation);
+BOOL __fastcall OperateFuncOpenHoradricScrollChest(struct D2ObjectOperateFnArg * pOperation);
 // A2Q2 Staff of Kings chest operate fn (OperateFn 41). Opens the chest, sets the drop item code 'msf ', counts eligible players via Q10_OnStaffOrViperPickup, drops that many identified reward items (bumps nMsfCount/bHasViperAmulet), then rolls gold. No QuestRecord writes.
 // Slot from objects.txt OperateFn 41.
-BOOL __fastcall ObjOpOpenStaffOfKingsChest(struct D2ObjectOperateFnArg * pOperation);
+BOOL __fastcall OperateFuncOpenStaffOfKingsChest(struct D2ObjectOperateFnArg * pOperation);
 // A2Q2 Horadric Cube chest operate fn (OperateFn 39). Opens the chest, counts eligible players via Q10_OnHoradricCubePickup, drops that many cubes ('box ', bumps nBoxCount/bHasCube), then rolls gold. No QuestRecord writes.
 // Slot from objects.txt OperateFn 39.
-BOOL __fastcall ObjOpOpenHoradricCubeChest(struct D2ObjectOperateFnArg * pOperation);
+BOOL __fastcall OperateFuncOpenHoradricCubeChest(struct D2ObjectOperateFnArg * pOperation);
 // InitFuncHoradricCubeChest. Empty object init fn (no-op stub) for an A2Q2 quest object.
 void __fastcall InitFuncHoradricCubeChest(struct D2ObjectInitFnArg * pInitArg);
 // InitFuncStaffOfKingsChest. Empty object init fn (no-op stub) for an A2Q2 quest object.

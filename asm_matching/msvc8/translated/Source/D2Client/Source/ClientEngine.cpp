@@ -420,7 +420,7 @@ void __stdcall QuestEventHoradricForge() {
 
 // 1.14d mac: 0008071e
 void __stdcall QuestEventStartGameEndCountdown() {
-    uint32_t nCurrentTime = Fog::Src::LogManager::LogMgrGetHighResolutionTime();
+    uint32_t nCurrentTime = Fog::Src::LogManager::GetHighResolutionTime();
     gnGameEndTime = nCurrentTime + 0x5a;
     gnDiabloSpawnLightTimer = 0;
 }
@@ -1016,7 +1016,7 @@ void __fastcall SetQuestGameEndTimer(int32_t nSeconds) {
       return;
     }
 
-    uint32_t nHighResTime = Fog::Src::LogManager::LogMgrGetHighResolutionTime();
+    uint32_t nHighResTime = Fog::Src::LogManager::GetHighResolutionTime();
     gnGameEndTime = nHighResTime + nSeconds;
 }
 
@@ -1044,7 +1044,7 @@ void __fastcall SpawnWorldstoneShakeParticle(D2UnitStrc * pUnit) {
 void DrawOverlaySecondsLeftToGame() {
     int nClearCount;
     uint16_t wszText[256];
-    int32_t nHighResTime = Fog::Src::LogManager::LogMgrGetHighResolutionTime();
+    int32_t nHighResTime = Fog::Src::LogManager::GetHighResolutionTime();
     if (!(gnGameEndTime && gnGameEndTime > nHighResTime)) {
       return;
     }

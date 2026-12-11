@@ -22,7 +22,7 @@
         "WideToMultiByte",
         "strtok",
         "SetTextWide",
-        "OOGUtilSendChatMessage"
+        "SendChatMessage"
       ],
       "usedTypes": [
         "WCHAR",
@@ -117,7 +117,7 @@
       ]
     },
     {
-      "name": "OOGMenuAddGameToCache",
+      "name": "AddGameToCache",
       "address": "00442b90",
       "lines": [
         {
@@ -127,7 +127,7 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "OOGMenuAddGameToCache"
+        "AddGameToCache"
       ],
       "usedTypes": [
         "D2McpGameInfoStrc",
@@ -142,7 +142,7 @@
       ]
     },
     {
-      "name": "OOGMenuRefreshGameListDisplay",
+      "name": "RefreshGameListDisplay",
       "address": "00442c20",
       "lines": [
         {
@@ -152,7 +152,7 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "OOGMenuRefreshGameListDisplay",
+        "RefreshGameListDisplay",
         "GetSelectedLineText",
         "WideToMultiByte",
         "GetScrollPosition",
@@ -205,7 +205,7 @@
       ]
     },
     {
-      "name": "OOGMenuRequestGameInfo",
+      "name": "RequestGameInfo",
       "address": "00442e00",
       "lines": [
         {
@@ -215,7 +215,7 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "OOGMenuRequestGameInfo",
+        "RequestGameInfo",
         "SendGameInfo"
       ],
       "dh": "5963d1d7"
@@ -250,7 +250,7 @@
       ]
     },
     {
-      "name": "OOGMenuDisplayGameDetails",
+      "name": "DisplayGameDetails",
       "address": "00442eb0",
       "lines": [
         {
@@ -260,7 +260,7 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "OOGMenuDisplayGameDetails",
+        "DisplayGameDetails",
         "ClearAllLines",
         "SetTextFromAnsiSimple",
         "sprintf",
@@ -359,7 +359,7 @@
       "dh": "bc2d646c"
     },
     {
-      "name": "OOGUtil",
+      "name": "GetLevelRestriction",
       "address": "00443390",
       "lines": [
         {
@@ -369,7 +369,7 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "OOGUtil",
+        "GetLevelRestriction",
         "FormsTextInputGetValue",
         "WideCharToUTF8"
       ],
@@ -785,7 +785,7 @@
         "WideToMultiByte",
         "SMemTitleCaseString",
         "HasPeerName",
-        "OOGMenuJoinGame",
+        "JoinGame",
         "UIMenuDestroyLobbyAndJoinGameForms",
         "GetLocaleString",
         "UIMenuPrintSmallTitleOnCenterScreen",
@@ -1148,7 +1148,7 @@
         "UnrecoverableInternalErrorHalt",
         "exit",
         "CheckCharacterLevel",
-        "OOGMenuRefreshGameListDisplay"
+        "RefreshGameListDisplay"
       ],
       "usedTypes": [
         "eD2PlayerStatus",
@@ -1159,7 +1159,7 @@
       "dh": "3a2a0cd9"
     },
     {
-      "name": "OOGMenuRequestGameList",
+      "name": "RequestGameList",
       "address": "00445020",
       "lines": [
         {
@@ -1170,7 +1170,7 @@
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
         "RequestGameListFromServer",
-        "OOGMenuRequestGameList",
+        "RequestGameList",
         "SendGameList"
       ],
       "usedTypes": [
@@ -1332,7 +1332,7 @@
         "GetLocaleString",
         "SetTextW",
         "SetTextFromAnsi",
-        "MCPStateGetJoinTimestamp",
+        "GetJoinTimestamp",
         "sprintf",
         "toUnicode",
         "strcpy",
@@ -1498,7 +1498,7 @@
         "WideCharToUTF8",
         "SRegSaveValue",
         "GetLocalIp",
-        "OOGMenuCreateGame",
+        "CreateGame",
         "UpdateGameListFilter",
         "CancelGameCreate",
         "GetIsMPCJoinSuccesfull",
@@ -1641,7 +1641,7 @@
         "SetColumnCount",
         "SetColumnWidth",
         "GetTickCount",
-        "OOGMenuRequestGameList",
+        "RequestGameList",
         "SetFocusedControl",
         "SetJoinGameError"
       ],
@@ -1793,7 +1793,7 @@
         "FormsTextInputGetValue",
         "strlen",
         "WideToMultiByte",
-        "OOGUtilSendChatMessage"
+        "SendChatMessage"
       ],
       "usedTypes": [
         "D2ControlMsg",
@@ -1823,7 +1823,7 @@
         "FormsTextInputGetValue",
         "strlen",
         "WideToMultiByte",
-        "OOGUtilSendChatMessage"
+        "SendChatMessage"
       ],
       "usedTypes": [
         "D2ControlMsg",
@@ -1855,7 +1855,7 @@
         "WideToMultiByte",
         "GetTickCount",
         "sprintf",
-        "OOGUtilSendChatMessage"
+        "SendChatMessage"
       ],
       "usedTypes": [
         "D2ControlMsg",

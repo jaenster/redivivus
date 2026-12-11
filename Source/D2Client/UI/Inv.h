@@ -228,7 +228,7 @@ void CloseStash3();
 void __stdcall HandleStashMouseMove(struct D2UIMouseMsgStrc * pMsg);
 // Handles left-click in stash window. Sets/clears gbInventoryDragInProgress based on cursor state. Picks up item from stash grid or places item, sends stash update packet to server.
 void __stdcall HandleStashLeftClick(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall PanelKeyNoOp(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall PanelKey(struct D2UIMouseMsgStrc * pMsg);
 void __stdcall HandleStashEscapeKey(struct D2UIMouseMsgStrc * pMsg);
 void __stdcall HandleStashRightClick(struct D2UIMouseMsgStrc * pMsg);
 void __fastcall SetStashNpcGuid(struct D2UnitStrc * pUnit);
@@ -278,7 +278,7 @@ void __stdcall HandleMercInvMouseMove(struct D2UIMouseMsgStrc * pMsg);
 void __fastcall CloseScrollOfWhatever(uint16_t * pThis, int32_t nLanguage, int32_t nColor);
 void __stdcall DrawRecipeScroll();
 void __stdcall HandleRecipeScrollClick(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall PanelKeyNoOp2(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall PanelKey2(struct D2UIMouseMsgStrc * pMsg);
 void __fastcall ExtractTextBetweenBrackets(uint16_t * wszText, short * wszDelimStart);
 void FormatWideString(uint16_t * wszDest, uint16_t * wszFormat, ...);
 void __fastcall GetItemName(struct D2UnitStrc * pUnit, uint16_t * wBuffer, int nSize);

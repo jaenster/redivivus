@@ -1622,7 +1622,7 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &DC6_FrontEnd_joingamescrollbars,
-        /* .fpOnPressCallback = */ &D2Launch::Launcher::CharSelHandleRealmChange,
+        /* .fpOnPressCallback = */ &D2Launch::Launcher::HandleRealmChange,
         /* .pTypeArg1 = */ (void*)gaMenuTextBoxScrollbarGeom4,
         /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont5,
         /* .nFlagsOrType = */ 0xd
@@ -1644,7 +1644,7 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nExtraParam = */ 0x1b,
         /* .nLabelAsLocaleStringId = */ 0x13ef,
         /* .pDC6 = */ &DC6_FrontEnd_CancelButtonBlank,
-        /* .fpOnPressCallback = */ &D2Launch::Launcher::CharSelOnPressLoadCharListForPreferredRealm,
+        /* .fpOnPressCallback = */ &D2Launch::Launcher::OnPressLoadCharListForPreferredRealm,
         /* .pTypeArg1 = */ nullptr,
         /* .pTypeArg2 = */ nullptr,
         /* .nFlagsOrType = */ 0x0
@@ -1688,7 +1688,7 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &DC6_FrontEnd_joingamescrollbars,
-        /* .fpOnPressCallback = */ &D2Launch::Launcher::CharSelHandleRealmChange,
+        /* .fpOnPressCallback = */ &D2Launch::Launcher::HandleRealmChange,
         /* .pTypeArg1 = */ (void*)gaMenuTextBoxScrollbarGeom4,
         /* .pTypeArg2 = */ (void*)gaMenuFormFontParamsFont5,
         /* .nFlagsOrType = */ 0xd
@@ -1710,7 +1710,7 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .nExtraParam = */ 0x1b,
         /* .nLabelAsLocaleStringId = */ 0x13ef,
         /* .pDC6 = */ &DC6_FrontEnd_CancelButtonBlank,
-        /* .fpOnPressCallback = */ &D2Launch::Launcher::CharSelOnPressLoadCharListForPreferredRealm,
+        /* .fpOnPressCallback = */ &D2Launch::Launcher::OnPressLoadCharListForPreferredRealm,
         /* .pTypeArg1 = */ nullptr,
         /* .pTypeArg2 = */ nullptr,
         /* .nFlagsOrType = */ 0x0
@@ -6112,7 +6112,7 @@ static void __stdcall sUIMenuPlayCutScene(char * szSceneName, D2ControlMsg * pCo
     GetAndDispatchAllPossible();
     if (D2Win::D2GFX::BeginCutSceneAtResolutionMode0()) {
       int32_t nFlags = 0;
-      if (!Fog::Src::LogManager::GetLoggerStateStub()) {
+      if (!Fog::Src::LogManager::GetLoggerState()) {
         strcpy(szResolution, "640x292");
       } else {
         nFlags = 2;
@@ -6850,7 +6850,7 @@ void __stdcall AdjustFormsForKorean() {
 // 1.14d mac: 002c40ae
 int __stdcall PollMCPConnectionPump(int nFrameIndex) {
     D2MCPClient::McpConnect::ReadAndParsePacket();
-    BOOL bConnectionEstablished = D2MCPClient::McpConnect::MCPStateGetConnectionEstablished();
+    BOOL bConnectionEstablished = D2MCPClient::McpConnect::GetConnectionEstablished();
     if (!bConnectionEstablished) {
       int32_t bHasPeerName;
       bHasPeerName = D2MCPClient::McpConnect::HasPeerName();
@@ -6859,7 +6859,7 @@ int __stdcall PollMCPConnectionPump(int nFrameIndex) {
       }
     }
 
-    D2MCPClient::McpConnect::MCPStateSetConnectionEstablished(0);
+    D2MCPClient::McpConnect::SetConnectionEstablished(0);
     D2Win::Src::D2WinMain::ClearMessageLoopFlag();
     return 1;
 }
@@ -6867,7 +6867,7 @@ int __stdcall PollMCPConnectionPump(int nFrameIndex) {
 // 1.14d mac: 002c4107
 int __stdcall PollMCPCharLogonPump(int nFrameIndex) {
     D2MCPClient::McpConnect::ReadAndParsePacket();
-    BOOL bCharLogonSuccess = D2MCPClient::McpConnect::MCPStateGetCharLogonSuccess();
+    BOOL bCharLogonSuccess = D2MCPClient::McpConnect::GetCharLogonSuccess();
     if (!bCharLogonSuccess) {
       int32_t bHasPeerName;
       bHasPeerName = D2MCPClient::McpConnect::HasPeerName();
@@ -6876,14 +6876,14 @@ int __stdcall PollMCPCharLogonPump(int nFrameIndex) {
       }
     }
 
-    D2MCPClient::McpConnect::MCPStateSetCharLogonSuccess(0);
+    D2MCPClient::McpConnect::SetCharLogonSuccess(0);
     D2Win::Src::D2WinMain::ClearMessageLoopFlag();
     return 1;
 }
 
 int __stdcall PollMCPJoinGamePump(int nFrameIndex) {
     D2MCPClient::McpConnect::ReadAndParsePacket();
-    BOOL bJoinGameSuccess = D2MCPClient::McpConnect::MCPStateGetJoinGameSuccess();
+    BOOL bJoinGameSuccess = D2MCPClient::McpConnect::GetJoinGameSuccess();
     if (!bJoinGameSuccess) {
       int32_t bHasPeerName;
       bHasPeerName = D2MCPClient::McpConnect::HasPeerName();
@@ -6892,14 +6892,14 @@ int __stdcall PollMCPJoinGamePump(int nFrameIndex) {
       }
     }
 
-    D2MCPClient::McpConnect::MCPStateSetJoinGameSuccess(0);
+    D2MCPClient::McpConnect::SetJoinGameSuccess(0);
     D2Win::Src::D2WinMain::ClearMessageLoopFlag();
     return 1;
 }
 
 int __stdcall PollMCPCreateGamePump(int nFrameIndex) {
     D2MCPClient::McpConnect::ReadAndParsePacket();
-    BOOL bCreateGameSuccess = D2MCPClient::McpConnect::MCPStateGetCreateGameSuccess();
+    BOOL bCreateGameSuccess = D2MCPClient::McpConnect::GetCreateGameSuccess();
     if (!bCreateGameSuccess) {
       int32_t bHasPeerName;
       bHasPeerName = D2MCPClient::McpConnect::HasPeerName();
@@ -6908,7 +6908,7 @@ int __stdcall PollMCPCreateGamePump(int nFrameIndex) {
       }
     }
 
-    D2MCPClient::McpConnect::MCPStateSetCreateGameSuccess(0);
+    D2MCPClient::McpConnect::SetCreateGameSuccess(0);
     D2Win::Src::D2WinMain::ClearMessageLoopFlag();
     return 1;
 }
@@ -7073,7 +7073,7 @@ void __stdcall PlayExpansionIntro() {
     long int nVerD;
     GetAndDispatchAllPossible();
     int32_t nCutSceneFlags = 0;
-    BOOL bLoggingEnabled = Fog::Src::LogManager::GetLoggerStateStub();
+    BOOL bLoggingEnabled = Fog::Src::LogManager::GetLoggerState();
     if (!bLoggingEnabled) {
       memcpy(szVidSuffix, dwIntroFrameRate_29_32, sizeof(szVidSuffix));
     } else {
@@ -7107,7 +7107,7 @@ void __stdcall PlayD2Intro() {
     char szResolution[8];
     GetAndDispatchAllPossible();
     int32_t nCutSceneFlags = 0;
-    if (!Fog::Src::LogManager::GetLoggerStateStub()) {
+    if (!Fog::Src::LogManager::GetLoggerState()) {
       strcpy(szResolution, "640x292");
     } else {
       nCutSceneFlags = 2;
@@ -8229,7 +8229,7 @@ void __stdcall PlaysBlizzardNorthCutScene() {
     GetAndDispatchAllPossible();
     DWORD bCutSceneStarted = D2Win::D2GFX::BeginCutSceneAtResolutionMode0();
     if (bCutSceneStarted) {
-      bIsExpansion = Fog::Src::LogManager::GetLoggerStateStub();
+      bIsExpansion = Fog::Src::LogManager::GetLoggerState();
       if (!bIsExpansion) {
         D2gfx::D2GFX::PlayCutScene("Data\\Local\\Video\\New_BLIZ640x480.bik", 0, nullptr);
         nLine = 0;

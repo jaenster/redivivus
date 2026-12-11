@@ -545,7 +545,7 @@
         "memset",
         "CompareWideStringsN",
         "DrawImage",
-        "CelCmpGetDC6BlockFromGfxData",
+        "GetDC6BlockFromGfxData",
         "GetDC6Height",
         "DrawVerticalCropImage"
       ],
@@ -1132,7 +1132,7 @@
         "ImageDrawDC6ImageOnScreen",
         "ImageGetFramesCount",
         "memset",
-        "CelCmpGetDC6BlockFromGfxData",
+        "GetDC6BlockFromGfxData",
         "GetDC6Width",
         "DrawImage",
         "DrawShiftedImage"

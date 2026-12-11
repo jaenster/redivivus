@@ -1647,7 +1647,7 @@
       "calledFunctions": [
         "FreeAllPanelAssets",
         "FreePartyDC6",
-        "CharFreePanelAssetsNoOp",
+        "CharFreePanelAssets",
         "FreeSkilltreeGraphic",
         "Shutdown",
         "ResetQuestFilterArrays",
@@ -2566,7 +2566,7 @@
         "ClearSelectedUnit",
         "ControlConfigOnToggleUI",
         "CloseAndFreeImages",
-        "OnPanelUnregisterNoOp5",
+        "OnPanelUnregister5",
         "ResetNpcDialogState",
         "SendOpenPacket",
         "FreeAllUiParty",
@@ -2714,7 +2714,7 @@
       "dh": "d5734db8"
     },
     {
-      "name": "UILoadGame",
+      "name": "LoadGame",
       "address": "004565e0",
       "lines": [
         {
@@ -2724,7 +2724,7 @@
       ],
       "namespace": "D2Client::UI::Draw",
       "calledFunctions": [
-        "UILoadGame",
+        "LoadGame",
         "EndCutSceneReturnSceneState",
         "ClearScreen",
         "GetD2GSGameType",
@@ -3095,7 +3095,7 @@
       ]
     },
     {
-      "name": "CharFreePanelAssetsNoOp2",
+      "name": "CharFreePanelAssets2",
       "address": "004b3330",
       "lines": [
         {
@@ -3105,12 +3105,12 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "CharFreePanelAssetsNoOp2"
+        "CharFreePanelAssets2"
       ],
       "dh": "8bf2e2b1"
     },
     {
-      "name": "CharFreePanelAssetsNoOp3",
+      "name": "CharFreePanelAssets3",
       "address": "004bf9c0",
       "lines": [
         {
@@ -3120,7 +3120,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "CharFreePanelAssetsNoOp3"
+        "CharFreePanelAssets3"
       ],
       "dh": "ab7456ec"
     },

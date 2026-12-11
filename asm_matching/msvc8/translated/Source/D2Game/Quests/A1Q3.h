@@ -56,7 +56,7 @@ void __fastcall PlayerLeavesGameCallback(struct D2QuestDataStrc * pQuestData, st
 void __fastcall CallbackUnknown1(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
 // Already documented.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a1q3.cpp
-BOOL __fastcall ObjOpUseMalus(struct D2ObjectOperateFnArg * pOperation);
+BOOL __fastcall OperateFuncUseMalus(struct D2ObjectOperateFnArg * pOperation);
 // ActiveFilter (A1Q3) — predicate: is the quest "active" (shows quest log / NPC has dialog) for this player+Charsi? Returns false if target isn't Charsi (0x9a) or quest is Completed. Returns true if quest started (nStateFlag!=0) and reward not yet awaiting. Otherwise true only if player is level >=8 AND carries the Horadric Malus ('hdm '). Read-only.
 bool __fastcall ActiveFilter(struct D2QuestDataStrc * pQuestData, int32_t nTargetClassId, struct D2UnitStrc * pUnit, struct D2BitBufferStrc * pBitBuffer, struct D2UnitStrc * pUnitEx);
 // CheckPlayerHasMalus (A1Q3) — party-iteration callback. If this player carries the Horadric Malus ('hdm '), set the shared A1Q3 flag field_0xA0=1 (used by sCheckPartyHasMalus to test whether anyone in the party holds the Malus). No quest-record writes.

@@ -52,15 +52,15 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2LogRecordStrc {
 namespace Fog::Src::LogManager {
 
 // Function declarations
-BOOL __stdcall GetLoggerStateStub();
+BOOL __stdcall GetLoggerState();
 // Element ctor/dtor for the eh-vector iterator over aTaskQueueCriticalSections.
 // The element is a CRITICAL_SECTION, but the iterator's callback slots are void (*)(void*),
 // so the parameter is void* - the specific type cannot be carried through the generic helper.
 void * __fastcall InitCriticalSection(void * pElement);
 extern "C" void LogFileWriteStringToFile(char * Format, ...);
-extern "C" void LogManagerTraceToModuleLog(char * szModule, char * szFormatString, ...);
+extern "C" void TraceToModuleLog(char * szModule, char * szFormatString, ...);
 // Returns the current wall-clock second count in EAX (base seconds + elapsed ticks/1000). Takes no arguments: the former EBX parameter was a phantom propagated from AtomicExchange64's don't-care comparand.
-uint32_t LogMgrGetHighResolutionTime();
+uint32_t GetHighResolutionTime();
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog)
 int __stdcall DetectCpuVendor();
@@ -70,8 +70,8 @@ uint32_t __stdcall GetCpuVersionInfo();
 uint32_t __stdcall GetCpuBrandId();
 uint32_t __fastcall DispatchCpuidCall(int32_t nLeaf);
 void __stdcall LogCpuInfo();
-uint32_t ReturnParam2Stub(uint32_t dwParam1, uint32_t dwParam2);
-void __stdcall UnwindDestructorNoOp();
+uint32_t Unknown2(uint32_t dwParam1, uint32_t dwParam2);
+void __stdcall UnwindDestructor();
 int __fastcall Unknown1(int param_1);
 void __fastcall InitLogFilePathPointers(uint8_t * * pPathPtrArray, uint32_t nCount);
 FILE * __fastcall OpenLogFileWithTimestamp(char * szFilePrefix, LPSYSTEMTIME pSystemTime, char * szOpenMode, int * pbIsNewFile, char * szOutPath, int32_t nOutPathLen);
@@ -115,7 +115,7 @@ void LogWithCategory(char * szText1, char * szText2, ...);
 void LogSimple(char * szText, ...);
 void LogWithCategoryVarArgs(char * szText1, char * szText2, ...);
 // Deletes the high-res timer critical section at 0x0075e880. Takes no arguments: the body pushes that address as a hard-coded constant and ends in a bare RET (a __stdcall with one dword arg would RET 4); the only caller, ExitAtExit at 0x00407f43, pushes nothing.
-void LogMgrDeleteHighResTimerLock();
+void DeleteHighResTimerLock();
 // Atomic 64-bit store of *pllValue into *pllTarget: LOCK CMPXCHG8B retried until it succeeds, so the old value is never kept (ECX=target, EDX=value).
 // @renamed-from AtomicCompareExchange64 (asm 004107be JNZ loops back to the CMPXCHG8B)
 void __fastcall Atomic64Store(int64_t * pllTarget, int64_t * pllValue);
@@ -126,9 +126,9 @@ ULONGLONG __stdcall GetFreeDiskSpaceForSavePath();
 void GetGlobalMemoryStatus(LPMEMORYSTATUS pMemoryStatus);
 int __stdcall IsWindowsNT();
 void InitHighResTimer();
-void __stdcall UnwindDestructorNoOp2();
-void __stdcall UnwindDestructorNoOp3();
-void __stdcall UnwindDestructorNoOp4();
+void __stdcall UnwindDestructor2();
+void __stdcall UnwindDestructor3();
+void __stdcall UnwindDestructor4();
 void StaticInitGLogMessageQueueCS();
 void StaticInitGLogFileCS();
 void StaticFiniGLogMessageQueueCS();

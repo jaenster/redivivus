@@ -333,7 +333,7 @@
       ]
     },
     {
-      "name": "ObjOpReadTowerTome",
+      "name": "OperateFuncReadTowerTome",
       "address": "00594e70",
       "lines": [
         {
@@ -343,7 +343,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q5",
       "calledFunctions": [
-        "ObjOpReadTowerTome",
+        "OperateFuncReadTowerTome",
         "ChangeAnimMode",
         "ObjectsGetLine",
         "SetEvent",

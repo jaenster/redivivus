@@ -24,7 +24,7 @@
       "dh": "bc2336a7"
     },
     {
-      "name": "D3DPixelDataFreeCallbackClearCacheNodes",
+      "name": "PixelDataFreeCallbackClearCacheNodes",
       "address": "006b5bb0",
       "lines": [
         {
@@ -34,7 +34,7 @@
       ],
       "namespace": "D2Direct3D::Renderer::Direct3D",
       "calledFunctions": [
-        "D3DPixelDataFreeCallbackClearCacheNodes"
+        "PixelDataFreeCallbackClearCacheNodes"
       ],
       "dh": "e7b06cca",
       "paramStorage": [
@@ -117,9 +117,9 @@
       "calledFunctions": [
         "UploadTextureToCache",
         "GetDC6BlockPixelData",
-        "D3DTexCacheInvalidateByIndex",
+        "InvalidateByIndex",
         "ErrorLog",
-        "D3DTexCacheEnsureAvailableNode",
+        "EnsureAvailableNode",
         "memset",
         "DrawCelFrame",
         "DirectD3DLogError",

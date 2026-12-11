@@ -433,7 +433,7 @@ void IgnoreList::ClearAccountMappings() {
 }
 
 
-template<> ::MappingEntryNode * TSHashTable<MappingEntryNode, HASHKEY_STRI>::Ptr(char * szKey) {
+template<> ::MappingEntryNode * TSHashTable<MappingEntryNode, HASHKEY_STRI>::Ptr2(char * szKey) {
     HASHKEY_STRI key(szKey);
     return this->Ptr(Storm::Source::SSTR::SStrHash(szKey, 0, 0), &key);
 }
@@ -547,7 +547,7 @@ template<> __attribute__((noinline)) inline void TSGrowableArray<TSExplicitList<
 
 // 1.14d mac: 00198aaa
 int32_t IgnoreList::GetMappedValue(char * szKey, char * szOut, int32_t nOutSize) {
-    ::MappingEntryNode* pEntry = this->tAccountMappings.Ptr(szKey);
+    ::MappingEntryNode* pEntry = this->tAccountMappings.Ptr2(szKey);
     if (pEntry) {
       Storm::Source::SSTR::SStrCopy(szOut, pEntry->szMappedValue, nOutSize);
       return 1;
@@ -557,7 +557,7 @@ int32_t IgnoreList::GetMappedValue(char * szKey, char * szOut, int32_t nOutSize)
 }
 
 
-template<> ::StringEntryNode * TSHashTable<StringEntryNode, HASHKEY_STRI>::Ptr(char * szKey) {
+template<> ::StringEntryNode * TSHashTable<StringEntryNode, HASHKEY_STRI>::Ptr2(char * szKey) {
     HASHKEY_STRI key(szKey);
     return this->Ptr(Storm::Source::SSTR::SStrHash(szKey, 0, 0), &key);
 }
@@ -684,7 +684,7 @@ int32_t IgnoreList::RemoveByPattern(char * szPattern) {
         char szParsed[256] = "";
         D2Common::Chat::Ignorelist::ParsePattern(this, szPattern, szParsed, 0x100);
         if (szParsed[0] != '\0') {
-          pEntry = this->tIgnoredPatterns.Ptr(szParsed);
+          pEntry = this->tIgnoredPatterns.Ptr2(szParsed);
           if (pEntry) {
             this->tIgnoredPatterns.Unlink(pEntry);
             D2Common::Chat::Ignorelist::IgnoreList::SaveToFile(this);
@@ -709,7 +709,7 @@ int32_t IgnoreList::RemoveByAccountName(char * szAccountName) {
     _bIsEnabled = this->GetPersistentSetting();
     if (_bIsEnabled) {
       ::StringEntryNode* pEntry;
-      pEntry = this->tIgnoredAccounts.Ptr(szAccountName);
+      pEntry = this->tIgnoredAccounts.Ptr2(szAccountName);
       if (pEntry) {
         this->tIgnoredAccounts.Unlink(pEntry);
         D2Common::Chat::Ignorelist::IgnoreList::SaveToFile(this);
@@ -736,7 +736,7 @@ int32_t IgnoreList::CheckAccountNameIgnored(char * szAccountName) {
       char* pcMatch;
       _bIsEnabled = this->GetPersistentSetting();
       if (_bIsEnabled) {
-        pCurEntry = this->tIgnoredAccounts.Ptr(szAccountName);
+        pCurEntry = this->tIgnoredAccounts.Ptr2(szAccountName);
         if (!pCurEntry) {
           Storm::Source::SSTR::SStrCopy(szAccountLower, szAccountName, 0x7fffffff);
           Storm::Source::SSTR::SStrLower(szAccountLower);
@@ -777,7 +777,7 @@ int32_t __thiscall CheckCharNameIgnored(::IgnoreList * pThis, char * szCharName)
     _bIsEnabled = pThis->GetPersistentSetting();
     if (_bIsEnabled) {
       ::StringEntryNode* pEntry;
-      pEntry = pThis->tIgnoredPatterns.Ptr(szCharName);
+      pEntry = pThis->tIgnoredPatterns.Ptr2(szCharName);
       return (uint32_t)(pEntry != 0);
     }
 
@@ -1311,7 +1311,7 @@ template<> __attribute__((noinline)) inline int32_t TSHashTable<MappingEntryNode
 }
 
 
-template<> ::StringEntryNode * TSHashTable<StringEntryNode, HASHKEY_STRI>::New(char * szKey, uint32_t nExtraBytes, uint32_t dwFlags) {
+template<> ::StringEntryNode * TSHashTable<StringEntryNode, HASHKEY_STRI>::New2(char * szKey, uint32_t nExtraBytes, uint32_t dwFlags) {
     HASHKEY_STRI key(szKey);
     return this->New(Storm::Source::SSTR::SStrHash(szKey, 0, 0), &key, nExtraBytes, dwFlags);
 }
@@ -1371,9 +1371,9 @@ int32_t IgnoreList::AddByPattern(char * szPattern) {
         char szParsedPattern[256] = "";
         D2Common::Chat::Ignorelist::ParsePattern(this, szPattern, szParsedPattern, 0x100);
         if (szParsedPattern[0] != '\0') {
-          pExistingEntry = this->tIgnoredPatterns.Ptr(szParsedPattern);
+          pExistingEntry = this->tIgnoredPatterns.Ptr2(szParsedPattern);
           if (!pExistingEntry) {
-            this->tIgnoredPatterns.New(szParsedPattern, 0, 0);
+            this->tIgnoredPatterns.New2(szParsedPattern, 0, 0);
             D2Common::Chat::Ignorelist::IgnoreList::AppendLineToFile(this, szParsedPattern);
           }
 
@@ -1395,9 +1395,9 @@ int32_t IgnoreList::AddByAccountName(char * szAccountName) {
       int32_t bCanAdd;
       bCanAdd = this->GetPersistentSetting();
       if (bCanAdd && *szAccountName != '\0') {
-        pExistingEntry = this->tIgnoredAccounts.Ptr(szAccountName);
+        pExistingEntry = this->tIgnoredAccounts.Ptr2(szAccountName);
         if (!pExistingEntry) {
-          this->tIgnoredAccounts.New(szAccountName, 0, 0);
+          this->tIgnoredAccounts.New2(szAccountName, 0, 0);
           memset(cIgnorePrefix + 1, 0, sizeof(cIgnorePrefix) - sizeof(cIgnorePrefix[0]));
           cIgnorePrefix[0] = '!';
           Storm::Source::SSTR::SStrPack(cIgnorePrefix, szAccountName, 0x100);
@@ -1439,11 +1439,11 @@ void __thiscall LoadFromFile(::IgnoreList * pThis) {
         if (szLineBuf[0] == '!' && szLineBuf[1] != '\0') {
           pszLine = szLineBuf + 1;
           pHashTable = &pThis->tIgnoredAccounts;
-          pHashTable->New(pszLine, 0, 0);
+          pHashTable->New2(pszLine, 0, 0);
         } else {
           pszLine = szLineBuf;
           pHashTable = &pThis->tIgnoredPatterns;
-          pHashTable->New(pszLine, 0, 0);
+          pHashTable->New2(pszLine, 0, 0);
         }
 
         pszLine = fgets(szLineBuf, 0x100, pFile);
@@ -1455,7 +1455,7 @@ void __thiscall LoadFromFile(::IgnoreList * pThis) {
 
 } // namespace D2Common::Chat::Ignorelist::IgnoreList
 
-template<> ::MappingEntryNode * TSHashTable<MappingEntryNode, HASHKEY_STRI>::New(char * szKey, uint32_t nExtraBytes, uint32_t dwFlags) {
+template<> ::MappingEntryNode * TSHashTable<MappingEntryNode, HASHKEY_STRI>::New2(char * szKey, uint32_t nExtraBytes, uint32_t dwFlags) {
     HASHKEY_STRI key(szKey);
     return this->New(Storm::Source::SSTR::SStrHash(szKey, 0, 0), &key, nExtraBytes, dwFlags);
 }
@@ -1511,9 +1511,9 @@ BOOL IgnoreList::AddAccountMapping(char * szRaw, int32_t nRawLen) {
           }
         }
         if (szAccountName[0] != '\0' && szCharName[0] != '\0') {
-          pNameEntry = this->tAccountMappings.Ptr(szAccountName);
+          pNameEntry = this->tAccountMappings.Ptr2(szAccountName);
           if (!pNameEntry) {
-            pNameEntry = this->tAccountMappings.New(szAccountName, 0, 0);
+            pNameEntry = this->tAccountMappings.New2(szAccountName, 0, 0);
           }
           if (pNameEntry->szMappedValue) {
             Storm::Source::SMem::SMemFree(pNameEntry->szMappedValue, ".\\Chat\\Ignorelist.cpp", 0x142, 0);

@@ -81,7 +81,7 @@
       ]
     },
     {
-      "name": "OnPanelUnregisterNoOp",
+      "name": "OnPanelUnregister",
       "address": "004967e0",
       "lines": [
         {
@@ -91,12 +91,12 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "OnPanelUnregisterNoOp"
+        "OnPanelUnregister"
       ],
       "dh": "09a4e3ee"
     },
     {
-      "name": "OnPanelUnregisterNoOp2",
+      "name": "OnPanelUnregister2",
       "address": "00496980",
       "lines": [
         {
@@ -106,7 +106,7 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "OnPanelUnregisterNoOp2"
+        "OnPanelUnregister2"
       ],
       "dh": "796e99a2"
     },
@@ -979,7 +979,7 @@
       ]
     },
     {
-      "name": "OnPanelUnregisterNoOp3",
+      "name": "OnPanelUnregister3",
       "address": "0049e7f0",
       "lines": [
         {
@@ -989,12 +989,12 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "OnPanelUnregisterNoOp3"
+        "OnPanelUnregister3"
       ],
       "dh": "85184eff"
     },
     {
-      "name": "OnPanelUnregisterNoOp4",
+      "name": "OnPanelUnregister4",
       "address": "0049e800",
       "lines": [
         {
@@ -1004,7 +1004,7 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "OnPanelUnregisterNoOp4"
+        "OnPanelUnregister4"
       ],
       "dh": "3225e1f9"
     },
@@ -1538,7 +1538,7 @@
       ]
     },
     {
-      "name": "OnPanelUnregisterNoOp5",
+      "name": "OnPanelUnregister5",
       "address": "0049ff00",
       "lines": [
         {
@@ -1548,7 +1548,7 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "OnPanelUnregisterNoOp5"
+        "OnPanelUnregister5"
       ],
       "dh": "22231dda"
     },

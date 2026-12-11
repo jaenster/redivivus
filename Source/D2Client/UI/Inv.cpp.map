@@ -2076,7 +2076,7 @@
         "CheckItemsTxtTransmogrify",
         "PlayerIsUnInterruptable",
         "D2GSSendInt",
-        "ItemRemoveClientSide",
+        "RemoveClientSide",
         "IsUseable",
         "IsUnique",
         "ItemsGetLine",
@@ -2087,7 +2087,7 @@
         "GetUIFlag",
         "GetItemsTxtCode",
         "D2GSSendIntIntInt",
-        "ItemPlayItemUseSound",
+        "PlayItemUseSound",
         "SoundPlaySound"
       ],
       "usedTypes": [
@@ -3561,7 +3561,7 @@
       ]
     },
     {
-      "name": "PanelKeyNoOp",
+      "name": "PanelKey",
       "address": "00489cd0",
       "lines": [
         {
@@ -3571,7 +3571,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "PanelKeyNoOp"
+        "PanelKey"
       ],
       "usedTypes": [
         "D2UIMouseMsgStrc"
@@ -4203,7 +4203,7 @@
         "D2GSSendCmd",
         "GetPlayerUnitUI",
         "GetItemByGridOffset",
-        "ItemRemoveClientSide"
+        "RemoveClientSide"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -4591,7 +4591,7 @@
         "CheckBodyLocationFit",
         "CheckEquipRequirements",
         "sCanHirelingEquipItem",
-        "ItemRemoveClientSide",
+        "RemoveClientSide",
         "SoundGetIdFromUnit",
         "SoundPlaySound",
         "D2GSSendShort",
@@ -4741,7 +4741,7 @@
       ]
     },
     {
-      "name": "PanelKeyNoOp2",
+      "name": "PanelKey2",
       "address": "0048bdf0",
       "lines": [
         {
@@ -4751,7 +4751,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "PanelKeyNoOp2"
+        "PanelKey2"
       ],
       "usedTypes": [
         "D2UIMouseMsgStrc"
@@ -5298,7 +5298,7 @@
         "GetPlayerUnitUI",
         "CheckActionThrottle",
         "D2GSSendIntInt",
-        "ItemRemoveClientSide",
+        "RemoveClientSide",
         "D2GSSendInt",
         "IsInteractiveMode",
         "ShopAction",
@@ -5394,7 +5394,7 @@
         "PlayerIsUnInterruptable",
         "CheckActionThrottle",
         "D2GSSendIntInt",
-        "ItemRemoveClientSide",
+        "RemoveClientSide",
         "D2GSSendInt",
         "GetEquipActionForBodySlot",
         "ItemTypesGetClass",
@@ -5449,7 +5449,7 @@
         "PlayerIsUnInterruptable",
         "CheckActionThrottle",
         "D2GSSendIntInt",
-        "ItemRemoveClientSide",
+        "RemoveClientSide",
         "D2GSSendInt",
         "GetEquipActionForBodySlot",
         "ItemTypesGetClass",
@@ -5504,7 +5504,7 @@
         "PlayerIsUnInterruptable",
         "CheckActionThrottle",
         "D2GSSendIntInt",
-        "ItemRemoveClientSide",
+        "RemoveClientSide",
         "D2GSSendInt",
         "GetEquipActionForBodySlot",
         "ItemTypesGetClass",
@@ -5571,7 +5571,7 @@
         "PlayerIsUnInterruptable",
         "CheckActionThrottle",
         "D2GSSendIntInt",
-        "ItemRemoveClientSide",
+        "RemoveClientSide",
         "SoundGetIdFromUnit",
         "CheckExpansion",
         "sIsMouseOverWeaponSwapSlot",

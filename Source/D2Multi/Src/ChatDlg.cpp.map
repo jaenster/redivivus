@@ -511,9 +511,9 @@
       "calledFunctions": [
         "PollMCPCharLogonPump",
         "ReadAndParsePacket",
-        "MCPStateGetCharLogonSuccess",
+        "GetCharLogonSuccess",
         "HasPeerName",
-        "MCPStateSetCharLogonSuccess",
+        "SetCharLogonSuccess",
         "ClearMessageLoopFlag"
       ],
       "usedTypes": [
@@ -1520,7 +1520,7 @@
       ]
     },
     {
-      "name": "GameListCallbackNoop",
+      "name": "GameListCallback",
       "address": "0043ed50",
       "lines": [
         {
@@ -1530,7 +1530,7 @@
       ],
       "namespace": "D2Multi::OOG::ChatDlg",
       "calledFunctions": [
-        "GameListCallbackNoop"
+        "GameListCallback"
       ],
       "dh": "87d93849"
     },
@@ -2399,7 +2399,7 @@
       "dh": "4cd63860"
     },
     {
-      "name": "OOGMenuCreateGame",
+      "name": "CreateGame",
       "address": "0043fe40",
       "lines": [
         {
@@ -2409,7 +2409,7 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "OOGMenuCreateGame",
+        "CreateGame",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -2442,7 +2442,7 @@
       ]
     },
     {
-      "name": "OOGMenuJoinGame",
+      "name": "JoinGame",
       "address": "0043ffa0",
       "lines": [
         {
@@ -2452,7 +2452,7 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "OOGMenuJoinGame",
+        "JoinGame",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -3388,14 +3388,14 @@
         "GetD2GSConnectIp",
         "ClearMessageLoopFlag",
         "GetCharSelectBuffer",
-        "OOGMenuRefreshGameListDisplay",
+        "RefreshGameListDisplay",
         "ClearCharSelectBuffer",
         "UIMenuDestroyLobbyAndJoinGameForms",
         "AbleToJoinGameOrBanned",
-        "OOGMenuAddGameToCache",
-        "OOGMenuDisplayGameDetails",
-        "OOGMenuRequestGameList",
-        "OOGMenuRequestGameInfo",
+        "AddGameToCache",
+        "DisplayGameDetails",
+        "RequestGameList",
+        "RequestGameInfo",
         "ProcessPendingMessages"
       ],
       "usedTypes": [
@@ -3417,7 +3417,7 @@
       ]
     },
     {
-      "name": "OOGMenuRestoreMCPConnection",
+      "name": "RestoreMCPConnection",
       "address": "00441a90",
       "lines": [
         {
@@ -3427,7 +3427,7 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "OOGMenuRestoreMCPConnection",
+        "RestoreMCPConnection",
         "HasPeerName",
         "GetLocaleString",
         "UIMenuPrintSmallTitleOnCenterScreen",
@@ -3491,7 +3491,7 @@
         "LoadWavFile",
         "GetOptionsMusic",
         "SetMusicEnabled",
-        "OOGMenuRestoreMCPConnection",
+        "RestoreMCPConnection",
         "LogFileWriteStringToFile",
         "sprintf",
         "SetIsMPCJoinSuccesfull",
@@ -3556,7 +3556,7 @@
       ]
     },
     {
-      "name": "sOOGUtilHandleReplyCommand",
+      "name": "sHandleReplyCommand",
       "address": "00442180",
       "lines": [
         {
@@ -3566,7 +3566,7 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "sOOGUtilHandleReplyCommand",
+        "sHandleReplyCommand",
         "sSomeStrCompare",
         "sprintf",
         "strtok",
@@ -3647,7 +3647,7 @@
       ]
     },
     {
-      "name": "OOGUtilHandleChatCommands",
+      "name": "HandleChatCommands",
       "address": "004423b0",
       "lines": [
         {
@@ -3657,9 +3657,9 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "OOGUtilHandleChatCommands",
+        "HandleChatCommands",
         "sAppendChatToHistory",
-        "sOOGUtilHandleReplyCommand",
+        "sHandleReplyCommand",
         "sHandleNotifyCommand",
         "sSomeStrCompare",
         "GetIgnorelist",
@@ -3704,7 +3704,7 @@
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
         "ChatSendOutOfGameMessage",
-        "OOGUtilHandleChatCommands",
+        "HandleChatCommands",
         "GetLocaleString",
         "UIMenuDrawTitleOnCenterSmaller",
         "BroadcastChatMessage",
@@ -3746,7 +3746,7 @@
       ]
     },
     {
-      "name": "OOGUtilSendChatMessage",
+      "name": "SendChatMessage",
       "address": "004428d0",
       "lines": [
         {
@@ -3756,7 +3756,7 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "OOGUtilSendChatMessage",
+        "SendChatMessage",
         "SMemZero",
         "GetAccountName",
         "sprintf",

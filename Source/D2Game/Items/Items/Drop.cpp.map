@@ -1954,7 +1954,7 @@
       "calledFunctions": [
         "sGetItemQuality",
         "ItemsGetLine",
-        "ItemsGetType",
+        "GetType",
         "QualityRatioGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -2543,7 +2543,7 @@
         "DrlgRoomGetLevelIdFromRoom",
         "LevelsGetMonLvlForDifficulty",
         "RollWeaponItemClass",
-        "ItemsGetBitFieldAnd0x02",
+        "GetBitFieldAnd0x02",
         "DungeonFindRoomGame",
         "GetFreeCoordinatesWithFieldCoords",
         "memset",
@@ -2985,7 +2985,7 @@
         "StatsGetCurrentStat",
         "GetTimerFrame",
         "SetEvent",
-        "ItemClearFlagsAndCommands",
+        "ClearFlagsAndCommands",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -3097,7 +3097,7 @@
         "exit",
         "ItemsGetLine",
         "sGetItemQuality",
-        "ItemsGetType",
+        "GetType",
         "ItemTypesCheckIfTypeIsThrowable",
         "ItemsConvertItemCodeToItemClassId",
         "sCreateItemFromClassIdAndQuality",

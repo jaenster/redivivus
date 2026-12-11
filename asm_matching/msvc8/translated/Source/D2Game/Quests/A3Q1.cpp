@@ -561,7 +561,7 @@ void __fastcall ItemDroppedCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
 // Slot from objects.txt OperateFn 28.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a3q1.cpp
 // 1.14d mac: 0022c369
-BOOL __fastcall ObjOpActivateLamEsensTome(D2ObjectOperateFnArg * pOperation) {
+BOOL __fastcall OperateFuncActivateLamEsensTome(D2ObjectOperateFnArg * pOperation) {
     D2ObjectOperateFnArg* pDropCountOut;
     D2QuestDataA3Q1Strc* pA1Q3Data;
     uint8_t nPrevStateFlag;

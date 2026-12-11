@@ -4,7 +4,7 @@
   "file": "Source/D2Client/Utils.cpp",
   "functions": [
     {
-      "name": "OnUnitModeChangeNoOp",
+      "name": "OnUnitModeChange",
       "address": "004e4020",
       "lines": [
         {
@@ -14,12 +14,12 @@
       ],
       "namespace": "D2Client::_Utils",
       "calledFunctions": [
-        "OnUnitModeChangeNoOp"
+        "OnUnitModeChange"
       ],
       "dh": "630f88d4"
     },
     {
-      "name": "OnUnitModeChangeNoOp2",
+      "name": "OnUnitModeChange2",
       "address": "004e4030",
       "lines": [
         {
@@ -29,12 +29,12 @@
       ],
       "namespace": "D2Client::_Utils",
       "calledFunctions": [
-        "OnUnitModeChangeNoOp2"
+        "OnUnitModeChange2"
       ],
       "dh": "a06fa9a3"
     },
     {
-      "name": "AnimOnSkillCastStub",
+      "name": "AnimOnSkillCast",
       "address": "004e4050",
       "lines": [
         {
@@ -44,7 +44,7 @@
       ],
       "namespace": "D2Client::_Utils",
       "calledFunctions": [
-        "AnimOnSkillCastStub"
+        "AnimOnSkillCast"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -239,7 +239,7 @@
       ]
     },
     {
-      "name": "AnimOnSkillCastStub2",
+      "name": "AnimOnSkillCast2",
       "address": "004f52c0",
       "lines": [
         {
@@ -249,12 +249,12 @@
       ],
       "namespace": "D2Client::_Utils",
       "calledFunctions": [
-        "AnimOnSkillCastStub2"
+        "AnimOnSkillCast2"
       ],
       "dh": "bce85573"
     },
     {
-      "name": "AnimOnSkillCastStub3",
+      "name": "AnimOnSkillCast3",
       "address": "004f52d0",
       "lines": [
         {
@@ -264,7 +264,7 @@
       ],
       "namespace": "D2Client::_Utils",
       "calledFunctions": [
-        "AnimOnSkillCastStub3"
+        "AnimOnSkillCast3"
       ],
       "dh": "bf5a2f6f"
     }

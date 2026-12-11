@@ -81,17 +81,17 @@ void __fastcall SendStateToClient(struct D2UnitStrc * pUnit, struct D2ClientStrc
 void __fastcall PacketUpdateForClient(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2ClientStrc * pClient);
 // Object operate-fn of a teleport pad: looks for another object of the victim's classId in the victim's room, then in its adjacent rooms, and warps the operating player to the first one found (sObjmodeWarpPlayerToObject). Always returns 0.
 // @evidence UNIT_OBJECT test 00581c2a, same-classId test 00581c33. Contributor proposal #102; old name kept as a label.
-BOOL __fastcall ObjOpUseTeleportPad(struct D2ObjectOperateFnArg * pOperation);
-BOOL __fastcall ObjOpExplodingTrap(struct D2ObjectOperateFnArg * pOperation);
+BOOL __fastcall OperateFuncUseTeleportPad(struct D2ObjectOperateFnArg * pOperation);
+BOOL __fastcall OperateFuncExplodingTrap(struct D2ObjectOperateFnArg * pOperation);
 // Object-operate handler that opens or closes a door unit, enforcing a 500ms tick debounce. Reads the victim's current anim mode: Walk/TownNeutral → check open-collision; if clear, block the path and set mode 0 (open); if blocked in both states and not TownNeutral, set mode 5 (close). TownWalk → check equipment restrictions; if locked, play sound and return. Death → remove collision and set mode 2. Updates dwTickCount on any mode change.
-BOOL __fastcall ObjOpToggleDoor(struct D2ObjectOperateFnArg * pOperation);
-BOOL __fastcall ObjOpUseStairway(struct D2ObjectOperateFnArg * pOperation);
+BOOL __fastcall OperateFuncToggleDoor(struct D2ObjectOperateFnArg * pOperation);
+BOOL __fastcall OperateFuncUseStairway(struct D2ObjectOperateFnArg * pOperation);
 // Object operate-fn for waygate interaction. If the waygate is in Death mode (inactive/just activated), marks it updated and schedules its opening animation. If in Walk mode (active), searches the waygate's room and adjacent rooms for the first UNIT_WARP and calls TakeStairs on the attacking player to warp them. Returns 1 on success.
-BOOL __fastcall ObjOpUseWaygate(struct D2ObjectOperateFnArg * pOperation);
-BOOL __fastcall ObjOpOpenTimedDoor(struct D2ObjectOperateFnArg * pOperation);
-BOOL __fastcall ObjOpUseStairAlias(struct D2ObjectOperateFnArg * pOperation);
+BOOL __fastcall OperateFuncUseWaygate(struct D2ObjectOperateFnArg * pOperation);
+BOOL __fastcall OperateFuncOpenTimedDoor(struct D2ObjectOperateFnArg * pOperation);
+BOOL __fastcall OperateFuncUseStairAlias(struct D2ObjectOperateFnArg * pOperation);
 // Object operate-fn for breakable containers (barrels, chests that shatter). Returns 1 early if the object is alive (not in Death mode). Otherwise marks the object updated, removes its collision, clears or sets UNITFLAG_TARGETABLE based on the txt Selectable flag for the current anim mode, and if Mode[2] is set schedules the opening animation frame event. Always returns 1.
-BOOL __fastcall ObjOpOpenSlimeDoor(struct D2ObjectOperateFnArg * pOperation);
+BOOL __fastcall OperateFuncOpenSlimeDoor(struct D2ObjectOperateFnArg * pOperation);
 void __fastcall ObjmodeSpawnRandomMonsters(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
 void __fastcall ObjmodeSpawnCompanionChests(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
 void __fastcall ObjmodeSpawnSiegeMonsterA(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
@@ -101,7 +101,7 @@ void __fastcall ObjmodeSpawnSiegeMonsterD(::SGAMEDATA * pGame, struct D2UnitStrc
 // Obelisk operate fn (OperateFn 17). If the object is closed and the player is not trading, checks the player's inventory for a gem; without one it plays a sound, with one it sets the interact target, marks the object open (update flag 3) and sends SCMD 0x58 to open the UI. When open and matching the current interaction it closes it.
 // Slot from objects.txt OperateFn 17.
 // @sourcefile .\OBJECTS\ObjMode.cpp
-BOOL __fastcall ObjOpUseObelisk(struct D2ObjectOperateFnArg * pOperation);
+BOOL __fastcall OperateFuncUseObelisk(struct D2ObjectOperateFnArg * pOperation);
 uint32_t __fastcall UnitIsAlive(struct D2UnitStrc * pUnit, struct D2UnitFindArgStrc * pUnitFindArg);
 // Returns 1 if pUnit is a valid targetable monster for pUnit2 (e.g. for shrine/object counter-attack targeting). Checks: pUnit != pUnit2, is UNIT_MONSTER, not an ally of pUnit2, neutral alignment, not dead, in Neutral or Walk anim mode, has the required monster stat flag (index 2), has a non-zero Height in MonStats2, and is neither a boss nor flagged by MonStatFlag bit 7 nor of type 0x1F. Returns 0 otherwise.
 uint32_t __fastcall CanTargetMonster(struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2);
@@ -130,22 +130,22 @@ void __fastcall SkillsUpdatePassivesAndPetsThunk(::SGAMEDATA * pGame, struct D2U
 void __fastcall ShrineOnSkillExpire(struct D2UnitStrc * pUnit, eD2States eState, struct D2StatListExStrc * dwParam);
 void __fastcall ShrinesSkillBoostFunc(struct D2ObjectOperateFnArg * pArguments, struct D2ShrinesTxt * pTxtShrines);
 // Object operate-handler invoked when a player activates a shrine. Guards against re-use (bails if already activated or wrong anim mode), records the activating player's GUID, marks the object dirty/update, and builds+attaches a floating hover-text label (shrine name string). Then looks up the shrine's D2ShrinesTxt record and dispatches its specific effect via OBJECTSHRINEFUNCTION[nCode].fpShrineHandler (falling back to ShrinesRefillFunc if none), validating the pointer with IsBadCodePtr. Schedules the shrine-reset event (nResetTimeInMins) and an object anim event. Returns Fog::GuardStack result (BOOL).
-BOOL __fastcall ObjOpActivateShrine(struct D2ObjectOperateFnArg * pOperation);
-BOOL __fastcall ObjOpSpawnRewardItem(struct D2ObjectOperateFnArg * pOperation);
-BOOL __fastcall ObjOpTimedDestructible(struct D2ObjectOperateFnArg * pOperation);
-BOOL __fastcall ObjOpOpenSecretDoor(struct D2ObjectOperateFnArg * pOperation);
+BOOL __fastcall OperateFuncActivateShrine(struct D2ObjectOperateFnArg * pOperation);
+BOOL __fastcall OperateFuncSpawnRewardItem(struct D2ObjectOperateFnArg * pOperation);
+BOOL __fastcall OperateFuncTimedDestructible(struct D2ObjectOperateFnArg * pOperation);
+BOOL __fastcall OperateFuncOpenSecretDoor(struct D2ObjectOperateFnArg * pOperation);
 // Object operate-fn that drops a randomized quest item reward from a chest object. If the object is already opened (Death mode or null), marks it updated, clears UNITFLAG_TARGETABLE, and uses the operation seed to randomly select one of four item codes ('tsc ', 'ics ', 'tbk ', 'ibk ') based on a 20-bucket seed threshold. Sets dwDropItemCode on the victim and calls RewardItemToDrop with ITEMTYPE_Shield to spawn the chosen item. Always returns 1.
-BOOL __fastcall ObjOpSearchBookshelf(struct D2ObjectOperateFnArg * pOperation);
-BOOL __fastcall ObjOpSpawnArmorDrop(struct D2ObjectOperateFnArg * pOperation);
-BOOL __fastcall ObjOpSpawnWeaponDrop(struct D2ObjectOperateFnArg * pOperation);
-BOOL __fastcall ObjOpDetonateExplosiveBarrel(struct D2ObjectOperateFnArg * pOperation);
-BOOL __fastcall ObjOpActivateSimple(struct D2ObjectOperateFnArg * pOperation);
-BOOL __fastcall ObjOpOperateFunction11(struct D2ObjectOperateFnArg * pOperation);
+BOOL __fastcall OperateFuncSearchBookshelf(struct D2ObjectOperateFnArg * pOperation);
+BOOL __fastcall OperateFuncSpawnArmorDrop(struct D2ObjectOperateFnArg * pOperation);
+BOOL __fastcall OperateFuncSpawnWeaponDrop(struct D2ObjectOperateFnArg * pOperation);
+BOOL __fastcall OperateFuncDetonateExplosiveBarrel(struct D2ObjectOperateFnArg * pOperation);
+BOOL __fastcall OperateFuncActivateSimple(struct D2ObjectOperateFnArg * pOperation);
+BOOL __fastcall OperateFuncUnknown1(struct D2ObjectOperateFnArg * pOperation);
 // Server entry-point for a player interacting with a world object. Looks up the object unit by nUnitId/pUId, reads its ObjectsTxt record, and guards against interaction while the player is trading, has interact state set, or is holding a cursor item (except for class 0x10b). Dispatches to OBJECTSOPERATEFN[pTxt->OperateFn] with a fully populated D2ObjectOperateFnArg. Skips classes 0x79, 0x7a, and 0x16. Halts with an unrecoverable error if OperateFn >= 0x65.
 BOOL __fastcall InteractWithObject(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint16_t nUnitId, DWORD pUId, int * pTxt);
 ::SGAMEDATA * __fastcall Interact(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t nObjectType, DWORD nGid);
 void __fastcall UpdateCollisionOnModeChange(::SGAMEDATA * pGame, struct D2UnitStrc * pPlayer, DWORD nGid);
-BOOL __fastcall ObjOpA2Q4ArcaneSanctuaryPortal(struct D2ObjectOperateFnArg * pOperation);
+BOOL __fastcall OperateFuncA2Q4ArcaneSanctuaryPortal(struct D2ObjectOperateFnArg * pOperation);
 // Object operate-fn (index 46): activates the portal to Act 4 (Pandemonium Fortress). Guards: victim object must be alive (not Death mode) and the attacker must have QUEST_TheGuardian in JustCompleted or Completed state. Calls QUEST_HandleKhalimsWillCompletion, and if the victim is in DuranceOfHateLevel3 also unlocks the ThePandemoniumFortress waypoint and calls InitLevel to load Act 4. Returns 0.
 BOOL __fastcall OperateFuncPortalToAct4(struct D2ObjectOperateFnArg * pOperation);
 void __fastcall ObjmodeClearObjectUnitLink(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pObject);
@@ -153,10 +153,10 @@ void __fastcall ObjmodeClearObjectUnitLink(::SGAMEDATA * pGame, struct D2UnitStr
 // @sourcefile .\OBJECTS\ObjMode.cpp
 BOOL __fastcall OperateFuncPortal(struct D2ObjectOperateFnArg * pOperation);
 // Object-operate callback that activates a portal object (e.g. Duriel's lair portal or a Rift). Only processes UNIT_PLAYER attackers; halts otherwise. Sets portal flags |= 5 on the victim object. Determines destination level (LEVEL_DurielsLair for classId 100, or Components[0] for classId 0x179). Calls SpawnUnit on the destination act, finds free collision-safe coordinates, then relocates the attacking player to that position via RelocateUnit. Halts with an internal error if the act index is out of range, no room is found, or relocation fails.
-BOOL __fastcall ObjOpActivatePortalObject(struct D2ObjectOperateFnArg * pOperation);
+BOOL __fastcall OperateFuncActivatePortalObject(struct D2ObjectOperateFnArg * pOperation);
 // Object operate callback invoked when a player interacts with a waypoint object. Unlocks the corresponding waypoint in the player's per-difficulty save data via FindWaypointIdByLevelId/EnableWaypoint, then either plays the activation animation (if the object is in Death/Neutral mode) or opens the waypoint menu packet (NET_D2GS_SERVER_Send_0x63_WaypointMenu) and sets the player's interact-info if the player is idle/walking and not trade-busy.
 // @sourcefile .\OBJECTS\ObjMode.cpp
-BOOL __fastcall ObjOpActivateWaypoint(struct D2ObjectOperateFnArg * pOperation);
+BOOL __fastcall OperateFuncActivateWaypoint(struct D2ObjectOperateFnArg * pOperation);
 // @sourcefile .\OBJECTS\ObjMode.cpp
 void __fastcall TakeWaypoint(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, DWORD nwpId, uint16_t nWaypointMasks);
 uint32_t __fastcall ObjmodeShrineManaRefill(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nBoostAmount);
@@ -177,7 +177,7 @@ void __fastcall ObjmodeOnWaypointFinish(::SGAMEDATA * pGameStrc, struct D2UnitSt
 void __fastcall ObjmodeFinalizePortalLink(::SGAMEDATA * pGame, struct D2UnitStrc * pOwner, DWORD dwBluePortalGUID, eD2LevelId eLevel);
 void __stdcall ObjmodeFinalizePortalLinkHaltTail(int nLine);
 void __fastcall HandleUnitRevival(::SGAMEDATA * pGame, struct D2UnitStrc * pOwner, struct D2UnitStrc * pUnit, bool * pbRevived);
-BOOL __fastcall ObjOpActivateHealingWell(struct D2ObjectOperateFnArg * pOperation);
+BOOL __fastcall OperateFuncActivateHealingWell(struct D2ObjectOperateFnArg * pOperation);
 // Spawns a single item drop near a unit. Converts a 4-char item code to a class ID, finds the best nearby open spawn tile via FindBestSpotToSpawnItem, and calls CreateItemInstance with the given quality and a level derived from the source unit. No-ops silently if the item code is invalid or no spawn tile is found.
 struct D2UnitStrc * __fastcall SpawnDrop(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t sCode, eD2ItemQuality eItemQuality);
 struct D2UnitStrc * __fastcall ObjmodeDropItemAtPosition(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nItemClassId, eD2ItemTypes eItemType);
@@ -189,19 +189,19 @@ void __fastcall KillUnit(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
 void __fastcall MissleKilled(struct D2ObjectOperateFnArg * pKill);
 // Server-side object-operate handler for opening a sparkly/special chest (and the Hardcore corpse/necro variant). Validates the chest is in its death/opened anim, then rolls its loot table via RollChestDrops using seed RNG: special classes (e.g. classId 0x18d) roll a weighted item-type bucket (body part / bow/crossbow quiver / gold piles), with retry loops to guarantee at least some magic-or-better drops; the necro-flagged variant (Components[0] bit 0x80) gates on the attacker class and forces extra gold/potion (gld/hp3/mp3) SpawnDrop bursts. Finally sets the chest's opened update-flag (immediate or timed via SetEvent on FrameCnt), clears UNITFLAG_TARGETABLE, drops any attached reward item, and dispatches the operate callback. Returns 1.
 // @sourcefile .\OBJECTS\ObjMode.cpp
-BOOL __fastcall ObjOpOpenSparklyChest(struct D2ObjectOperateFnArg * pOperation);
+BOOL __fastcall OperateFuncOpenSparklyChest(struct D2ObjectOperateFnArg * pOperation);
 // Object operate callback for trapped chests. If the chest object is in Death/pre-open state, rolls chest drops; on a successful roll, marks it open (update flag 1), clears UNITFLAG_TARGETABLE, schedules the open animation event, then probabilistically (seed mod 10000) spawns a monster via sObjmodeSpawnMonsterFromObject. Removes collision if the txt HasCollision[1] flag is clear, then dispatches any operate sub-callbacks. Always returns TRUE.
-BOOL __fastcall ObjOpOpenChestSpawnMonster(struct D2ObjectOperateFnArg * pOperation);
+BOOL __fastcall OperateFuncOpenChestSpawnMonster(struct D2ObjectOperateFnArg * pOperation);
 // Object-operate callback for boss chests that can spawn a unique monster pack. If the chest is in Death mode or null, rolls drops via RollChestDrops (ITEMTYPE_None1). On success: marks object as updated, clears UNITFLAG_TARGETABLE, schedules an animation-end event, then rolls (via chest Parm+0x1e threshold from seed) whether to spawn a unique pack. If yes, finds the first monster-region entry for the chest's level with GetSomeMonsterStatFlag==2 (unique-capable) and calls SpawnUniquePack. Finally removes collision if HasCollision[1] is false and dispatches the operate callback. Always returns 1.
-BOOL __fastcall ObjOpOpenBossChestSpawnUniques(struct D2ObjectOperateFnArg * pOperation);
+BOOL __fastcall OperateFuncOpenBossChestSpawnUniques(struct D2ObjectOperateFnArg * pOperation);
 struct D2UnitStrc * * __fastcall ObjmodeRollChestDrops(struct D2ObjectOperateFnArg * pOperateArg);
-BOOL __fastcall ObjOpOpenChestNoMonster(struct D2ObjectOperateFnArg * pOperation);
-BOOL __fastcall ObjOpOpenContainer(struct D2ObjectOperateFnArg * pOperation);
+BOOL __fastcall OperateFuncOpenChestNoMonster(struct D2ObjectOperateFnArg * pOperation);
+BOOL __fastcall OperateFuncOpenContainer(struct D2ObjectOperateFnArg * pOperation);
 void __fastcall ObjmodeRollChestLoot(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
 // OperateFn for trap-chest objects. When the chest object is in Death mode (closed/triggered): if the operating player has the Kick skill, sets the chest as skill target and starts the Kick mode via StartModeID. Clears UNITFLAG_TARGETABLE and removes collision on the chest. Rolls two seeds: one to conditionally spawn a monster (sObjmodeSpawnMonsterFromObject, p < 1/10000), one to drop items (RollChestDrops, p < 21%). Schedules an object-mode event after FrameCnt[1] frames. When chest returns to Neutral, clears player interact info.
-BOOL __fastcall ObjOpOpenTrapChestSkillTrigger(struct D2ObjectOperateFnArg * pOperation);
+BOOL __fastcall OperateFuncOpenTrapChestSkillTrigger(struct D2ObjectOperateFnArg * pOperation);
 // Object operate callback for an unlocked (no-lock) chest. Advances the chest's D2SeedStrc RNG, then on a roll below 90/100 calls RollChestDrops (ITEMTYPE_None1) and sets update-flag 5 on success. On a failed roll (empty chest): sets update-flag 1 and schedules two game events — a frame-delayed open-animation event and a loot-despawn event 20 frames later. Returns 0 in all paths.
-BOOL __fastcall ObjOpOpenUnlockedChest(struct D2ObjectOperateFnArg * pOperation);
+BOOL __fastcall OperateFuncOpenUnlockedChest(struct D2ObjectOperateFnArg * pOperation);
 void __fastcall DefaultCallback(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2TimerTypeDWORD eTimerType);
 #endif // D2_MODULE_D2Game
 // 13 internal functions (defined in .cpp)

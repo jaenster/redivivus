@@ -1051,29 +1051,29 @@ void __fastcall SetGlobalFlag(int nValue) {
 }
 
 // 1.14d mac: 0006e0bc
-void __fastcall ReceiveNoOp(char * pBytes) {
+void __fastcall ReceiveUnknown1(char * pBytes) {
 
 }
 
-void __fastcall ReceiveNoOp2(char * pBytes) {
+void __fastcall ReceiveUnknown2(char * pBytes) {
 
 }
 
-void __fastcall ReceiveNoOp3(char * pBytes) {
+void __fastcall ReceiveUnknown3(char * pBytes) {
 
 }
 
-void __stdcall EnvInitClientSideNoOp() {
+void __stdcall EnvInitClientSide() {
 
 }
 
 // 1.14d mac: 0006e0c4
-void __stdcall EnvInitClientSideNoOp2() {
+void __stdcall EnvInitClientSide2() {
 
 }
 
 // 1.14d mac: 0006e0c9
-void __stdcall EnvFreeClientSideNoOp() {
+void __stdcall EnvFreeClientSide() {
 
 }
 

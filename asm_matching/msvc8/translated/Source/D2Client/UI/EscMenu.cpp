@@ -59352,10 +59352,10 @@ void __stdcall Init() {
     if (nStarFrameCount > 0) {
       DC6Block* pStarFrame;
       do {
-        pStarFrame = D2CMP::SRC::CelCmp::CelCmpGetDC6BlockFromGfxData(&sStarGfxData);
+        pStarFrame = D2CMP::SRC::CelCmp::GetDC6BlockFromGfxData(&sStarGfxData);
         nFrameWidth = D2CMP::SRC::CelCmp::GetDC6Width(pStarFrame);
         if (nMaxStarWidth <= nFrameWidth) {
-          pStarFrame = D2CMP::SRC::CelCmp::CelCmpGetDC6BlockFromGfxData(&sStarGfxData);
+          pStarFrame = D2CMP::SRC::CelCmp::GetDC6BlockFromGfxData(&sStarGfxData);
           nMaxStarWidth = D2CMP::SRC::CelCmp::GetDC6Width(pStarFrame);
         }
 

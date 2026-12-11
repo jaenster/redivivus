@@ -647,7 +647,7 @@ void __fastcall FillNpcStore(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2UnitSt
 
           int nClassId;
           D2Common::DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(pTradeState->pTradeList1[nTradeIdx].dwItemCode, &nClassId);
-          if (D2Common::ITEMS::Items::ItemsGetBitFieldAnd0x01(nClassId) == 1 && pTradeState->pTradeList1[nTradeIdx].nMagicLvl <= nStoreItemLevel) {
+          if (D2Common::ITEMS::Items::GetBitFieldAnd0x01(nClassId) == 1 && pTradeState->pTradeList1[nTradeIdx].nMagicLvl <= nStoreItemLevel) {
             int32_t nMagicBonus = 1;
             if (nStoreItemLevel >= 25) {
               nMagicBonus = Seed::RollRange(pNpcControl, 1, 3) + 1;
@@ -723,7 +723,7 @@ int __fastcall RollTradeListItemCode(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
         D2_SeedRoll(pSeed);
         int nItemClassId;
         D2Common::DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(pTradeState->pTradeList1[nRollIdx].dwItemCode, &nItemClassId);
-        D2Common::ITEMS::Items::ItemsGetBitFieldAnd0x01(nItemClassId);
+        D2Common::ITEMS::Items::GetBitFieldAnd0x01(nItemClassId);
         *pdwOutItemCode = pTradeState->pTradeList1[nRollIdx].dwItemCode;
         *pdwReservedOut = dwReservedSave;
         return 1;
@@ -927,7 +927,7 @@ void __fastcall ResetNpcHireListIfEmpty(::SGAMEDATA * pGame, int32_t nNpcClassId
 // Server-side handler for hiring a mercenary from a town NPC. Validates the NPC and that quest gates are met (Qualkehk/0x203 requires RescueOnMountArreat; Akara/0x96 requires SistersBurialGrounds before higher-cost mercs). Looks up the game NPC record and the requested merc by name id (range-checked against GetHirelingNamesAndSize), rolls the merc's stats/cost (RollMercStats), checks the player can afford it (CheckIfPlayerCanAffordCost), then spawns the merc monster (SpawnMonster) and binds it to the player (MercHireAndReplaceMerc). On success marks the hire slot taken, refreshes the for-hire list, and sends an NPC-transaction result (0x2A, code 5). On any failure sends 0x2A with an error code (9/0xb/0xc/0xf) and current gold. Side effects: spawns a unit, mutates NPC hire slots, sends packets to the player's client.
 // @sourcefile .\UNIT\SUNITNPC.CPP
 // 1.14d mac: 0028748e
-void __fastcall NPCProcessMercHire(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pNPC, uint16_t nMarcNameId) {
+void __fastcall ProcessMercHire(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pNPC, uint16_t nMarcNameId) {
     const int32_t nPlayerLevel = GetActCappedLevel(pGame, pNPC, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0));
     D2Common::Units::GetPlayerData(pUnit);
     if (pNPC) {
@@ -1430,11 +1430,11 @@ BOOL __fastcall HandleBuyConfirmation(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
 
 // @sourcefile .\UNIT\SUNITNPC.CPP
 // 1.14d mac: 00289032
-void __fastcall NPCCheckAndProcessMercHire(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nNpcGUID, uint16_t nMercNameId) {
+void __fastcall CheckAndProcessMercHire(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nNpcGUID, uint16_t nMercNameId) {
     D2UnitStrc* pInteractedNpc = SUnit::GetInteractedNpc(pGame, pUnit);
     D2UnitStrc* pNpc = SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, nNpcGUID);
     if (pNpc && pInteractedNpc == pNpc) {
-      NPCProcessMercHire(pGame, pUnit, pNpc, nMercNameId);
+      ProcessMercHire(pGame, pUnit, pNpc, nMercNameId);
       return;
     }
 

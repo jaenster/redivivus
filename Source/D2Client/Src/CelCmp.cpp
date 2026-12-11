@@ -8,15 +8,15 @@
 
 namespace D2Client::SRC::CelCmp {
 
-void __stdcall GfxNoop() {
+void __stdcall Unknown1() {
 
 }
 
-void __stdcall GfxNoop2() {
+void __stdcall Unknown2() {
 
 }
 
-void __stdcall GfxNoop3() {
+void __stdcall Unknown3() {
 
 }
 

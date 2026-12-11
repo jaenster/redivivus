@@ -2283,7 +2283,7 @@ D2_INLINE uint32_t __stdcall CheckGfxDataIndexInRange(D2GfxDataStrc * pGfxData) 
     return 1;
 }
 
-DC6Block * __stdcall CelCmpGetDC6BlockFromGfxData(D2GfxDataStrc * pGfxData) {
+DC6Block * __stdcall GetDC6BlockFromGfxData(D2GfxDataStrc * pGfxData) {
     if (!pGfxData) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x566);
       exit(-1);

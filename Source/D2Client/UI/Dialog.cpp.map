@@ -726,7 +726,7 @@
         "GetTickCount",
         "sprintf",
         "ImageLoadDC6Ex",
-        "CelCmpGetDC6BlockFromGfxData",
+        "GetDC6BlockFromGfxData",
         "GetDC6Width",
         "GetDC6Height",
         "RegisterHandler",

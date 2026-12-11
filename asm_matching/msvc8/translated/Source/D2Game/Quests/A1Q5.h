@@ -53,7 +53,7 @@ BOOL __fastcall SetRewardForPlayersInTower(::SGAMEDATA * pGame, struct D2UnitStr
 // Plays the object's open animation (SetEvent) when the operator unit is null/dead, makes sure the quest exists and is past introduction, sends the NPC-info packet (0x7f) to the operator and moves the quest state flag to 2 (quest log entry granted), setting bTalkedToNPC on the first transition.
 // Slot from objects.txt OperateFn 6.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a1q5.cpp
-BOOL __fastcall ObjOpReadTowerTome(struct D2ObjectOperateFnArg * pOperation);
+BOOL __fastcall OperateFuncReadTowerTome(struct D2ObjectOperateFnArg * pOperation);
 // A1Q5 (Forgotten Tower) per-player completion iterator callback (invoked from OnTowerComplete for each player). Skips players already Completed. If the player is in LEVEL_TowerCellarLevel5: sets JustCompleted+Completed, clears RewardAwaits, fires attach-sound event 0x25, and appends the player GUID into the quest's bounded reward-GUID array (capacity 0xc). Players outside the tower level receive QUESTSTATE_CannotCompleteQuestInGame instead.
 BOOL __fastcall MarkCompleteForPlayersInTower(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
 // A1Q5 "Tools of the Trade" (Horadric Malus) quest-state handler slot[3]. On dialog index 0x14: advances state 0->2 (sets flag); on index 0x19: advances toward state 3. Broadcasts the new quest state to all players via SetStateAndBroadcast and re-syncs each player with SyncQuestStepToPlayer. In the non-intro path (pTextControl==1) at state 2 it finalizes once the player's quest record shows Completed, and at state 5 removes the player from the tracking list and deactivates the quest when no objects remain.

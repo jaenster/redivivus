@@ -1371,11 +1371,11 @@ static void __stdcall sClickBelt(D2InventoryStrc * pInventory, int32_t nMouseX, 
       if (pBeltItem) {
         if (!bUninterruptable) {
           GAME::Msg::D2GSSendIntInt(0x25, UnitGetId(pCursorItem), D2Common::Units::GetGUIDInline(pBeltItem));
-          UNIT::ItemRemoveClientSide(pCursorItem);
+          UNIT::RemoveClientSide(pCursorItem);
         }
       } else if (!bUninterruptable) {
         GAME::Msg::D2GSSendIntInt(0x23, UnitGetId(pCursorItem), (uint16_t)nBeltSlot);
-        UNIT::ItemRemoveClientSide(pCursorItem);
+        UNIT::RemoveClientSide(pCursorItem);
       }
 
       Sound::SoundPlaySound(UNIT::SoundGetIdFromUnit(pCursorItem), nullptr, 0, 0, 0);
@@ -1384,7 +1384,7 @@ static void __stdcall sClickBelt(D2InventoryStrc * pInventory, int32_t nMouseX, 
 
     if (pBeltItem && !pCursorItem && !UNIT::PlayerIsUnInterruptable(pBeltItem)) {
       GAME::Msg::D2GSSendInt(0x24, D2Common::Units::GetGUIDInline(pBeltItem));
-      UNIT::ItemRemoveClientSide(pBeltItem);
+      UNIT::RemoveClientSide(pBeltItem);
     }
 }
 
@@ -1493,7 +1493,7 @@ static void __stdcall sClickBeltRight(uint32_t nBeltSlot, D2UnitStrc * pUnit, D2
     }
 
     GAME::Msg::D2GSSendIntIntInt(0x26, UnitGetId(pItem), bToMercenary, 0);
-    UNIT::ItemRemoveClientSide(pItem);
+    UNIT::RemoveClientSide(pItem);
     if (bToMercenary) {
       const int nPetGUID = GAME::RosterPets::GetRosterPetGUID(pUnit, 7, 0);
       if (nPetGUID != -1) {
@@ -1506,12 +1506,12 @@ static void __stdcall sClickBeltRight(uint32_t nBeltSlot, D2UnitStrc * pUnit, D2
         return;
       }
 
-      Sound::SoundPlaySound(UNIT::ItemPlayItemUseSound(pItem), nullptr, 0, 0, 0);
+      Sound::SoundPlaySound(UNIT::PlayItemUseSound(pItem), nullptr, 0, 0, 0);
       gpPanelBeltSlot = 0;
       return;
     }
 
-    Sound::SoundPlaySound(UNIT::ItemPlayItemUseSound(pItem), nullptr, 0, 0, 0);
+    Sound::SoundPlaySound(UNIT::PlayItemUseSound(pItem), nullptr, 0, 0, 0);
     gpPanelBeltSlot = 0;
 }
 

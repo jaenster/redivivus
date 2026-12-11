@@ -234,7 +234,7 @@ static D2MissileSrvHitFunc MISSILESSRVHITFUNCS[71] = {
     &D2Game::MISSILES::MissilesMode::SrvHitFuncAreaPhysicalDamageExplosion,
     &D2Game::MISSILES::MissilesMode::SrvHitFuncSpawnDirectionalSubMissiles,
     &D2Game::MISSILES::MissilesMode::SrvHitFuncSpawnStationarySubMissileAtPos,
-    &D2Game::MISSILES::MissilesMode::SrvHitFuncNoOp,
+    &D2Game::MISSILES::MissilesMode::SrvHitFuncUnknown1,
     &D2Game::MISSILES::MissilesMode::SrvHitFuncApplyTerrorNearMinion,
     &D2Game::MISSILES::MissilesMode::SrvHitFuncSpawnSpreadSubMissilesOnFirstFrame,
     nullptr,
@@ -363,7 +363,7 @@ static int32_t __stdcall sRollElementalDamage(D2UnitStrc * pUnit, eD2UnitStat eU
 // - 5 Elemental: fire/lightning/magic/cold/poison + masteries
 // - Bonuses: demon/undead %, critical strike (2x)
 // - Drains: life/mana/stamina leech
-// Packet flows to MissModeApplyMissileHitDamage:
+// Packet flows to ApplyMissileHitDamage:
 // → ToHit → Absorb → Resist → DR → HP update
 // Connects skill calculation → actual damage dealt.
 // Registers: pGame (ECX) and pOwner (EDX) are passed by every caller but not read.
@@ -1343,7 +1343,7 @@ BOOL __fastcall SrvHitFuncHealTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
       D2SkillsTxt* pSkillTxt;
       nMissileClassId = UNIT::SUnit::CheckSkillTargetAlignment(pGame, pOwnerUnit, pTarget, eSkill);
       if (nMissileClassId || (dwTmp = UNIT::SUnit::CanUseSkillOnTarget(pGame, pOwnerUnit, pTarget, eSkill) , dwTmp != 0)) {
-        pSkillTxt = D2Common::Skills::SkillsGetLine(eSkill);
+        pSkillTxt = D2Common::Skills::GetLine(eSkill);
         if (pSkillTxt) {
           int32_t nMinHeal = D2Common::Skills::D2GetSkillCalc(pOwnerUnit, pSkillTxt->calc[0], eSkill, nSkillLevel) << 8;
           int32_t nMaxHeal = D2Common::Skills::D2GetSkillCalc(pOwnerUnit, pSkillTxt->calc[1], eSkill, nSkillLevel) << 8;
@@ -1667,7 +1667,7 @@ BOOL __fastcall SrvHitFuncChainPierceWithBounce(::SGAMEDATA * pGame, D2UnitStrc 
     if (nRange <= 0) {
       const eD2Skills eSkill = D2Common::Units::Missile::GetSkillId(pUnit);
       const int32_t nSkillLvl = D2Common::Units::Missile::GetLevel(pUnit);
-      D2SkillsTxt* pSkillTxt = D2Common::Skills::SkillsGetLine(eSkill);
+      D2SkillsTxt* pSkillTxt = D2Common::Skills::GetLine(eSkill);
       if (!pSkillTxt) {
         return 3;
       }
@@ -2085,7 +2085,7 @@ BOOL __fastcall SrvHitFuncApplyTimedAuraState(::SGAMEDATA * pGame, D2UnitStrc * 
 }
 
 // 1.14d mac: 001d2a65
-uint32_t __fastcall MissModeCreateSubMissileAtFrame(D2SkillCallbackContextStrc * pContext, D2UnitStrc * pTargetUnit) {
+uint32_t __fastcall CreateSubMissileAtFrame(D2SkillCallbackContextStrc * pContext, D2UnitStrc * pTargetUnit) {
     D2SkillArgStrc sSkillArg;
     D2SubMissileAreaArgStrc* pArgs = (D2SubMissileAreaArgStrc*)pContext->pCallbackArg;
     if (pContext->nHitCount >= pArgs->nMaxCount) {
@@ -2125,7 +2125,7 @@ uint32_t __fastcall MissModeCreateSubMissileAtFrame(D2SkillCallbackContextStrc *
     return 1;
 }
 
-// Server-side missile hit callback that spawns sub-missiles in an area-of-effect pattern on the frame the parent missile hits. Reads HitSubMissile1, sHitPar1 (radius, else aurarangecalc), sHitPar2 (max sub-missile count, else calc[0]), and aurafilter from the missile/skill txt tables, then calls ApplyAreaEffect with MissModeCreateSubMissileAtFrame as the per-target callback. Returns 3 on success, 1 if preconditions fail (no owner, bad missile class, no HitSubMissile1).
+// Server-side missile hit callback that spawns sub-missiles in an area-of-effect pattern on the frame the parent missile hits. Reads HitSubMissile1, sHitPar1 (radius, else aurarangecalc), sHitPar2 (max sub-missile count, else calc[0]), and aurafilter from the missile/skill txt tables, then calls ApplyAreaEffect with CreateSubMissileAtFrame as the per-target callback. Returns 3 on success, 1 if preconditions fail (no owner, bad missile class, no HitSubMissile1).
 // @sourcefile .\MISSILES\MissMode.cpp
 // 1.14d mac: 001d2817
 BOOL __fastcall SrvHitFuncSpawnSubMissileAtFrameInArea(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
@@ -2184,7 +2184,7 @@ BOOL __fastcall SrvHitFuncSpawnSubMissileAtFrameInArea(::SGAMEDATA * pGame, D2Un
       sSubMissileArgs.pOwner = pOwnerUnit;
       sSubMissileArgs.nMaxCount = nMaxCount;
       sSubMissileArgs.nSubMissileId = (int)pMissileTxt->HitSubMissile1;
-      SKILLS::SkillsServer::ApplyAreaEffect(pGame, pOwnerUnit, nX, nY, nRadius, nAuraFilter, MissModeCreateSubMissileAtFrame, &sSubMissileArgs, 1, ".\\MISSILES\\MissMode.cpp", 0xec3);
+      SKILLS::SkillsServer::ApplyAreaEffect(pGame, pOwnerUnit, nX, nY, nRadius, nAuraFilter, CreateSubMissileAtFrame, &sSubMissileArgs, 1, ".\\MISSILES\\MissMode.cpp", 0xec3);
       return 3;
     }
     }
@@ -2234,7 +2234,7 @@ BOOL __fastcall SrvHitFuncApplyTimedAuraStateFiltered(::SGAMEDATA * pGame, D2Uni
 }
 
 // 1.14d mac: 001d306f
-uint32_t __fastcall MissModeCreateSubMissileInvertFrame(D2SkillCallbackContextStrc * pContext, D2UnitStrc * pTargetUnit) {
+uint32_t __fastcall CreateSubMissileInvertFrame(D2SkillCallbackContextStrc * pContext, D2UnitStrc * pTargetUnit) {
     D2SkillArgStrc sSkillArg;
     D2SubMissileAreaArgStrc* pArgs = (D2SubMissileAreaArgStrc*)pContext->pCallbackArg;
     if (pArgs->nMaxCount > 0 && pContext->nHitCount >= pArgs->nMaxCount) {
@@ -2276,11 +2276,11 @@ uint32_t __fastcall MissModeCreateSubMissileInvertFrame(D2SkillCallbackContextSt
 
 // Spawns a burst of directional sub-missiles aimed at a target unit's position. Iterates gaMissileSpreadOffsets_DirectionalMissiles in steps of nParam2*4, producing up to 8 spread missiles (table size 0x20). Velocity is overridden from Missiles.txt Param1 (shifted left 7). Returns 1 on success, 0 if missile ID is out of range.
 // 1.14d mac: 001d3142
-BOOL __fastcall MissModeCreateDirectionalMissiles(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTargetUnit, eMissilesId eMissileId, eD2Skills eSkill, int32_t nSkillLevel, int32_t nStride)
+BOOL __fastcall CreateDirectionalMissiles(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTargetUnit, eMissilesId eMissileId, eD2Skills eSkill, int32_t nSkillLevel, int32_t nStride)
 {
     // Static local variables (originally global data)
-    static int gnSubMissileCount_DirectionalMissiles[8] = { 0x2, 0x2, 0x0, -0x2, -0x2, -0x2, 0x0, 0x2 }; D2_STATIC_GUARD(gnSubMissileCount_DirectionalMissiles, "D2Game::MISSILES::MissilesMode::MissModeCreateDirectionalMissiles::gnSubMissileCount_DirectionalMissiles");
-    static int gaMissileSpreadOffsets_DirectionalMissiles[8] = { 0x0, 0x2, 0x2, 0x2, 0x0, -0x2, -0x2, -0x2 }; D2_STATIC_GUARD(gaMissileSpreadOffsets_DirectionalMissiles, "D2Game::MISSILES::MissilesMode::MissModeCreateDirectionalMissiles::gaMissileSpreadOffsets_DirectionalMissiles");
+    static int gnSubMissileCount_DirectionalMissiles[8] = { 0x2, 0x2, 0x0, -0x2, -0x2, -0x2, 0x0, 0x2 }; D2_STATIC_GUARD(gnSubMissileCount_DirectionalMissiles, "D2Game::MISSILES::MissilesMode::CreateDirectionalMissiles::gnSubMissileCount_DirectionalMissiles");
+    static int gaMissileSpreadOffsets_DirectionalMissiles[8] = { 0x0, 0x2, 0x2, 0x2, 0x0, -0x2, -0x2, -0x2 }; D2_STATIC_GUARD(gaMissileSpreadOffsets_DirectionalMissiles, "D2Game::MISSILES::MissilesMode::CreateDirectionalMissiles::gaMissileSpreadOffsets_DirectionalMissiles");
 
     D2SkillArgStrc sSkillArg;
     D2MissilesTxt* pMissileTxt = (int)eMissileId >= 0 && (int)eMissileId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + eMissileId : nullptr;
@@ -2352,7 +2352,7 @@ BOOL __fastcall SrvHitFuncSpawnDirectionalSubMissiles(::SGAMEDATA * pGame, D2Uni
           nClassId = 1;
         }
 
-        MissModeCreateDirectionalMissiles(pGame, pUnit_00, pTarget, (int)pMissileTxt->HitSubMissile1, D2Common::Units::Missile::GetSkillId(pUnit), D2Common::Units::Missile::GetLevel(pUnit), nClassId);
+        CreateDirectionalMissiles(pGame, pUnit_00, pTarget, (int)pMissileTxt->HitSubMissile1, D2Common::Units::Missile::GetSkillId(pUnit), D2Common::Units::Missile::GetLevel(pUnit), nClassId);
         return 3;
       }
     }
@@ -2402,7 +2402,7 @@ BOOL __fastcall SrvHitFuncSpawnStationarySubMissileAtPos(::SGAMEDATA * pGame, D2
 }
 
 // 1.14d mac: 001d352b
-BOOL __fastcall SrvHitFuncNoOp(::SGAMEDATA * pGame, D2UnitStrc * pMissile, D2UnitStrc * pTarget) {
+BOOL __fastcall SrvHitFuncUnknown1(::SGAMEDATA * pGame, D2UnitStrc * pMissile, D2UnitStrc * pTarget) {
     return 1;
 }
 
@@ -2419,7 +2419,7 @@ BOOL __fastcall SrvHitFuncApplyTerrorNearMinion(::SGAMEDATA * pGame, D2UnitStrc 
         dwFindGUID = D2Common::Units::Missile::GetTargetX(pUnit);
         pOwner = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MISSILE, dwFindGUID);
         if (pOwner) {
-          int32_t nRange = D2Common::Skills::SkillsGetSkillRange(eSkill, nLevel);
+          int32_t nRange = D2Common::Skills::GetSkillRange(eSkill, nLevel);
           if (D2Common::PATH::DynamicPath::GetDistanceSquaredXY(D2Common::Units::GetXPosFromDynamicPathUnit(pOwner), D2Common::Units::GetYPosFromDynamicPathUnit(pOwner), D2Common::Units::GetXPosFromDynamicPathUnit(pTarget), D2Common::Units::GetYPosFromDynamicPathUnit(pTarget)) < nRange * nRange) {
             Monster::AI::ApplyTerrorToMonster(pGame, pOwner, pTarget, eSkill, D2Common::DATATBLS::DataTbls::GetSkillParam4(eSkill), D2Common::Skills::GetTxtSkillParam5(eSkill));
           }
@@ -2964,7 +2964,7 @@ BOOL __fastcall SrvHitFuncSpawnMissileStarPattern(::SGAMEDATA * pGame, D2UnitStr
     if (nStarCount <= 0) {
       eSkill = D2Common::Units::Missile::GetSkillId(pUnit);
       nStarCount = D2Common::Units::Missile::GetLevel(pUnit);
-      pSkillTxt = D2Common::Skills::SkillsGetLine(eSkill);
+      pSkillTxt = D2Common::Skills::GetLine(eSkill);
       if (!pSkillTxt) {
         return 1;
       }
@@ -3025,7 +3025,7 @@ BOOL __fastcall SrvHitFuncCastScatterMissiles(::SGAMEDATA * pGame, D2UnitStrc * 
     if (nScatterCount <= 0) {
       D2SkillsTxt* pSkillTxt;
       eSkill = D2Common::Units::Missile::GetSkillId(pUnit);
-      pSkillTxt = D2Common::Skills::SkillsGetLine(eSkill);
+      pSkillTxt = D2Common::Skills::GetLine(eSkill);
       if (!pSkillTxt) {
         return 1;
       }
@@ -3140,7 +3140,7 @@ BOOL __fastcall SrvHitFuncAreaDamageLargeMonstersAndRadialBurst(::SGAMEDATA * pG
       if (nAreaRadius <= 0) {
         eD2Skills eSkill = D2Common::Units::Missile::GetSkillId(pUnit);
         int32_t nSkillLvl = D2Common::Units::Missile::GetLevel(pUnit);
-        D2SkillsTxt* pSkillTxt = D2Common::Skills::SkillsGetLine(eSkill);
+        D2SkillsTxt* pSkillTxt = D2Common::Skills::GetLine(eSkill);
         if (!pSkillTxt) {
           return 1;
         }
@@ -3708,7 +3708,7 @@ void __fastcall SrvDmgFuncSetTargetNotControlled(::SGAMEDATA * pGame, D2UnitStrc
     pTarget->eUnitFlags |= UNITFLAG_NOTC;
 }
 
-// MISSILESSRVDMGFUNCS entry (Hits passes the D2DamageStrc that SetDamage filled). Sets pDamage->dwStunLen (+0x44) to MissilesTxt dParam1 or, when dParam1 < 1, SkillsGetSkillRange(eSkill, nSkillLevel), and dwHitClass (+0x60) to 0x60.
+// MISSILESSRVDMGFUNCS entry (Hits passes the D2DamageStrc that SetDamage filled). Sets pDamage->dwStunLen (+0x44) to MissilesTxt dParam1 or, when dParam1 < 1, GetSkillRange(eSkill, nSkillLevel), and dwHitClass (+0x60) to 0x60.
 // 1.14d mac: 001d5655
 void __fastcall SrvDmgFuncSetStunLengthFromParam1(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget, D2DamageStrc * pDamage) {
     int nClassId;
@@ -3721,7 +3721,7 @@ void __fastcall SrvDmgFuncSetStunLengthFromParam1(::SGAMEDATA * pGame, D2UnitStr
     int32_t nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
     nClassId = pMissilesTxt->dParam1;
     if (nClassId <= 0) {
-      nClassId = D2Common::Skills::SkillsGetSkillRange(eSkill, nSkillLevel);
+      nClassId = D2Common::Skills::GetSkillRange(eSkill, nSkillLevel);
     }
 
     pDamage->dwStunLen = nClassId;
@@ -3898,7 +3898,7 @@ void __fastcall SrvDmgFuncRollMonsterSizeKnockbackChance(::SGAMEDATA * pGame, D2
 }
 
 // Applies missile hit result flags and damage to the target. Sets wResultFlags bit 0 (hit occurred). If target is not in STATE_uninterruptable, applies stun (flag 0x40->bit2) or knock-back (flag 0x80->bit14) from MissilesTxt flags, and rolls KnockBack chance. Calls DamageCheckBlockAndEvasion to determine block/evade/deflect and folds those into wResultFlags. Copies the missile's hit-class into pEvent->dwHitClass. Applies critical damage, pierce percent (from UNITSTAT_damage_framerate), and finally calls DamageApplyDamageToUnit and GetHitCalculation.
-void __fastcall MissModeApplyMissileHitDamage(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget, D2DamageStrc * pEvent) {
+void __fastcall ApplyMissileHitDamage(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget, D2DamageStrc * pEvent) {
     if (!pUnit || UnitGetType(pUnit) != UNIT_MISSILE) {
       return;
     }
@@ -3964,19 +3964,19 @@ void __fastcall MissModeApplyMissileHitDamage(::SGAMEDATA * pGame, D2UnitStrc * 
 }
 
 // 1.14d mac: 001d6d7f
-BOOL __fastcall MissModeRedemptionHitNoMana(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget, int nEvent, uint32_t dwReserved) {
+BOOL __fastcall RedemptionHitNoMana(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget, int nEvent, uint32_t dwReserved) {
     BOOL BVar1 = SKILLS::SkillPal::ApplyRedemptionEffect(pGame, pUnit, pTarget, SKILL_Redemption, nEvent, 0);
     return BVar1;
 }
 
 // 1.14d mac: 001d6dba
-BOOL __fastcall MissModeRedemptionHitWithMana(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget, int nEvent, uint32_t dwReserved) {
+BOOL __fastcall RedemptionHitWithMana(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget, int nEvent, uint32_t dwReserved) {
     BOOL BVar1 = SKILLS::SkillPal::ApplyRedemptionEffect(pGame, pUnit, pTarget, SKILL_Redemption, nEvent, 1);
     return BVar1;
 }
 
 // 1.14d mac: 001d6d1c
-static void __fastcall MissModePortalArrival(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+static void __fastcall PortalArrival(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     D2Common::Units::Missile::SetTargetX(pUnit, 1);
     D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     uint32_t bEveOfDestruction = Quests::QUESTS::CheckIntroductionFlagByInternalQuestId(pGame, QUESTINT_EveOfDestruction);
@@ -4010,7 +4010,7 @@ BOOL __fastcall SrvHitFuncSpawnTyraelAndOpenPortal(::SGAMEDATA * pGame, D2UnitSt
     return 0;
 }
 
-void __fastcall MissModeExpireAndFree(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t bOnExpire) {
+void __fastcall ExpireAndFree(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t bOnExpire) {
     int nClassId;
     short int nSrvHitFuncIdx;
     if (!pUnit) {
@@ -4029,7 +4029,7 @@ void __fastcall MissModeExpireAndFree(::SGAMEDATA * pGame, D2UnitStrc * pUnit, i
     UNIT::SUnit::FreeServerUnit(pGame, pUnit);
 }
 
-static BOOL sMissModeCheckCollisionMode(int nCollisionMode, D2UnitStrc * pUnit) {
+static BOOL sCheckCollisionMode(int nCollisionMode, D2UnitStrc * pUnit) {
     eD2UnitType nCurMode = !pUnit ? UNIT_COUNT : UnitGetType(pUnit);
     switch (nCollisionMode) {
       case 0:
@@ -4077,7 +4077,7 @@ void __fastcall StatExpireCallbackClearState(D2UnitStrc * pUnit, eD2States eStat
 }
 
 // 1.14d mac: 001d6a34
-static void sMissModeApplyNextHitState(D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
+static void sApplyNextHitState(D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
     D2MissilesTxt* pMissilesTxt;
     int nClassId;
     if (!pUnit || (nClassId = UnitGetClass(pUnit) , nClassId < 0) || nClassId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
@@ -4223,8 +4223,8 @@ void __fastcall DefaultCallback(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t
 }
 
 // 1.14d mac: 001d2fd6
-static void sMissModeHitWithArmorReduction(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget, D2DamageStrc * pDamage) {
-    MissModeApplyMissileHitDamage(pGame, pUnit, pTarget, pDamage);
+static void sHitWithArmorReduction(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget, D2DamageStrc * pDamage) {
+    ApplyMissileHitDamage(pGame, pUnit, pTarget, pDamage);
     if (!(pTarget && UnitGetType(pTarget) == UNIT_MONSTER)) {
       return;
     }
@@ -4248,7 +4248,7 @@ static void sMissModeHitWithArmorReduction(::SGAMEDATA * pGame, D2UnitStrc * pUn
     D2Common::Stats::StatsEx::SetUnitStat(pTarget, UNITSTAT_armorclass, nValue, 0);
 }
 
-// Server-side missile hit function: on impact, resolves the owning unit and skill parameters, looks up the HitSubMissile1 entry from MissilesTxt, computes AoE radius and max-count (from HitPar or skill calcs), applies damage to the primary target via sMissModeHitWithArmorReduction, then calls ApplyAreaEffect with MissModeCreateSubMissileInvertFrame as the area callback to spawn inverted-frame sub-missiles around the impact point. Returns TRUE in all non-error paths.
+// Server-side missile hit function: on impact, resolves the owning unit and skill parameters, looks up the HitSubMissile1 entry from MissilesTxt, computes AoE radius and max-count (from HitPar or skill calcs), applies damage to the primary target via sHitWithArmorReduction, then calls ApplyAreaEffect with CreateSubMissileInvertFrame as the area callback to spawn inverted-frame sub-missiles around the impact point. Returns TRUE in all non-error paths.
 // @sourcefile .\MISSILES\MissMode.cpp
 // 1.14d mac: 001d2ca7
 BOOL __fastcall SrvHitFuncSpawnSubMissileInvertFrameInArea(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
@@ -4294,7 +4294,7 @@ BOOL __fastcall SrvHitFuncSpawnSubMissileInvertFrameInArea(::SGAMEDATA * pGame, 
 
     D2DamageStrc dmgData;
     SetDamage(pGame, pOwner, pUnit, pTarget, &dmgData);
-    sMissModeHitWithArmorReduction(pGame, pUnit, pTarget, &dmgData);
+    sHitWithArmorReduction(pGame, pUnit, pTarget, &dmgData);
     uint32_t dwAuraFilter = pSkillsTxt->aurafilter;
     if (!dwAuraFilter) {
       dwAuraFilter = 0xa683;
@@ -4307,11 +4307,11 @@ BOOL __fastcall SrvHitFuncSpawnSubMissileInvertFrameInArea(::SGAMEDATA * pGame, 
     sSubMissileArgs.pMissile = pUnit;
     sSubMissileArgs.nSubMissileId = pMissilesTxt->HitSubMissile1;
     sSubMissileArgs.nMaxCount = nMaxCount;
-    SKILLS::SkillsServer::ApplyAreaEffect(pGame, pOwner, nX, nY, nRadius, dwAuraFilter, MissModeCreateSubMissileInvertFrame, &sSubMissileArgs, 0, ".\\MISSILES\\MissMode.cpp", 0xf65);
+    SKILLS::SkillsServer::ApplyAreaEffect(pGame, pOwner, nX, nY, nRadius, dwAuraFilter, CreateSubMissileInvertFrame, &sSubMissileArgs, 0, ".\\MISSILES\\MissMode.cpp", 0xf65);
     return 1;
 }
 
-// Server-side missile collision/hit resolver. For a missile pUnit hitting pTarget (or terrain when pTarget is null), checks Missiles.txt flags (NextHit/justhit dedupe, owner check, friendly-fire/CollideFriend, ToHit roll, pierce), applies next-hit state, dispatches hit events, invokes the missile's server hit/damage functions (MISSILESSRVHITFUNCS/MISSILESSRVDMGFUNCS by index) and damage via sMissModeHitWithArmorReduction, and removes the missile's collision footprint from its room. Returns 1 = missile survives/continues, 2 = missile consumed/expires.
+// Server-side missile collision/hit resolver. For a missile pUnit hitting pTarget (or terrain when pTarget is null), checks Missiles.txt flags (NextHit/justhit dedupe, owner check, friendly-fire/CollideFriend, ToHit roll, pierce), applies next-hit state, dispatches hit events, invokes the missile's server hit/damage functions (MISSILESSRVHITFUNCS/MISSILESSRVDMGFUNCS by index) and damage via sHitWithArmorReduction, and removes the missile's collision footprint from its room. Returns 1 = missile survives/continues, 2 = missile consumed/expires.
 // 1.14d mac: 001cc816
 int __fastcall Hits(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget, int32_t bForceHit) {
     // Static local variables (originally global data)
@@ -4334,7 +4334,7 @@ int __fastcall Hits(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarge
       }
 
       D2Common::Units::Missile::SetOwner(pUnit, pTarget);
-      if (!sMissModeCheckCollisionMode(D2Common::Units::GetAnimModeInline(pUnit), pTarget)) {
+      if (!sCheckCollisionMode(D2Common::Units::GetAnimModeInline(pUnit), pTarget)) {
         return 1;
       }
       if (pOwner && !UNIT::SUnit::CheckIfCanAttackTarget(pGame, pOwner, pTarget) && !pMissilesTxt->CollideFriend) {
@@ -4359,7 +4359,7 @@ int __fastcall Hits(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarge
           nToHit = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_tohit, 0);
         }
         if (!UNIT::SUnitDmg::DamageRollAttackHit(pOwner, pTarget, nToHit, 1)) {
-          sMissModeApplyNextHitState(pUnit, pTarget);
+          sApplyNextHitState(pUnit, pTarget);
           UNIT::SUnitEvent::DispatchEventsByType(pGame, 0, pTarget, pUnit, nullptr);
           if (pMissilesTxt->AlwaysExplode) {
             int16_t nFuncIdx = pMissilesTxt->nSrvHitFunc;
@@ -4377,7 +4377,7 @@ int __fastcall Hits(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarge
 
     if (pTarget || bForceHit || pMissilesTxt->AlwaysExplode) {
       if (nHitResult & 2) {
-        sMissModeApplyNextHitState(pUnit, pTarget);
+        sApplyNextHitState(pUnit, pTarget);
         UNIT::SUnitEvent::DispatchEventsByType(pGame, 0, pTarget, pUnit, nullptr);
         int16_t nFuncIdx = pMissilesTxt->nSrvHitFunc;
         if (nFuncIdx > 0 && nFuncIdx < MISSILESSRVHITFUNCS_SIZE) {
@@ -4396,7 +4396,7 @@ int __fastcall Hits(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarge
           (*MISSILESSRVDMGFUNCS[nFuncIdx])(pGame, pUnit, pTarget, &tDamage);
         }
 
-        sMissModeHitWithArmorReduction(pGame, pUnit, pTarget, &tDamage);
+        sHitWithArmorReduction(pGame, pUnit, pTarget, &tDamage);
       }
     }
 
@@ -4880,7 +4880,7 @@ int __fastcall SrvDoFuncBoneWallMaker(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 
       const eD2Skills eSkillId = D2Common::Units::Missile::GetSkillId(pUnit);
       const int32_t nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
-      D2SkillsTxt* pSkillsTxt = D2Common::Skills::SkillsGetLine(eSkillId);
+      D2SkillsTxt* pSkillsTxt = D2Common::Skills::GetLine(eSkillId);
       if (!pSkillsTxt) {
         return 2;
       }
@@ -5734,7 +5734,7 @@ int __fastcall SrvDoFuncTwinWaveMaker(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
         nOwner |= 1;
       }
       if (pMissileTxt->AlwaysExplode != '\0') {
-        sMissModeApplyNextHitState(pUnit, nullptr);
+        sApplyNextHitState(pUnit, nullptr);
         pGameLocal = pGameSaved;
         UNIT::SUnitEvent::DispatchEventsByType(pGameSaved, 0, nullptr, pUnit, nullptr);
         nProgOverlay = pMissileTxt->nSrvHitFunc;
@@ -5990,7 +5990,7 @@ BOOL __fastcall SrvHitFuncSpawnHitSubMissiles(::SGAMEDATA * pGame, D2UnitStrc * 
     return 1;
 }
 
-// Per-tick server update for Redemption aura missile. Branches on current frame: frames 2–24 use MissModeRedemptionHitNoMana; frame 1 uses MissModeRedemptionHitWithMana. Calls InitBaalWaveParams (token 0x3002, skill=Redemption) with the missile's position and the selected hit callback, then SrvDoFunc_001.
+// Per-tick server update for Redemption aura missile. Branches on current frame: frames 2–24 use RedemptionHitNoMana; frame 1 uses RedemptionHitWithMana. Calls InitBaalWaveParams (token 0x3002, skill=Redemption) with the missile's position and the selected hit callback, then SrvDoFunc_001.
 // 1.14d mac: 001d6162
 int __fastcall SrvDoFuncRadamentDeath(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     int32_t nPosX;
@@ -6011,13 +6011,13 @@ int __fastcall SrvDoFuncRadamentDeath(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
       eUnitType = UnitGetType(pUnit);
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
         nPosX = pUnit->pPath.pStaticPath->nPosX;
-        pfnRedemptionHitFn = MissModeRedemptionHitNoMana;
+        pfnRedemptionHitFn = RedemptionHitNoMana;
       } else if (pUnit->pPath.pDynamicPath) {
         nPosX = D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath);
-        pfnRedemptionHitFn = MissModeRedemptionHitNoMana;
+        pfnRedemptionHitFn = RedemptionHitNoMana;
       } else {
         nPosX = 0;
-        pfnRedemptionHitFn = MissModeRedemptionHitNoMana;
+        pfnRedemptionHitFn = RedemptionHitNoMana;
       }
 
       SKILLS::SkillsServer::InitBaalWaveParams(pGame, 0x3002, nPosX, nCurrentFrame, pUnit, SKILL_Redemption, 1, pfnRedemptionHitFn);
@@ -6041,7 +6041,7 @@ int __fastcall SrvDoFuncRadamentDeath(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
           nPosX = 0;
         }
 
-        pfnRedemptionHitFn = MissModeRedemptionHitWithMana;
+        pfnRedemptionHitFn = RedemptionHitWithMana;
         SKILLS::SkillsServer::InitBaalWaveParams(pGame, 0x3002, nPosX, nCurrentFrame, pUnit, SKILL_Redemption, 1, pfnRedemptionHitFn);
       } else {
         nResult = SrvDoFuncBasicMissile(pGame, pUnit);
@@ -6105,19 +6105,19 @@ int __fastcall SrvDoFuncBasicMissileThunk(::SGAMEDATA * pGame, D2UnitStrc * pUni
     return ::D2Game::MISSILES::MissilesMode::SrvDoFuncBasicMissile(pGame, pUnit);
 }
 
-BOOL __fastcall SrvHitFuncNoOp2(::SGAMEDATA * pGame, D2UnitStrc * pMissile, D2UnitStrc * pTarget) {
+BOOL __fastcall SrvHitFuncUnknown2(::SGAMEDATA * pGame, D2UnitStrc * pMissile, D2UnitStrc * pTarget) {
     return 1;
 }
 
-BOOL __fastcall SrvHitFuncNoOp3(::SGAMEDATA * pGame, D2UnitStrc * pMissile, D2UnitStrc * pTarget) {
+BOOL __fastcall SrvHitFuncUnknown3(::SGAMEDATA * pGame, D2UnitStrc * pMissile, D2UnitStrc * pTarget) {
     return 1;
 }
 
-BOOL __fastcall SrvHitFuncNoOp4(::SGAMEDATA * pGame, D2UnitStrc * pMissile, D2UnitStrc * pTarget) {
+BOOL __fastcall SrvHitFuncUnknown4(::SGAMEDATA * pGame, D2UnitStrc * pMissile, D2UnitStrc * pTarget) {
     return 1;
 }
 
 static void * keep_005a94c0 = (0 ? (sCheckCollisionAtOffset(*(int32_t *)0, *(int32_t *)0, *(int32_t *)0, *(D2RoomStrc * *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
-static void * keep_005ad930 = (0 ? (MissModePortalArrival(*(::SGAMEDATA * *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
+static void * keep_005ad930 = (0 ? (PortalArrival(*(::SGAMEDATA * *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Game::MISSILES::MissilesMode

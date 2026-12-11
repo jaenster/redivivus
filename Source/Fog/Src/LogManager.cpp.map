@@ -196,7 +196,7 @@
       "dh": "e8b153bf"
     },
     {
-      "name": "GetLoggerStateStub",
+      "name": "GetLoggerState",
       "address": "0040eb10",
       "lines": [
         {
@@ -206,12 +206,12 @@
       ],
       "namespace": "Fog::Src::LogManager",
       "calledFunctions": [
-        "GetLoggerStateStub"
+        "GetLoggerState"
       ],
       "dh": "7aa43a1d"
     },
     {
-      "name": "ReturnParam2Stub",
+      "name": "Unknown2",
       "address": "0040eb20",
       "lines": [
         {
@@ -221,7 +221,7 @@
       ],
       "namespace": "Fog::Src::LogManager",
       "calledFunctions": [
-        "ReturnParam2Stub"
+        "Unknown2"
       ],
       "dh": "4201b340",
       "paramStorage": [
@@ -236,7 +236,7 @@
       ]
     },
     {
-      "name": "UnwindDestructorNoOp",
+      "name": "UnwindDestructor",
       "address": "0040eb30",
       "lines": [
         {
@@ -246,7 +246,7 @@
       ],
       "namespace": "Fog::Src::LogManager",
       "calledFunctions": [
-        "UnwindDestructorNoOp"
+        "UnwindDestructor"
       ],
       "dh": "aebba282"
     },
@@ -1514,7 +1514,7 @@
       "dh": "ede8962c"
     },
     {
-      "name": "LogManagerTraceToModuleLog",
+      "name": "TraceToModuleLog",
       "address": "00410660",
       "lines": [
         {
@@ -1524,7 +1524,7 @@
       ],
       "namespace": "Fog::Src::LogManager",
       "calledFunctions": [
-        "LogManagerTraceToModuleLog",
+        "TraceToModuleLog",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -1602,7 +1602,7 @@
       "dh": "9e987a3d"
     },
     {
-      "name": "LogMgrGetTime32",
+      "name": "GetTime32",
       "address": "00410790",
       "lines": [
         {
@@ -1613,7 +1613,7 @@
       "namespace": "Fog::Src::LogManager",
       "calledFunctions": [
         "_time32",
-        "LogMgrGetTime32"
+        "GetTime32"
       ],
       "usedTypes": [
         "__time32_t"
@@ -1627,7 +1627,7 @@
       ]
     },
     {
-      "name": "LogMgrDeleteHighResTimerLock",
+      "name": "DeleteHighResTimerLock",
       "address": "004107a0",
       "lines": [
         {
@@ -1637,7 +1637,7 @@
       ],
       "namespace": "Fog::Src::LogManager",
       "calledFunctions": [
-        "LogMgrDeleteHighResTimerLock"
+        "DeleteHighResTimerLock"
       ],
       "dh": "c267d746"
     },
@@ -1764,7 +1764,7 @@
       "dh": "e8d20702"
     },
     {
-      "name": "UnwindDestructorNoOp2",
+      "name": "UnwindDestructor2",
       "address": "00413740",
       "lines": [
         {
@@ -1774,12 +1774,12 @@
       ],
       "namespace": "Fog::Src::LogManager",
       "calledFunctions": [
-        "UnwindDestructorNoOp2"
+        "UnwindDestructor2"
       ],
       "dh": "60c4157d"
     },
     {
-      "name": "UnwindDestructorNoOp3",
+      "name": "UnwindDestructor3",
       "address": "00416750",
       "lines": [
         {
@@ -1789,12 +1789,12 @@
       ],
       "namespace": "Fog::Src::LogManager",
       "calledFunctions": [
-        "UnwindDestructorNoOp3"
+        "UnwindDestructor3"
       ],
       "dh": "b6f970b6"
     },
     {
-      "name": "UnwindDestructorNoOp4",
+      "name": "UnwindDestructor4",
       "address": "00416760",
       "lines": [
         {
@@ -1804,7 +1804,7 @@
       ],
       "namespace": "Fog::Src::LogManager",
       "calledFunctions": [
-        "UnwindDestructorNoOp4"
+        "UnwindDestructor4"
       ],
       "dh": "da8b8945"
     },

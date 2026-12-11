@@ -289,7 +289,7 @@
         "StatsGetState",
         "GetStatsByState",
         "GetBaseStatValue",
-        "SkillsGetSkillRange"
+        "GetSkillRange"
       ],
       "usedTypes": [
         "D2SkillsTxt",
@@ -3872,7 +3872,7 @@
         "CalcMinDamage",
         "CalcMaxDamage",
         "GetAuraBonusDamage",
-        "SkillsGetSkillRange",
+        "GetSkillRange",
         "CalcKickDamage",
         "D2ApplyPercent",
         "AccumulateAuraBonusDmg",

@@ -152,7 +152,7 @@ BOOL __fastcall ItemIsQuestItem(D2UnitStrc * pItem, D2UnitFindArgStrc * pUnitFin
     if (pItem && UnitGetType(pItem) == UNIT_ITEM) {
       uint32_t bIsQuest;
       int nClassId = UnitGetClass(pItem);
-      bIsQuest = D2Common::ITEMS::Items::ItemsGetBitFieldAnd0x02(nClassId);
+      bIsQuest = D2Common::ITEMS::Items::GetBitFieldAnd0x02(nClassId);
       if (bIsQuest) {
         return 1;
       }

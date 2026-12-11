@@ -55,7 +55,7 @@
       ]
     },
     {
-      "name": "MonsterFindAndTargetCorpse",
+      "name": "FindAndTargetCorpse",
       "address": "005fd9c0",
       "lines": [
         {
@@ -65,7 +65,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "MonsterFindAndTargetCorpse",
+        "FindAndTargetCorpse",
         "GetTargetEx",
         "FindNearbyCorpse",
         "SetTargetUnitForDynamicUnit"
@@ -105,7 +105,7 @@
       ]
     },
     {
-      "name": "MonsterAcquireKillerAsTarget",
+      "name": "AcquireKillerAsTarget",
       "address": "005fda10",
       "lines": [
         {
@@ -115,7 +115,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "MonsterAcquireKillerAsTarget",
+        "AcquireKillerAsTarget",
         "GetTargetEx",
         "GetKillerUnit",
         "SetTargetUnitForDynamicUnit"
@@ -171,8 +171,8 @@
         "SetSP1",
         "SetTargetUnitForDynamicUnit",
         "FindRandomWalkPoint",
-        "MonsterFindAndTargetCorpse",
-        "MonsterAcquireKillerAsTarget",
+        "FindAndTargetCorpse",
+        "AcquireKillerAsTarget",
         "SrvStartSkill",
         "SpawnMissileFunc"
       ],

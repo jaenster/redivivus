@@ -28,7 +28,7 @@ static D2BNetClientCallbacksStrc sgBNetClientCallbacks = {
     /* .pfnGetChannelNamePtr = */ &Bnclient::_net_sid::GetChannelNamePtr,
     /* .pfnSendJoinChannel = */ &Bnclient::BnSend::SendJoinChannel,
     /* .pfnSendGetChannelList = */ (fnSendGetChannelList)&Bnclient::BnSend::SendGetChannelList,
-    /* .pfnDequeueMessage = */ (fnDequeueMessage)&Bnclient::BNMessQueueDequeueMessage,
+    /* .pfnDequeueMessage = */ (fnDequeueMessage)&Bnclient::DequeueMessage,
     /* .pfnGetStateAndClear = */ &Bnclient::_net_sid::GetStateAndClear,
     /* .pfnSendGetFileTime = */ (fnSendGetFileTime)&Bnclient::BnSend::SendGetFileTime,
     /* .pfnSendCheckAd = */ &Bnclient::BnSend::SendCheckAd,
@@ -56,13 +56,13 @@ static D2BNetClientCallbacksStrc sgBNetClientCallbacks = {
     /* .pfnLogIndent = */ (fnLogIndent)&Bnclient::Bnet::LogIndent,
     /* .pfnGetEnterChatResponseFlags = */ &Bnclient::BnSend::GetEnterChatResponseFlags,
     /* .pfnSendKeepAlive = */ &Bnclient::BnSend::SendKeepAlive,
-    /* .pfnDecodeCDKeys = */ &Bnclient::BnSend::BNNewsDecodeCDKeys,
+    /* .pfnDecodeCDKeys = */ &Bnclient::BnSend::NewsDecodeCDKeys,
     /* .pfnBnetLoadAndReturn = */ (fnBnetLoadAndReturn)&Bnclient::BnSend::BnetLoadAndReturn,
     /* .pfnSendChangePasswordRequest = */ &Bnclient::BnSend::SendChangePasswordRequest,
     /* .pfnWaitForChangePasswordResponse = */ &Bnclient::BnSend::WaitForChangePasswordResponse,
     /* .pfnSendQueryAdURL = */ &Bnclient::BnSend::SendQueryAdURL,
     /* .pfnSendNewsInfo = */ &Bnclient::BnSend::SendNewsInfo,
-    /* .pfnNewsShutdown = */ &Bnclient::BnSend::BNNewsShutdown,
+    /* .pfnNewsShutdown = */ &Bnclient::BnSend::NewsShutdown,
     /* .pfnGetProtocolVersionChar = */ &Bnclient::BnSend::GetProtocolVersionChar,
     /* .pfnIsEmailRequested = */ &Bnclient::BnSend::GetBNetThreadInitFlag,
     /* .pfnSendSetEmail = */ &Bnclient::BnSend::SendSetEmail,
@@ -511,7 +511,7 @@ void __stdcall Load(D2BNetGatewayAccessStr * pGatewayAccess) {
 
 // UpdateGatewaysFromIni(this, szIni) __stdcall (both args on stack: [ebp+8]=this,
 // [ebp+0xc]=szIni), ret 8. Parses a gateway ini (default via WriteDefaultGatewayList, or
-// server-pushed via BNFTPProcessFile) and writes the registry/struct. Asserts
+// server-pushed via ProcessFile) and writes the registry/struct. Asserts
 // (FindSection @0x5183f0 -> NULL -> BNetGW.cpp:0x277 at call site 0x5188a7 -> 0xc0000005)
 // on a bad/empty buffer — the crash the 2nd shared-wineprefix client hits via the BNFTP path.
 // @sourcefile .\BNetGW.cpp
@@ -655,9 +655,9 @@ void * __thiscall FreeCompressor(void * pCompressor, uint8_t bFreeMemory) {
     return pCompressor;
 }
 
-// Initializes the BNet lobby chat message queue via BNMessQueueInit, then returns a pointer to the global sgBNetClientCallbacks structure used for lobby chat callbacks.
+// Initializes the BNet lobby chat message queue via Init, then returns a pointer to the global sgBNetClientCallbacks structure used for lobby chat callbacks.
 D2BNetClientCallbacksStrc * __fastcall GetCallbacks() {
-    BNMessQueueInit();
+    Init();
     return &sgBNetClientCallbacks;
 }
 

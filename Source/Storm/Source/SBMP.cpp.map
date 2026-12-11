@@ -1101,7 +1101,7 @@
       ]
     },
     {
-      "name": "SBmpSaveImageEx",
+      "name": "SaveImageEx",
       "address": "006c6cb0",
       "lines": [
         {
@@ -1111,7 +1111,7 @@
       ],
       "namespace": "Storm::Source::SBMP",
       "calledFunctions": [
-        "SBmpSaveImageEx",
+        "SaveImageEx",
         "SErrSetLastError",
         "FindExtension",
         "_stricmp",
@@ -1233,7 +1233,7 @@
       "namespace": "Storm::Source::SBMP",
       "calledFunctions": [
         "SBmpSaveImage",
-        "SBmpSaveImageEx"
+        "SaveImageEx"
       ],
       "usedTypes": [
         "int32_t",

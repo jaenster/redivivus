@@ -2114,7 +2114,7 @@ BOOL __fastcall ItemEventCastOnAttack(::SGAMEDATA * pGame, uint32_t nUnitEvent, 
     }
 
     uint32_t DVar1 = D2_SeedRoll(&pUnit->sSeed);
-    D2SkillsTxt* pSkillsTxt = !((int)(DVar1 % 100) >= nProcChance) ? D2Common::Skills::SkillsGetLine(eProcSkill) : 0;
+    D2SkillsTxt* pSkillsTxt = !((int)(DVar1 % 100) >= nProcChance) ? D2Common::Skills::GetLine(eProcSkill) : 0;
     if (!pSkillsTxt) {
       return 0;
     }
@@ -2166,7 +2166,7 @@ BOOL __fastcall ItemEventSkillOnGetHit(::SGAMEDATA * pGame, uint32_t nUnitEvent,
       return 0;
     }
 
-    if (!D2Common::Skills::SkillsGetLine(eProcSkill)) {
+    if (!D2Common::Skills::GetLine(eProcSkill)) {
       return 0;
     }
 
@@ -2356,7 +2356,7 @@ BOOL __fastcall ItemEventLaunchMissileOnOwner(::SGAMEDATA * pGame, uint32_t nUni
     }
 
     int32_t nUnit = nSkillLvl;
-    D2SkillsTxt* pSkillTxt = D2Common::Skills::SkillsGetLine(eSkill);
+    D2SkillsTxt* pSkillTxt = D2Common::Skills::GetLine(eSkill);
     if (!pSkillTxt) {
       return 0;
     }

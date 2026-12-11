@@ -153,7 +153,7 @@ void __fastcall SpriteCacheAllocMemory(struct D2GfxMemoryStrc * pCache, struct D
 void __fastcall SpriteCacheFreeMemory(struct D2GfxMemoryStrc * pGfxMemory, struct D2SpriteCacheEntryStrc * pCacheEntry, int32_t nFreedSize, uint32_t bEvictPriority);
 uint32_t __stdcall DecodeFrameByIndex(uint32_t * pReadBuffer, uint32_t nReadSize, struct D2SpriteDecodeRequestStrc * pRequest);
 // @sourcefile .\SRC\SpriteCache.cpp
-void __fastcall SpriteCacheFreeMemory2(struct D2GfxMemoryStrc * pGfxMemory);
+void __fastcall FreeMemory2(struct D2GfxMemoryStrc * pGfxMemory);
 // @sourcefile .\SRC\SpriteCache.cpp
 void * * __fastcall AllocEntry2(struct D2GfxMemoryStrc * pGfxMemory, uint32_t nSize, void * pInitData, int32_t bPriority);
 #endif // D2_MODULE_D2CMP

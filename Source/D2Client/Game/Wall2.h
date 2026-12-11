@@ -67,10 +67,10 @@ BOOL __stdcall CollectRoomTilesAndUnits(struct D2RoomStrc * pRoom, struct D2Wall
 // Client render-prep: rebuilds the per-frame "wall2" tile/unit draw list for the given game view. Allocates the draw list, computes the visible screen rect (expanding by 0x30 in perspective mode) and caches it in the RECT_* globals, then resets the wall2 entry/alloc counters and zero-fills the grid cell array. Maps the view center to iso grid coords (OrthToIsoCoordsDiv160), seeds each grid cell's iso row/col, caches the local player's tile coords (UNIT_CenterX/YCoordsDiv5, gnPlayerTileGridIndex), then walks the current room tree via CallRoomCallback(CollectRoomTilesAndUnits) to gather drawable tiles/units. Halts via Fog error if the wall2 buffer or the player unit is missing. Side effects: mutates view draw-list fields and several render globals.
 void __fastcall BuildSceneDrawList(struct D2GameViewStrc * pGameView, uint32_t nTickCount);
 intptr_t __fastcall Unknown1(intptr_t param_1);
-void __stdcall OnAllocGameViewNoOp();
-void __fastcall OnAllocGameViewNoOp2(uint8_t * * pPalPointerTable, uint8_t * pPalByteTable32x16);
-void __stdcall OnAllocGameViewNoOp3();
-void __stdcall OnAllocGameViewNoOp4();
+void __stdcall OnAllocGameView();
+void __fastcall OnAllocGameView2(uint8_t * * pPalPointerTable, uint8_t * pPalByteTable32x16);
+void __stdcall OnAllocGameView3();
+void __stdcall OnAllocGameView4();
 #endif // D2_MODULE_D2Client
 // 11 internal functions (defined in .cpp)
 

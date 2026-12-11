@@ -243,8 +243,8 @@ public:
     void Clear2();
     T* Next(T* pNode);
     T* DeleteNode(T* pNode);
-    T* Ptr(char* szKey);
-    T* New(char* szKey, uint32_t nExtraBytes, uint32_t dwFlags);
+    T* Ptr2(char* szKey);
+    T* New2(char* szKey, uint32_t nExtraBytes, uint32_t dwFlags);
 };
 
 template<class T, class TKey, int N>
@@ -752,7 +752,7 @@ template<> ::MappingEntryNode * TSHashTable<MappingEntryNode, HASHKEY_STRI>::Nex
 template<> __attribute__((noinline)) inline void TSHashTable<MappingEntryNode, HASHKEY_STRI>::InternalClear(int32_t bUnlinkOnly);
 template<> void TSHashTable<MappingEntryNode, HASHKEY_STRI>::Clear();
 template<> ::MappingEntryNode * TSHashTable<MappingEntryNode, HASHKEY_STRI>::Ptr(uint32_t dwHashVal, ::HASHKEY_STRI * pKey);
-template<> ::MappingEntryNode * TSHashTable<MappingEntryNode, HASHKEY_STRI>::Ptr(char * szKey);
+template<> ::MappingEntryNode * TSHashTable<MappingEntryNode, HASHKEY_STRI>::Ptr2(char * szKey);
 template<> __attribute__((noinline)) inline TSHashTable<MappingEntryNode, HASHKEY_STRI>::~TSHashTable();
 // @sourcefile .\Chat\Ignorelist.cpp
 // @blizzard TSHashTable<MappingEntryNode,HASHKEY_STRI>::InternalDelete (STORM.H)
@@ -766,7 +766,7 @@ template<> TSHashTable<MappingEntryNode, HASHKEY_STRI>::TSHashTable();
 // Check load factor and rehash the mapping entry hash table if chain length exceeds threshold
 template<> __attribute__((noinline)) inline int32_t TSHashTable<MappingEntryNode, HASHKEY_STRI>::MonitorFullness(uint32_t nSlot);
 template<> ::MappingEntryNode * TSHashTable<MappingEntryNode, HASHKEY_STRI>::New(uint32_t dwHashVal, ::HASHKEY_STRI * pKey, uint32_t nExtraBytes, uint32_t dwFlags);
-template<> ::MappingEntryNode * TSHashTable<MappingEntryNode, HASHKEY_STRI>::New(char * szKey, uint32_t nExtraBytes, uint32_t dwFlags);
+template<> ::MappingEntryNode * TSHashTable<MappingEntryNode, HASHKEY_STRI>::New2(char * szKey, uint32_t nExtraBytes, uint32_t dwFlags);
 
 // TSHashTable<SGAMEDATA, HASHKEY_NONE>
 template<> __attribute__((noinline)) inline void TSHashTable<SGAMEDATA, HASHKEY_NONE>::InternalClear(int32_t bUnlinkOnly);
@@ -800,7 +800,7 @@ template<> void TSHashTable<StringEntryNode, HASHKEY_STRI>::InternalClear(int32_
 template<> void TSHashTable<StringEntryNode, HASHKEY_STRI>::Clear();
 template<> ::StringEntryNode * TSHashTable<StringEntryNode, HASHKEY_STRI>::DeleteNode(::StringEntryNode * pNode);
 template<> ::StringEntryNode * TSHashTable<StringEntryNode, HASHKEY_STRI>::Ptr(uint32_t dwHashVal, ::HASHKEY_STRI * pKey);
-template<> ::StringEntryNode * TSHashTable<StringEntryNode, HASHKEY_STRI>::Ptr(char * szKey);
+template<> ::StringEntryNode * TSHashTable<StringEntryNode, HASHKEY_STRI>::Ptr2(char * szKey);
 template<> __attribute__((noinline)) inline TSHashTable<StringEntryNode, HASHKEY_STRI>::~TSHashTable();
 // @blizzard TSHashTable<StringEntryNode,HASHKEY_STRI>::InternalNew (STORM.H)
 template<> ::StringEntryNode * TSHashTable<StringEntryNode, HASHKEY_STRI>::InternalNew(TSExplicitList<::StringEntryNode, -572662307>* pList, uint32_t nExtraBytes, uint32_t dwFlags);
@@ -813,7 +813,7 @@ template<> TSHashTable<StringEntryNode, HASHKEY_STRI>::TSHashTable();
 // Check load factor and rehash the string entry hash table if chain length exceeds threshold
 template<> __attribute__((noinline)) inline int32_t TSHashTable<StringEntryNode, HASHKEY_STRI>::MonitorFullness(uint32_t nSlot);
 template<> ::StringEntryNode * TSHashTable<StringEntryNode, HASHKEY_STRI>::New(uint32_t dwHashVal, ::HASHKEY_STRI * pKey, uint32_t nExtraBytes, uint32_t dwFlags);
-template<> ::StringEntryNode * TSHashTable<StringEntryNode, HASHKEY_STRI>::New(char * szKey, uint32_t nExtraBytes, uint32_t dwFlags);
+template<> ::StringEntryNode * TSHashTable<StringEntryNode, HASHKEY_STRI>::New2(char * szKey, uint32_t nExtraBytes, uint32_t dwFlags);
 
 // TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>
 template<> void TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>::InternalDestroy();

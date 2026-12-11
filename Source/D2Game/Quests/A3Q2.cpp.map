@@ -309,7 +309,7 @@
       ]
     },
     {
-      "name": "ObjOpUseStairDirect",
+      "name": "OperateFuncUseStairDirect",
       "address": "005b84e0",
       "lines": [
         {
@@ -319,7 +319,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q2",
       "calledFunctions": [
-        "ObjOpUseStairDirect",
+        "OperateFuncUseStairDirect",
         "TakeStairs"
       ],
       "usedTypes": [
@@ -361,7 +361,7 @@
       ]
     },
     {
-      "name": "ObjOpPullSewerLever",
+      "name": "OperateFuncPullSewerLever",
       "address": "005b8530",
       "lines": [
         {
@@ -372,7 +372,7 @@
       "namespace": "D2Game::Quests::QUESTS::A3Q2",
       "calledFunctions": [
         "NotifyPlayersAboutEvent",
-        "ObjOpPullSewerLever",
+        "OperateFuncPullSewerLever",
         "GetQuestDataByQuestNoInternal",
         "FindUnitFromTable",
         "ChangeAnimMode",
@@ -655,7 +655,7 @@
       ]
     },
     {
-      "name": "ObjOpKhalimsRelicPortalDrop1",
+      "name": "OperateFuncKhalimsRelicPortalDrop1",
       "address": "005b8860",
       "lines": [
         {
@@ -665,7 +665,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q2",
       "calledFunctions": [
-        "ObjOpKhalimsRelicPortalDrop1",
+        "OperateFuncKhalimsRelicPortalDrop1",
         "OpenQuestChest",
         "GetQuestControlSeed",
         "SpawnDrop",
@@ -689,7 +689,7 @@
       ]
     },
     {
-      "name": "ObjOpKhalimsRelicPortalDrop2",
+      "name": "OperateFuncKhalimsRelicPortalDrop2",
       "address": "005b8940",
       "lines": [
         {
@@ -699,7 +699,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q2",
       "calledFunctions": [
-        "ObjOpKhalimsRelicPortalDrop2",
+        "OperateFuncKhalimsRelicPortalDrop2",
         "OpenQuestChest",
         "GetQuestControlSeed",
         "SpawnDrop",
@@ -723,7 +723,7 @@
       ]
     },
     {
-      "name": "ObjOpKhalimsRelicPortalDrop3",
+      "name": "OperateFuncKhalimsRelicPortalDrop3",
       "address": "005b8a20",
       "lines": [
         {
@@ -733,7 +733,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q2",
       "calledFunctions": [
-        "ObjOpKhalimsRelicPortalDrop3",
+        "OperateFuncKhalimsRelicPortalDrop3",
         "OpenQuestChest",
         "GetQuestControlSeed",
         "SpawnDrop",

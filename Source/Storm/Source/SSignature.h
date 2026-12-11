@@ -39,7 +39,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SsigContextStrc {
     /* 0x00 */ uint32_t nModulusLen; // RSA modulus length in bytes, also the signature length; Finish passes it to CryptRSAPrepare as nModulusLen
     /* 0x04 */ uint32_t nExponentLen; // RSA public exponent length in bytes; Finish passes it to CryptRSAPrepare as nExponentLen
     /* 0x08 */ uint32_t nBytesBuffered; // bytes currently in pDataBuffer
-    /* 0x0C */ uint32_t nBufferSize; // allocated buffer size == nModulusLen+4 ("SIGN" magic + signature); returned by SSignatureVerifyStreamGetSignatureLength
+    /* 0x0C */ uint32_t nBufferSize; // allocated buffer size == nModulusLen+4 ("SIGN" magic + signature); returned by VerifyStreamGetSignatureLength
     /* 0x10 */ uint8_t * pDataBuffer; // rolling data window; SMemAlloc'd
     /* 0x14 */ uint8_t field_0x14;
     /* 0x15 */ uint8_t field_0x15;
@@ -70,23 +70,23 @@ struct BigData * * __fastcall InitBigNum(struct BigData * * pBigNum);
 void __fastcall FreeBigNum(void * * pBigNum);
 // @sourcefile .\SOURCE\SSignature.cpp
 // @oracle 2026-08-28 pass 5. Oracle: Mac PPC 1.10b Storm.
-// Was SSIG_AllocContext. Storm export, exact string "SSignatureVerifyStreamBegin" (PPC export vector 100cdfc4 -> code 100a3c90). Basis: callee set {operator new / SMemAlloc, Sha1::Initialize} == 1.14d {SMemAlloc, Sha1Init}, and PPC reads exactly r3,r4,r5 = 3 args, matching this function's 3 params. Allocates the 0x78-byte verify-stream context and a nModulusLen+4 data buffer, and inits the embedded Sha1 at ctx+0x18.
-void __fastcall SSignatureVerifyStreamBegin(struct D2SsigContextStrc * * ppContext, uint32_t nModulusLen, uint32_t nExponentLen);
+// Was SSIG_AllocContext. Storm export, exact string "VerifyStreamBegin" (PPC export vector 100cdfc4 -> code 100a3c90). Basis: callee set {operator new / SMemAlloc, Sha1::Initialize} == 1.14d {SMemAlloc, Sha1Init}, and PPC reads exactly r3,r4,r5 = 3 args, matching this function's 3 params. Allocates the 0x78-byte verify-stream context and a nModulusLen+4 data buffer, and inits the embedded Sha1 at ctx+0x18.
+void __fastcall VerifyStreamBegin(struct D2SsigContextStrc * * ppContext, uint32_t nModulusLen, uint32_t nExponentLen);
 // @oracle 2026-08-28 pass 5. Oracle: Mac PPC 1.10b Storm.
 // Was SSIG_GetBufferSize. Storm export (PPC vector 100cdfcc -> 100a3c40). Basis: the PPC body is literally two instructions, "lwz r3,0xc(r3); blr" - one argument, returns field +0xc. This function is 4 bytes, 1 param, returns the same field. No other SSignature function has that shape.
-uint32_t __fastcall SSignatureVerifyStreamGetSignatureLength(struct D2SsigContextStrc * pContext);
+uint32_t __fastcall VerifyStreamGetSignatureLength(struct D2SsigContextStrc * pContext);
 // @oracle 2026-08-28 pass 5. Oracle: Mac PPC 1.10b Storm.
 // Was SSIG_UpdateHash. Storm export (PPC vector 100cdfd4 -> 100a3af0). Basis: callee set {Sha1::Append, BlockMoveData} == 1.14d {Sha1Append, SSYSTEM_Memmove, STORM_Memcpy}; PPC reads r3,r4,r5 = 3 args == 3 params here.
-void __fastcall SSignatureVerifyStreamProvideData(struct D2SsigContextStrc * pContext, uint8_t * pData, uint32_t nDataLen);
+void __fastcall VerifyStreamProvideData(struct D2SsigContextStrc * pContext, uint8_t * pData, uint32_t nDataLen);
 // @oracle 2026-08-28 pass 5. Oracle: Mac PPC 1.10b Storm.
 // Was SSIG_SignData. Storm export (PPC vector 100cdff4 -> 100a3570). Basis: PPC reads r3..r10 = 8 args == 8 params here (no other SSignature function takes 8). Callee set: PPC {Sha1::Initialize, Sha1::Append, Sha1::Finalize, BlockMoveData, SBigNew, Crypt::RSA::Prepare, Crypt::RSA::Process, SBigDel} == 1.14d {HashData (= Init/Append/Finalize factored out), STORM_Memcpy, RsaKey::RsaKey, CryptRSAPrepare, CryptRSAProcess, RsaKey::~RsaKey}. Both search for the "SIGN" magic 0x5349474e in the buffer first.
 int __fastcall SSignatureGenerate(uint8_t * pData, uint32_t * pnDataLen, void * pModulusBytes, int32_t nKeySize, void * pPrivateExponent, uint32_t nPrivateExponentLen, void * pPublicExponent, uint32_t nPublicExponentLen);
 // @sourcefile .\SOURCE\SSignature.cpp
 // @oracle 2026-08-28 pass 5. Oracle: Mac PPC 1.10b Storm.
 // Was SSIG_VerifySignature. Storm export (PPC vector 100cdfdc -> 100a3960). Basis: exact callee-set fingerprint. PPC {Sha1::Finalize, BlockMoveData, SBigNew, Crypt::RSA::Prepare, Crypt::RSA::Process, SBigDel, SMemFree} == 1.14d {Sha1Finalize, STORM_Memcpy, RsaKey::RsaKey (SBigNew), CryptRSAPrepare, CryptRSAProcess, RsaKey::~RsaKey (SBigDel), SMemFree}. PPC reads r3,r4,r5 = 3 args == 3 params here. Both builds also test the little-endian "SIGN" magic 0x5349474e before verifying. It is the only SSignature function that frees the context, which is what makes it Finish rather than the one-shot Verify.
-int __fastcall SSignatureVerifyStreamFinish(struct D2SsigContextStrc * pContext, void * pModulusBytes, void * pExponentBytes);
+int __fastcall VerifyStreamFinish(struct D2SsigContextStrc * pContext, void * pModulusBytes, void * pExponentBytes);
 // @oracle 2026-08-28 pass 5. Oracle: Mac PPC 1.10b Storm.
-// Was SSIG_SignDataBlock. Storm export (PPC vector 100cdfe4 -> 100a3890). It is a VERIFY, not a sign. Basis: PPC body = inline Begin (operator new + SMemAlloc + Sha1::Initialize) then bl SSignatureVerifyStreamProvideData then bl SSignatureVerifyStreamFinish; this function = SSignatureVerifyStreamBegin -> ...ProvideData -> ...Finish, the same three steps with MSVC keeping Begin out of line. PPC reads r3..r8 = 6 args == 6 params here.
+// Was SSIG_SignDataBlock. Storm export (PPC vector 100cdfe4 -> 100a3890). It is a VERIFY, not a sign. Basis: PPC body = inline Begin (operator new + SMemAlloc + Sha1::Initialize) then bl VerifyStreamProvideData then bl VerifyStreamFinish; this function = VerifyStreamBegin -> ...ProvideData -> ...Finish, the same three steps with MSVC keeping Begin out of line. PPC reads r3..r8 = 6 args == 6 params here.
 // Returns Finish's result in EAX (tail at 0041d7fe..0041d806 leaves it untouched): nonzero if the signature verifies. The nExponentLen stack slot is reused as the Begin context out-parameter.
 int __fastcall SSignatureVerify(uint8_t * pData, uint32_t nDataLen, void * pModulusBytes, uint32_t nModulusLen, void * pExponentBytes, uint32_t nExponentLen);
 // @oracle 2026-08-28 pass 5. Oracle: Mac PPC 1.10b Storm.
@@ -123,7 +123,7 @@ void __thiscall RsaLoadComponent(struct BigData * * ppBig, void * pBytes, uint32
 // Was SBIG_RSA_LoadKeyPair. Oracle: ".Prepare__Q25Crypt3RSAFPCvUlPCvUl" @100a2a50 = Crypt::RSA::Prepare(const void*, unsigned long, const void*, unsigned long). Basis: PPC body is exactly two bl .SBigFromBinary calls on this[0] and this[4], and reads r3..r7 = this+4 args; this function is byte-for-byte the same shape with this+4 params. So the object is a pair of BigBuffer handles at +0 and +4.
 // ppKey[0] is the modulus and ppKey[1] the exponent: CryptRSAProcess calls SBigPowMod(out, in, ppKey[1], ppKey[0]). SSignatureGenerate passes one modulus with its private then its public exponent, so neither pair is 'public' or 'private' as a whole.
 void __thiscall CryptRSAPrepare(struct BigData * * ppKey, void * pModulusBytes, uint32_t nModulusLen, void * pExponentBytes, uint32_t nExponentLen);
-// Crypt::RSA::Process: one RSA operation in place on nDataLen bytes at pData. Loads the bytes into a BigData, computes SBigPowMod(out, in, ppKey[1] exponent, ppKey[0] modulus), writes the result back with SBigToBinaryBuffer and zero-fills any shorter tail; used for both signing (SSignatureGenerate) and verifying (SSignatureVerifyStreamFinish).
+// Crypt::RSA::Process: one RSA operation in place on nDataLen bytes at pData. Loads the bytes into a BigData, computes SBigPowMod(out, in, ppKey[1] exponent, ppKey[0] modulus), writes the result back with SBigToBinaryBuffer and zero-fills any shorter tail; used for both signing (SSignatureGenerate) and verifying (VerifyStreamFinish).
 // Provenance: 1.14d asm 004260a0; PPC Storm 1.10b symbol Process__Q25Crypt3RSAFPUcUl with the same callee set.
 void __thiscall CryptRSAProcess(struct BigData * * ppKey, uint8_t * pData, uint32_t nDataLen);
 void __fastcall FreeBigNum2(uint32_t * pBigNum);

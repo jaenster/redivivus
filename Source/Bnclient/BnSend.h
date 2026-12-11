@@ -71,7 +71,7 @@ struct D2BnNewsTableStrc {
     /* 0x00 */ uint32_t nCapacity; // unsigned JBE compares
     /* 0x04 */ uint32_t nCount;
     /* 0x08 */ struct D2BnNewsEntryStrc * pEntries; // 0x408-byte entries (IMUL 0x408); entry layout not modelled
-    /* 0x0C */ uint32_t nGrowStep; // 0 -> BNNewsRoundToPowerOfTwo sets 8
+    /* 0x0C */ uint32_t nGrowStep; // 0 -> NewsRoundToPowerOfTwo sets 8
 };
 
 #endif // D2_DEFINED_D2BnNewsTableStrc
@@ -288,12 +288,12 @@ int __fastcall EnterChatAndJoinChannel(char * szUsername, char * szStatstring, c
 int __stdcall SendLeaveChatThunk();
 BOOL __stdcall Disconnect();
 int __fastcall SendTextLine(char * szText);
-int32_t __fastcall SIDSend(uint8_t nPacketId, char * pBytes, uint32_t nSizeNoHeader);
+int32_t __fastcall Send(uint8_t nPacketId, char * pBytes, uint32_t nSizeNoHeader);
 void __fastcall EnqueueMessage(char * szText);
 void __fastcall ParseAndEnqueueChatMessages(char * szMessageText);
 // BATTLE.NET PACKET DISPATCH LOOP
 // Iterates over received network buffer, scanning for 0xFF packet start markers and dispatching complete packets to IncomingPacketHandler. For each packet: validates 4-byte header (0xFF, ID, size_lo, size_hi), checks if buffer contains full packet based on 2-byte little-endian size field, dispatches packet data (excluding 4-byte header) to handler, advances buffer pointer by packet size. Returns pointer to remaining unparsed buffer data for next iteration.
-uint32_t __fastcall SIDIncomingPacketHandlerLoop(char * pBytes, uint32_t nSize);
+uint32_t __fastcall IncomingPacketHandlerLoop(char * pBytes, uint32_t nSize);
 DWORD __stdcall BnetReadFunc(uint32_t dwThreadParam);
 uint32_t __fastcall GetSocketPeerName(sockaddr * pSockAddr, int * pAddrLen);
 // Thread-safe wrapper around Fog::Safesock::GetSockNameDoesReturn. Returns local socket address info for Battle.net connection. Used by SID_AUTH_INFO sender.
@@ -304,46 +304,46 @@ BOOL __stdcall IsSocketConnected();
 DWORD __stdcall GetBNetThreadInitFlag();
 void __fastcall SetGlobalFlag(DWORD dwThreadInitFlag);
 // Battle.net connection orchestrator. Manages full logon sequence: server selection via fastest-connect test (select() on 64 candidate sockets, 5-second timeout per batch), protocol init (0x01 byte), SID_AUTHINFO (0x50) handshake, SID_AUTHCHECK (0x51) version/CD-key verification. Uses non-blocking socket multiplexing across up to 32 server candidates. Connection state machine: 2=searching, 3=accessing accounts, 4=checking version. Stores final socket in g_pBNetSocketData via InterlockedCompareExchange.
-BOOL __stdcall SIDLogonSequence(char * szServerList);
+BOOL __stdcall LogonSequence(char * szServerList);
 // lpStartAddress parameter of CreateThread
 int __stdcall BattleConnectFastest();
 HANDLE __fastcall ConnectingToBattleNet();
-void __fastcall BNNewsSetNewsChannel(int bIsClassic);
-struct D2BnNewsEntryStrc * __thiscall BNNewsGetNewsEntryByIndex(struct D2BnNewsTableStrc * pNewsTable, int nIndex);
-uint32_t __thiscall BNNewsRoundToPowerOfTwo(struct D2BnNewsTableStrc * pNewsTable, uint32_t dwSize);
-DWORD __stdcall BNNewsRoundUpToMultiple(DWORD dwValue, DWORD dwMultiple);
+void __fastcall NewsSetNewsChannel(int bIsClassic);
+struct D2BnNewsEntryStrc * __thiscall NewsGetNewsEntryByIndex(struct D2BnNewsTableStrc * pNewsTable, int nIndex);
+uint32_t __thiscall NewsRoundToPowerOfTwo(struct D2BnNewsTableStrc * pNewsTable, uint32_t dwSize);
+DWORD __stdcall NewsRoundUpToMultiple(DWORD dwValue, DWORD dwMultiple);
 void __fastcall CopyNewsEntry(uint32_t * pDst, uint32_t * pSrc);
 // @sourcefile .\BNNews.cpp
-BOOL __stdcall BNNewsSaveToCache();
+BOOL __stdcall NewsSaveToCache();
 // Calls g_pfnMotdCallback(dwEntryId in ECX, szMessage in EDX) once per unread news entry.
-void __stdcall BNNewsInvokeCallbacks();
+void __stdcall NewsInvokeCallbacks();
 void __fastcall TSFixedArrayUiDestructor(struct D2BnNewsTableStrc * pArray);
-void * __thiscall BNNewsFreeNewsTable(struct D2BnNewsTableStrc * pNewsTable, uint8_t bFreeMemory);
-void __thiscall BNNewsReallocateNewsTable(struct D2BnNewsTableStrc * pNewsTable, uint32_t dwNewCapacity);
+void * __thiscall NewsFreeNewsTable(struct D2BnNewsTableStrc * pNewsTable, uint8_t bFreeMemory);
+void __thiscall NewsReallocateNewsTable(struct D2BnNewsTableStrc * pNewsTable, uint32_t dwNewCapacity);
 void __fastcall TSFixedArrayUiDestructor2(struct D2BnNewsTableStrc * pArray);
 struct D2BnNewsTableStrc * __fastcall Unknown1(struct D2BnNewsTableStrc * pData);
-void __fastcall BNNewsClearNewsTable(struct D2BnNewsTableStrc * pNewsTable);
-void __thiscall BNNewsEnsureCapacityWithGrowth(struct D2BnNewsTableStrc * pTable, uint32_t dwAdditionalCount, int bGrow);
+void __fastcall NewsClearNewsTable(struct D2BnNewsTableStrc * pNewsTable);
+void __thiscall NewsEnsureCapacityWithGrowth(struct D2BnNewsTableStrc * pTable, uint32_t dwAdditionalCount, int bGrow);
 struct D2BnNewsTableStrc * __fastcall Unknown2(struct D2BnNewsTableStrc * pData);
 void __fastcall FreeNewsTableBuffer(struct D2BnNewsTableStrc * pArray);
-BOOL __stdcall BNNewsShutdown();
-struct D2BnNewsEntryStrc * __fastcall BNNewsAllocNewsEntry(struct D2BnNewsTableStrc * pTable);
-void __thiscall BNNewsEnsureCapacity(struct D2BnNewsTableStrc * pNewsTable, uint32_t dwAdditionalCount);
-void __thiscall BNNewsSetNewsEntryCount(struct D2BnNewsTableStrc * pNewsTable, uint32_t dwNewCount);
+BOOL __stdcall NewsShutdown();
+struct D2BnNewsEntryStrc * __fastcall NewsAllocNewsEntry(struct D2BnNewsTableStrc * pTable);
+void __thiscall NewsEnsureCapacity(struct D2BnNewsTableStrc * pNewsTable, uint32_t dwAdditionalCount);
+void __thiscall NewsSetNewsEntryCount(struct D2BnNewsTableStrc * pNewsTable, uint32_t dwNewCount);
 // BATTLE.NET NEWS PARSER (SID_NEWS_INFO 0x46)
 // Parses news entries from Battle.net packet containing: count(1), unknown(4), motd_timestamp(4), timestamp(4), then array of entries. Each entry: entry_id(4), message(null-terminated). Maintains sorted cache (up to 256 entries) in gpBNetNewsCache, each 0x408 bytes with entry_id at +4 and message at +8. Special case: entry_id=0 triggers callback g_pfnMotdCallback for MOTD. Sorts by entry_id descending, calculates first unread index (g_nFirstUnreadNewsIndex) based on motd_timestamp, saves to disk cache, and invokes UI callbacks.
 BOOL __fastcall ReceiveNewsInfo(char * pBytes, uint32_t nSize);
 // @sourcefile .\BNNews.cpp
-BOOL __stdcall BNNewsLoadCachedNews();
+BOOL __stdcall NewsLoadCachedNews();
 int __fastcall SendNewsInfo(pfnNewsEntryCallback pfnMotdCallback, pfnVoidNoArgCallback pfnNewsCallback);
 // Hashes CD key data using Storm SBig (SHA-1-like) algorithm. Used for both 16-char and 26-char CD keys. Produces 20-byte hash output.
 void __fastcall HashCDKeyData(void * pOutHash, void * pTokenData, uint32_t nDataLength);
 // Decodes 16-character CD key string into three components (Product: 3 hex digits, Public: 7 hex digits, Private: 9 hex digits). Validates checksum and performs character shuffling/XOR transformations. Returns 1 on success, 0 on failure.
 int __fastcall DecodeCDKeyString(uint32_t * pOutProduct, uint32_t * pOutPublic, char * szCDKey, uint32_t * pOutPrivate);
-BOOL __fastcall BNNewsDecodeCDKey26Char(char * szCDKey, uint32_t * pOutValue1, uint32_t * pOutValue2, uint16_t * pOutValue3);
+BOOL __fastcall NewsDecodeCDKey26Char(char * szCDKey, uint32_t * pOutValue1, uint32_t * pOutValue2, uint16_t * pOutValue3);
 BOOL __stdcall SendCDKey3();
 int DecodeAndSendCDKey3();
-BOOL __stdcall BNNewsDecodeCDKeys();
+BOOL __stdcall NewsDecodeCDKeys();
 // High-level CD key hash helper. Gets server token, retrieves CD key by type (0=classic, 1=expansion), and prepares hash structure for SID_AUTH_CHECK.
 void __fastcall HashCDKeyByType(struct D2CDKeyHashStrc * pOutHash, uint32_t nToken, int32_t nCDKeyType);
 int __fastcall SendRawBytes(void * pBytes, uint32_t nSize);

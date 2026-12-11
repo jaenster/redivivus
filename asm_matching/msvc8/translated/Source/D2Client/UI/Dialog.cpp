@@ -853,7 +853,7 @@ D2DialogStrc * __fastcall AllocDialogStrcWithBackground(int32_t nX, int32_t nY, 
     sBgGfxData.pDC6 = pDialog->pBackgroundDC6;
     sBgGfxData.nDirection = 0;
     sBgGfxData.nFrameNumber = 0;
-    DC6Block* pBgBlock = D2CMP::SRC::CelCmp::CelCmpGetDC6BlockFromGfxData(&sBgGfxData);
+    DC6Block* pBgBlock = D2CMP::SRC::CelCmp::GetDC6BlockFromGfxData(&sBgGfxData);
     if (!pBgBlock) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3b3);
       exit(-1);

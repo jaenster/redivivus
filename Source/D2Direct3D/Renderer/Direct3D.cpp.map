@@ -79,7 +79,7 @@
       "usedTypes": []
     },
     {
-      "name": "D3DEnumTextureFormatsCallback",
+      "name": "EnumTextureFormatsCallback",
       "address": "006b1b60",
       "lines": [
         {
@@ -89,7 +89,7 @@
       ],
       "namespace": "D2Direct3D::Renderer::Direct3D",
       "calledFunctions": [
-        "D3DEnumTextureFormatsCallback"
+        "EnumTextureFormatsCallback"
       ],
       "usedTypes": [
         "DDPIXELFORMAT"
@@ -120,7 +120,7 @@
         "ClearCaches",
         "Free",
         "Free",
-        "D3DTexCacheFree"
+        "Free"
       ],
       "dh": "e8910304"
     },
@@ -639,7 +639,7 @@
         "ReleaseFontTextures",
         "Free",
         "Free",
-        "D3DTexCacheFree",
+        "Free",
         "ReleaseTexturePools"
       ],
       "dh": "9c050f0c"

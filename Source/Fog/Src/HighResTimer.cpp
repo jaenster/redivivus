@@ -45,7 +45,7 @@ void InitHighResTimer() {
 // Returns the current wall-clock second count in EAX: the base seconds plus the ticks elapsed since
 // the base, in seconds. Every 30 s it takes a fresh base.
 // 1.14d mac: 002f72b8
-uint32_t LogMgrGetHighResolutionTime() {
+uint32_t GetHighResolutionTime() {
     D2HighResTimestampStrc tBase;
     DWORD dwNowTick = GetTickCount();
 #if D2_OS_MAC

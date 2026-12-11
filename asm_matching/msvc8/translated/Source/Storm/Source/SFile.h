@@ -477,8 +477,8 @@ void __stdcall Initialize();
 // Verifies an archive's RSA signature (default key gaSFileSignatureRsaModulus/0x100, gaSFileSignatureRsaExponent/4 when both key pointers are null). Writes 1 or 5 to *pdwAuthResult (5 = verified) and returns result==5. The pArchive, nModulusLen and nExponentLen slots are reused for the verify context, the saved file position and the read count.
 // Provenance: 1.14d asm 00415bb0..00415d40.
 // Strong-signature worker of SFileAuthenticateArchive.
-// Name from the PowerPC 1.13c Storm traceback table (exported SFileAuthenticateArchiveEx @1001e440).
-uint32_t __stdcall SFileAuthenticateArchiveEx(struct D2ArchiveStrc * pArchive, uint32_t * pdwAuthResult, void * pModulusBytes, uint32_t nModulusLen, void * pExponentBytes, uint32_t nExponentLen);
+// Name from the PowerPC 1.13c Storm traceback table (exported AuthenticateArchiveEx @1001e440).
+uint32_t __stdcall AuthenticateArchiveEx(struct D2ArchiveStrc * pArchive, uint32_t * pdwAuthResult, void * pModulusBytes, uint32_t nModulusLen, void * pExponentBytes, uint32_t nExponentLen);
 // @sourcefile .\SOURCE\SFILE.CPP
 uint32_t __stdcall SFileCalcFileCrc(LPCSTR szFileName);
 // @oracle Storm PPC export table, Mac PPC 1.10b Storm: "SFileRegisterLoadNotifyProc"
@@ -505,13 +505,13 @@ int __stdcall SFileGetArchiveName(struct D2ArchiveStrc * pArchive, char * szOutB
 // @basis behaviour-confirmed, and a hard contradiction of the old name. Signature is (char *buffer, size_t size) - there is NO file handle anywhere in the body. It lazily initialises the global base-path buffer lpFilename_00778f28 via SFILE_InitBaseDirectory and copies it into the caller's buffer. The real SFileGetFileName takes a HANDLE and yields the name of an OPEN FILE; this function cannot be it. Same global is written by SFileSetBasePath (004164b0) and consumed by SFILE_BuildFullPath.
 int32_t __stdcall SFileGetBasePath(char * szText, int32_t nMaxLength);
 int32_t __stdcall SFileGetFileTime(struct D2MPQFileStrc * pArchive, void * pFileTime);
-// @blizzard D2R Storm SFile.cpp trace strings "SFileGetFileCrc()" / "SFileGetFileMD5()"
+// @blizzard D2R Storm SFile.cpp trace strings "GetFileCrc()" / "GetFileMD5()"
 // @wasnamed SFILE_GetFileLocale
 // Returns the open MPQ file's (attributes) CRC32 (block entry dwCRC32), not a locale.
-int32_t __stdcall SFileGetFileCrc(struct D2MPQFileStrc * hFile);
+int32_t __stdcall GetFileCrc(struct D2MPQFileStrc * hFile);
 // @wasnamed SFILE_GetFilePlatform
 // Copies the open MPQ file's 16-byte (attributes) MD5 (block entry abMD5), not a platform.
-int __stdcall SFileGetFileMD5(struct D2MPQFileStrc * hFile, uint32_t * pMD5Out);
+int __stdcall GetFileMD5(struct D2MPQFileStrc * hFile, uint32_t * pMD5Out);
 // @oracle-basis PARTIAL - the old name is disproved, the new one is descriptive and makes no Storm API
 // claim. Established: it validates a FILE handle, then bounded-copies the alternate name at +0x10c when
 // that pointer is set and otherwise the record name at +8. It has nothing to do with an archive and

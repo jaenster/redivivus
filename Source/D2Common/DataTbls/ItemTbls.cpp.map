@@ -1111,7 +1111,7 @@
       "namespace": "D2Common::DATATBLS::ItemTbls",
       "calledFunctions": [
         "QualityRatioGetLine",
-        "ItemsCheckIfHasClass",
+        "CheckIfHasClass",
         "CheckIfUpgradeable",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",

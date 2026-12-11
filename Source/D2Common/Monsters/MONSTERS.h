@@ -42,7 +42,7 @@ uint32_t __stdcall UnitIsMarkedBoss(struct D2MonStatsTxt * pMonStatsTxt, struct 
 BOOL __stdcall CheckIfMonsterIsDead(struct D2UnitStrc * pUnit);
 // Resolves the monster class ID, world position, and animation mode to use when summoning or spawning a unit. If pUnit is a live monster and nParam1 is set, reads spawn data (spawn/spawnx/spawny/spawnmode) from MonStats.txt. Otherwise reads summon/summode from Skills.txt for skill nParam2. Writes results to pnMode, pnParam1 (X), pnParam2 (Y); returns the monster class ID or -1 if not found.
 int32_t __stdcall SummonOrSpawnMode(struct D2UnitStrc * pUnit, int32_t bUseMonStatsSpawn, int32_t nSkillId, int32_t nMode, int * pnMode, int * pnSpawnX, int * pnSpawnY);
-void __stdcall OnInitMonsterNoOp3(struct D2UnitStrc * pUnit, uint32_t dwParam2);
+void __stdcall OnInitMonster3(struct D2UnitStrc * pUnit, uint32_t dwParam2);
 // Iterates the 16 component overlay slots of a monster unit (which may carry equipment like a SuperUnique), looks up each component's item code in items.txt, and returns the maximum bLightRadius value found across all equipped components. Returns 0 for non-monster units or monsters without component data.
 uint8_t __stdcall GetMaxLightRadiusFromEquipment(struct D2UnitStrc * pUnit);
 // Resolves which monster class ID should actually spawn in a room for a given nMonsterId, accounting for level-specific monster tables and difficulty upgrades. Looks up the base class ID via D2MonStatsTxt.BaseId, scans the level's valid monster array (LevelsTxt.mon) for a match, and if not found walks the NextInClass chain up to nUpgradeCount steps as long as the upgraded monster's level does not exceed the level cap. Returns the best matching class ID, or the original nMonsterId if no suitable upgrade is found.
@@ -57,8 +57,8 @@ void __stdcall ApplyDifficultyScaling(struct D2UnitStrc * pUnit, int32_t bExpans
 void __stdcall GetSpawnParameters(struct D2UnitStrc * pUnit, int * pnMonId, uint32_t * pnPosX, uint32_t * pnPosY, eD2MonsterAnimMode * pdwSpawnMode, int32_t nRandSeed, pfnMonsterSpawnClassIdCb pfnCallback);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Common)
-void __stdcall OnInitMonsterNoOp(struct D2UnitStrc * pUnit, uint32_t dwParam2);
-void __stdcall OnInitMonsterNoOp2(struct D2UnitStrc * pUnit, uint32_t dwParam2);
+void __stdcall OnInitMonster(struct D2UnitStrc * pUnit, uint32_t dwParam2);
+void __stdcall OnInitMonster2(struct D2UnitStrc * pUnit, uint32_t dwParam2);
 uint8_t __stdcall GetGfxOffsetTable1(uint8_t bParam);
 // Returns the byte value at index bParam in gaMonsterGfxOffsetTable1 (the third monster graphics direction-offset table). Used to map an animation direction index to a table-specific graphics offset byte.
 uint8_t __stdcall GetGfxOffsetTable3(uint8_t bParam);

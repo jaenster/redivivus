@@ -1224,7 +1224,7 @@ BOOL __fastcall CltDoFuncBowShootArrow(D2UnitStrc * pUnit, eD2Skills eSkill, int
       }
     } else {
       pTargetUnit = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
-      _Utils::AnimOnSkillCastStub(pUnit, pTargetUnit);
+      _Utils::AnimOnSkillCast(pUnit, pTargetUnit);
     }
 
     return 1;

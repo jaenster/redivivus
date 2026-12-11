@@ -423,7 +423,7 @@ static D2UIFlagInitStrc gaUIFlagInitTable[22] = {
     {
         /* .eEventType = */ 0x3,
         /* .nMessageOrKeyCode = */ 0x23,
-        /* .pfHandler = */ &D2Client::UI::Automap::OnKeyDownEndNoOp
+        /* .pfHandler = */ &D2Client::UI::Automap::OnKeyDownEnd
     },
     {
         /* .eEventType = */ 0x0,
@@ -598,7 +598,7 @@ D2UIFlagInitStrc gsUIDrawFlagInit0[5] = {
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x102,
-        /* .pfHandler = */ &D2Client::UI::Help::MiniPanelKeyNoOp
+        /* .pfHandler = */ &D2Client::UI::Help::MiniPanelKey
     }
 }; D2_GLOBAL_GUARD(gsUIDrawFlagInit0, "gsUIDrawFlagInit0");
 D2UIFlagInitStrc gsUIDrawFlagInit1[2] = {
@@ -656,7 +656,7 @@ static D2UIFlagInitStrc g_UIFlagInitDrawPanel4[2] = {
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x200,
-        /* .pfHandler = */ &D2Client::UI::Inv::PanelKeyNoOp2
+        /* .pfHandler = */ &D2Client::UI::Inv::PanelKey2
     }
 }; D2_STATIC_GUARD(g_UIFlagInitDrawPanel4, "g_UIFlagInitDrawPanel4");
 static int nHealthBarScreenX = -0x1; D2_STATIC_GUARD(nHealthBarScreenX, "nHealthBarScreenX");
@@ -4191,7 +4191,7 @@ void __stdcall LoadAllPanelAssets() {
 
 void __stdcall FreeAllPanelAssets() {
     Party::FreePartyDC6();
-    CharFreePanelAssetsNoOp();
+    CharFreePanelAssets();
     SpellSel::FreeSkilltreeGraphic();
     SpellSel::Shutdown();
     QuestLog::ResetQuestFilterArrays();
@@ -5443,7 +5443,7 @@ D2_INLINE void __fastcall UnregisterHandlersForPanel(eD2UIvars ePanel) {
       return;
       case UI_QUESTSCROLL:
       _Message::UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gaUIFlagInitQuestScrollHandlers, 2);
-      Text::OnPanelUnregisterNoOp5();
+      Text::OnPanelUnregister5();
       UpdateCursorAnimationTimer();
       return;
       case UI_WAYPOINT:
@@ -5786,10 +5786,10 @@ void __stdcall LoadingsScreen() {
     gbLoadScreenLevelLoadInProgress = gLevelLoadInProgress;
 }
 
-void __fastcall UILoadGame(int32_t bAdvanceFrame) {
+void __fastcall LoadGame(int32_t bAdvanceFrame) {
     // Static local variables (originally global data)
-    static uint8_t gbLoadBarColorInitialized; D2_STATIC_GUARD_BSS(gbLoadBarColorInitialized, "D2Client::UI::Draw::UILoadGame::gbLoadBarColorInitialized");
-    static uint8_t gbLoadBarOutlineColor; D2_STATIC_GUARD_BSS(gbLoadBarOutlineColor, "D2Client::UI::Draw::UILoadGame::gbLoadBarOutlineColor");
+    static uint8_t gbLoadBarColorInitialized; D2_STATIC_GUARD_BSS(gbLoadBarColorInitialized, "D2Client::UI::Draw::LoadGame::gbLoadBarColorInitialized");
+    static uint8_t gbLoadBarOutlineColor; D2_STATIC_GUARD_BSS(gbLoadBarOutlineColor, "D2Client::UI::Draw::LoadGame::gbLoadBarOutlineColor");
 
     int nSizeX;
     D2GfxDataStrc sLoadGfx;
@@ -6426,11 +6426,11 @@ static void __stdcall sReadLineFromShortArray(short * pnDest, int32_t nMaxChars,
     }
 }
 
-void __stdcall CharFreePanelAssetsNoOp2() {
+void __stdcall CharFreePanelAssets2() {
 
 }
 
-void __stdcall CharFreePanelAssetsNoOp3() {
+void __stdcall CharFreePanelAssets3() {
 
 }
 

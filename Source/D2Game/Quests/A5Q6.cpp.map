@@ -534,7 +534,7 @@
         "GetPlayerData",
         "GetQuestState",
         "IteratePlayerOrMonsterUnits",
-        "StubEmpty",
+        "Unknown4",
         "GetQuestControlSeed",
         "RollRange",
         "SpawnGoldOnGround",
@@ -937,7 +937,7 @@
       ]
     },
     {
-      "name": "ObjOpWorldstoneLevelTransition",
+      "name": "OperateFuncWorldstoneLevelTransition",
       "address": "0058e6a0",
       "lines": [
         {
@@ -947,7 +947,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q6",
       "calledFunctions": [
-        "ObjOpWorldstoneLevelTransition",
+        "OperateFuncWorldstoneLevelTransition",
         "GetQuestDataByQuestNoInternal",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
@@ -996,7 +996,7 @@
       ]
     },
     {
-      "name": "ObjOpTyraelPortalToEnd",
+      "name": "OperateFuncTyraelPortalToEnd",
       "address": "0058e740",
       "lines": [
         {
@@ -1006,7 +1006,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q6",
       "calledFunctions": [
-        "ObjOpTyraelPortalToEnd",
+        "OperateFuncTyraelPortalToEnd",
         "GetQuestDataByQuestNoInternal",
         "GetPlayerData",
         "GetQuestState",

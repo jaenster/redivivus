@@ -43,7 +43,7 @@ typedef LANGID (WINAPI *pfnGetSystemDefaultUILanguage)(void);
 namespace Bnclient::_net_sid {
 
 // 1.14d mac: 00055ce0
-int __fastcall SIDGetState(intptr_t * pOutState) {
+int __fastcall GetState(intptr_t * pOutState) {
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_00882004);
     *pOutState = g_nBattleNetConnectionState;
     pOutState[1] = (intptr_t)g_nBattleNetConnectionData;
@@ -70,7 +70,7 @@ void * __stdcall GetChannelNamePtr() {
 // Receives chat event notifications from the Battle.net server with event type, flags, ping, username, and message text. Event types include: 0x01=show_user, 0x02=join, 0x03=leave, 0x04=whisper_recv, 0x05=talk, 0x06=broadcast, 0x07=channel, etc. Enqueues the raw packet bytes to the message queue (type 0) for asynchronous processing by the chat UI system.
 // 1.14d mac: 0004fdc4
 BOOL __fastcall IncomingChatEvent(char * pBytes, uint32_t nSize) {
-    BNMessQueueEnqueueBytes(0, pBytes, nSize);
+    EnqueueBytes(0, pBytes, nSize);
     return 1;
 }
 
@@ -213,17 +213,17 @@ static inline BOOL IsValidStringTail(const char * pPacket, uint32_t nOffset, uin
 }
 
 // 1.14d mac: 000512e8
-BOOL __stdcall SIDSetReadyFlag() {
+BOOL __stdcall SetReadyFlag() {
     g_bSIDProtocolReady = 1;
     return 1;
 }
 
 // 1.14d mac: 000512ff
-BOOL __stdcall SIDGetReadyFlag() {
+BOOL __stdcall GetReadyFlag() {
     return g_bSIDProtocolReady;
 }
 
-BOOL __stdcall SIDGetRealmLogonResult() {
+BOOL __stdcall GetRealmLogonResult() {
     return g_nRealmLogonResult;
 }
 
@@ -241,7 +241,7 @@ uint32_t __stdcall GetResponseCount1() {
     return g_nSIDResponseCount1;
 }
 
-int __stdcall SIDInitProtocolState() {
+int __stdcall InitProtocolState() {
     int nCount;
     uint32_t* pResponseFlag;
     BOOL* pRequireAnswer;
@@ -255,7 +255,7 @@ int __stdcall SIDInitProtocolState() {
 
     g_nRealmLogonResult = 0xff;
     g_bSIDProtocolReady = 0;
-    SIDSetStateFlag1(0);
+    SetStateFlag1(0);
     return 1;
 }
 
@@ -274,7 +274,7 @@ BOOL __fastcall WaitForPacketId(uint8_t nPacketId) {
 
       dwCurrentTick = GetTickCount();
       if (dwCurrentTick - dwStartTick > 45000) {
-        BNMessQueueSetStateIfZero(0x11);
+        SetStateIfZero(0x11);
         return 0;
       }
 
@@ -282,7 +282,7 @@ BOOL __fastcall WaitForPacketId(uint8_t nPacketId) {
       bReceivedResponse = NET_SID_INCOMING_CLIENT_PacketRequireAnswer[nPacketId];
     }
 
-    BNMessQueueSetStateIfZero(0x12);
+    SetStateIfZero(0x12);
     return 0;
 }
 
@@ -298,7 +298,7 @@ void __fastcall ResetRequireResponse(uint8_t nPacketId) {
 }
 
 // 1.14d mac: 00051453
-uint32_t __fastcall SIDGetPacketResponseFlag(uint8_t nPacketId) {
+uint32_t __fastcall GetPacketResponseFlag(uint8_t nPacketId) {
     return g_SIDPacketResponseFlags[nPacketId];
 }
 
@@ -333,7 +333,7 @@ BOOL __fastcall IncomingChangePassword(char * pBytes, uint32_t nSize) {
     g_nSIDResponseCount1 = *(int*)pBytes;
     g_SIDPacketResponseFlags[0x31] = 1;
     if (!g_nSIDResponseCount1) {
-      BNMessQueueSetStateIfZero(0xe);
+      SetStateIfZero(0xe);
     }
 
     return 1;
@@ -405,22 +405,22 @@ BOOL __fastcall IncomingLogonResponse2(char * pBytes, uint32_t nSize) {
     g_nRealmLogonResult = *(uint32_t*)pBytes;
     switch (g_nRealmLogonResult) {
       case 1:
-        BNMessQueueSetStateIfZero(0xd);
+        SetStateIfZero(0xd);
       return 1;
       case 2:
-        BNMessQueueSetStateIfZero(0xe);
+        SetStateIfZero(0xe);
       return 1;
       case 3:
-        BNMessQueueSetStateIfZero(0xf);
+        SetStateIfZero(0xf);
       return 1;
       case 6:
-        BNMessQueueSetStateWithString(0x1b, pBytes + 4);
+        SetStateWithString(0x1b, pBytes + 4);
       return 1;
       case 0:
         return 1;
     }
 
-    BNMessQueueSetStateIfZero(0x12);
+    SetStateIfZero(0x12);
     return 1;
 }
 
@@ -454,7 +454,7 @@ BOOL __fastcall IncomingReportVersion(char * pBytes, uint32_t nSize) {
       return 1;
     }
 
-    BNMessQueueSetStateIfZero(1);
+    SetStateIfZero(1);
     if (dwVersionResult == 3) {
       g_SIDPacketResponseFlags[7] = 0;
       Bnet::WriteLine("User must reinstall and patch");
@@ -479,10 +479,10 @@ BOOL __fastcall IncomingStartVersioning(char * pBytes, uint32_t nSize) {
 }
 
 // BATTLE.NET SID_PING (0x25) HANDLER
-// Receives keepalive ping from Battle.net server containing a 4-byte token value. Immediately echoes the ping packet back to the server using SIDSend with the same packet ID (0x25) and token data, maintaining the connection alive and measuring round-trip latency.
+// Receives keepalive ping from Battle.net server containing a 4-byte token value. Immediately echoes the ping packet back to the server using Send with the same packet ID (0x25) and token data, maintaining the connection alive and measuring round-trip latency.
 // 1.14d mac: 000518ec
 BOOL __fastcall IncomingPing(char * pBytes, uint32_t nSize) {
-    BnSend::SIDSend(0x25, pBytes, nSize);
+    BnSend::Send(0x25, pBytes, nSize);
     return 1;
 }
 
@@ -500,18 +500,18 @@ BOOL __fastcall IncomingCDKey3(char * pBytes, uint32_t nSize) {
         g_SIDPacketResponseFlags[0x42] = 1;
       break;
       case 3:
-        SIDSetStateFlag1(3);
+        SetStateFlag1(3);
       return 1;
       case 6:
-        SIDSetStateFlag1(5);
+        SetStateFlag1(5);
       return 1;
       case 5:
-        SIDSetStateFlag1(4);
+        SetStateFlag1(4);
       return 1;
       case 4:
-        SIDSetStateFlag1(6);
+        SetStateFlag1(6);
       Storm::Source::SSTR::SStrCopy(gszCDKeyInUseByUsername, pBytes + 4, 0x100);
-      SIDSetStateFlag2((uintptr_t)gszCDKeyInUseByUsername);
+      SetStateFlag2((uintptr_t)gszCDKeyInUseByUsername);
       break;
     }
 
@@ -553,7 +553,7 @@ BOOL __fastcall IncomingAnnouncement(char * pBytes, uint32_t nSize) {
 // Receives enter chat success response containing the client's unique username (may differ from requested name due to conflicts), stat string (game statistics for display), and account name. Enqueues the unique username as a string message (type 2) for UI display and stores it as the active channel name for subsequent chat operations.
 // 1.14d mac: 00051a6e
 BOOL __fastcall IncomingEnterChat(char * pBytes, uint32_t nSize) {
-    BNMessQueueEnqueueString(2, pBytes);
+    EnqueueString(2, pBytes);
     SetChannelName(pBytes);
     return 1;
 }
@@ -712,31 +712,31 @@ BOOL __fastcall IncomingAuthCheck(SID_S2C_AuthCheck * pPacketData, uint32_t nPac
         Debug::BnclientDebugTrace3("User has latest version and a valid cdkey");
         break;
       case 0x101:
-        BNMessQueueSetStateIfZero(1);
+        SetStateIfZero(1);
         g_SIDPacketResponseFlags[0x51] = 0;
         Debug::BnclientDebugTrace3("User has unknown version");
         break;
       case 0x102:
-        BNMessQueueSetStateIfZero(1);
+        SetStateIfZero(1);
         g_SIDPacketResponseFlags[0x51] = 0;
         Debug::BnclientDebugTrace3("User must revert to an older version");
         break;
       case 0x200:
-        SIDSetStateFlag1((dwResult >> 4) & 0xf ? 7 : 3);
+        SetStateFlag1((dwResult >> 4) & 0xf ? 7 : 3);
         Debug::BnclientDebugTrace3("User has an invalid cdkey (%ld)", (dwResult >> 4) & 0xf);
         break;
       case 0x203:
-        SIDSetStateFlag1((dwResult >> 4) & 0xf ? 9 : 5);
+        SetStateFlag1((dwResult >> 4) & 0xf ? 9 : 5);
         Debug::BnclientDebugTrace3("CD Key is for another product (%ld)", (dwResult >> 4) & 0xf);
         break;
       case 0x202:
-        SIDSetStateFlag1((dwResult >> 4) & 0xf ? 8 : 4);
+        SetStateFlag1((dwResult >> 4) & 0xf ? 8 : 4);
         Debug::BnclientDebugTrace3("CD Key is disabled (%ld)", (dwResult >> 4) & 0xf);
         break;
       case 0x201:
-        SIDSetStateFlag1((dwResult >> 4) & 0xf ? 10 : 6);
+        SetStateFlag1((dwResult >> 4) & 0xf ? 10 : 6);
         Storm::Source::SSTR::SStrCopy(gszCDKeyInUseByUsername, szInfo, 0x100);
-        SIDSetStateFlag2((uintptr_t)gszCDKeyInUseByUsername);
+        SetStateFlag2((uintptr_t)gszCDKeyInUseByUsername);
         Debug::BnclientDebugTrace3("CD Key is in use by %s (%ld)", gszCDKeyInUseByUsername, (dwResult >> 4) & 0xf);
         break;
     }
@@ -826,7 +826,7 @@ BOOL __fastcall IncomingAuthAccountLogon(char * pPacketData, uint32_t nPacketSiz
       case 1:
         {
           Debug::BnclientDebugTrace3("Logon failed: Account unknown");
-          BNMessQueueSetStateIfZero(0xd);
+          SetStateIfZero(0xd);
           g_nRealmLogonResult = 1;
           break;
         }
@@ -835,7 +835,7 @@ BOOL __fastcall IncomingAuthAccountLogon(char * pPacketData, uint32_t nPacketSiz
           Debug::BnclientDebugTrace3("Logon requires upgrade");
           dwStatusCode = SendAuthAccountUpgrade(1);
           if (!dwStatusCode) {
-            BNMessQueueSetStateIfZero(0x12);
+            SetStateIfZero(0x12);
             return 0;
           }
 
@@ -844,7 +844,7 @@ BOOL __fastcall IncomingAuthAccountLogon(char * pPacketData, uint32_t nPacketSiz
       default:
         {
           Debug::BnclientDebugTrace3("Logon failed: Unknown result");
-          BNMessQueueSetStateIfZero(0x12);
+          SetStateIfZero(0x12);
           return 0;
         }
     }
@@ -871,7 +871,7 @@ BOOL __fastcall IncomingAuthAccountLogonProof(char * pPacketData, uint32_t nPack
       break;
     case 2:
       Debug::BnclientDebugTrace3("Logon Proof failed: Invalid password");
-      BNMessQueueSetStateIfZero(0xe);
+      SetStateIfZero(0xe);
       g_nRealmLogonResult = 2;
       return 1;
     case 0: {
@@ -888,7 +888,7 @@ BOOL __fastcall IncomingAuthAccountLogonProof(char * pPacketData, uint32_t nPack
     }
     }
 
-    BNMessQueueSetStateIfZero(0x12);
+    SetStateIfZero(0x12);
     return 0;
 }
 
@@ -919,7 +919,7 @@ BOOL __fastcall IncomingAuthAccountChange(char * pPacketData, uint32_t nPacketSi
       case 1:
         {
           Debug::BnclientDebugTrace3("Change failed: Account unknown");
-          BNMessQueueSetStateIfZero(0xd);
+          SetStateIfZero(0xd);
           return 1;
         }
       case 5:
@@ -931,7 +931,7 @@ BOOL __fastcall IncomingAuthAccountChange(char * pPacketData, uint32_t nPacketSi
       default:
         {
           Debug::BnclientDebugTrace3("Change failed: Unknown result");
-          BNMessQueueSetStateIfZero(0x12);
+          SetStateIfZero(0x12);
           return 0;
         }
     }
@@ -965,20 +965,20 @@ BOOL __fastcall IncomingAuthAccountChangeProof(char * pPacketData, uint32_t nPac
           }
 
           Debug::BnclientDebugTrace3("Change Proof failed: Server didn\'t know our password but told us it did!");
-          BNMessQueueSetStateIfZero(0x12);
+          SetStateIfZero(0x12);
           return 0;
         }
       case 2:
         {
           Debug::BnclientDebugTrace3("Change Proof failed: Invalid password");
           g_SIDPacketResponseFlags[0x55] = 1;
-          BNMessQueueSetStateIfZero(0xe);
+          SetStateIfZero(0xe);
           return 1;
         }
       default:
         {
           Debug::BnclientDebugTrace3("Change Proof failed: Unknown result");
-          BNMessQueueSetStateIfZero(0x12);
+          SetStateIfZero(0x12);
           return 0;
         }
     }
@@ -1001,7 +1001,7 @@ BOOL __fastcall IncomingAuthAccountUpgrade(char * pPacketData, uint32_t nPacketS
     uint32_t nServerToken = *(uint32_t*)(pPacketData + 4);
     if (*(int*)pPacketData) {
       Debug::BnclientDebugTrace3("Upgrade Failed: Unknown result");
-      BNMessQueueSetStateIfZero(0x12);
+      SetStateIfZero(0x12);
       return 0;
     }
 
@@ -1033,7 +1033,7 @@ BOOL __fastcall IncomingAuthAccountUpgradeProof(char * pPacketData, uint32_t nPa
             Debug::BnclientDebugTrace3("Upgrade Proof Failed: Invalid password during logon");
             ClearSrpPassword();
             g_nRealmLogonResult = 2;
-            BNMessQueueSetStateIfZero(0xe);
+            SetStateIfZero(0xe);
             return 1;
           }
 
@@ -1041,7 +1041,7 @@ BOOL __fastcall IncomingAuthAccountUpgradeProof(char * pPacketData, uint32_t nPa
           ClearSrpPassword();
           g_nSIDResponseCount1 = 2;
           g_SIDPacketResponseFlags[0x55] = 1;
-          BNMessQueueSetStateIfZero(0xe);
+          SetStateIfZero(0xe);
           return 1;
         }
       case 0:
@@ -1063,7 +1063,7 @@ BOOL __fastcall IncomingAuthAccountUpgradeProof(char * pPacketData, uint32_t nPa
     }
 
     Debug::BnclientDebugTrace3("Upgrade Proof failed: Unknown Result");
-    BNMessQueueSetStateIfZero(0x12);
+    SetStateIfZero(0x12);
     return 0;
 }
 
@@ -1348,7 +1348,7 @@ int __stdcall SendAuthInfo() {
     szCountryAbbrev[3] = '\0';
     sAuthInfoPacket.dwCountryAbbrev = *(uint32_t*)szCountryAbbrev;
     GetLocaleInfoA(0x400, 0x1002, sAuthInfoPacket.szCountryName, 0x100);
-    BnSend::SIDSend(0x50, (char*)&sAuthInfoPacket, Storm::Source::SSTR::SStrLen(sAuthInfoPacket.szCountryName) + 0x29);
+    BnSend::Send(0x50, (char*)&sAuthInfoPacket, Storm::Source::SSTR::SStrLen(sAuthInfoPacket.szCountryName) + 0x29);
     return 1;
 }
 
@@ -1380,7 +1380,7 @@ int32_t __stdcall SendAuthCheck() {
     tPacket.dwClientToken = g_dwCdKeyClientToken;
     if (!BnDownload::HasPatchFilename()) {
       do {
-        if (SIDGetReadyFlag()) {
+        if (GetReadyFlag()) {
           return 0;
         }
 
@@ -1390,7 +1390,7 @@ int32_t __stdcall SendAuthCheck() {
 
     char szExeInfo[256];
     if (!BnDownload::PerformCheckRevision(&tPacket.dwExeVersion, &tPacket.dwExeHash, (uint8_t*)szExeInfo)) {
-      BNMessQueueSetStateIfZero(1);
+      SetStateIfZero(1);
       return 0;
     }
 
@@ -1412,7 +1412,7 @@ int32_t __stdcall SendAuthCheck() {
     }
 
     FreeKeys();
-    BnSend::SIDSend(0x51, (char*)&tPacket, (szOwner - (char*)&tPacket) + Storm::Source::SSTR::SStrLen(szOwner) + 1);
+    BnSend::Send(0x51, (char*)&tPacket, (szOwner - (char*)&tPacket) + Storm::Source::SSTR::SStrLen(szOwner) + 1);
     return 1;
 }
 
@@ -1433,7 +1433,7 @@ int __fastcall SendAuthAccountLogon(char * pUsername, char * pPassword) {
     Storm::Source::SMem::SMemCopy(&packet, g_srpCredentials.aClientPublicKey_A, sizeof(g_srpCredentials.aClientPublicKey_A));
     uint32_t nUsernameLen = Storm::Source::SSTR::SStrCopy(packet.szUsername, pUsername, 0x100);
     nUsernameLen += 0x21;
-    BnSend::SIDSend(0x53, (char*)&packet, nUsernameLen);
+    BnSend::Send(0x53, (char*)&packet, nUsernameLen);
     return 1;
 }
 
@@ -1443,7 +1443,7 @@ int32_t __stdcall SendAuthAccountLogon2() {
     Storm::Source::SMem::SMemCopy(&packet, g_srpCredentials.aClientPublicKey_A, sizeof(g_srpCredentials.aClientPublicKey_A));
     uint32_t nUsernameLen = Storm::Source::SSTR::SStrCopy(packet.szUsername, g_szStoredUsername, 0x100);
     nUsernameLen += 0x21;
-    BnSend::SIDSend(0x53, (char*)&packet, nUsernameLen);
+    BnSend::Send(0x53, (char*)&packet, nUsernameLen);
     return 1;
 }
 
@@ -1454,7 +1454,7 @@ int32_t __fastcall SendAuthAccountLogonProof(void * pSalt, void * pServerPublicK
     Storm::Source::SMem::SMemZero(g_srpCredentials.szPassword, sizeof(g_srpCredentials.szPassword));
     if (bKeyExchangeOk) {
       Storm::Source::SMem::SMemCopy(M1ClientProof, g_srpCredentials.aClientProof_M1, sizeof(M1ClientProof));
-      BnSend::SIDSend(0x54, M1ClientProof, 0x14);
+      BnSend::Send(0x54, M1ClientProof, 0x14);
       return 1;
     }
 
@@ -1474,7 +1474,7 @@ int __fastcall SendAuthAccountCreate(char * pUsername, char * pPassword) {
     SRP::ClientGenerateVerifier(&g_pSrpContext, usernameUpper, (uint32_t*)passwordUpper, (uint32_t*)&packet, packet.aVerifier);
     uint32_t nUsernameLen = Storm::Source::SSTR::SStrCopy(packet.szUsername, pUsername, 0x7fffffff);
     nUsernameLen += 0x41;
-    BnSend::SIDSend(0x52, (char*)&packet, nUsernameLen);
+    BnSend::Send(0x52, (char*)&packet, nUsernameLen);
     return 1;
 }
 
@@ -1498,7 +1498,7 @@ int __fastcall SendAuthAccountChange(char * pUsername, char * pOldPassword, char
     Storm::Source::SMem::SMemCopy(&packet, g_srpCredentials.aClientPublicKey_A, sizeof(g_srpCredentials.aClientPublicKey_A));
     uint32_t nUsernameLen = Storm::Source::SSTR::SStrCopy(packet.szUsername, pUsername, 0x100);
     nUsernameLen += 0x21;
-    BnSend::SIDSend(0x55, (char*)&packet, nUsernameLen);
+    BnSend::Send(0x55, (char*)&packet, nUsernameLen);
     return 0;
 }
 
@@ -1510,7 +1510,7 @@ int32_t __fastcall SendAuthAccountChangeProof(void * pSalt, void * pServerPublic
       Storm::Source::SMem::SMemCopy(&packet, g_srpCredentials.aClientProof_M1, sizeof(g_srpCredentials.aClientProof_M1));
       Storm::Source::SMem::SMemCopy(&packet.sNewSaltVerifier, &g_srpSaltVerifier, sizeof(D2SrpSaltVerifierStrc));
       Storm::Source::SMem::SMemZero(&g_srpSaltVerifier, sizeof(D2SrpSaltVerifierStrc));
-      BnSend::SIDSend(0x56, (char*)&packet, 0x54);
+      BnSend::Send(0x56, (char*)&packet, 0x54);
       return 1;
     }
 
@@ -1527,7 +1527,7 @@ BOOL __fastcall SendAuthAccountUpgrade(int32_t bIncrementFlag) {
     }
 
     SRP::ClientGenerateVerifier(&g_pSrpContext, g_srpCredentials.szUsername, (uint32_t*)g_srpCredentials.szPassword, (uint32_t*)&g_srpSaltVerifier, g_srpSaltVerifier.aVerifier);
-    BnSend::SIDSend(0x57, nullptr, 0);
+    BnSend::Send(0x57, nullptr, 0);
     return 1;
 }
 
@@ -1545,7 +1545,7 @@ int __fastcall SendAuthAccountUpgradeProof(uint32_t nServerToken) {
     XSHA1(&sPacket.shaPasswordProof, (char*)&sProofInput, 0x1c);
     Storm::Source::SMem::SMemCopy(&sPacket.sSaltVerifier, &g_srpSaltVerifier, sizeof(D2SrpSaltVerifierStrc));
     Storm::Source::SMem::SMemZero(&g_srpSaltVerifier, sizeof(D2SrpSaltVerifierStrc));
-    BnSend::SIDSend(0x58, (char*)&sPacket, 0x58);
+    BnSend::Send(0x58, (char*)&sPacket, 0x58);
     return 0;
 }
 

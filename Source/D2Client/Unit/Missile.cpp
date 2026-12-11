@@ -552,7 +552,7 @@ int32_t __fastcall CltHitFuncCatapultChargedBall(D2UnitStrc * pUnit, D2UnitStrc 
     if (nCount <= 0) {
       eD2Skills eSkill = D2Common::Units::Missile::GetSkillId(pUnit);
       int32_t nLevel = D2Common::Units::Missile::GetLevel(pUnit);
-      D2SkillsTxt* pSkillTxt = D2Common::Skills::SkillsGetLine(eSkill);
+      D2SkillsTxt* pSkillTxt = D2Common::Skills::GetLine(eSkill);
       if (!pSkillTxt) {
         return 1;
       }
@@ -2292,7 +2292,7 @@ int32_t __fastcall CltHitFuncChainLightning(D2UnitStrc * pUnit, D2UnitStrc * pTa
     if (nRange <= 0) {
       eD2Skills eSkill = D2Common::Units::Missile::GetSkillId(pUnit);
       int32_t nSkillLvl = D2Common::Units::Missile::GetLevel(pUnit);
-      D2SkillsTxt* pSkillTxt = D2Common::Skills::SkillsGetLine(eSkill);
+      D2SkillsTxt* pSkillTxt = D2Common::Skills::GetLine(eSkill);
       if (!pSkillTxt) {
         return 1;
       }
@@ -3339,7 +3339,7 @@ int32_t __fastcall CltHitFuncCatapultSpikeBall(D2UnitStrc * pUnit, D2UnitStrc * 
     if (nCount <= 0) {
       eD2Skills eSkill;
       eSkill = D2Common::Units::Missile::GetSkillId(pUnit);
-      pSkillTxt = D2Common::Skills::SkillsGetLine(eSkill);
+      pSkillTxt = D2Common::Skills::GetLine(eSkill);
       if (!pSkillTxt) {
         return 1;
       }
@@ -6626,7 +6626,7 @@ void __fastcall CltDoFuncEruptionCenter(D2UnitStrc * pUnit) {
     }
 
     const eD2Skills eSkill = D2Common::Units::Missile::GetSkillId(pUnit);
-    D2SkillsTxt* pSkillsTxt = D2Common::Skills::SkillsGetLine(eSkill);
+    D2SkillsTxt* pSkillsTxt = D2Common::Skills::GetLine(eSkill);
     if (!pSkillsTxt) {
       RemoveClientSide(pUnit);
       return;

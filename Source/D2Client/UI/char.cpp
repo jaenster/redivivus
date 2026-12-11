@@ -764,7 +764,7 @@ void __stdcall PrecomputeStatDescriptionWidths() {
 }
 
 // 1.14d mac: 0009e9b8
-void __stdcall CharFreePanelAssetsNoOp() {
+void __stdcall CharFreePanelAssets() {
 
 }
 

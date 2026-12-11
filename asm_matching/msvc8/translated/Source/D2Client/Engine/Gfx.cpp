@@ -1959,7 +1959,7 @@ static void sUpdateNearbyUnitGfx(int32_t bShowLoadingUi) {
       if (gnGfxThrottleUpdateFrameCountDynamic) {
         if (!bShowLoadingUi || gnGfxDirectionCountCache) {
           if (nLoadUiCounter++ & 0x1f) {
-            UI::Draw::UILoadGame(1);
+            UI::Draw::LoadGame(1);
           }
         }
       }
@@ -2041,7 +2041,7 @@ void ShutdownCofSystem() {
 // once.
 // @wasnamed Gfx_UpdateNearbyUnitGfx_Throttled
 // Throttle wrapper (~600ms) for sUpdateNearbyUnitGfx.
-void __fastcall GfxProcessGameGfxLists(int32_t bShowLoadingUi) {
+void __fastcall ProcessGameGfxLists(int32_t bShowLoadingUi) {
     if (!gnGfxThrottleUpdateFrameCountDynamic) {
       DWORD nTickCount;
       nTickCount = GetTickCount();

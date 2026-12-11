@@ -899,7 +899,7 @@ void __fastcall KillHandlerCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
             iNotify = 0;
             if (pQuestSpecificData->nPlayerCompletionCount > 0) {
               do {
-                StubEmpty(pQuestData, pQuestArgs, 0x40);
+                Unknown4(pQuestData, pQuestArgs, 0x40);
                 iNotify++;
               } while (iNotify < pQuestSpecificData->nPlayerCompletionCount);
             }
@@ -989,7 +989,7 @@ void __fastcall InitFuncSeal(D2ObjectInitFnArg * pInitArg) {
 
 // [A4Q3 Terror's End] Object operate-fn for the 5 Chaos Sanctuary seal objects (class 0x188-0x18c). On activation sets the corresponding per-seal flag in the A4Q2 struct; once all 5 seals + 3 seal-bosses are done, calls ActivateAllSealsKillChaos (summon Diablo) and arms the spawn timer.
 // 1.14d mac: 002377b9
-BOOL __fastcall ObjOpDiabloSealActivateKillChaos(D2ObjectOperateFnArg * pOperation) {
+BOOL __fastcall OperateFuncDiabloSealActivateKillChaos(D2ObjectOperateFnArg * pOperation) {
     D2UnitStrc* pVictim = pOperation->sArg.pVictim;
     if (!pVictim || pVictim->eAnimMode.ePlayerMode == Death) {
       D2Common::Units::ChangeAnimMode(pVictim, 1);
@@ -1133,10 +1133,10 @@ void __fastcall InitFuncLastLastPortal(D2ObjectInitFnArg * pInitArg) {
 
 namespace D2Game::Quests::QUESTS::A4Q2 {
 
-// A4Q3 — ObjOpPandemoniumFortressGate: operate handler for the Act4 Pandemonium Fortress gate to Act5. Gate is locked until Terror's End (QUEST_TerrorsEnd: Diablo dead) is Completed or JustCompleted; else plays the locked "can't" sound and returns. Once unlocked AND player is in Act IV: sets QUEST_AbleGoToAct5 Completed+JustCompleted (first time only), sends the 0x5D quest-state and 0x61 can-go-to-act packets, loads/portals the player to Harrogath (LEVEL_Harrogath, act 5), resyncs quest info, and unlocks the Harrogath waypoint. Expansion-only.
+// A4Q3 — OperateFuncPandemoniumFortressGate: operate handler for the Act4 Pandemonium Fortress gate to Act5. Gate is locked until Terror's End (QUEST_TerrorsEnd: Diablo dead) is Completed or JustCompleted; else plays the locked "can't" sound and returns. Once unlocked AND player is in Act IV: sets QUEST_AbleGoToAct5 Completed+JustCompleted (first time only), sends the 0x5D quest-state and 0x61 can-go-to-act packets, loads/portals the player to Harrogath (LEVEL_Harrogath, act 5), resyncs quest info, and unlocks the Harrogath waypoint. Expansion-only.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a4q2.cpp
 // 1.14d mac: 00237a9a
-BOOL __fastcall ObjOpPandemoniumFortressGate(D2ObjectOperateFnArg * pOperation) {
+BOOL __fastcall OperateFuncPandemoniumFortressGate(D2ObjectOperateFnArg * pOperation) {
     int32_t nTradeTick;
     ::SGAMEDATA* pGame = pOperation->sArg.pGame;
     if (!pGame->bExpansion) {

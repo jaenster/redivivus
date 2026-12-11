@@ -388,17 +388,17 @@ D2FogModuleNodeStrc * __stdcall EnumModulesToolhelp32(uint32_t dwProcessId) {
     }
 
     if (!hLibModule) {
-      Src::LogManager::LogManagerTraceToModuleLog("", "Unable to load toolhelp library");
+      Src::LogManager::TraceToModuleLog("", "Unable to load toolhelp library");
       return nullptr;
     }
 
     HANDLE hSnapshot = pfnCreateSnapshot(TH32CS_SNAPMODULE, dwProcessId);
     if (hSnapshot == INVALID_HANDLE_VALUE) {
-      Src::LogManager::LogManagerTraceToModuleLog("", "Unable to get toolhelp snapshot");
+      Src::LogManager::TraceToModuleLog("", "Unable to get toolhelp snapshot");
       return nullptr;
     }
 
-    Src::LogManager::LogManagerTraceToModuleLog("", "Enumerate modules...");
+    Src::LogManager::TraceToModuleLog("", "Enumerate modules...");
     for (BOOL bHasMore = pModule32First(hSnapshot, &tModuleEntry); bHasMore; bHasMore = pModule32Next(hSnapshot, &tModuleEntry)) {
       D2FogModuleNodeStrc* pModuleNode = D2_NEW_AT(D2FogModuleNodeStrc, ".\\Src\\Exceptions.cpp", 0x253);
       memset(pModuleNode, 0, sizeof(*pModuleNode));
@@ -453,36 +453,36 @@ D2FogModuleNodeStrc * __stdcall EnumModulesPsapi(HANDLE hProcess) {
     pfnGetModuleBaseNameA pGetModuleBaseNameA = (pfnGetModuleBaseNameA)GetProcAddress(hPsapi, "GetModuleBaseNameA");
     pfnGetModuleInformation pGetModuleInformation = (pfnGetModuleInformation)GetProcAddress(hPsapi, "GetModuleInformation");
     if (!pEnumProcessModules || !pGetModuleFileNameExA || !pGetModuleBaseNameA || !pGetModuleInformation) {
-      Src::LogManager::LogManagerTraceToModuleLog("", "Unable to load psapi library");
+      Src::LogManager::TraceToModuleLog("", "Unable to load psapi library");
       goto error;
     }
 
     if (!pEnumProcessModules(hProcess, ahModules, sizeof(ahModules), (LPDWORD)&nBytesNeeded)) {
-      Src::LogManager::LogManagerTraceToModuleLog("", "Error enumerating modules using PSAPI:  error(%d)", GetLastError());
+      Src::LogManager::TraceToModuleLog("", "Error enumerating modules using PSAPI:  error(%d)", GetLastError());
       goto error;
     }
 
     {
       int nModuleCount = nBytesNeeded / sizeof(HMODULE);
       if (nModuleCount > (int)_countof(ahModules)) {
-        Src::LogManager::LogManagerTraceToModuleLog("", "PSAPI EnumProcessModules returned invalid number of modules");
+        Src::LogManager::TraceToModuleLog("", "PSAPI EnumProcessModules returned invalid number of modules");
         goto error;
       }
 
-      Src::LogManager::LogManagerTraceToModuleLog("", "\nEnumerate modules...");
+      Src::LogManager::TraceToModuleLog("", "\nEnumerate modules...");
       for (int nModuleIdx = 0; nModuleIdx < nModuleCount; nModuleIdx++) {
         if (!pGetModuleInformation(hProcess, ahModules[nModuleIdx], &sModuleInfo, sizeof(sModuleInfo))) {
-          Src::LogManager::LogManagerTraceToModuleLog("", "ERROR: PSAPI GetModuleInformation (%d)", GetLastError());
+          Src::LogManager::TraceToModuleLog("", "ERROR: PSAPI GetModuleInformation (%d)", GetLastError());
           goto error;
         }
 
         if (!pGetModuleFileNameExA(hProcess, ahModules[nModuleIdx], szModulePath, sizeof(szModulePath))) {
-          Src::LogManager::LogManagerTraceToModuleLog("", "ERROR: PSAPI GetModuleFileNameExA (%d)", GetLastError());
+          Src::LogManager::TraceToModuleLog("", "ERROR: PSAPI GetModuleFileNameExA (%d)", GetLastError());
           goto error;
         }
 
         if (!pGetModuleBaseNameA(hProcess, ahModules[nModuleIdx], szModuleName, sizeof(szModuleName) - 1)) {
-          Src::LogManager::LogManagerTraceToModuleLog("", "ERROR: PSAPI GetModuleBaseNameA (%d)", GetLastError());
+          Src::LogManager::TraceToModuleLog("", "ERROR: PSAPI GetModuleBaseNameA (%d)", GetLastError());
           goto error;
         }
 
@@ -531,7 +531,7 @@ static D2FogModuleNodeStrc * __stdcall sEnumAndLogModules(HANDLE hProcess, uint3
     }
 
     for (D2FogModuleNodeStrc* pModuleList = pModuleListHead; pModuleList; pModuleList = pModuleList->pNext) {
-      Src::LogManager::LogManagerTraceToModuleLog("", "    Base:" FOG_ADDR_FMT_L "h  Size:%7lXh  Name:%-15.15s  Path:%s", (uintptr_t)pModuleList->dwBaseAddress, pModuleList->dwSize, pModuleList->szModuleName, pModuleList->szModulePath);
+      Src::LogManager::TraceToModuleLog("", "    Base:" FOG_ADDR_FMT_L "h  Size:%7lXh  Name:%-15.15s  Path:%s", (uintptr_t)pModuleList->dwBaseAddress, pModuleList->dwSize, pModuleList->szModuleName, pModuleList->szModulePath);
     }
 
     return pModuleListHead;
@@ -556,8 +556,8 @@ void __fastcall DumpAnnotatedStackMemory(HANDLE hSymHandle, CONTEXT * pContext, 
     uint8_t* pStackPtr = (uint8_t*)D2_CONTEXT_FIELD(*pContext, Esp);
     sSymbol.SizeOfStruct = FOG_IMAGEHLP_SYMBOL_SIZE;
     sSymbol.MaxNameLength = 0x100;
-    Src::LogManager::LogManagerTraceToModuleLog("", "");
-    Src::LogManager::LogManagerTraceToModuleLog("", "Annotated stack dump");
+    Src::LogManager::TraceToModuleLog("", "");
+    Src::LogManager::TraceToModuleLog("", "Annotated stack dump");
 
     {
       DWORD_PTR nEipDisplacement;
@@ -646,8 +646,8 @@ static D2FogModuleNodeStrc * __stdcall sLoadSymbolsForAllModules(HANDLE hProcess
     D2FogModuleNodeStrc* pNextModule;
     char chCopy;
     D2FogModuleNodeStrc* pModuleListHead = sEnumAndLogModules(hProcess, dwProcessId);
-    Src::LogManager::LogManagerTraceToModuleLog("", "");
-    Src::LogManager::LogManagerTraceToModuleLog("", "Load symbols...");
+    Src::LogManager::TraceToModuleLog("", "");
+    Src::LogManager::TraceToModuleLog("", "Load symbols...");
     D2FogModuleNodeStrc* pCurModule = pModuleListHead;
     if (pModuleListHead) {
       do {
@@ -663,9 +663,9 @@ static D2FogModuleNodeStrc * __stdcall sLoadSymbolsForAllModules(HANDLE hProcess
         dwLastError = (*pSymLoadModule)(hProcess, (HANDLE)0x0, szModulePath, szModuleName, (DWORD_PTR)pCurModule->dwBaseAddress, pCurModule->dwSize);
         if (!gnSymbolLoadState) {
           if (!dwLastError) {
-            Src::LogManager::LogManagerTraceToModuleLog("", "Error (%d) loading symbols for \'%s\'", GetLastError(), szModuleName);
+            Src::LogManager::TraceToModuleLog("", "Error (%d) loading symbols for \'%s\'", GetLastError(), szModuleName);
           } else {
-            Src::LogManager::LogManagerTraceToModuleLog("", "Symbols Loaded for \'%s\'", szModuleName);
+            Src::LogManager::TraceToModuleLog("", "Symbols Loaded for \'%s\'", szModuleName);
           }
         }
 
@@ -753,9 +753,9 @@ static char * sBuildSymbolSearchPath(char * szSearchPath) {
     int nLen2 = (int)strlen(szSearchPath);
     if (nLen2) {
       szSearchPath[nLen2 - 1] = '\0';
-      Src::LogManager::LogManagerTraceToModuleLog("", "User defined symbols path: %s", szSearchPath);
+      Src::LogManager::TraceToModuleLog("", "User defined symbols path: %s", szSearchPath);
     } else {
-      Src::LogManager::LogManagerTraceToModuleLog("", "Unable to generate symbols search path");
+      Src::LogManager::TraceToModuleLog("", "Unable to generate symbols search path");
     }
 
     char cCurChar = *szSearchPath;
@@ -833,7 +833,7 @@ int __stdcall s_DoSymInitialize() {
         BVar1 = (*pSymInitialize)(hProcess, szDbgSymbolSearchPath, 0);
         if (!BVar1) {
           dwProcessId = GetLastError();
-          Src::LogManager::LogManagerTraceToModuleLog("", "s_DoSymInitialize(): err = %lu", dwProcessId);
+          Src::LogManager::TraceToModuleLog("", "s_DoSymInitialize(): err = %lu", dwProcessId);
           (*pSymCleanup)(hProcess);
           /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ bResult = 0;
           gnDbgSymInitRefcount = bResult;
@@ -982,15 +982,15 @@ BOOL __fastcall QuickStackWalk(char * szLogPrefix, HANDLE hThread, CONTEXT * pCo
             nPad = 1;
           }
 
-          Src::LogManager::LogManagerTraceToModuleLog(szLogPrefix, "    " FOG_ADDR_FMT "  %s!%s+%04X  %*s%s,%d", tStackFrame.AddrPC.Offset, tModuleInfo.ModuleName, szSymbolName, nSymDisplacement, nPad, " ", szFileName, tLine.LineNumber);
+          Src::LogManager::TraceToModuleLog(szLogPrefix, "    " FOG_ADDR_FMT "  %s!%s+%04X  %*s%s,%d", tStackFrame.AddrPC.Offset, tModuleInfo.ModuleName, szSymbolName, nSymDisplacement, nPad, " ", szFileName, tLine.LineNumber);
         } else {
-          Src::LogManager::LogManagerTraceToModuleLog(szLogPrefix, "    " FOG_ADDR_FMT "  %s!%s+%04X", tStackFrame.AddrPC.Offset, tModuleInfo.ModuleName, szSymbolName, nSymDisplacement);
+          Src::LogManager::TraceToModuleLog(szLogPrefix, "    " FOG_ADDR_FMT "  %s!%s+%04X", tStackFrame.AddrPC.Offset, tModuleInfo.ModuleName, szSymbolName, nSymDisplacement);
         }
       }
     }
 
     FreeSymbolsWithRefcount(0);
-    Src::LogManager::LogManagerTraceToModuleLog(szLogPrefix, "QuickStackWalk: %d entries, %I64d+%I64d+%I64d+%I64d cycles, %I64d avg", nFrameIdx, aCycleTotals[0], aCycleTotals[1], aCycleTotals[2], aCycleTotals[3], (aCycleTotals[0] + aCycleTotals[1] + aCycleTotals[2] + aCycleTotals[3]) / nFrameIdx);
+    Src::LogManager::TraceToModuleLog(szLogPrefix, "QuickStackWalk: %d entries, %I64d+%I64d+%I64d+%I64d cycles, %I64d avg", nFrameIdx, aCycleTotals[0], aCycleTotals[1], aCycleTotals[2], aCycleTotals[3], (aCycleTotals[0] + aCycleTotals[1] + aCycleTotals[2] + aCycleTotals[3]) / nFrameIdx);
     gnStackWalkInProgress--;
     return TRUE;
 }
@@ -1001,12 +1001,12 @@ BOOL __fastcall sShowStack(HANDLE hThread, CONTEXT * pContext) {
     int32_t bNoStackDump = 0;
     Storm::Source::SReg::SRegLoadValue("Diablo II", "NoStackDump", 0, &bNoStackDump);
     if (bNoStackDump) {
-      Src::LogManager::LogManagerTraceToModuleLog("", "sShowStack: Stack dump turned off in registry");
+      Src::LogManager::TraceToModuleLog("", "sShowStack: Stack dump turned off in registry");
       return FALSE;
     }
 
     if (!bBetterStackCrawls) {
-      Src::LogManager::LogManagerTraceToModuleLog("", "sShowStack: imagehlp.dll not loaded");
+      Src::LogManager::TraceToModuleLog("", "sShowStack: imagehlp.dll not loaded");
       return FALSE;
     }
 
@@ -1016,7 +1016,7 @@ BOOL __fastcall sShowStack(HANDLE hThread, CONTEXT * pContext) {
     // codegen-chosen: the search path and the process id held in locals before their calls, as the original evaluates them
     char* szSymbolPath = sBuildSymbolSearchPath(szSearchPath);
     if (!pSymInitialize(hDupProcess, szSymbolPath, FALSE)) {
-      Src::LogManager::LogManagerTraceToModuleLog("", "SymInitialize(): gle = %lu", GetLastError());
+      Src::LogManager::TraceToModuleLog("", "SymInitialize(): gle = %lu", GetLastError());
       pSymCleanup(hDupProcess);
       CloseHandle(hDupProcess);
       return FALSE;
@@ -1029,9 +1029,9 @@ BOOL __fastcall sShowStack(HANDLE hThread, CONTEXT * pContext) {
     FreeModuleList(pModuleList);
     Src::LogManager::ExitOrCrashCleanUpJmp();
 
-    Src::LogManager::LogManagerTraceToModuleLog("", "");
-    Src::LogManager::LogManagerTraceToModuleLog("", "Stack Crawl:");
-    Src::LogManager::LogManagerTraceToModuleLog("", "Address  Frame    Module       Return    Stack");
+    Src::LogManager::TraceToModuleLog("", "");
+    Src::LogManager::TraceToModuleLog("", "Stack Crawl:");
+    Src::LogManager::TraceToModuleLog("", "Address  Frame    Module       Return    Stack");
 
     STACKFRAME tStackFrame;
     memset(&tStackFrame, 0, sizeof(tStackFrame));
@@ -1058,7 +1058,7 @@ BOOL __fastcall sShowStack(HANDLE hThread, CONTEXT * pContext) {
       }
 
       if (!pStackWalk(FOG_DBGHELP_MACHINE, hDupProcess, hThread, &tStackFrame, pContext, nullptr, pSymFunctionTableAccess, pSymGetModuleBase, nullptr)) {
-        Src::LogManager::LogManagerTraceToModuleLog("", "Stack walk error: %d", GetLastError());
+        Src::LogManager::TraceToModuleLog("", "Stack walk error: %d", GetLastError());
         break;
       }
 
@@ -1132,7 +1132,7 @@ BOOL __fastcall sShowStack(HANDLE hThread, CONTEXT * pContext) {
       Src::LogManager::LogWithCategoryVarArgs("", "\n");
     }
 
-    Src::LogManager::LogManagerTraceToModuleLog("", "%d frames dumped", nFrameCount);
+    Src::LogManager::TraceToModuleLog("", "%d frames dumped", nFrameCount);
     Src::LogManager::ExitOrCrashCleanUpJmp();
     pSymCleanup(hDupProcess);
     CloseHandle(hDupProcess);
@@ -1252,7 +1252,7 @@ BOOL __fastcall LoadPreviousCrashDump(uint8_t * pOutBuffer, int * pnBufferSize) 
 void ExceptionHandler(uint32_t dwUnused, _EXCEPTION_POINTERS * pExceptionPointers) {
     HANDLE hDupThread;
     if (!bBetterStackCrawls) {
-      Src::LogManager::LogManagerTraceToModuleLog("", "ExceptionHandler: imagehlp.dll not loaded");
+      Src::LogManager::TraceToModuleLog("", "ExceptionHandler: imagehlp.dll not loaded");
       return;
     }
 

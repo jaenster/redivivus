@@ -813,7 +813,7 @@
       "calledFunctions": [
         "AllocGameView",
         "AllocClientMemory",
-        "OnAllocGameViewNoOp2",
+        "OnAllocGameView2",
         "ResetWall2Data",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",

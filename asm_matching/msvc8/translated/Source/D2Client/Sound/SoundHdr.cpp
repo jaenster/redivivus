@@ -1167,7 +1167,7 @@ void __stdcall InvSetItemDescFlag() {
 
 void __stdcall InvResetItemDescFlags() {
     gbCutsceneActive = '\0';
-    BOOL nLoggerState = Fog::Src::LogManager::GetLoggerStateStub();
+    BOOL nLoggerState = Fog::Src::LogManager::GetLoggerState();
     gbLoggerStateInactive = !nLoggerState;
     geCutsceneCurrentSoundId = '\0';
     gbItemDescDirtyFlag = 0;

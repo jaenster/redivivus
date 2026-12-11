@@ -187,13 +187,13 @@ void __fastcall InitFuncFrozenAnya(struct D2ObjectInitFnArg * pInitArg);
 // over its DRLG map AI, delete the ice object, store GUIDs, mark bShieldDropActive, re-run SequenceFilter. Plays the
 // "Anya thaws out of the ice" sequence after the Scroll of Resistance is used.
 uint8_t __fastcall TransformFrozenAnya(::SGAMEDATA * pGame, struct D2QuestDataStrc * pQuestData);
-// ObjOpRescueAnyaFromPortal (PrisonOfIce object-operate): player interacts with the frozen-Anya block.
+// OperateFuncRescueAnyaFromPortal (PrisonOfIce object-operate): player interacts with the frozen-Anya block.
 // No scroll: send NPC info 0x4ea3 (need the Scroll of Resistance), advance stateFlag 3. With scroll, if not Completed/
 // RewardAwaits: consume the "ice " scroll item, SetStateFlag 5, nAnyaState=1, set JustCompleted + RewardAwaits, broadcast
 // stateFlag 5, NotifyPlayers 0x10, propagate to party, mark latecomers CannotComplete, kick off TransformFrozenAnya
 // timer and toggle the room's has-portal flag. This is the core "rescue Anya" completion.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a5q3.cpp
-BOOL __fastcall ObjOpRescueAnyaFromPortal(struct D2ObjectOperateFnArg * pOperation);
+BOOL __fastcall OperateFuncRescueAnyaFromPortal(struct D2ObjectOperateFnArg * pOperation);
 // OnPresetObjectLoad1 (PrisonOfIce): on preset-unit load, copies the preset object list into pA5Q3->pDrlgMap; if the
 // frozen Anya is already spawned and present, hands the DRLG map file over to its monster map AI (once). Restores ice-Anya
 // visuals/AI when the level region (re)loads.

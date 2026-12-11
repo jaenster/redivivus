@@ -383,7 +383,7 @@
       ]
     },
     {
-      "name": "AiTacticsSetPathOverrides",
+      "name": "SetPathOverrides",
       "address": "005de190",
       "lines": [
         {
@@ -393,7 +393,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "AiTacticsSetPathOverrides",
+        "SetPathOverrides",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -1540,7 +1540,7 @@
         "WalkTowardsUnitOffset",
         "GetXPos",
         "GetYPos",
-        "AiTacticsSetPathOverrides"
+        "SetPathOverrides"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1769,7 +1769,7 @@
       ]
     },
     {
-      "name": "BloodRavenMoveRandomNearTarget",
+      "name": "MoveRandomNearTarget",
       "address": "005df680",
       "lines": [
         {
@@ -1780,7 +1780,7 @@
       "namespace": "D2Game::Monster::AI::BloodRaven",
       "calledFunctions": [
         "ExecuteLifecycleTransition",
-        "BloodRavenMoveRandomNearTarget",
+        "MoveRandomNearTarget",
         "GetXPos",
         "GetYPos",
         "RandomRandomNumberSelector",
@@ -1830,7 +1830,7 @@
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
         "SetCombatStateAndApproachTarget",
-        "AiTacticsSetPathOverrides",
+        "SetPathOverrides",
         "StartMonsterMove"
       ],
       "usedTypes": [

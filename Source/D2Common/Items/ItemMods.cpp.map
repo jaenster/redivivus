@@ -1684,7 +1684,7 @@
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
         "PropertyFuncCharges",
-        "SkillsGetReqLevel",
+        "GetReqLevel",
         "GetItemDataItemLevel",
         "GetMaxLevelForSkill",
         "GetItemSeed",
@@ -3395,7 +3395,7 @@
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
         "AddSkillOnEvent",
-        "SkillsGetReqLevel",
+        "GetReqLevel",
         "GetItemDataItemLevel",
         "GetMaxLevelForSkill",
         "AddStatToItem"
@@ -3540,8 +3540,8 @@
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
         "AddSkillCharges",
-        "SkillsGetLine",
-        "SkillsGetReqLevel",
+        "GetLine",
+        "GetReqLevel",
         "GetItemDataItemLevel",
         "GetMaxLevelForSkill",
         "GetItemSeed",

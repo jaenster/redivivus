@@ -724,7 +724,7 @@
       "namespace": "Bnclient",
       "calledFunctions": [
         "GetCallbacks",
-        "BNMessQueueInit"
+        "Init"
       ],
       "usedTypes": [
         "D2BNetClientCallbacksStrc"

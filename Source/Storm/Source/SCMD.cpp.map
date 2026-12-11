@@ -122,7 +122,7 @@
       "namespace": "Storm::Source::SCMD",
       "calledFunctions": [
         "GenerateError",
-        "StormGetInstance",
+        "GetInstance",
         "SStrCopy",
         "strstr",
         "SStrPack",

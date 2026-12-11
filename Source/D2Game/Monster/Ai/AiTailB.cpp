@@ -285,7 +285,7 @@ BOOL __fastcall FindRandomWalkPoint(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2
 }
 
 // 1.14d mac: 0025c75e
-BOOL __fastcall MonsterFindAndTargetCorpse(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nRange, int32_t nFlags, eD2UnitType * peUnitType, int * pTargetGUID) {
+BOOL __fastcall FindAndTargetCorpse(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nRange, int32_t nFlags, eD2UnitType * peUnitType, int * pTargetGUID) {
     D2UnitStrc* pCorpse = UNIT::SUnit::GetTargetEx(pGame, pUnit);
     D2UnitStrc* pTargetUnit = SKILLS::SkillsServer::FindNearbyCorpse(pUnit, pCorpse, nRange, nFlags);
     if (!pTargetUnit) {
@@ -302,7 +302,7 @@ BOOL __fastcall MonsterFindAndTargetCorpse(::SGAMEDATA * pGame, D2UnitStrc * pUn
 }
 
 // 1.14d mac: 0025c7c7
-BOOL __fastcall MonsterAcquireKillerAsTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t nRange, uint32_t nFlags, eD2UnitType * peUnitType, int * pTargetGUID) {
+BOOL __fastcall AcquireKillerAsTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t nRange, uint32_t nFlags, eD2UnitType * peUnitType, int * pTargetGUID) {
     if (!UNIT::SUnit::GetTargetEx(pGame, pUnit)) {
       D2UnitStrc* pKiller = UNIT::SUnit::GetKillerUnit(pGame, pUnit);
       D2Common::Units::SetTargetUnitForDynamicUnit(pUnit, pKiller);
@@ -366,12 +366,12 @@ int32_t __fastcall MonsterCastItemEffectSkill(::SGAMEDATA * pGame, D2UnitStrc * 
         }
         break;
       case 3:
-        if (!MonsterFindAndTargetCorpse(pGame, pUnit, eSkill, nSubSkill, peUnitType, pTargetGUID)) {
+        if (!FindAndTargetCorpse(pGame, pUnit, eSkill, nSubSkill, peUnitType, pTargetGUID)) {
           goto restore_target;
         }
         break;
       case 4:
-        if (!MonsterAcquireKillerAsTarget(pGame, pUnit, eSkill, nSubSkill, peUnitType, pTargetGUID)) {
+        if (!AcquireKillerAsTarget(pGame, pUnit, eSkill, nSubSkill, peUnitType, pTargetGUID)) {
           goto restore_target;
         }
         break;

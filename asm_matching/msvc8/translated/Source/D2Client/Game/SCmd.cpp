@@ -1582,7 +1582,7 @@ void __fastcall SCmdUnitCtrl(char * pBytes) {
       UNIT::Player::HandshakeSetClientPlayerUnit(pUnit);
     }
 
-    SRC::CelCmp::GfxNoop();
+    SRC::CelCmp::Unknown1();
 }
 
 // 1.14d mac: 00077b0b
@@ -1937,7 +1937,7 @@ void __fastcall SCmdGameQuestRecord(D2GSPacketSrv0x29 * pBytes) {
 
 using ::D2Common::Units::GetTypeInline;
 using ::D2Common::Units::GetGUIDInline;
-// Constructs a fake S2C 0x47 packet from a unit's type/GUID and feeds it directly to ItemCltRecalcAllEquippedItems. Used client-side when stat changes are detected locally (e.g., level-up via sHandleStatChangeEffect) without waiting for the server packet.
+// Constructs a fake S2C 0x47 packet from a unit's type/GUID and feeds it directly to CltRecalcAllEquippedItems. Used client-side when stat changes are detected locally (e.g., level-up via sHandleStatChangeEffect) without waiting for the server packet.
 // 1.14d mac: 0007ab03
 static void sItemCltRecalcEquippedFromUnit(D2UnitStrc * pUnit) {
     D2GSPacketSrv0x47 sFakePacket;
@@ -1948,7 +1948,7 @@ static void sItemCltRecalcEquippedFromUnit(D2UnitStrc * pUnit) {
     sFakePacket.eUnitType = (uint8_t)GetTypeInline(pUnit);
     sFakePacket.nPacketId = 0x47;
     sFakePacket.nUnitGUID = GetGUIDInline(pUnit);
-    UNIT::ItemCltRecalcAllEquippedItems(&sFakePacket, 0);
+    UNIT::CltRecalcAllEquippedItems(&sFakePacket, 0);
 }
 
 // Recomputes stat contributions of all items in pUnit's inventory. Snapshots the unit's current left/right skills, iterates every item via GetFirstItem/GetNextItem, and for each carried item whose owner is confirmed, strips and re-applies its stat list via RemoveFromOwnerAndRecalc + SetItemStatActive. Finally re-selects the saved left/right skills to update skill state. Called after inventory changes that may alter active stats.
@@ -2025,7 +2025,7 @@ static void __stdcall sHandleStatChangeEffect(D2UnitStrc * pUnit, eD2UnitStat eU
       case UNITSTAT_strength:
 
       case UNITSTAT_dexterity:
-        UNIT::ItemRecalcAllEquippedItemsECX(pUnit);
+        UNIT::RecalcAllEquippedItemsECX(pUnit);
     }
 }
 
@@ -2567,7 +2567,7 @@ void __fastcall SCmdPlaySound(D2GSPacketSrv0x2C * pBytes) {
     UNIT::UnitSnd::PlaySoundForMercenary(pBytes->nUnitGUID, pBytes->nUnitType, (uint32_t)pBytes->nSoundId);
 }
 
-// Server→client SCMD 0x3E bit-packed stat-update handler. Reads a bitstream from pBytes+2 (length = pBytes[1]-2): decodes a variable-width unit GUID (8/16/32-bit), a signed flag, a 9-bit stat id, a variable-width value (8/16/32-bit), and a variable-width param (8/16-bit). Dispatches to ItemHandleStatUpdatePacket to apply the stat to the target item unit.
+// Server→client SCMD 0x3E bit-packed stat-update handler. Reads a bitstream from pBytes+2 (length = pBytes[1]-2): decodes a variable-width unit GUID (8/16/32-bit), a signed flag, a 9-bit stat id, a variable-width value (8/16/32-bit), and a variable-width param (8/16-bit). Dispatches to HandleStatUpdatePacket to apply the stat to the target item unit.
 // 1.14d mac: 00078563
 void __fastcall SCmdItemUpdateStat(char * pBytes) {
     D2BitBufferStrc bitBuf;
@@ -2599,21 +2599,21 @@ void __fastcall SCmdItemUpdateStat(char * pBytes) {
       nStatParam = Fog::BitBuffer::ReadUnsigned(&bitBuf, 0x10);
     }
 
-    UNIT::ItemHandleStatUpdatePacket(nUnitGUID, bSigned, eStatId, nStatValue, nStatParam);
+    UNIT::HandleStatUpdatePacket(nUnitGUID, bSigned, eStatId, nStatValue, nStatParam);
 }
 
 // 1.14d mac: 000786b7
 void __fastcall SCmdAssignCursorItem(D2GSPacketSrv0x3F * pBytes) {
     D2GSPacketSrv0x3F sPacket;
     sPacket = *pBytes;
-    UNIT::ItemHandleItemCursorAssign(&sPacket);
+    UNIT::HandleItemCursorAssign(&sPacket);
 }
 
 // 1.14d mac: 000786e6
 void __fastcall SCmdSetItemFlag(D2GSPacketSrv0x40 * pBytes) {
     D2GSPacketSrv0x40 sPacket;
     sPacket = *pBytes;
-    UNIT::ItemHandleItemFlagEditPacket(&sPacket);
+    UNIT::HandleItemFlagEditPacket(&sPacket);
 }
 
 // 1.14d mac: 00078715
@@ -2621,7 +2621,7 @@ void __fastcall SCmdRemoveCursorItem(char * pBytes) {
     D2SCmdPayload_u32_u16 sPayload;
     sPayload.dwData0 = *(uint32_t*)pBytes;
     sPayload.wData4 = *(uint16_t*)(pBytes + 4);
-    UNIT::ItemHandleCursorItemRemoval((D2GSPacketSrv0x42*)&sPayload);
+    UNIT::HandleCursorItemRemoval((D2GSPacketSrv0x42*)&sPayload);
 }
 
 // 1.14d mac: 00078744
@@ -2629,20 +2629,20 @@ void __fastcall SCmdIgnore4(char * pBytes) {
 
 }
 
-// Client receiver for S2C packet 0x47 (11 bytes). Copies packet bytes into D2GSPacketSrv0x47 struct and calls ItemCltRecalcAllEquippedItems to re-evaluate equipped item requirements after stat changes.
+// Client receiver for S2C packet 0x47 (11 bytes). Copies packet bytes into D2GSPacketSrv0x47 struct and calls CltRecalcAllEquippedItems to re-evaluate equipped item requirements after stat changes.
 // 1.14d mac: 00078749
 void __fastcall D2GSReceiveRecalcEquippedItems(char * pBytes) {
     D2GSPacketSrv0x47 packet;
     memcpy(&packet, pBytes, sizeof(packet));
-    UNIT::ItemCltRecalcAllEquippedItems(&packet, 1);
+    UNIT::CltRecalcAllEquippedItems(&packet, 1);
 }
 
-// Client receiver for S2C packet 0x48 (11 bytes). Copies packet bytes into D2GSPacketSrv0x48 struct and calls ItemCltRecalcAllEquippedItems2 to re-evaluate equipped item requirements.
+// Client receiver for S2C packet 0x48 (11 bytes). Copies packet bytes into D2GSPacketSrv0x48 struct and calls CltRecalcAllEquippedItems2 to re-evaluate equipped item requirements.
 // 1.14d mac: 00078780
 void __fastcall D2GSReceiveRecalcEquippedItems2(char * pBytes) {
     D2GSPacketSrv0x48 packet;
     memcpy(&packet, pBytes, sizeof(packet));
-    UNIT::ItemCltRecalcAllEquippedItems2(&packet);
+    UNIT::CltRecalcAllEquippedItems2(&packet);
 }
 
 // 1.14d mac: 00078967
@@ -2665,7 +2665,7 @@ void __fastcall SCmdUpdateEnvironment(D2GSPacketSrv0x53 * pBytes) {
     recalcPacket.eUnitType = (uint8_t)GetTypeInline(pPlayer);
     recalcPacket.nUnitGUID = UnitGetId(pPlayer);
     recalcPacket.nPacketId = 0x47;
-    UNIT::ItemCltRecalcAllEquippedItems(&recalcPacket, 0);
+    UNIT::CltRecalcAllEquippedItems(&recalcPacket, 0);
 }
 
 // 1.14d mac: 000788d2
@@ -2677,7 +2677,7 @@ void __fastcall SCmdQuestSpecial(D2GSPacketSrv0x50 * pBytes) {
 // JMP thunk
 // 1.14d mac: 000789e0
 void __fastcall SCmdIgnore5(char * pBytes) {
-    ::D2Client::Draw::Weather::ReceiveNoOp(pBytes);
+    ::D2Client::Draw::Weather::ReceiveUnknown1(pBytes);
 }
 
 // JMP thunk
@@ -2780,7 +2780,7 @@ void __fastcall SCmdClearInventory(char * pBytes) {
       return;
     }
 
-    UNIT::ItemHandleUnsocketItems(pUnit);
+    UNIT::HandleUnsocketItems(pUnit);
 }
 
 // 1.14d mac: 00078c35
@@ -2953,14 +2953,14 @@ void __fastcall SCmdSetItemUnused(char * pBytes) {
     D2SCmdPayload_u32_u16 sPayload;
     sPayload.dwData0 = *(uint32_t*)pBytes;
     sPayload.wData4 = *(uint16_t*)(pBytes + 4);
-    UNIT::ItemHandleServerItemAction((D2GSPacketSrv0x7C*)&sPayload);
+    UNIT::HandleServerItemAction((D2GSPacketSrv0x7C*)&sPayload);
 }
 
 // 1.14d mac: 000793eb
 void __fastcall SCmdSetItemState(D2GSPacketSrv0x7D * pBytes) {
     D2GSPacketSrv0x7D sPacket;
     sPacket = *pBytes;
-    UNIT::ItemHandleItemRepairBreak(&sPacket);
+    UNIT::HandleItemRepairBreak(&sPacket);
 }
 
 // 1.14d mac: 0007941a
@@ -3205,13 +3205,13 @@ void __fastcall SCmdItemAction(uint8_t * pBytes) {
         UNIT::HandleItemInSocket(pBytesCopy);
       return;
       case 0x14:
-        UNIT::ItemHandleItemMoveToBodyLoc(pBytesCopy);
+        UNIT::HandleItemMoveToBodyLoc(pBytesCopy);
       return;
       case 0x15:
         UNIT::HandleItemUpdateStats(pBytesCopy);
       return;
       case 0x16:
-        UNIT::ItemHandleItemCopyToCursor(pBytesCopy);
+        UNIT::HandleItemCopyToCursor(pBytesCopy);
       break;
     }
 }

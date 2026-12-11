@@ -293,7 +293,7 @@ void __stdcall TextDrawCashDisplay() {
 
 namespace D2Client { namespace UI { namespace ui {
 
-void __stdcall CharFreePanelAssetsNoOp4() {
+void __stdcall CharFreePanelAssets4() {
 
 }
 

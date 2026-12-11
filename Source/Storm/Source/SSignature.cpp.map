@@ -130,7 +130,7 @@
       ]
     },
     {
-      "name": "SSignatureVerifyStreamBegin",
+      "name": "VerifyStreamBegin",
       "address": "0041d3b0",
       "lines": [
         {
@@ -140,7 +140,7 @@
       ],
       "namespace": "Storm::Source::SSignature",
       "calledFunctions": [
-        "SSignatureVerifyStreamBegin",
+        "VerifyStreamBegin",
         "SMemAlloc",
         "Sha1Init"
       ],
@@ -167,7 +167,7 @@
       ]
     },
     {
-      "name": "SSignatureVerifyStreamGetSignatureLength",
+      "name": "VerifyStreamGetSignatureLength",
       "address": "0041d410",
       "lines": [
         {
@@ -177,7 +177,7 @@
       ],
       "namespace": "Storm::Source::SSignature",
       "calledFunctions": [
-        "SSignatureVerifyStreamGetSignatureLength"
+        "VerifyStreamGetSignatureLength"
       ],
       "usedTypes": [
         "D2SsigContextStrc",
@@ -192,7 +192,7 @@
       ]
     },
     {
-      "name": "SSignatureVerifyStreamProvideData",
+      "name": "VerifyStreamProvideData",
       "address": "0041d420",
       "lines": [
         {
@@ -202,7 +202,7 @@
       ],
       "namespace": "Storm::Source::SSignature",
       "calledFunctions": [
-        "SSignatureVerifyStreamProvideData",
+        "VerifyStreamProvideData",
         "Sha1Append",
         "SMemCopy",
         "SMemMove"
@@ -332,7 +332,7 @@
       ]
     },
     {
-      "name": "SSignatureVerifyStreamFinish",
+      "name": "VerifyStreamFinish",
       "address": "0041d6d0",
       "lines": [
         {
@@ -344,7 +344,7 @@
       "calledFunctions": [
         "RsaKey",
         "~RsaKey",
-        "SSignatureVerifyStreamFinish",
+        "VerifyStreamFinish",
         "SMemFill",
         "Sha1Finalize",
         "SMemCopy",
@@ -387,9 +387,9 @@
       "namespace": "Storm::Source::SSignature",
       "calledFunctions": [
         "SSignatureVerify",
-        "SSignatureVerifyStreamBegin",
-        "SSignatureVerifyStreamProvideData",
-        "SSignatureVerifyStreamFinish"
+        "VerifyStreamBegin",
+        "VerifyStreamProvideData",
+        "VerifyStreamFinish"
       ],
       "usedTypes": [
         "uint32_t",

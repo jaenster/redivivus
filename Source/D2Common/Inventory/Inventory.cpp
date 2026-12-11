@@ -1598,7 +1598,7 @@ BOOL __stdcall CanPlaceItemInBelt(D2InventoryStrc * pInventory, D2UnitStrc * pUn
 }
 
 // 1.14d mac: 00168cd5
-void __stdcall OnBeltChangedNoOp(D2InventoryStrc * pInventory, uint32_t dwParam2) {
+void __stdcall OnBeltChanged(D2InventoryStrc * pInventory, uint32_t dwParam2) {
 
 }
 

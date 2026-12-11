@@ -80,7 +80,7 @@ BOOL __fastcall MonmodeStartDead(::SGAMEDATA * pGame, struct D2ModeChangeStrc * 
 BOOL __fastcall MonmodeStartNeutral(::SGAMEDATA * pGame, struct D2ModeChangeStrc * pMonsterKill);
 BOOL __fastcall MonmodeStartSkill3(::SGAMEDATA * pGame, struct D2ModeChangeStrc * pMonsterKill);
 BOOL __fastcall MonmodeUpdateSkill3(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
-void __fastcall Mode10OnEndFrameNoOp(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
+void __fastcall Mode10OnEndFrame(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
 BOOL __fastcall MonmodeStartSkill4(::SGAMEDATA * pGame, struct D2ModeChangeStrc * pMonsterKill);
 BOOL __fastcall MonmodeStartWalking(::SGAMEDATA * pGame, struct D2ModeChangeStrc * pMonsterKill);
 BOOL __fastcall MonmodeStartRunning(::SGAMEDATA * pGame, struct D2ModeChangeStrc * pMonsterKill);

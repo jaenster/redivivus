@@ -129,7 +129,7 @@ void __stdcall MoveY16Plus(struct D2UIMouseMsgStrc * pMsg);
 void __stdcall MoveY16Minus(struct D2UIMouseMsgStrc * pMsg);
 void __stdcall MoveX16Plus(struct D2UIMouseMsgStrc * pMsg);
 void __stdcall MoveX16Minus(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall OnKeyDownEndNoOp(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall OnKeyDownEnd(struct D2UIMouseMsgStrc * pMsg);
 void __stdcall InitPosition();
 void __fastcall CenterOnPlayer(int32_t bForceCenter);
 int32_t __stdcall GetFade();

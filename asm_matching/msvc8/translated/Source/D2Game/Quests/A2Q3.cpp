@@ -544,7 +544,7 @@ BOOL __fastcall CountPlayersNeedingViperAmulet(::SGAMEDATA * pGame, D2UnitStrc *
 // A2Q3 Tainted Sun altar operate fn (OperateFn 24, Claw Viper Temple). If the player already finished or holds the staff/amulet items it only plays a sound. Otherwise it ends the darkening (DrlgEnvTaintedSunEnd and the sun-restored packets), sets state flag 4 and marks the players' records RewardAwaits and JustCompleted.
 // Slot from objects.txt OperateFn 24.
 // 1.14d mac: 00224eb4
-BOOL __fastcall ObjOpActivateTaintedSunAltar(D2ObjectOperateFnArg * pOperation) {
+BOOL __fastcall OperateFuncActivateTaintedSunAltar(D2ObjectOperateFnArg * pOperation) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pOperation->sArg.pGame, QUESTINT_TheTaintedSun);
     if (!pQuestData) {
       return 0;

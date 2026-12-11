@@ -472,7 +472,7 @@ void __fastcall CompleteQuestCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
           }
 
           for (i = 0; i < pA5Q6Data->nPlayersInWorldstone; i++) {
-            StubEmpty(pQuestData, pQuestArgs, 0x5f);
+            Unknown4(pQuestData, pQuestArgs, 0x5f);
             ITEMS::Items::Drop::SpawnGoldOnGround(pQuestData->pGame, pQuestArgs->pTarget, Seed::RollRange(GetQuestControlSeed(pQuestData->pGame), nMinGold, nGoldCap));
           }
         }
@@ -781,7 +781,7 @@ void __fastcall InitFuncBaalsPortal(D2ObjectInitFnArg * pInitArg) {
 
 // A5Q6 Eve of Destruction. Operate-fn for the stairway between LEVEL_ThroneOfDestruction and LEVEL_TheWorldstoneChamber. In the Throne with quest accepted -> descend to the Worldstone Chamber (Baal's lair); otherwise -> go (back) up to the Throne of Destruction.
 // 1.14d mac: 00243cbe
-BOOL __fastcall ObjOpWorldstoneLevelTransition(D2ObjectOperateFnArg * pOperation) {
+BOOL __fastcall OperateFuncWorldstoneLevelTransition(D2ObjectOperateFnArg * pOperation) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pOperation->sArg.pGame, QUESTINT_EveOfDestruction);
     if (!pQuestData) {
       return 0;
@@ -805,7 +805,7 @@ BOOL __fastcall ObjOpWorldstoneLevelTransition(D2ObjectOperateFnArg * pOperation
     return 0;
 }
 
-// A5Q6 Eve of Destruction. Object init fn 77: tags the object with the quest's item-count field then sets it to 2 (marks Tyrael's red end-portal as spawned/active). Pairs with ObjOpTyraelPortalToEnd which only operates when count==2.
+// A5Q6 Eve of Destruction. Object init fn 77: tags the object with the quest's item-count field then sets it to 2 (marks Tyrael's red end-portal as spawned/active). Pairs with OperateFuncTyraelPortalToEnd which only operates when count==2.
 // 1.14d mac: 00243d53
 void __fastcall InitFuncLastPortal(D2ObjectInitFnArg * pInitArg) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pInitArg->pGame, QUESTINT_EveOfDestruction);
@@ -817,7 +817,7 @@ void __fastcall InitFuncLastPortal(D2ObjectInitFnArg * pInitArg) {
 // A5Q6 Eve of Destruction. Operate-fn for Tyrael's red portal in the Worldstone Chamber (after Baal dies). Only active when quest-specific nQuestItemCount==2 (portal spawned). If the player has NOT yet JustCompleted -> just play attach-sound event 0x13. If JustCompleted -> warp the player to LEVEL_Harrogath (town), save char, clear interaction, send 0x61 CanGoToAct(7), and set Step0x10. This is the trip back to town that ends the game.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a5q6.cpp
 // 1.14d mac: 00243d97
-BOOL __fastcall ObjOpTyraelPortalToEnd(D2ObjectOperateFnArg * pOperation) {
+BOOL __fastcall OperateFuncTyraelPortalToEnd(D2ObjectOperateFnArg * pOperation) {
     int32_t nTradeTick;
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pOperation->sArg.pGame, QUESTINT_EveOfDestruction);
     D2QuestSpecificDataUnion t2_c0 = pQuestData->pQuestSpecificData;

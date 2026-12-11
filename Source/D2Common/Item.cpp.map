@@ -24,7 +24,7 @@
       ]
     },
     {
-      "name": "ItemUpdateSetItemStates",
+      "name": "UpdateSetItemStates",
       "address": "00663a20",
       "lines": [
         {
@@ -34,7 +34,7 @@
       ],
       "namespace": "D2Common::Item",
       "calledFunctions": [
-        "ItemUpdateSetItemStates",
+        "UpdateSetItemStates",
         "GetItemQuality",
         "GetSetItemsLine",
         "GetTxtSetItemsSetIndex",
@@ -61,7 +61,7 @@
       ]
     },
     {
-      "name": "ItemManageSetBonusStatList",
+      "name": "ManageSetBonusStatList",
       "address": "00663b40",
       "lines": [
         {
@@ -71,7 +71,7 @@
       ],
       "namespace": "D2Common::Item",
       "calledFunctions": [
-        "ItemManageSetBonusStatList",
+        "ManageSetBonusStatList",
         "GetItemQuality",
         "CheckItemDataItemQualityIsMagicOrBetter",
         "GetItemDataFileIndex",
@@ -111,7 +111,7 @@
       ]
     },
     {
-      "name": "ItemProcessSetItemEquip",
+      "name": "ProcessSetItemEquip",
       "address": "00663cc0",
       "lines": [
         {
@@ -121,12 +121,12 @@
       ],
       "namespace": "D2Common::Item",
       "calledFunctions": [
-        "ItemProcessSetItemEquip",
+        "ProcessSetItemEquip",
         "IsItemOwnedBy",
         "ItemGetItemDataD2InventoryGridType",
         "GetEquippedSetItemsMask",
-        "ItemUpdateSetItemStates",
-        "ItemManageSetBonusStatList"
+        "UpdateSetItemStates",
+        "ManageSetBonusStatList"
       ],
       "usedTypes": [
         "D2UnitStrc",

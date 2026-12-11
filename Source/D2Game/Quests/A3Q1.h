@@ -72,7 +72,7 @@ void __fastcall ItemDroppedCallback(struct D2QuestDataStrc * pQuestData, struct 
 // A3Q1 Lam Esen's Tome operate fn (OperateFn 28). When the source unit is dead/absent and the attacker has not completed the quest, drops the tome (item code 0x20626262) via RewardItemToDrop, installs the gossip/NPC handlers (Q18_Callback_00/_11), advances the state flag to 3 and broadcasts state 1. If already completed it only plays a sound.
 // Slot from objects.txt OperateFn 28.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a3q1.cpp
-BOOL __fastcall ObjOpActivateLamEsensTome(struct D2ObjectOperateFnArg * pOperation);
+BOOL __fastcall OperateFuncActivateLamEsensTome(struct D2ObjectOperateFnArg * pOperation);
 // Q18_Callback_09 — Lam Esen's Tome, state-9 handler. Decrements a pending-update counter (nViperAmuletUpdateFlag, reused field) and, when it reaches 0 during an active quest with bSunDarkened set and live state < 4, marks initialized and broadcasts state 8. No quest-record bits. (Field names inherited from a sibling quest struct; here they gate a deferred object-update.)
 void __fastcall PlayerDroppedWithQuestItemCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
 // Q18_Callback_14 — Lam Esen's Tome, state-0xe handler (counterpart to _09). If the player carries the Tome, increments the pending-update counter; on the first increment during an active quest that was initialized, clears the flag and broadcasts state 2. No quest-record bits.

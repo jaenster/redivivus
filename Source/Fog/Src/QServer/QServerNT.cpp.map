@@ -63,7 +63,7 @@
       ]
     },
     {
-      "name": "QServerClientPacketCreateStructAndCopyBytesThere",
+      "name": "ClientPacketCreateStructAndCopyBytesThere",
       "address": "006c23b0",
       "lines": [
         {
@@ -73,7 +73,7 @@
       ],
       "namespace": "Fog::Src::QServer::QServerNT",
       "calledFunctions": [
-        "QServerClientPacketCreateStructAndCopyBytesThere",
+        "ClientPacketCreateStructAndCopyBytesThere",
         "AllocClientMemory",
         "memcpy"
       ],
@@ -117,7 +117,7 @@
         "CheckIpConnectionRate",
         "MatchesGameTokenFilter",
         "BanIpAddress",
-        "LogManagerTraceToModuleLog",
+        "TraceToModuleLog",
         "CloseSocket",
         "QSrvAddClient",
         "SMemZero",
@@ -262,11 +262,11 @@
       "namespace": "Fog::Src::QServer::QServerNT",
       "calledFunctions": [
         "SendToClientLocal",
-        "LogMgrGetHighResolutionTime",
+        "GetHighResolutionTime",
         "QSrvCloseRemoteConnection",
         "RemoveClientAndClearLog",
         "WSAGetLastError",
-        "QServerClientPacketCreateStructAndCopyBytesThere",
+        "ClientPacketCreateStructAndCopyBytesThere",
         "BeginAsyncWriteForClient"
       ],
       "usedTypes": [
@@ -310,11 +310,11 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "QServerLog",
+        "Log",
         "QSrvCloseRemoteConnection",
         "FreeClientMemory",
         "BeginAsyncWriteForClient",
-        "LogMgrGetHighResolutionTime",
+        "GetHighResolutionTime",
         "QSrvProcessMsg",
         "BeginAsyncReadForClient",
         "RemoveClientAndClearLog",

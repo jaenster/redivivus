@@ -939,7 +939,7 @@
       ]
     },
     {
-      "name": "ClientFuncNop0B",
+      "name": "ClientFuncUnknown1",
       "address": "004bdaf0",
       "lines": [
         {
@@ -949,7 +949,7 @@
       ],
       "namespace": "D2Client::UNIT::Object",
       "calledFunctions": [
-        "ClientFuncNop0B"
+        "ClientFuncUnknown1"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -992,7 +992,7 @@
       ]
     },
     {
-      "name": "ClientFuncNop01",
+      "name": "ClientFuncUnknown2",
       "address": "004bdb90",
       "lines": [
         {
@@ -1002,7 +1002,7 @@
       ],
       "namespace": "D2Client::UNIT::Object",
       "calledFunctions": [
-        "ClientFuncNop01"
+        "ClientFuncUnknown2"
       ],
       "usedTypes": [
         "D2UnitStrc"

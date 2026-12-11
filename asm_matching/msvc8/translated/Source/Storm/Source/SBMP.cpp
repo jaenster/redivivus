@@ -1175,11 +1175,11 @@ BOOL __stdcall SBmpLoadImage(char * pszPath, void * pPalette, void * pPixels, in
 }
 
 // Writes an image to a file, choosing the encoder from the filename extension (.pcx, .gif, .tga, else BMP). Validates the arguments, derives dwStride from width and bpp when it is 0, CreateFileA, dispatches to SBMP_WritePCX / SBMP_WriteGIF / WriteTGA / SBMP_WriteBMP, closes.
-// @oracle SBmpSaveImageEx
-// @oracle-source PEF traceback-table function name .SBmpSaveImageEx @100047c0 in Mac PPC 1.10b Storm. Internal (deliberately NOT in the 337-name export table), but a first-party compiler-emitted symbol.
-// @rename-basis The PPC export vector for SBmpSaveImage points past this function to an 80-byte wrapper at 10004a90 that calls .SBmpSaveImageEx with a zero seventh argument, so the seven-argument extension-dispatching writer is the Ex, not the export. 1.14d has the identical pair: this function plus the six-argument forwarder at 006c7000, which is SBmpSaveImage.
+// @oracle SaveImageEx
+// @oracle-source PEF traceback-table function name .SaveImageEx @100047c0 in Mac PPC 1.10b Storm. Internal (deliberately NOT in the 337-name export table), but a first-party compiler-emitted symbol.
+// @rename-basis The PPC export vector for SBmpSaveImage points past this function to an 80-byte wrapper at 10004a90 that calls .SaveImageEx with a zero seventh argument, so the seven-argument extension-dispatching writer is the Ex, not the export. 1.14d has the identical pair: this function plus the six-argument forwarder at 006c7000, which is SBmpSaveImage.
 // @former-name SBMP_SaveImageToFile
-int __stdcall SBmpSaveImageEx(LPCSTR szText, uint8_t * nPalette, uint8_t * pbPixels, int32_t nWidth, int nHeight, int nBpp, DWORD dwStride) {
+int __stdcall SaveImageEx(LPCSTR szText, uint8_t * nPalette, uint8_t * pbPixels, int32_t nWidth, int nHeight, int nBpp, DWORD dwStride) {
     D2_CHECKS_BEGIN;
     D2_CHECK(szText);
     D2_CHECKS_ASSUME_(szText);
@@ -1323,14 +1323,14 @@ BOOL __stdcall SBmpAllocLoadImage(char * szText, void * pPalette, void * * ppOut
     return 0;
 }
 
-// The public six-argument save entry point. Forwards to SBmpSaveImageEx 006c6cb0 with a stride of 0, which makes the Ex compute the stride from width and bpp.
+// The public six-argument save entry point. Forwards to SaveImageEx 006c6cb0 with a stride of 0, which makes the Ex compute the stride from width and bpp.
 // @oracle SBmpSaveImage
 // @oracle-source Storm export vector SBmpSaveImage @100cbc74 -> code 10004a90 in Mac PPC 1.10b Storm
-// @rename-basis Decisive, positive, cross-architecture. The PPC export vector for SBmpSaveImage does NOT point at the big extension-dispatching writer .SBmpSaveImageEx @100047c0; it points at 10004a90, an 80-byte function whose entire body is "li r9, 0x0; bl .SBmpSaveImageEx" - pass the six incoming argument registers straight through and supply 0 as the seventh. This function is that wrapper, instruction for instruction. Which of the pair is exported was the one thing that could not be settled from the Windows side (both are unreferenced in Game.exe); the PPC export table settles it by publishing an address.
+// @rename-basis Decisive, positive, cross-architecture. The PPC export vector for SBmpSaveImage does NOT point at the big extension-dispatching writer .SaveImageEx @100047c0; it points at 10004a90, an 80-byte function whose entire body is "li r9, 0x0; bl .SaveImageEx" - pass the six incoming argument registers straight through and supply 0 as the seventh. This function is that wrapper, instruction for instruction. Which of the pair is exported was the one thing that could not be settled from the Windows side (both are unreferenced in Game.exe); the PPC export table settles it by publishing an address.
 // @former-name SBMP_SaveImageSimple
 // @namespace-fix moved Global -> Storm::Source::SBMP
 int __stdcall SBmpSaveImage(LPCSTR szText, uint8_t * nPalette, uint8_t * pbPixels, int32_t nWidth, int nHeight, int nBpp) {
-    return SBmpSaveImageEx(szText, nPalette, pbPixels, nWidth, nHeight, nBpp, 0);
+    return SaveImageEx(szText, nPalette, pbPixels, nWidth, nHeight, nBpp, 0);
 }
 
 }}} // namespace Storm::Source::SBMP

@@ -61,7 +61,7 @@ void __fastcall FieldTblsFreePlayerData7(D2UnitStrc * pUnit) {
 
 }
 
-void __stdcall FieldTblsAllocPlayerDataNoOp(D2UnitStrc * dwUnused) {
+void __stdcall FieldTblsAllocPlayerData(D2UnitStrc * dwUnused) {
 
 }
 
@@ -696,7 +696,7 @@ void __stdcall DebugTraceHitRoll(D2UnitStrc * pUnit, uint32_t dwParam2) {
 }
 
 // 1.14d mac: 0017bef7
-void __stdcall FieldTblsAllocPlayerDataNoOp2(D2UnitStrc * dwUnused) {
+void __stdcall FieldTblsAllocPlayerData2(D2UnitStrc * dwUnused) {
 
 }
 
@@ -706,11 +706,11 @@ void __fastcall FieldTblsFreePlayerData8(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 0014bb78
-void __fastcall FieldTblsInitTxtFilesNoOp(D2PoolManagerStrc * pMemory) {
+void __fastcall FieldTblsInitTxtFiles(D2PoolManagerStrc * pMemory) {
 
 }
 
-void __stdcall FieldTblsFreeTablesNoOp() {
+void __stdcall FieldTblsFreeTables() {
 
 }
 
@@ -729,7 +729,7 @@ int32_t __stdcall FieldTblsGetFieldDataTableHeight() {
     return gnFieldDataTableHeight;
 }
 
-void __stdcall FieldTblsFreeTablesNoOp2() {
+void __stdcall FieldTblsFreeTables2() {
 
 }
 

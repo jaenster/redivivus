@@ -656,7 +656,7 @@
       ]
     },
     {
-      "name": "ObjOpActivateLamEsensTome",
+      "name": "OperateFuncActivateLamEsensTome",
       "address": "005b7a60",
       "lines": [
         {
@@ -666,7 +666,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q1",
       "calledFunctions": [
-        "ObjOpActivateLamEsensTome",
+        "OperateFuncActivateLamEsensTome",
         "GetQuestDataByQuestNoInternal",
         "GetPlayerData",
         "GetQuestState",

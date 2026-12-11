@@ -294,7 +294,7 @@ void __fastcall SendQuestState(struct D2UnitStrc * pUnit, int32_t nQuestId);
 // @sourcefile .\QUESTS\QUESTS.CPP
 void __fastcall SendQuestStatePacket(struct D2UnitStrc * pUnit, int bQuestId, uint8_t bReasoned);
 // Registers: pQuestData (ECX) and pQuestArgs (EDX) are passed by the quest callbacks but not read.
-void __fastcall StubEmpty(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs, uint32_t nUnused);
+void __fastcall Unknown4(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs, uint32_t nUnused);
 // Quest helper that spawns a monster (nMonstatClassId) at or near a desired tile (nSpawnX,nSpawnY) in pRoom. First nudges the point inward if it lies outside the room's DRLG bounds (up to 0x15 diagonal steps), then FindSpawnableLocation searches for a collision-free spot (COLLIDE_MONSTER) and SpawnMonsters as Neutral. On failure it retries with a wider search radius, optionally relocating to a better nearby room (DungeonFindRoomGame), up to ~0x14 attempts, finally falling back to the original coords. If bSetResurrectFlag is set, ORs UNITFLAG_ISRESURRECT|UNITFLAG_ISINIT onto the spawned monster. No return; side effect is the created monster unit.
 struct D2UnitStrc * __fastcall SpawnMonsterNearCoords(::SGAMEDATA * pGame, int32_t nSpawnX, int32_t nSpawnY, struct D2RoomStrc * pRoom, int32_t bSetResurrectFlag, uint32_t nMonstatClassId);
 void __fastcall OnUniqueMonsterSpawned(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
@@ -335,9 +335,9 @@ BYTE __fastcall CheckJerhynShouldBlock(::SGAMEDATA * pGame);
 BOOL __fastcall ShouldBlockJerhyn(::SGAMEDATA * pGame);
 // A2Q7 server AI logic for the Jerhyn NPC, gating his movement to the palace and the Duriel reveal. Out-params *pdwParam1/*pdwParam2 tell the caller the desired idle/move outcome. Bails (idle: 1,0) unless the Arcane Sanctuary quest is in progress and Seven Tombs is appropriately staged. When conditions hold it walks Jerhyn toward the recorded target coords (WalkToCoords), and once close locates the Duriel-tomb portal object, finds free neighbouring-room coordinates and relocates Jerhyn there (RelocateUnit), updating the A2Q4 quest-specific data flag bytes that track his progress.
 void __fastcall JerhynNpcAILogic(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, BOOL * pbRunDefaultAi, BOOL * pbDelayNextMove);
-BOOL __fastcall ObjOpA4Q2DiabloSealCreateGlow1(struct D2ObjectOperateFnArg * pOperation);
-BOOL __fastcall ObjOpA4Q2DiabloSealCreateGlow2(struct D2ObjectOperateFnArg * pOperation);
-BOOL __fastcall ObjOpA4Q2DiabloSealCreateGlow3(struct D2ObjectOperateFnArg * pOperation);
+BOOL __fastcall OperateFuncA4Q2DiabloSealCreateGlow1(struct D2ObjectOperateFnArg * pOperation);
+BOOL __fastcall OperateFuncA4Q2DiabloSealCreateGlow2(struct D2ObjectOperateFnArg * pOperation);
+BOOL __fastcall OperateFuncA4Q2DiabloSealCreateGlow3(struct D2ObjectOperateFnArg * pOperation);
 #endif // D2_MODULE_D2Game
 // 12 internal functions (defined in .cpp)
 

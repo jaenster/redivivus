@@ -565,7 +565,7 @@
       ]
     },
     {
-      "name": "OnJerhynCreatedNoOp",
+      "name": "OnJerhynCreated",
       "address": "0059b6c0",
       "lines": [
         {
@@ -575,7 +575,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q4",
       "calledFunctions": [
-        "OnJerhynCreatedNoOp"
+        "OnJerhynCreated"
       ],
       "dh": "a4395a80",
       "paramStorage": [
@@ -590,7 +590,7 @@
       ]
     },
     {
-      "name": "OnAct2Guard2CreatedNoOp",
+      "name": "OnAct2Guard2Created",
       "address": "0059b6d0",
       "lines": [
         {
@@ -600,7 +600,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q4",
       "calledFunctions": [
-        "OnAct2Guard2CreatedNoOp"
+        "OnAct2Guard2Created"
       ],
       "dh": "45e69b40",
       "paramStorage": [
@@ -837,7 +837,7 @@
       ]
     },
     {
-      "name": "ObjOpReadHorazonsJournal",
+      "name": "OperateFuncReadHorazonsJournal",
       "address": "0059b970",
       "lines": [
         {
@@ -847,7 +847,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q4",
       "calledFunctions": [
-        "ObjOpReadHorazonsJournal",
+        "OperateFuncReadHorazonsJournal",
         "ChangeAnimMode",
         "ObjectsGetLine",
         "SetEvent",

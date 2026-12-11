@@ -1213,7 +1213,7 @@ BOOL __fastcall ApplyAccumulatedStateDamage(::SGAMEDATA * pGame, D2UnitStrc * pU
           eD2Skills eSkill = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_modifierlist_skill, 0);
           if ((int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
             nTotalToHit += D2Common::Skills::CalcToHit(pUnit, eSkill, nSkillLvl);
-            D2SkillsTxt* pSkillTxt = D2Common::Skills::SkillsGetLine(eSkill);
+            D2SkillsTxt* pSkillTxt = D2Common::Skills::GetLine(eSkill);
             if (pSkillTxt && pSkillTxt->SrcDam) {
               nSrcDam = pSkillTxt->SrcDam;
             }

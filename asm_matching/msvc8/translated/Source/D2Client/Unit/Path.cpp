@@ -425,7 +425,7 @@ void __fastcall UpdateUnitFrame(D2UnitStrc * pDynamicPath) {
           Missile::ClientFrameUpdate(pDynamicPath);
         break;
         case UNIT_ITEM:
-          ItemUpdateItemAnimation(pDynamicPath);
+          UpdateItemAnimation(pDynamicPath);
       }
 
       if (bIsServerSide) {

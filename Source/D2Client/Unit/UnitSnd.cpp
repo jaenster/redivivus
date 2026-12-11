@@ -2920,7 +2920,7 @@ static inline int __stdcall GetUnitSfxFlag(D2UnitStrc * pUnit) {
     return (uint32_t)pUnit->uSideData.pClientSide.bUnitSfx;
 }
 
-static void __stdcall sPlaceholder3(uint8_t bParam, D2UnitStrc * pUnit) {
+static void __stdcall sSetUnitSfx(uint8_t bParam, D2UnitStrc * pUnit) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc9a);
       exit(-1);
@@ -2941,7 +2941,7 @@ static uint32_t __stdcall GetSfxMode(D2UnitStrc * pUnit) {
     return pUnit->uSideData.pClientSide.nSfxMode;
 }
 
-static void __stdcall sPlaceholder4(uint32_t dwParam, D2UnitStrc * pUnit) {
+static void __stdcall sSetSfxMode(uint32_t dwParam, D2UnitStrc * pUnit) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xcb0);
       exit(-1);
@@ -3988,7 +3988,7 @@ void __fastcall PlaySoundForMercenary(int32_t nUnitGUID, uint8_t eUnitType, int3
           return;
         }
 
-        D2SkillsTxt* pSkillsTxtLine = D2Common::Skills::SkillsGetLine(eSkill);
+        D2SkillsTxt* pSkillsTxtLine = D2Common::Skills::GetLine(eSkill);
         if (!pSkillsTxtLine || pSkillsTxtLine->stsound <= 0) {
           return;
         }
@@ -4459,9 +4459,9 @@ void __fastcall DispatchModeChangeSound(D2UnitStrc * pUnit, int32_t nAnimMode, i
     PlayAttackSound(pUnit, nAttackMode, 1);
 }
 
-static void * keep_004caaa0 = (0 ? (sPlaceholder3(*(uint8_t *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
+static void * keep_004caaa0 = (0 ? (sSetUnitSfx(*(uint8_t *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
 static void * keep_004caad0 = (0 ? (GetSfxMode(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
-static void * keep_004cab00 = (0 ? (sPlaceholder4(*(uint32_t *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
+static void * keep_004cab00 = (0 ? (sSetSfxMode(*(uint32_t *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
 static void * keep_004cac00 = (0 ? (GetSfxStepTicks(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
 static void * keep_004caca0 = (0 ? (sSetHasActiveSound(*(D2UnitStrc * *)0, *(BOOL *)0), (void *)0) : (void *)0);
 static void * keep_004cb170 = (0 ? (GetNeutralSound(*(D2UnitStrc * *)0), (void *)0) : (void *)0);

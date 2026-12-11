@@ -773,7 +773,7 @@
       ]
     },
     {
-      "name": "ObjOpActivateGidbinn",
+      "name": "OperateFuncActivateGidbinn",
       "address": "005b9b40",
       "lines": [
         {
@@ -783,7 +783,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A3Q3",
       "calledFunctions": [
-        "ObjOpActivateGidbinn",
+        "OperateFuncActivateGidbinn",
         "GetPlayerData",
         "GetQuestState",
         "GetQuestDataByQuestNoInternal",

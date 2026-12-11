@@ -4,16 +4,16 @@
   "file": "Source/Bnclient/BnMessQueue.cpp",
   "functions": [
     {
-      "name": "BNMessQueueShutdownThunk",
+      "name": "ShutdownThunk",
       "address": "00518c20",
       "lines": [],
       "namespace": "Bnclient::BnMessQueue",
       "calledFunctions": [
-        "BNMessQueueShutdown"
+        "Shutdown"
       ]
     },
     {
-      "name": "BNMessQueueInit",
+      "name": "Init",
       "address": "005201e0",
       "lines": [
         {
@@ -23,12 +23,12 @@
       ],
       "namespace": "Bnclient::BnMessQueue",
       "calledFunctions": [
-        "BNMessQueueInit"
+        "Init"
       ],
       "dh": "a5f76fb5"
     },
     {
-      "name": "BNMessQueueShutdown",
+      "name": "Shutdown",
       "address": "00520200",
       "lines": [
         {
@@ -38,12 +38,12 @@
       ],
       "namespace": "Bnclient::BnMessQueue",
       "calledFunctions": [
-        "BNMessQueueShutdown"
+        "Shutdown"
       ],
       "dh": "69d2645a"
     },
     {
-      "name": "BNMessQueueEnqueueBytes",
+      "name": "EnqueueBytes",
       "address": "00520210",
       "lines": [
         {
@@ -53,7 +53,7 @@
       ],
       "namespace": "Bnclient::BnMessQueue",
       "calledFunctions": [
-        "BNMessQueueEnqueueBytes",
+        "EnqueueBytes",
         "AllocClientMemory",
         "memcpy",
         "GetInstructionPointer",
@@ -81,7 +81,7 @@
       ]
     },
     {
-      "name": "BNMessQueueEnqueueString",
+      "name": "EnqueueString",
       "address": "005202f0",
       "lines": [
         {
@@ -91,7 +91,7 @@
       ],
       "namespace": "Bnclient::BnMessQueue",
       "calledFunctions": [
-        "BNMessQueueEnqueueString",
+        "EnqueueString",
         "AllocClientMemory",
         "SStrCopy",
         "GetInstructionPointer",
@@ -115,7 +115,7 @@
       ]
     },
     {
-      "name": "BNMessQueueDequeueMessage",
+      "name": "DequeueMessage",
       "address": "005203b0",
       "lines": [
         {
@@ -125,7 +125,7 @@
       ],
       "namespace": "Bnclient::BnMessQueue",
       "calledFunctions": [
-        "BNMessQueueDequeueMessage",
+        "DequeueMessage",
         "memcpy",
         "FreeClientMemory"
       ],
@@ -145,7 +145,7 @@
       ]
     },
     {
-      "name": "BNMessQueueClearAll",
+      "name": "ClearAll",
       "address": "00520440",
       "lines": [
         {
@@ -155,7 +155,7 @@
       ],
       "namespace": "Bnclient::BnMessQueue",
       "calledFunctions": [
-        "BNMessQueueClearAll",
+        "ClearAll",
         "FreeClientMemory"
       ],
       "usedTypes": [
@@ -164,7 +164,7 @@
       "dh": "9ffb8898"
     },
     {
-      "name": "BNMessQueueSetStateIfZero",
+      "name": "SetStateIfZero",
       "address": "005204a0",
       "lines": [
         {
@@ -174,7 +174,7 @@
       ],
       "namespace": "Bnclient::BnMessQueue",
       "calledFunctions": [
-        "BNMessQueueSetStateIfZero"
+        "SetStateIfZero"
       ],
       "usedTypes": [
         "int32_t"
@@ -188,7 +188,7 @@
       ]
     },
     {
-      "name": "BNMessQueueSetStateWithString",
+      "name": "SetStateWithString",
       "address": "005204d0",
       "lines": [
         {
@@ -198,7 +198,7 @@
       ],
       "namespace": "Bnclient::BnMessQueue",
       "calledFunctions": [
-        "BNMessQueueSetStateWithString",
+        "SetStateWithString",
         "SStrCopy"
       ],
       "usedTypes": [
@@ -217,7 +217,7 @@
       ]
     },
     {
-      "name": "SIDSetStateFlag1",
+      "name": "SetStateFlag1",
       "address": "00520520",
       "lines": [
         {
@@ -227,7 +227,7 @@
       ],
       "namespace": "Bnclient::BnMessQueue",
       "calledFunctions": [
-        "SIDSetStateFlag1"
+        "SetStateFlag1"
       ],
       "usedTypes": [
         "int32_t"
@@ -241,7 +241,7 @@
       ]
     },
     {
-      "name": "SIDSetStateFlag2",
+      "name": "SetStateFlag2",
       "address": "00520550",
       "lines": [
         {
@@ -251,7 +251,7 @@
       ],
       "namespace": "Bnclient::BnMessQueue",
       "calledFunctions": [
-        "SIDSetStateFlag2"
+        "SetStateFlag2"
       ],
       "dh": "6dfaba92",
       "paramStorage": [

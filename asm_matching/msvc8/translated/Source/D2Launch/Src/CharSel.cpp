@@ -2135,7 +2135,7 @@ void StaticInitBetaRealmNames() {
 
 namespace D2Launch { namespace Launcher {
 
-BOOL __stdcall CharSelOnPressLoadCharListForPreferredRealm(D2ControlMsg * pControlMsg) {
+BOOL __stdcall OnPressLoadCharListForPreferredRealm(D2ControlMsg * pControlMsg) {
     CharSel::LoadCharList(PreferredClosedRealm);
     if (MainMenus::OogCurrentCharSelectionMode == CHAR_SELECTION_BNET) {
       MainMenus::FormsFreeList();
@@ -2147,7 +2147,7 @@ BOOL __stdcall CharSelOnPressLoadCharListForPreferredRealm(D2ControlMsg * pContr
 }
 
 // 1.14d mac: 002bcc84
-BOOL __stdcall CharSelHandleRealmChange(D2ControlMsg * pMsg) {
+BOOL __stdcall HandleRealmChange(D2ControlMsg * pMsg) {
     uint16_t* pwszSelectedRealm = D2Win::Src::D2WinTextBox::GetSelectedLineText(CharSel::gpWinTextBoxRealmSelect);
     D2Lang::WideCharToUTF8(PreferedClosedRealm2, (const UnicodeChar*)pwszSelectedRealm, 0x100);
     CharSel::LoadCharList(PreferedClosedRealm2);

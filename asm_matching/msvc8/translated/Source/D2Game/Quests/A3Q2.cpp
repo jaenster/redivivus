@@ -285,9 +285,9 @@ void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestA
     }
 }
 
-// ObjOpUseStairDirect (Khalim's Will object op). Stair/teleport object operate fn: if the operating unit is walking, delegates to A2Q7::TakeStairs. No quest-state logic.
+// OperateFuncUseStairDirect (Khalim's Will object op). Stair/teleport object operate fn: if the operating unit is walking, delegates to A2Q7::TakeStairs. No quest-state logic.
 // 1.14d mac: 0022df5f
-BOOL __fastcall ObjOpUseStairDirect(D2ObjectOperateFnArg * pOperation) {
+BOOL __fastcall OperateFuncUseStairDirect(D2ObjectOperateFnArg * pOperation) {
     D2UnitStrc* pVictim = pOperation->sArg.pVictim;
     if (pVictim && pVictim->eAnimMode.ePlayerMode == Walk) {
       A2Q6::TakeStairs(pOperation);
@@ -309,7 +309,7 @@ BOOL __fastcall IsKhalimsWillNotComplete(::SGAMEDATA * pGame) {
 // A3Q2 Kurast sewer lever operate fn (OperateFn 45). When triggered and the quest event flag is set, finds the sewer stairs object (GUID stored by InitFuncSewerStairs), schedules its operate and death events, sets the stairs update mode to 2 and calls NotifyPlayersAboutEvent(9).
 // Slot from objects.txt OperateFn 45.
 // 1.14d mac: 0022df85
-BOOL __fastcall ObjOpPullSewerLever(D2ObjectOperateFnArg * pOperation) {
+BOOL __fastcall OperateFuncPullSewerLever(D2ObjectOperateFnArg * pOperation) {
     if (D2Common::Units::GetAnimModeInline(pOperation->sArg.pVictim) == eD2ObjectAnimMode_ns::Neutral) {
       D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pOperation->sArg.pGame, QUESTINT_KhalimsWill);
       if (pQuestData) {
@@ -481,7 +481,7 @@ BOOL __fastcall CheckPlayerHasKhalimsHeart(::SGAMEDATA * pGame, D2UnitStrc * pUn
 
 // Operate handler (OperateFn57) for a Khalim's Will relic super-chest/portal. On activation: spawns 0–4 seeded gold piles, sets dwDropItemCode to Khalim's Heart (0x20726871), counts players still missing the Heart via CheckPlayerHasKhalimsHeart, drops that many reward items, then rolls normal chest drops. No QuestRecord state transitions.
 // 1.14d mac: 0022e269
-BOOL __fastcall ObjOpKhalimsRelicPortalDrop1(D2ObjectOperateFnArg * pOperation) {
+BOOL __fastcall OperateFuncKhalimsRelicPortalDrop1(D2ObjectOperateFnArg * pOperation) {
     D2UnitStrc* pDroppedUnit;
     int32_t nDropResult;
     BOOL nGoldPiles = OpenQuestChest(pOperation);
@@ -526,7 +526,7 @@ BOOL __fastcall ObjOpKhalimsRelicPortalDrop1(D2ObjectOperateFnArg * pOperation) 
 
 // Operate handler (OperateFn58) for a Khalim's Will relic super-chest/portal. Same flow as Drop1 but drops Khalim's Eye (0x20796571), counting eligible players via CheckPlayerHasKhalimsEye. No QuestRecord state transitions.
 // 1.14d mac: 0022e40e
-BOOL __fastcall ObjOpKhalimsRelicPortalDrop2(D2ObjectOperateFnArg * pOperation) {
+BOOL __fastcall OperateFuncKhalimsRelicPortalDrop2(D2ObjectOperateFnArg * pOperation) {
     D2UnitStrc* pDroppedUnit;
     int32_t nDropResult;
     BOOL nGoldPiles = OpenQuestChest(pOperation);
@@ -571,7 +571,7 @@ BOOL __fastcall ObjOpKhalimsRelicPortalDrop2(D2ObjectOperateFnArg * pOperation) 
 
 // Operate handler (OperateFn59) for a Khalim's Will relic super-chest/portal. Same flow as Drop1 but drops Khalim's Brain (0x20726271), counting eligible players via CheckPlayerHasKhalimsBrain. No QuestRecord state transitions.
 // 1.14d mac: 0022e5b3
-BOOL __fastcall ObjOpKhalimsRelicPortalDrop3(D2ObjectOperateFnArg * pOperation) {
+BOOL __fastcall OperateFuncKhalimsRelicPortalDrop3(D2ObjectOperateFnArg * pOperation) {
     D2UnitStrc* pDroppedUnit;
     int32_t nDropResult;
     BOOL nGoldPiles = OpenQuestChest(pOperation);

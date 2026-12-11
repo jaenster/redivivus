@@ -19,9 +19,9 @@ namespace D2Client { namespace SRC { namespace CelCmp {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
-void __stdcall GfxNoop();
-void __stdcall GfxNoop2();
-void __stdcall GfxNoop3();
+void __stdcall Unknown1();
+void __stdcall Unknown2();
+void __stdcall Unknown3();
 #endif // D2_MODULE_D2Client
 
 }}} // namespace D2Client::SRC::CelCmp

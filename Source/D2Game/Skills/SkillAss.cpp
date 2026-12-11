@@ -288,7 +288,7 @@ static void __stdcall sHandleWarCryStun(D2StatListExStrc * pStatList, D2DamageSt
     D2Common::Units::SetOverlay(pUnit_00, (int)sAuraStat, 0);
 }
 
-// Charge-up leech range accumulator (prgdam==2). Reads the skill id/level and charge count from pStatList; calls SkillsGetSkillRange, then adds the result to pDamage->dwLifeLeech (charge 1+) and pDamage->dwManaLeech (charge 2 or 3, doubled at 3).
+// Charge-up leech range accumulator (prgdam==2). Reads the skill id/level and charge count from pStatList; calls GetSkillRange, then adds the result to pDamage->dwLifeLeech (charge 1+) and pDamage->dwManaLeech (charge 2 or 3, doubled at 3).
 static void __stdcall AddChargeUpDamageRange(D2UnitStrc * pUnit, D2StatListExStrc * pStatList, D2DamageStrc * pDamage) {
     const eD2Skills eSkill = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_modifierlist_skill, 0);
     D2SkillsTxt* pSkillsTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
@@ -311,7 +311,7 @@ static void __stdcall AddChargeUpDamageRange(D2UnitStrc * pUnit, D2StatListExStr
       return;
     }
 
-    int32_t nLeech = D2Common::Skills::SkillsGetSkillRange(eSkill, nSkillLvl);
+    int32_t nLeech = D2Common::Skills::GetSkillRange(eSkill, nSkillLvl);
     switch (nCharges) {
       case 1:
         pDamage->dwLifeLeech += nLeech;
@@ -450,7 +450,7 @@ void __fastcall ApplyProgressiveDamageToTarget(D2UnitStrc * pUnit, D2DamageStrc 
         if (pStatList) {
           eSkill = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_modifierlist_skill, 0);
           if ((int)eSkill > 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
-            pSkillTxt = D2Common::Skills::SkillsGetLine(eSkill);
+            pSkillTxt = D2Common::Skills::GetLine(eSkill);
             if (pSkillTxt) {
               switch (pSkillTxt->prgdam) {
                 case 1:
@@ -490,7 +490,7 @@ void __fastcall DispatchChargeUpDamage(D2UnitStrc * pUnit, D2DamageStrc * pDamag
         if (pStatList) {
           eSkill = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_modifierlist_skill, 0);
           if ((int)eSkill > 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
-            pSkillTxt = D2Common::Skills::SkillsGetLine(eSkill);
+            pSkillTxt = D2Common::Skills::GetLine(eSkill);
             if (pSkillTxt) {
               nProgressiveDamageType = pSkillTxt->prgdam;
               switch (nProgressiveDamageType) {
@@ -1075,7 +1075,7 @@ void __fastcall ReleaseChargeUpAttack(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
       }
 
       eD2Skills eSkillId = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_modifierlist_skill, 0);
-      D2SkillsTxt* pSkillsTxt = D2Common::Skills::SkillsGetLine(eSkillId);
+      D2SkillsTxt* pSkillsTxt = D2Common::Skills::GetLine(eSkillId);
       if (pSkillsTxt) {
         int nSkillLevel = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_modifierlist_level, 0);
         int nCurrentLevel = D2Common::Skills::GetSkillLevel(pUnit, D2Common::Skills::GetSkillByEnum(pUnit, eSkillId), 1);
@@ -2370,7 +2370,7 @@ BOOL __fastcall SrvDoFuncDragonFlight(::SGAMEDATA * pGame, D2UnitStrc * pUnit, e
     uint32_t nToHit = D2Common::Skills::CalcToHit(pUnit, eSkill, nSkillLvl) + D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_progressive_tohit, 0);
     sDamage.wResultFlags = UNIT::SUnitDmg::DamageCalcHitCheck(pGame, pUnit, pTarget, nToHit, 0);
     if (sDamage.wResultFlags & 1) {
-      sDamage.dwEnDmgPct = D2Common::Skills::SkillsGetSkillRange(eSkill, nSkillLvl);
+      sDamage.dwEnDmgPct = D2Common::Skills::GetSkillRange(eSkill, nSkillLvl);
       sFillKickDamage(pGame, &sDamage, pTarget, eSkill, nSkillLvl, pUnit);
     }
 

@@ -456,7 +456,7 @@ uint32_t __stdcall GetItemsTxtCode(struct D2UnitStrc * pUnit);
 int32_t __stdcall GetItemsTxtAlternateGfxIfExists(struct D2UnitStrc * pUnit);
 uint8_t __stdcall GetItemsTxtComponent(struct D2UnitStrc * pUnit);
 void __stdcall GetItemsTxtWidthAndHeight(struct D2UnitStrc * pUnit, char * pWidth, char * pHeight, char * szSourceFile, int32_t dwUnused2);
-eD2ItemTypes __stdcall ItemsGetType(uint32_t nItemClassId);
+eD2ItemTypes __stdcall GetType(uint32_t nItemClassId);
 uint8_t __stdcall GetItemsTxtLevel(struct D2UnitStrc * pUnit);
 uint32_t __stdcall CheckFlag(eD2ItemFlag neD2ItemFlag, eD2ItemFlag eD2ItemFlag2);
 void __stdcall SetServerSideFlag(uint32_t * bFlagsByte, uint32_t nFlagMask, int32_t bSet);
@@ -488,8 +488,8 @@ uint32_t __stdcall ItemTypesCheckEquivalence(uint32_t nItemClassId, eD2ItemTypes
 uint32_t __stdcall CheckItemTypeEquivalence(eD2ItemTypes eItemType1, eD2ItemTypes eItemType2);
 // @blizzard ITEMSIsA
 uint32_t __stdcall ITEMSIsA(struct D2UnitStrc * pUnit, eD2ItemTypes eItemType);
-uint32_t __stdcall ItemsGetBitFieldAnd0x01(uint32_t nItemClassId);
-uint32_t __stdcall ItemsGetBitFieldAnd0x02(uint32_t nItemClassId);
+uint32_t __stdcall GetBitFieldAnd0x01(uint32_t nItemClassId);
+uint32_t __stdcall GetBitFieldAnd0x02(uint32_t nItemClassId);
 // Returns dwFileIndex (offset 0x28) from D2UnitDataItemStrc. Halts if unit is null, not an item, or has no item data.
 int __stdcall GetItemDataFileIndex(struct D2UnitStrc * pUnit);
 void __stdcall SetItemDataFileIndex(struct D2UnitStrc * pUnit, DWORD dwFileIndex);
@@ -592,9 +592,9 @@ int32_t __stdcall GetItemsTxtWClass(struct D2UnitStrc * pUnit);
 int32_t __stdcall GetItemsTxtDw2HandedWClass(struct D2UnitStrc * pUnit);
 int32_t __stdcall IItemGetItemsTxtNormCode(struct D2UnitStrc * pUnit);
 uint8_t __stdcall GetItemsTxtRangeAdder(struct D2UnitStrc * pUnit);
-BOOL __stdcall ItemsConfirmWClass(uint32_t nClassId, int32_t dwWClass);
+BOOL __stdcall ConfirmWClass(uint32_t nClassId, int32_t dwWClass);
 BOOL __stdcall HasWeaponClass(struct D2UnitStrc * pUnit, int32_t dwWClass);
-BOOL __stdcall ItemsGetb2Handed(uint32_t nClassId);
+BOOL __stdcall Getb2Handed(uint32_t nClassId);
 // Tests whether two item units are the "same kind" of potion for stacking/auto-fill purposes. Returns 1 immediately if the two items share a class id; otherwise looks up each item's ItemsTxt line and checks whether BOTH item codes appear together within the same potion-code group. Scans three configured code-group tables (health, mana, and a third group) held in UINT_ARRAY_00744660 (each preceded by a count); returns 1 if both items fall into any one group, else 0. Returns 0 if either unit pointer is null.
 BOOL __stdcall CheckIfBothItemsAreSameTypeOfPotions(struct D2UnitStrc * pUnit, struct D2UnitStrc * pItemEx);
 // Computes the repair-price premium for all charged-skill stats (stat 0xCC) on an item. For each charged stat, if charges are not full, adds (maxCharges-curCharges)/maxCharges * (skillLevelCost * multiplier + costmult/costadd from Skills.txt) to the total. Returns total modifier to be added to item sell/repair price.
@@ -603,19 +603,19 @@ int32_t __fastcall CalcChargedSkillPriceModifier(struct D2UnitStrc * pUnit, int3
 // Provenance: 1.14d asm 00628e70; sole caller CalcTransactionCost 0062f81a passes (pItem, &nSellPrice, &nBuyPrice, &nRepairPrice, nMaxStack).
 void __fastcall AddStatCostsToPrices(struct D2UnitStrc * pItem, int * pnSellPrice, int * pnBuyPrice, int * pnRepairPrice, uint32_t nDivisor);
 int32_t __stdcall ItemsGetMaxStack(uint32_t nItemClassId);
-int32_t __stdcall ItemsGetSpawnStack(uint32_t nItemClassId);
-int32_t __stdcall ItemsGetMinStack(uint32_t nItemClassId);
-uint32_t __stdcall ItemsGetBitFieldAnd0x08(struct D2UnitStrc * pUnit);
+int32_t __stdcall GetSpawnStack(uint32_t nItemClassId);
+int32_t __stdcall GetMinStack(uint32_t nItemClassId);
+uint32_t __stdcall GetBitFieldAnd0x08(struct D2UnitStrc * pUnit);
 uint8_t __stdcall GetItemsTxtDurWarning(struct D2UnitStrc * pUnit);
-BOOL __stdcall ItemsGetHavInv(uint32_t nItemClassId);
-uint8_t __stdcall ItemsGetGemSockets(uint32_t nItemClassId);
-uint32_t __stdcall ItemsGetGemApplyType(uint32_t nItemClassId);
-uint32_t __stdcall ItemsGetBitFieldAnd0x04(uint32_t nItemClassId);
-uint32_t __stdcall ItemsIsNotQuestOrHammerType(uint32_t nItemClassId);
+BOOL __stdcall GetHavInv(uint32_t nItemClassId);
+uint8_t __stdcall GetGemSockets(uint32_t nItemClassId);
+uint32_t __stdcall GetGemApplyType(uint32_t nItemClassId);
+uint32_t __stdcall GetBitFieldAnd0x04(uint32_t nItemClassId);
+uint32_t __stdcall IsNotQuestOrHammerType(uint32_t nItemClassId);
 void __stdcall GetItemData0x1Cand0x20(struct D2UnitStrc * pUnit, int * pnParam1, int * pnParam2);
 void __stdcall SetItemData0x1Cand0x20(struct D2UnitStrc * pUnit, int32_t pWaypoint0, int32_t pWaypoint1);
-BOOL __stdcall ItemsCheckIfHasClass(uint32_t nItemClassId);
-BOOL __stdcall ItemsCheckTransmogrify(uint32_t nItemClassId);
+BOOL __stdcall CheckIfHasClass(uint32_t nItemClassId);
+BOOL __stdcall CheckTransmogrify(uint32_t nItemClassId);
 uint8_t __stdcall GetItemsTxtHitClass(struct D2UnitStrc * pUnit);
 // Static in Items.cpp (codegen-chosen: VC8 gives it its own register convention there).
 static void __stdcall WriteClampedValueToBitBuffer(struct D2BitBufferStrc * pBitBuffer, uint32_t nValue, int32_t nBits);

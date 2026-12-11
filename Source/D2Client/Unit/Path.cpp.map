@@ -270,7 +270,7 @@
         "UpdateUnitNameplate",
         "UpdateAndExecuteClient",
         "ClientFrameUpdate",
-        "ItemUpdateItemAnimation",
+        "UpdateItemAnimation",
         "UnitGetFromId",
         "FindServerSideUnit",
         "ProcessIncomingPacketBuffer",

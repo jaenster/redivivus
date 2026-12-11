@@ -31,7 +31,7 @@
       "calledFunctions": [
         "OutOfMemoryHandler",
         "vsprintf",
-        "LogManagerTraceToModuleLog",
+        "TraceToModuleLog",
         "SMemFormat64BitWithSeparators",
         "__security_check_cookie"
       ],

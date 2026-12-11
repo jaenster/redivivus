@@ -117,7 +117,7 @@ void __fastcall CreateUnitsForMissiles(struct D2RoomStrc * pRoom);
 // Client-side hit-test: determines whether a screen-space click at (nClickX,nClickY) lands on the given unit and whether that unit is a valid selection/interaction target for the local player. Honors split-screen border halves, skips uninteractable/hidden units, validates interactability (CanInteractWith / owned-pet / allied / active-skill select proc), then performs geometric containment using monster hit-test rectangle (monstats2 noGfxHitTest box), object collision/door sprite bounds, item run-mode + hold-alt rules, warp click areas, or per-piece sprite-bounds iteration for multi-piece gfx. Returns nonzero if the click selects the unit, 0 otherwise. pObjectsTxt out-param scratch.
 // @sourcefile .\UNIT\CUnit.cpp
 uint32_t __fastcall HitTestScreen(struct D2UnitStrc * pUnit, int32_t nClickX, int32_t nClickY, struct D2ObjectsTxt * pObjectsTxt);
-// Removes all items from pUnit's inventory: for each item, strips its stats from the owner via ItemRemoveItemStatsFromOwner, then removes it from the server-side hash table. If bCheckInventory!=0, skips items that are genuinely still in the inventory. Halts on type mismatch or broken inventory linkage.
+// Removes all items from pUnit's inventory: for each item, strips its stats from the owner via RemoveItemStatsFromOwner, then removes it from the server-side hash table. If bCheckInventory!=0, skips items that are genuinely still in the inventory. Halts on type mismatch or broken inventory linkage.
 void __fastcall FreeInventory(struct D2UnitStrc * pUnit, int32_t bCheckInventory);
 #endif // D2_MODULE_D2Client
 // 18 internal functions (defined in .cpp)

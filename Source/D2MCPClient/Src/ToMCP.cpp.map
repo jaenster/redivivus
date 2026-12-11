@@ -87,7 +87,7 @@
       "calledFunctions": [
         "SendCharCreate2",
         "SetD2GSJoinResult",
-        "MCPStateSetConnectionEstablished",
+        "SetConnectionEstablished",
         "sStringGetStringLength",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -736,7 +736,7 @@
       "calledFunctions": [
         "ReceiveCharCreate",
         "SetD2GSJoinResult",
-        "MCPStateSetConnectionEstablished"
+        "SetConnectionEstablished"
       ],
       "dh": "0e9b737f",
       "paramStorage": [
@@ -763,7 +763,7 @@
       "calledFunctions": [
         "ReceiveCharLogon",
         "SetD2GSJoinResult",
-        "MCPStateSetCharLogonSuccess"
+        "SetCharLogonSuccess"
       ],
       "dh": "16ed914f",
       "paramStorage": [
@@ -929,7 +929,7 @@
       "calledFunctions": [
         "ReceiveCharDelete",
         "SetD2GSJoinResult",
-        "MCPStateSetJoinGameSuccess"
+        "SetJoinGameSuccess"
       ],
       "dh": "37ef204b",
       "paramStorage": [
@@ -956,7 +956,7 @@
       "calledFunctions": [
         "ReceiveCharUpgrade",
         "SetD2GSJoinResult",
-        "MCPStateSetCreateGameSuccess"
+        "SetCreateGameSuccess"
       ],
       "dh": "0c0db84d",
       "paramStorage": [
@@ -983,7 +983,7 @@
       "calledFunctions": [
         "ReceiveUnknown3",
         "SetD2GSJoinResult",
-        "MCPStateSetListGameSuccess"
+        "SetListGameSuccess"
       ],
       "dh": "bad916ff",
       "paramStorage": [
@@ -1010,7 +1010,7 @@
       "calledFunctions": [
         "ReceiveUnknown4",
         "SetD2GSJoinResult",
-        "MCPStateSetCharDeleteSuccess"
+        "SetCharDeleteSuccess"
       ],
       "dh": "8532e346",
       "paramStorage": [
@@ -1063,7 +1063,7 @@
       "calledFunctions": [
         "ReceiveUnknown5",
         "SetD2GSJoinResult",
-        "MCPStateSetCharUpgradeSuccess"
+        "SetCharUpgradeSuccess"
       ],
       "dh": "ca6a35a7",
       "paramStorage": [
@@ -1090,7 +1090,7 @@
       "calledFunctions": [
         "ReceiveUnknown6",
         "SetD2GSJoinResult",
-        "MCPStateSetCharCreateSuccess"
+        "SetCharCreateSuccess"
       ],
       "dh": "866d8e8b",
       "paramStorage": [
@@ -1119,7 +1119,7 @@
         "SetD2GSJoinResult",
         "MakeIPV4AddressHumanFriendly",
         "SStrCopy",
-        "MCPStateSetD2GSConnectReady"
+        "SetD2GSConnectReady"
       ],
       "usedTypes": [
         "int32_t"
@@ -1203,7 +1203,7 @@
       "namespace": "D2MCPClient::McpConnect",
       "calledFunctions": [
         "ReceiveCreateQueue",
-        "MCPStateSetJoinTimestamp",
+        "SetJoinTimestamp",
         "SetIsMPCJoinSuccesfull"
       ],
       "dh": "65c416d4",

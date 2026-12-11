@@ -42,13 +42,13 @@
       "calledFunctions": [
         "Init",
         "SMemInitialize",
-        "SLogInit",
+        "Init",
         "SStrInitialize"
       ],
       "dh": "c49df5c0"
     },
     {
-      "name": "StormGetInstance",
+      "name": "GetInstance",
       "address": "0041bef0",
       "lines": [
         {
@@ -58,7 +58,7 @@
       ],
       "namespace": "Storm::Source::SSystem",
       "calledFunctions": [
-        "StormGetInstance"
+        "GetInstance"
       ],
       "dh": "b482faeb"
     },

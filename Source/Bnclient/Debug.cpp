@@ -67,7 +67,7 @@ int __stdcall SendClientId2() {
     abPacketBuf.dwServerVersion = 1;
     abPacketBuf.szComputerName[0] = '\0';
     abPacketBuf.szUserName[0] = '\0';
-    SIDSend(0x1e, (char*)&abPacketBuf, 0x16);
+    Send(0x1e, (char*)&abPacketBuf, 0x16);
     return 1;
 }
 

@@ -751,7 +751,7 @@
       ]
     },
     {
-      "name": "CelCmpGetDC6BlockFromGfxData",
+      "name": "GetDC6BlockFromGfxData",
       "address": "00601840",
       "lines": [
         {
@@ -761,7 +761,7 @@
       ],
       "namespace": "D2CMP::SRC::CelCmp",
       "calledFunctions": [
-        "CelCmpGetDC6BlockFromGfxData",
+        "GetDC6BlockFromGfxData",
         "D2MemFindLowestSetBit",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",

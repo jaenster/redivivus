@@ -1478,7 +1478,7 @@ static uint32_t __stdcall sLoadFromArchive(D2CelFileCacheEntryStrc * pCelEntry, 
 }
 
 // @sourcefile .\SRC\SpriteCache.cpp
-void __fastcall SpriteCacheFreeMemory2(D2GfxMemoryStrc * pGfxMemory) {
+void __fastcall FreeMemory2(D2GfxMemoryStrc * pGfxMemory) {
     int nCounter = pGfxMemory->nCounter;
     while (true) {
       D2SpriteCacheEntryStrc* nEvictResult;
@@ -1587,7 +1587,7 @@ void __stdcall GfxInitCelDataCache(D2PoolManagerStrc * nFlags, uint32_t dwCacheB
     memset(&gaGfxHashTable, 0, sizeof(gaGfxHashTable));
     GfxHash::InitHashTable(&gaGfxHashTable);
     if (D2GfxMemoryStrc_0089db60.pfnReleaseEntry) {
-      SpriteCacheFreeMemory2(&D2GfxMemoryStrc_0089db60);
+      FreeMemory2(&D2GfxMemoryStrc_0089db60);
       memset(&D2GfxMemoryStrc_0089db60, 0, sizeof(D2GfxMemoryStrc_0089db60));
     }
 
@@ -1647,7 +1647,7 @@ void __stdcall Shutdown(int32_t bReleaseMemory) {
     }
 #endif
     if (bReleaseMemory && D2GfxMemoryStrc_0089db60.pfnReleaseEntry) {
-      SpriteCacheFreeMemory2(&D2GfxMemoryStrc_0089db60);
+      FreeMemory2(&D2GfxMemoryStrc_0089db60);
     }
 
     memset(&D2GfxMemoryStrc_0089db60, 0, sizeof(D2GfxMemoryStrc_0089db60));
@@ -1821,7 +1821,7 @@ int __stdcall GetOrLoadSprite(D2GfxDataStrc * pGfxData, int32_t bCheckOnly, int3
 
     pGfxData->pDC6Block = 0;
     if (pGfxData->pDC6) {
-      pGfxData->pDC6Block = CelCmp::CelCmpGetDC6BlockFromGfxData(pGfxData);
+      pGfxData->pDC6Block = CelCmp::GetDC6BlockFromGfxData(pGfxData);
       return 1;
     }
 
@@ -1921,7 +1921,7 @@ BOOL __stdcall PrecacheSpriteSync(D2GfxDataStrc * pGfxData) {
       exit(-1);
     }
     if (pGfxData->pDC6) {
-      nDC6BlockResult = CelCmp::CelCmpGetDC6BlockFromGfxData(pGfxData);
+      nDC6BlockResult = CelCmp::GetDC6BlockFromGfxData(pGfxData);
       pGfxData->pDC6Block = nDC6BlockResult;
       return 1;
     }

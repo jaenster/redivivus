@@ -192,7 +192,7 @@ DWORD __stdcall sServerThread(D2QServerStrc * pQServer) {
               QSBanByAddr(pQServer, (in_addr*)&sBuffers.sClientAddr.sin_addr, ".\\Src\\QServer\\QServer98.cpp", 0x138);
               Safesock::CloseSocket(hAccepted);
             } else if (!CheckIpConnectionRate(pQServer, (in_addr*)&sBuffers.sClientAddr.sin_addr)) {
-              LogManager::LogManagerTraceToModuleLog("HACK", "[HACKLIST] sServerThread(spamming server with reconnects)");
+              LogManager::TraceToModuleLog("HACK", "[HACKLIST] sServerThread(spamming server with reconnects)");
               BanIpAddress(pQServer, ".\\Src\\QServer\\QServer98.cpp", sBuffers.sClientAddr.sin_addr, 0x142);
               Safesock::CloseSocket(hAccepted);
             } else {

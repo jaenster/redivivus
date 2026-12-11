@@ -2148,7 +2148,7 @@
       ]
     },
     {
-      "name": "OnBeltChangedNoOp",
+      "name": "OnBeltChanged",
       "address": "0063c550",
       "lines": [
         {
@@ -2158,7 +2158,7 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "OnBeltChangedNoOp"
+        "OnBeltChanged"
       ],
       "usedTypes": [
         "D2InventoryStrc"

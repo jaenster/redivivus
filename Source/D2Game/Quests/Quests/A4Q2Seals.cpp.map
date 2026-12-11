@@ -20,7 +20,7 @@
         "FindSpawnableLocation",
         "CreateUnit",
         "ToggleHasPortalFlagRoom",
-        "ObjOpDiabloSealActivateKillChaos"
+        "OperateFuncDiabloSealActivateKillChaos"
       ],
       "usedTypes": [
         "D2ObjectOperateFnArg",
@@ -46,7 +46,7 @@
       ]
     },
     {
-      "name": "ObjOpA4Q2DiabloSealCreateGlow1",
+      "name": "OperateFuncA4Q2DiabloSealCreateGlow1",
       "address": "005b6b70",
       "lines": [
         {
@@ -56,7 +56,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "ObjOpA4Q2DiabloSealCreateGlow1",
+        "OperateFuncA4Q2DiabloSealCreateGlow1",
         "GetQuestDataByQuestNoInternal",
         "GetCoords",
         "sCreateSealGlow"
@@ -77,7 +77,7 @@
       ]
     },
     {
-      "name": "ObjOpA4Q2DiabloSealCreateGlow2",
+      "name": "OperateFuncA4Q2DiabloSealCreateGlow2",
       "address": "005b6bc0",
       "lines": [
         {
@@ -87,7 +87,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "ObjOpA4Q2DiabloSealCreateGlow2",
+        "OperateFuncA4Q2DiabloSealCreateGlow2",
         "GetQuestDataByQuestNoInternal",
         "GetCoords",
         "sCreateSealGlow"
@@ -108,7 +108,7 @@
       ]
     },
     {
-      "name": "ObjOpA4Q2DiabloSealCreateGlow3",
+      "name": "OperateFuncA4Q2DiabloSealCreateGlow3",
       "address": "005b6c10",
       "lines": [
         {
@@ -118,7 +118,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
-        "ObjOpA4Q2DiabloSealCreateGlow3",
+        "OperateFuncA4Q2DiabloSealCreateGlow3",
         "GetQuestDataByQuestNoInternal",
         "GetCoords",
         "sCreateSealGlow"

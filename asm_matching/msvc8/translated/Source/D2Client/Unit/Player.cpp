@@ -275,7 +275,7 @@ void __fastcall OnStatChanged(uint32_t dwUnused, D2UnitStrc * pUnit, D2UnitStrc 
               D2Common::Skills::RemoveSkillCallback(pUnit, nSkillId, ".\\UNIT\\Player.cpp", 0xdd);
             }
           } else if (!pSkill) {
-            D2SkillsTxt* pSkillsTxt = D2Common::Skills::SkillsGetLine((eD2Skills)nSkillId);
+            D2SkillsTxt* pSkillsTxt = D2Common::Skills::GetLine((eD2Skills)nSkillId);
             if (eUnitStat == UNITSTAT_item_nonclassskill || pSkillsTxt && (int)pSkillsTxt->charclass == D2Common::Units::GetClassIdInline(pUnit)) {
               D2Common::Skills::AddSkill(pUnit, nSkillId, 0, 0, ".\\UNIT\\Player.cpp", 0xe8);
             }
@@ -477,7 +477,7 @@ static inline void FreeUnitLightMap(D2UnitStrc * pUnit) {
 }
 
 static void sHandlePlayerDeath(D2UnitStrc * pUnit) {
-    ItemResetWeaponHandClassIds();
+    ResetWeaponHandClassIds();
     D2Common::PATH::DynamicPath::SetCorpseCollision(pUnit, 0);
     CUnit::SetDeadFlag(pUnit);
     if (pUnit) {
@@ -2023,7 +2023,7 @@ void __fastcall HandlePlayerDeath(D2GSPacketSrv0x74 * pDeathMsg) {
           exit(-1);
         }
 
-        ItemRemoveItemStatsFromOwner(pItem, pUnit, 0, 0);
+        RemoveItemStatsFromOwner(pItem, pUnit, 0, 0);
         eBodyLoc = D2Common::ITEMS::Items::GetBodyLocation(pItem);
         D2Common::INVENTORY::Inventory::Unknown5(pInventory, (uint32_t)eBodyLoc);
         Engine::Gfx::LoadUnitModeCof(pUnit, 0);

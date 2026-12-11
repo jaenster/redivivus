@@ -225,7 +225,7 @@ int __stdcall SendChatMessageWide(uint16_t * wszText) {
       return 1;
     }
 
-    return ChatDlg::OOGUtilSendChatMessage(szMultiByte, 0);
+    return ChatDlg::SendChatMessage(szMultiByte, 0);
 }
 
 int __fastcall Unknown1(uint32_t * pFlags, int nValue) {
@@ -262,12 +262,12 @@ uint32_t __fastcall CheckCharacterLevel(uint8_t * pszLevelChars) {
     return (uint32_t)((int)(byLevelDigit - 0x30) > nMaxLevelDiff);
 }
 
-// OOGMenuAddGameToCache(pGameInfo = g_CharSelectBuffer): append one realm game to the JOIN-screen
+// AddGameToCache(pGameInfo = g_CharSelectBuffer): append one realm game to the JOIN-screen
 // display cache (stride 0x3b per entry, count=nGameListDifficultyFilter). Dedups on (u16)pGameInfo[+8]=gameid.
 // Copies: +8 gameid -> gwGameListCacheEntryPort; +0x14 -> gwOOGLobbyScreenState; +0x1c -> gszLanGameListEntryName;
 // +0x2c -> gszLanGameListEntryDescription. Called once per incoming MCP 0x05 game packet from JoinOrCreateGame.
 // 1.14d mac: 002d7ca6
-void __fastcall OOGMenuAddGameToCache(D2McpGameInfoStrc * pGameInfo) {
+void __fastcall AddGameToCache(D2McpGameInfoStrc * pGameInfo) {
     int nCount = nGameListDifficultyFilter;
     for (int nIndex = 0; nIndex < nCount; nIndex++) {
       if (gbLanGameListEntryNamePadding2[nIndex].nJoinId == (uint16_t)pGameInfo->dwGameId) {
@@ -284,7 +284,7 @@ void __fastcall OOGMenuAddGameToCache(D2McpGameInfoStrc * pGameInfo) {
 }
 
 // 1.14d mac: 002d7a8f
-void __stdcall OOGMenuRefreshGameListDisplay() {
+void __stdcall RefreshGameListDisplay() {
     char szSelectedName[256];
     char szPortText[16];
     if (!gpOOGGameListTextBox) {
@@ -336,7 +336,7 @@ void __fastcall SetPendingJoinGame(char * szText, uint16_t wRequestId) {
 }
 
 // 1.14d mac: 002d81ce
-void __stdcall OOGMenuRequestGameInfo() {
+void __stdcall RequestGameInfo() {
     if (gnPendingGameInfoCharIndex == -1) {
       return;
     }
@@ -369,7 +369,7 @@ static void sShowGameListEntryDetails(int32_t nEntryIndex) {
 
 // Displays game details in the lobby textbox. Shows game description, elapsed time (HH:MM:SS), level restrictions (single level or range), max players, and iterates through all players to display their names and levels with class-specific formatting (Amazon/Sorceress/Necromancer/Paladin/Barbarian/Druid/Assassin). All formatted strings are written to a 256-byte buffer before being added to the display.
 // 1.14d mac: 002d85e8
-void __fastcall OOGMenuDisplayGameDetails(D2McpGameInfoStrc * pGameInfo) {
+void __fastcall DisplayGameDetails(D2McpGameInfoStrc * pGameInfo) {
     char szLine[256];
     if (!gpOogGameListDetailsPanelControl) {
       return;
@@ -533,7 +533,7 @@ void __stdcall ParseMaxPlayersEditBox() {
 }
 
 // 1.14d mac: 002da315
-void __stdcall OOGUtil() {
+void __stdcall GetLevelRestriction() {
     char szAscii[8];
     uint16_t* pwszValue = D2Win::Src::D2WinEditBox::FormsTextInputGetValue(&gUILevelRestrictionEditBox->sControl);
     D2Lang::WideCharToUTF8(szAscii, (const UnicodeChar*)pwszValue, 5);
@@ -851,7 +851,7 @@ int __stdcall ProcessGameListEntry(D2ControlStrc * pControl) {
       Fog::Src::String::FogString::SMemTitleCaseString(aGameName);
       int32_t bHasPeerName = D2MCPClient::McpConnect::HasPeerName();
       if (bHasPeerName) {
-        ChatDlg::OOGMenuJoinGame(0, (char*)aPassword, aGameName, nullptr);
+        ChatDlg::JoinGame(0, (char*)aPassword, aGameName, nullptr);
         UIMenuDestroyLobbyAndJoinGameForms();
         pwszLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(0x147b);
         ChatDlg::UIMenuPrintSmallTitleOnCenterScreen(pwszLocaleStr, nullptr);
@@ -865,7 +865,7 @@ int __stdcall ProcessGameListEntry(D2ControlStrc * pControl) {
           nCmp = strcmp(gbLanGameListEntryNamePadding[nEntryIdx].szName, (char*)aPassword);
           if (!nCmp) {
             pbEntryName = Fog::Src::Safesock::MakeIPV4AddressHumanFriendly(gbLanGameListEntryNamePadding[nEntryIdx].dwIpAddr);
-            ChatDlg::OOGMenuJoinGame(gbLanGameListEntryNamePadding[nEntryIdx].nJoinId, (char*)aPassword, aGameName, pbEntryName);
+            ChatDlg::JoinGame(gbLanGameListEntryNamePadding[nEntryIdx].nJoinId, (char*)aPassword, aGameName, pbEntryName);
             UIMenuDestroyLobbyAndJoinGameForms();
             pwszLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(0x147b);
             ChatDlg::UIMenuPrintSmallTitleOnCenterScreen(pwszLocaleStr, nullptr);
@@ -881,7 +881,7 @@ int __stdcall ProcessGameListEntry(D2ControlStrc * pControl) {
         nEntryIdx = strcmp(sGameEntry.szGameName, (char*)aPassword);
         if (!nEntryIdx) {
           pbEntryName = Fog::Src::Safesock::MakeIPV4AddressHumanFriendly(sGameEntry.dwIpAddress);
-          ChatDlg::OOGMenuJoinGame(sGameEntry.nPort, (char*)aPassword, aGameName, pbEntryName);
+          ChatDlg::JoinGame(sGameEntry.nPort, (char*)aPassword, aGameName, pbEntryName);
           UIMenuDestroyLobbyAndJoinGameForms();
           pwszLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(0x147b);
           ChatDlg::UIMenuPrintSmallTitleOnCenterScreen(pwszLocaleStr, nullptr);
@@ -1517,15 +1517,15 @@ void __stdcall RequestGameListFromServer() {
       }
     }
 
-    OOGMenuRefreshGameListDisplay();
+    RefreshGameListDisplay();
 }
 
-// OOGMenuRequestGameList: realm JOIN-screen list refresh (polled every 15s by JoinOrCreateGame).
+// RequestGameList: realm JOIN-screen list refresh (polled every 15s by JoinOrCreateGame).
 // If nScreenToShow != 2 (TCP/IP/LAN): reads local provider cache via RequestGameListFromServer
 // (BNCS SID_GETADVLISTEX / g_pBNetGameListData, 32-byte-header format).
 // If nScreenToShow == 2 (REALM/Battle.net): sends MCP 0x05 GAMELIST request (reqid=CreateJoinGameRequestId)
 // over d2cs; server replies with one 0x05 packet per game + a token=-2 terminator (see ReceiveGameList).
-void __stdcall OOGMenuRequestGameList() {
+void __stdcall RequestGameList() {
     uint32_t aRequestBuf[6];
     gpChatFormList = 0x3;
     nGameListDifficultyFilter = 0;
@@ -1731,7 +1731,7 @@ void __stdcall UIMenuWaitInLine() {
       wszPositionString[nClearIter] = L'\0';
     }
 
-    uint32_t dwJoinTimestamp = D2MCPClient::McpConnect::MCPStateGetJoinTimestamp();
+    uint32_t dwJoinTimestamp = D2MCPClient::McpConnect::GetJoinTimestamp();
     sprintf(szTimestampBuffer, "%d ", dwJoinTimestamp);
     D2Lang::toUnicode(wszPositionString, szTimestampBuffer, 0x32);
     /* locale 11026 - Your position in line is: */ pwszClearCursor = D2Lang::StrTable::strtable::GetLocaleString(0x2b12);
@@ -1812,7 +1812,7 @@ int __stdcall EditBoxInputRefreshGameListForLevelRestriction(void * pUnknown) {
     return 1;
 }
 
-// Prepares and sends MCP game creation packet (0x02). Validates game name input, reads difficulty/max players/level restrictions from UI controls, converts wide strings to multibyte, applies title casing, and constructs the 71-byte mcp0x03data packet. For Battle.net connections, saves registry settings and displays "Please Wait" message. For TCP/IP, creates the game directly via OOGMenuCreateGame with local IP.
+// Prepares and sends MCP game creation packet (0x02). Validates game name input, reads difficulty/max players/level restrictions from UI controls, converts wide strings to multibyte, applies title casing, and constructs the 71-byte mcp0x03data packet. For Battle.net connections, saves registry settings and displays "Please Wait" message. For TCP/IP, creates the game directly via CreateGame with local IP.
 BOOL __stdcall MCPPrepareGameCreatePacket(D2ControlStrc * pControl) {
     char szGameName[256];
     mcp0x03data sGameCreatePacket;
@@ -1908,7 +1908,7 @@ BOOL __stdcall MCPPrepareGameCreatePacket(D2ControlStrc * pControl) {
         }
       }
 
-      ChatDlg::OOGMenuCreateGame(&sGameCreatePacket, Fog::Src::Safesock::GetLocalIp());
+      ChatDlg::CreateGame(&sGameCreatePacket, Fog::Src::Safesock::GetLocalIp());
       if (!D2MCPClient::McpConnect::HasPeerName()) {
         ChatDlg::UIMenuPrintSmallTitleOnCenterScreen(D2Lang::StrTable::strtable::GetLocaleString(0x147b), nullptr);
         UpdateGameListFilter();
@@ -2191,7 +2191,7 @@ void __stdcall UIMenuJoinGame() {
     DWORD dwElapsed = GetTickCount() - gdwJoinGameListRefreshTick;
     if (dwElapsed >= 5000) {
       gdwJoinGameListRefreshTick += dwElapsed;
-      OOGMenuRequestGameList();
+      RequestGameList();
     }
 
     D2Win::Src::D2WinMain::SetFocusedControl(&gpOogGamePasswordEditControl->sControl);
@@ -2378,7 +2378,7 @@ char * OOGUtilitiesStrChr(uint32_t * szString, int nChar) {
 }
 
 // Returns the account part of a Battle.net user string "Character*Account": the text after '*', or szUserName itself when there is no '*' or nothing follows it.
-// Provenance: SStrChr(szUserName,'*') at 00446820; OOGUtilSendChatMessage whispers "/whisper *%s" with its result (00442905).
+// Provenance: SStrChr(szUserName,'*') at 00446820; SendChatMessage whispers "/whisper *%s" with its result (00442905).
 // 1.14d mac: 002d47d3
 char * __fastcall GetAccountName(char * szUserName) {
     char* pszAccountName;
@@ -2418,7 +2418,7 @@ int __stdcall CheckUsername1(D2ControlMsg * pControlMsg) {
     if (nLength) {
       int nSendResult;
       D2Lang::Unicode::UNISYS::WideToMultiByte(szMessage, (uint16_t*)pwszInput, 0x100);
-      nSendResult = ChatDlg::OOGUtilSendChatMessage(szMessage, 0);
+      nSendResult = ChatDlg::SendChatMessage(szMessage, 0);
       return nSendResult;
     }
 
@@ -2437,7 +2437,7 @@ int __stdcall CheckUsername2(D2ControlMsg * pControlMsg) {
     if (nLength) {
       int nSendResult;
       D2Lang::Unicode::UNISYS::WideToMultiByte(szMessage, (uint16_t*)pwszInput, 0x100);
-      nSendResult = ChatDlg::OOGUtilSendChatMessage(szMessage, 1);
+      nSendResult = ChatDlg::SendChatMessage(szMessage, 1);
       return nSendResult;
     }
 
@@ -2460,7 +2460,7 @@ int __stdcall CheckUsername3(D2ControlMsg * pControlMsg) {
           if (dwTickNow >= gdwLastChatSendTick + 1000) {
             gdwLastChatSendTick = dwTickNow;
             sprintf(szFormattedMsg, "/me %s", szMessage);
-            ChatDlg::OOGUtilSendChatMessage(szFormattedMsg, 0);
+            ChatDlg::SendChatMessage(szFormattedMsg, 0);
           }
         }
       }

@@ -494,7 +494,7 @@ BOOL __fastcall CltStFuncCheckTargetIsUnclaimedGroundItem(D2UnitStrc * pUnit, eD
       return 0;
     }
 
-    uint32_t nItemBitField = D2Common::ITEMS::Items::ItemsGetBitFieldAnd0x02(UnitGetClass(pTargetItem));
+    uint32_t nItemBitField = D2Common::ITEMS::Items::GetBitFieldAnd0x02(UnitGetClass(pTargetItem));
     if (!nItemBitField) {
       return 0;
     }

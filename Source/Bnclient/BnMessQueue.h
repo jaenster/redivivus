@@ -28,22 +28,22 @@ D2_PACKED_BEGIN struct __attribute__((packed)) BnMessQueue {
 namespace Bnclient {
 
 // Function declarations
-void __stdcall BNMessQueueShutdownThunk();
+void __stdcall ShutdownThunk();
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Bnclient)
 // Initializes Battle.net message queue. Resets global queue pointers (nLobbyChatCurrentMessage, nLobbyChatQueueMessages), connection state flag, and critical section for thread-safe queue access.
-void __stdcall BNMessQueueInit();
+void __stdcall Init();
 // Shuts down Battle.net message queue. Deletes critical section at lpCriticalSection_00882004.
-void __stdcall BNMessQueueShutdown();
-int __fastcall BNMessQueueEnqueueBytes(int32_t nEventType, char * pBytes, uint32_t nSize);
-BOOL __fastcall BNMessQueueEnqueueString(int32_t nEventType, char * szMessage);
+void __stdcall Shutdown();
+int __fastcall EnqueueBytes(int32_t nEventType, char * pBytes, uint32_t nSize);
+BOOL __fastcall EnqueueString(int32_t nEventType, char * szMessage);
 // Dequeues next Battle.net lobby chat message. Thread-safe dequeue from global linked list (nLobbyChatCurrentMessage). Copies message buffer to output, returns data size. Returns 0 if queue empty.
-uint32_t __fastcall BNMessQueueDequeueMessage(int * pMessageTypeOut, void * pBufferOut);
-int __stdcall BNMessQueueClearAll();
-BOOL __fastcall BNMessQueueSetStateIfZero(int32_t nState);
-int __fastcall BNMessQueueSetStateWithString(int32_t nState, char * szMessage);
-BOOL __fastcall SIDSetStateFlag1(int32_t nState);
-int __fastcall SIDSetStateFlag2(uintptr_t nData);
+uint32_t __fastcall DequeueMessage(int * pMessageTypeOut, void * pBufferOut);
+int __stdcall ClearAll();
+BOOL __fastcall SetStateIfZero(int32_t nState);
+int __fastcall SetStateWithString(int32_t nState, char * szMessage);
+BOOL __fastcall SetStateFlag1(int32_t nState);
+int __fastcall SetStateFlag2(uintptr_t nData);
 #endif // D2_MODULE_Bnclient
 
 } // namespace Bnclient

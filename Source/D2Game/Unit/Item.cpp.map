@@ -119,7 +119,7 @@
       ]
     },
     {
-      "name": "ItemClearFlagsAndCommands",
+      "name": "ClearFlagsAndCommands",
       "address": "005979b0",
       "lines": [
         {
@@ -129,7 +129,7 @@
       ],
       "namespace": "D2Game::UNIT::Item",
       "calledFunctions": [
-        "ItemClearFlagsAndCommands",
+        "ClearFlagsAndCommands",
         "EditItemDataD2ItemCmd",
         "EditItemDataItemFlag"
       ],
@@ -151,7 +151,7 @@
       ]
     },
     {
-      "name": "ItemHasPendingInventoryUpdates",
+      "name": "HasPendingInventoryUpdates",
       "address": "00597a20",
       "lines": [
         {
@@ -161,7 +161,7 @@
       ],
       "namespace": "D2Game::UNIT::Item",
       "calledFunctions": [
-        "ItemHasPendingInventoryUpdates",
+        "HasPendingInventoryUpdates",
         "GetUpdates",
         "GetUpdatesUUid",
         "FindUnitFromTable",
@@ -186,7 +186,7 @@
       ]
     },
     {
-      "name": "ItemClearBodyLocForPendingCmd",
+      "name": "ClearBodyLocForPendingCmd",
       "address": "00597aa0",
       "lines": [
         {
@@ -196,7 +196,7 @@
       ],
       "namespace": "D2Game::UNIT::Item",
       "calledFunctions": [
-        "ItemClearBodyLocForPendingCmd",
+        "ClearBodyLocForPendingCmd",
         "CheckItemDataD2ItemCmd",
         "SetBodyLoc",
         "CheckItemFlag"
@@ -213,7 +213,7 @@
       ]
     },
     {
-      "name": "ItemProcessInventoryUpdates",
+      "name": "ProcessInventoryUpdates",
       "address": "00597b00",
       "lines": [
         {
@@ -223,7 +223,7 @@
       ],
       "namespace": "D2Game::UNIT::Item",
       "calledFunctions": [
-        "ItemProcessInventoryUpdates",
+        "ProcessInventoryUpdates",
         "RefreshInventory",
         "GetUpdates",
         "GetUpdatesUUid",
@@ -231,7 +231,7 @@
         "CheckItemDataD2ItemCmd",
         "SetBodyLoc",
         "CheckItemFlag",
-        "ItemClearFlagsAndCommands",
+        "ClearFlagsAndCommands",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",

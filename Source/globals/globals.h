@@ -742,7 +742,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GameListEntryStrc {
     /* 0x01 */ char szName[16];
     /* 0x11 */ char szDescription[32];
     /* 0x31 */ uint16_t wDisplayedCount; // printed with itoa radix 10 in the list
-    /* 0x33 */ uint16_t nJoinId; // first argument to OOGMenuJoinGame; deduplication key
+    /* 0x33 */ uint16_t nJoinId; // first argument to JoinGame; deduplication key
     /* 0x35 */ uint16_t unk0x35;
     /* 0x37 */ uint32_t dwIpAddr; // to MakeIPV4AddressHumanFriendly
 }; D2_PACKED_END

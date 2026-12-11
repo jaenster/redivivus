@@ -1391,7 +1391,7 @@ BOOL __fastcall SrvDoFuncHolyFreeze(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2
 using ::D2Common::Skills::TXT_Skills_GetLineInline;
 
 // Redemption effect on one corpse. Checks pCorpse is a selectable corpse, optionally rolls a chance check against calc[0], then heals pUnit by calc[1] life and calc[2] mana (both capped to txt max), sets STATE_redeemed on the corpse, and clears its CANBEATTACKED/TARGETABLE flags. Returns 1 if redemption was applied.
-// Called from MissModeRedemptionHitNoMana/WithMana and AuraCallbackRedemption.
+// Called from RedemptionHitNoMana/WithMana and AuraCallbackRedemption.
 inline BOOL __fastcall ApplyRedemptionEffect(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pCorpse, eD2Skills eSkill, int32_t nSkillLvl, int32_t bSkipChanceRoll) {
     D2SkillsTxt* pSkillsTxt = TXT_Skills_GetLineInline(eSkill);
     if (!pSkillsTxt) {

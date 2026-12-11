@@ -322,7 +322,7 @@ void __thiscall CryptRSAPrepare(BigData * * ppKey, void * pModulusBytes, uint32_
     SBig::SBigFromBinary(ppKey[1], pExponentBytes, nExponentLen);
 }
 
-// Crypt::RSA::Process: one RSA operation in place on nDataLen bytes at pData. Loads the bytes into a BigData, computes SBigPowMod(out, in, ppKey[1] exponent, ppKey[0] modulus), writes the result back with SBigToBinaryBuffer and zero-fills any shorter tail; used for both signing (SSignatureGenerate) and verifying (SSignatureVerifyStreamFinish).
+// Crypt::RSA::Process: one RSA operation in place on nDataLen bytes at pData. Loads the bytes into a BigData, computes SBigPowMod(out, in, ppKey[1] exponent, ppKey[0] modulus), writes the result back with SBigToBinaryBuffer and zero-fills any shorter tail; used for both signing (SSignatureGenerate) and verifying (VerifyStreamFinish).
 // Provenance: 1.14d asm 004260a0; PPC Storm 1.10b symbol Process__Q25Crypt3RSAFPUcUl with the same callee set.
 // 1.14d mac: 000098dc
 void __thiscall CryptRSAProcess(BigData * * ppKey, uint8_t * pData, uint32_t nDataLen) {

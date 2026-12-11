@@ -495,7 +495,7 @@ void __fastcall CltCreateBlazeMissile(D2UnitStrc * pUnit) {
       nSkillLvl = 1;
     }
 
-    D2SkillsTxt* pSkillTxt = D2Common::Skills::SkillsGetLine(eSkill);
+    D2SkillsTxt* pSkillTxt = D2Common::Skills::GetLine(eSkill);
     int nMissileId;
     if (!(pSkillTxt && (nMissileId = pSkillTxt->cltmissile[1]) >= 0 && nMissileId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize)) {
       return;
@@ -620,7 +620,7 @@ int32_t __fastcall CltEventFuncChillingArmor(int32_t nParam1, D2UnitStrc * pUnit
         return 0;
       }
 
-      pSkillTxt = D2Common::Skills::SkillsGetLine(eSkill);
+      pSkillTxt = D2Common::Skills::GetLine(eSkill);
       if (!pSkillTxt) {
         return 0;
       }

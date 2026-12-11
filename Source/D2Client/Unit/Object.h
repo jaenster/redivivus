@@ -113,13 +113,13 @@ bool __fastcall ClientFuncTimedSpecial1Every20To30s(struct D2UnitStrc * pUnit);
 bool __fastcall ClientFuncOperateCycle10s(struct D2UnitStrc * pUnit);
 // ClientFn 0xb handler, slot 11 of gpObjectClientFunctionDispatchTable (called by ExecuteClientFunc). Does nothing; returns TRUE.
 // Provenance: 1.14d asm 004bdaf0.
-bool __fastcall ClientFuncNop0B(struct D2UnitStrc * pUnit);
+bool __fastcall ClientFuncUnknown1(struct D2UnitStrc * pUnit);
 // ClientFn 0xa handler, slot 10 of gpObjectClientFunctionDispatchTable (called by ExecuteClientFunc). From NU: enters OP for 3 s; from OP/ON: back to NU after 2.5..7.5 s (RollRange).
 // Provenance: 1.14d asm 004bdb00.
 bool __fastcall ClientFuncOperateCycle3s(struct D2UnitStrc * pUnit);
 // ClientFn 0x1 handler, slot 1 of gpObjectClientFunctionDispatchTable (called by ExecuteClientFunc). Does nothing; returns TRUE.
 // Provenance: 1.14d asm 004bdb90.
-bool __fastcall ClientFuncNop01(struct D2UnitStrc * pUnit);
+bool __fastcall ClientFuncUnknown2(struct D2UnitStrc * pUnit);
 // ClientFn 0x9 handler, slot 9 of gpObjectClientFunctionDispatchTable (called by ExecuteClientFunc). Once a second, removes the object from the client hash table when the player is more than 25 (GetCollisionDistance) away; returns FALSE when removed.
 // Provenance: 1.14d asm 004bdba0.
 bool __fastcall ClientFuncRemoveWhenPlayerFar(struct D2UnitStrc * pUnit);

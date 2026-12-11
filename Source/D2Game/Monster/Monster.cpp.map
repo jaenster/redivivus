@@ -708,7 +708,7 @@
         "SetSkill",
         "GetSkillByEnum",
         "SetSkillMode",
-        "OnInitMonsterNoOp3",
+        "OnInitMonster3",
         "GetMonPropTxtRecord",
         "ApplyPropertyToUnitStatsExpansion",
         "EquipSummonItems",

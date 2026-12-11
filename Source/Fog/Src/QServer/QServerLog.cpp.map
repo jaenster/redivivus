@@ -19,7 +19,7 @@
       "dh": "eb87dbb0"
     },
     {
-      "name": "QServerLog",
+      "name": "Log",
       "address": "006be300",
       "lines": [
         {
@@ -29,7 +29,7 @@
       ],
       "namespace": "Fog::Src::QServer::QServer",
       "calledFunctions": [
-        "QServerLog"
+        "Log"
       ],
       "dh": "1b69b5b7"
     }

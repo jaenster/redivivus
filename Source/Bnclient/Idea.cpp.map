@@ -163,7 +163,7 @@
       "dh": "c04312dc"
     },
     {
-      "name": "SIDIDEAEncryptDecrypt",
+      "name": "IDEAEncryptDecrypt",
       "address": "00524760",
       "lines": [
         {
@@ -173,7 +173,7 @@
       ],
       "namespace": "Bnclient",
       "calledFunctions": [
-        "SIDIDEAEncryptDecrypt",
+        "IDEAEncryptDecrypt",
         "IDEACrypt"
       ],
       "usedTypes": [

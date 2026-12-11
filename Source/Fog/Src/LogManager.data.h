@@ -16,7 +16,7 @@
 extern int gLogMessageQueueCount;
 
 // The high-res timer state: DeleteHighResTimerLock here, InitHighResTimer and
-// LogMgrGetHighResolutionTime in HighResTimer.cpp.
+// GetHighResolutionTime in HighResTimer.cpp.
 struct D2HighResTimestampStrc;
 extern D2HighResTimestampStrc gHighResTimerInitTimestamp;
 extern CRITICAL_SECTION gHighResTimerCS;

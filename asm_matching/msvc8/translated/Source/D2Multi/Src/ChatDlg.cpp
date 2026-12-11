@@ -2238,7 +2238,7 @@ int __stdcall WaitMCPThreadDonePump(int nFrameIndex) {
 // 1.14d mac: 002d098a
 int __stdcall PollMCPCharLogonPump(int nFrameIndex) {
     D2MCPClient::McpConnect::ReadAndParsePacket();
-    BOOL bCharLogonSuccess = D2MCPClient::McpConnect::MCPStateGetCharLogonSuccess();
+    BOOL bCharLogonSuccess = D2MCPClient::McpConnect::GetCharLogonSuccess();
 #if !defined(_WIN32) && D2_OS_MAC
     // The Mac build tests only bit 0 of the restore result.
     if (!bCharLogonSuccess && D2MCPClient::McpConnect::HasPeerName() && !(gnMCPConnectionRestoreResult & 1)) {
@@ -2254,7 +2254,7 @@ int __stdcall PollMCPCharLogonPump(int nFrameIndex) {
     }
 #endif
 
-    D2MCPClient::McpConnect::MCPStateSetCharLogonSuccess(0);
+    D2MCPClient::McpConnect::SetCharLogonSuccess(0);
     D2Win::Src::D2WinMain::ClearMessageLoopFlag();
     return 1;
 }
@@ -3006,7 +3006,7 @@ BOOL __stdcall OnPressLadderPageDown(D2ControlMsg * pControlMsg) {
 namespace D2Multi { namespace OOG { namespace ChatDlg {
 
 // 1.14d mac: 002d3b58
-void __stdcall GameListCallbackNoop() {
+void __stdcall GameListCallback() {
 
 }
 
@@ -3636,7 +3636,7 @@ void __stdcall CreateAllForms() {
 }
 
 // Battle.net game creation and joining functions - handle both realm and open bnet modes
-uint32_t __fastcall OOGMenuCreateGame(mcp0x03data * pMcpData, char * szServerIp) {
+uint32_t __fastcall CreateGame(mcp0x03data * pMcpData, char * szServerIp) {
     void* nAddress;
     int32_t nHasPeer;
     uint16_t* pwszError;
@@ -3680,7 +3680,7 @@ uint32_t __fastcall OOGMenuCreateGame(mcp0x03data * pMcpData, char * szServerIp)
 
 // Battle.net game creation and joining functions - handle both realm and open bnet modes
 // 1.14d mac: 002d20b0
-BOOL __fastcall OOGMenuJoinGame(int16_t nJoinId, char * szGameName, char * szPassword, char * szServerIp) {
+BOOL __fastcall JoinGame(int16_t nJoinId, char * szGameName, char * szPassword, char * szServerIp) {
     OOGUtilities::gpChatFormList = 0x2;
     SetDestroyCallback(0, OOGUtilities::DisableControlCallback);
     OOGUtilities::D2IniData_multiplayer->nJOINID = nJoinId;
@@ -4012,7 +4012,7 @@ void __stdcall OpenLadderClassicSoftcore() {
     gnLadderCurrentFilterMode = 0x23;
     gnLadderScrollPageSize = 0x10;
     gnLadderEntryTotal = 1000;
-    D2MCPClient::McpConnect::SetGameListCallbacks((pfnMCPGameListEntry)HandleChatListClick, OOG::ChatDlg::GameListCallbackNoop);
+    D2MCPClient::McpConnect::SetGameListCallbacks((pfnMCPGameListEntry)HandleChatListClick, OOG::ChatDlg::GameListCallback);
 }
 
 // 1.14d mac: 002d3b5d
@@ -4048,7 +4048,7 @@ void __stdcall OpenLadderClassicHardcore() {
     gnLadderCurrentFilterMode = 0x23;
     gnLadderScrollPageSize = 0x10;
     gnLadderEntryTotal = 1000;
-    D2MCPClient::McpConnect::SetGameListCallbacks((pfnMCPGameListEntry)HandleChatListClick, OOG::ChatDlg::GameListCallbackNoop);
+    D2MCPClient::McpConnect::SetGameListCallbacks((pfnMCPGameListEntry)HandleChatListClick, OOG::ChatDlg::GameListCallback);
 }
 
 // 1.14d mac: 002d3c7d
@@ -4084,7 +4084,7 @@ void __stdcall OpenLadderExpansionSoftcore() {
     gnLadderCurrentFilterMode = 0x23;
     gnLadderScrollPageSize = 0x10;
     gnLadderEntryTotal = 1000;
-    D2MCPClient::McpConnect::SetGameListCallbacks((pfnMCPGameListEntry)HandleChatListClick, OOG::ChatDlg::GameListCallbackNoop);
+    D2MCPClient::McpConnect::SetGameListCallbacks((pfnMCPGameListEntry)HandleChatListClick, OOG::ChatDlg::GameListCallback);
 }
 
 // 1.14d mac: 002d3d9d
@@ -4120,7 +4120,7 @@ void __stdcall OpenLadderExpansionHardcore() {
     gnLadderCurrentFilterMode = 0x23;
     gnLadderScrollPageSize = 0x10;
     gnLadderEntryTotal = 1000;
-    D2MCPClient::McpConnect::SetGameListCallbacks((pfnMCPGameListEntry)HandleChatListClick, OOG::ChatDlg::GameListCallbackNoop);
+    D2MCPClient::McpConnect::SetGameListCallbacks((pfnMCPGameListEntry)HandleChatListClick, OOG::ChatDlg::GameListCallback);
 }
 
 // OnPress handler of a ladder-board button: destroys the chat forms (FreeAllForms), opens the ladder with OpenLadderClassicSoftcore, sets the ladder type byte g_nLadderFilterMode (0070cd62) = 9 and gnLadderBoardSelectedRank = 0; returns 1.
@@ -4553,22 +4553,22 @@ int __stdcall JoinOrCreateGame(DWORD dwUnused) {
               if (nGSRequestId == LastGameRequestId) {
                 const int32_t nResult = D2MCPClient::McpConnect::GetD2GSJoinResult();
                 if (nResult == 0x33) {
-                  OOGMenuRefreshGameListDisplay();
+                  RefreshGameListDisplay();
                   D2MCPClient::McpConnect::ClearCharSelectBuffer();
                 } else if (nResult == 0x32) {
                   UIMenuDestroyLobbyAndJoinGameForms();
                   AbleToJoinGameOrBanned(1);
                   D2MCPClient::McpConnect::ClearCharSelectBuffer();
                 } else if (pMcpCharBuf->nHasMoreData) {
-                  OOGMenuRefreshGameListDisplay();
+                  RefreshGameListDisplay();
                   D2MCPClient::McpConnect::ClearCharSelectBuffer();
                 } else {
-                  OOGMenuAddGameToCache(pMcpCharBuf);
+                  AddGameToCache(pMcpCharBuf);
                   D2MCPClient::McpConnect::ClearCharSelectBuffer();
                 }
               } else {
                 if (nGSRequestId == gwLastGameInfoRequestId) {
-                  OOGMenuDisplayGameDetails(pMcpCharBuf);
+                  DisplayGameDetails(pMcpCharBuf);
                 }
                 D2MCPClient::McpConnect::ClearCharSelectBuffer();
               }
@@ -4737,14 +4737,14 @@ int __stdcall JoinOrCreateGame(DWORD dwUnused) {
         if (dwElapsed >= 15000) {
           gdwOOGLobbyGameListRefreshTick += dwElapsed;
           bPolled = 1;
-          OOGMenuRequestGameList();
+          RequestGameList();
         }
       }
       dwElapsed = GetTickCount() - gdwLastGameInfoPollTick;
       if (dwElapsed >= 1000) {
         gdwLastGameInfoPollTick += dwElapsed;
         bPolled = 1;
-        OOGMenuRequestGameInfo();
+        RequestGameInfo();
       }
 
       ChatDlg::ProcessPendingMessages();
@@ -4757,7 +4757,7 @@ int __stdcall JoinOrCreateGame(DWORD dwUnused) {
 
 // Attempts to restore MCP connection: displays connection message, creates thread if peer data exists, sends CharLogon packet. Returns 1 on success, 0 on failure.
 // 1.14d mac: 002d09d1
-uint32_t __stdcall OOGMenuRestoreMCPConnection() {
+uint32_t __stdcall RestoreMCPConnection() {
     if (D2IniData_multiplayer->szCharacterRealm[0] == '\0') {
       return 1;
     }
@@ -4922,7 +4922,7 @@ int __fastcall RunChatLobbyScreen(D2IniConfigStrc * pD2IniConfig) {
 
     gbIsChannelScreen = (uint32_t)(OOGUtilities::D2IniData_multiplayer->nScreenToShow == 4);
     D2Win::Src::D2WinMain::SetControlVisible(&gpLobbyForm0.pCtlLobbyLadderButton->sControl, (uint32_t)!gbIsChannelScreen);
-    if (OOGUtilities::OOGMenuRestoreMCPConnection()) {
+    if (OOGUtilities::RestoreMCPConnection()) {
       sprintf(szRealmAndName, "%s,%s", pD2IniConfig->szCharacterRealm, pD2IniConfig->szNAME);
       dwFlags = 0;
       if (pD2IniConfig->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Expansion) {
@@ -5075,7 +5075,7 @@ static __forceinline int OOGUTIL_FindReplyMessage(char * szText, char * szCopy, 
 }
 
 // codegen-chosen: the typed line first and the command second, the original's register order
-static uint32_t sOOGUtilHandleReplyCommand(char * szText, char * szCommand) {
+static uint32_t sHandleReplyCommand(char * szText, char * szCommand) {
     const size_t nCommandLen = strlen(szCommand);
     if (!sSomeStrCompare(szText, szCommand)) {
       if (szText[nCommandLen] == ' ' || !szText[nCommandLen]) {
@@ -5154,13 +5154,13 @@ BOOL __stdcall ChatDlgFreeFormsAndOpenChannelDialog(D2ControlMsg * pControlMsg) 
 namespace D2Multi { namespace ChatDlg {
 
 // The Mac build inlines this into ChatSendOutOfGameMessage (1.14d mac: 002d269b).
-void __fastcall OOGUtilHandleChatCommands(char * szText) {
+void __fastcall HandleChatCommands(char * szText) {
     sAppendChatToHistory(szText);
-    if (sOOGUtilHandleReplyCommand(szText, "/r")) {
+    if (sHandleReplyCommand(szText, "/r")) {
       return;
     }
 
-    if (sOOGUtilHandleReplyCommand(szText, "/reply")) {
+    if (sHandleReplyCommand(szText, "/reply")) {
       return;
     }
 
@@ -5279,7 +5279,7 @@ namespace D2Multi { namespace OOGUtilities {
 int __stdcall ChatSendOutOfGameMessage() {
     uint16_t* wszTitle;
     if (gszOogChatInputBuffer[0] == '/') {
-      ChatDlg::OOGUtilHandleChatCommands(gszOogChatInputBuffer);
+      ChatDlg::HandleChatCommands(gszOogChatInputBuffer);
     } else {
       BOOL bConnected;
       bConnected = pNetworkUnknown->pfnIsSocketConnected();
@@ -5303,8 +5303,8 @@ int __stdcall ChatSendOutOfGameMessage() {
     return 1;
 }
 
-// OnPress of the OK button (form 0x27, record 0070d5a0, string 0x13ee) of the chat password/CD-key warning popup that OOGUtilSendChatMessage opens: calls ChatSendOutOfGameMessage (the caller already emptied gszOogChatInputBuffer) and closes the popup (FormsFreeListEx); returns 1.
-// Provenance: asm 004428b0..004428bf (RET 4); popup built by UIMenuDrawTitleAndSubtitleOnCenterScreen, called only from OOGUtilSendChatMessage.
+// OnPress of the OK button (form 0x27, record 0070d5a0, string 0x13ee) of the chat password/CD-key warning popup that SendChatMessage opens: calls ChatSendOutOfGameMessage (the caller already emptied gszOogChatInputBuffer) and closes the popup (FormsFreeListEx); returns 1.
+// Provenance: asm 004428b0..004428bf (RET 4); popup built by UIMenuDrawTitleAndSubtitleOnCenterScreen, called only from SendChatMessage.
 // 1.14d mac: 002ce1ba
 BOOL __stdcall OnPressChatWarningOk(D2ControlMsg * pControlMsg) {
     ChatSendOutOfGameMessage();
@@ -5317,7 +5317,7 @@ BOOL __stdcall OnPressChatWarningOk(D2ControlMsg * pControlMsg) {
 namespace D2Multi { namespace ChatDlg {
 
 // 1.14d mac: 002d22e1
-int __fastcall OOGUtilSendChatMessage(char * szText, int32_t bUseChannelPrefix) {
+int __fastcall SendChatMessage(char * szText, int32_t bUseChannelPrefix) {
     BOOL bIsCommand = *szText == '/';
     Storm::Source::SMem::SMemZero(OOGUtilities::gszOogChatInputBuffer, sizeof(OOGUtilities::gszOogChatInputBuffer));
     if (bUseChannelPrefix && !bIsCommand && gpCurrentChatRoomContext) {

@@ -537,12 +537,12 @@ void __fastcall OnHoradricStaffAssembled(::SGAMEDATA * pGame) {
 }
 
 // A2Q4 - StubNoop1. Empty quest-table slot stub (returns nothing). No quest-state effect.
-void __fastcall OnJerhynCreatedNoOp(::SGAMEDATA * pGame, D2RoomStrc * pRoom, int32_t nX, int32_t nY) {
+void __fastcall OnJerhynCreated(::SGAMEDATA * pGame, D2RoomStrc * pRoom, int32_t nX, int32_t nY) {
 
 }
 
 // A2Q4 - StubNoop2. Empty quest-table slot stub. No quest-state effect.
-void __fastcall OnAct2Guard2CreatedNoOp(::SGAMEDATA * pGame, D2RoomStrc * pRoom, int32_t nX, int32_t nY) {
+void __fastcall OnAct2Guard2Created(::SGAMEDATA * pGame, D2RoomStrc * pRoom, int32_t nX, int32_t nY) {
 
 }
 
@@ -694,7 +694,7 @@ BOOL __fastcall CheckJustCompleted(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void
 // A2Q4 Horazon's Journal operate fn (OperateFn 42, Arcane Sanctuary). Sets the object death/update event, sends NPC-info packet 0x18c, records the room, and if the quest is introduced and below state 5 advances it to 5 and runs the per-player iterators CheckArcaneAndReward, SetCannotComplete and CheckJustCompleted. Reading it opens the way to the Canyon of the Magi.
 // Slot from objects.txt OperateFn 42.
 // 1.14d mac: 00227311
-BOOL __fastcall ObjOpReadHorazonsJournal(D2ObjectOperateFnArg * pOperation) {
+BOOL __fastcall OperateFuncReadHorazonsJournal(D2ObjectOperateFnArg * pOperation) {
     ::SGAMEDATA* pGame;
     D2RoomStrc* pAltarRoom;
     D2QuestDataA2Q4Strc* pA2Q4Specific;

@@ -352,7 +352,7 @@ void __stdcall MoveX16Minus(D2UIMouseMsgStrc * pMsg) {
     AutoMapMoveX += 0x10;
 }
 
-void __stdcall OnKeyDownEndNoOp(D2UIMouseMsgStrc * pMsg) {
+void __stdcall OnKeyDownEnd(D2UIMouseMsgStrc * pMsg) {
 
 }
 

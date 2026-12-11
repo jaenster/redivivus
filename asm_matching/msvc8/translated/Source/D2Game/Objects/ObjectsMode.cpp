@@ -227,79 +227,79 @@ static PFN_ObjectOperateCallback gapObjectOperateCallbacks[10] = {
 static int gnObjectOperateCallbackCount = 0xa; D2_STATIC_GUARD(gnObjectOperateCallbackCount, "gnObjectOperateCallbackCount");
 static D2ObjectOperateFnFunc OBJECTSOPERATEFN[101] = {
     nullptr,
-    &D2Game::Objects::ObjectsMode::ObjOpOpenChestSpawnMonster,
-    &D2Game::Objects::ObjectsMode::ObjOpActivateShrine,
-    &D2Game::Objects::ObjectsMode::ObjOpOpenChestNoMonster,
-    &D2Game::Objects::ObjectsMode::ObjOpOpenSparklyChest,
-    &D2Game::Objects::ObjectsMode::ObjOpOpenTrapChestSkillTrigger,
-    &D2Game::Quests::QUESTS::A1Q5::ObjOpReadTowerTome,
-    &D2Game::Objects::ObjectsMode::ObjOpDetonateExplosiveBarrel,
-    &D2Game::Objects::ObjectsMode::ObjOpToggleDoor,
-    &D2Game::Quests::QUESTS::A1Q4::ObjOpActivateCairnStone,
-    &D2Game::Quests::QUESTS::A1Q4::ObjOpOpenCainGibbet,
-    &D2Game::Objects::ObjectsMode::ObjOpOperateFunction11,
-    &D2Game::Quests::QUESTS::A1Q4::ObjOpActivateInifussTree,
-    &D2Game::Objects::ObjectsMode::ObjOpActivateSimple,
-    &D2Game::Objects::ObjectsMode::ObjOpOpenContainer,
+    &D2Game::Objects::ObjectsMode::OperateFuncOpenChestSpawnMonster,
+    &D2Game::Objects::ObjectsMode::OperateFuncActivateShrine,
+    &D2Game::Objects::ObjectsMode::OperateFuncOpenChestNoMonster,
+    &D2Game::Objects::ObjectsMode::OperateFuncOpenSparklyChest,
+    &D2Game::Objects::ObjectsMode::OperateFuncOpenTrapChestSkillTrigger,
+    &D2Game::Quests::QUESTS::A1Q5::OperateFuncReadTowerTome,
+    &D2Game::Objects::ObjectsMode::OperateFuncDetonateExplosiveBarrel,
+    &D2Game::Objects::ObjectsMode::OperateFuncToggleDoor,
+    &D2Game::Quests::QUESTS::A1Q4::OperateFuncActivateCairnStone,
+    &D2Game::Quests::QUESTS::A1Q4::OperateFuncOpenCainGibbet,
+    &D2Game::Objects::ObjectsMode::OperateFuncUnknown1,
+    &D2Game::Quests::QUESTS::A1Q4::OperateFuncActivateInifussTree,
+    &D2Game::Objects::ObjectsMode::OperateFuncActivateSimple,
+    &D2Game::Objects::ObjectsMode::OperateFuncOpenContainer,
     &D2Game::Objects::ObjectsMode::OperateFuncPortal,
-    &D2Game::Objects::ObjectsMode::ObjOpUseStairway,
-    &D2Game::Objects::ObjectsMode::ObjOpUseObelisk,
-    &D2Game::Objects::ObjectsMode::ObjOpOpenSecretDoor,
-    &D2Game::Objects::ObjectsMode::ObjOpSpawnArmorDrop,
-    &D2Game::Objects::ObjectsMode::ObjOpSpawnWeaponDrop,
-    &D2Game::Quests::QUESTS::A1Q3::ObjOpUseMalus,
-    &D2Game::Objects::ObjectsMode::ObjOpActivateHealingWell,
-    &D2Game::Objects::ObjectsMode::ObjOpActivateWaypoint,
-    &D2Game::Quests::QUESTS::A2Q3::ObjOpActivateTaintedSunAltar,
-    &D2Game::Quests::QUESTS::A2Q6::ObjOpUseHoradricOrifice,
-    &D2Game::Objects::ObjectsMode::ObjOpSearchBookshelf,
-    &D2Game::Objects::ObjectsMode::ObjOpUseTeleportPad,
-    &D2Game::Quests::QUESTS::A3Q1::ObjOpActivateLamEsensTome,
-    &D2Game::Objects::ObjectsMode::ObjOpOpenSlimeDoor,
-    &D2Game::Objects::ObjectsMode::ObjOpExplodingTrap,
-    &D2Game::Quests::QUESTS::A3Q3::ObjOpActivateGidbinn,
+    &D2Game::Objects::ObjectsMode::OperateFuncUseStairway,
+    &D2Game::Objects::ObjectsMode::OperateFuncUseObelisk,
+    &D2Game::Objects::ObjectsMode::OperateFuncOpenSecretDoor,
+    &D2Game::Objects::ObjectsMode::OperateFuncSpawnArmorDrop,
+    &D2Game::Objects::ObjectsMode::OperateFuncSpawnWeaponDrop,
+    &D2Game::Quests::QUESTS::A1Q3::OperateFuncUseMalus,
+    &D2Game::Objects::ObjectsMode::OperateFuncActivateHealingWell,
+    &D2Game::Objects::ObjectsMode::OperateFuncActivateWaypoint,
+    &D2Game::Quests::QUESTS::A2Q3::OperateFuncActivateTaintedSunAltar,
+    &D2Game::Quests::QUESTS::A2Q6::OperateFuncUseHoradricOrifice,
+    &D2Game::Objects::ObjectsMode::OperateFuncSearchBookshelf,
+    &D2Game::Objects::ObjectsMode::OperateFuncUseTeleportPad,
+    &D2Game::Quests::QUESTS::A3Q1::OperateFuncActivateLamEsensTome,
+    &D2Game::Objects::ObjectsMode::OperateFuncOpenSlimeDoor,
+    &D2Game::Objects::ObjectsMode::OperateFuncExplodingTrap,
+    &D2Game::Quests::QUESTS::A3Q3::OperateFuncActivateGidbinn,
     &D2Game::PLAYER::PlayerTrade::OperateFuncOpenStash,
-    &D2Game::Objects::ObjectsMode::ObjOpSpawnRewardItem,
-    &D2Game::Objects::ObjectsMode::ObjOpA2Q4ArcaneSanctuaryPortal,
+    &D2Game::Objects::ObjectsMode::OperateFuncSpawnRewardItem,
+    &D2Game::Objects::ObjectsMode::OperateFuncA2Q4ArcaneSanctuaryPortal,
     nullptr,
     nullptr,
     nullptr,
     nullptr,
-    &D2Game::Quests::QUESTS::A2Q2::ObjOpOpenHoradricCubeChest,
-    &D2Game::Quests::QUESTS::A2Q2::ObjOpOpenHoradricScrollChest,
-    &D2Game::Quests::QUESTS::A2Q2::ObjOpOpenStaffOfKingsChest,
-    &D2Game::Quests::QUESTS::A2Q4::ObjOpReadHorazonsJournal,
-    &D2Game::Objects::ObjectsMode::ObjOpActivatePortalObject,
-    &D2Game::Quests::QUESTS::A3Q2::ObjOpUseStairDirect,
-    &D2Game::Quests::QUESTS::A3Q2::ObjOpPullSewerLever,
+    &D2Game::Quests::QUESTS::A2Q2::OperateFuncOpenHoradricCubeChest,
+    &D2Game::Quests::QUESTS::A2Q2::OperateFuncOpenHoradricScrollChest,
+    &D2Game::Quests::QUESTS::A2Q2::OperateFuncOpenStaffOfKingsChest,
+    &D2Game::Quests::QUESTS::A2Q4::OperateFuncReadHorazonsJournal,
+    &D2Game::Objects::ObjectsMode::OperateFuncActivatePortalObject,
+    &D2Game::Quests::QUESTS::A3Q2::OperateFuncUseStairDirect,
+    &D2Game::Quests::QUESTS::A3Q2::OperateFuncPullSewerLever,
     &D2Game::Objects::ObjectsMode::OperateFuncPortalToAct4,
-    &D2Game::Objects::ObjectsMode::ObjOpUseWaygate,
-    &D2Game::Objects::ObjectsMode::ObjOpOpenUnlockedChest,
-    &D2Game::Quests::QUESTS::A4Q3::ObjOpHellforgeSmash,
-    &D2Game::Objects::ObjectsMode::ObjOpUseStairAlias,
-    &D2Game::Objects::ObjectsMode::ObjOpTimedDestructible,
-    &D2Game::Quests::QUESTS::A4Q2::ObjOpDiabloSealActivateKillChaos,
-    &D2Game::Quests::QUESTS::A3Q5::ObjOpSmashCompellingOrb,
-    &D2Game::Quests::QUESTS::ObjOpA4Q2DiabloSealCreateGlow1,
-    &D2Game::Quests::QUESTS::ObjOpA4Q2DiabloSealCreateGlow2,
-    &D2Game::Quests::QUESTS::ObjOpA4Q2DiabloSealCreateGlow3,
-    &D2Game::Quests::QUESTS::A3Q2::ObjOpKhalimsRelicPortalDrop1,
-    &D2Game::Quests::QUESTS::A3Q2::ObjOpKhalimsRelicPortalDrop2,
-    &D2Game::Quests::QUESTS::A3Q2::ObjOpKhalimsRelicPortalDrop3,
+    &D2Game::Objects::ObjectsMode::OperateFuncUseWaygate,
+    &D2Game::Objects::ObjectsMode::OperateFuncOpenUnlockedChest,
+    &D2Game::Quests::QUESTS::A4Q3::OperateFuncHellforgeSmash,
+    &D2Game::Objects::ObjectsMode::OperateFuncUseStairAlias,
+    &D2Game::Objects::ObjectsMode::OperateFuncTimedDestructible,
+    &D2Game::Quests::QUESTS::A4Q2::OperateFuncDiabloSealActivateKillChaos,
+    &D2Game::Quests::QUESTS::A3Q5::OperateFuncSmashCompellingOrb,
+    &D2Game::Quests::QUESTS::OperateFuncA4Q2DiabloSealCreateGlow1,
+    &D2Game::Quests::QUESTS::OperateFuncA4Q2DiabloSealCreateGlow2,
+    &D2Game::Quests::QUESTS::OperateFuncA4Q2DiabloSealCreateGlow3,
+    &D2Game::Quests::QUESTS::A3Q2::OperateFuncKhalimsRelicPortalDrop1,
+    &D2Game::Quests::QUESTS::A3Q2::OperateFuncKhalimsRelicPortalDrop2,
+    &D2Game::Quests::QUESTS::A3Q2::OperateFuncKhalimsRelicPortalDrop3,
     nullptr,
-    &D2Game::Objects::ObjectsMode::ObjOpOpenTimedDoor,
-    &D2Game::Quests::QUESTS::A5Q5::ObjOpAncientsTriggerSound1,
-    &D2Game::Quests::QUESTS::A5Q5::ObjOpAncientsTriggerSound2,
-    &D2Game::Quests::QUESTS::A5Q5::ObjOpAncientsTriggerSound3,
-    &D2Game::Quests::QUESTS::A5Q5::ObjOpAncientsAltarActivate,
-    &D2Game::Quests::QUESTS::A5Q5::ObjOpWorldstonePortalActivate,
-    &D2Game::Quests::QUESTS::A5Q3::ObjOpRescueAnyaFromPortal,
-    &D2Game::Objects::ObjectsMode::ObjOpOpenBossChestSpawnUniques,
-    &D2Game::Quests::QUESTS::A5Q5::ObjOpAncientsQuestStateQuery,
-    &D2Game::Quests::QUESTS::A5Q6::ObjOpWorldstoneLevelTransition,
-    &D2Game::Quests::QUESTS::A5Q5::ObjOpWorldstoneStairPortal,
-    &D2Game::Quests::QUESTS::A5Q6::ObjOpTyraelPortalToEnd,
-    &D2Game::Quests::QUESTS::A4Q2::ObjOpPandemoniumFortressGate,
+    &D2Game::Objects::ObjectsMode::OperateFuncOpenTimedDoor,
+    &D2Game::Quests::QUESTS::A5Q5::OperateFuncAncientsTriggerSound1,
+    &D2Game::Quests::QUESTS::A5Q5::OperateFuncAncientsTriggerSound2,
+    &D2Game::Quests::QUESTS::A5Q5::OperateFuncAncientsTriggerSound3,
+    &D2Game::Quests::QUESTS::A5Q5::OperateFuncAncientsAltarActivate,
+    &D2Game::Quests::QUESTS::A5Q5::OperateFuncWorldstonePortalActivate,
+    &D2Game::Quests::QUESTS::A5Q3::OperateFuncRescueAnyaFromPortal,
+    &D2Game::Objects::ObjectsMode::OperateFuncOpenBossChestSpawnUniques,
+    &D2Game::Quests::QUESTS::A5Q5::OperateFuncAncientsQuestStateQuery,
+    &D2Game::Quests::QUESTS::A5Q6::OperateFuncWorldstoneLevelTransition,
+    &D2Game::Quests::QUESTS::A5Q5::OperateFuncWorldstoneStairPortal,
+    &D2Game::Quests::QUESTS::A5Q6::OperateFuncTyraelPortalToEnd,
+    &D2Game::Quests::QUESTS::A4Q2::OperateFuncPandemoniumFortressGate,
     nullptr,
     nullptr,
     nullptr,
@@ -777,7 +777,7 @@ static void sObjmodeWarpPlayerToObject(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, 
 // Object operate-fn of a teleport pad: looks for another object of the victim's classId in the victim's room, then in its adjacent rooms, and warps the operating player to the first one found (sObjmodeWarpPlayerToObject). Always returns 0.
 // @evidence UNIT_OBJECT test 00581c2a, same-classId test 00581c33. Contributor proposal #102; old name kept as a label.
 // 1.14d mac: 001f278e
-BOOL __fastcall ObjOpUseTeleportPad(D2ObjectOperateFnArg * pOperation) {
+BOOL __fastcall OperateFuncUseTeleportPad(D2ObjectOperateFnArg * pOperation) {
     D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pOperation->sArg.pVictim);
     if (pRoom) {
       const int nTargetClassId = GetClassIdInline(pOperation->sArg.pVictim);
@@ -814,7 +814,7 @@ BOOL __fastcall ObjOpUseTeleportPad(D2ObjectOperateFnArg * pOperation) {
 }
 
 // 1.14d mac: 001f2952
-BOOL __fastcall ObjOpExplodingTrap(D2ObjectOperateFnArg * pOperation) {
+BOOL __fastcall OperateFuncExplodingTrap(D2ObjectOperateFnArg * pOperation) {
     D2ObjectsTxt* pObjectTxt;
     D2UnitStrc* pUnit = pOperation->sArg.pVictim;
     if (!pUnit || pUnit->eAnimMode.ePlayerMode == Death) {
@@ -832,7 +832,7 @@ BOOL __fastcall ObjOpExplodingTrap(D2ObjectOperateFnArg * pOperation) {
 
 // Object-operate handler that opens or closes a door unit, enforcing a 500ms tick debounce. Reads the victim's current anim mode: Walk/TownNeutral → check open-collision; if clear, block the path and set mode 0 (open); if blocked in both states and not TownNeutral, set mode 5 (close). TownWalk → check equipment restrictions; if locked, play sound and return. Death → remove collision and set mode 2. Updates dwTickCount on any mode change.
 // 1.14d mac: 001f154a
-BOOL __fastcall ObjOpToggleDoor(D2ObjectOperateFnArg * pOperation) {
+BOOL __fastcall OperateFuncToggleDoor(D2ObjectOperateFnArg * pOperation) {
     D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pOperation->sArg.pVictim);
     POINT ptCoords;
     D2Common::Units::GetCoords(pOperation->sArg.pVictim, &ptCoords);
@@ -883,7 +883,7 @@ BOOL __fastcall ObjOpToggleDoor(D2ObjectOperateFnArg * pOperation) {
 }
 
 // 1.14d mac: 001f1f62
-BOOL __fastcall ObjOpUseStairway(D2ObjectOperateFnArg * pOperation) {
+BOOL __fastcall OperateFuncUseStairway(D2ObjectOperateFnArg * pOperation) {
     D2RoomStrc* pRoom;
     eD2ObjectAnimMode eAnimMode;
     POINT ptCoords;
@@ -932,7 +932,7 @@ using ::D2Common::Units::GetTypeInline;
 
 // Object operate-fn for waygate interaction. If the waygate is in Death mode (inactive/just activated), marks it updated and schedules its opening animation. If in Walk mode (active), searches the waygate's room and adjacent rooms for the first UNIT_WARP and calls TakeStairs on the attacking player to warp them. Returns 1 on success.
 // 1.14d mac: 001ef401
-BOOL __fastcall ObjOpUseWaygate(D2ObjectOperateFnArg * pOperation) {
+BOOL __fastcall OperateFuncUseWaygate(D2ObjectOperateFnArg * pOperation) {
     ::SGAMEDATA* pGame;
     D2ObjectsTxt* pObjectTxt;
     eD2ObjectAnimMode eAnimMode;
@@ -999,7 +999,7 @@ BOOL __fastcall ObjOpUseWaygate(D2ObjectOperateFnArg * pOperation) {
 }
 
 // 1.14d mac: 001f3138
-BOOL __fastcall ObjOpOpenTimedDoor(D2ObjectOperateFnArg * pOperation) {
+BOOL __fastcall OperateFuncOpenTimedDoor(D2ObjectOperateFnArg * pOperation) {
     ::SGAMEDATA* pGame;
     POINT ptCoords;
     eD2ObjectAnimMode eAnimMode;
@@ -1043,7 +1043,7 @@ BOOL __fastcall ObjOpOpenTimedDoor(D2ObjectOperateFnArg * pOperation) {
 }
 
 // 1.14d mac: 001ef3d3
-BOOL __fastcall ObjOpUseStairAlias(D2ObjectOperateFnArg * pOperation) {
+BOOL __fastcall OperateFuncUseStairAlias(D2ObjectOperateFnArg * pOperation) {
     BOOL bWaygateResult;
     D2UnitStrc* pVictimUnit = pOperation->sArg.pVictim;
     if (pVictimUnit) {
@@ -1051,7 +1051,7 @@ BOOL __fastcall ObjOpUseStairAlias(D2ObjectOperateFnArg * pOperation) {
       uD2UnitMode t2_c3 = pVictimUnit->eAnimMode;
       eCollision = t2_c3.eMissileCollision;
       if (eCollision != COLLIDE_NONE && eCollision == COLLIDE_BLOCK_MISSILE) {
-        bWaygateResult = ObjOpUseWaygate(pOperation);
+        bWaygateResult = OperateFuncUseWaygate(pOperation);
         return bWaygateResult;
       }
     }
@@ -1061,7 +1061,7 @@ BOOL __fastcall ObjOpUseStairAlias(D2ObjectOperateFnArg * pOperation) {
 
 // Object operate-fn for breakable containers (barrels, chests that shatter). Returns 1 early if the object is alive (not in Death mode). Otherwise marks the object updated, removes its collision, clears or sets UNITFLAG_TARGETABLE based on the txt Selectable flag for the current anim mode, and if Mode[2] is set schedules the opening animation frame event. Always returns 1.
 // 1.14d mac: 001f285e
-BOOL __fastcall ObjOpOpenSlimeDoor(D2ObjectOperateFnArg * pOperation) {
+BOOL __fastcall OperateFuncOpenSlimeDoor(D2ObjectOperateFnArg * pOperation) {
     if (!pOperation->sArg.pVictim || pOperation->sArg.pVictim->eAnimMode.ePlayerMode == Death) {
       D2Common::Units::ChangeAnimMode(pOperation->sArg.pVictim, 1);
       D2Common::Units::RemoveCollisionVector(pOperation->sArg.pVictim);
@@ -1259,7 +1259,7 @@ static BOOL sObjmodeCheckInventoryHasItemType(eD2ItemTypes eItemType, D2UnitStrc
 // Slot from objects.txt OperateFn 17.
 // @sourcefile .\OBJECTS\ObjMode.cpp
 // 1.14d mac: 001f202f
-BOOL __fastcall ObjOpUseObelisk(D2ObjectOperateFnArg * pOperation) {
+BOOL __fastcall OperateFuncUseObelisk(D2ObjectOperateFnArg * pOperation) {
     BOOL _bHasGemInInventory;
     bool bHasGemInInventory;
     uint32_t nCubeUnitGUID;
@@ -2164,7 +2164,7 @@ void __fastcall ShrinesSkillBoostFunc(D2ObjectOperateFnArg * pArguments, D2Shrin
 
 // Object operate-handler invoked when a player activates a shrine. Guards against re-use (bails if already activated or wrong anim mode), records the activating player's GUID, marks the object dirty/update, and builds+attaches a floating hover-text label (shrine name string). Then looks up the shrine's D2ShrinesTxt record and dispatches its specific effect via OBJECTSHRINEFUNCTION[nCode].fpShrineHandler (falling back to ShrinesRefillFunc if none), validating the pointer with IsBadCodePtr. Schedules the shrine-reset event (nResetTimeInMins) and an object anim event. Returns Fog::GuardStack result (BOOL).
 // 1.14d mac: 001f092d
-BOOL __fastcall ObjOpActivateShrine(D2ObjectOperateFnArg * pOperation) {
+BOOL __fastcall OperateFuncActivateShrine(D2ObjectOperateFnArg * pOperation) {
     D2HoverTextStrc* pHoverText;
     D2ShrinesTxt* pTxtShrines_lcl;
     int nShrineCode;
@@ -2255,7 +2255,7 @@ BOOL __fastcall ObjOpActivateShrine(D2ObjectOperateFnArg * pOperation) {
 }
 
 // 1.14d mac: 001f2a10
-BOOL __fastcall ObjOpSpawnRewardItem(D2ObjectOperateFnArg * pOperation) {
+BOOL __fastcall OperateFuncSpawnRewardItem(D2ObjectOperateFnArg * pOperation) {
     D2UnitStrc* pUnit = pOperation->sArg.pVictim;
     if (!pUnit || pUnit->eAnimMode.ePlayerMode == Death) {
       int32_t nItemLevel;
@@ -2274,7 +2274,7 @@ BOOL __fastcall ObjOpSpawnRewardItem(D2ObjectOperateFnArg * pOperation) {
 }
 
 // 1.14d mac: 001f3020
-BOOL __fastcall ObjOpTimedDestructible(D2ObjectOperateFnArg * pOperation) {
+BOOL __fastcall OperateFuncTimedDestructible(D2ObjectOperateFnArg * pOperation) {
     D2UnitStrc* pUnit = pOperation->sArg.pVictim;
     if (!(!pUnit || pUnit->eAnimMode.ePlayerMode == Death)) {
       return 1;
@@ -2306,7 +2306,7 @@ BOOL __fastcall ObjOpTimedDestructible(D2ObjectOperateFnArg * pOperation) {
 }
 
 // 1.14d mac: 001f21b6
-BOOL __fastcall ObjOpOpenSecretDoor(D2ObjectOperateFnArg * pOperation) {
+BOOL __fastcall OperateFuncOpenSecretDoor(D2ObjectOperateFnArg * pOperation) {
     D2ObjectsTxt* pTxtObjects;
     D2UnitStrc* pUnit = pOperation->sArg.pVictim;
     if (!pUnit || pUnit->eAnimMode.ePlayerMode == Death) {
@@ -2328,7 +2328,7 @@ BOOL __fastcall ObjOpOpenSecretDoor(D2ObjectOperateFnArg * pOperation) {
 
 // Object operate-fn that drops a randomized quest item reward from a chest object. If the object is already opened (Death mode or null), marks it updated, clears UNITFLAG_TARGETABLE, and uses the operation seed to randomly select one of four item codes ('tsc ', 'ics ', 'tbk ', 'ibk ') based on a 20-bucket seed threshold. Sets dwDropItemCode on the victim and calls RewardItemToDrop with ITEMTYPE_Shield to spawn the chosen item. Always returns 1.
 // 1.14d mac: 001f2684
-BOOL __fastcall ObjOpSearchBookshelf(D2ObjectOperateFnArg * pOperation) {
+BOOL __fastcall OperateFuncSearchBookshelf(D2ObjectOperateFnArg * pOperation) {
     POINT ptPos;
     int32_t nDropArg;
     uint32_t seedNext;
@@ -2365,7 +2365,7 @@ BOOL __fastcall ObjOpSearchBookshelf(D2ObjectOperateFnArg * pOperation) {
 }
 
 // 1.14d mac: 001f224e
-BOOL __fastcall ObjOpSpawnArmorDrop(D2ObjectOperateFnArg * pOperation) {
+BOOL __fastcall OperateFuncSpawnArmorDrop(D2ObjectOperateFnArg * pOperation) {
     int32_t nDropLevel;
     int32_t nPlayerGUID;
     POINT* pPtPos;
@@ -2389,7 +2389,7 @@ BOOL __fastcall ObjOpSpawnArmorDrop(D2ObjectOperateFnArg * pOperation) {
 }
 
 // 1.14d mac: 001f22d9
-BOOL __fastcall ObjOpSpawnWeaponDrop(D2ObjectOperateFnArg * pOperation) {
+BOOL __fastcall OperateFuncSpawnWeaponDrop(D2ObjectOperateFnArg * pOperation) {
     POINT ptPos;
     int32_t nDropLevel;
     int32_t nPlayerGUID;
@@ -2412,7 +2412,7 @@ BOOL __fastcall ObjOpSpawnWeaponDrop(D2ObjectOperateFnArg * pOperation) {
     return 1;
 }
 
-// Iterator callback (EDI = SGAMEDATA**) that applies counter-attack damage from a source object to all nearby units in its room. For each unit in the room: players not in Dead mode within range 3 take CalcCounterAttackDamage; monsters not in Kick mode within range 3 take the same; explosive-barrel objects (pHashLink1==0xb, Death mode) within collision distance 3 are detonated via ObjOpDetonateExplosiveBarrel. Passes the constructed sOperation for barrel detonation.
+// Iterator callback (EDI = SGAMEDATA**) that applies counter-attack damage from a source object to all nearby units in its room. For each unit in the room: players not in Dead mode within range 3 take CalcCounterAttackDamage; monsters not in Kick mode within range 3 take the same; explosive-barrel objects (pHashLink1==0xb, Death mode) within collision distance 3 are detonated via OperateFuncDetonateExplosiveBarrel. Passes the constructed sOperation for barrel detonation.
 static int sObjmodeApplyCounterAttackToNearbyUnits(D2ObjectOperateFnArg * ppGame) {
     D2ObjectOperateFnArg sOperation = *ppGame;
     POINT ptPos;
@@ -2432,7 +2432,7 @@ static int sObjmodeApplyCounterAttackToNearbyUnits(D2ObjectOperateFnArg * ppGame
         } else if (eUnitType == UNIT_OBJECT) {
           if (GetClassIdInline(pTarget) == 0xb && GetAnimModeInline(pTarget) == eD2ObjectAnimMode_ns::Neutral && D2Common::Collision::GetCollisionDistance(ppGame->sArg.pVictim, pTarget) <= 2) {
             sOperation.sArg.pVictim = pTarget;
-            ObjOpDetonateExplosiveBarrel(&sOperation);
+            OperateFuncDetonateExplosiveBarrel(&sOperation);
           }
         }
       }
@@ -2442,7 +2442,7 @@ static int sObjmodeApplyCounterAttackToNearbyUnits(D2ObjectOperateFnArg * ppGame
 }
 
 // 1.14d mac: 001f13d8
-BOOL __fastcall ObjOpDetonateExplosiveBarrel(D2ObjectOperateFnArg * pOperation) {
+BOOL __fastcall OperateFuncDetonateExplosiveBarrel(D2ObjectOperateFnArg * pOperation) {
     ::SGAMEDATA* pGame;
     D2ObjectsTxt* pTxtObjects;
     D2UnitStrc* pUnit = pOperation->sArg.pVictim;
@@ -2464,7 +2464,7 @@ BOOL __fastcall ObjOpDetonateExplosiveBarrel(D2ObjectOperateFnArg * pOperation) 
 }
 
 // 1.14d mac: 001f1783
-BOOL __fastcall ObjOpActivateSimple(D2ObjectOperateFnArg * pOperation) {
+BOOL __fastcall OperateFuncActivateSimple(D2ObjectOperateFnArg * pOperation) {
     eD2ObjectAnimMode eAnimMode;
     D2UnitStrc* pUnit = pOperation->sArg.pVictim;
     if (!pUnit) {
@@ -2490,7 +2490,7 @@ BOOL __fastcall ObjOpActivateSimple(D2ObjectOperateFnArg * pOperation) {
 }
 
 // 1.14d mac: 001f1728
-BOOL __fastcall ObjOpOperateFunction11(D2ObjectOperateFnArg * pOperation) {
+BOOL __fastcall OperateFuncUnknown1(D2ObjectOperateFnArg * pOperation) {
     D2UnitStrc* pUnit = pOperation->sArg.pVictim;
     if (!pUnit || pUnit->eAnimMode.ePlayerMode == Death) {
       D2Common::Units::ChangeAnimMode(pUnit, 1);
@@ -2613,7 +2613,7 @@ void __fastcall UpdateCollisionOnModeChange(::SGAMEDATA * pGame, D2UnitStrc * pP
 
 using ::D2Common::Units::GetAnimModeInline;
 // 1.14d mac: 001f2b13
-BOOL __fastcall ObjOpA2Q4ArcaneSanctuaryPortal(D2ObjectOperateFnArg * pOperation) {
+BOOL __fastcall OperateFuncA2Q4ArcaneSanctuaryPortal(D2ObjectOperateFnArg * pOperation) {
     D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pOperation->sArg.pVictim);
     eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     D2UnitStrc* pUnit = pOperation->sArg.pVictim;
@@ -2824,7 +2824,7 @@ BOOL __fastcall OperateFuncPortal(D2ObjectOperateFnArg * pOperation) {
 
 // Object-operate callback that activates a portal object (e.g. Duriel's lair portal or a Rift). Only processes UNIT_PLAYER attackers; halts otherwise. Sets portal flags |= 5 on the victim object. Determines destination level (LEVEL_DurielsLair for classId 100, or Components[0] for classId 0x179). Calls SpawnUnit on the destination act, finds free collision-safe coordinates, then relocates the attacking player to that position via RelocateUnit. Halts with an internal error if the act index is out of range, no room is found, or relocation fails.
 // 1.14d mac: 001f2c16
-BOOL __fastcall ObjOpActivatePortalObject(D2ObjectOperateFnArg * pOperation) {
+BOOL __fastcall OperateFuncActivatePortalObject(D2ObjectOperateFnArg * pOperation) {
     if (GetTypeInline(pOperation->pAttacker) != UNIT_PLAYER) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xfb3);
       exit(-1);
@@ -2878,7 +2878,7 @@ BOOL __fastcall ObjOpActivatePortalObject(D2ObjectOperateFnArg * pOperation) {
 // Object operate callback invoked when a player interacts with a waypoint object. Unlocks the corresponding waypoint in the player's per-difficulty save data via FindWaypointIdByLevelId/EnableWaypoint, then either plays the activation animation (if the object is in Death/Neutral mode) or opens the waypoint menu packet (NET_D2GS_SERVER_Send_0x63_WaypointMenu) and sets the player's interact-info if the player is idle/walking and not trade-busy.
 // @sourcefile .\OBJECTS\ObjMode.cpp
 // 1.14d mac: 001eff9a
-BOOL __fastcall ObjOpActivateWaypoint(D2ObjectOperateFnArg * pOperation) {
+BOOL __fastcall OperateFuncActivateWaypoint(D2ObjectOperateFnArg * pOperation) {
     int16_t nWaypointId[2];
     D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pOperation->sArg.pVictim);
     eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
@@ -2923,7 +2923,7 @@ void __fastcall TakeWaypoint(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nwpI
     }
 
     D2ObjectsTxt* pTxtObjects = D2Common::Units::GetObjectTxtRecordFromObject(pWaypoint);
-    if (!(pTxtObjects && (uint8_t)pTxtObjects->OperateFn < 0x65 && OBJECTSOPERATEFN[(uint8_t)pTxtObjects->OperateFn] == ObjOpActivateWaypoint)) {
+    if (!(pTxtObjects && (uint8_t)pTxtObjects->OperateFn < 0x65 && OBJECTSOPERATEFN[(uint8_t)pTxtObjects->OperateFn] == OperateFuncActivateWaypoint)) {
       return;
     }
 
@@ -3414,7 +3414,7 @@ static BOOL __stdcall sObjmodeApplyWellHealing(::SGAMEDATA * pGame, D2ObjectsTxt
 }
 
 // 1.14d mac: 001f2364
-BOOL __fastcall ObjOpActivateHealingWell(D2ObjectOperateFnArg * pOperation) {
+BOOL __fastcall OperateFuncActivateHealingWell(D2ObjectOperateFnArg * pOperation) {
     D2ObjectsTxt* pTxtObjects = D2Common::Units::GetObjectTxtRecordFromObject(pOperation->sArg.pVictim);
     uint8_t byChargesLeft = pOperation->sArg.pVictim->pUnitData.pUnitDataObject->nShrineId;
     if (byChargesLeft) {
@@ -3698,7 +3698,7 @@ void __fastcall MissleKilled(D2ObjectOperateFnArg * pKill) {
 // Server-side object-operate handler for opening a sparkly/special chest (and the Hardcore corpse/necro variant). Validates the chest is in its death/opened anim, then rolls its loot table via RollChestDrops using seed RNG: special classes (e.g. classId 0x18d) roll a weighted item-type bucket (body part / bow/crossbow quiver / gold piles), with retry loops to guarantee at least some magic-or-better drops; the necro-flagged variant (Components[0] bit 0x80) gates on the attacker class and forces extra gold/potion (gld/hp3/mp3) SpawnDrop bursts. Finally sets the chest's opened update-flag (immediate or timed via SetEvent on FrameCnt), clears UNITFLAG_TARGETABLE, drops any attached reward item, and dispatches the operate callback. Returns 1.
 // @sourcefile .\OBJECTS\ObjMode.cpp
 // 1.14d mac: 001f0c8c
-BOOL __fastcall ObjOpOpenSparklyChest(D2ObjectOperateFnArg * pOperation) {
+BOOL __fastcall OperateFuncOpenSparklyChest(D2ObjectOperateFnArg * pOperation) {
     if (GetAnimModeInline(pOperation->sArg.pVictim) != eD2ObjectAnimMode_ns::Neutral) {
       return 1;
     }
@@ -3884,7 +3884,7 @@ finish:
 
 // Object operate callback for trapped chests. If the chest object is in Death/pre-open state, rolls chest drops; on a successful roll, marks it open (update flag 1), clears UNITFLAG_TARGETABLE, schedules the open animation event, then probabilistically (seed mod 10000) spawns a monster via sObjmodeSpawnMonsterFromObject. Removes collision if the txt HasCollision[1] flag is clear, then dispatches any operate sub-callbacks. Always returns TRUE.
 // 1.14d mac: 001f07fe
-BOOL __fastcall ObjOpOpenChestSpawnMonster(D2ObjectOperateFnArg * pOperation) {
+BOOL __fastcall OperateFuncOpenChestSpawnMonster(D2ObjectOperateFnArg * pOperation) {
     D2UnitStrc** ppDropResult;
     D2RoomStrc* pRoom;
     D2ObjectsTxt* pTxtObjects;
@@ -3926,7 +3926,7 @@ BOOL __fastcall ObjOpOpenChestSpawnMonster(D2ObjectOperateFnArg * pOperation) {
 
 // Object-operate callback for boss chests that can spawn a unique monster pack. If the chest is in Death mode or null, rolls drops via RollChestDrops (ITEMTYPE_None1). On success: marks object as updated, clears UNITFLAG_TARGETABLE, schedules an animation-end event, then rolls (via chest Parm+0x1e threshold from seed) whether to spawn a unique pack. If yes, finds the first monster-region entry for the chest's level with GetSomeMonsterStatFlag==2 (unique-capable) and calls SpawnUniquePack. Finally removes collision if HasCollision[1] is false and dispatches the operate callback. Always returns 1.
 // 1.14d mac: 001f3269
-BOOL __fastcall ObjOpOpenBossChestSpawnUniques(D2ObjectOperateFnArg * pOperation) {
+BOOL __fastcall OperateFuncOpenBossChestSpawnUniques(D2ObjectOperateFnArg * pOperation) {
     D2UnitStrc* pVictim = pOperation->sArg.pVictim;
     if (!(!pVictim || pVictim->eAnimMode.ePlayerMode == Death)) {
       return 1;
@@ -3984,7 +3984,7 @@ D2UnitStrc * * __fastcall ObjmodeRollChestDrops(D2ObjectOperateFnArg * pOperateA
 }
 
 // 1.14d mac: 001f0bb5
-BOOL __fastcall ObjOpOpenChestNoMonster(D2ObjectOperateFnArg * pOperation) {
+BOOL __fastcall OperateFuncOpenChestNoMonster(D2ObjectOperateFnArg * pOperation) {
     D2RoomStrc* pRoom;
     D2ObjectsTxt* pTxtObjects;
     D2SeedStrc* pSeedPtr;
@@ -4019,7 +4019,7 @@ BOOL __fastcall ObjOpOpenChestNoMonster(D2ObjectOperateFnArg * pOperation) {
 }
 
 // 1.14d mac: 001f17c3
-BOOL __fastcall ObjOpOpenContainer(D2ObjectOperateFnArg * pOperation) {
+BOOL __fastcall OperateFuncOpenContainer(D2ObjectOperateFnArg * pOperation) {
     D2RoomStrc* pRoom;
     D2ObjectsTxt* pTxtObjects;
     D2UnitStrc* pVictim = pOperation->sArg.pVictim;
@@ -4060,7 +4060,7 @@ void __fastcall ObjmodeRollChestLoot(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 
 // OperateFn for trap-chest objects. When the chest object is in Death mode (closed/triggered): if the operating player has the Kick skill, sets the chest as skill target and starts the Kick mode via StartModeID. Clears UNITFLAG_TARGETABLE and removes collision on the chest. Rolls two seeds: one to conditionally spawn a monster (sObjmodeSpawnMonsterFromObject, p < 1/10000), one to drop items (RollChestDrops, p < 21%). Schedules an object-mode event after FrameCnt[1] frames. When chest returns to Neutral, clears player interact info.
 // 1.14d mac: 001f125c
-BOOL __fastcall ObjOpOpenTrapChestSkillTrigger(D2ObjectOperateFnArg * pOperation) {
+BOOL __fastcall OperateFuncOpenTrapChestSkillTrigger(D2ObjectOperateFnArg * pOperation) {
     D2RoomStrc* pRoom;
     D2SkillStrc* pSkill;
     DWORD nVictimGUID;
@@ -4123,7 +4123,7 @@ BOOL __fastcall ObjOpOpenTrapChestSkillTrigger(D2ObjectOperateFnArg * pOperation
 
 // Object operate callback for an unlocked (no-lock) chest. Advances the chest's D2SeedStrc RNG, then on a roll below 90/100 calls RollChestDrops (ITEMTYPE_None1) and sets update-flag 5 on success. On a failed roll (empty chest): sets update-flag 1 and schedules two game events — a frame-delayed open-animation event and a loot-despawn event 20 frames later. Returns 0 in all paths.
 // 1.14d mac: 001f2f01
-BOOL __fastcall ObjOpOpenUnlockedChest(D2ObjectOperateFnArg * pOperation) {
+BOOL __fastcall OperateFuncOpenUnlockedChest(D2ObjectOperateFnArg * pOperation) {
     int32_t nClassId;
     D2ObjectsTxt* pTxtObjects;
     ::SGAMEDATA* pGame;

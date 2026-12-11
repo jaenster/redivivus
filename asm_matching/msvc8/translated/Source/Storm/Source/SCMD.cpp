@@ -167,7 +167,7 @@ static void __stdcall GenerateError(uint32_t errorCode, pfnSCmdErrorCallback pfn
       }
       char szMsgBuf[256];
       szMsgBuf[0] = '\0';
-      LoadStringA(SSystem::StormGetInstance(), uID, szMsgBuf, 0x100);
+      LoadStringA(SSystem::GetInstance(), uID, szMsgBuf, 0x100);
       if (!szMsgBuf[0]) {
         SSTR::SStrCopy(szMsgBuf, gaSCMD_FallbackMessages[nMsgIdx], 0x100);
       }

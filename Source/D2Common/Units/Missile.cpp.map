@@ -1568,7 +1568,7 @@
         "GetElementalLength",
         "sCalcMasteryBonus",
         "GetSkillId",
-        "SkillsGetLine",
+        "GetLine",
         "CalcMinDamage",
         "CalcMaxDamage",
         "MinDamage",

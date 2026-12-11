@@ -1122,7 +1122,7 @@ BOOL __fastcall MonmodeUpdateSkill3(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 001dccb1
-void __fastcall Mode10OnEndFrameNoOp(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+void __fastcall Mode10OnEndFrame(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 
 }
 
@@ -1385,7 +1385,7 @@ D2MonModeTableRowStrc * __fastcall MonmodeGetModeTableRow(D2UnitStrc * pUnit, ui
     {
         /* .pfnStart = */ &D2Game::Monster::MonsterMode::MonmodeStartSkill3,
         /* .pfnUpdate = */ &D2Game::Monster::MonsterMode::MonmodeUpdateSkill3,
-        /* .pfnEnd = */ &D2Game::Monster::MonsterMode::Mode10OnEndFrameNoOp,
+        /* .pfnEnd = */ &D2Game::Monster::MonsterMode::Mode10OnEndFrame,
         /* .bScheduleEvents = */ 0x0
     },
     {

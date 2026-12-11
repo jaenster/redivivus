@@ -567,7 +567,7 @@
       ]
     },
     {
-      "name": "sPlaceholder3",
+      "name": "sSetUnitSfx",
       "address": "004caaa0",
       "lines": [
         {
@@ -577,7 +577,7 @@
       ],
       "namespace": "D2Client::UNIT::UnitSnd",
       "calledFunctions": [
-        "sPlaceholder3",
+        "sSetUnitSfx",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -628,7 +628,7 @@
       ]
     },
     {
-      "name": "sPlaceholder4",
+      "name": "sSetSfxMode",
       "address": "004cab00",
       "lines": [
         {
@@ -638,7 +638,7 @@
       ],
       "namespace": "D2Client::UNIT::UnitSnd",
       "calledFunctions": [
-        "sPlaceholder4",
+        "sSetSfxMode",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1586,7 +1586,7 @@
         "GetStatsByState",
         "GetBaseStatValue",
         "GetSkillByEnum",
-        "SkillsGetLine",
+        "GetLine",
         "sGetSndUnitClassId",
         "sGetSndUnitType",
         "sTxtGetSoundIdLineFromUnit",

@@ -117,7 +117,7 @@ void __fastcall FieldTblsFreePlayerData4(struct D2UnitStrc * pUnit);
 void __fastcall FieldTblsFreePlayerData5(struct D2UnitStrc * pUnit);
 void __fastcall FieldTblsFreePlayerData6(struct D2UnitStrc * pUnit);
 void __fastcall FieldTblsFreePlayerData7(struct D2UnitStrc * pUnit);
-void __stdcall FieldTblsAllocPlayerDataNoOp(struct D2UnitStrc * dwUnused);
+void __stdcall FieldTblsAllocPlayerData(struct D2UnitStrc * dwUnused);
 int32_t __stdcall GetCharTemplateTxtRecordCount();
 // Wrapper for parsing a single input item field from CubMain.txt. Calls sParseInputItem to populate a D2CubeInputStrc at the specified index in the recipe's pInputItem array. Used during CubMain.txt loading.
 void __fastcall ParseInputItemField(char * pszField, struct D2CubeMainTxt * pLine, int32_t index, uint32_t dwUnused1, uint32_t dwUnused2, uint32_t dwUnused3);
@@ -129,16 +129,16 @@ void __fastcall LoadCubeMainTable(struct D2PoolManagerStrc * pMemory);
 // Frees the CubMain.txt table from memory. Called during game shutdown to clean up cube recipe data.
 void __stdcall FreeCubeMainTable();
 void __stdcall Unknown1(struct D2UnitStrc * pUnit, uint32_t dwParam2);
-void __stdcall FieldTblsAllocPlayerDataNoOp2(struct D2UnitStrc * dwUnused);
+void __stdcall FieldTblsAllocPlayerData2(struct D2UnitStrc * dwUnused);
 void __fastcall FieldTblsFreePlayerData8(struct D2UnitStrc * pUnit);
-void __fastcall FieldTblsInitTxtFilesNoOp(struct D2PoolManagerStrc * pMemory);
-void __stdcall FieldTblsFreeTablesNoOp();
+void __fastcall FieldTblsInitTxtFiles(struct D2PoolManagerStrc * pMemory);
+void __stdcall FieldTblsFreeTables();
 // Body is only the halt at line 101.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 void __stdcall FieldTblsHaltLine101();
 int32_t __stdcall FieldTblsGetFieldDataTableWidth();
 int32_t __stdcall FieldTblsGetFieldDataTableHeight();
-void __stdcall FieldTblsFreeTablesNoOp2();
+void __stdcall FieldTblsFreeTables2();
 #endif // D2_MODULE_D2Common
 // 5 internal functions (defined in .cpp)
 

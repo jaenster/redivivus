@@ -656,8 +656,8 @@ struct SErrAppFatalContextStrc {
 struct SMemHeapStatsStrc {
     /* 0x00 */ int field_0x0;
     /* 0x04 */ int field_0x4;
-    /* 0x08 */ int nIntervalStat0; // cleared every interval by SMemResetHeapStats (00411291)
-    /* 0x0C */ int nIntervalStat1; // cleared every interval by SMemResetHeapStats (00411293)
+    /* 0x08 */ int nIntervalStat0; // cleared every interval by ResetHeapStats (00411291)
+    /* 0x0C */ int nIntervalStat1; // cleared every interval by ResetHeapStats (00411293)
     /* 0x10 */ int field_0x10;
     /* 0x14 */ int field_0x14;
 };

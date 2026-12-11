@@ -32,13 +32,13 @@ int __stdcall Shutdown(uint32_t nShutdownCode) {
 #if !D2_MAC_CARBON
 void __stdcall Init() {
     SMem::SMemInitialize();
-    SLog::SLogInit();
+    SLog::Init();
     SSTR::SStrInitialize();
 }
 #endif
 
-// @blizzard StormGetInstance (STORM.CPP)
-HMODULE __stdcall StormGetInstance() {
+// @blizzard GetInstance (STORM.CPP)
+HMODULE __stdcall GetInstance() {
     HMODULE pHVar1 = GetModuleHandleA((LPCSTR)0x0);
     return pHVar1;
 }

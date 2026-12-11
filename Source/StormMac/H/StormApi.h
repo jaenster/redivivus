@@ -83,7 +83,7 @@ namespace Storm { namespace Source { namespace SLog {
 int SLogCreate(char const*, uint32_t, int*);
 void SLogFlushAll();
 uint32_t SLogSetIndent(uint32_t, int);
-void SLogInit();
+void Init();
 void SLogClose(uint32_t);
 void SLogWrite(uint32_t, const char*, ...);
 }}}

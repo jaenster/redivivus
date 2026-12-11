@@ -244,12 +244,12 @@ BOOL __fastcall AttachToUnitByQuestId(::SGAMEDATA * pGame, D2UnitStrc * pUnit, e
         }
       } else if (nQuestNoInternal == QUESTINT_RadamentsLair) {
         if (eUnitType == UNIT_MONSTER && pUnit && UnitGetClass(pUnit) == 0xe5) {
-          A2Q1::OnPlayerJoinNoop(pGame, pQuestData, pUnit);
+          A2Q1::OnPlayerJoin(pGame, pQuestData, pUnit);
           bAttached = sAttachToUnit(pGame, pQuestData, pUnit);
           return bAttached;
         }
       } else if (nQuestNoInternal == QUESTINT_TheSummoner && eUnitType == UNIT_MONSTER && pUnit && UnitGetClass(pUnit) == 0xfa) {
-        A2Q6::OnPlayerJoinNoop(pGame, pQuestData, pUnit);
+        A2Q6::OnPlayerJoin(pGame, pQuestData, pUnit);
       }
 
       bAttached = sAttachToUnit(pGame, pQuestData, pUnit);
@@ -991,12 +991,12 @@ void __fastcall DispatchMonsterCreateToA2Q4(::SGAMEDATA * pGame, D2RoomStrc * pR
     switch (nMonsterClassId) {
       case 0xc9:
         {
-          A2Q4::OnJerhynCreatedNoOp(pGame, pRoom, nX, nY);
+          A2Q4::OnJerhynCreated(pGame, pRoom, nX, nY);
           break;
         }
       case 0x14b:
         {
-          A2Q4::OnAct2Guard2CreatedNoOp(pGame, pRoom, nX, nY);
+          A2Q4::OnAct2Guard2Created(pGame, pRoom, nX, nY);
           return;
         }
     }
@@ -1845,7 +1845,7 @@ void __fastcall SendQuestStatePacket(D2UnitStrc * pUnit, int bQuestId, uint8_t b
 
 // Registers: pQuestData (ECX) and pQuestArgs (EDX) are passed by the quest callbacks but not read.
 // 1.14d mac: 00216c86
-void __fastcall StubEmpty(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs, uint32_t nUnused) {
+void __fastcall Unknown4(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs, uint32_t nUnused) {
 
 }
 

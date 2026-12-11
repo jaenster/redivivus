@@ -34,7 +34,7 @@
       ]
     },
     {
-      "name": "OnInitMonsterNoOp",
+      "name": "OnInitMonster",
       "address": "0063db80",
       "lines": [
         {
@@ -44,7 +44,7 @@
       ],
       "namespace": "D2Common::Monsters::MONSTERS",
       "calledFunctions": [
-        "OnInitMonsterNoOp"
+        "OnInitMonster"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -62,7 +62,7 @@
       ]
     },
     {
-      "name": "OnInitMonsterNoOp2",
+      "name": "OnInitMonster2",
       "address": "0063e050",
       "lines": [
         {
@@ -72,7 +72,7 @@
       ],
       "namespace": "D2Common::Monsters::MONSTERS",
       "calledFunctions": [
-        "OnInitMonsterNoOp2"
+        "OnInitMonster2"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -471,7 +471,7 @@
       ]
     },
     {
-      "name": "OnInitMonsterNoOp3",
+      "name": "OnInitMonster3",
       "address": "0063ebc0",
       "lines": [
         {
@@ -481,7 +481,7 @@
       ],
       "namespace": "D2Common::Monsters::MONSTERS",
       "calledFunctions": [
-        "OnInitMonsterNoOp3"
+        "OnInitMonster3"
       ],
       "usedTypes": [
         "D2UnitStrc"

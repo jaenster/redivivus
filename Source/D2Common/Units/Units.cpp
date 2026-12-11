@@ -1421,7 +1421,7 @@ uint32_t __fastcall CanAnimModeUseAttackRate(int32_t nAnimMode, eD2UnitType eUni
     }
 
     eD2Skills eSkill = Skills::GetSkillId(pSkill, ".\\UNITS\\Units.cpp", 0xbfa);
-    D2SkillsTxt* pSkillsTxt = Skills::SkillsGetLine(eSkill);
+    D2SkillsTxt* pSkillsTxt = Skills::GetLine(eSkill);
     return pSkillsTxt->aFlagBytes[2] & Fog::BitBuffer::gadwBitMasks[3];
 }
 
@@ -1458,7 +1458,7 @@ static BOOL sIsAnimSpeedSetByCastRate(eD2UnitType eUnitType, int32_t nAnimMode, 
         if (nAnimMode == 0x12 && pUnit) {
           D2SkillStrc* pSkill = D2Common::Units::GetCurrentSkill(pUnit);
           if (pSkill) {
-            D2SkillsTxt* pSkillsTxt = Skills::SkillsGetLine(Skills::GetSkillId(pSkill, ".\\UNITS\\Units.cpp", 0xc48));
+            D2SkillsTxt* pSkillsTxt = Skills::GetLine(Skills::GetSkillId(pSkill, ".\\UNITS\\Units.cpp", 0xc48));
             if (pSkillsTxt && pSkillsTxt->seqtrans == '\n') {
               return 1;
             }
@@ -1951,7 +1951,7 @@ void __stdcall AllocPlayerData(D2UnitStrc * pUnit) {
       nLine = DUNGEON::Dungeon::GetPortalFlagFromLevelId(LEVEL_RogueEncampment);
       pUnit->pUnitData.pUnitDataPlayer->nPortalFlags = nLine;
       pUnit->pUnitData.pUnitDataPlayer->bCutscenePending = 0;
-      Txt::Cube::FieldTblsAllocPlayerDataNoOp2(pUnit);
+      Txt::Cube::FieldTblsAllocPlayerData2(pUnit);
       return;
     }
 }
@@ -2185,7 +2185,7 @@ int32_t __stdcall GetDefense(D2UnitStrc * pUnit) {
         eSkill = Stats::StatsEx::GetBaseStatValue(pStatListEx, UNITSTAT_modifierlist_skill, 0);
         nSkillLvl = Stats::StatsEx::GetBaseStatValue(pStatListEx, UNITSTAT_modifierlist_level, 0);
         if ((int)eSkill > 0 && nSkillLvl > 0) {
-          pDVar4 = Skills::SkillsGetLine(eSkill);
+          pDVar4 = Skills::GetLine(eSkill);
           if (pDVar4) {
             pStatListEx = 0;
             INVENTORY::Inventory::GetEquippedShield(pUnit->pInventory, (D2UnitStrc**)&pStatListEx);

@@ -30,7 +30,7 @@ void __stdcall BlockSocketIfValid(struct D2QSSocketStrc * pQSSocket);
 struct D2QSSocketStrc * __stdcall D2QSSocketInit(char * szIpAddress, int nPort, char * szName);
 // @sourcefile .\Src\D2QSSocket.cpp
 void __stdcall FreeD2QSSocket(struct D2QSSocketStrc * pSocket);
-struct D2NetDataStrc * __stdcall D2QSocketGetSafesock(struct D2QSSocketStrc * pQSSocket);
+struct D2NetDataStrc * __stdcall GetSafesock(struct D2QSSocketStrc * pQSSocket);
 int32_t __stdcall MCPSend(struct D2QSSocketStrc * pQSocket, char * pBytes, uint16_t nDataSizeNoHeader);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog)

@@ -31,7 +31,7 @@ namespace D2Game::Quests::QUESTS::A2Q6 {
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
 // a2q5.cpp - AI callback for The Summoner. When Summoner is killed, advances quest state and notifies players.
 void __fastcall AICallbackSummoner(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
-void __fastcall OnPlayerJoinNoop(::SGAMEDATA * pGame, struct D2QuestDataStrc * pQuestData, struct D2UnitStrc * pUnit);
+void __fastcall OnPlayerJoin(::SGAMEDATA * pGame, struct D2QuestDataStrc * pQuestData, struct D2UnitStrc * pUnit);
 // A2Q6 "The Seven Tombs" — gossip/talk callback (state 0). Builds the NPC dialogue line shown when the player talks to Atma(0xc9)/Drognan(0xd2)/Cain(0xfb)/Tyrael(0xb1) etc. Reads the player's TheSevenTombs quest-record bits (JustCompleted/Step0x03/0x04 + per-NPC Step0x06..0x11 "already-talked" flags) plus nStateFlag to pick which gossip message index to display. Read-only w.r.t. quest state (only GetQuestState + GetQuestRecordState for TheArcaneSanctuary). Quest flow: TheSevenTombs is the Act2 finale — talk Jerhyn, kill Duriel, free Tyrael; completing opens Act3.
 void __fastcall NpcActivateCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
 // A2Q6 "The Seven Tombs" — per-player notify helper. If the player's TheSevenTombs record is Completed OR FinishedInPreviousGame, AND not JustCompleted AND not CannotComplete, returns early (nothing to announce); otherwise pushes a quest-update packet (state 0xd=JustCompleted) to that player so the journal/UI refreshes. Used as the broadcast callback by SetStateAndBroadcast throughout this quest.
@@ -103,7 +103,7 @@ void __fastcall InitFuncHoradricOrifice(struct D2ObjectInitFnArg * pInitArg);
 void __fastcall CompleteHoradricStaffOnPartyMember(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
 // A2Q6 Horadric orifice operate fn (OperateFn 25, Tal Rasha's tomb). If the object is closed and the player is not trading: with the assembled Horadric Staff ('hsu ') it sets the interact target and sends 0x58 to open the staff-insert UI, otherwise it plays the "can't do that" sound. Closes the interaction when the object returns to Neutral; the quest record changes in OnStaffUsedInOrifice.
 // Slot from objects.txt OperateFn 25.
-BOOL __fastcall ObjOpUseHoradricOrifice(struct D2ObjectOperateFnArg * pOperation);
+BOOL __fastcall OperateFuncUseHoradricOrifice(struct D2ObjectOperateFnArg * pOperation);
 // Q14 core event: the Horadric Staff has been placed in the orifice. Completes The Horadric Staff quest record (Completed+JustCompleted) for the acting player and every party member, strips the staff component items, broadcasts event 3 (cinematic/quest log), flags Jerhyn to spawn (bShouldSpawnJerhyn) + field_0x0E, arms TimerCreatePortal (delay derived from missile 0x152 Range), and toggles HasPortal flags on the chamber rooms. This is the Seven Tombs / Tal Rasha chamber opening trigger.
 void __fastcall OnStaffUsedInOrifice(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2);
 #endif // D2_MODULE_D2Game

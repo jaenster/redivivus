@@ -678,7 +678,7 @@ void __fastcall AllocTxtLvlprest(D2PoolManagerStrc * pMemory, int32_t bLoadDrlgF
 
 // @sourcefile .\DATATBLS\LvlTbls.cpp
 // 1.14d mac: 0014580a
-void __stdcall LvlTblsFree() {
+void __stdcall Free() {
     int i;
     if (pTxtLvlTbls) {
       D2DrlgFileStrc** pMemoryToFree;

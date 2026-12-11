@@ -1228,7 +1228,7 @@ BOOL __fastcall BeginScene(BOOL bClear, BYTE nRed, BYTE nGreen, BYTE nBlue);
 // PUSH at 006b4aff feeding IDirect3DDevice3::EnumTextureFormats in Direct3DCallBack, so it is the
 // D3DEnumPixelFormatsCallback. Parameter 1 is an LPDDPIXELFORMAT; parameter 2 is the device-caps flag word, and the 0x200 bit
 // it sets is the one Direct3DCallBack tests for "Supports 1555 textures".
-HRESULT __stdcall D3DEnumTextureFormatsCallback(struct DDPIXELFORMAT * lpDDPixFmt, DWORD * pnDeviceFlags);
+HRESULT __stdcall EnumTextureFormatsCallback(struct DDPIXELFORMAT * lpDDPixFmt, DWORD * pnDeviceFlags);
 void __fastcall ClearCaches();
 BOOL __fastcall CheckCutScene();
 void __fastcall UpdateScaleFactor(int nScaleFactor);
@@ -1275,7 +1275,7 @@ BOOL __fastcall CreateSurfaceWithTexture(struct IDirectDrawSurface7 * * ppSurfac
 BOOL ReleaseThunk();
 BOOL __fastcall InitPerspective(struct D2GfxSettingsStrc * pSettings, ::D2GfxHelperStrc * pHelpers);
 void __stdcall ReleaseTexturePools();
-void __fastcall D3DPixelDataFreeCallbackClearCacheNodes(int * pCacheIndices);
+void __fastcall PixelDataFreeCallbackClearCacheNodes(int * pCacheIndices);
 BOOL __fastcall DrawPerspectiveImage(struct D2GfxDataStrc * pData, int nPosX, int nPosY, DWORD dwGamma, int nDrawMode, int nScreenMode, BYTE * pPalette);
 BOOL __fastcall DrawImage(struct D2GfxDataStrc * pData, int nPosX, int nPosY, DWORD dwGamma, int nDrawMode, BYTE * pPalette);
 BOOL __fastcall DrawShiftedImage(struct D2GfxDataStrc * pData, int nPosX, int nPosY, DWORD dwGamma, int nDrawMode, int nGlobalPaletteShift);

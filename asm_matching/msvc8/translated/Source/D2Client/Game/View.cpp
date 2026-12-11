@@ -739,7 +739,7 @@ D2GameViewStrc * __stdcall AllocGameView() {
       pGameView->pPalPointerTable32x8 = pPalPointerTable;
       pGameView->pPalByteTable32x16 = pPalByteTable32x16;
       pGameView->pPalByteTable16x32 = pPalByteTable16x32;
-      Wall2::OnAllocGameViewNoOp2(pPalPointerTable, pPalByteTable32x16);
+      Wall2::OnAllocGameView2(pPalPointerTable, pPalByteTable32x16);
       Wall2::ResetWall2Data(pGameView);
       pGameView->nFlags |= 1;
       gnLastLightmapUpdateFrame = 0;

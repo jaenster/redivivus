@@ -700,15 +700,15 @@ void __stdcall LogCpuInfo() {
 }
 #endif
 
-BOOL __stdcall GetLoggerStateStub() {
+BOOL __stdcall GetLoggerState() {
     return 0;
 }
 
-uint32_t ReturnParam2Stub(uint32_t dwParam1, uint32_t dwParam2) {
+uint32_t Unknown2(uint32_t dwParam1, uint32_t dwParam2) {
     return dwParam2;
 }
 
-void __stdcall UnwindDestructorNoOp() {
+void __stdcall UnwindDestructor() {
 
 }
 
@@ -1578,7 +1578,7 @@ void LogFileWriteStringToFile(char * Format, ...) {
 }
 
 // 1.14d mac: 002f01c3
-void LogManagerTraceToModuleLog(char * szModule, char * szFormatString, ...) {
+void TraceToModuleLog(char * szModule, char * szFormatString, ...) {
     va_list __va;
     va_start(__va, szFormatString);
     if (!szFormatString) {
@@ -1634,13 +1634,13 @@ void LogWithCategoryVarArgs(char * szText1, char * szText2, ...) {
 
 // Returns _time32(pTime) with pTime passed in EAX (CRT inline time() copy).
 // Provenance: asm 00410790..00410799; unreferenced in 1.14d.
-static __time32_t __stdcall LogMgrGetTime32(__time32_t * pTime) {
+static __time32_t __stdcall GetTime32(__time32_t * pTime) {
     __time32_t _Var1 = _time32(pTime);
     return _Var1;
 }
 
 // Deletes the high-res timer critical section at 0x0075e880. Takes no arguments: the body pushes that address as a hard-coded constant and ends in a bare RET (a __stdcall with one dword arg would RET 4); the only caller, ExitAtExit at 0x00407f43, pushes nothing.
-void LogMgrDeleteHighResTimerLock() {
+void DeleteHighResTimerLock() {
     /* LPCRITICAL_SECTION lpCriticalSection for DeleteCriticalSection */ DeleteCriticalSection(&gHighResTimerCS);
 }
 
@@ -1775,15 +1775,15 @@ int __stdcall IsWindowsNT() {
 }
 #endif
 
-void __stdcall UnwindDestructorNoOp2() {
+void __stdcall UnwindDestructor2() {
 
 }
 
-void __stdcall UnwindDestructorNoOp3() {
+void __stdcall UnwindDestructor3() {
 
 }
 
-void __stdcall UnwindDestructorNoOp4() {
+void __stdcall UnwindDestructor4() {
 
 }
 
@@ -1808,6 +1808,6 @@ void StaticFiniGLogFileCS() {
     DeleteCriticalSection(&gLogFileCS);
 }
 
-static void * keep_00410790 = (0 ? (LogMgrGetTime32(*(__time32_t * *)0), (void *)0) : (void *)0);
+static void * keep_00410790 = (0 ? (GetTime32(*(__time32_t * *)0), (void *)0) : (void *)0);
 
 } // namespace Fog::Src::LogManager

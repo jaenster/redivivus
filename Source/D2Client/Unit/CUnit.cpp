@@ -1279,7 +1279,7 @@ uint32_t __fastcall SkillIsTargetOwnedPet(D2UnitStrc * pUnit, D2UnitStrc * pTarg
 
     D2SkillStrc* pSkill = D2Common::Units::GetLeftSkill(pUnit);
     if (pSkill) {
-      D2SkillsTxt* pSkillsTxt = D2Common::Skills::SkillsGetLine(D2Common::Skills::GetSkillId(pSkill, ".\\UNIT\\CUnit.cpp", 0xb4a));
+      D2SkillsTxt* pSkillsTxt = D2Common::Skills::GetLine(D2Common::Skills::GetSkillId(pSkill, ".\\UNIT\\CUnit.cpp", 0xb4a));
       if (pSkillsTxt && pSkillsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1]) {
         bHasPetSkill = TRUE;
       }
@@ -1287,7 +1287,7 @@ uint32_t __fastcall SkillIsTargetOwnedPet(D2UnitStrc * pUnit, D2UnitStrc * pTarg
 
     pSkill = D2Common::Units::GetRightSkill(pUnit);
     if (pSkill) {
-      D2SkillsTxt* pSkillsTxt = D2Common::Skills::SkillsGetLine(D2Common::Skills::GetSkillId(pSkill, ".\\UNIT\\CUnit.cpp", 0xb55));
+      D2SkillsTxt* pSkillsTxt = D2Common::Skills::GetLine(D2Common::Skills::GetSkillId(pSkill, ".\\UNIT\\CUnit.cpp", 0xb55));
       if (pSkillsTxt && pSkillsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1]) {
         bHasPetSkill = TRUE;
       }
@@ -1789,7 +1789,7 @@ static void sFreeAny(D2UnitStrc * pUnit) {
       UnitSnd::IterateUnitSfxData(pUnit, 1);
       break;
       case UNIT_ITEM:
-        ItemFreeItemUnit(pUnit);
+        FreeItemUnit(pUnit);
       D2Common::ITEMS::Items::Free(nullptr, pUnit);
       D2Common::Units::FreeStaticPath(pUnit);
       break;
@@ -2132,7 +2132,7 @@ static D2UnitStrc * sFinalizeCreation(D2UnitStrc * pUnit) {
     return pUnit;
 }
 
-// Client-side unit initialisation, counterpart to the server's CreateUnit. Populates a pre-allocated D2UnitStrc with GUID, class, type, expansion flag, seeds, and act/room from map coordinates. Dispatches to type-specific init routines (JoinRoomSetup for players, AllocObjectData for objects, InitMissileUnit for missiles, ItemSetAnimModeAndPlace for items, static-path + collision for warps). Monsters are not supported client-side and halt with an error. Finalises via FinalizeCreation and adds visual overlays for objects.
+// Client-side unit initialisation, counterpart to the server's CreateUnit. Populates a pre-allocated D2UnitStrc with GUID, class, type, expansion flag, seeds, and act/room from map coordinates. Dispatches to type-specific init routines (JoinRoomSetup for players, AllocObjectData for objects, InitMissileUnit for missiles, SetAnimModeAndPlace for items, static-path + collision for warps). Monsters are not supported client-side and halt with an error. Finalises via FinalizeCreation and adds visual overlays for objects.
 // @sourcefile .\UNIT\CUnit.cpp
 static D2UnitStrc * __stdcall sInitCommonData(D2UnitStrc * pUnit, int32_t nUnitGUID, int32_t nClassId, int32_t nX, int32_t nY, eD2UnitType eUnitType, int32_t nItemAnimMode, uint32_t nObjectAnimMode) {
     BOOL bIsExpansion = GAME::Game::CheckExpansion();
@@ -2181,7 +2181,7 @@ static D2UnitStrc * __stdcall sInitCommonData(D2UnitStrc * pUnit, int32_t nUnitG
         break;
       case UNIT_ITEM:
         D2Common::Units::AllocStaticPath(pUnit);
-        ItemSetAnimModeAndPlace(pUnit, pRoom, nX, nY, nItemAnimMode, 1);
+        SetAnimModeAndPlace(pUnit, pRoom, nX, nY, nItemAnimMode, 1);
         break;
       case UNIT_MISSILE:
         Missile::InitMissileUnit(pUnit, pRoom, nX, nY, nClassId);
@@ -2673,7 +2673,7 @@ static D2_FORCEINLINE D2UnitStrc * UNITS_FindClientSideUnitInline(int32_t nUnitG
     return pCurUnit;
 }
 
-// Removes all items from pUnit's inventory: for each item, strips its stats from the owner via ItemRemoveItemStatsFromOwner, then removes it from the server-side hash table. If bCheckInventory!=0, skips items that are genuinely still in the inventory. Halts on type mismatch or broken inventory linkage.
+// Removes all items from pUnit's inventory: for each item, strips its stats from the owner via RemoveItemStatsFromOwner, then removes it from the server-side hash table. If bCheckInventory!=0, skips items that are genuinely still in the inventory. Halts on type mismatch or broken inventory linkage.
 // 1.14d mac: 0010037c
 void __fastcall FreeInventory(D2UnitStrc * pUnit, int32_t bCheckInventory) {
     if (!pUnit) {
@@ -2697,7 +2697,7 @@ void __fastcall FreeInventory(D2UnitStrc * pUnit, int32_t bCheckInventory) {
         }
 
         if (bRemove) {
-          ItemRemoveItemStatsFromOwner(pItem, pUnit, 0, 0);
+          RemoveItemStatsFromOwner(pItem, pUnit, 0, 0);
           if (!D2Common::INVENTORY::Inventory::RemoveItem(pInventory, pItem)) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa92);
             exit(-1);

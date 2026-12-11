@@ -552,7 +552,7 @@
       "calledFunctions": [
         "CltStFuncCheckTargetIsUnclaimedGroundItem",
         "GetConfirmedTargetUnit",
-        "ItemsGetBitFieldAnd0x02",
+        "GetBitFieldAnd0x02",
         "CheckItemFlag",
         "UnitGetRoom",
         "SeverItemGetOwner"

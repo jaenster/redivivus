@@ -487,7 +487,7 @@
       ]
     },
     {
-      "name": "ServerLogMessageCallback",
+      "name": "LogMessageCallback",
       "address": "0052be70",
       "lines": [
         {
@@ -497,7 +497,7 @@
       ],
       "namespace": "D2Game::GAME::Server",
       "calledFunctions": [
-        "ServerLogMessageCallback"
+        "LogMessageCallback"
       ],
       "dh": "2bdd152c"
     },
@@ -2634,7 +2634,7 @@
       ]
     },
     {
-      "name": "GetUnusedServerConstant",
+      "name": "GetServerConstant",
       "address": "0052dc10",
       "lines": [
         {
@@ -2644,7 +2644,7 @@
       ],
       "namespace": "D2Game::GAME::Server",
       "calledFunctions": [
-        "GetUnusedServerConstant"
+        "GetServerConstant"
       ],
       "usedTypes": [
         "uint32_t"
@@ -4783,7 +4783,7 @@
         "AllocNpcControl",
         "AllocQuestControl",
         "QServerPutNewGameOnTokenList",
-        "LogMgrGetHighResolutionTime",
+        "GetHighResolutionTime",
         "AllocClientMemory",
         "EnqueueGameTask",
         "GetTickCount"
@@ -4869,7 +4869,7 @@
         "SendStateCommand",
         "SetConnectionState",
         "SetAct",
-        "LogMgrGetHighResolutionTime",
+        "GetHighResolutionTime",
         "AllocClientMemory",
         "EnqueueGameTask",
         "GetInstructionPointer",

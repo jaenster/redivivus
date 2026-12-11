@@ -109,7 +109,7 @@ int32_t __fastcall DecodeFile(int * pnData, uint32_t nDataSize, char * szCDKey) 
       ShaGetLastHash(0, (uint32_t*)abDigest);
       if (!(nBlock & 7)) {
         for (int i = 0; i < 0x40; i += 8) {
-          SIDIDEAEncryptDecrypt(0, (uint16_t*)&abBlocks[0][i], (short*)&abBlocks[1][i]);
+          IDEAEncryptDecrypt(0, (uint16_t*)&abBlocks[0][i], (short*)&abBlocks[1][i]);
         }
       } else {
         memcpy(abBlocks[1], abBlocks[0], 0x40);
@@ -204,7 +204,7 @@ void __fastcall EncodeFile(uint32_t * pdwData, uint32_t nDataSize, int32_t nBuff
 
       if (!(nBlock & 7)) {
         for (int i = 0; i < 0x40; i += 8) {
-          SIDIDEAEncryptDecrypt(0, (uint16_t*)&abBlocks[1][i], (short*)&abBlocks[0][i]);
+          IDEAEncryptDecrypt(0, (uint16_t*)&abBlocks[1][i], (short*)&abBlocks[0][i]);
         }
       } else {
         memcpy(abBlocks[0], abBlocks[1], 0x40);

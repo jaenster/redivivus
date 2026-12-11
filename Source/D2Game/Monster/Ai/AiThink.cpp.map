@@ -378,7 +378,7 @@
         "CheckForModeZeroDeath",
         "GetDistance",
         "WalkTowardsUnitOffset",
-        "AiTacticsSetPathOverrides",
+        "SetPathOverrides",
         "WalkRandomOffsetAroundUnit"
       ],
       "usedTypes": [

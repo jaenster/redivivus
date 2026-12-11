@@ -556,10 +556,10 @@ int32_t __stdcall GetLowestSetBitIndex(uint32_t dwBits) {
 }
 
 // 1.14d mac: 002f3406
-void __stdcall SMemInitPerfCounters() {
+void __stdcall InitPerfCounters() {
     // Static local variables (originally global data)
-    static uint32_t gnSMemPerfTicksPerMicrosecond; D2_STATIC_GUARD_BSS(gnSMemPerfTicksPerMicrosecond, "Fog::SMem::SMemInitPerfCounters::gnSMemPerfTicksPerMicrosecond");
-    static uint32_t gnSMemPerfTicksPerMillisecond; D2_STATIC_GUARD_BSS(gnSMemPerfTicksPerMillisecond, "Fog::SMem::SMemInitPerfCounters::gnSMemPerfTicksPerMillisecond");
+    static uint32_t gnSMemPerfTicksPerMicrosecond; D2_STATIC_GUARD_BSS(gnSMemPerfTicksPerMicrosecond, "Fog::SMem::InitPerfCounters::gnSMemPerfTicksPerMicrosecond");
+    static uint32_t gnSMemPerfTicksPerMillisecond; D2_STATIC_GUARD_BSS(gnSMemPerfTicksPerMillisecond, "Fog::SMem::InitPerfCounters::gnSMemPerfTicksPerMillisecond");
 
     LARGE_INTEGER liFrequency;
     /* LARGE_INTEGER * lpFrequency for QueryPerformanceFrequency */ QueryPerformanceFrequency(&liFrequency);
@@ -569,9 +569,9 @@ void __stdcall SMemInitPerfCounters() {
     g_SMemLastTickCount = ::GetTickCount();
 }
 
-void __stdcall SMemResetHeapStats() {
+void __stdcall ResetHeapStats() {
     // Static local variables (originally global data)
-    static uint32_t g_SMemHeapStatsCount; D2_STATIC_GUARD_BSS(g_SMemHeapStatsCount, "Fog::SMem::SMemResetHeapStats::g_SMemHeapStatsCount");
+    static uint32_t g_SMemHeapStatsCount; D2_STATIC_GUARD_BSS(g_SMemHeapStatsCount, "Fog::SMem::ResetHeapStats::g_SMemHeapStatsCount");
 
     int nStatsRemaining;
     if (g_SMemHeapStatsCount > 0) {

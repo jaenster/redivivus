@@ -758,7 +758,7 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "QServerEnqueueClientPacket"
+        "EnqueueClientPacket"
       ],
       "usedTypes": [
         "int32_t",
@@ -795,7 +795,7 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "QServerEnqueueClientPacket"
+        "EnqueueClientPacket"
       ],
       "usedTypes": [
         "int32_t",
@@ -926,7 +926,7 @@
       "namespace": "D2Net::Game::Server",
       "calledFunctions": [
         "SendRemoveClient",
-        "QServerEnqueueClientPacket"
+        "EnqueueClientPacket"
       ],
       "usedTypes": [
         "D2QServerStrc",

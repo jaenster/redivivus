@@ -4118,7 +4118,7 @@ struct D2LvlTypesTxt * __stdcall LvlTypesGetLine(int32_t nLvlTypeId);
 // @sourcefile .\DATATBLS\LvlTbls.cpp
 void __fastcall AllocTxtLvlprest(struct D2PoolManagerStrc * pMemory, int32_t bLoadDrlgFiles);
 // @sourcefile .\DATATBLS\LvlTbls.cpp
-void __stdcall LvlTblsFree();
+void __stdcall Free();
 struct D2LvlPrestTxt * __stdcall LvlPrestGetLine(int32_t nLvlPrestId);
 struct D2LvlPrestTxt * __fastcall LvlPrestFindLineByLevelId(eD2LevelId eLevel);
 // Parses and compiles the lvlwarp.txt data table into the global pTxtLvlWarp array. Defines 12 fields (Id, SelectX/Y, SelectDX/DY, ExitWalkX/Y, OffsetX/Y, LitVersion, Tiles, Direction) with their struct offsets, then calls CompileTxt to allocate and populate the binary record array from the text file.

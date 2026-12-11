@@ -77,7 +77,7 @@ struct D2BnNewsTableStrc {
     /* 0x00 */ uint32_t nCapacity; // unsigned JBE compares
     /* 0x04 */ uint32_t nCount;
     /* 0x08 */ struct D2BnNewsEntryStrc * pEntries; // 0x408-byte entries (IMUL 0x408); entry layout not modelled
-    /* 0x0C */ uint32_t nGrowStep; // 0 -> BNNewsRoundToPowerOfTwo sets 8
+    /* 0x0C */ uint32_t nGrowStep; // 0 -> NewsRoundToPowerOfTwo sets 8
 };
 #endif // D2_DEFINED_D2BnNewsTableStrc
 #ifndef D2_DEFINED_D2BnReadUserDataStrc
@@ -131,11 +131,11 @@ struct TSGrowableArray_Uc {
 
 // Functions
 namespace Bnclient {
-// Initializes the BNet lobby chat message queue via BNMessQueueInit, then returns a pointer to the global sgBNetClientCallbacks structure used for lobby chat callbacks.
+// Initializes the BNet lobby chat message queue via Init, then returns a pointer to the global sgBNetClientCallbacks structure used for lobby chat callbacks.
 struct D2BNetClientCallbacksStrc * __fastcall GetCallbacks();
 // Returns a pointer to the global sgBNetClientCallbacks structure (lobby chat message queue) without initialization; use GetCallbacks on first access.
 struct D2BNetClientCallbacksStrc * __stdcall GetCallbackTable();
-void __stdcall BNMessQueueShutdownThunk();
+void __stdcall ShutdownThunk();
 } // namespace Bnclient
 namespace Bnclient::_net_sid {
 // SHA-0 block transform (plain XOR schedule, no rotate). Every state rotate is SHL|SAR on a signed word, so for negative words it differs from both SHA-0 and SHA-1.

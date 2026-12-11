@@ -1135,23 +1135,23 @@ static inline void PlayLockedSound(D2ObjectOperateFnArg * pOperation) {
     UNIT::SUnit::InitUpdateEventAttachEventSound(pOperation->pAttacker, 0x13, pOperation->pAttacker);
 }
 
-// [A5Q5 = Rite of Passage] ObjOpAncientsTriggerSound1: object-operate stub that plays the "locked" sound (event 0x13) on the altar. No quest-state writes.
+// [A5Q5 = Rite of Passage] OperateFuncAncientsTriggerSound1: object-operate stub that plays the "locked" sound (event 0x13) on the altar. No quest-state writes.
 // 1.14d mac: 002422c7
-BOOL __fastcall ObjOpAncientsTriggerSound1(D2ObjectOperateFnArg * pOperation) {
+BOOL __fastcall OperateFuncAncientsTriggerSound1(D2ObjectOperateFnArg * pOperation) {
     PlayLockedSound(pOperation);
     return 0;
 }
 
-// [A5Q5 = Rite of Passage] ObjOpAncientsTriggerSound2: object-operate stub that plays the "locked" sound (event 0x13). No quest-state writes.
+// [A5Q5 = Rite of Passage] OperateFuncAncientsTriggerSound2: object-operate stub that plays the "locked" sound (event 0x13). No quest-state writes.
 // 1.14d mac: 002422ee
-BOOL __fastcall ObjOpAncientsTriggerSound2(D2ObjectOperateFnArg * pOperation) {
+BOOL __fastcall OperateFuncAncientsTriggerSound2(D2ObjectOperateFnArg * pOperation) {
     PlayLockedSound(pOperation);
     return 0;
 }
 
-// [A5Q5 = Rite of Passage] ObjOpAncientsTriggerSound3: object-operate stub that plays the "locked" sound (event 0x13). No quest-state writes.
+// [A5Q5 = Rite of Passage] OperateFuncAncientsTriggerSound3: object-operate stub that plays the "locked" sound (event 0x13). No quest-state writes.
 // 1.14d mac: 00242315
-BOOL __fastcall ObjOpAncientsTriggerSound3(D2ObjectOperateFnArg * pOperation) {
+BOOL __fastcall OperateFuncAncientsTriggerSound3(D2ObjectOperateFnArg * pOperation) {
     PlayLockedSound(pOperation);
     return 0;
 }
@@ -1212,10 +1212,10 @@ void __fastcall BootAllPlayersFromSummit(::SGAMEDATA * pGame) {
     UNIT::SUnit::IteratePlayerOrMonsterUnits(pGame, 0, nullptr, (::fpExecuteOnUnitFunction)BootPlayerFromSummit);
 }
 
-// [A5Q5 = Rite of Passage] ObjOpAncientsAltarActivate: player activates the Ancients altar. Boots TP'd players off the summit, sends the altar prompt (npc msg 0x4e22), and if quest not yet at the fight stage advances nStateFlag to 2 and broadcasts state 3 (the "Ancients challenge accepted" step). No quest-record writes (broadcast only).
+// [A5Q5 = Rite of Passage] OperateFuncAncientsAltarActivate: player activates the Ancients altar. Boots TP'd players off the summit, sends the altar prompt (npc msg 0x4e22), and if quest not yet at the fight stage advances nStateFlag to 2 and broadcasts state 3 (the "Ancients challenge accepted" step). No quest-record writes (broadcast only).
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a5q5.cpp
 // 1.14d mac: 002423d5
-BOOL __fastcall ObjOpAncientsAltarActivate(D2ObjectOperateFnArg * pOperation) {
+BOOL __fastcall OperateFuncAncientsAltarActivate(D2ObjectOperateFnArg * pOperation) {
     D2UnitStrc* pUnit;
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pOperation->sArg.pGame, QUESTINT_RiteOfPassage);
     if (pQuestData) {
@@ -1256,9 +1256,9 @@ BOOL __fastcall ObjOpAncientsAltarActivate(D2ObjectOperateFnArg * pOperation) {
     return 0;
 }
 
-// [A5Q5 = Rite of Passage] ObjOpWorldstonePortalActivate: operate handler for the Worldstone Keep portal. Only opens (TakeStairs to next level) if RiteOfPassage is Completed or RewardAwaits AND the Ancients are dead; otherwise plays the locked sound. Read-only on quest record (GetQuestState only).
+// [A5Q5 = Rite of Passage] OperateFuncWorldstonePortalActivate: operate handler for the Worldstone Keep portal. Only opens (TakeStairs to next level) if RiteOfPassage is Completed or RewardAwaits AND the Ancients are dead; otherwise plays the locked sound. Read-only on quest record (GetQuestState only).
 // 1.14d mac: 002425f4
-BOOL __fastcall ObjOpWorldstonePortalActivate(D2ObjectOperateFnArg * pOperation) {
+BOOL __fastcall OperateFuncWorldstonePortalActivate(D2ObjectOperateFnArg * pOperation) {
     eD2ObjectAnimMode eAnimMode;
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pOperation->sArg.pGame, QUESTINT_RiteOfPassage);
     if (pQuestData) {
@@ -1360,9 +1360,9 @@ void __fastcall OnPlayerLeavesSummit(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     sResetAncientsArena(pGame, pQuestData, pQuestData->pQuestSpecificData.pA5Q5);
 }
 
-// [A5Q5 = Rite of Passage] ObjOpAncientsQuestStateQuery: on altar operate, if quest is Completed but record Step0x04 not yet set, sends npc info packet 0x4ec9 (which makes Q35_Callback_11 write Step0x04). Read-only on records itself.
+// [A5Q5 = Rite of Passage] OperateFuncAncientsQuestStateQuery: on altar operate, if quest is Completed but record Step0x04 not yet set, sends npc info packet 0x4ec9 (which makes Q35_Callback_11 write Step0x04). Read-only on records itself.
 // 1.14d mac: 0024286d
-BOOL __fastcall ObjOpAncientsQuestStateQuery(D2ObjectOperateFnArg * pOperation) {
+BOOL __fastcall OperateFuncAncientsQuestStateQuery(D2ObjectOperateFnArg * pOperation) {
     BOOL _bQuestCompleted;
     bool bQuestCompleted;
     ::SGAMEDATA* pGame = pOperation->sArg.pGame;
@@ -1405,9 +1405,9 @@ void __fastcall InitFuncSummitDoor(D2ObjectInitFnArg * pInitArg) {
     D2Common::Units::ChangeAnimMode(pInitArg->pObject, 1);
 }
 
-// [A5Q5 = Rite of Passage] ObjOpWorldstoneStairPortal: operate handler for the Worldstone stairway. If the Ancients are dead (field_0x00) lets the player TakeStairs into the Worldstone Keep; otherwise plays the locked sound and keeps it sealed. No quest-record writes.
+// [A5Q5 = Rite of Passage] OperateFuncWorldstoneStairPortal: operate handler for the Worldstone stairway. If the Ancients are dead (field_0x00) lets the player TakeStairs into the Worldstone Keep; otherwise plays the locked sound and keeps it sealed. No quest-record writes.
 // 1.14d mac: 0024296e
-BOOL __fastcall ObjOpWorldstoneStairPortal(D2ObjectOperateFnArg * pOperation) {
+BOOL __fastcall OperateFuncWorldstoneStairPortal(D2ObjectOperateFnArg * pOperation) {
     eD2ObjectAnimMode eAnimMode;
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pOperation->sArg.pGame, QUESTINT_RiteOfPassage);
     if (!pQuestData) {

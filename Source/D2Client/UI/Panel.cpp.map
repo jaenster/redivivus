@@ -1008,7 +1008,7 @@
         "GetTxtItemTypesBeltable",
         "PlayerIsUnInterruptable",
         "D2GSSendInt",
-        "ItemRemoveClientSide",
+        "RemoveClientSide",
         "D2GSSendIntInt",
         "SoundGetIdFromUnit",
         "SoundPlaySound"
@@ -1141,11 +1141,11 @@
         "CheckEquipmentClickable",
         "PlayerIsUnInterruptable",
         "D2GSSendIntIntInt",
-        "ItemRemoveClientSide",
+        "RemoveClientSide",
         "GetRosterPetGUID",
         "ITEMSIsA",
         "PlaySoundForMercenary",
-        "ItemPlayItemUseSound",
+        "PlayItemUseSound",
         "SoundPlaySound"
       ],
       "usedTypes": [

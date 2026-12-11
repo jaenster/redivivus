@@ -934,10 +934,10 @@ int32_t __fastcall PropertyFuncCharges(int32_t nType, D2UnitStrc * pUnit, D2Unit
     if ((int)eSkill >= 0 && (int)eSkill < Items::sgptDataTable->nTxtSkillsCount && &Items::sgptDataTable->pTxtSkills[eSkill]) {
       int nSkillLevel = pProperty->fmax;
       if (!nSkillLevel) {
-        nSkillLevel = (Items::GetItemDataItemLevel(pItemUnit) - Skills::SkillsGetReqLevel(eSkill)) / 4 + 1;
+        nSkillLevel = (Items::GetItemDataItemLevel(pItemUnit) - Skills::GetReqLevel(eSkill)) / 4 + 1;
         nSkillLevel = (nSkillLevel > 1 ? nSkillLevel : 1) < Skills::GetMaxLevelForSkill(eSkill) ? (nSkillLevel > 1 ? nSkillLevel : 1) : Skills::GetMaxLevelForSkill(eSkill);
       } else if (nSkillLevel < 0) {
-        const int nReqLevel = Skills::SkillsGetReqLevel(eSkill);
+        const int nReqLevel = Skills::GetReqLevel(eSkill);
         int nLevelsPerSkillLevel = 99 - nReqLevel;
         if (nLevelsPerSkillLevel < 1) {
           nLevelsPerSkillLevel = 1;
@@ -1967,13 +1967,13 @@ uint32_t __fastcall AddSkillOnEvent(uint32_t nType, D2UnitStrc * pUnit, D2UnitSt
 
     int32_t nSkillLevel = pProperty->fmax;
     if (!nSkillLevel) {
-      nReqLevel = Skills::SkillsGetReqLevel(eSkill);
+      nReqLevel = Skills::GetReqLevel(eSkill);
       nItemLevel = Items::GetItemDataItemLevel(pUnit2);
       nSkillLevel = (nItemLevel - nReqLevel) / 4 + 1;
       nSkillLevel = min(max(nSkillLevel, 1), Skills::GetMaxLevelForSkill(eSkill)); // steer-ok: windef.h min/max macros
     } else if (nSkillLevel < 0) {
       int nScaleDivisor;
-      nReqLevel = Skills::SkillsGetReqLevel(eSkill);
+      nReqLevel = Skills::GetReqLevel(eSkill);
       nScaleDivisor = 99 - nReqLevel;
       if (nScaleDivisor < 1) {
         nScaleDivisor = 1;
@@ -2047,16 +2047,16 @@ uint32_t __fastcall AddSkillCharges(uint32_t nType, D2UnitStrc * pUnit, D2UnitSt
     }
 
     const eD2Skills eSkill = pProperty->fparam;
-    if ((int)eSkill < 0 || (int)eSkill >= Items::sgptDataTable->nTxtSkillsCount || !Skills::SkillsGetLine(eSkill)) {
+    if ((int)eSkill < 0 || (int)eSkill >= Items::sgptDataTable->nTxtSkillsCount || !Skills::GetLine(eSkill)) {
       return 0;
     }
 
     int nSkillLevel = pProperty->fmax;
     if (!nSkillLevel) {
-      nSkillLevel = (Items::GetItemDataItemLevel(pUnit2) - Skills::SkillsGetReqLevel(eSkill)) / 4 + 1;
+      nSkillLevel = (Items::GetItemDataItemLevel(pUnit2) - Skills::GetReqLevel(eSkill)) / 4 + 1;
       nSkillLevel = (nSkillLevel > 1 ? nSkillLevel : 1) < Skills::GetMaxLevelForSkill(eSkill) ? (nSkillLevel > 1 ? nSkillLevel : 1) : Skills::GetMaxLevelForSkill(eSkill);
     } else if (nSkillLevel < 0) {
-      const int nReqLevel = Skills::SkillsGetReqLevel(eSkill);
+      const int nReqLevel = Skills::GetReqLevel(eSkill);
       int nLevelsPerSkillLevel = 99 - nReqLevel;
       if (nLevelsPerSkillLevel < 1) {
         nLevelsPerSkillLevel = 1;

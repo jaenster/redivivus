@@ -741,15 +741,15 @@ void __fastcall SCmdEventMessage(char * pBytes);
 void __fastcall SCmdPresetTalk(struct D2GSPacketSrv0x27 * pBytes);
 void __fastcall SCmdTransactionResults(struct D2GSPacketSrv0x2A * pBytes);
 void __fastcall SCmdPlaySound(struct D2GSPacketSrv0x2C * pBytes);
-// Server→client SCMD 0x3E bit-packed stat-update handler. Reads a bitstream from pBytes+2 (length = pBytes[1]-2): decodes a variable-width unit GUID (8/16/32-bit), a signed flag, a 9-bit stat id, a variable-width value (8/16/32-bit), and a variable-width param (8/16-bit). Dispatches to ItemHandleStatUpdatePacket to apply the stat to the target item unit.
+// Server→client SCMD 0x3E bit-packed stat-update handler. Reads a bitstream from pBytes+2 (length = pBytes[1]-2): decodes a variable-width unit GUID (8/16/32-bit), a signed flag, a 9-bit stat id, a variable-width value (8/16/32-bit), and a variable-width param (8/16-bit). Dispatches to HandleStatUpdatePacket to apply the stat to the target item unit.
 void __fastcall SCmdItemUpdateStat(char * pBytes);
 void __fastcall SCmdAssignCursorItem(struct D2GSPacketSrv0x3F * pBytes);
 void __fastcall SCmdSetItemFlag(struct D2GSPacketSrv0x40 * pBytes);
 void __fastcall SCmdRemoveCursorItem(char * pBytes);
 void __fastcall SCmdIgnore4(char * pBytes);
-// Client receiver for S2C packet 0x47 (11 bytes). Copies packet bytes into D2GSPacketSrv0x47 struct and calls ItemCltRecalcAllEquippedItems to re-evaluate equipped item requirements after stat changes.
+// Client receiver for S2C packet 0x47 (11 bytes). Copies packet bytes into D2GSPacketSrv0x47 struct and calls CltRecalcAllEquippedItems to re-evaluate equipped item requirements after stat changes.
 void __fastcall D2GSReceiveRecalcEquippedItems(char * pBytes);
-// Client receiver for S2C packet 0x48 (11 bytes). Copies packet bytes into D2GSPacketSrv0x48 struct and calls ItemCltRecalcAllEquippedItems2 to re-evaluate equipped item requirements.
+// Client receiver for S2C packet 0x48 (11 bytes). Copies packet bytes into D2GSPacketSrv0x48 struct and calls CltRecalcAllEquippedItems2 to re-evaluate equipped item requirements.
 void __fastcall D2GSReceiveRecalcEquippedItems2(char * pBytes);
 void __fastcall SCmdUpdateEnvironment(struct D2GSPacketSrv0x53 * pBytes);
 void __fastcall SCmdQuestSpecial(struct D2GSPacketSrv0x50 * pBytes);

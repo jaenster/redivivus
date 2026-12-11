@@ -786,7 +786,7 @@ void __stdcall SetReservedHook(struct D2QServerStrc * pQServer, void * pfnHook);
 void __stdcall SetClientServerTokenByClientId(struct D2QServerStrc * pQServer, int nClientId, uint32_t nServerToken);
 uint32_t __stdcall GetClientServerTokenByClientId(struct D2QServerStrc * pQServer, uint32_t nClientId);
 // @sourcefile .\Src\QServer\QServer.cpp
-int __stdcall QServerEnqueueClientPacket(struct D2QServerStrc * pQServer, char * pBytes, int nSize, int nClientId);
+int __stdcall EnqueueClientPacket(struct D2QServerStrc * pQServer, char * pBytes, int nSize, int nClientId);
 void __stdcall SetHackMode(struct D2QServerStrc * pQServer, BOOL bUseQServerHack);
 // The body here is RET 0x4 (bytes c2 04 00) - a __stdcall
 // no-op that pops one dword of arguments. Sole caller is D2Game::Game::Server::Unknown7
@@ -842,7 +842,7 @@ void __stdcall BlockSocketIfValid(struct D2QSSocketStrc * pQSSocket);
 struct D2QSSocketStrc * __stdcall D2QSSocketInit(char * szIpAddress, int nPort, char * szName);
 // @sourcefile .\Src\D2QSSocket.cpp
 void __stdcall FreeD2QSSocket(struct D2QSSocketStrc * pSocket);
-struct D2NetDataStrc * __stdcall D2QSocketGetSafesock(struct D2QSSocketStrc * pQSSocket);
+struct D2NetDataStrc * __stdcall GetSafesock(struct D2QSSocketStrc * pQSSocket);
 int32_t __stdcall MCPSend(struct D2QSSocketStrc * pQSocket, char * pBytes, uint16_t nDataSizeNoHeader);
 }}} // namespace Fog::Src::D2QSSocket
 namespace Fog { namespace Src { namespace DataArrays {
@@ -889,15 +889,15 @@ struct D2BinFieldExcelStrc * __stdcall CreateBinFieldExcelAndFillData(char * pD2
 void __stdcall ParseDataAndPutIntoStructure(struct D2BinFieldExcelStrc * pBinFieldExcel, struct D2BinFieldInputStrc * pBinFieldInput, char * pRecord, uint32_t nLinesCount, int nEndOffset);
 }}} // namespace Fog::Src::Excel
 namespace Fog { namespace Src { namespace LogManager {
-BOOL __stdcall GetLoggerStateStub();
+BOOL __stdcall GetLoggerState();
 // Element ctor/dtor for the eh-vector iterator over aTaskQueueCriticalSections.
 // The element is a CRITICAL_SECTION, but the iterator's callback slots are void (*)(void*),
 // so the parameter is void* - the specific type cannot be carried through the generic helper.
 void * __fastcall InitCriticalSection(void * pElement);
 extern "C" void LogFileWriteStringToFile(char * Format, ...);
-extern "C" void LogManagerTraceToModuleLog(char * szModule, char * szFormatString, ...);
+extern "C" void TraceToModuleLog(char * szModule, char * szFormatString, ...);
 // Returns the current wall-clock second count in EAX (base seconds + elapsed ticks/1000). Takes no arguments: the former EBX parameter was a phantom propagated from AtomicExchange64's don't-care comparand.
-uint32_t LogMgrGetHighResolutionTime();
+uint32_t GetHighResolutionTime();
 }}} // namespace Fog::Src::LogManager
 namespace Fog { namespace Src { namespace Safesock {
 int __fastcall CloseSocket(SOCKET hSocket);

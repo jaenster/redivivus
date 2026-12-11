@@ -1267,7 +1267,7 @@
       ]
     },
     {
-      "name": "ObjOpAncientsTriggerSound1",
+      "name": "OperateFuncAncientsTriggerSound1",
       "address": "0058d1e0",
       "lines": [
         {
@@ -1277,7 +1277,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q5",
       "calledFunctions": [
-        "ObjOpAncientsTriggerSound1",
+        "OperateFuncAncientsTriggerSound1",
         "InitUpdateEventAttachEventSound"
       ],
       "usedTypes": [
@@ -1292,7 +1292,7 @@
       ]
     },
     {
-      "name": "ObjOpAncientsTriggerSound2",
+      "name": "OperateFuncAncientsTriggerSound2",
       "address": "0058d200",
       "lines": [
         {
@@ -1302,7 +1302,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q5",
       "calledFunctions": [
-        "ObjOpAncientsTriggerSound2",
+        "OperateFuncAncientsTriggerSound2",
         "InitUpdateEventAttachEventSound"
       ],
       "usedTypes": [
@@ -1317,7 +1317,7 @@
       ]
     },
     {
-      "name": "ObjOpAncientsTriggerSound3",
+      "name": "OperateFuncAncientsTriggerSound3",
       "address": "0058d220",
       "lines": [
         {
@@ -1327,7 +1327,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q5",
       "calledFunctions": [
-        "ObjOpAncientsTriggerSound3",
+        "OperateFuncAncientsTriggerSound3",
         "InitUpdateEventAttachEventSound"
       ],
       "usedTypes": [
@@ -1461,7 +1461,7 @@
       ]
     },
     {
-      "name": "ObjOpAncientsAltarActivate",
+      "name": "OperateFuncAncientsAltarActivate",
       "address": "0058d310",
       "lines": [
         {
@@ -1471,7 +1471,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q5",
       "calledFunctions": [
-        "ObjOpAncientsAltarActivate",
+        "OperateFuncAncientsAltarActivate",
         "GetQuestDataByQuestNoInternal",
         "IteratePlayerOrMonsterUnits",
         "SendNpcInfoPacket",
@@ -1494,7 +1494,7 @@
       ]
     },
     {
-      "name": "ObjOpWorldstonePortalActivate",
+      "name": "OperateFuncWorldstonePortalActivate",
       "address": "0058d400",
       "lines": [
         {
@@ -1504,7 +1504,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q5",
       "calledFunctions": [
-        "ObjOpWorldstonePortalActivate",
+        "OperateFuncWorldstonePortalActivate",
         "GetQuestDataByQuestNoInternal",
         "GetPlayerData",
         "GetQuestState",
@@ -1613,7 +1613,7 @@
       ]
     },
     {
-      "name": "ObjOpAncientsQuestStateQuery",
+      "name": "OperateFuncAncientsQuestStateQuery",
       "address": "0058d5e0",
       "lines": [
         {
@@ -1623,7 +1623,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q5",
       "calledFunctions": [
-        "ObjOpAncientsQuestStateQuery",
+        "OperateFuncAncientsQuestStateQuery",
         "GetPlayerData",
         "GetQuestState",
         "SendNpcInfoPacket"
@@ -1670,7 +1670,7 @@
       ]
     },
     {
-      "name": "ObjOpWorldstoneStairPortal",
+      "name": "OperateFuncWorldstoneStairPortal",
       "address": "0058d6a0",
       "lines": [
         {
@@ -1680,7 +1680,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q5",
       "calledFunctions": [
-        "ObjOpWorldstoneStairPortal",
+        "OperateFuncWorldstoneStairPortal",
         "GetQuestDataByQuestNoInternal",
         "InitUpdateEventAttachEventSound",
         "ChangeAnimMode",

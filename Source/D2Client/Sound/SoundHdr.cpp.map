@@ -1011,7 +1011,7 @@
       "namespace": "D2Client",
       "calledFunctions": [
         "InvResetItemDescFlags",
-        "GetLoggerStateStub"
+        "GetLoggerState"
       ],
       "dh": "179676a3"
     },

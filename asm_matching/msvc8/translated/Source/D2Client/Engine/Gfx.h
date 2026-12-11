@@ -7350,7 +7350,7 @@ void ShutdownCofSystem();
 // once.
 // @wasnamed Gfx_UpdateNearbyUnitGfx_Throttled
 // Throttle wrapper (~600ms) for sUpdateNearbyUnitGfx.
-void __fastcall GfxProcessGameGfxLists(int32_t bShowLoadingUi);
+void __fastcall ProcessGameGfxLists(int32_t bShowLoadingUi);
 // @sourcefile .\ENGINE\Gfx.cpp
 void __fastcall AddOverlayToUnit(struct D2UnitStrc * pUnit, eOverlayId eOverlay, int32_t nOverlayType, int32_t nColorScale, uint32_t nValue0, int32_t nValue1, int32_t nValue2, int32_t nRandomMod);
 // @sourcefile .\ENGINE\Gfx.cpp

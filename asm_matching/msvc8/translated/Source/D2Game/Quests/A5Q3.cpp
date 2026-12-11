@@ -1605,14 +1605,14 @@ uint8_t __fastcall TransformFrozenAnya(::SGAMEDATA * pGame, D2QuestDataStrc * pQ
     return '\0';
 }
 
-// ObjOpRescueAnyaFromPortal (PrisonOfIce object-operate): player interacts with the frozen-Anya block.
+// OperateFuncRescueAnyaFromPortal (PrisonOfIce object-operate): player interacts with the frozen-Anya block.
 // No scroll: send NPC info 0x4ea3 (need the Scroll of Resistance), advance stateFlag 3. With scroll, if not Completed/
 // RewardAwaits: consume the "ice " scroll item, SetStateFlag 5, nAnyaState=1, set JustCompleted + RewardAwaits, broadcast
 // stateFlag 5, NotifyPlayers 0x10, propagate to party, mark latecomers CannotComplete, kick off TransformFrozenAnya
 // timer and toggle the room's has-portal flag. This is the core "rescue Anya" completion.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a5q3.cpp
 // 1.14d mac: 0023f23e
-BOOL __fastcall ObjOpRescueAnyaFromPortal(D2ObjectOperateFnArg * pOperation) {
+BOOL __fastcall OperateFuncRescueAnyaFromPortal(D2ObjectOperateFnArg * pOperation) {
     BOOL bQuestStateResult;
     int32_t nTransformCoord;
     D2BitBufferStrc* pBitBuffer;

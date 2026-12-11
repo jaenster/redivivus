@@ -1033,7 +1033,7 @@
         "GetQuestState",
         "SetStateAndBroadcast",
         "IteratePlayerOrMonsterUnits",
-        "StubEmpty"
+        "Unknown4"
       ],
       "usedTypes": [
         "D2QuestArgStrc",
@@ -1134,7 +1134,7 @@
       ]
     },
     {
-      "name": "ObjOpDiabloSealActivateKillChaos",
+      "name": "OperateFuncDiabloSealActivateKillChaos",
       "address": "005b5630",
       "lines": [
         {
@@ -1145,7 +1145,7 @@
       "namespace": "D2Game::Quests::QUESTS::A4Q2",
       "calledFunctions": [
         "ActivateAllSealsKillChaos",
-        "ObjOpDiabloSealActivateKillChaos",
+        "OperateFuncDiabloSealActivateKillChaos",
         "ChangeAnimMode",
         "ObjectsGetLine",
         "SetEvent",
@@ -1282,7 +1282,7 @@
       ]
     },
     {
-      "name": "ObjOpPandemoniumFortressGate",
+      "name": "OperateFuncPandemoniumFortressGate",
       "address": "005b5880",
       "lines": [
         {
@@ -1292,7 +1292,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A4Q2",
       "calledFunctions": [
-        "ObjOpPandemoniumFortressGate",
+        "OperateFuncPandemoniumFortressGate",
         "GetPlayerData",
         "GetQuestState",
         "InitUpdateEventAttachEventSound",

@@ -386,7 +386,7 @@
         "GetBaseStatValue",
         "GetSkillByEnum",
         "GetSkillLevel",
-        "SkillsGetSkillRange"
+        "GetSkillRange"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -516,7 +516,7 @@
         "StatsGetState",
         "GetStatsByState",
         "GetBaseStatValue",
-        "SkillsGetLine",
+        "GetLine",
         "sHandleWarCryStun"
       ],
       "usedTypes": [
@@ -553,7 +553,7 @@
         "StatsGetState",
         "GetStatsByState",
         "GetBaseStatValue",
-        "SkillsGetLine",
+        "GetLine",
         "AddChargeUpDamageRange",
         "ApplyChargeUpDamage",
         "sApplyChargeUpConvertDamage"
@@ -1274,7 +1274,7 @@
         "StatsGetState",
         "GetStatsByState",
         "GetBaseStatValue",
-        "SkillsGetLine",
+        "GetLine",
         "GetSkillByEnum",
         "GetSkillLevel",
         "GetSeed",
@@ -2769,7 +2769,7 @@
         "CalcToHit",
         "StatsGetCurrentStat",
         "DamageCalcHitCheck",
-        "SkillsGetSkillRange",
+        "GetSkillRange",
         "sFillKickDamage",
         "DamageCalcAndApplyDamage",
         "DamageFindCombatEntry",

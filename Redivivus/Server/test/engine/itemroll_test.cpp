@@ -271,7 +271,7 @@ uint32_t MixSeed(uint32_t a, uint32_t b) {
 bool QualityApplies(int32_t nClassId, int nQuality) {
     const BOOL bGear = CItems::ItemTypesCheckEquivalence((uint32_t)nClassId, ITEMTYPE_Weapon) ||
         CItems::ItemTypesCheckEquivalence((uint32_t)nClassId, ITEMTYPE_AnyArmor);
-    const int32_t nType = (int32_t)CItems::ItemsGetType((uint32_t)nClassId);
+    const int32_t nType = (int32_t)CItems::GetType((uint32_t)nClassId);
     D2ItemTypesTxt * pType = nType >= 0 && nType < CItems::sgptDataTable->nTxtItemTypesSize ?
         CItems::sgptDataTable->pTxtItemTypes + nType : nullptr;
     if (!pType || pType->normal) {

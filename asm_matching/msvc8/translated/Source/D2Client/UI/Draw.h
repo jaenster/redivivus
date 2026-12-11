@@ -45,7 +45,7 @@ namespace D2Client { namespace UI { namespace Draw {
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
 void __stdcall LoadingsScreen();
-void __fastcall UILoadGame(int32_t bAdvanceFrame);
+void __fastcall LoadGame(int32_t bAdvanceFrame);
 void __stdcall ToggleMiniPanel();
 void __stdcall InitUI();
 void __stdcall FreeDraw();

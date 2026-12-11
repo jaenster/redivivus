@@ -373,7 +373,7 @@ void __stdcall SetReservedHook(struct D2QServerStrc * pQServer, void * pfnHook);
 void __stdcall SetClientServerTokenByClientId(struct D2QServerStrc * pQServer, int nClientId, uint32_t nServerToken);
 uint32_t __stdcall GetClientServerTokenByClientId(struct D2QServerStrc * pQServer, uint32_t nClientId);
 // @sourcefile .\Src\QServer\QServer.cpp
-int __stdcall QServerEnqueueClientPacket(struct D2QServerStrc * pQServer, char * pBytes, int nSize, int nClientId);
+int __stdcall EnqueueClientPacket(struct D2QServerStrc * pQServer, char * pBytes, int nSize, int nClientId);
 void __stdcall SetHackMode(struct D2QServerStrc * pQServer, BOOL bUseQServerHack);
 // The body here is RET 0x4 (bytes c2 04 00) - a __stdcall
 // no-op that pops one dword of arguments. Sole caller is D2Game::Game::Server::Unknown7
@@ -414,7 +414,7 @@ void __stdcall Unknown2(uint32_t dwArg1);
 // 006bf750 - also a bare RET, but its single call site in QServerNT::AcceptThreadMain pushes
 // nothing - is Unknown7.
 void __cdecl TraceError(const char* szModule, const char* szFormat, ...);
-void QServerLog(char * szModul, char * szFormatString, ...);
+void Log(char * szModul, char * szFormatString, ...);
 void __stdcall InitDefaultValues(int * pnQServerSettings);
 void __stdcall StartListening(struct D2QServerStrc * pQServer, uint32_t nToken);
 // @sourcefile .\Src\QServer\QServer.cpp

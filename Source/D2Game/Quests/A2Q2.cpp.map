@@ -626,7 +626,7 @@
       ]
     },
     {
-      "name": "ObjOpOpenHoradricScrollChest",
+      "name": "OperateFuncOpenHoradricScrollChest",
       "address": "00599c10",
       "lines": [
         {
@@ -636,7 +636,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q2",
       "calledFunctions": [
-        "ObjOpOpenHoradricScrollChest",
+        "OperateFuncOpenHoradricScrollChest",
         "OpenQuestChest",
         "GetQuestDataByQuestNoInternal",
         "IteratePlayerOrMonsterUnits",
@@ -660,7 +660,7 @@
       ]
     },
     {
-      "name": "ObjOpOpenStaffOfKingsChest",
+      "name": "OperateFuncOpenStaffOfKingsChest",
       "address": "00599cf0",
       "lines": [
         {
@@ -670,7 +670,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q2",
       "calledFunctions": [
-        "ObjOpOpenStaffOfKingsChest",
+        "OperateFuncOpenStaffOfKingsChest",
         "OpenQuestChest",
         "GetQuestDataByQuestNoInternal",
         "IteratePlayerOrMonsterUnits",
@@ -696,7 +696,7 @@
       ]
     },
     {
-      "name": "ObjOpOpenHoradricCubeChest",
+      "name": "OperateFuncOpenHoradricCubeChest",
       "address": "00599df0",
       "lines": [
         {
@@ -706,7 +706,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q2",
       "calledFunctions": [
-        "ObjOpOpenHoradricCubeChest",
+        "OperateFuncOpenHoradricCubeChest",
         "OpenQuestChest",
         "GetQuestDataByQuestNoInternal",
         "IteratePlayerOrMonsterUnits",

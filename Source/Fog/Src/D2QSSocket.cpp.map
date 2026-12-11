@@ -504,7 +504,7 @@
       ]
     },
     {
-      "name": "D2QSocketGetSafesock",
+      "name": "GetSafesock",
       "address": "006bc810",
       "lines": [
         {
@@ -514,7 +514,7 @@
       ],
       "namespace": "Fog::Src::D2QSSocket",
       "calledFunctions": [
-        "D2QSocketGetSafesock"
+        "GetSafesock"
       ],
       "usedTypes": [
         "D2NetDataStrc",

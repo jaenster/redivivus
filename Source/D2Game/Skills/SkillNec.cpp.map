@@ -324,7 +324,7 @@
       "calledFunctions": [
         "SrvStFuncIsGroundItemForIronGolem",
         "GetTargetEx",
-        "ItemsGetBitFieldAnd0x02",
+        "GetBitFieldAnd0x02",
         "CheckItemFlag",
         "SeverItemGetOwner"
       ],
@@ -2229,7 +2229,7 @@
       "calledFunctions": [
         "ItemEventAuraThornsWithLifeSteal",
         "CheckForModeZeroDeath",
-        "SkillsGetLine",
+        "GetLine",
         "StatsGetState",
         "GetStatsByState",
         "GetOwnerGUID",
@@ -2305,7 +2305,7 @@
       "calledFunctions": [
         "ItemEventAuraHealTarget",
         "CheckForModeZeroDeath",
-        "SkillsGetLine",
+        "GetLine",
         "StatsGetState",
         "GetStatsByState",
         "GetOwnerGUID",

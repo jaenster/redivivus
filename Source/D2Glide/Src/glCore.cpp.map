@@ -479,7 +479,7 @@
       "namespace": "D2Glide::Renderer::Glide",
       "calledFunctions": [
         "GlideDestroyWindow",
-        "GlSmackFreeNoop",
+        "GlSmackFree",
         "Destroy",
         "Destroy",
         "GlTexCacheDestroy",

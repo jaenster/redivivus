@@ -102,33 +102,33 @@ void __stdcall AbleToJoinGameOrBanned(int32_t bBanned);
 void JoinGameIfAllowed();
 int __stdcall JoinOrCreateGame(DWORD dwUnused);
 // Attempts to restore MCP connection: displays connection message, creates thread if peer data exists, sends CharLogon packet. Returns 1 on success, 0 on failure.
-uint32_t __stdcall OOGMenuRestoreMCPConnection();
+uint32_t __stdcall RestoreMCPConnection();
 int32_t __fastcall AppModeMultiplayerReturnAppModeCaller(struct D2IniConfigStrc * pD2IniConfig);
 int __stdcall ChatSendOutOfGameMessage();
-// OnPress of the OK button (form 0x27, record 0070d5a0, string 0x13ee) of the chat password/CD-key warning popup that OOGUtilSendChatMessage opens: calls ChatSendOutOfGameMessage (the caller already emptied gszOogChatInputBuffer) and closes the popup (FormsFreeListEx); returns 1.
-// Provenance: asm 004428b0..004428bf (RET 4); popup built by UIMenuDrawTitleAndSubtitleOnCenterScreen, called only from OOGUtilSendChatMessage.
+// OnPress of the OK button (form 0x27, record 0070d5a0, string 0x13ee) of the chat password/CD-key warning popup that SendChatMessage opens: calls ChatSendOutOfGameMessage (the caller already emptied gszOogChatInputBuffer) and closes the popup (FormsFreeListEx); returns 1.
+// Provenance: asm 004428b0..004428bf (RET 4); popup built by UIMenuDrawTitleAndSubtitleOnCenterScreen, called only from SendChatMessage.
 BOOL __stdcall OnPressChatWarningOk(struct D2ControlMsg * pControlMsg);
 int __stdcall SendChatMessageWide(uint16_t * wszText);
 int __fastcall Unknown1(uint32_t * pFlags, int nValue);
 char * __fastcall GetStringEnd(char * szText);
 uint32_t __fastcall CheckCharacterLevel(uint8_t * pszLevelChars);
-// OOGMenuAddGameToCache(pGameInfo = g_CharSelectBuffer): append one realm game to the JOIN-screen
+// AddGameToCache(pGameInfo = g_CharSelectBuffer): append one realm game to the JOIN-screen
 // display cache (stride 0x3b per entry, count=nGameListDifficultyFilter). Dedups on (u16)pGameInfo[+8]=gameid.
 // Copies: +8 gameid -> gwGameListCacheEntryPort; +0x14 -> gwOOGLobbyScreenState; +0x1c -> gszLanGameListEntryName;
 // +0x2c -> gszLanGameListEntryDescription. Called once per incoming MCP 0x05 game packet from JoinOrCreateGame.
-void __fastcall OOGMenuAddGameToCache(struct D2McpGameInfoStrc * pGameInfo);
-void __stdcall OOGMenuRefreshGameListDisplay();
+void __fastcall AddGameToCache(struct D2McpGameInfoStrc * pGameInfo);
+void __stdcall RefreshGameListDisplay();
 void __fastcall SetPendingJoinGame(char * szText, uint16_t wRequestId);
-void __stdcall OOGMenuRequestGameInfo();
+void __stdcall RequestGameInfo();
 // Displays game details in the lobby textbox. Shows game description, elapsed time (HH:MM:SS), level restrictions (single level or range), max players, and iterates through all players to display their names and levels with class-specific formatting (Amazon/Sorceress/Necromancer/Paladin/Barbarian/Druid/Assassin). All formatted strings are written to a 256-byte buffer before being added to the display.
-void __fastcall OOGMenuDisplayGameDetails(struct D2McpGameInfoStrc * pGameInfo);
+void __fastcall DisplayGameDetails(struct D2McpGameInfoStrc * pGameInfo);
 void __stdcall UIMenuDestroyLobbyAndJoinGameForms();
 // Loads the MAX_PLAYER registry value (key "Diablo II", default 4) into gUIGameListMaxPlayersEditBox. If the value is missing it saves the default. Only a value in 1..8 is printed into the edit box.
 // Provenance: asm 004431b0..0044321f; called at 0044642b right after LoadLevelRestrictionSetting.
 void __stdcall LoadMaxPlayersSetting();
 void __stdcall UpdateGameListFilter();
 void __stdcall ParseMaxPlayersEditBox();
-void __stdcall OOGUtil();
+void __stdcall GetLevelRestriction();
 // OnPress of the create-game max-players up button gUIGameListMaxPlayersUpButton: reads gUIGameListMaxPlayersEditBox, adds 1 while below 8 and writes it back through gszOogMaxPlayersText; returns 1.
 // Provenance: asm 004433c0 (RET 4); fpOnPressCallback of form record 0070de70.
 BOOL __stdcall OnPressMaxPlayersUp(struct D2ControlMsg * pControlMsg);
@@ -185,12 +185,12 @@ int __stdcall UIMenuDialogWindowChatCommands();
 // Provenance: 1.14d asm 00444e20; callers OnPressChatCommandsOK and FreeAllForms.
 int __stdcall FreeChatCommandsDialog();
 void __stdcall RequestGameListFromServer();
-// OOGMenuRequestGameList: realm JOIN-screen list refresh (polled every 15s by JoinOrCreateGame).
+// RequestGameList: realm JOIN-screen list refresh (polled every 15s by JoinOrCreateGame).
 // If nScreenToShow != 2 (TCP/IP/LAN): reads local provider cache via RequestGameListFromServer
 // (BNCS SID_GETADVLISTEX / g_pBNetGameListData, 32-byte-header format).
 // If nScreenToShow == 2 (REALM/Battle.net): sends MCP 0x05 GAMELIST request (reqid=CreateJoinGameRequestId)
 // over d2cs; server replies with one 0x05 packet per game + a token=-2 terminator (see ReceiveGameList).
-void __stdcall OOGMenuRequestGameList();
+void __stdcall RequestGameList();
 BOOL __stdcall SendGamePassword(DWORD dwParam1, DWORD dwParam2, char * szText);
 int __stdcall EditboxCallbackOOGUtilSetJoinGameError(void * pUnknown);
 int __stdcall HandleGameCreation(struct D2ControlMsg * pControlMsg);
@@ -211,7 +211,7 @@ BOOL __stdcall OnPressLevelRestrictionCheckbox(struct D2ControlMsg * pControlMsg
 int __stdcall EditboxCallbackOOGUtilRefreshGameList(void * pUnknown);
 int __stdcall EditBoxInputRefreshGameListForMaxPlayers(void * pUnknown);
 int __stdcall EditBoxInputRefreshGameListForLevelRestriction(void * pUnknown);
-// Prepares and sends MCP game creation packet (0x02). Validates game name input, reads difficulty/max players/level restrictions from UI controls, converts wide strings to multibyte, applies title casing, and constructs the 71-byte mcp0x03data packet. For Battle.net connections, saves registry settings and displays "Please Wait" message. For TCP/IP, creates the game directly via OOGMenuCreateGame with local IP.
+// Prepares and sends MCP game creation packet (0x02). Validates game name input, reads difficulty/max players/level restrictions from UI controls, converts wide strings to multibyte, applies title casing, and constructs the 71-byte mcp0x03data packet. For Battle.net connections, saves registry settings and displays "Please Wait" message. For TCP/IP, creates the game directly via CreateGame with local IP.
 BOOL __stdcall MCPPrepareGameCreatePacket(struct D2ControlStrc * pControl);
 // Opens the editable profile dialog for the logged-in account (D2IniData_multiplayer->szLastBnetAccount). ReadUserProfile reads the current sex, location and description; on success the edit forms are created (gnProfileDialogMode = 2) with edit limits 8, 40 and 200, focus goes to the sex box (all empty) or the description box, and sSetProfileUser records szCharacterName and the hardcore/expansion flags. OnPressProfileOK writes the edits back.
 // Provenance: asm 00445a80..; called from HandleUserListClick (00448d3d) when the clicked account is the logged-in one.
@@ -225,7 +225,7 @@ void __stdcall UIMenuJoinGame();
 void __stdcall OpenCreateGameDialog();
 char * OOGUtilitiesStrChr(uint32_t * szString, int nChar);
 // Returns the account part of a Battle.net user string "Character*Account": the text after '*', or szUserName itself when there is no '*' or nothing follows it.
-// Provenance: SStrChr(szUserName,'*') at 00446820; OOGUtilSendChatMessage whispers "/whisper *%s" with its result (00442905).
+// Provenance: SStrChr(szUserName,'*') at 00446820; SendChatMessage whispers "/whisper *%s" with its result (00442905).
 char * __fastcall GetAccountName(char * szUserName);
 void __fastcall CopyChannelName(char * szText1, char * szText2);
 int __stdcall CheckUsername1(struct D2ControlMsg * pControlMsg);

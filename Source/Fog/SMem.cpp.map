@@ -30,7 +30,7 @@
       ]
     },
     {
-      "name": "SMemInitPerfCounters",
+      "name": "InitPerfCounters",
       "address": "00411210",
       "lines": [
         {
@@ -40,7 +40,7 @@
       ],
       "namespace": "Fog::SMem",
       "calledFunctions": [
-        "SMemInitPerfCounters",
+        "InitPerfCounters",
         "_alldiv",
         "memset",
         "GetTickCount"
@@ -52,7 +52,7 @@
       "dh": "6d9406ca"
     },
     {
-      "name": "SMemResetHeapStats",
+      "name": "ResetHeapStats",
       "address": "00411280",
       "lines": [
         {
@@ -62,7 +62,7 @@
       ],
       "namespace": "Fog::SMem",
       "calledFunctions": [
-        "SMemResetHeapStats",
+        "ResetHeapStats",
         "GetTickCount"
       ],
       "dh": "ebff6067"

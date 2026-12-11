@@ -476,7 +476,7 @@
         "FreeMemoryPool",
         "UnloadStackCrawlDbgHelp",
         "ExitOrCrashCleanup",
-        "LogMgrDeleteHighResTimerLock",
+        "DeleteHighResTimerLock",
         "StopLogWriterThread"
       ],
       "dh": "f8cc3d1e"
@@ -1014,7 +1014,7 @@
       "calledFunctions": [
         "CheckErrorDuringError",
         "StripPathPrefixToRelative",
-        "LogManagerTraceToModuleLog"
+        "TraceToModuleLog"
       ],
       "usedTypes": [
         "int32_t"
@@ -1315,7 +1315,7 @@
         "InitHighResTimer",
         "SRegLoadValue",
         "InitPoolSystem",
-        "SMemInitPerfCounters",
+        "InitPerfCounters",
         "GetInstructionPointer",
         "WSACleanup",
         "ErrorHandler",

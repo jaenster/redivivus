@@ -467,7 +467,7 @@
       ]
     },
     {
-      "name": "ObjOpUseMalus",
+      "name": "OperateFuncUseMalus",
       "address": "00591ac0",
       "lines": [
         {
@@ -477,7 +477,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q3",
       "calledFunctions": [
-        "ObjOpUseMalus",
+        "OperateFuncUseMalus",
         "GetQuestDataByQuestNoInternal",
         "ChangeAnimMode",
         "InitUpdateEventAttachEventSound",

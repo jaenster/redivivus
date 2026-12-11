@@ -60,9 +60,9 @@ int FPMessageBox(const char* szText, const char* szCaption, uint32_t dwType);
 void BINK_SetMemory(void* (*pfnAlloc)(size_t), void (*pfnFree)(void*)) __asm__("_BinkSetMemory");
 namespace Bnclient {
 // 1.14d mac: 0005ad4d
-void BNMessQueueShutdown(void);
+void Shutdown(void);
 }
-using Bnclient::BNMessQueueShutdown;
+using Bnclient::Shutdown;
 // The Battle.net client's callback table; only the two slots GAMESETUP calls are laid out.
 struct BNetClientCallbacks {
     void (*pfnSetLoggingFlag)(void* pFlag);
@@ -224,7 +224,7 @@ Boolean FUN_0019bed3(void) {
             szReason = "invalid or missing CD-key";
             goto fail;
         }
-        BNMessQueueShutdown();
+        Shutdown();
         SFileCloseArchive(hSounds);
         if (hExpansion != NULL) {
             SFileCloseArchive(hExpansion);

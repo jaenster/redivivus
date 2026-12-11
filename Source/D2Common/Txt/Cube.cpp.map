@@ -172,7 +172,7 @@
       ]
     },
     {
-      "name": "FieldTblsAllocPlayerDataNoOp",
+      "name": "FieldTblsAllocPlayerData",
       "address": "00663740",
       "lines": [
         {
@@ -182,7 +182,7 @@
       ],
       "namespace": "D2Common::Txt::Cube",
       "calledFunctions": [
-        "FieldTblsAllocPlayerDataNoOp"
+        "FieldTblsAllocPlayerData"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -642,7 +642,7 @@
       ]
     },
     {
-      "name": "FieldTblsAllocPlayerDataNoOp2",
+      "name": "FieldTblsAllocPlayerData2",
       "address": "0066a250",
       "lines": [
         {
@@ -652,7 +652,7 @@
       ],
       "namespace": "D2Common::Txt::Cube",
       "calledFunctions": [
-        "FieldTblsAllocPlayerDataNoOp2"
+        "FieldTblsAllocPlayerData2"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -690,7 +690,7 @@
       ]
     },
     {
-      "name": "FieldTblsInitTxtFilesNoOp",
+      "name": "FieldTblsInitTxtFiles",
       "address": "0066a270",
       "lines": [
         {
@@ -700,7 +700,7 @@
       ],
       "namespace": "D2Common::Txt::Cube",
       "calledFunctions": [
-        "FieldTblsInitTxtFilesNoOp"
+        "FieldTblsInitTxtFiles"
       ],
       "usedTypes": [
         "D2PoolManagerStrc"
@@ -714,7 +714,7 @@
       ]
     },
     {
-      "name": "FieldTblsFreeTablesNoOp",
+      "name": "FieldTblsFreeTables",
       "address": "0066a280",
       "lines": [
         {
@@ -724,7 +724,7 @@
       ],
       "namespace": "D2Common::Txt::Cube",
       "calledFunctions": [
-        "FieldTblsFreeTablesNoOp"
+        "FieldTblsFreeTables"
       ],
       "dh": "3ad8bcd4"
     },
@@ -783,7 +783,7 @@
       "dh": "a213dd93"
     },
     {
-      "name": "FieldTblsFreeTablesNoOp2",
+      "name": "FieldTblsFreeTables2",
       "address": "0066b7f0",
       "lines": [
         {
@@ -793,7 +793,7 @@
       ],
       "namespace": "D2Common::Txt::Cube",
       "calledFunctions": [
-        "FieldTblsFreeTablesNoOp2"
+        "FieldTblsFreeTables2"
       ],
       "dh": "518edfdb"
     },

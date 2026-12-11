@@ -31,7 +31,7 @@
       "dh": "f7e3ddd3"
     },
     {
-      "name": "LogMgrGetHighResolutionTime",
+      "name": "GetHighResolutionTime",
       "address": "00410a80",
       "lines": [
         {
@@ -41,7 +41,7 @@
       ],
       "namespace": "Fog::Src::LogManager",
       "calledFunctions": [
-        "LogMgrGetHighResolutionTime",
+        "GetHighResolutionTime",
         "GetTickCount",
         "Atomic64Load",
         "_time32",

@@ -841,7 +841,7 @@
       ]
     },
     {
-      "name": "Ptr",
+      "name": "Ptr2",
       "address": "0060f510",
       "lines": [
         {
@@ -1062,7 +1062,7 @@
       ]
     },
     {
-      "name": "Ptr",
+      "name": "Ptr2",
       "address": "0060f8b0",
       "lines": [
         {
@@ -2226,7 +2226,7 @@
       ]
     },
     {
-      "name": "New",
+      "name": "New2",
       "address": "00610d60",
       "lines": [
         {
@@ -2416,7 +2416,7 @@
       ]
     },
     {
-      "name": "New",
+      "name": "New2",
       "address": "00611170",
       "lines": [
         {

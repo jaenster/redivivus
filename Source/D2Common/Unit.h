@@ -215,7 +215,7 @@ struct D2UnitDataObjectStrc {
     /* 0x06 */ uint8_t pad0x06; // Alignment padding before pTxtShrinesLine pointer
     /* 0x07 */ uint8_t pad0x07; // Alignment padding before pTxtShrinesLine pointer
     /* 0x08 */ struct D2ShrinesTxt * pTxtShrinesLine; // Pointer to Shrines.txt record
-    /* 0x0C */ int32_t nActivatingPlayerGUID; // Player GUID+1 who activated shrine (0=inactive). Set by ObjOpActivateShrine, cleared by ObjmodeDeactivateShrine. Sent via 0x4D UnitCastSkill packet.
+    /* 0x0C */ int32_t nActivatingPlayerGUID; // Player GUID+1 who activated shrine (0=inactive). Set by OperateFuncActivateShrine, cleared by ObjmodeDeactivateShrine. Sent via 0x4D UnitCastSkill packet.
     /* 0x10 */ int32_t unk0x10;
     /* 0x14 */ int32_t unk0x14;
     /* 0x18 */ int32_t nX; // Object X subtile coordinate, used in FindRoomBySubtileCoordinates

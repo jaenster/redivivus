@@ -46,13 +46,13 @@ bool __fastcall SequenceFilter(struct D2QuestDataStrc * pQuestData);
 void __fastcall ItemPickedUpCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
 // Q19_Callback_13 (Khalim's Will). Quest-load/refresh handler. If not Completed: if Step0x07 not set but Step0x02 set, sets in-memory StateFlag=2/prev=7 (mid-quest resume). Also resumes StateFlag=2 when the quest GUID player-bitmask is non-empty. Reads QuestRecord; mutates only in-memory StateFlag.
 void __fastcall PlayerStartedGameCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
-// ObjOpUseStairDirect (Khalim's Will object op). Stair/teleport object operate fn: if the operating unit is walking, delegates to A2Q7::TakeStairs. No quest-state logic.
-BOOL __fastcall ObjOpUseStairDirect(struct D2ObjectOperateFnArg * pOperation);
+// OperateFuncUseStairDirect (Khalim's Will object op). Stair/teleport object operate fn: if the operating unit is walking, delegates to A2Q7::TakeStairs. No quest-state logic.
+BOOL __fastcall OperateFuncUseStairDirect(struct D2ObjectOperateFnArg * pOperation);
 // IsKhalimsWillNotComplete (Khalim's Will). Predicate: returns true when the in-memory A3Q2 quest data exists, is active, and its GUID-tracked completion marker (aPlayerGUID[2]) != 2 (i.e. relic-pedestal sequence not finished). Reads quest data struct only.
 BOOL __fastcall IsKhalimsWillNotComplete(::SGAMEDATA * pGame);
 // A3Q2 Kurast sewer lever operate fn (OperateFn 45). When triggered and the quest event flag is set, finds the sewer stairs object (GUID stored by InitFuncSewerStairs), schedules its operate and death events, sets the stairs update mode to 2 and calls NotifyPlayersAboutEvent(9).
 // Slot from objects.txt OperateFn 45.
-BOOL __fastcall ObjOpPullSewerLever(struct D2ObjectOperateFnArg * pOperation);
+BOOL __fastcall OperateFuncPullSewerLever(struct D2ObjectOperateFnArg * pOperation);
 // A3Q2 updater for the Kurast sewer stairs object. If the stairs event flag is set, finds the stairs unit (GUID stored by InitFuncSewerStairs), syncs its update flag and schedules its operate event when it changed. Runs only from the sewer lever's timer event.
 // Registers: pQuestData in ECX; pMonster in EDX is passed by the caller but not read.
 void __fastcall UpdateSewerStairsObject(struct D2QuestDataStrc * pQuestData, struct D2UnitStrc * pMonster);
@@ -71,11 +71,11 @@ BOOL __fastcall CheckPlayerHasKhalimsBrain(::SGAMEDATA * pGame, struct D2UnitStr
 // CheckPlayerHasKhalimsHeart (Khalim's Will). Per-player iterator predicate: if player lacks Khalim's Heart (0x20726871) and lacks the assembled Will (0x20326671), increments the quest GUID counter. Drives how many Heart relics the portal chest drops.
 BOOL __fastcall CheckPlayerHasKhalimsHeart(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
 // Operate handler (OperateFn57) for a Khalim's Will relic super-chest/portal. On activation: spawns 0–4 seeded gold piles, sets dwDropItemCode to Khalim's Heart (0x20726871), counts players still missing the Heart via CheckPlayerHasKhalimsHeart, drops that many reward items, then rolls normal chest drops. No QuestRecord state transitions.
-BOOL __fastcall ObjOpKhalimsRelicPortalDrop1(struct D2ObjectOperateFnArg * pOperation);
+BOOL __fastcall OperateFuncKhalimsRelicPortalDrop1(struct D2ObjectOperateFnArg * pOperation);
 // Operate handler (OperateFn58) for a Khalim's Will relic super-chest/portal. Same flow as Drop1 but drops Khalim's Eye (0x20796571), counting eligible players via CheckPlayerHasKhalimsEye. No QuestRecord state transitions.
-BOOL __fastcall ObjOpKhalimsRelicPortalDrop2(struct D2ObjectOperateFnArg * pOperation);
+BOOL __fastcall OperateFuncKhalimsRelicPortalDrop2(struct D2ObjectOperateFnArg * pOperation);
 // Operate handler (OperateFn59) for a Khalim's Will relic super-chest/portal. Same flow as Drop1 but drops Khalim's Brain (0x20726271), counting eligible players via CheckPlayerHasKhalimsBrain. No QuestRecord state transitions.
-BOOL __fastcall ObjOpKhalimsRelicPortalDrop3(struct D2ObjectOperateFnArg * pOperation);
+BOOL __fastcall OperateFuncKhalimsRelicPortalDrop3(struct D2ObjectOperateFnArg * pOperation);
 // UpdateOrbCount (Khalim's Will). Adds nParam to the quest's in-memory Khalim-relic/orb counter and flags it dirty. Bookkeeping only; no QuestRecord transitions.
 void __fastcall UpdateOrbCount(::SGAMEDATA * pGame, int nCountDelta);
 // A3Q2 (Khalim's Will) active-dialog filter for Meshif (NPC 0xf5). Returns true if Meshif should offer quest dialog: checks if any Khalim body-part item (eye/brain/heart/flail/assembled flail) is held and the corresponding step-flag has not yet been set, or if all 4 parts are held without Step0x05. Also returns true if quest is in progress (nStateFlag!=0) and Step0x02 is unset. Returns false for all other NPCs.

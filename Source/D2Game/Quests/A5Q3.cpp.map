@@ -1536,7 +1536,7 @@
       ]
     },
     {
-      "name": "ObjOpRescueAnyaFromPortal",
+      "name": "OperateFuncRescueAnyaFromPortal",
       "address": "0058abc0",
       "lines": [
         {
@@ -1546,7 +1546,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q3",
       "calledFunctions": [
-        "ObjOpRescueAnyaFromPortal",
+        "OperateFuncRescueAnyaFromPortal",
         "GetQuestDataByQuestNoInternal",
         "HasQuestItem",
         "SendNpcInfoPacket",

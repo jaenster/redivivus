@@ -109,20 +109,20 @@ int16_t __stdcall GetD2GSRequestId();
 int32_t __stdcall GetD2GSGameToken();
 void __stdcall SetD2GSJoinResult(int32_t nResult);
 int32_t __stdcall GetD2GSJoinResult();
-BOOL __stdcall MCPStateGetConnectionEstablished();
-void __stdcall MCPStateSetConnectionEstablished(BOOL bEstablished);
-BOOL __stdcall MCPStateGetCharLogonSuccess();
-void __stdcall MCPStateSetCharLogonSuccess(BOOL bSuccess);
-BOOL __stdcall MCPStateGetJoinGameSuccess();
-void __stdcall MCPStateSetJoinGameSuccess(BOOL bSuccess);
-BOOL __stdcall MCPStateGetCreateGameSuccess();
-void __stdcall MCPStateSetCreateGameSuccess(BOOL bSuccess);
+BOOL __stdcall GetConnectionEstablished();
+void __stdcall SetConnectionEstablished(BOOL bEstablished);
+BOOL __stdcall GetCharLogonSuccess();
+void __stdcall SetCharLogonSuccess(BOOL bSuccess);
+BOOL __stdcall GetJoinGameSuccess();
+void __stdcall SetJoinGameSuccess(BOOL bSuccess);
+BOOL __stdcall GetCreateGameSuccess();
+void __stdcall SetCreateGameSuccess(BOOL bSuccess);
 struct D2McpGameInfoStrc * __stdcall GetCharSelectBuffer();
 void __stdcall ClearCharSelectBuffer();
 uint32_t __stdcall GetD2GSGameHash();
 void __stdcall SendCharCreate(char * szCharName, uint32_t dwArg1, uint32_t dwArg2);
 void __stdcall SendCharLogonThunk(char * szText);
-uint32_t __stdcall MCPStateGetJoinTimestamp();
+uint32_t __stdcall GetJoinTimestamp();
 BOOL __stdcall GetIsMPCJoinSuccesfull();
 void __stdcall SetIsMPCJoinSuccesfull(BOOL bSuccess);
 void * __stdcall GetCharListPacket();
@@ -148,19 +148,19 @@ int16_t __stdcall SFileGetSearchLocale();
 BOOL __fastcall IncomingReturn(char * pBytes, uint32_t nSize);
 BOOL __fastcall IncomingReturn2(char * pBytes, uint32_t nSize);
 BOOL __fastcall IncomingReturn3(char * pBytes, uint32_t nSize);
-void __stdcall MCPStateSetListGameSuccess(BOOL bSuccess);
-BOOL __stdcall MCPStateGetListGameSuccess();
-BOOL __stdcall MCPStateGetCharDeleteSuccess();
-void __stdcall MCPStateSetCharDeleteSuccess(BOOL bSuccess);
+void __stdcall SetListGameSuccess(BOOL bSuccess);
+BOOL __stdcall GetListGameSuccess();
+BOOL __stdcall GetCharDeleteSuccess();
+void __stdcall SetCharDeleteSuccess(BOOL bSuccess);
 int32_t __stdcall GetGameNameAndPassword(char * pGameNameOut, char * pPasswordOut);
 void __stdcall SetGameNameAndPassword(int32_t nDifficulty, char * szGameName, char * szPassword);
-uint32_t __stdcall MCPStateGetCharUpgradeSuccess();
-void __stdcall MCPStateSetCharUpgradeSuccess(BOOL bSuccess);
-uint32_t __stdcall MCPStateGetCharCreateSuccess();
-void __stdcall MCPStateSetCharCreateSuccess(BOOL bSuccess);
+uint32_t __stdcall GetCharUpgradeSuccess();
+void __stdcall SetCharUpgradeSuccess(BOOL bSuccess);
+uint32_t __stdcall GetCharCreateSuccess();
+void __stdcall SetCharCreateSuccess(BOOL bSuccess);
 uint32_t __stdcall GetD2GSConnectReady();
-void __stdcall MCPStateSetD2GSConnectReady(BOOL bReady);
-void __stdcall MCPStateSetJoinTimestamp(uint32_t nJoinTimestamp);
+void __stdcall SetD2GSConnectReady(BOOL bReady);
+void __stdcall SetJoinTimestamp(uint32_t nJoinTimestamp);
 void __stdcall McpConnectionLoop(int * pnParam);
 // lpStartAddress parameter of CreateThread
 uint32_t __stdcall ThreadHandler();
@@ -206,7 +206,7 @@ BOOL __fastcall SocketCallbackDispatch(uint8_t * pPacketBuf, int nPacketSize, vo
 void __stdcall SanitizeWideString(uint16_t * wszText);
 // MCP 0x05 reply handler = REALM GAMELIST entry (one game per packet) AND join-info.
 // Stores into g_CharSelectBuffer struct (base 0x799108); JoinOrCreateGame polls it and
-// calls OOGMenuAddGameToCache per game, refreshing the JOIN-screen list.
+// calls AddGameToCache per game, refreshing the JOIN-screen list.
 // Wire payload (pBytes[0]=type 0x05):
 //   +0   u8   0x05 type
 //   +1   u16  reqid  (must == nMcpPacketSequence @0x798f8c, the request seq)

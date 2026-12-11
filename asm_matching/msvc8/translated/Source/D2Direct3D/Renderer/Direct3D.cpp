@@ -226,7 +226,7 @@ namespace D2Direct3D { namespace Renderer {
 // PUSH at 006b4aff feeding IDirect3DDevice3::EnumTextureFormats in Direct3DCallBack, so it is the
 // D3DEnumPixelFormatsCallback. Parameter 1 is an LPDDPIXELFORMAT; parameter 2 is the device-caps flag word, and the 0x200 bit
 // it sets is the one Direct3DCallBack tests for "Supports 1555 textures".
-HRESULT __stdcall D3DEnumTextureFormatsCallback(DDPIXELFORMAT * lpDDPixFmt, DWORD * pnDeviceFlags) {
+HRESULT __stdcall EnumTextureFormatsCallback(DDPIXELFORMAT * lpDDPixFmt, DWORD * pnDeviceFlags) {
     if (!(pnDeviceFlags && lpDDPixFmt->dwFlags == gsD3DTextureDescTemplate[1] && lpDDPixFmt->dwRGBBitCount == gsD3DTextureDescTemplate[3] && lpDDPixFmt->dwRBitMask == gsD3DTextureDescTemplate[4] && lpDDPixFmt->dwGBitMask == gsD3DTextureDescTemplate[5] && lpDDPixFmt->dwBBitMask == gsD3DTextureDescTemplate[6] && lpDDPixFmt->dwRGBAlphaBitMask == gsD3DTextureDescTemplate[7])) {
       return 1;
     }
@@ -240,9 +240,9 @@ HRESULT __stdcall D3DEnumTextureFormatsCallback(DDPIXELFORMAT * lpDDPixFmt, DWOR
 void __fastcall ClearCaches() {
     d3dFloorCache::Free(&gD3DFloorTextureCache, 0);
     d3dSubtileCache::Free(&gD3DSubtileTextureCache, 0);
-    d3dTextureCache::D3DTexCacheFree(gD3DGenericTextureCache.aCaches, 0);
-    d3dTextureCache::D3DTexCacheFree(gD3DGenericTextureCache.aCaches + 1, 0);
-    d3dTextureCache::D3DTexCacheFree(gD3DGenericTextureCache.aCaches + 2, 0);
+    d3dTextureCache::Free(gD3DGenericTextureCache.aCaches, 0);
+    d3dTextureCache::Free(gD3DGenericTextureCache.aCaches + 1, 0);
+    d3dTextureCache::Free(gD3DGenericTextureCache.aCaches + 2, 0);
 }
 
 BOOL __fastcall CheckCutScene() {
@@ -664,9 +664,9 @@ void __stdcall FreeTextureCaches() {
       ReleaseSmackerSurfaces();
     }
 
-    d3dTextureCache::D3DTexCacheFree(gD3DGenericTextureCache.aCaches, 1);
-    d3dTextureCache::D3DTexCacheFree(gD3DGenericTextureCache.aCaches + 1, 1);
-    d3dTextureCache::D3DTexCacheFree(gD3DGenericTextureCache.aCaches + 2, 1);
+    d3dTextureCache::Free(gD3DGenericTextureCache.aCaches, 1);
+    d3dTextureCache::Free(gD3DGenericTextureCache.aCaches + 1, 1);
+    d3dTextureCache::Free(gD3DGenericTextureCache.aCaches + 2, 1);
     ReleaseTexturePools();
 }
 
@@ -1460,7 +1460,7 @@ BOOL __stdcall Direct3DCallBack(GUID * lpGUID, char * lpDriverDescription, char 
                 Fog::Src::LogManager::LogFileWriteStringToFile("\t\t\tDoes not support texturing from AGP memory.");
             }
 
-            hResult = pEnumDevice->EnumTextureFormats(D3DEnumTextureFormatsCallback, (DWORD*)&pDevice->dwFlags);
+            hResult = pEnumDevice->EnumTextureFormats(EnumTextureFormatsCallback, (DWORD*)&pDevice->dwFlags);
             if (hResult) {
                 ErrorLog("EnumTextureFormats() failed", hResult);
                 goto Cleanup;

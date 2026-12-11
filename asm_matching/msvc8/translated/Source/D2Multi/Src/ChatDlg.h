@@ -149,7 +149,7 @@ fnAppModeRun * (__fastcall AppModeMultiplayerInit)(HMODULE hModule);
 // Multiplayer app mode shutdown (no-op).
 void __stdcall AppModeMultiplayerShutdown();
 // Battle.net game creation and joining functions - handle both realm and open bnet modes
-BOOL __fastcall OOGMenuJoinGame(int16_t nJoinId, char * szGameName, char * szPassword, char * szServerIp);
+BOOL __fastcall JoinGame(int16_t nJoinId, char * szGameName, char * szPassword, char * szServerIp);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Multi)
 void __fastcall LauncherStringManipUtility(char * szText, char cSeparator, int32_t bFindLast);
@@ -261,7 +261,7 @@ int __fastcall UIMenuDrawSpecificJoinGameError(uint16_t * wszText, ChatDlgCallba
 void __stdcall ResetButtonsAndForms();
 void __stdcall CreateAllForms();
 // Battle.net game creation and joining functions - handle both realm and open bnet modes
-uint32_t __fastcall OOGMenuCreateGame(mcp0x03data * pMcpData, char * szServerIp);
+uint32_t __fastcall CreateGame(mcp0x03data * pMcpData, char * szServerIp);
 // Change callback of gpCtlChannelNameEditBox: calls UpdateChannelOkButtonState and returns 1.
 // Provenance: asm 00440110..0044011a (RET 4); installed at 00441097 in OpenChannelDialog.
 int __stdcall EditboxCallbackChatDlgUpdateChannelOkButtonState(void * pUnknown);
@@ -312,8 +312,8 @@ int __fastcall RunChatLobbyScreen(struct D2IniConfigStrc * pD2IniConfig);
 // OnPress handler of a ladder-board button: destroys the chat forms (FreeAllForms), opens the ladder with OpenLadderClassicHardcore, sets the ladder type byte g_nLadderFilterMode (0070cd62) = 0 and gnLadderBoardSelectedRank = 0; returns 1.
 // Unreferenced by code; its address is the OnPress field (+0x20) of the button form at 0070e020 (string 0x14c6) in the FORMS_PredefinedFormStrc table.
 BOOL __stdcall OnPressLadderClassicHardcore(struct D2ControlMsg * pControlMsg);
-void __fastcall OOGUtilHandleChatCommands(char * szText);
-int __fastcall OOGUtilSendChatMessage(char * szText, int32_t bUseChannelPrefix);
+void __fastcall HandleChatCommands(char * szText);
+int __fastcall SendChatMessage(char * szText, int32_t bUseChannelPrefix);
 void StaticInitChatMultiplayerUIActive();
 void StaticInitGbChatLobbyInitialize();
 #endif // D2_MODULE_D2Multi

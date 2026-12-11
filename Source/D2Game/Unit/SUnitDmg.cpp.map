@@ -1650,7 +1650,7 @@
         "RoomLinkUnitToUpdateList",
         "GetBaseStatValue",
         "GetSkillByEnum",
-        "SkillsGetLine",
+        "GetLine",
         "InitUpdateEventAttachEventSound",
         "GetFlags",
         "SetFlags",
@@ -2200,7 +2200,7 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "MissModeApplyMissileHitDamage"
+        "ApplyMissileHitDamage"
       ],
       "usedTypes": [
         "D2DamageStrc",

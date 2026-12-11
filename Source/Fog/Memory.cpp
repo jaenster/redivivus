@@ -67,23 +67,23 @@ void OutOfMemoryHandler(char * format, ...) {
     char szMessage[4096];
     char szFormattedSize[32];
     vsprintf(szMessage, format, __va);
-    Src::LogManager::LogManagerTraceToModuleLog("", "--------------------------------------------------------");
-    Src::LogManager::LogManagerTraceToModuleLog("", "ERROR: Out of memory!");
-    Src::LogManager::LogManagerTraceToModuleLog("", "%s", szMessage);
+    Src::LogManager::TraceToModuleLog("", "--------------------------------------------------------");
+    Src::LogManager::TraceToModuleLog("", "ERROR: Out of memory!");
+    Src::LogManager::TraceToModuleLog("", "%s", szMessage);
     /* LPMEMORYSTATUS lpBuffer for GlobalMemoryStatus */ FOG_GLOBALMEMORYSTATUS(memStatus);
     char* szTotalPhys = Src::String::FogString::SMemFormat64BitWithSeparators(szFormattedSize, 0x20, FOG_MEMORYSTATUS_VALUE(memStatus, TotalPhys));
-    Src::LogManager::LogManagerTraceToModuleLog("", "total physical:     %s", szTotalPhys);
+    Src::LogManager::TraceToModuleLog("", "total physical:     %s", szTotalPhys);
     char* szAvailPhys = Src::String::FogString::SMemFormat64BitWithSeparators(szFormattedSize, 0x20, FOG_MEMORYSTATUS_VALUE(memStatus, AvailPhys));
-    Src::LogManager::LogManagerTraceToModuleLog("", "available physical: %s", szAvailPhys);
+    Src::LogManager::TraceToModuleLog("", "available physical: %s", szAvailPhys);
     char* szTotalPage = Src::String::FogString::SMemFormat64BitWithSeparators(szFormattedSize, 0x20, FOG_MEMORYSTATUS_VALUE(memStatus, TotalPageFile));
-    Src::LogManager::LogManagerTraceToModuleLog("", "total page:         %s", szTotalPage);
+    Src::LogManager::TraceToModuleLog("", "total page:         %s", szTotalPage);
     char* szAvailPage = Src::String::FogString::SMemFormat64BitWithSeparators(szFormattedSize, 0x20, FOG_MEMORYSTATUS_VALUE(memStatus, AvailPageFile));
-    Src::LogManager::LogManagerTraceToModuleLog("", "available page:     %s", szAvailPage);
+    Src::LogManager::TraceToModuleLog("", "available page:     %s", szAvailPage);
     char* szTotalVirtual = Src::String::FogString::SMemFormat64BitWithSeparators(szFormattedSize, 0x20, FOG_MEMORYSTATUS_VALUE(memStatus, TotalVirtual));
-    Src::LogManager::LogManagerTraceToModuleLog("", "total virtual:      %s", szTotalVirtual);
+    Src::LogManager::TraceToModuleLog("", "total virtual:      %s", szTotalVirtual);
     char* szAvailVirtual = Src::String::FogString::SMemFormat64BitWithSeparators(szFormattedSize, 0x20, FOG_MEMORYSTATUS_VALUE(memStatus, AvailVirtual));
-    Src::LogManager::LogManagerTraceToModuleLog("", "available virtual:  %s", szAvailVirtual);
-    Src::LogManager::LogManagerTraceToModuleLog("", "");
+    Src::LogManager::TraceToModuleLog("", "available virtual:  %s", szAvailVirtual);
+    Src::LogManager::TraceToModuleLog("", "");
 }
 #endif
 

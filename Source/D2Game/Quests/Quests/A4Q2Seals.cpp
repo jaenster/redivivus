@@ -84,11 +84,11 @@ static void sCreateSealGlow(D2ObjectOperateFnArg * pOperateArg, POINT * pPoint, 
     }
 
     D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(pSpawnRoom, 0);
-    A4Q2::ObjOpDiabloSealActivateKillChaos(pOperateArg);
+    A4Q2::OperateFuncDiabloSealActivateKillChaos(pOperateArg);
 }
 
 // 1.14d mac: 00237509
-BOOL __fastcall ObjOpA4Q2DiabloSealCreateGlow1(D2ObjectOperateFnArg * pOperation) {
+BOOL __fastcall OperateFuncA4Q2DiabloSealCreateGlow1(D2ObjectOperateFnArg * pOperation) {
     D2QuestDataA4Q2Strc* pA4Q2Data;
     POINT* pGlowCoord;
     D2UnitStrc* pVictim = pOperation->sArg.pVictim;
@@ -109,7 +109,7 @@ BOOL __fastcall ObjOpA4Q2DiabloSealCreateGlow1(D2ObjectOperateFnArg * pOperation
 }
 
 // 1.14d mac: 002376ed
-BOOL __fastcall ObjOpA4Q2DiabloSealCreateGlow2(D2ObjectOperateFnArg * pOperation) {
+BOOL __fastcall OperateFuncA4Q2DiabloSealCreateGlow2(D2ObjectOperateFnArg * pOperation) {
     D2QuestDataA4Q2Strc* pA4Q2Data;
     POINT* pCoord;
     D2UnitStrc* pVictim = pOperation->sArg.pVictim;
@@ -130,7 +130,7 @@ BOOL __fastcall ObjOpA4Q2DiabloSealCreateGlow2(D2ObjectOperateFnArg * pOperation
 }
 
 // 1.14d mac: 00237753
-BOOL __fastcall ObjOpA4Q2DiabloSealCreateGlow3(D2ObjectOperateFnArg * pOperation) {
+BOOL __fastcall OperateFuncA4Q2DiabloSealCreateGlow3(D2ObjectOperateFnArg * pOperation) {
     D2QuestDataA4Q2Strc* pA4Q2Data;
     POINT* pCoord;
     D2UnitStrc* pVictim = pOperation->sArg.pVictim;

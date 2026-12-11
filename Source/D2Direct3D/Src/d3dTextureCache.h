@@ -56,12 +56,12 @@ namespace D2Direct3D::d3dTextureCache {
 // @sourcefile .\Src\d3dTextureCache.cpp
 int __fastcall RendererInitTextureCachePool(struct D3DTextureCacheStrc * pCache, int nBaseMemoryUsed, int nAvailableMemory, int nTextureWidth, int nTextureHeight);
 void __fastcall D3DTexCacheSetPalette(struct D3DTextureCacheStrc * pCache, void * pPalette);
-struct D3DTextureCacheNodeStrc * __fastcall D3DTexCacheRemoveNodeByIndex(struct D3DTextureCacheStrc * pCache, int nIndex);
-void __fastcall D3DTexCacheInvalidateByIndex(struct D3DTextureCacheStrc * pCache, int nIndex);
-void __fastcall D3DTexCacheInvalidateByTilePtr(struct D3DTextureCacheStrc * pCache);
+struct D3DTextureCacheNodeStrc * __fastcall RemoveNodeByIndex(struct D3DTextureCacheStrc * pCache, int nIndex);
+void __fastcall InvalidateByIndex(struct D3DTextureCacheStrc * pCache, int nIndex);
+void __fastcall InvalidateByTilePtr(struct D3DTextureCacheStrc * pCache);
 // @sourcefile .\Src\d3dTextureCache.cpp
-void __fastcall D3DTexCacheFree(struct D3DTextureCacheStrc * pCache, BOOL bInvalidateAll);
-int32_t __fastcall D3DTexCacheEnsureAvailableNode(struct D3DTextureCacheStrc * pCache);
+void __fastcall Free(struct D3DTextureCacheStrc * pCache, BOOL bInvalidateAll);
+int32_t __fastcall EnsureAvailableNode(struct D3DTextureCacheStrc * pCache);
 #endif // D2_MODULE_D2Direct3D
 // 2 internal functions (defined in .cpp)
 

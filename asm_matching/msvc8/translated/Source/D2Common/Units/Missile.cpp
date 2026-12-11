@@ -1158,7 +1158,7 @@ void __stdcall EvaluateMissileFormula(D2MissileDamageDataStrc * pMissileDamageDa
         }
       }
 
-      D2SkillsTxt* pSkillTxt = Skills::SkillsGetLine(nSkillId);
+      D2SkillsTxt* pSkillTxt = Skills::GetLine(nSkillId);
       if (!pSkillTxt) {
         return;
       }

@@ -266,7 +266,7 @@
       ]
     },
     {
-      "name": "MiniPanelKeyNoOp",
+      "name": "MiniPanelKey",
       "address": "00494fb0",
       "lines": [
         {
@@ -276,7 +276,7 @@
       ],
       "namespace": "D2Client::UI::Help",
       "calledFunctions": [
-        "MiniPanelKeyNoOp"
+        "MiniPanelKey"
       ],
       "usedTypes": [
         "D2UIMouseMsgStrc"
@@ -654,7 +654,7 @@
       ]
     },
     {
-      "name": "MiniPanelKeyNoOp2",
+      "name": "MiniPanelKey2",
       "address": "004e4040",
       "lines": [
         {
@@ -664,7 +664,7 @@
       ],
       "namespace": "D2Client::UI::Help",
       "calledFunctions": [
-        "MiniPanelKeyNoOp2"
+        "MiniPanelKey2"
       ],
       "usedTypes": [
         "D2UIMouseMsgStrc"

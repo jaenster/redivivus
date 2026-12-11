@@ -256,7 +256,7 @@
       "namespace": "D2Client::UNIT::UnitMode",
       "calledFunctions": [
         "sSetModeAndLoadCof",
-        "OnUnitModeChangeNoOp",
+        "OnUnitModeChange",
         "ChangeAnimMode",
         "LoadUnitModeCof"
       ],
@@ -288,7 +288,7 @@
       "namespace": "D2Client::UNIT::UnitMode",
       "calledFunctions": [
         "SetAnimMode",
-        "OnUnitModeChangeNoOp",
+        "OnUnitModeChange",
         "ChangeAnimMode",
         "LoadUnitModeCof",
         "ShowElementalHitOverlay",
@@ -322,7 +322,7 @@
       "namespace": "D2Client::UNIT::UnitMode",
       "calledFunctions": [
         "SetAnimModeSilent",
-        "OnUnitModeChangeNoOp",
+        "OnUnitModeChange",
         "ChangeAnimMode",
         "LoadUnitModeCof"
       ],

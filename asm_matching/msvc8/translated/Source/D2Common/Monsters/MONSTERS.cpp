@@ -35,11 +35,11 @@ typedef int32_t (__fastcall *pfnMonsterSpawnClassIdCb)(D2UnitStrc * pUnit);
 
 namespace D2Common { namespace Monsters { namespace MONSTERS {
 
-void __stdcall OnInitMonsterNoOp(D2UnitStrc * pUnit, uint32_t dwParam2) {
+void __stdcall OnInitMonster(D2UnitStrc * pUnit, uint32_t dwParam2) {
 
 }
 
-void __stdcall OnInitMonsterNoOp2(D2UnitStrc * pUnit, uint32_t dwParam2) {
+void __stdcall OnInitMonster2(D2UnitStrc * pUnit, uint32_t dwParam2) {
 
 }
 
@@ -518,7 +518,7 @@ int32_t __stdcall SummonOrSpawnMode(D2UnitStrc * pUnit, int32_t bUseMonStatsSpaw
 }
 
 // 1.14d mac: 0017d3ff
-void __stdcall OnInitMonsterNoOp3(D2UnitStrc * pUnit, uint32_t dwParam2) {
+void __stdcall OnInitMonster3(D2UnitStrc * pUnit, uint32_t dwParam2) {
 
 }
 

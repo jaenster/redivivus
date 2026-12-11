@@ -636,7 +636,7 @@
         "GetUIFlag",
         "memset",
         "sGetDrawPosition",
-        "CelCmpGetDC6BlockFromGfxData",
+        "GetDC6BlockFromGfxData",
         "GetDC6Width",
         "GetLocaleString",
         "DrawText0",

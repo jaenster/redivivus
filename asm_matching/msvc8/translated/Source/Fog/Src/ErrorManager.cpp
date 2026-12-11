@@ -403,7 +403,7 @@ void ExitAtExit() {
     Memory::FreeMemoryPool(nullptr);
     Debug::UnloadStackCrawlDbgHelp();
     LogManager::ExitOrCrashCleanup();
-    LogManager::LogMgrDeleteHighResTimerLock();
+    LogManager::DeleteHighResTimerLock();
     LogManager::StopLogWriterThread();
     /* LPCRITICAL_SECTION lpCriticalSection for DeleteCriticalSection */ gbFogErrorManagerInitialized = 0;
     DeleteCriticalSection(&lpCriticalSection_0074c830);
@@ -412,7 +412,7 @@ void ExitAtExit() {
 
 // A crash-report line sink that writes the line to the module trace log. Nothing in 1.14d calls it.
 void __fastcall TraceOutputLine(::Report * pReport, char * szLine) {
-    LogManager::LogManagerTraceToModuleLog("", szLine);
+    LogManager::TraceToModuleLog("", szLine);
 }
 
 // Registers: dwThreadId (ECX) and hThread (EDX) are passed by the callers but not read.
@@ -948,7 +948,7 @@ bool __fastcall CrashFillupCrashTxt(char * szSummary, char * szReason, char * * 
 // 1.14d mac: 002ef26d
 BOOL __fastcall CheckErrorDuringError(char * szText, int32_t nLine, char * szReason) {
     if (g_dwErrorState) {
-      LogManager::LogManagerTraceToModuleLog("", "\n***** ENCOUNTERED ERROR DURING ERROR HANDLING!!!\n%s,%d\n%s\n*****", StripPathPrefixToRelative(szText), nLine, szReason);
+      LogManager::TraceToModuleLog("", "\n***** ENCOUNTERED ERROR DURING ERROR HANDLING!!!\n%s,%d\n%s\n*****", StripPathPrefixToRelative(szText), nLine, szReason);
       return 1;
     }
 
@@ -5218,7 +5218,7 @@ void __fastcall InitErrorManager(char * dwUnused1, char * szText, BOOL bLogGameS
       Storm::Source::SReg::SRegLoadValue("Diablo II", "TraceUnfreedMemory", 0, &__frame0.bTraceUnfreedMemory);
       *(uint32_t*)(char*)&gFogMemoryPoolPadding = __frame0.bTraceUnfreedMemory;
       Memory::InitPoolSystem(nullptr, "Global Pool System", 0x40000, 0x8000);
-      SMem::SMemInitPerfCounters();
+      SMem::InitPerfCounters();
       iBitIdx = 0;
       do {
         uCookie = 1 << D2_SHIFT_COUNT(iBitIdx);
@@ -5350,7 +5350,7 @@ void FOG_InitErrorManager(void* pUnused, char* szText, int bStoreStartupInfo) {
     gbFogErrorManagerInitialized = 1;
     LogManager::InitHighResTimer();
     Memory::InitPoolSystem(nullptr, "Global Pool System", 0x40000, 0x8000);
-    SMem::SMemInitPerfCounters();
+    SMem::InitPerfCounters();
     for (int nBit = 0; nBit < 0x20; nBit++) {
       uint32_t nMask = 1u << nBit;
       if (BitBuffer::gadwBitMasks[nBit] != nMask || BitBuffer::gadwInvBitMasks[nBit] != ~nMask) {
@@ -5429,7 +5429,7 @@ void __fastcall InitErrorManager(char * dwUnused1, char * szText, BOOL bLogGameS
     gbFogErrorManagerInitialized = 1;
     LogManager::InitHighResTimer();
     Memory::InitPoolSystem(nullptr, (char*)"Global Pool System", 0x40000, 0x8000);
-    SMem::SMemInitPerfCounters();
+    SMem::InitPerfCounters();
     for (int nBit = 0; nBit < 0x20; nBit++) {
       uint32_t nMask = 1u << nBit;
       if (BitBuffer::gadwBitMasks[nBit] != nMask || BitBuffer::gadwInvBitMasks[nBit] != ~nMask) {

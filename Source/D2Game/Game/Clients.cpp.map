@@ -3042,7 +3042,7 @@
       "calledFunctions": [
         "LoadCharacterAndSendGameData",
         "GetCharName",
-        "LogManagerTraceToModuleLog",
+        "TraceToModuleLog",
         "LoadOrCreatePlayerUnit",
         "GetFlags",
         "sSendHandshakePacket0x0B",
@@ -3055,7 +3055,7 @@
         "GetPlayerData",
         "SendSetSkill",
         "SendLifeManaStaminaLocationUpdate",
-        "ItemProcessInventoryUpdates",
+        "ProcessInventoryUpdates",
         "CalcBonusResistances",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",

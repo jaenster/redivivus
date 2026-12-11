@@ -186,7 +186,7 @@ void __fastcall MercApplyLevelStats(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D
         return;
       }
 
-      D2SkillsTxt* pSkillTxt = D2Common::Skills::SkillsGetLine((eD2Skills)pHirelingTxt->nSkillId[i]);
+      D2SkillsTxt* pSkillTxt = D2Common::Skills::GetLine((eD2Skills)pHirelingTxt->nSkillId[i]);
       if (pSkillTxt && nLevel >= pSkillTxt->reqlevel) {
         int nSkillLevel = (char)pHirelingTxt->nSkillLevel[i] + (nLevelUps * (char)pHirelingTxt->nSkillLvlPerLvl[i] >> 5);
         nSkillLevel = nSkillLevel > 0 ? nSkillLevel : 0;

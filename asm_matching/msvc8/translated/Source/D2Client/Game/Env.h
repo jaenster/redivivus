@@ -94,12 +94,12 @@ void __stdcall RainEffectOnFloor();
 uint32_t __stdcall CanHaveRain();
 float __stdcall FloatPassthrough();
 void __fastcall SetGlobalFlag(int nValue);
-void __fastcall ReceiveNoOp(char * pBytes);
-void __fastcall ReceiveNoOp2(char * pBytes);
-void __fastcall ReceiveNoOp3(char * pBytes);
-void __stdcall EnvInitClientSideNoOp();
-void __stdcall EnvInitClientSideNoOp2();
-void __stdcall EnvFreeClientSideNoOp();
+void __fastcall ReceiveUnknown1(char * pBytes);
+void __fastcall ReceiveUnknown2(char * pBytes);
+void __fastcall ReceiveUnknown3(char * pBytes);
+void __stdcall EnvInitClientSide();
+void __stdcall EnvInitClientSide2();
+void __stdcall EnvFreeClientSide();
 void __fastcall TransitionState(uint32_t nState);
 // Flips gnWeatherTransitionLock. Unlocking calls UpdateStateAct5(1). Locking zeroes the Act 5 and transition weather states, requires the player unit (halt, Env.cpp line 311), clears gnWeatherParticleState and resets the particle array (halt, line 347, if entries remain).
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.

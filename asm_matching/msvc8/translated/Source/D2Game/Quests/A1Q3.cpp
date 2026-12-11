@@ -412,7 +412,7 @@ void __fastcall CallbackUnknown1(D2QuestDataStrc * pQuestData, D2QuestArgStrc * 
 // Already documented.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a1q3.cpp
 // 1.14d mac: 00219094
-BOOL __fastcall ObjOpUseMalus(D2ObjectOperateFnArg * pOperation) {
+BOOL __fastcall OperateFuncUseMalus(D2ObjectOperateFnArg * pOperation) {
     eD2ObjectAnimMode ePlayerAnimMode;
     D2ObjectOperateFnArg* pOperationLocal;
     D2QuestDataA1Q3Strc* pA1Q3Data;

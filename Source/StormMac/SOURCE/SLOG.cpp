@@ -436,7 +436,7 @@ static void SLOG_WriteIndentSpaces(SLogRecord* pLog) {
 }
 
 // 1.14d mac: 00018810
-void Storm::Source::SLog::SLogInit(void) {
+void Storm::Source::SLog::Init(void) {
     if (!s_bInitialized) {
         for (int nSlot = 0; nSlot < SLOG_SLOTS; nSlot++) {
             InitializeCriticalSection(&s_aCritSect[nSlot]);

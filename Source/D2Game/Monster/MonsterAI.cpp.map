@@ -63,7 +63,7 @@
         "ExperienceGetMaxLevel",
         "GetBaseExperience",
         "GetUnitStat",
-        "SkillsGetLine",
+        "GetLine",
         "SetSkill",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",

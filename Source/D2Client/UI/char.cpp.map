@@ -413,7 +413,7 @@
       "dh": "1abe5cbe"
     },
     {
-      "name": "CharFreePanelAssetsNoOp",
+      "name": "CharFreePanelAssets",
       "address": "004a7ad0",
       "lines": [
         {
@@ -423,7 +423,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "CharFreePanelAssetsNoOp"
+        "CharFreePanelAssets"
       ],
       "dh": "937e2d4a"
     },

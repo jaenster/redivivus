@@ -165,7 +165,7 @@
       "namespace": "D2Client",
       "calledFunctions": [
         "ItemIsQuestItem",
-        "ItemsGetBitFieldAnd0x02"
+        "GetBitFieldAnd0x02"
       ],
       "usedTypes": [
         "D2UnitFindArgStrc",

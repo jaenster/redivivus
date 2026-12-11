@@ -40,7 +40,7 @@
       "calledFunctions": [
         "SErrRegisterMessageSource",
         "AddStormFacility",
-        "StormGetInstance"
+        "GetInstance"
       ],
       "usedTypes": [
         "D2SErrMessageSourceStrc",
@@ -83,7 +83,7 @@
       "namespace": "Storm::Source::SErr",
       "calledFunctions": [
         "GetString",
-        "StormGetInstance"
+        "GetInstance"
       ],
       "usedTypes": [
         "int32_t"

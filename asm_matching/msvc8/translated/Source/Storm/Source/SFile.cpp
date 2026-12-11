@@ -623,9 +623,9 @@ void __stdcall Initialize() {
 // Verifies an archive's RSA signature (default key gaSFileSignatureRsaModulus/0x100, gaSFileSignatureRsaExponent/4 when both key pointers are null). Writes 1 or 5 to *pdwAuthResult (5 = verified) and returns result==5. The pArchive, nModulusLen and nExponentLen slots are reused for the verify context, the saved file position and the read count.
 // Provenance: 1.14d asm 00415bb0..00415d40.
 // Strong-signature worker of SFileAuthenticateArchive.
-// Name from the PowerPC 1.13c Storm traceback table (exported SFileAuthenticateArchiveEx @1001e440).
+// Name from the PowerPC 1.13c Storm traceback table (exported AuthenticateArchiveEx @1001e440).
 // 1.14d mac: 0001204e
-uint32_t __stdcall SFileAuthenticateArchiveEx(D2ArchiveStrc * pArchive, uint32_t * pdwAuthResult, void * pModulusBytes, uint32_t nModulusLen, void * pExponentBytes, uint32_t nExponentLen) {
+uint32_t __stdcall AuthenticateArchiveEx(D2ArchiveStrc * pArchive, uint32_t * pdwAuthResult, void * pModulusBytes, uint32_t nModulusLen, void * pExponentBytes, uint32_t nExponentLen) {
     // Static local variables (originally global data)
     static uint8_t gaSFileSignatureRsaModulus[256] = {
     0x77,
@@ -884,8 +884,8 @@ uint32_t __stdcall SFileAuthenticateArchiveEx(D2ArchiveStrc * pArchive, uint32_t
     0x7e,
     0x6,
     0xb1
-}; D2_STATIC_GUARD(gaSFileSignatureRsaModulus, "Storm::Source::SFile::SFileAuthenticateArchiveEx::gaSFileSignatureRsaModulus");
-    static uint8_t gaSFileSignatureRsaExponent[4] = { 0x1, 0x0, 0x1, 0x0 }; D2_STATIC_GUARD(gaSFileSignatureRsaExponent, "Storm::Source::SFile::SFileAuthenticateArchiveEx::gaSFileSignatureRsaExponent");
+}; D2_STATIC_GUARD(gaSFileSignatureRsaModulus, "Storm::Source::SFile::AuthenticateArchiveEx::gaSFileSignatureRsaModulus");
+    static uint8_t gaSFileSignatureRsaExponent[4] = { 0x1, 0x0, 0x1, 0x0 }; D2_STATIC_GUARD(gaSFileSignatureRsaExponent, "Storm::Source::SFile::AuthenticateArchiveEx::gaSFileSignatureRsaExponent");
 
     uint32_t iVar3;
     BOOL bReadOk;
@@ -912,7 +912,7 @@ uint32_t __stdcall SFileAuthenticateArchiveEx(D2ArchiveStrc * pArchive, uint32_t
 
     D2SsigContextStrc* pSsigContext;
     pSsigContext = 0;
-    SSignature::SSignatureVerifyStreamBegin(&pSsigContext, nModulusLen, nExponentLen);
+    SSignature::VerifyStreamBegin(&pSsigContext, nModulusLen, nExponentLen);
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_00779068);
     uint8_t* pReadBuffer;
     pReadBuffer = (uint8_t*)SMem::SMemAlloc(0x10000, ".\\SOURCE\\SFILE.CPP", 0xb33, 0);
@@ -923,7 +923,7 @@ uint32_t __stdcall SFileAuthenticateArchiveEx(D2ArchiveStrc * pArchive, uint32_t
       DWORD dwSeekResult;
       dwSeekResult = SetFilePointer(pDVar1->hFile, pDVar1->nArchiveOffset, (PLONG)0x0, 0);
       if (dwSeekResult != -1) {
-        nRemaining = SSignature::SSignatureVerifyStreamGetSignatureLength(pSsigContext) + pDVar1->pMpqHeader->dwArchiveSize;
+        nRemaining = SSignature::VerifyStreamGetSignatureLength(pSsigContext) + pDVar1->pMpqHeader->dwArchiveSize;
         while (nRemaining) {
           nChunkSize = nRemaining > 0x10000 ? 0x10000 : nRemaining;
 
@@ -934,7 +934,7 @@ uint32_t __stdcall SFileAuthenticateArchiveEx(D2ArchiveStrc * pArchive, uint32_t
             goto cleanup;
           }
 
-          SSignature::SSignatureVerifyStreamProvideData(pSsigContext, pReadBuffer, nChunkSize);
+          SSignature::VerifyStreamProvideData(pSsigContext, pReadBuffer, nChunkSize);
           pDVar1 = pArchiveOut;
         }
 
@@ -945,7 +945,7 @@ uint32_t __stdcall SFileAuthenticateArchiveEx(D2ArchiveStrc * pArchive, uint32_t
     cleanup:
     SMem::SMemFree(pReadBuffer, ".\\SOURCE\\SFILE.CPP", 0xb59, 0);
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00779068);
-    nCallResult = SSignature::SSignatureVerifyStreamFinish(pSsigContext, pModulusBytes, pExponentBytes);
+    nCallResult = SSignature::VerifyStreamFinish(pSsigContext, pModulusBytes, pExponentBytes);
     iVar3 = 1 + (nCallResult ? 4 : 0);
     *pdwAuthResult = iVar3;
     return (uint32_t)(iVar3 == 5);
@@ -1156,9 +1156,9 @@ int32_t __stdcall SFileGetFileTime(D2MPQFileStrc * pArchive, void * pFileTime) {
     return 1;
 }
 
-// @blizzard SFileGetFileCrc (D2R Storm\Archive\src\MPQ\SFile.cpp trace "SFileGetFileCrc()")
+// @blizzard GetFileCrc (D2R Storm\Archive\src\MPQ\SFile.cpp trace "GetFileCrc()")
 // Returns the open MPQ file's (attributes) CRC32, 0 for a bad handle or a file read from disk.
-int32_t __stdcall SFileGetFileCrc(D2MPQFileStrc * hFile) {
+int32_t __stdcall GetFileCrc(D2MPQFileStrc * hFile) {
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_00779068);
     int bIsValidHandle = CheckFileHandle(hFile, &hFile);
     if (!bIsValidHandle) {
@@ -1176,9 +1176,9 @@ int32_t __stdcall SFileGetFileCrc(D2MPQFileStrc * hFile) {
     return dwCrc;
 }
 
-// @blizzard SFileGetFileMD5 (D2R Storm\Archive\src\MPQ\SFile.cpp trace "SFileGetFileMD5()")
+// @blizzard GetFileMD5 (D2R Storm\Archive\src\MPQ\SFile.cpp trace "GetFileMD5()")
 // Copies the open MPQ file's 16-byte (attributes) MD5 to pMD5Out; 0 for a bad handle or a file read from disk.
-int __stdcall SFileGetFileMD5(D2MPQFileStrc * hFile, uint32_t * pMD5Out) {
+int __stdcall GetFileMD5(D2MPQFileStrc * hFile, uint32_t * pMD5Out) {
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_00779068);
     int bIsValidHandle = CheckFileHandle(hFile, &hFile);
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ if (!bIsValidHandle) {
@@ -1882,7 +1882,7 @@ int __stdcall SFileAuthenticateArchive(D2ArchiveStrc * pArchive, uint32_t * pdwA
     static const D2SFileSignatureKeyStrc gaSFileSignatureKeys[] = {
       { "BLIZZARDKEY", 5 },
     };
-    if (SFileAuthenticateArchiveEx(pArchive, pdwAuthResult, nullptr, 0, nullptr, 0)) {
+    if (AuthenticateArchiveEx(pArchive, pdwAuthResult, nullptr, 0, nullptr, 0)) {
       return 1;
     }
     if (pdwAuthResult) {
@@ -1942,11 +1942,11 @@ int __stdcall SFileAuthenticateArchive(D2ArchiveStrc * pArchive, uint32_t * pdwA
                     *pdwAuthResult = 3;
                   }
                 } else {
-                  HRSRC hResInfo = FindResourceA(SSystem::StormGetInstance(), gaSFileSignatureKeys[nKeyIndex].szKeyResourceName, "#256");
-                  HGLOBAL hResData = LoadResource(SSystem::StormGetInstance(), hResInfo);
+                  HRSRC hResInfo = FindResourceA(SSystem::GetInstance(), gaSFileSignatureKeys[nKeyIndex].szKeyResourceName, "#256");
+                  HGLOBAL hResData = LoadResource(SSystem::GetInstance(), hResInfo);
                   void* pKeyBlob = LockResource(hResData);
                   if (pKeyBlob) {
-                    pCryptFuncs->pfnImportKey(hProv, pKeyBlob, SizeofResource(SSystem::StormGetInstance(), hResInfo), 0, 0, &hKey);
+                    pCryptFuncs->pfnImportKey(hProv, pKeyBlob, SizeofResource(SSystem::GetInstance(), hResInfo), 0, 0, &hKey);
                   }
 
                   FreeResource(hResData);

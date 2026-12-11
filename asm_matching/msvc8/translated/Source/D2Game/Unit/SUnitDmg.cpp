@@ -2004,7 +2004,7 @@ void __fastcall GetHitCalculation(::SGAMEDATA * pGameIn, D2UnitStrc * pUnit, D2U
             return;
           }
 
-          D2SkillsTxt* pSkillsTxt = D2Common::Skills::SkillsGetLine(eSkill);
+          D2SkillsTxt* pSkillsTxt = D2Common::Skills::GetLine(eSkill);
           if (!pSkillsTxt || pSkillsTxt->stsound <= 0) {
             return;
           }
@@ -2778,7 +2778,7 @@ uint32_t __fastcall DamageCheckBlockAndEvasion(::SGAMEDATA * pGame, D2UnitStrc *
     return 1;
 }
 
-// Applies missile hit damage to all units within nRadius of (nCenterX,nCenterY) that pass targeting checks. Builds a UnitFind result set (flags nUnitFlags, default 0x583), skips the owner and owner-owner unless bHitOwner/bHitOwnerOwner are set, requires line-of-sight (COLLISION_LOS), optionally filters through pfnProc callback, then calls MissModeApplyMissileHitDamage for each hit. Returns 1 if any unit was hit, 0 otherwise.
+// Applies missile hit damage to all units within nRadius of (nCenterX,nCenterY) that pass targeting checks. Builds a UnitFind result set (flags nUnitFlags, default 0x583), skips the owner and owner-owner unless bHitOwner/bHitOwnerOwner are set, requires line-of-sight (COLLISION_LOS), optionally filters through pfnProc callback, then calls ApplyMissileHitDamage for each hit. Returns 1 if any unit was hit, 0 otherwise.
 // 1.14d mac: 00280611
 BOOL __fastcall DamageApplyAreaOfEffectDamage(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nCenterX, int32_t nCenterY, int32_t nRadius, D2DamageStrc * pDamage, BOOL bHitOwner, BOOL bHitOwnerOwner, pfnAoEDamageFilter pfnProc, int32_t nUnitFlags) {
     BOOL bAnyHit = FALSE;
@@ -2816,11 +2816,11 @@ BOOL __fastcall DamageApplyAreaOfEffectDamage(::SGAMEDATA * pGame, D2UnitStrc * 
           }
 
           if (pfnProc(pGame, pUnit, sUnitFindData.pUnitsArray->aFoundUnitsList[i])) {
-            MISSILES::MissilesMode::MissModeApplyMissileHitDamage(pGame, pUnit, sUnitFindData.pUnitsArray->aFoundUnitsList[i], &sDamage);
+            MISSILES::MissilesMode::ApplyMissileHitDamage(pGame, pUnit, sUnitFindData.pUnitsArray->aFoundUnitsList[i], &sDamage);
             bAnyHit = TRUE;
           }
         } else {
-          MISSILES::MissilesMode::MissModeApplyMissileHitDamage(pGame, pUnit, sUnitFindData.pUnitsArray->aFoundUnitsList[i], &sDamage);
+          MISSILES::MissilesMode::ApplyMissileHitDamage(pGame, pUnit, sUnitFindData.pUnitsArray->aFoundUnitsList[i], &sDamage);
           bAnyHit = TRUE;
         }
       }

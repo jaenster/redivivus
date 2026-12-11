@@ -562,7 +562,7 @@
         "RollRange",
         "RollStoreItemQuality",
         "GenerateNpcItems",
-        "ItemsGetBitFieldAnd0x01",
+        "GetBitFieldAnd0x01",
         "GetMaxStack",
         "SetUnitStat"
       ],
@@ -647,7 +647,7 @@
         "RollTradeListItemCode",
         "GetGameNpcByUnit",
         "ConvertItemCodeToClassIdAndGetItemsTxtLine",
-        "ItemsGetBitFieldAnd0x01",
+        "GetBitFieldAnd0x01",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -938,7 +938,7 @@
       ]
     },
     {
-      "name": "NPCProcessMercHire",
+      "name": "ProcessMercHire",
       "address": "005770e0",
       "lines": [
         {
@@ -948,7 +948,7 @@
       ],
       "namespace": "D2Game::UNIT::SUNITNPC",
       "calledFunctions": [
-        "NPCProcessMercHire",
+        "ProcessMercHire",
         "StatsGetCurrentStat",
         "GetActCappedLevel",
         "GetPlayerData",
@@ -1413,7 +1413,7 @@
       ]
     },
     {
-      "name": "NPCCheckAndProcessMercHire",
+      "name": "CheckAndProcessMercHire",
       "address": "00577fe0",
       "lines": [
         {
@@ -1423,10 +1423,10 @@
       ],
       "namespace": "D2Game::UNIT::SUNITNPC",
       "calledFunctions": [
-        "NPCCheckAndProcessMercHire",
+        "CheckAndProcessMercHire",
         "GetInteractedNpc",
         "FindUnitFromTable",
-        "NPCProcessMercHire",
+        "ProcessMercHire",
         "StatsGetCurrentStat",
         "UnitGetClient",
         "SendNpcTransaction"

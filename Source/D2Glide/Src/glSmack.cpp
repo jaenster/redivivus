@@ -280,7 +280,7 @@ int32_t __fastcall GlSmackAllocTextureMemory(uint32_t dwBaseAddr, uint32_t dwTex
     return nTexBlockSize * 2;
 }
 
-void __stdcall GlSmackFreeNoop() {
+void __stdcall GlSmackFree() {
 
 }
 

@@ -621,7 +621,7 @@
         "AddSkill",
         "GetSkillByEnum",
         "SetSkillMode",
-        "OnInitMonsterNoOp3",
+        "OnInitMonster3",
         "GetSomeMonsterStatFlag",
         "ForEachUnitInAdjacentRooms",
         "SetDirectionAndNewDirection"
@@ -1364,7 +1364,7 @@
         "SetSkillMode",
         "GetLocaleString",
         "SetSuperUniqueName",
-        "ItemRecalcAllEquippedItemsECX"
+        "RecalcAllEquippedItemsECX"
       ],
       "usedTypes": [
         "D2HirelingHireData",

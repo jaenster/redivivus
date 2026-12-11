@@ -675,7 +675,7 @@ void __fastcall InitMonsterUnit(D2UnitStrc * pUnit, D2RoomStrc * pRoom, int32_t 
       }
     }
 
-    D2Common::Monsters::MONSTERS::OnInitMonsterNoOp3(pUnit, nSkillBonus);
+    D2Common::Monsters::MONSTERS::OnInitMonster3(pUnit, nSkillBonus);
     if (D2Common::DATATBLS::MonsterTbls::MONSTATS_TestFlagInline(D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(UnitGetClass(pUnit)), TxtMonStatsField0x0c_ns::npc)) {
       return;
     }
@@ -2382,7 +2382,7 @@ void __fastcall MercInitFromPacket(D2UnitStrc * pUnit, D2MercInitArgStrc * pMerc
     }
 
     D2Common::Monsters::MONSTERS::SetSuperUniqueName(pUnit, D2Lang::StrTable::strtable::GetLocaleString(nNameId));
-    ItemRecalcAllEquippedItemsECX(pUnit);
+    RecalcAllEquippedItemsECX(pUnit);
 }
 
 using ::D2Common::Units::GetTypeInline;

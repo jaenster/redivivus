@@ -79,7 +79,7 @@ char * __fastcall FindKey(struct D2BNetGatewayAccessStr * pGatewayAccess, int, c
 void __fastcall PickClosestZone(struct D2BNetGatewayAccessStr * pThis, int, int32_t nGmtMinutes);
 // UpdateGatewaysFromIni(this, szIni) __stdcall (both args on stack: [ebp+8]=this,
 // [ebp+0xc]=szIni), ret 8. Parses a gateway ini (default via WriteDefaultGatewayList, or
-// server-pushed via BNFTPProcessFile) and writes the registry/struct. Asserts
+// server-pushed via ProcessFile) and writes the registry/struct. Asserts
 // (FindSection @0x5183f0 -> NULL -> BNetGW.cpp:0x277 at call site 0x5188a7 -> 0xc0000005)
 // on a bad/empty buffer — the crash the 2nd shared-wineprefix client hits via the BNFTP path.
 // @sourcefile .\BNetGW.cpp

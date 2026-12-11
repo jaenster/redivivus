@@ -437,7 +437,7 @@
         "GetXPos",
         "GetYPos",
         "GetSkillId",
-        "ItemsGetBitFieldAnd0x02",
+        "GetBitFieldAnd0x02",
         "memset",
         "UnitGetControlUnit",
         "GetCurrentRoom",

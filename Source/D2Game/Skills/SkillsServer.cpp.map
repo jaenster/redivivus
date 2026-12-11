@@ -642,7 +642,7 @@
       "calledFunctions": [
         "UpdatePetMax",
         "GetPetTypeTxtById",
-        "SkillsGetLine",
+        "GetLine",
         "GetSkillByEnum",
         "GetSkillLevel",
         "D2GetSkillCalc",
@@ -2477,7 +2477,7 @@
       "namespace": "D2Game::SKILLS::SkillsServer",
       "calledFunctions": [
         "ForEachUnitBaalWave",
-        "SkillsGetSkillRange",
+        "GetSkillRange",
         "memset",
         "UnitGetRoom",
         "DungeonFindRoomGame",
@@ -2755,7 +2755,7 @@
         "GetFirstSkill",
         "GetNext",
         "GetSkillId",
-        "SkillsGetPassiveState",
+        "GetPassiveState",
         "SetState",
         "UpdatePassiveSkillStats"
       ],
@@ -4636,7 +4636,7 @@
         "PetsRecalculateAllPetLimits",
         "UnitGetClient",
         "SendSetSkillLevel",
-        "SkillsGetPassiveState",
+        "GetPassiveState",
         "SetState",
         "UpdatePassiveSkillStats"
       ],
@@ -4685,7 +4685,7 @@
         "UnitGetClient",
         "SendSetSkill",
         "GetSkillId",
-        "SkillsGetLine",
+        "GetLine",
         "GetStatsByState",
         "RemoveAndRecalc",
         "FreeStatList",

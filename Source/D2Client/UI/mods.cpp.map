@@ -280,7 +280,7 @@
         "GetMonTypeLine",
         "MonStatsGetLine",
         "GetCharClassFromSkillIdValidated",
-        "SkillsGetLine",
+        "GetLine",
         "GetPlayerUnitUI"
       ],
       "usedTypes": [

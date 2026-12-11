@@ -78,7 +78,7 @@ void __stdcall AddStormFacility(uint16_t wModuleId) {
     /* HANDLE hHeap for HeapAlloc */ pNewNode = (D2SErrMessageSourceStrc*)HeapAlloc(GetProcessHeap(), dwFlags, dwBytes);
     *ppTailLink = pNewNode;
     pNewNode->wModuleId = wModuleId;
-    HMODULE hModule = SSystem::StormGetInstance();
+    HMODULE hModule = SSystem::GetInstance();
     (*ppTailLink)->hModule = hModule;
     (*ppTailLink)->pNext = 0;
 }
@@ -120,7 +120,7 @@ static LPSTR * GetString(int32_t nErrorIndex) {
     int nLen = 0x100;
     char* szErrorString = gszErrorStringBuffer;
     UINT uID = nErrorIndex + 0x5100;
-    /* HINSTANCE hInstance for LoadStringA */ nLen = LoadStringA(SSystem::StormGetInstance(), uID, szErrorString, nLen);
+    /* HINSTANCE hInstance for LoadStringA */ nLen = LoadStringA(SSystem::GetInstance(), uID, szErrorString, nLen);
     szErrorString = gszErrorStringBuffer;
     if (nLen) {
       return (LPSTR*)szErrorString;

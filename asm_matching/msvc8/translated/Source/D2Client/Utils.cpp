@@ -12,16 +12,16 @@
 namespace D2Client { namespace _Utils {
 
 // 1.14d mac: 00100894
-void __fastcall OnUnitModeChangeNoOp(D2UnitStrc * pUnit) {
+void __fastcall OnUnitModeChange(D2UnitStrc * pUnit) {
 
 }
 
-void __stdcall OnUnitModeChangeNoOp2() {
+void __stdcall OnUnitModeChange2() {
 
 }
 
 // 1.14d mac: 00100899
-void __fastcall AnimOnSkillCastStub(D2UnitStrc * pUnit, D2UnitStrc * pTargetUnit) {
+void __fastcall AnimOnSkillCast(D2UnitStrc * pUnit, D2UnitStrc * pTargetUnit) {
 
 }
 
@@ -62,11 +62,11 @@ float __stdcall CalcHypotenusePowered(float fX, float fY) {
     return fY * fY + fX * fX;
 }
 
-void __stdcall AnimOnSkillCastStub2() {
+void __stdcall AnimOnSkillCast2() {
 
 }
 
-void __stdcall AnimOnSkillCastStub3() {
+void __stdcall AnimOnSkillCast3() {
 
 }
 

@@ -64,7 +64,7 @@ void __fastcall AICallbackSummoner(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 00228073
-void __fastcall OnPlayerJoinNoop(::SGAMEDATA * pGame, D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit) {
+void __fastcall OnPlayerJoin(::SGAMEDATA * pGame, D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit) {
 
 }
 
@@ -701,7 +701,7 @@ void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
                   UNIT::Party::ExecuteFuncForEveryPartyMember(pQuestArgs->pGame, nPartyId, (::fpExecuteOnUnitFunction)SetTombEntryOnPartyMember, nullptr);
                 }
 
-                StubEmpty(pQuestData, pQuestArgs, 0x3d);
+                Unknown4(pQuestData, pQuestArgs, 0x3d);
               }
             }
           }
@@ -1256,7 +1256,7 @@ void __fastcall CompleteHoradricStaffOnPartyMember(::SGAMEDATA * pGame, D2UnitSt
 // A2Q6 Horadric orifice operate fn (OperateFn 25, Tal Rasha's tomb). If the object is closed and the player is not trading: with the assembled Horadric Staff ('hsu ') it sets the interact target and sends 0x58 to open the staff-insert UI, otherwise it plays the "can't do that" sound. Closes the interaction when the object returns to Neutral; the quest record changes in OnStaffUsedInOrifice.
 // Slot from objects.txt OperateFn 25.
 // 1.14d mac: 00229fa9
-BOOL __fastcall ObjOpUseHoradricOrifice(D2ObjectOperateFnArg * pOperation) {
+BOOL __fastcall OperateFuncUseHoradricOrifice(D2ObjectOperateFnArg * pOperation) {
     uint32_t nOrificeGUID;
     eD2ObjectAnimMode eOrificeAnimMode;
     D2GSPacketSrv0x58 sPacket;

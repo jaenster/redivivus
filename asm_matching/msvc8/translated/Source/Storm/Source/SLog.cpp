@@ -274,8 +274,8 @@ void __stdcall SLogFlushAll() {
     } while (nByteOffset < 4);
 }
 
-// @blizzard SLogInit (SLOG.CPP)
-void __stdcall SLogInit() {
+// @blizzard Init (SLOG.CPP)
+void __stdcall Init() {
     uint32_t nRemaining = 4;
     do {
       /* LPCRITICAL_SECTION lpCriticalSection for InitializeCriticalSection */ InitializeCriticalSection(&gaSLogCritSect[-nRemaining + 4]);

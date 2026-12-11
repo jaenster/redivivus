@@ -40,8 +40,8 @@ namespace D2Launch { namespace Launcher {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Launch)
-BOOL __stdcall CharSelOnPressLoadCharListForPreferredRealm(struct D2ControlMsg * pControlMsg);
-BOOL __stdcall CharSelHandleRealmChange(struct D2ControlMsg * pMsg);
+BOOL __stdcall OnPressLoadCharListForPreferredRealm(struct D2ControlMsg * pControlMsg);
+BOOL __stdcall HandleRealmChange(struct D2ControlMsg * pMsg);
 BOOL __stdcall HandleUpdateToExpansion(struct D2ControlMsg * pControlMsg);
 BOOL __stdcall StartGameWithSelectedCharacter(struct D2ControlMsg * pControlMsg);
 int __fastcall InitNetworkLobbyQueue(struct D2IniConfigStrc * pIniConfig);

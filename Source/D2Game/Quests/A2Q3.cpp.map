@@ -681,7 +681,7 @@
       ]
     },
     {
-      "name": "ObjOpActivateTaintedSunAltar",
+      "name": "OperateFuncActivateTaintedSunAltar",
       "address": "0059a7e0",
       "lines": [
         {
@@ -691,7 +691,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q3",
       "calledFunctions": [
-        "ObjOpActivateTaintedSunAltar",
+        "OperateFuncActivateTaintedSunAltar",
         "GetQuestDataByQuestNoInternal",
         "GetPlayerData",
         "GetQuestState",

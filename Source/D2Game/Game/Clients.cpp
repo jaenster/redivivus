@@ -1705,7 +1705,7 @@ int32_t __fastcall LoadCharacterAndSendGameData(D2ClientStrc * pClient, ::SGAMED
       pClient->fClientFlags |= 1;
       if (!pGame->bExpansion && pClient->nClass >= 5) {
         szErrorName = "nError";
-        Fog::Src::LogManager::LogManagerTraceToModuleLog("", "[PLAYER CREATE]  ClientAddPlayerToGame()  Error Creating:%s  Error:%d=%s", GetCharName(pClient), 0x18, szErrorName);
+        Fog::Src::LogManager::TraceToModuleLog("", "[PLAYER CREATE]  ClientAddPlayerToGame()  Error Creating:%s  Error:%d=%s", GetCharName(pClient), 0x18, szErrorName);
         pClient->pPlayer = 0;
         return 0x18;
       }
@@ -1713,7 +1713,7 @@ int32_t __fastcall LoadCharacterAndSendGameData(D2ClientStrc * pClient, ::SGAMED
       bLoadError = PLAYER::PlayerSave::LoadOrCreatePlayerUnit(pGame, pClient, pClient->szCharName, bLoadFromSave, &pPlayerUnitOut, pRoom, nX, nY);
       if (bLoadError) {
         szErrorName = "nError";
-        Fog::Src::LogManager::LogManagerTraceToModuleLog("", "[PLAYER LOAD]  ClientAddPlayerToGame()  Error Loading:%s  Error:%d=%s", GetCharName(pClient), bLoadError, szErrorName);
+        Fog::Src::LogManager::TraceToModuleLog("", "[PLAYER LOAD]  ClientAddPlayerToGame()  Error Loading:%s  Error:%d=%s", GetCharName(pClient), bLoadError, szErrorName);
         pClient->pPlayer = 0;
         return bLoadError;
       }
@@ -1788,7 +1788,7 @@ int32_t __fastcall LoadCharacterAndSendGameData(D2ClientStrc * pClient, ::SGAMED
 
       D2Common::Stats::StatsEx::IterateChangedStats(pPlayerUnitOut, pPlayerUnitOut, PLAYER::PlayerMsg::SendAttributeUpdate);
       PLAYER::PlayerMsg::SendLifeManaStaminaLocationUpdate(pPlayerUnitOut, pPlayerUnitOut, 1);
-      UNIT::ItemProcessInventoryUpdates(pGame, pPlayerUnitOut);
+      UNIT::ProcessInventoryUpdates(pGame, pPlayerUnitOut);
       if (pGame->bExpansion) {
         Quests::QUESTS::A5Q3::CalcBonusResistances(pGame, pPlayerUnitOut);
       }

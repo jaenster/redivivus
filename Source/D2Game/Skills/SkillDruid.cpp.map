@@ -1410,7 +1410,7 @@
         "GetStatsByState",
         "GetBaseStatValue",
         "CalcToHit",
-        "SkillsGetLine",
+        "GetLine",
         "memset",
         "DamageCalcHitCheck",
         "DamageCalcAndApplyDamage"

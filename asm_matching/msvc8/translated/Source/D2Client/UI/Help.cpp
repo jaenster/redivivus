@@ -298,7 +298,7 @@ void __stdcall InputHelpCloseButtonDown(D2UIMouseMsgStrc * pMsg) {
 }
 
 // 1.14d mac: 000a871a
-void __stdcall MiniPanelKeyNoOp(D2UIMouseMsgStrc * pMsg) {
+void __stdcall MiniPanelKey(D2UIMouseMsgStrc * pMsg) {
 
 }
 
@@ -953,7 +953,7 @@ void __fastcall SetUIVarW(eD2UIvars eUIVar, eD2UIvarsSetType eUIVarSetType, uint
     gbMiniPanel = 0;
 }
 
-void __stdcall MiniPanelKeyNoOp2(D2UIMouseMsgStrc * pMsg) {
+void __stdcall MiniPanelKey2(D2UIMouseMsgStrc * pMsg) {
 
 }
 

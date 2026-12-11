@@ -22,8 +22,8 @@ DWORD __stdcall SMemGetTickCount();
 uint16_t __stdcall HashForName(char * szText);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog)
-void __stdcall SMemInitPerfCounters();
-void __stdcall SMemResetHeapStats();
+void __stdcall InitPerfCounters();
+void __stdcall ResetHeapStats();
 #endif // D2_MODULE_Fog
 
 }} // namespace Fog::SMem

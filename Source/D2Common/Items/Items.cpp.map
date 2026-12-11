@@ -1460,7 +1460,7 @@
       ]
     },
     {
-      "name": "ItemsGetType",
+      "name": "GetType",
       "address": "00628700",
       "lines": [
         {
@@ -1470,7 +1470,7 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ItemsGetType",
+        "GetType",
         "ItemsGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -1726,7 +1726,7 @@
       ]
     },
     {
-      "name": "ItemsConfirmWClass",
+      "name": "ConfirmWClass",
       "address": "00628900",
       "lines": [
         {
@@ -1736,7 +1736,7 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ItemsConfirmWClass",
+        "ConfirmWClass",
         "ItemsGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -1771,7 +1771,7 @@
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
         "HasWeaponClass",
-        "ItemsConfirmWClass"
+        "ConfirmWClass"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1790,7 +1790,7 @@
       ]
     },
     {
-      "name": "ItemsGetb2Handed",
+      "name": "Getb2Handed",
       "address": "00628980",
       "lines": [
         {
@@ -1800,7 +1800,7 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ItemsGetb2Handed",
+        "Getb2Handed",
         "ItemsGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -1831,7 +1831,7 @@
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
         "IsTwoHanded",
-        "ItemsGetb2Handed"
+        "Getb2Handed"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -2253,7 +2253,7 @@
       ]
     },
     {
-      "name": "ItemsGetSpawnStack",
+      "name": "GetSpawnStack",
       "address": "00629620",
       "lines": [
         {
@@ -2263,7 +2263,7 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ItemsGetSpawnStack",
+        "GetSpawnStack",
         "ItemsGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -2294,7 +2294,7 @@
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
         "GetItemsTxtSpawnStack",
-        "ItemsGetSpawnStack",
+        "GetSpawnStack",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -2312,7 +2312,7 @@
       ]
     },
     {
-      "name": "ItemsGetMinStack",
+      "name": "GetMinStack",
       "address": "006296b0",
       "lines": [
         {
@@ -2322,7 +2322,7 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ItemsGetMinStack",
+        "GetMinStack",
         "ItemsGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -2353,7 +2353,7 @@
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
         "GetItemsTxtMinStack",
-        "ItemsGetMinStack",
+        "GetMinStack",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -2371,7 +2371,7 @@
       ]
     },
     {
-      "name": "ItemsGetBitFieldAnd0x08",
+      "name": "GetBitFieldAnd0x08",
       "address": "00629740",
       "lines": [
         {
@@ -2381,7 +2381,7 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ItemsGetBitFieldAnd0x08",
+        "GetBitFieldAnd0x08",
         "ItemsGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -2516,7 +2516,7 @@
       ]
     },
     {
-      "name": "ItemsGetHavInv",
+      "name": "GetHavInv",
       "address": "006298e0",
       "lines": [
         {
@@ -2526,7 +2526,7 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ItemsGetHavInv",
+        "GetHavInv",
         "ItemsGetLine"
       ],
       "usedTypes": [
@@ -2599,7 +2599,7 @@
       ]
     },
     {
-      "name": "ItemsGetGemSockets",
+      "name": "GetGemSockets",
       "address": "00629990",
       "lines": [
         {
@@ -2609,7 +2609,7 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ItemsGetGemSockets",
+        "GetGemSockets",
         "ItemsGetLine"
       ],
       "usedTypes": [
@@ -2654,7 +2654,7 @@
       ]
     },
     {
-      "name": "ItemsGetGemApplyType",
+      "name": "GetGemApplyType",
       "address": "00629a00",
       "lines": [
         {
@@ -2664,7 +2664,7 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ItemsGetGemApplyType",
+        "GetGemApplyType",
         "ItemsGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -2694,7 +2694,7 @@
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
         "GetItemsTxtGemApplyType",
-        "ItemsGetGemApplyType",
+        "GetGemApplyType",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -2725,7 +2725,7 @@
       "calledFunctions": [
         "ItemTypesCheckEquivalence",
         "ItemsGetLine",
-        "ItemsGetType"
+        "GetType"
       ],
       "usedTypes": [
         "D2ItemsTxt",
@@ -2785,7 +2785,7 @@
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
         "ITEMSIsA",
-        "ItemsGetType",
+        "GetType",
         "ItemsGetLine"
       ],
       "usedTypes": [
@@ -2807,7 +2807,7 @@
       ]
     },
     {
-      "name": "ItemsGetBitFieldAnd0x01",
+      "name": "GetBitFieldAnd0x01",
       "address": "00629c80",
       "lines": [
         {
@@ -2817,7 +2817,7 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ItemsGetBitFieldAnd0x01",
+        "GetBitFieldAnd0x01",
         "ItemsGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -2836,7 +2836,7 @@
       ]
     },
     {
-      "name": "ItemsGetBitFieldAnd0x02",
+      "name": "GetBitFieldAnd0x02",
       "address": "00629cc0",
       "lines": [
         {
@@ -2846,7 +2846,7 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ItemsGetBitFieldAnd0x02",
+        "GetBitFieldAnd0x02",
         "ItemsGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -2865,7 +2865,7 @@
       ]
     },
     {
-      "name": "ItemsGetBitFieldAnd0x04",
+      "name": "GetBitFieldAnd0x04",
       "address": "00629d00",
       "lines": [
         {
@@ -2875,7 +2875,7 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ItemsGetBitFieldAnd0x04",
+        "GetBitFieldAnd0x04",
         "ItemsGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -2894,7 +2894,7 @@
       ]
     },
     {
-      "name": "ItemsIsNotQuestOrHammerType",
+      "name": "IsNotQuestOrHammerType",
       "address": "00629d40",
       "lines": [
         {
@@ -2904,7 +2904,7 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ItemsIsNotQuestOrHammerType",
+        "IsNotQuestOrHammerType",
         "ItemsGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -3110,7 +3110,7 @@
       ]
     },
     {
-      "name": "ItemsCheckIfHasClass",
+      "name": "CheckIfHasClass",
       "address": "00629f70",
       "lines": [
         {
@@ -3120,7 +3120,7 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ItemsCheckIfHasClass",
+        "CheckIfHasClass",
         "ItemsGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -3173,7 +3173,7 @@
       ]
     },
     {
-      "name": "ItemsCheckTransmogrify",
+      "name": "CheckTransmogrify",
       "address": "0062a060",
       "lines": [
         {
@@ -3183,7 +3183,7 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ItemsCheckTransmogrify",
+        "CheckTransmogrify",
         "ItemsGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -3214,7 +3214,7 @@
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
         "CheckItemsTxtTransmogrify",
-        "ItemsCheckTransmogrify",
+        "CheckTransmogrify",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -3269,7 +3269,7 @@
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
         "CheckItemDataD2ItemFlagMonster",
-        "ItemsIsNotQuestOrHammerType"
+        "IsNotQuestOrHammerType"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -4207,7 +4207,7 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "ItemsGetType"
+        "GetType"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -4826,8 +4826,8 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "ItemsGetType",
-        "ItemsGetBitFieldAnd0x01",
+        "GetType",
+        "GetBitFieldAnd0x01",
         "GetTxtItemTypesThrowable",
         "ItemsGetLine",
         "GetItemsTxtCode",
@@ -4865,7 +4865,7 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "ItemsGetType",
+        "GetType",
         "GetItemDataType",
         "CheckItemFlag",
         "GetItemDataD2ItemFlag",
@@ -4902,7 +4902,7 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "ItemsGetType",
+        "GetType",
         "ItemsGetLine",
         "GetItemsTxtCode",
         "sHasSocketedItems",
@@ -5221,7 +5221,7 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "ItemsGetType",
+        "GetType",
         "GetTxtItemTypesThrowable",
         "IsStackable",
         "GetItemDataD2ItemFlagIsEthereal"

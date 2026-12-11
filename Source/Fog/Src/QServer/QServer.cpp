@@ -247,9 +247,9 @@ void __fastcall IncrementClientRefCount(D2QServerStrc * pQServer, D2QServerClien
 }
 
 // @sourcefile .\Src\QServer\QServer.cpp
-static void __stdcall QServerClientPacketFreeAllPackets(D2QServerClientConnectionStrc * pQServerClient) {
+static void __stdcall ClientPacketFreeAllPackets(D2QServerClientConnectionStrc * pQServerClient) {
     if (pQServerClient->pNextByToken) {
-      QServerLog("QSRV", "  ptClient->ptNextClient =  %08X", pQServerClient->pNextByToken);
+      Log("QSRV", "  ptClient->ptNextClient =  %08X", pQServerClient->pNextByToken);
     }
 
     D2QServerClientPacketStrc* pPacket = pQServerClient->pSendQueueHead;
@@ -271,7 +271,7 @@ void __stdcall LogHackList(int nHacklistSize) {
       return;
     }
 
-    LogManager::LogManagerTraceToModuleLog("HACK", "[HACKLIST]  Hacklist size is %d", nHacklistSize);
+    LogManager::TraceToModuleLog("HACK", "[HACKLIST]  Hacklist size is %d", nHacklistSize);
     gdwHacklistLastLogTime = DVar1;
 }
 
@@ -362,7 +362,7 @@ void __fastcall SweepExpiredHackEntries(D2QServerStrc * pQServer) {
       return;
     }
 
-    LogManager::LogManagerTraceToModuleLog("HACK", "[HACKLIST]  Hacklist size is %d", nNewPrimaryTtl);
+    LogManager::TraceToModuleLog("HACK", "[HACKLIST]  Hacklist size is %d", nNewPrimaryTtl);
     gdwHacklistLastLogTime = dwTickCountLog;
 }
 
@@ -409,7 +409,7 @@ void __fastcall HacklRemoveIpFromHacklist(D2QServerStrc * pQServer, char * szFil
       return;
     }
 
-    LogManager::LogManagerTraceToModuleLog("HACK", "[HACKLIST]  Hacklist size is %d", nHacklistSize);
+    LogManager::TraceToModuleLog("HACK", "[HACKLIST]  Hacklist size is %d", nHacklistSize);
     gdwHacklistLastLogTime = dwTickCount;
 }
 
@@ -681,7 +681,7 @@ SOCKET __stdcall GetClientSocketByToken(D2QServerStrc * pQServer, uint32_t nClie
 
 void __stdcall QSHackUnlistIP(D2QServerStrc * pQServer, in_addr pIp, char * szFile2, uint32_t nLine) {
     if (pQServer->bUseQServerHack) {
-      LogManager::LogManagerTraceToModuleLog("HACK", "[HACKLIST]  IP:%s  QSHackUnlistIP() from FILE:%s  LINE:%d", inet_ntoa(pIp), szFile2, nLine);
+      LogManager::TraceToModuleLog("HACK", "[HACKLIST]  IP:%s  QSHackUnlistIP() from FILE:%s  LINE:%d", inet_ntoa(pIp), szFile2, nLine);
       HacklRemoveIpFromHacklist(pQServer, szFile2, (uint32_t)pIp.S_un, nLine);
     }
 }
@@ -691,7 +691,7 @@ void __stdcall QSHackListSize(D2QServerStrc * pQServer, char * szFile, uint32_t 
       return;
     }
 
-    LogManager::LogManagerTraceToModuleLog("HACK", "[HACKLIST]  Size:%s  QSHackListSize() from FILE:%s  LINE:%d", pQServer->nHacklistSize, szFile, nLine);
+    LogManager::TraceToModuleLog("HACK", "[HACKLIST]  Size:%s  QSHackListSize() from FILE:%s  LINE:%d", pQServer->nHacklistSize, szFile, nLine);
 }
 
 void __stdcall SetHacklistLineHook(D2QServerStrc * pQServer, fpD2QServerLineHook pfnHook) {
@@ -792,7 +792,7 @@ static int sIncrementPerIpConnCount(D2QServerStrc * pQServer, in_addr * pClientI
 
 // Decrements active-connection counter for a client IP and removes hash entry when count reaches zero.
 // @sourcefile .\Src\QServer\QServer.cpp
-static int sQServerDecrementPerIpConnectionCount(in_addr * pClientIp, D2QServerStrc * pQServer) {
+static int sDecrementPerIpConnectionCount(in_addr * pClientIp, D2QServerStrc * pQServer) {
     uint32_t nBucketIndex = pClientIp->S_un.S_addr % pQServer->nIpConnCountModulo;
     D2QServerIpConnCountEntryStrc* pDVar1 = 0;
     D2QServerIpConnCountEntryStrc* pMemoryToFree = pQServer->ppIpConnCountBuckets[nBucketIndex];
@@ -873,7 +873,7 @@ static void sFreeIpRateList(D2QServerStrc * pQServer) {
 
 // @sourcefile .\Src\QServer\QServer.cpp
 // 1.14d mac: 002f5370
-int __stdcall QServerEnqueueClientPacket(D2QServerStrc * pQServer, char * pBytes, int nSize, int nClientId) {
+int __stdcall EnqueueClientPacket(D2QServerStrc * pQServer, char * pBytes, int nSize, int nClientId) {
     D2QServerModePacketNodeStrc* pModePacketNode;
     uint32_t nClassifierOuts[4];
     nClassifierOuts[2] = 0;
@@ -1113,7 +1113,7 @@ D2QServerStrc * __stdcall QSInit(eD2GSConnectionType neD2GSConnectionType, int n
     pQServer->nHacklistBucketCount = gnQServerHacklistBucketCount;
     pQServer->ppHacklistBuckets = (D2QServerHacklistEntryStrc**)D2_ALLOC_AT(gnQServerHacklistBucketCount * sizeof(D2QServerHacklistEntryStrc*), ".\\Src\\QServer\\QServer.cpp", 0xb4);
     memset(pQServer->ppHacklistBuckets, 0, gnQServerHacklistBucketCount * sizeof(D2QServerHacklistEntryStrc*));
-    QServerLog("QSRV", "[QSInit]       Allocated TQSERVER = 0x%08X", pQServer);
+    Log("QSRV", "[QSInit]       Allocated TQSERVER = 0x%08X", pQServer);
     pQServer->nConnectedClients = 0;
     pQServer->pIpRateListHead = 0;
     pQServer->pIpRateListTail = 0;
@@ -1207,7 +1207,7 @@ D2QServerClientContainerStrc * __fastcall QSrvAddClient(D2QServerStrc * pQServer
     client->client.pSendQueueHead = 0;
     client->client.dwReadFlags = QSRV_READFLAG_ENABLED;
     client->client.dwWriteFlags = QSRV_WRITEFLAG_ENABLED;
-    uint32_t hiResTime = LogManager::LogMgrGetHighResolutionTime();
+    uint32_t hiResTime = LogManager::GetHighResolutionTime();
     /* LPCRITICAL_SECTION lpCriticalSection for InitializeCriticalSection */ client->client.dwCreatedTick = hiResTime;
     client->client.dwLastRecvTick = hiResTime;
     client->client.dwLastSendTick = hiResTime;
@@ -1228,7 +1228,7 @@ D2QServerClientContainerStrc * __fastcall QSrvAddClient(D2QServerStrc * pQServer
     /* LONG * lpAddend for InterlockedIncrement */ InterlockedIncrement((LONG*)&client->client.nRefCount);
     pQServer->nConnectedClients++;
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&pQServer->csClientLifecycle);
-    QServerLog("QSRV", "[QSrvAddClient]  Added client %d %s on socket %d", client->client.nClientToken, inet_ntoa(client->client.ipAddress), client->client.socket);
+    Log("QSRV", "[QSrvAddClient]  Added client %d %s on socket %d", client->client.nClientToken, inet_ntoa(client->client.ipAddress), client->client.socket);
     return client;
 }
 
@@ -1249,7 +1249,7 @@ static void __stdcall sRemoveClient(D2QServerStrc * pQServer, uint32_t nClientTo
 
     if (!pClient) {
       TraceError("", "[sRemoveClient]  Couldn\'t remove TCLIENT id = %d", nClientToken);
-      QServerLog("QSRV", "[sRemoveClient]  Couldn\'t remove TCLIENT id = %d", nClientToken);
+      Log("QSRV", "[sRemoveClient]  Couldn\'t remove TCLIENT id = %d", nClientToken);
       LeaveCriticalSection(pQServer->pClientBucketLocks + nBucketIdx);
       return;
     }
@@ -1271,7 +1271,7 @@ static void __stdcall sRemoveClient(D2QServerStrc * pQServer, uint32_t nClientTo
     }
 
     in_addr* pClientIp = &pClient->ipAddress;
-    QServerLog("QSRV", "[sRemoveClient]  Remove client %d %s refcount=%d life=%d", nClientToken, inet_ntoa(*pClientIp), pClient->nRefCount, LogManager::LogMgrGetHighResolutionTime() - pClient->dwCreatedTick);
+    Log("QSRV", "[sRemoveClient]  Remove client %d %s refcount=%d life=%d", nClientToken, inet_ntoa(*pClientIp), pClient->nRefCount, LogManager::GetHighResolutionTime() - pClient->dwCreatedTick);
     EnterCriticalSection(&pQServer->csTokenHash);
     uint32_t nIpBucketIdx = pClientIp->S_un.S_addr & pQServer->nClientHashMask;
     D2QServerClientIpHashBucketTable ppIpHashBucket = pQServer->pIpHashBuckets + nIpBucketIdx;
@@ -1299,7 +1299,7 @@ static void __stdcall sRemoveClient(D2QServerStrc * pQServer, uint32_t nClientTo
 
     LeaveCriticalSection(&pQServer->csTokenHash);
     EnterCriticalSection(&pQServer->csClientLifecycle);
-    sQServerDecrementPerIpConnectionCount(pClientIp, pQServer);
+    sDecrementPerIpConnectionCount(pClientIp, pQServer);
     LeaveCriticalSection(&pQServer->csClientLifecycle);
 }
 
@@ -1392,7 +1392,7 @@ int __fastcall CheckIpConnectionRate(D2QServerStrc * pQServer, in_addr * pIpAddr
 }
 
 // NOTE: Register param types inferred (medium confidence): pQServerClientConnectionStrc (ESI): D2QServerClientConnectionStrc *
-static BOOL __stdcall QSSpamCheck(D2QServerClientConnectionStrc * pQServerClientConnectionStrc, D2QServerStrc * pQServer, int nBytes) {
+static BOOL __stdcall SpamCheck(D2QServerClientConnectionStrc * pQServerClientConnectionStrc, D2QServerStrc * pQServer, int nBytes) {
     DWORD DVar1 = GetTickCount();
     CRITICAL_SECTION* lpCriticalSection = &pQServerClientConnectionStrc->clientLock;
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(lpCriticalSection);
@@ -1522,7 +1522,7 @@ void __fastcall RemoveClientAndClearLog(D2QServerStrc * pQServer, D2QServerClien
     }
 
     sRemoveClient(pQServer, pClient->nClientToken);
-    QServerClientPacketFreeAllPackets(pClient);
+    ClientPacketFreeAllPackets(pClient);
 }
 
 // 1.14d mac: 002f50d9
@@ -1578,7 +1578,7 @@ void __fastcall QSrvCloseRemoteConnection(D2QServerStrc * pQServer, int nClientI
     pClient->socket = -1;
     LeaveCriticalSection(&pClient->clientLock);
     if (nCloseRc) {
-      LogManager::LogManagerTraceToModuleLog("", "[QSrvCloseRemoteConnection] *** closesocket() err = %d ***", WSAGetLastError());
+      LogManager::TraceToModuleLog("", "[QSrvCloseRemoteConnection] *** closesocket() err = %d ***", WSAGetLastError());
     }
 
     RemoveClientAndClearLog(pQServer, pClient);
@@ -1600,14 +1600,14 @@ void __stdcall QSHackList(D2QServerStrc * pQServer, int nClientId, char * szFile
 
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(pQServer->pClientBucketLocks + nHashBucket);
     if (!pClientConn) {
-      LogManager::LogManagerTraceToModuleLog("HACK", "[HACKLIST]  Couldn\'t hacklist client %d (closed) from FILE:%s  LINE:%d", nClientId, szFile, nLine);
+      LogManager::TraceToModuleLog("HACK", "[HACKLIST]  Couldn\'t hacklist client %d (closed) from FILE:%s  LINE:%d", nClientId, szFile, nLine);
       return;
     }
 
     _struct_1227 sClientIpAddr = pClientConn->ipAddress.S_un.S_un_b;
     char* szLogFile = szFile;
     int nLogLine = nLine;
-    LogManager::LogManagerTraceToModuleLog("HACK", "[HACKLIST]  IP:%s  QSHackList() from FILE:%s  LINE:%d", inet_ntoa((in_addr)sClientIpAddr), szLogFile, nLogLine);
+    LogManager::TraceToModuleLog("HACK", "[HACKLIST]  IP:%s  QSHackList() from FILE:%s  LINE:%d", inet_ntoa((in_addr)sClientIpAddr), szLogFile, nLogLine);
     QSrvCloseRemoteConnection(pQServer, nClientId, szFile, nLine);
     BanIpAddress(pQServer, szFile, (uint32_t)d2_bits_of(sClientIpAddr), nLine);
 }
@@ -1628,10 +1628,10 @@ void __stdcall QSHackListIP(D2QServerStrc * pQServer, uint32_t nIpAddress, char 
       QSrvCloseRemoteConnection(pQServer, pClientConn->nClientToken, szFile, nLine);
     } else {
       /* in_addr in for inet_ntoa */ szLogFile = inet_ntoa((in_addr)nIpAddress);
-      LogManager::LogManagerTraceToModuleLog("HACK", "[HACKLIST]  Client %s is already closed", szLogFile);
+      LogManager::TraceToModuleLog("HACK", "[HACKLIST]  Client %s is already closed", szLogFile);
     }
 
-    LogManager::LogManagerTraceToModuleLog("HACK", "[HACKLIST]  IP:%s  QSHackListIP() from FILE:%s  LINE:%d", inet_ntoa((in_addr)nIpAddress), szFile, nLine);
+    LogManager::TraceToModuleLog("HACK", "[HACKLIST]  IP:%s  QSHackListIP() from FILE:%s  LINE:%d", inet_ntoa((in_addr)nIpAddress), szFile, nLine);
     BanIpAddress(pQServer, szFile, nIpAddress, nLine);
 }
 
@@ -1652,10 +1652,10 @@ void __stdcall QSDisconnectIP(D2QServerStrc * pQServer, in_addr addr, char * szT
     if (pFoundClient) {
       QSrvCloseRemoteConnection(pQServer, pFoundClient->nClientToken, szText, nLine);
     } else {
-      LogManager::LogManagerTraceToModuleLog("HACK", "[HACKLIST]  Client %s is already closed", inet_ntoa(addr));
+      LogManager::TraceToModuleLog("HACK", "[HACKLIST]  Client %s is already closed", inet_ntoa(addr));
     }
 
-    LogManager::LogManagerTraceToModuleLog("HACK", "[HACKLIST]  IP:%s  QSDisconnectIP() from FILE:%s  LINE:%d", inet_ntoa(addr), szText, nLine);
+    LogManager::TraceToModuleLog("HACK", "[HACKLIST]  IP:%s  QSDisconnectIP() from FILE:%s  LINE:%d", inet_ntoa(addr), szText, nLine);
 }
 
 // pQServerStrc arrives in EDI; the other three arguments are on the stack (RET 0xc).
@@ -1705,7 +1705,7 @@ int __fastcall QSBanByAddr(D2QServerStrc * pQServer, in_addr * pAddr, char * szF
     }
 
     char* szIpStr = inet_ntoa(*pAddr);
-    LogManager::LogManagerTraceToModuleLog("HACK", "[HACKLIST]  Client %d at %s banned via QSBanByAddr()", pFoundClient->nClientToken, szIpStr);
+    LogManager::TraceToModuleLog("HACK", "[HACKLIST]  Client %d at %s banned via QSBanByAddr()", pFoundClient->nClientToken, szIpStr);
     HacklDisconnectAndBanClient(pFoundClient->nClientToken, ".\\Src\\QServer\\QServer.cpp", 0x584, pQServer);
     return 1;
 }
@@ -1724,8 +1724,8 @@ void __fastcall QSrvProcessMsg(D2QServerStrc * pQServer, D2QServerClientConnecti
       int32_t nClassifyResult = pQServer->pfnPacketClassifier((uint8_t*)pClient->aRecvBuffer, nByteCount, &nPacketEnd, &nPayloadStart, &nQueueModeIdx, &nSpamCharge, pClient->nClientToken, pClient->nServerToken, pClient->ipAddress.S_un.S_addr);
       switch (nClassifyResult) {
         case 2:
-          if (pQServer->bUseQServerHack && !QSSpamCheck(pClient, pQServer, nSpamCharge)) {
-            LogManager::LogManagerTraceToModuleLog("HACK", "[HACKLIST]  User at %s banned due to sQSSpamCheck in QSrvProcessMsg", inet_ntoa(pClient->ipAddress));
+          if (pQServer->bUseQServerHack && !SpamCheck(pClient, pQServer, nSpamCharge)) {
+            LogManager::TraceToModuleLog("HACK", "[HACKLIST]  User at %s banned due to sQSSpamCheck in QSrvProcessMsg", inet_ntoa(pClient->ipAddress));
             HacklDisconnectAndBanClient(pClient->nClientToken, ".\\Src\\QServer\\QServer.cpp", 0x649, pQServer);
             return;
           }
@@ -1733,7 +1733,7 @@ void __fastcall QSrvProcessMsg(D2QServerStrc * pQServer, D2QServerClientConnecti
         case 3:
           return;
         case 4:
-          LogManager::LogManagerTraceToModuleLog("HACK", "[HACKLIST]  User at %s banned due to PACKET_INVALID in QSrvProcessMsg", inet_ntoa(pClient->ipAddress));
+          LogManager::TraceToModuleLog("HACK", "[HACKLIST]  User at %s banned due to PACKET_INVALID in QSrvProcessMsg", inet_ntoa(pClient->ipAddress));
           HacklDisconnectAndBanClient(pClient->nClientToken, ".\\Src\\QServer\\QServer.cpp", 0x635, pQServer);
           return;
       }

@@ -2409,7 +2409,7 @@
         "FormsFreeList",
         "GetAndDispatchAllPossible",
         "BeginCutSceneAtResolutionMode0",
-        "GetLoggerStateStub",
+        "GetLoggerState",
         "sGetLocalizedFilePath",
         "PlayCutScene",
         "SetResolutionModeWithEndCutScene",
@@ -3350,9 +3350,9 @@
       "calledFunctions": [
         "PollMCPConnectionPump",
         "ReadAndParsePacket",
-        "MCPStateGetConnectionEstablished",
+        "GetConnectionEstablished",
         "HasPeerName",
-        "MCPStateSetConnectionEstablished",
+        "SetConnectionEstablished",
         "ClearMessageLoopFlag"
       ],
       "usedTypes": [
@@ -3379,9 +3379,9 @@
       "calledFunctions": [
         "PollMCPCharLogonPump",
         "ReadAndParsePacket",
-        "MCPStateGetCharLogonSuccess",
+        "GetCharLogonSuccess",
         "HasPeerName",
-        "MCPStateSetCharLogonSuccess",
+        "SetCharLogonSuccess",
         "ClearMessageLoopFlag"
       ],
       "usedTypes": [
@@ -3408,9 +3408,9 @@
       "calledFunctions": [
         "PollMCPJoinGamePump",
         "ReadAndParsePacket",
-        "MCPStateGetJoinGameSuccess",
+        "GetJoinGameSuccess",
         "HasPeerName",
-        "MCPStateSetJoinGameSuccess",
+        "SetJoinGameSuccess",
         "ClearMessageLoopFlag"
       ],
       "usedTypes": [
@@ -3437,9 +3437,9 @@
       "calledFunctions": [
         "PollMCPCreateGamePump",
         "ReadAndParsePacket",
-        "MCPStateGetCreateGameSuccess",
+        "GetCreateGameSuccess",
         "HasPeerName",
-        "MCPStateSetCreateGameSuccess",
+        "SetCreateGameSuccess",
         "ClearMessageLoopFlag"
       ],
       "usedTypes": [
@@ -3801,7 +3801,7 @@
       "calledFunctions": [
         "PlayExpansionIntro",
         "GetAndDispatchAllPossible",
-        "GetLoggerStateStub",
+        "GetLoggerState",
         "TablesGetLangAbbreviation",
         "sprintf",
         "SFileOpenFileEx",
@@ -3831,7 +3831,7 @@
       "calledFunctions": [
         "PlayD2Intro",
         "GetAndDispatchAllPossible",
-        "GetLoggerStateStub",
+        "GetLoggerState",
         "sGetLocalizedFilePath",
         "PlayCutScene",
         "UIMenuMainScreenBeforeMenu"
@@ -4877,7 +4877,7 @@
         "FormsFreeLists",
         "GetAndDispatchAllPossible",
         "BeginCutSceneAtResolutionMode0",
-        "GetLoggerStateStub",
+        "GetLoggerState",
         "PlayCutScene",
         "ReadBattleNetRegistry",
         "SFileOpenArchive",

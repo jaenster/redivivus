@@ -4467,7 +4467,7 @@
       "namespace": "D2Game::PLAYER::PlayerMsg",
       "calledFunctions": [
         "ReceiveHireMerc",
-        "NPCCheckAndProcessMercHire"
+        "CheckAndProcessMercHire"
       ],
       "usedTypes": [
         "D2GSPacketClt0x36_HireMerc",
@@ -6595,7 +6595,7 @@
       "calledFunctions": [
         "HandleIncomingPacketAfterClientCheck",
         "PlrModesTryCancelModeAndMoveToLocation",
-        "LogMgrGetHighResolutionTime",
+        "GetHighResolutionTime",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"

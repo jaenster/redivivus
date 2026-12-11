@@ -876,7 +876,7 @@
       ]
     },
     {
-      "name": "OnAllocGameViewNoOp",
+      "name": "OnAllocGameView",
       "address": "004ddde0",
       "lines": [
         {
@@ -886,12 +886,12 @@
       ],
       "namespace": "D2Client::GAME::Wall2",
       "calledFunctions": [
-        "OnAllocGameViewNoOp"
+        "OnAllocGameView"
       ],
       "dh": "1be2f3a1"
     },
     {
-      "name": "OnAllocGameViewNoOp2",
+      "name": "OnAllocGameView2",
       "address": "004dddf0",
       "lines": [
         {
@@ -901,12 +901,12 @@
       ],
       "namespace": "D2Client::GAME::Wall2",
       "calledFunctions": [
-        "OnAllocGameViewNoOp2"
+        "OnAllocGameView2"
       ],
       "dh": "94693a25"
     },
     {
-      "name": "OnAllocGameViewNoOp3",
+      "name": "OnAllocGameView3",
       "address": "004df920",
       "lines": [
         {
@@ -916,12 +916,12 @@
       ],
       "namespace": "D2Client::GAME::Wall2",
       "calledFunctions": [
-        "OnAllocGameViewNoOp3"
+        "OnAllocGameView3"
       ],
       "dh": "a9fd9b28"
     },
     {
-      "name": "OnAllocGameViewNoOp4",
+      "name": "OnAllocGameView4",
       "address": "004df930",
       "lines": [
         {
@@ -931,7 +931,7 @@
       ],
       "namespace": "D2Client::GAME::Wall2",
       "calledFunctions": [
-        "OnAllocGameViewNoOp4"
+        "OnAllocGameView4"
       ],
       "dh": "2e761a1f"
     }

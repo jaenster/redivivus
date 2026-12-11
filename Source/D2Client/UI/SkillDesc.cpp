@@ -349,7 +349,7 @@ int32_t __stdcall GetAuraBonusDamage() {
               if (nAuraStat >= 0 && (int)nAuraStat < D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
                 nAuraDmgVal = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, (int)nAuraStat, 0);
                 if (nAuraDmgVal > 0) {
-                  nAuraStatValue = D2Common::Skills::SkillsGetSkillRange(eSkill, nStateCount);
+                  nAuraStatValue = D2Common::Skills::GetSkillRange(eSkill, nStateCount);
                   nTotalDmg += nAuraStatValue * nAuraDmgVal;
                 }
               }
@@ -2637,7 +2637,7 @@ void __fastcall DrawSkillDmgConversion(D2UnitStrc * pUnit, D2SkillStrc * pSkill,
     int nMinDmg = D2Common::Skills::CalcMinDamage(pUnit, eSkill, nSkillLevel, 1) >> 8;
     int nMaxDmg = D2Common::Skills::CalcMaxDamage(pUnit, eSkill, nSkillLevel, 1) >> 8;
     int nConversionBonus = GetAuraBonusDamage();
-    nConversionBonus += (int32_t)D2Common::Skills::SkillsGetSkillRange(eSkill, nSkillLevel);
+    nConversionBonus += (int32_t)D2Common::Skills::GetSkillRange(eSkill, nSkillLevel);
     if (nConversionBonus) {
       nElemType = 3;
     }

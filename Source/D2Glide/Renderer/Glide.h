@@ -228,7 +228,7 @@ void __stdcall GlSmackAllocBuffers();
 // @sourcefile .\Src\glSmack.cpp
 void __stdcall GlSmackFreeBuffers();
 int32_t __fastcall GlSmackAllocTextureMemory(uint32_t dwBaseAddr, uint32_t dwTexSize);
-void __stdcall GlSmackFreeNoop();
+void __stdcall GlSmackFree();
 void __fastcall CloseSmacker(struct D2SmackerContextStrc * pContext);
 void __fastcall GlSmackConvertPaletteToRGB565(uint8_t * pRgbPalette);
 void __stdcall GlSmackUploadTextures();

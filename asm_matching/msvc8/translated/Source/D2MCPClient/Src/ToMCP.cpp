@@ -95,7 +95,7 @@ int32_t __fastcall SendStartUp(int * pnStartupInfo) {
 void __fastcall SendCharCreate2(char * szCharName, DWORD dwCharClassFlags, WORD dwUnused) {
     MCP_CHARCREATE mcp0x02;
     SetD2GSJoinResult(0);
-    MCPStateSetConnectionEstablished(0);
+    SetConnectionEstablished(0);
     uint32_t pStrLen = 0;
     mcp0x02.nPacketId = '\x02';
     mcp0x02.dwCharClass = dwCharClassFlags;
@@ -379,14 +379,14 @@ BOOL __fastcall IncomingSetD2GSJoinResultAndSignal(char * pPacket) {
 // 1.14d mac: 002cbdd1
 BOOL __fastcall ReceiveCharCreate(char * pBytes, uint32_t nSize) {
     SetD2GSJoinResult(*(int32_t*)(pBytes + 1));
-    MCPStateSetConnectionEstablished(1);
+    SetConnectionEstablished(1);
     return 1;
 }
 
 // 1.14d mac: 002cbdfb
 BOOL __fastcall ReceiveCharLogon(char * pBytes, uint32_t nSize) {
     SetD2GSJoinResult(*(int32_t*)(pBytes + 1));
-    MCPStateSetCharLogonSuccess(1);
+    SetCharLogonSuccess(1);
     return 1;
 }
 
@@ -489,7 +489,7 @@ BOOL __fastcall ReceiveUnknown2(char * pBytes, uint32_t nSize) {
 BOOL __fastcall ReceiveCharDelete(char * pBytes, uint32_t nSize) {
     if (*(uint16_t*)(pBytes + 1) == nMcpPacketSequence) {
       SetD2GSJoinResult(*(int32_t*)(pBytes + 3));
-      MCPStateSetJoinGameSuccess(1);
+      SetJoinGameSuccess(1);
     }
 
     return 1;
@@ -498,21 +498,21 @@ BOOL __fastcall ReceiveCharDelete(char * pBytes, uint32_t nSize) {
 // 1.14d mac: 002cc2e4
 BOOL __fastcall ReceiveCharUpgrade(char * pBytes, uint32_t nSize) {
     SetD2GSJoinResult(*(int32_t*)(pBytes + 1));
-    MCPStateSetCreateGameSuccess(1);
+    SetCreateGameSuccess(1);
     return 1;
 }
 
 // 1.14d mac: 002cc30e
 BOOL __fastcall ReceiveUnknown3(char * pBytes, uint32_t nSize) {
     SetD2GSJoinResult(*(int32_t*)(pBytes + 1));
-    MCPStateSetListGameSuccess(1);
+    SetListGameSuccess(1);
     return 1;
 }
 
 // 1.14d mac: 002cc338
 BOOL __fastcall ReceiveUnknown4(char * pBytes, uint32_t nSize) {
     SetD2GSJoinResult(*(int32_t*)(pBytes + 1));
-    MCPStateSetCharDeleteSuccess(1);
+    SetCharDeleteSuccess(1);
     return 1;
 }
 
@@ -527,14 +527,14 @@ BOOL __fastcall ReceiveGameNameAndPassword(char * pBytes, uint32_t nSize) {
 // 1.14d mac: 002cc39c
 BOOL __fastcall ReceiveUnknown5(char * pBytes, uint32_t nSize) {
     SetD2GSJoinResult(*(int32_t*)(pBytes + 1));
-    MCPStateSetCharUpgradeSuccess(1);
+    SetCharUpgradeSuccess(1);
     return 1;
 }
 
 // 1.14d mac: 002cc3c6
 BOOL __fastcall ReceiveUnknown6(char * pBytes, uint32_t nSize) {
     SetD2GSJoinResult(*(int32_t*)(pBytes + 1));
-    MCPStateSetCharCreateSuccess(1);
+    SetCharCreateSuccess(1);
     return 1;
 }
 
@@ -550,17 +550,17 @@ BOOL __fastcall ReceiveGameServerAddress(char * pBytes, uint32_t nSize) {
     if (!sAddr) {
       if (nResult) {
         SetD2GSJoinResult(nResult);
-        MCPStateSetD2GSConnectReady(1);
+        SetD2GSConnectReady(1);
         return 1;
       }
 
       SetD2GSJoinResult(0x28);
-      MCPStateSetD2GSConnectReady(1);
+      SetD2GSConnectReady(1);
       return 1;
     }
 
     Storm::Source::SSTR::SStrCopy(D2GSConnectIp, Fog::Src::Safesock::MakeIPV4AddressHumanFriendly(sAddr), 0x12);
-    MCPStateSetD2GSConnectReady(1);
+    SetD2GSConnectReady(1);
     return 1;
 }
 
@@ -647,7 +647,7 @@ BOOL __fastcall ReceiveMotd(char * pBytes, uint32_t nSize) {
 
 // 1.14d mac: 002cc6ae
 BOOL __fastcall ReceiveCreateQueue(char * pBytes, uint32_t nSize) {
-    MCPStateSetJoinTimestamp(*(uint32_t*)(pBytes + 1));
+    SetJoinTimestamp(*(uint32_t*)(pBytes + 1));
     SetIsMPCJoinSuccesfull(1);
     return 1;
 }
@@ -796,7 +796,7 @@ void __stdcall SanitizeWideString(uint16_t * wszText) {
 
 // MCP 0x05 reply handler = REALM GAMELIST entry (one game per packet) AND join-info.
 // Stores into g_CharSelectBuffer struct (base 0x799108); JoinOrCreateGame polls it and
-// calls OOGMenuAddGameToCache per game, refreshing the JOIN-screen list.
+// calls AddGameToCache per game, refreshing the JOIN-screen list.
 // Wire payload (pBytes[0]=type 0x05):
 //   +0   u8   0x05 type
 //   +1   u16  reqid  (must == nMcpPacketSequence @0x798f8c, the request seq)

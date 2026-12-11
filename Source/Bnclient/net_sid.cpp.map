@@ -4,7 +4,7 @@
   "file": "Source/Bnclient/net_sid.cpp",
   "functions": [
     {
-      "name": "SIDGetState",
+      "name": "GetState",
       "address": "005205f0",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "SIDGetState"
+        "GetState"
       ],
       "dh": "b94531d0",
       "paramStorage": [
@@ -73,7 +73,7 @@
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
         "IncomingChatEvent",
-        "BNMessQueueEnqueueBytes"
+        "EnqueueBytes"
       ],
       "dh": "0bc1c1f8",
       "paramStorage": [
@@ -207,7 +207,7 @@
       ]
     },
     {
-      "name": "SIDSetReadyFlag",
+      "name": "SetReadyFlag",
       "address": "00520ad0",
       "lines": [
         {
@@ -217,12 +217,12 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "SIDSetReadyFlag"
+        "SetReadyFlag"
       ],
       "dh": "ff7e7ecd"
     },
     {
-      "name": "SIDGetReadyFlag",
+      "name": "GetReadyFlag",
       "address": "00520ae0",
       "lines": [
         {
@@ -232,12 +232,12 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "SIDGetReadyFlag"
+        "GetReadyFlag"
       ],
       "dh": "4b3a2a33"
     },
     {
-      "name": "SIDGetRealmLogonResult",
+      "name": "GetRealmLogonResult",
       "address": "00520af0",
       "lines": [
         {
@@ -247,7 +247,7 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "SIDGetRealmLogonResult"
+        "GetRealmLogonResult"
       ],
       "dh": "b34d2c67"
     },
@@ -303,7 +303,7 @@
       "dh": "a1db55c8"
     },
     {
-      "name": "SIDInitProtocolState",
+      "name": "InitProtocolState",
       "address": "00520b30",
       "lines": [
         {
@@ -313,8 +313,8 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "SIDInitProtocolState",
-        "SIDSetStateFlag1"
+        "InitProtocolState",
+        "SetStateFlag1"
       ],
       "usedTypes": [
         "uint32_t"
@@ -334,7 +334,7 @@
       "calledFunctions": [
         "WaitForPacketId",
         "GetTickCount",
-        "BNMessQueueSetStateIfZero"
+        "SetStateIfZero"
       ],
       "usedTypes": [
         "uint8_t"
@@ -396,7 +396,7 @@
       ]
     },
     {
-      "name": "SIDGetPacketResponseFlag",
+      "name": "GetPacketResponseFlag",
       "address": "00520c20",
       "lines": [
         {
@@ -406,7 +406,7 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "SIDGetPacketResponseFlag"
+        "GetPacketResponseFlag"
       ],
       "usedTypes": [
         "uint32_t",
@@ -535,7 +535,7 @@
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
         "IncomingChangePassword",
-        "BNMessQueueSetStateIfZero"
+        "SetStateIfZero"
       ],
       "dh": "aed5637f",
       "paramStorage": [
@@ -696,8 +696,8 @@
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
         "IncomingLogonResponse2",
-        "BNMessQueueSetStateIfZero",
-        "BNMessQueueSetStateWithString"
+        "SetStateIfZero",
+        "SetStateWithString"
       ],
       "dh": "e0e88f7e",
       "paramStorage": [
@@ -728,7 +728,7 @@
         "SendRawBytes",
         "InitiateFileDownload",
         "WriteLine",
-        "BNMessQueueSetStateIfZero"
+        "SetStateIfZero"
       ],
       "usedTypes": [
         "FILETIME",
@@ -785,7 +785,7 @@
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
         "IncomingPing",
-        "SIDSend"
+        "Send"
       ],
       "dh": "71ac0d38",
       "paramStorage": [
@@ -811,9 +811,9 @@
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
         "IncomingCDKey3",
-        "SIDSetStateFlag1",
+        "SetStateFlag1",
         "SStrCopy",
-        "SIDSetStateFlag2"
+        "SetStateFlag2"
       ],
       "dh": "5c8e78b5",
       "paramStorage": [
@@ -942,7 +942,7 @@
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
         "IncomingEnterChat",
-        "BNMessQueueEnqueueString",
+        "EnqueueString",
         "SetChannelName"
       ],
       "dh": "756bfbaf",
@@ -1188,13 +1188,13 @@
         "IncomingAuthCheck",
         "SendReportCrash",
         "SRegSaveData",
-        "SIDSetStateFlag1",
+        "SetStateFlag1",
         "BnclientDebugTrace3",
-        "BNMessQueueSetStateIfZero",
+        "SetStateIfZero",
         "SStrCopy",
         "SendRawBytes",
         "InitiateFileDownload",
-        "SIDSetStateFlag2",
+        "SetStateFlag2",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -1254,7 +1254,7 @@
         "IncomingAuthAccountLogon",
         "BnclientDebugTrace3",
         "SendAuthAccountLogonProof",
-        "BNMessQueueSetStateIfZero",
+        "SetStateIfZero",
         "SendAuthAccountUpgrade"
       ],
       "dh": "4d683372",
@@ -1283,7 +1283,7 @@
         "IncomingAuthAccountLogonProof",
         "BnclientDebugTrace3",
         "VerifyServerProof",
-        "BNMessQueueSetStateIfZero"
+        "SetStateIfZero"
       ],
       "usedTypes": [
         "int32_t"
@@ -1314,7 +1314,7 @@
         "IncomingAuthAccountChange",
         "BnclientDebugTrace3",
         "SendAuthAccountChangeProof",
-        "BNMessQueueSetStateIfZero",
+        "SetStateIfZero",
         "SendAuthAccountUpgrade"
       ],
       "dh": "c39b0fb4",
@@ -1344,7 +1344,7 @@
         "BnclientDebugTrace3",
         "ClearSrpPassword",
         "VerifyServerProof",
-        "BNMessQueueSetStateIfZero"
+        "SetStateIfZero"
       ],
       "usedTypes": [
         "int32_t"
@@ -1374,7 +1374,7 @@
       "calledFunctions": [
         "IncomingAuthAccountUpgrade",
         "BnclientDebugTrace3",
-        "BNMessQueueSetStateIfZero",
+        "SetStateIfZero",
         "SendAuthAccountUpgradeProof"
       ],
       "dh": "1c781c6d",
@@ -1405,7 +1405,7 @@
         "GetSIDFlag2",
         "SendAuthAccountLogon2",
         "ClearSrpPassword",
-        "BNMessQueueSetStateIfZero"
+        "SetStateIfZero"
       ],
       "dh": "e0070caf",
       "paramStorage": [
@@ -1621,7 +1621,7 @@
         "GetSocketAddress",
         "_alldiv",
         "SStrLen",
-        "SIDSend",
+        "Send",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -1652,7 +1652,7 @@
         "_time32",
         "GetTickCount",
         "HasPatchFilename",
-        "SIDGetReadyFlag",
+        "GetReadyFlag",
         "PerformCheckRevision",
         "DecodeAndLoadKeys",
         "D2CheckExpansionGame",
@@ -1661,9 +1661,9 @@
         "GetCdKeyOwner",
         "FreeKeys",
         "SStrLen",
-        "SIDSend",
+        "Send",
         "__security_check_cookie",
-        "BNMessQueueSetStateIfZero"
+        "SetStateIfZero"
       ],
       "usedTypes": [
         "D2SidAuthCheckPacketStrc",
@@ -1690,7 +1690,7 @@
         "SStrUpper",
         "GenerateAccountCredentials",
         "SMemCopy",
-        "SIDSend",
+        "Send",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -1723,7 +1723,7 @@
         "SendAuthAccountLogon2",
         "SMemCopy",
         "SStrCopy",
-        "SIDSend",
+        "Send",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -1748,7 +1748,7 @@
         "ClientKeyExchange",
         "SMemZero",
         "SMemCopy",
-        "SIDSend",
+        "Send",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -1782,7 +1782,7 @@
         "SStrCopy",
         "SStrUpper",
         "ClientGenerateVerifier",
-        "SIDSend",
+        "Send",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -1819,7 +1819,7 @@
         "ClientGenerateVerifier",
         "GenerateAccountCredentials",
         "SMemCopy",
-        "SIDSend",
+        "Send",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -1857,7 +1857,7 @@
         "ClientKeyExchange",
         "SMemZero",
         "SMemCopy",
-        "SIDSend",
+        "Send",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -1889,7 +1889,7 @@
       "calledFunctions": [
         "SendAuthAccountUpgrade",
         "ClientGenerateVerifier",
-        "SIDSend"
+        "Send"
       ],
       "usedTypes": [
         "int32_t"
@@ -1920,7 +1920,7 @@
         "XSHA1",
         "SMemCopy",
         "SMemZero",
-        "SIDSend",
+        "Send",
         "__security_check_cookie"
       ],
       "usedTypes": [

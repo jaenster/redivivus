@@ -143,7 +143,7 @@ bool __fastcall ActiveFilter(struct D2QuestDataStrc * pQuestData, int32_t nTarge
 // For each Act I party member who hasn't Completed/RewardAwaits yet: if they are
 // currently somewhere in Act I, mark their quest record JustCompleted AND RewardAwaits
 // (credit the rescue to the whole party) and push the quest info to their client.
-// Driven by CompleteOnEnterTristram / ObjOpActivateInifussTree party loops.
+// Driven by CompleteOnEnterTristram / OperateFuncActivateInifussTree party loops.
 void __fastcall AutoCompleteForActIPlayer(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
 // A1Q4 — CompleteOnEnterTristram (per-player iterate callback).
 // When a player enters LEVEL_Tristram and hasn't finished: mark JustCompleted AND
@@ -174,7 +174,7 @@ uint8_t __fastcall TimerRemoveCainFromTristram(::SGAMEDATA * pGame, struct D2Que
 void __fastcall CreateTownPortalFromScroolTree(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
 // A1Q4 Gibbet operate fn (OperateFn 10), the cage holding Deckard Cain in Tristram. If the quest is active and not done: plays the open animation, schedules its event frames, toggles the room's has-portal flag, marks JustCompleted and RewardAwaits, pushes quest info, credits the party via AutoCompleteForActIPlayer and records the attacker's GUID. Freeing Cain completes The Search for Cain.
 // Slot from objects.txt OperateFn 10.
-BOOL __fastcall ObjOpOpenCainGibbet(struct D2ObjectOperateFnArg * pOperation);
+BOOL __fastcall OperateFuncOpenCainGibbet(struct D2ObjectOperateFnArg * pOperation);
 // A1Q4 (Search for Cain) object init/refresh callback for the Cairn-Stones portal object (classId 0x11). If the quest is active and the portal object has not yet been armed, stores the object GUID and schedules SpawnTristramPortal via AddQuestTimer. Calls SetupUpdateFlag on the object unit to trigger a rendering update. Guards against re-entry via flag bytes on the quest-specific data struct.
 void __fastcall InitFuncCairnStone(struct D2ObjectInitFnArg * pInitArg);
 // A1Q4 — HandleNpcInteraction (party-member callback).
@@ -185,11 +185,11 @@ void __fastcall HandleNpcInteraction(::SGAMEDATA * pGame, struct D2UnitStrc * pU
 // A1Q4 Cairn Stones operate fn (OperateFn 9): lazily rolls the stone order, requires the deciphered scroll ('bkd ') and accepts the stones only in the rolled order. When all five are touched it consumes the scroll, opens the red portal to Tristram and sets step 4.
 // Slot from objects.txt OperateFn 9.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a1q4.cpp
-BOOL __fastcall ObjOpActivateCairnStone(struct D2ObjectOperateFnArg * pOperation);
+BOOL __fastcall OperateFuncActivateCairnStone(struct D2ObjectOperateFnArg * pOperation);
 // A1Q4 Tree of Inifuss operate fn (OperateFn 12). If the quest is active, not done and the player holds no scroll: plays the use animation, drops the Bark Scroll ('bks '), hooks Callback_09 to watch it, broadcasts step 2 and arms the Cairn Stones sub-flags. The scroll is an item, deciphered at Akara.
 // Slot from objects.txt OperateFn 12.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a1q4.cpp
-BOOL __fastcall ObjOpActivateInifussTree(struct D2ObjectOperateFnArg * pOperation);
+BOOL __fastcall OperateFuncActivateInifussTree(struct D2ObjectOperateFnArg * pOperation);
 // A1Q4 — SendStonesOrderToClient: sends the rolled Cairn-Stones order to a
 // client via the 0x50 quest-special packet. Lazily rolls the order (RollStonesOrder)
 // if not done, normalizes each stone classId to 0..4 (subtract 0x11), asserts in range,

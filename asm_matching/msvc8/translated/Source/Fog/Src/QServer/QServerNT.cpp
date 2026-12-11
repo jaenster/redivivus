@@ -113,7 +113,7 @@ static BOOL __stdcall BeginAsyncReadForClient(D2QServerStrc * pQServer, D2QServe
 }
 
 // 1.14d mac: 002f7042
-static D2QServerClientPacketStrc * __stdcall QServerClientPacketCreateStructAndCopyBytesThere(D2QServerClientConnectionStrc * pQServerClient, char * pBytes, uint32_t nSize) {
+static D2QServerClientPacketStrc * __stdcall ClientPacketCreateStructAndCopyBytesThere(D2QServerClientConnectionStrc * pQServerClient, char * pBytes, uint32_t nSize) {
     D2QServerClientPacketStrc* pNewPacket = (D2QServerClientPacketStrc*)D2_ALLOC_AT(nSize + sizeof(D2QServerClientPacketStrc), ".\\Src\\QServer\\QServerNT.cpp", 0x440);
     memcpy(pNewPacket + 1, pBytes, nSize);
     pNewPacket->nPacketSize = nSize;
@@ -181,7 +181,7 @@ static SOCKET __stdcall sQSNTAccept(D2QServerStrc * pQServer, sockaddr * pSockAd
       ++pQServer->aWorkerTelemetry[nWorkerIndex].nAcceptPolicyRejects;
       LeaveCriticalSection(pCsTelemetry);
       const char* szReason = nRejectReason == 1 ? "user on hack list" : (nRejectReason == 2 ? "user logged on twice" : "user spamming with reconnects");
-      LogManager::LogManagerTraceToModuleLog("HACK", "[sQSNTAccept]               *** Deleted socket %d (%s) - %s ***", hSocket, inet_ntoa(*pClientIp), szReason);
+      LogManager::TraceToModuleLog("HACK", "[sQSNTAccept]               *** Deleted socket %d (%s) - %s ***", hSocket, inet_ntoa(*pClientIp), szReason);
       Safesock::CloseSocket(hSocket);
       return INVALID_SOCKET;
     }
@@ -362,10 +362,10 @@ BOOL __fastcall SendToClientLocal(D2QServerStrc * pQServer, D2QServerClientConne
     int nWsaError;
     CRITICAL_SECTION* lpCriticalSection = &pQServerClient->clientLock;
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(lpCriticalSection);
-    uint32_t nHighResTime = LogManager::LogMgrGetHighResolutionTime();
+    uint32_t nHighResTime = LogManager::GetHighResolutionTime();
     pQServerClient->dwLastSendTick = nHighResTime;
     if (pQServerClient->pSendQueueHead) {
-      QServerClientPacketCreateStructAndCopyBytesThere(pQServerClient, pBytes, nSize);
+      ClientPacketCreateStructAndCopyBytesThere(pQServerClient, pBytes, nSize);
     } else {
       uint32_t nBytesSent;
       if (pQServerClient->socket == -1) {
@@ -389,7 +389,7 @@ BOOL __fastcall SendToClientLocal(D2QServerStrc * pQServer, D2QServerClientConne
         nBytesSent = 0;
       }
       if (nBytesSent < (uint32_t)nSize) {
-        QServerClientPacketCreateStructAndCopyBytesThere(pQServerClient, pBytes + nBytesSent, nSize - nBytesSent);
+        ClientPacketCreateStructAndCopyBytesThere(pQServerClient, pBytes + nBytesSent, nSize - nBytesSent);
         BeginAsyncWriteForClient(pQServer, pQServerClient);
       }
     }
@@ -450,7 +450,7 @@ int __fastcall NTRdQ(D2QServerStrc * pQServer, int nWorkerIndex, uint32_t dwTime
       DWORD dwError = GetLastError();
       if (bGqcsResult) {
         if (!dwBytesTransferred) {
-          QServerLog("QSRV", "[NTRdQ]          0 bytes on client %d refcount=%d %s", pClient->nClientToken, pClient->nRefCount, bIsRead ? "READ" : (bIsWrite ? "WRITE" : "*UNKNOWN*"));
+          Log("QSRV", "[NTRdQ]          0 bytes on client %d refcount=%d %s", pClient->nClientToken, pClient->nRefCount, bIsRead ? "READ" : (bIsWrite ? "WRITE" : "*UNKNOWN*"));
           if (pClient->socket != -1) {
             QSrvCloseRemoteConnection(pQServer, pClient->nClientToken, ".\\Src\\QServer\\QServerNT.cpp", 0x35d);
           }
@@ -480,7 +480,7 @@ int __fastcall NTRdQ(D2QServerStrc * pQServer, int nWorkerIndex, uint32_t dwTime
           EnterCriticalSection(&pClient->clientLock);
           pClient->dwReadFlags &= ~QSRV_READFLAG_PENDING_IO;
           pClient->nBytesRead += dwBytesTransferred;
-          pClient->dwLastRecvTick = LogManager::LogMgrGetHighResolutionTime();
+          pClient->dwLastRecvTick = LogManager::GetHighResolutionTime();
           LeaveCriticalSection(&pClient->clientLock);
           QSrvProcessMsg(pQServer, pClient);
           bReceivedData = 1;
@@ -490,11 +490,11 @@ int __fastcall NTRdQ(D2QServerStrc * pQServer, int nWorkerIndex, uint32_t dwTime
 
           RemoveClientAndClearLog(pQServer, pClient);
         } else {
-          QServerLog("QSRV", "WARNING: IO Completion on unknown overlapped structure.");
-          QServerLog("QSRV", "  IOCP = 0x%08X/0x%08X, ptClient = 0x%08X/0x%08X.", (char*)pOverlapped - offsetof(D2QServerClientConnectionStrc, ovRead), pOverlapped, pClient, &pClient->ovRead);
+          Log("QSRV", "WARNING: IO Completion on unknown overlapped structure.");
+          Log("QSRV", "  IOCP = 0x%08X/0x%08X, ptClient = 0x%08X/0x%08X.", (char*)pOverlapped - offsetof(D2QServerClientConnectionStrc, ovRead), pOverlapped, pClient, &pClient->ovRead);
         }
       } else if (pOverlapped && pClient) {
-        QServerLog("QSRV", "[NTRdQ]          I/O err %d on client %d refcount=%d", dwError, pClient->nClientToken, pClient->nRefCount);
+        Log("QSRV", "[NTRdQ]          I/O err %d on client %d refcount=%d", dwError, pClient->nClientToken, pClient->nRefCount);
         QSrvCloseRemoteConnection(pQServer, pClient->nClientToken, ".\\Src\\QServer\\QServerNT.cpp", 0x3bd);
         RemoveClientAndClearLog(pQServer, pClient);
       } else {

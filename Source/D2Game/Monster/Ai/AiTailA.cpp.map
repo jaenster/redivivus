@@ -48,7 +48,7 @@
       ]
     },
     {
-      "name": "MonsterCheckSkillAtPosition",
+      "name": "CheckSkillAtPosition",
       "address": "005fd470",
       "lines": [
         {
@@ -58,7 +58,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "MonsterCheckSkillAtPosition",
+        "CheckSkillAtPosition",
         "CheckIfMonsterIsDead",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",

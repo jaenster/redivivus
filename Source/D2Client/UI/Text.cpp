@@ -2290,11 +2290,11 @@ void __fastcall RenderingSetCurrentEngineAndIndex(int32_t nEngine, uint32_t nInd
     GAME::Rendering::gnCurrentEngineIndex = nIndex;
 }
 
-void __stdcall OnPanelUnregisterNoOp() {
+void __stdcall OnPanelUnregister() {
 
 }
 
-void __stdcall OnPanelUnregisterNoOp2() {
+void __stdcall OnPanelUnregister2() {
 
 }
 
@@ -3206,11 +3206,11 @@ void __fastcall SetScrollCompleteCallback(pfnTextScrollComplete pfnCallback, voi
     gpTextScrollCompleteParam = pUserParam;
 }
 
-void __stdcall OnPanelUnregisterNoOp3() {
+void __stdcall OnPanelUnregister3() {
 
 }
 
-void __stdcall OnPanelUnregisterNoOp4() {
+void __stdcall OnPanelUnregister4() {
 
 }
 
@@ -6042,7 +6042,7 @@ void __stdcall OnClickCloseQuestScroll(D2UIMouseMsgStrc * pMsg) {
     GAME::Game::UIResetInputState();
 }
 
-void __stdcall OnPanelUnregisterNoOp5() {
+void __stdcall OnPanelUnregister5() {
 
 }
 

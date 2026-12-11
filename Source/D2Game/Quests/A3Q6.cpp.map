@@ -645,7 +645,7 @@
         "SetStateFlag",
         "GetPlayerData",
         "GetQuestState",
-        "StubEmpty",
+        "Unknown4",
         "SetGuardianQuestComplete",
         "IteratePlayerOrMonsterUnits",
         "AddQuestTimer",

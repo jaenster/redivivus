@@ -464,7 +464,7 @@ void __fastcall EnqueueClientPacket(char * szText, uint16_t nSize, int32_t nClie
       exit(-1);
     }
 
-    Fog::Src::QServerEnqueueClientPacket(gpQServer, szText, (uint32_t)nSize, nClientId);
+    Fog::Src::EnqueueClientPacket(gpQServer, szText, (uint32_t)nSize, nClientId);
 }
 
 // 1.14d mac: 002de264
@@ -474,7 +474,7 @@ uint32_t __fastcall EnqueueLocalClientPacket(char * pPacket, uint16_t nSize) {
       exit(-1);
     }
 
-    int nSendResult = Fog::Src::QServerEnqueueClientPacket(gpQServer, pPacket, (uint32_t)nSize, 0);
+    int nSendResult = Fog::Src::EnqueueClientPacket(gpQServer, pPacket, (uint32_t)nSize, 0);
     return (uint32_t)(nSendResult != 0);
 }
 
@@ -506,7 +506,7 @@ int32_t __fastcall SendStartLogonCompressed(D2QServerStrc * pQServer, uint32_t n
 int32_t __fastcall SendRemoveClient(D2QServerStrc * pQServer, uint32_t nClientId, char * pszSourceFile, int nLine) {
     uint8_t nPacketId;
     nPacketId = 0x70;
-    Fog::Src::QServerEnqueueClientPacket(gpQServer, (char*)&nPacketId, 1, nClientId);
+    Fog::Src::EnqueueClientPacket(gpQServer, (char*)&nPacketId, 1, nClientId);
     return 1;
 }
 

@@ -59,7 +59,7 @@ void __fastcall PacketUpdateForClient(struct D2UnitStrc * pUnit, struct D2Client
 void __fastcall SendStackableUsagePackets(struct D2UnitStrc * pUnit, char * szFile, int32_t nLine);
 void __fastcall SendStackableUsagePacketsThunk(struct D2UnitStrc * pUnit);
 void __fastcall ApplyItemToOwner(struct D2UnitStrc * pOwner, struct D2UnitStrc * pItem);
-// Applies a socketed item (gem/rune/jewel) to its host item then refreshes the owner. If the inserted item is a Gem or Rune, looks up its gems.txt line and calls ApplyRuneAndGemStats (mode 2 for gems, 5 for runes); a quality-5 (set) item instead runs ItemProcessSetItemEquip. Then re-applies the host item to the owner unit, handles dual-wield/broken-weapon checks to decide if the stats become active (SetItemStatActive), and updates anim speed. No-op unless pUnit is an ITEM and the owner is not a player with the playerbody state set.
+// Applies a socketed item (gem/rune/jewel) to its host item then refreshes the owner. If the inserted item is a Gem or Rune, looks up its gems.txt line and calls ApplyRuneAndGemStats (mode 2 for gems, 5 for runes); a quality-5 (set) item instead runs ProcessSetItemEquip. Then re-applies the host item to the owner unit, handles dual-wield/broken-weapon checks to decide if the stats become active (SetItemStatActive), and updates anim speed. No-op unless pUnit is an ITEM and the owner is not a player with the playerbody state set.
 // @sourcefile .\ITEMS\ItemMode.cpp
 // @blizzard sITEMSAddStatsList
 void __fastcall sITEMSAddStatsList(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, int32_t nApply);

@@ -339,7 +339,7 @@
         "QServerFindAndLockGame",
         "ServerGameLoop",
         "FlushAllClientPackets",
-        "LogMgrGetHighResolutionTime",
+        "GetHighResolutionTime",
         "GetTickCount",
         "Unlock",
         "sInsertTaskAtTimestamp",
