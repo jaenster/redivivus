@@ -109,7 +109,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00405060	0040524d	Fog::Engine::Application::DEBUG_UnwindStackFrames	3rdparty/crashy/crashyRoot	sourcemap	144	144	0	0.993	MATCH	3 refs unverified	493	0
 00405250	004053e2	Fog::Engine::Application::DEBUG_FormatAddressInfo	3rdparty/crashy/crashyRoot_StackTrace	sourcemap	126	126	0	1.000	MATCH	1 refs unverified	402	0
 004053f0	0040540b	Storm::Source::SMem::OperatorDeleteShim	Source/Storm/Source/SEVT	sourcemap	12	12	0	1.000	MATCH		27	0
-00405410	00405427	Game::Main::OperatorNewShim	Source/Game/Main	sourcemap	10	10	0	1.000	MATCH		23	0
+00405410	00405427	operator?2	Source/Game/Main	votes	10	10	0	1.000	MATCH		23	0
 00405430	0040544d	Game::Main::GetD2IniPath	Source/Game/Main	sourcemap	8	8	0	1.000	MATCH		29	0
 00405450	00405550	Game::Main::GetValueFromD2Ini	Source/Game/Main	sourcemap	77	77	0	0.909	MATCH	12 refs unverified	256	0
 00405550	0040556c	Game::Main::ConvertToLowercase	Source/Game/Main	sourcemap	13	13	0	1.000	MATCH		28	0
@@ -6712,7 +6712,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 005179b3	00517a36	D2Hell::D2MemCopyRows	Source/D2Hell/D2HellRoot	sourcemap	56	56	0	1.000	MATCH		131	0
 00517abb	00517ad6	D2Hell::D2MemFindLowestSetBit	Source/D2Hell/D2HellRoot	sourcemap	14	14	0	1.000	MATCH		27	0
 00517ad6	00517c30	D2Hell::D2FileVerifySignatureWinTrust	Source/D2Hell/D2HellRoot	sourcemap	131	131	0	1.000	MATCH	2 refs unverified	346	0
-00517c30	00517e39	D2Hell::D2FileGetSignerOrganization	Source/D2Hell/D2HellRoot	sourcemap	189	189	4	0.979	INSN_MATCH	1 refs unverified	515	6
+00517c30	00517e39	D2Hell::D2FileGetSignerOrganization	Source/D2Hell/D2HellRoot	sourcemap	189	189	0	1.000	MATCH	1 refs unverified	521	0
 00517e40	00517e59	D2Client::BNGatewayAccess::operator_	Source/D2Client/BNGatewayAccess	exact	13	13	0	1.000	MATCH		25	0
 00517e60	00517ecc	Bnclient::BNGatewayAccess::GetSystemTimeZone	Source/Bnclient/BNetGW	sourcemap	30	30	0	1.000	MATCH	1 refs unverified	108	0
 00517ed0	00517fce	Bnclient::BNGatewayAccess::SaveAndUnload	Source/Bnclient/BNetGW	sourcemap	79	79	0	0.987	MATCH	1 refs unverified	254	0

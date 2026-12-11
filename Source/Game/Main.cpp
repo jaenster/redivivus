@@ -673,12 +673,25 @@ HINSTANCE WinMain_hInstance = (HINSTANCE)0x00000000; D2_GLOBAL_GUARD(WinMain_hIn
 uint32_t gnServiceRunning = 0x0; D2_GLOBAL_GUARD(gnServiceRunning, "Game::Main::gnServiceRunning");
 } // namespace Game::Main
 
+#if defined(_MSC_VER) && _MSC_VER < 1800
+// 00405410 is Game.exe's replacement of the global operator new: the original links no C
+// runtime operator new, and D2Hell's `new WCHAR[n]` calls this function directly. Only VC8
+// gets the replacement; elsewhere it would take over every allocation of the program, so the
+// function stays the named Game::Main::OperatorNewShim that D2Hell calls through a tagged new.
+void * __cdecl operator new(size_t nSize) {
+    void* pMemory = Storm::Source::SMem::SMemAlloc(nSize, "new", -1, 0);
+    return pMemory;
+}
+
+namespace Game::Main {
+#else
 namespace Game::Main {
 
 void * OperatorNewShim(uint32_t nSize) {
     void* pMemory = Storm::Source::SMem::SMemAlloc(nSize, "new", -1, 0);
     return pMemory;
 }
+#endif
 
 #if !D2_MAC_CARBON
 // Builds the path of D2.ini beside the executable. Expanded inline by GetValueFromD2Ini;

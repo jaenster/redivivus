@@ -109,7 +109,7 @@ start	end	name	tu	symbol	method	detail
 00405060	0040524d	Fog::Engine::Application::DEBUG_UnwindStackFrames	3rdparty/crashy/crashyRoot	?DEBUG_UnwindStackFrames@Application@Engine@Fog@@YGHPAU_CONTEXT@@KPAUD2CrashFrameStrc@@I@Z	sourcemap	sourcemap crashyRoot.cpp.map
 00405250	004053e2	Fog::Engine::Application::DEBUG_FormatAddressInfo	3rdparty/crashy/crashyRoot_StackTrace	?DEBUG_FormatAddressInfo@Application@Engine@Fog@@YG_NIPAUD2FogAddressInfoStrc@@@Z	sourcemap	sourcemap crashyRoot_StackTrace.cpp.map
 004053f0	0040540b	Storm::Source::SMem::OperatorDeleteShim	Source/Storm/Source/SEVT	?OperatorDeleteShim@SMem@Source@Storm@@YAXPAX@Z	sourcemap	sourcemap SMem.cpp.map (the copy the link keeps, Source/Storm/Source/SEVT)
-00405410	00405427	Game::Main::OperatorNewShim	Source/Game/Main	?OperatorNewShim@Main@Game@@YAPAXI@Z	sourcemap	sourcemap Main.cpp.map
+00405410	00405427	operator?2	Source/Game/Main	??2@YAPAXI@Z	votes	3/3 call sites
 00405430	0040544d	Game::Main::GetD2IniPath	Source/Game/Main	?GetD2IniPath@Main@Game@@YAXPAD@Z	sourcemap	sourcemap Main.cpp.map
 00405450	00405550	Game::Main::GetValueFromD2Ini	Source/Game/Main	?GetValueFromD2Ini@Main@Game@@YGXPAUD2IniConfigStrc@@@Z	sourcemap	sourcemap Main.cpp.map
 00405550	0040556c	Game::Main::ConvertToLowercase	Source/Game/Main	?ConvertToLowercase@Main@Game@@YIXPAD@Z	sourcemap	sourcemap Main.cpp.map
