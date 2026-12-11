@@ -250,8 +250,8 @@ void __fastcall JoinBNetServer(struct D2IniConfigStrc * pIniConfig);
 void __fastcall JoinMcpServer(struct D2IniConfigStrc * pIniConfig);
 // Apply player class selection from config (string).
 void __fastcall PlayerClass(struct D2IniConfigStrc * pIniConfig);
-void __fastcall Unknown3(struct D2IniConfigStrc * pIni);
-void __fastcall Unknown4(struct D2IniConfigStrc * pIni);
+void __fastcall InitUnknown1(struct D2IniConfigStrc * pIni);
+void __fastcall InitUnknown2(struct D2IniConfigStrc * pIni);
 void __fastcall InitInvincible(struct D2IniConfigStrc * pIni);
 // Set fullscreen rendering mode.
 // Body continues at 0044d76b, the JZ target of 0044d764 - a branch, not a call. Ghidra had a CALL_RETURN flow override there and a separate function named 'GAMEDATA_Noop1'; that made EBP look like a parameter and turned this frame's locals into wild pointers.
@@ -267,23 +267,23 @@ void __fastcall RendererOpenGL(struct D2IniConfigStrc * pIniConfig);
 void __fastcall RendererD3D(struct D2IniConfigStrc * pIniConfig);
 // Select Rave renderer.
 void __fastcall RendererRave(struct D2IniConfigStrc * pIniConfig);
-void __fastcall Unknown5(struct D2IniConfigStrc * pIni);
+void __fastcall InitUnknown3(struct D2IniConfigStrc * pIni);
 // Apply gamma setting from config.
 void __fastcall InitGamma(struct D2IniConfigStrc * pIniConfig);
 // Apply vsync setting from config.
 // Body continues at 0044d7eb, the JZ target of 0044d7e4 - a branch, not a call. Ghidra had a CALL_RETURN flow override there and a separate function named 'GAMEDATA_Noop2'; that made EBP look like a parameter and turned this frame's locals into wild pointers.
 // Retired notes from 'GAMEDATA_Noop2':
 void __fastcall InitVsync(struct D2IniConfigStrc * pIniConfig);
-void __fastcall Unknown7(struct D2IniConfigStrc * pIni);
+void __fastcall InitUnknown4(struct D2IniConfigStrc * pIni);
 void __fastcall InitNoSound(struct D2IniConfigStrc * pIni);
 void __fastcall InitFrameRate(struct D2IniConfigStrc * pIni);
-void __fastcall Unknown6(struct D2IniConfigStrc * pIni);
-void __fastcall Unknown9(struct D2IniConfigStrc * pIni);
+void __fastcall InitUnknown5(struct D2IniConfigStrc * pIni);
+void __fastcall InitUnknown6(struct D2IniConfigStrc * pIni);
 // Enable/init logging from config.
 void __fastcall InitLog(struct D2IniConfigStrc * pIniConfig);
 // Apply forced game seed from config.
 void __fastcall CustomSeed(struct D2IniConfigStrc * pIniConfig);
-void __fastcall Unknown8(struct D2IniConfigStrc * pIni);
+void __fastcall InitUnknown7(struct D2IniConfigStrc * pIni);
 // Apply character name from config.
 void __fastcall CharName(struct D2IniConfigStrc * pIniConfig);
 // Apply realm selection from config.

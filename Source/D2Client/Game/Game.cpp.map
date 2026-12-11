@@ -2049,7 +2049,7 @@
       ]
     },
     {
-      "name": "Unknown3",
+      "name": "InitUnknown1",
       "address": "0044d730",
       "lines": [
         {
@@ -2059,7 +2059,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "Unknown3"
+        "InitUnknown1"
       ],
       "usedTypes": [
         "D2IniConfigStrc"
@@ -2073,7 +2073,7 @@
       ]
     },
     {
-      "name": "Unknown4",
+      "name": "InitUnknown2",
       "address": "0044d740",
       "lines": [
         {
@@ -2083,7 +2083,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "Unknown4"
+        "InitUnknown2"
       ],
       "usedTypes": [
         "D2IniConfigStrc"
@@ -2271,7 +2271,7 @@
       ]
     },
     {
-      "name": "Unknown5",
+      "name": "InitUnknown3",
       "address": "0044d7c0",
       "lines": [
         {
@@ -2281,7 +2281,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "Unknown5"
+        "InitUnknown3"
       ],
       "usedTypes": [
         "D2IniConfigStrc"
@@ -2345,7 +2345,7 @@
       ]
     },
     {
-      "name": "Unknown7",
+      "name": "InitUnknown4",
       "address": "0044d7f0",
       "lines": [
         {
@@ -2355,7 +2355,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "Unknown7"
+        "InitUnknown4"
       ],
       "usedTypes": [
         "D2IniConfigStrc"
@@ -2417,7 +2417,7 @@
       ]
     },
     {
-      "name": "Unknown6",
+      "name": "InitUnknown5",
       "address": "0044d820",
       "lines": [
         {
@@ -2427,7 +2427,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "Unknown6"
+        "InitUnknown5"
       ],
       "usedTypes": [
         "D2IniConfigStrc"
@@ -2441,7 +2441,7 @@
       ]
     },
     {
-      "name": "Unknown9",
+      "name": "InitUnknown6",
       "address": "0044d830",
       "lines": [
         {
@@ -2451,7 +2451,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "Unknown9"
+        "InitUnknown6"
       ],
       "usedTypes": [
         "D2IniConfigStrc"
@@ -2515,7 +2515,7 @@
       ]
     },
     {
-      "name": "Unknown8",
+      "name": "InitUnknown7",
       "address": "0044d880",
       "lines": [
         {
@@ -2525,7 +2525,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "Unknown8"
+        "InitUnknown7"
       ],
       "usedTypes": [
         "D2IniConfigStrc"

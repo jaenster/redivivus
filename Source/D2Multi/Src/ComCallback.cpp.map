@@ -69,7 +69,7 @@
       "dh": "c4994bc2"
     },
     {
-      "name": "Unknown1",
+      "name": "CallbackUnknown1",
       "address": "00446d20",
       "lines": [
         {
@@ -79,7 +79,7 @@
       ],
       "namespace": "D2Multi::ComCallback",
       "calledFunctions": [
-        "Unknown1"
+        "CallbackUnknown1"
       ],
       "usedTypes": [
         "uint32_t"

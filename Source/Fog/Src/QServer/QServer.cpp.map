@@ -2236,7 +2236,7 @@
       ]
     },
     {
-      "name": "CloseRemoteConnectionThunk",
+      "name": "QSrvCloseRemoteConnectionThunk",
       "address": "006c06b0",
       "lines": [
         {
@@ -2246,7 +2246,7 @@
       ],
       "namespace": "Fog::Src::QServer::QServer",
       "calledFunctions": [
-        "CloseRemoteConnectionThunk",
+        "QSrvCloseRemoteConnectionThunk",
         "QSrvCloseRemoteConnection"
       ],
       "usedTypes": [

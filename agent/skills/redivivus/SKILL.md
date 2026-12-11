@@ -231,9 +231,12 @@ message on the unit's queue instead of sending it.
 **When nothing is left.** If the rules leave nothing, or only a description of the body (`NullSub`,
 `Return`), name the function from its own evidence: its decompile, callees, strings, the table it
 sits in, the packet it reads or writes, its neighbours in address order. If none of that settles
-it, it gets a placeholder rather than a guess: `Unknown<N>`, with the role in front where the role is
-known (`ReceiveUnknown<N>`, `SendUnknown<N>`, `InitFuncUnknown<N>`). `N` counts per namespace and
-role in address order, is never the slot number or opcode, and is never reused.
+it, it gets a placeholder rather than a guess. The form is `<Role>Unknown<N>`. The role comes from
+where the function sits: the table it fills (`InitFuncUnknown<N>`, `InitUnknown<N>`,
+`CallbackUnknown<N>`), the packet direction (`ReceiveUnknown<N>`, `SendUnknown<N>`). When nothing
+places it (no caller, no table, no packet), the role part is empty and the name is plain
+`Unknown<N>`. `N` counts per namespace and role in address order, is never the slot number or
+opcode, and is never reused.
 
 **Collisions.** Every function that carries the same old name gets the same new name (the tree is
 renamed token by token). Two of our names that end up the same in one namespace are numbered `2`, `3`

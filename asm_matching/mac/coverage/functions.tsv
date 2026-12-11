@@ -2079,7 +2079,7 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 000718e0	000718f4	20	D2Client::GAME::Game::RendererOpenGL		0044d790		D2Client/GAME/Game.cpp
 000718f4	00071908	20	D2Client::GAME::Game::RendererD3D		0044d7a0		D2Client/GAME/Game.cpp
 00071908	0007191c	20	D2Client::GAME::Game::RendererRave		0044d7b0		D2Client/GAME/Game.cpp
-0007191c	00071921	5	D2Client::GAME::Game::Unknown5		0044d7c0		D2Client/GAME/Game.cpp
+0007191c	00071921	5	D2Client::GAME::Game::InitUnknown3		0044d7c0		D2Client/GAME/Game.cpp
 00071921	0007193e	29	D2Client::GAME::Game::InitGamma		0044d7d0		D2Client/GAME/Game.cpp
 0007193e	00071952	20	D2Client::GAME::Game::InitVsync		0044d7e0		D2Client/GAME/Game.cpp
 00071952	00071957	5	D2Client::GAME::Game::InitFrameRate		0044d810		D2Client/GAME/Game.cpp
@@ -2091,14 +2091,14 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 00071afd	00071b6c	111	D2Client::GAME::Game::CharName		0044d890		D2Client/GAME/Game.cpp
 00071b6c	00071b9f	51	D2Client::GAME::Game::GameRealm		0044d900		D2Client/GAME/Game.cpp
 00071b9f	00071bbc	29	D2Client::GAME::Game::PlayerClassId		0044d960		D2Client/GAME/Game.cpp
-00071bbc	00071bc1	5	D2Client::GAME::Game::Unknown3		0044d730		D2Client/GAME/Game.cpp
-00071bc1	00071bc6	5	D2Client::GAME::Game::Unknown4		0044d740		D2Client/GAME/Game.cpp
-00071bc6	00071bcb	5	D2Client::GAME::Game::Unknown7		0044d7f0		D2Client/GAME/Game.cpp
-00071bcb	00071bd0	5	D2Client::GAME::Game::Unknown6		0044d820		D2Client/GAME/Game.cpp
-00071bd0	00071bd5	5	D2Client::GAME::Game::Unknown9		0044d830		D2Client/GAME/Game.cpp
+00071bbc	00071bc1	5	D2Client::GAME::Game::InitUnknown1		0044d730		D2Client/GAME/Game.cpp
+00071bc1	00071bc6	5	D2Client::GAME::Game::InitUnknown2		0044d740		D2Client/GAME/Game.cpp
+00071bc6	00071bcb	5	D2Client::GAME::Game::InitUnknown4		0044d7f0		D2Client/GAME/Game.cpp
+00071bcb	00071bd0	5	D2Client::GAME::Game::InitUnknown5		0044d820		D2Client/GAME/Game.cpp
+00071bd0	00071bd5	5	D2Client::GAME::Game::InitUnknown6		0044d830		D2Client/GAME/Game.cpp
 00071bd5	00071c53	126	D2Client::GAME::Game::StartingAct		0044d5a0		D2Client/GAME/Game.cpp
 00071c53	00071c76	35	D2Client::GAME::Game::InitLog		0044d840		D2Client/GAME/Game.cpp
-00071c76	00071c7b	5	D2Client::GAME::Game::Unknown8		0044d880		D2Client/GAME/Game.cpp
+00071c76	00071c7b	5	D2Client::GAME::Game::InitUnknown7		0044d880		D2Client/GAME/Game.cpp
 00071c7b	00071c9e	35	D2Client::GAME::Game::NoSaveFlag		0044d580		D2Client/GAME/Game.cpp
 00071c9e	00071cbe	32	D2Client::GAME::Game::CustomSeed		0044d860		D2Client/GAME/Game.cpp
 00071cbe	00071cd5	23	D2Client::GAME::Game::ArenaFlags		0044d920		D2Client/GAME/Game.cpp
@@ -10654,7 +10654,7 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 002d5649	002d577e	309	D2Multi::ComCallback::HandleGameListError2		00448f60		D2Multi/Src/ComCallback.cpp
 002d577e	002d5842	196	D2Multi::OOGUtilities::CheckUsername3		00446970		
 002d5842	002d5853	17	D2Multi::ComCallback::COMCALLBACK_GetChannelName		00446cf0		D2Multi/Src/ComCallback.cpp
-002d5853	002d585d	10	D2Multi::ComCallback::Unknown1		00446d20		D2Multi/Src/ComCallback.cpp
+002d5853	002d585d	10	D2Multi::ComCallback::CallbackUnknown1		00446d20		D2Multi/Src/ComCallback.cpp
 002d585d	002d587e	33	D2Multi::ComCallback::COMCALLBACK_Unused1		00449330		D2Multi/Src/ComCallback.cpp
 002d587e	002d5914	150	D2Multi::ComCallback::OnChannelUserJoinedCallback		004493c0		D2Multi/Src/ComCallback.cpp
 002d5914	002d5a7a	358	D2Multi::ComCallback::ClearAllChannelUsers	D2Multi/Src/ComCallback.cpp	004495a0		D2Multi/Src/ComCallback.cpp
@@ -11222,7 +11222,7 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 002f50d9	002f513f	102	Fog::Src::QServer::QServer::SendPacketByClientId		006c03a0		Fog/Src/QServer/QServer.cpp
 002f5140	002f51cd	141	Fog::Src::QServer::QServer::GetClientIpStringByClientId		006bed90		Fog/Src/QServer/QServer.cpp
 002f51d0	002f52e4	276	Fog::Src::QServer::QServer::BanClient		006c0530		Fog/Src/QServer/QServer.cpp
-002f52e6	002f5303	29	Fog::Src::CloseRemoteConnectionThunk		006c06b0		Fog/Src/QServer/QServer.cpp
+002f52e6	002f5303	29	Fog::Src::QSrvCloseRemoteConnectionThunk		006c06b0		Fog/Src/QServer/QServer.cpp
 002f5305	002f5316	17	Fog::Src::QServer::QServer::SetReservedHook		006bf080		Fog/Src/QServer/QServer.cpp
 002f5316	002f5341	43	Fog::Src::QServer::QServer::SetClientServerTokenByClientId		006bf0a0		Fog/Src/QServer/QServer.cpp
 002f5341	002f536f	46	Fog::Src::QServer::QServer::GetClientServerTokenByClientId		006bf0c0		Fog/Src/QServer/QServer.cpp

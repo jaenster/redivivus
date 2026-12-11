@@ -1638,7 +1638,7 @@ void __stdcall QSHackListIP(D2QServerStrc * pQServer, uint32_t nIpAddress, char 
 // @wasnamed CloseRemoteConnection - one name on two different functions.
 // @evidence __stdcall shim whose whole body forwards its four arguments to 006c0420.
 // 1.14d mac: 002f52e6
-void __stdcall CloseRemoteConnectionThunk(D2QServerStrc * pQServer, int nClientId, char * szText, int nLine) {
+void __stdcall QSrvCloseRemoteConnectionThunk(D2QServerStrc * pQServer, int nClientId, char * szText, int nLine) {
     QSrvCloseRemoteConnection(pQServer, nClientId, szText, nLine);
 }
 

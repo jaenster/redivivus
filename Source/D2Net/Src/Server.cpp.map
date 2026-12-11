@@ -628,7 +628,7 @@
       "namespace": "D2Net::Game::Server",
       "calledFunctions": [
         "QServerKillConnection",
-        "CloseRemoteConnectionThunk"
+        "QSrvCloseRemoteConnectionThunk"
       ],
       "usedTypes": [
         "int32_t"

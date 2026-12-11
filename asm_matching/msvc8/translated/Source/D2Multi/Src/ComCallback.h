@@ -76,7 +76,7 @@ int LoadBannerAdFile();
 // Returns gszCurrentChannelName, the name of the chat channel last joined (copied there by the "You have joined channel: %s" handler COMCALLBACK_HandleChannelError).
 // Provenance: asm 00446cf0 (MOV EAX,0x798d30); its one caller prefills the Create/Join Channels name edit box with it.
 char * __stdcall GetCurrentChannelName();
-BOOL __fastcall Unknown1(uint32_t dwCbArg1, uint32_t dwCbArg2, char * szText1, char * szText2);
+BOOL __fastcall CallbackUnknown1(uint32_t dwCbArg1, uint32_t dwCbArg2, char * szText1, char * szText2);
 // Adds or updates a channel user in gpChannelUserLinkedListHead sorted list. Allocates 0x48-byte node, copies username and raw BNet data. Updates existing entry if username matches.
 void __fastcall AddOrUpdateChannelUser(char * szUsername, uint8_t * pbRawData);
 void __fastcall FormatChatMessage(char * szText1, char * szText2, char * szFormattedOutput);

@@ -1559,12 +1559,12 @@ void __fastcall PlayerClass(D2IniConfigStrc * pIniConfig) {
 }
 
 // 1.14d mac: 00071bbc
-void __fastcall Unknown3(D2IniConfigStrc * pIni) {
+void __fastcall InitUnknown1(D2IniConfigStrc * pIni) {
 
 }
 
 // 1.14d mac: 00071bc1
-void __fastcall Unknown4(D2IniConfigStrc * pIni) {
+void __fastcall InitUnknown2(D2IniConfigStrc * pIni) {
 
 }
 
@@ -1636,7 +1636,7 @@ void __fastcall RendererRave(D2IniConfigStrc * pIniConfig) {
 }
 
 // 1.14d mac: 0007191c
-void __fastcall Unknown5(D2IniConfigStrc * pIni) {
+void __fastcall InitUnknown3(D2IniConfigStrc * pIni) {
 
 }
 
@@ -1663,7 +1663,7 @@ void __fastcall InitVsync(D2IniConfigStrc * pIniConfig) {
 }
 
 // 1.14d mac: 00071bc6
-void __fastcall Unknown7(D2IniConfigStrc * pIni) {
+void __fastcall InitUnknown4(D2IniConfigStrc * pIni) {
 
 }
 
@@ -1678,12 +1678,12 @@ void __fastcall InitFrameRate(D2IniConfigStrc * pIni) {
 }
 
 // 1.14d mac: 00071bcb
-void __fastcall Unknown6(D2IniConfigStrc * pIni) {
+void __fastcall InitUnknown5(D2IniConfigStrc * pIni) {
 
 }
 
 // 1.14d mac: 00071bd0
-void __fastcall Unknown9(D2IniConfigStrc * pIni) {
+void __fastcall InitUnknown6(D2IniConfigStrc * pIni) {
 
 }
 
@@ -1708,7 +1708,7 @@ void __fastcall CustomSeed(D2IniConfigStrc * pIniConfig) {
 }
 
 // 1.14d mac: 00071c76
-void __fastcall Unknown8(D2IniConfigStrc * pIni) {
+void __fastcall InitUnknown7(D2IniConfigStrc * pIni) {
 
 }
 
@@ -1817,7 +1817,7 @@ BOOL __fastcall LoadDataForGame(D2IniConfigStrc * pIni) {
     &D2Client::GAME::Game::RendererOpenGL,
     &D2Client::GAME::Game::RendererD3D,
     &D2Client::GAME::Game::RendererRave,
-    &D2Client::GAME::Game::Unknown5,
+    &D2Client::GAME::Game::InitUnknown3,
     &D2Client::GAME::Game::InitGamma,
     &D2Client::GAME::Game::InitVsync,
     &D2Client::GAME::Game::InitFrameRate,
@@ -1837,14 +1837,14 @@ BOOL __fastcall LoadDataForGame(D2IniConfigStrc * pIni) {
     &D2Client::GAME::Game::CharName,
     &D2Client::GAME::Game::GameRealm,
     &D2Client::GAME::Game::PlayerClassId,
-    &D2Client::GAME::Game::Unknown3,
-    &D2Client::GAME::Game::Unknown4,
-    &D2Client::GAME::Game::Unknown7,
-    &D2Client::GAME::Game::Unknown6,
-    &D2Client::GAME::Game::Unknown9,
+    &D2Client::GAME::Game::InitUnknown1,
+    &D2Client::GAME::Game::InitUnknown2,
+    &D2Client::GAME::Game::InitUnknown4,
+    &D2Client::GAME::Game::InitUnknown5,
+    &D2Client::GAME::Game::InitUnknown6,
     &D2Client::GAME::Game::StartingAct,
     &D2Client::GAME::Game::InitLog,
-    &D2Client::GAME::Game::Unknown8,
+    &D2Client::GAME::Game::InitUnknown7,
     &D2Client::GAME::Game::NoSaveFlag,
     &D2Client::GAME::Game::CustomSeed,
     &D2Client::GAME::Game::ArenaFlags,

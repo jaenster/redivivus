@@ -423,7 +423,7 @@ void __stdcall DisconnectIP(in_addr addr, char * szText, int32_t nFlags) {
 // @sourcefile .\SRC\Server.cpp
 // 1.14d mac: 002de19b
 void __stdcall QServerKillConnection(int32_t nClientId) {
-    Fog::Src::CloseRemoteConnectionThunk(gpQServer, nClientId, ".\\SRC\\Server.cpp", 0x1d4);
+    Fog::Src::QSrvCloseRemoteConnectionThunk(gpQServer, nClientId, ".\\SRC\\Server.cpp", 0x1d4);
 }
 
 void __stdcall QServerSetHacklistAddLineHookThunk(fpD2QServerLineHook pfnHook) {

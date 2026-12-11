@@ -811,7 +811,7 @@ void __stdcall QSHackList(struct D2QServerStrc * pQServer, int nClientId, char *
 void __stdcall QSHackListIP(struct D2QServerStrc * pQServer, uint32_t nIpAddress, char * szFile, int nLine);
 // @wasnamed CloseRemoteConnection - one name on two different functions.
 // @evidence __stdcall shim whose whole body forwards its four arguments to 006c0420.
-void __stdcall CloseRemoteConnectionThunk(struct D2QServerStrc * pQServer, int nClientId, char * szText, int nLine);
+void __stdcall QSrvCloseRemoteConnectionThunk(struct D2QServerStrc * pQServer, int nClientId, char * szText, int nLine);
 void __stdcall QSDisconnectIP(struct D2QServerStrc * pQServer, in_addr addr, char * szText, int nLine);
 } // namespace Fog::Src
 namespace Fog::Src::AsyncData {
