@@ -110,7 +110,7 @@ int SetRect(void *pRect, int nLeft, int nTop, int nRight, int nBottom) __asm__("
 // Mac 00134d0f: loads a tile's sprite into the cache. It is the shared AllocEntry,
 // whose two further arguments the body never reads and the Mac callers do not pass.
 int SPRITECACHE_EnsureSpriteLoaded(::D2TileLibraryEntryStrc *pTile)
-    __asm__("__ZN5D2CMP3SRC11SpriteCache22SPRITECACHE_AllocEntryEP22D2TileLibraryEntryStrcjj");
+    __asm__("__ZN5D2CMP3SRC11SpriteCache10AllocEntryEP22D2TileLibraryEntryStrcjj");
 // The shared renderer code passes untyped pointers and a packed point where the layer
 // takes records.
 inline void MAC_WarpMouseCursorPosition(uint32_t ptPosition)
