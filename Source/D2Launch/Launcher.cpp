@@ -529,7 +529,7 @@ int __fastcall EnterEmailMessagePumper(D2IniConfigStrc * pIniConfig, int32_t bCr
     MainMenus::UIMenuPleaseWaitWithCancelButton();
     gpBNetCallbacks->pfnGetStateAndClear((intptr_t*)&sBnetErrorState);
     if (bCreateAccount && !sBnetErrorState.eErrorCode) {
-      gpBNetCallbacks->pfnSendCreateAccountRequest(pIniConfig->szLastBnetAccount, pIniConfig->szLastKnownIpTcpIp);
+      gpBNetCallbacks->pfnSendCreateAccountRequest(pIniConfig->szLastBnetAccount, pIniConfig->szBnetPassword);
       D2Win::Src::D2WinMain::MessagePump(HandleBnetConnect1);
       if (gnBusyFlag) {
         MainMenus::FormsFreeListJmp();
@@ -571,7 +571,7 @@ int __fastcall EnterEmailMessagePumper(D2IniConfigStrc * pIniConfig, int32_t bCr
       }
     } else {
       if (nResponseCode && !sBnetErrorState.eErrorCode) {
-        gpBNetCallbacks->pfnSendChangePasswordRequest(pIniConfig->szLastBnetAccount, gszPasswordChangeNewPasswordMB, pIniConfig->szLastKnownIpTcpIp);
+        gpBNetCallbacks->pfnSendChangePasswordRequest(pIniConfig->szLastBnetAccount, gszPasswordChangeNewPasswordMB, pIniConfig->szBnetPassword);
         D2Win::Src::D2WinMain::MessagePump(PumpChangePasswordResponse);
         if (gnBusyFlag) {
           MainMenus::FormsFreeListJmp();
@@ -592,9 +592,9 @@ int __fastcall EnterEmailMessagePumper(D2IniConfigStrc * pIniConfig, int32_t bCr
     bSocketConnected = gpBNetCallbacks->pfnIsSocketConnected();
     if (bSocketConnected && !sBnetErrorState.eErrorCode) {
       char* szPass;
-      szPass = pIniConfig->szLastKnownIpTcpIp;
+      szPass = pIniConfig->szBnetPassword;
       gpBNetCallbacks->pfnSendLogonRequest(pIniConfig->szLastBnetAccount, szPass);
-      memset(szPass, 0, sizeof(pIniConfig->szLastKnownIpTcpIp));
+      memset(szPass, 0, sizeof(pIniConfig->szBnetPassword));
       D2Win::Src::D2WinMain::MessagePump(MainMenus::PollBNConnectionPump);
       if (gnBusyFlag || (bSocketConnected = MainMenus::GetGlobalValue2() , bSocketConnected != 0)) {
         MainMenus::FormsFreeListJmp();

@@ -2339,7 +2339,7 @@ static void sRecalcTextBoxDimensions(D2TextBoxStrc * pTextBox) {
     int32_t nWidth;
     D2TextLineStrc* pDVar1 = pTextBox->pLineList;
     int nMaxWidth = 0;
-    pTextBox->unk0x08 = 0;
+    pTextBox->nScrollPos = 0;
     ResetScrollRate(pTextBox);
     for (; pDVar1; pDVar1 = pDVar1->pNext) {
       nWidth = D2Win::Src::D2WinFont::DrawText0(pDVar1->wszLine);
@@ -2471,7 +2471,7 @@ static BOOL sDrawScrollingTextBox(D2TextBoxStrc * pTextBox) {
         pTextBox->dwUnused1A = dwNow;
       }
 
-      pTextBox->unk0x08 = (nExtra + nElapsed) * pTextBox->nScrollRateCopy;
+      pTextBox->nScrollPos = (nExtra + nElapsed) * pTextBox->nScrollRateCopy;
     }
 
     if (!gTextState.nTextScrollBoxHeight && (gTextState.nTextDisplayMode || gTextState.bTextScrollBoxVisible)) {
@@ -2488,7 +2488,7 @@ static BOOL sDrawScrollingTextBox(D2TextBoxStrc * pTextBox) {
     D2TextLineStrc* pLastLine = nullptr;
     uint32_t nFirstPos = 0;
     uint32_t nLastPos = 0;
-    uint32_t nPos = pTextBox->unk0x08;
+    uint32_t nPos = pTextBox->nScrollPos;
     D2TextLineStrc* pFirstLine = nullptr;
     if (nPos && pLine) {
       do {
@@ -2546,7 +2546,7 @@ static BOOL sDrawScrollingTextBox(D2TextBoxStrc * pTextBox) {
 
     if (!pFirstLine && !pLastLine) {
       D2TextLineStrc* pTailLine = pTextBox->pLineList;
-      uint32_t nTailPos = pTextBox->unk0x08;
+      uint32_t nTailPos = pTextBox->nScrollPos;
       while (pTailLine->pNext) {
         pTailLine = pTailLine->pNext;
         nTailPos -= 0x4800;
@@ -2566,7 +2566,7 @@ static BOOL sDrawScrollingTextBox(D2TextBoxStrc * pTextBox) {
     if (nMaxLineIndex <= 0) {
       nMaxLineIndex = 1;
     }
-    if ((uint32_t)pTextBox->unk0x08 >> 10 > nMaxLineIndex * 0x12 + 0x70U) {
+    if ((uint32_t)pTextBox->nScrollPos >> 10 > nMaxLineIndex * 0x12 + 0x70U) {
       if (gnTextScrollBoxLineHeight == 1) {
         gnTextScrollBoxLineHeight = 0;
       }

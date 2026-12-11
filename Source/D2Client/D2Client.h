@@ -726,9 +726,9 @@ struct D2CofTextureCacheEntryStrc {
     /* 0x08 */ uint32_t nFileSize;
     /* 0x0C */ char szName[8];
     /* 0x14 */ uint8_t * pFileData;
-    /* 0x18 */ uint8_t field_0x18;
+    /* 0x18 */ uint8_t nNumLayers;
     /* 0x19 */ uint8_t field_0x19;
-    /* 0x1A */ uint8_t field_0x1a;
+    /* 0x1A */ uint8_t nNumDirections;
     /* 0x1B */ uint8_t field_0x1b;
 };
 #endif // D2_DEFINED_D2CofTextureCacheEntryStrc
@@ -1144,17 +1144,17 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GfxUnknown_0xa8 {
     /* 0x20 */ int32_t nOffsetX; // 0x20. = pOverlayTxt->Xoffset.
     /* 0x24 */ int32_t nOffsetY; // 0x24. = pOverlayTxt->Yoffset, then += Height1..Height4 (or 0x4b) per GetOverlayHeight.
     /* 0x28 */ int32_t nLoopWaitTime; // 0x28. = pOverlayTxt->LoopWaitTime.
-    /* 0x2C */ uint8_t field_0x2c;
+    /* 0x2C */ uint8_t dwLastUpdateTick;
     /* 0x2D */ uint8_t field_0x2d;
     /* 0x2E */ uint8_t field_0x2e;
     /* 0x2F */ uint8_t field_0x2f;
-    /* 0x30 */ uint8_t field_0x30;
+    /* 0x30 */ uint8_t dwLoopWaitStartTick;
     /* 0x31 */ uint8_t field_0x31;
     /* 0x32 */ uint8_t field_0x32;
     /* 0x33 */ uint8_t field_0x33;
     /* 0x34 */ uint32_t nPreDraw; // 0x34. = (uint)(byte)pOverlayTxt->PreDraw.
     /* 0x38 */ uint32_t nStatePriorityValue; // 0x38. = nValue0, written only when nOverlayType == 8, just before sSyncStateOverlayPriority.
-    /* 0x3C */ uint8_t field_0x3c;
+    /* 0x3C */ uint8_t bStateOverlayActive;
     /* 0x3D */ uint8_t field_0x3d;
     /* 0x3E */ uint8_t field_0x3e;
     /* 0x3F */ uint8_t field_0x3f;
@@ -2024,7 +2024,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2IniConfigStrc {
     /* 0x08B */ bool bASSASSIN;
     /* 0x08C */ bool bINVINCIBLE;
     /* 0x08D */ char szLastBnetAccount[24];
-    /* 0x0A5 */ char szLastKnownIpTcpIp[24];
+    /* 0x0A5 */ char szBnetPassword[24];
     /* 0x0BD */ char szNAME[24];
     /* 0x0D5 */ char szREALM[24];
     /* 0x0ED */ D2CharSelSaveDataStrc CharSelSaveDataStrc;
@@ -2078,7 +2078,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2IniConfigStrc {
     /* 0x3B1 */ uint8_t abSelCharEquip2[16]; // selected character's appearance (abEquipSlot2)
     /* 0x3C1 */ uint8_t nSelCharLevel; // selected character's level (1 for a new character)
     /* 0x3C2 */ uint8_t isLadder;
-    /* 0x3C3 */ uint8_t padding_0x3C3[8];
+    /* 0x3C3 */ uint8_t abPasswordHashAndLength[8];
     /* 0x3CB */ eD2PlayerStatus neD2PlayerStatus;
 }; D2_PACKED_END
 #endif // D2_DEFINED_D2IniConfigStrc
@@ -3175,7 +3175,7 @@ struct D2SpriteCache {
 D2_PACKED_BEGIN struct __attribute__((packed)) D2TextBoxStrc {
     /* 0x00 */ struct D2TextLineStrc * pLineList; // head of the 8-byte line nodes {WCHAR *pwszLine; next} from ParseMultilineString / WordWrapString; freed by sFreeTextLineList
     /* 0x04 */ int nLineCount; // line count written by ParseMultilineString / WordWrapString
-    /* 0x08 */ int unk0x08; // zeroed by sRecalcTextBoxDimensions
+    /* 0x08 */ int nScrollPos; // zeroed by sRecalcTextBoxDimensions
     /* 0x0C */ int nScrollRateCopy; // sRecalcTextBoxDimensions copies nScrollRate here (+8 is zeroed beside it)
     /* 0x10 */ uint16_t nWidth; // widest line + 0x14 (sRecalcTextBoxDimensions), 0x145 before the recalc
     /* 0x12 */ uint16_t nHeight; // nLineCount*0xf + 6 (sRecalcTextBoxDimensions), 0x70 before the recalc

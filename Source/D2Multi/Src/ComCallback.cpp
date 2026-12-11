@@ -553,7 +553,7 @@ static uint8_t sCreateChannelUser(uint8_t * pbRawData, uint32_t nStatusFlags, D2
             ((uint8_t*)pUser->szCharItems)[i] = 0xff;
           }
 
-          *(uint16_t*)(pUser->pad_0x87 + 1) = *pbRawData++;
+          *(uint16_t*)(pUser->abCharLevel + 1) = *pbRawData++;
           pUser->nFlags = Fog::Save::ReadEncodedInt14Bit(pbRawData);
           pbRawData += sizeof(uint16_t);
           uint32_t dwFlags = pUser->nFlags;
@@ -716,7 +716,7 @@ static void sFormatChannelUserData(D2ChannelUserStrc * pChannelUser) {
     nProductTag = pChannelUser->nSortRank;
     uint16_t wCharLevel = 0;
     if (nProductTag == 0x44324456 || nProductTag == 0x44325354 || nProductTag == 0x44325850) {
-      wCharLevel = *(uint16_t*)(pChannelUser->pad_0x87 + 1);
+      wCharLevel = *(uint16_t*)(pChannelUser->abCharLevel + 1);
     }
 
     D2Win::Src::D2Comp::SetUnitDisplayStrings(pChannelUser->pComposite, wszDisplayName, wszClanNameW, wszRealmName, wszClanTag, (uint32_t)wCharLevel, nProductTag);

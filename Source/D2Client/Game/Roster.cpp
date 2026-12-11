@@ -1373,7 +1373,7 @@ int32_t __fastcall GetRosterPlayerHpPercent(int32_t nRosterGUID) {
 // Adds or refreshes a player entry in gpRosterPlayers. Looks up the player by name/GUID; if absent, allocates a new D2RosterStrc (recycling from gpRosterOther if available), attaches a fresh player list, populates fields via InitFields, and prepends to gpRosterPlayers. If the player already exists, only refreshes fields. Always rebuilds the party list and resets the party UI afterward.
 // @sourcefile .\GAME\Roster.cpp
 // 1.14d mac: 00074b3c
-void __fastcall AllocOrUpdatePlayer(int nPlayerGUID, int nCharType, char * szPlayerName, short nUnitLevel, short nPartyId, short nUnk1, int bInParty, short nGuildFlags, char * szGuildTag, char * szGuildName) {
+void __fastcall AllocOrUpdatePlayer(int nPlayerGUID, int nCharType, char * szPlayerName, short nUnitLevel, short nPartyId, short nUnused, int bInParty, short nGuildFlags, char * szGuildTag, char * szGuildName) {
     D2RosterStrc* pPrev = 0;
     D2RosterStrc* pIter = gpRosterOther;
     if (nPlayerGUID == -1) {
