@@ -7963,8 +7963,8 @@ struct D2UnitDataItemStrc {
     /* 0x10 */ int nModSeed; // Modifier seed for affixes
     /* 0x14 */ eD2ItemCmd eItemCmd; // Current item command/action
     /* 0x18 */ eD2ItemFlag dwItemFlags; // Item flags bitmask
-    /* 0x1C */ int unk0x1C;
-    /* 0x20 */ int unk0x20;
+    /* 0x1C */ int nRealmData0;
+    /* 0x20 */ int nRealmData1;
     /* 0x24 */ int nActionStamp; // Action timestamp
     /* 0x28 */ int nFileIndex; // File/record index
     /* 0x2C */ int nItemLevel; // Item level (ilvl)
@@ -7990,7 +7990,7 @@ struct D2UnitDataItemStrc {
 #define D2_DEFINED_D2UnitDataMissileStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2UnitDataMissileStrc {
     /* 0x00 */ int unk0x00; // Unknown dword 0
-    /* 0x04 */ int unk0x04; // Unknown dword 1
+    /* 0x04 */ int dwStreamMissileAndRange; // two int16: nStreamMissile at +0x04, nStreamRange at +0x06
     /* 0x08 */ int16_t nActivateFrame; // Frame at which missile activates
     /* 0x0A */ int16_t nSkillNo; // Skill ID that created this missile
     /* 0x0C */ int16_t nSkillLevel; // Level of skill that created this missile
@@ -8491,7 +8491,7 @@ void __stdcall SaveKilledUnitGUID(struct D2RoomStrc * pRoom, int32_t nUnitGUID);
 void __stdcall FreeAct(struct D2DrlgActStrc * pDrlgAct);
 struct D2RoomStrc * __stdcall SpawnUnit(struct D2DrlgActStrc * pDrlgAct, eD2LevelId eLevel, int32_t nSpawnTypeOrMode, int * pnSpawnX, int * pnSpawnY, uint32_t nUnitSize);
 int32_t __stdcall GetGridIndex(struct D2RoomStrc * pRoom, int32_t nX, int32_t nY);
-// Client-side RoomEx activation loop. Called each frame from ClientSideGameLoop. Caches actmisc state, then iterates RoomEx linked list activating rooms that need initialization (no pRoom, not flagged 0x100000). Throttled by a countdown timer and activation counter field_0x98.
+// Client-side RoomEx activation loop. Called each frame from ClientSideGameLoop. Caches actmisc state, then iterates RoomEx linked list activating rooms that need initialization (no pRoom, not flagged 0x100000). Throttled by a countdown timer and activation counter nRoomInitBatchCount.
 void __stdcall DrlgRoomExUpdateClientRoomExActivation(struct D2DrlgStrc * pDrlg);
 } // namespace D2Common::DUNGEON::Dungeon
 namespace D2Common::Environment {

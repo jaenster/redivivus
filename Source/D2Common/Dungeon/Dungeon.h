@@ -157,7 +157,7 @@ void __stdcall SaveKilledUnitGUID(struct D2RoomStrc * pRoom, int32_t nUnitGUID);
 void __stdcall FreeAct(struct D2DrlgActStrc * pDrlgAct);
 struct D2RoomStrc * __stdcall SpawnUnit(struct D2DrlgActStrc * pDrlgAct, eD2LevelId eLevel, int32_t nSpawnTypeOrMode, int * pnSpawnX, int * pnSpawnY, uint32_t nUnitSize);
 int32_t __stdcall GetGridIndex(struct D2RoomStrc * pRoom, int32_t nX, int32_t nY);
-// Client-side RoomEx activation loop. Called each frame from ClientSideGameLoop. Caches actmisc state, then iterates RoomEx linked list activating rooms that need initialization (no pRoom, not flagged 0x100000). Throttled by a countdown timer and activation counter field_0x98.
+// Client-side RoomEx activation loop. Called each frame from ClientSideGameLoop. Caches actmisc state, then iterates RoomEx linked list activating rooms that need initialization (no pRoom, not flagged 0x100000). Throttled by a countdown timer and activation counter nRoomInitBatchCount.
 void __stdcall DrlgRoomExUpdateClientRoomExActivation(struct D2DrlgStrc * pDrlg);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Common)
@@ -229,11 +229,11 @@ struct D2RoomStrc * __fastcall InitRoomEx(struct D2RoomExStrc * pRoomEx);
 struct D2RoomStrc * __fastcall DrlgRoomExGetRoomByCoords(struct D2DrlgStrc * pDrlg, int32_t nX, int32_t nY);
 // Initialize the 4-entry RoomEx activation priority queues (aSubA0). Each queue is a self-linked empty list with its priority set to its index.
 void __fastcall DrlgActMiscInitSubA0(struct D2DrlgStrc * pDrlg);
-// Gets the current ActMiscSubA0 structure from the Drlg's linked list state. Returns NULL if the list head pointers equal the sentinel (empty list). Checks both field_0xBC and field_0x1A8 linked lists.
+// Gets the current ActMiscSubA0 structure from the Drlg's linked list state. Returns NULL if the list head pointers equal the sentinel (empty list). Checks both aSubA0[0].pStatusNext and aSubA0[1].pStatusNext linked lists.
 struct D2RoomStrc * __fastcall DrlgRoomExGetCurrentSubA0(struct D2DrlgStrc * pDrlg);
-// Gets the ActMiscSubA0 for a specific RoomEx within its Drlg context. Checks the RoomEx's field_0x44 priority and linked list position to determine the correct SubA0 entry. Returns NULL if at sentinel.
+// Gets the ActMiscSubA0 for a specific RoomEx within its Drlg context. Checks the RoomEx's fRoomStatus priority and linked list position to determine the correct SubA0 entry. Returns NULL if at sentinel.
 struct D2RoomStrc * __fastcall DrlgRoomExGetSubA0ForRoom(struct D2DrlgStrc * pDrlg, struct D2RoomExStrc * pRoomEx);
-// Reads cached DrlgActMisc state from the static data table (sgtDataTable). Outputs field_0x8 and field_0x468 values for both client-side (A) and server-side (B) actmisc instances.
+// Reads cached DrlgActMisc state from the static data table (sgtDataTable). Outputs nRoomDataGeneration and nRoomDataFreeGeneration values for both client-side (A) and server-side (B) actmisc instances.
 void __fastcall DrlgRoomGetActMiscCacheInfo(int32_t * pnCacheA, int32_t * pnCacheB, int32_t * pnCacheC, int32_t * pnCacheD);
 BOOL __fastcall DrlgRoomExTestCanUntile(struct D2RoomExStrc * pRoomEx);
 void __fastcall ToggleHasPortalFlag(struct D2RoomExStrc * pRoomEx, BOOL bReset);

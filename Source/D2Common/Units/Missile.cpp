@@ -248,13 +248,13 @@ void __stdcall SetStreamMissile(D2UnitStrc * pUnit, int nStreamMissile) {
       return;
     }
 
-    *(uint16_t*)&pUnit->pUnitData.pUnitDataMissile->unk0x04 = (uint16_t)nStreamMissile;
+    *(uint16_t*)&pUnit->pUnitData.pUnitDataMissile->dwStreamMissileAndRange = (uint16_t)nStreamMissile;
 }
 
 // 1.14d mac: 0018b35e
 int32_t __stdcall GetStreamMissile(D2UnitStrc * pUnit) {
     if (pUnit && UnitGetType(pUnit) == UNIT_MISSILE && pUnit->pUnitData.pUnitDataMissile) {
-      return (int)(short int)pUnit->pUnitData.pUnitDataMissile->unk0x04;
+      return (int)(short int)pUnit->pUnitData.pUnitDataMissile->dwStreamMissileAndRange;
     }
 
     return -1;
@@ -266,13 +266,13 @@ void __stdcall SetStreamRange(D2UnitStrc * pUnit, int16_t nStreamRange) {
       return;
     }
 
-    *(int16_t*)((intptr_t)&pUnit->pUnitData.pUnitDataMissile->unk0x04 + 2) = nStreamRange;
+    *(int16_t*)((intptr_t)&pUnit->pUnitData.pUnitDataMissile->dwStreamMissileAndRange + 2) = nStreamRange;
 }
 
 // 1.14d mac: 0018b39e
 int32_t __stdcall GetStreamRange(D2UnitStrc * pUnit) {
     if (pUnit && UnitGetType(pUnit) == UNIT_MISSILE && pUnit->pUnitData.pUnitDataMissile) {
-      return (int)*(short int*)((intptr_t)&pUnit->pUnitData.pUnitDataMissile->unk0x04 + 2);
+      return (int)*(short int*)((intptr_t)&pUnit->pUnitData.pUnitDataMissile->dwStreamMissileAndRange + 2);
     }
 
     return 0;

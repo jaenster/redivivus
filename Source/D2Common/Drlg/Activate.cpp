@@ -464,7 +464,7 @@ void __fastcall DrlgActMiscInitSubA0(D2DrlgStrc * pDrlg) {
     } while (i < 4);
 }
 
-// Gets the current ActMiscSubA0 structure from the Drlg's linked list state. Returns NULL if the list head pointers equal the sentinel (empty list). Checks both field_0xBC and field_0x1A8 linked lists.
+// Gets the current ActMiscSubA0 structure from the Drlg's linked list state. Returns NULL if the list head pointers equal the sentinel (empty list). Checks both aSubA0[0].pStatusNext and aSubA0[1].pStatusNext linked lists.
 D2RoomStrc * __fastcall DrlgRoomExGetCurrentSubA0(D2DrlgStrc * pDrlg) {
     D2RoomExStrc* pRoomEx = pDrlg->aSubA0[0].pStatusNext;
     if (pRoomEx == pDrlg->aSubA0 || !pRoomEx) {
@@ -498,7 +498,7 @@ static inline BOOL DRLGACTMISC_IsStatusListHeadInline(D2DrlgStrc * pDrlg, D2Room
     return pRoomEx == &pDrlg->aSubA0[nStatus];
 }
 
-// Gets the ActMiscSubA0 for a specific RoomEx within its Drlg context. Checks the RoomEx's field_0x44 priority and linked list position to determine the correct SubA0 entry. Returns NULL if at sentinel.
+// Gets the ActMiscSubA0 for a specific RoomEx within its Drlg context. Checks the RoomEx's fRoomStatus priority and linked list position to determine the correct SubA0 entry. Returns NULL if at sentinel.
 D2RoomStrc * __fastcall DrlgRoomExGetSubA0ForRoom(D2DrlgStrc * pDrlg, D2RoomExStrc * pRoomEx) {
     uint8_t nStatus = pRoomEx->fRoomStatus;
     D2RoomExStrc* pStatusNext = pRoomEx->pStatusNext;
@@ -520,7 +520,7 @@ static inline void DrlgActMiscCopyRoomStatsInline(D2DrlgStrc * pDrlg) {
     }
 }
 
-// Reads cached DrlgActMisc state from the static data table (sgtDataTable). Outputs field_0x8 and field_0x468 values for both client-side (A) and server-side (B) actmisc instances.
+// Reads cached DrlgActMisc state from the static data table (sgtDataTable). Outputs nRoomDataGeneration and nRoomDataFreeGeneration values for both client-side (A) and server-side (B) actmisc instances.
 void __fastcall DrlgRoomGetActMiscCacheInfo(int32_t * pnCacheA, int32_t * pnCacheB, int32_t * pnCacheC, int32_t * pnCacheD) {
     *pnCacheA = gnStatsClientAllocatedRooms;
     *pnCacheB = gnStatsClientFreedRooms;
@@ -528,7 +528,7 @@ void __fastcall DrlgRoomGetActMiscCacheInfo(int32_t * pnCacheA, int32_t * pnCach
     *pnCacheD = gnStatsFreedRooms;
 }
 
-// Client-side RoomEx activation loop. Called each frame from ClientSideGameLoop. Caches actmisc state, then iterates RoomEx linked list activating rooms that need initialization (no pRoom, not flagged 0x100000). Throttled by a countdown timer and activation counter field_0x98.
+// Client-side RoomEx activation loop. Called each frame from ClientSideGameLoop. Caches actmisc state, then iterates RoomEx linked list activating rooms that need initialization (no pRoom, not flagged 0x100000). Throttled by a countdown timer and activation counter nRoomInitBatchCount.
 // 1.14d mac: 0014be58
 void __stdcall DrlgRoomExUpdateClientRoomExActivation(D2DrlgStrc * pDrlg) {
     DrlgActMiscCopyRoomStatsInline(pDrlg);

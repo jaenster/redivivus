@@ -1721,26 +1721,26 @@ void __stdcall SetItemDataFileIndex(D2UnitStrc * pUnit, DWORD dwFileIndex) {
 }
 
 // 1.14d mac: 00174930
-void __stdcall GetUnknown1(D2UnitStrc * pUnit, int * pnParam1, int * pnParam2) {
+void __stdcall GetUnknown1(D2UnitStrc * pUnit, int * pnRealmData0, int * pnRealmData1) {
     if (pUnit && UnitGetType(pUnit) == UNIT_ITEM) {
       D2UnitDataItemStrc* pItemData;
       pItemData = pUnit->pUnitData.pUnitDataItem;
       if (!pItemData) {
-        *pnParam1 = 0;
-        *pnParam2 = 0;
+        *pnRealmData0 = 0;
+        *pnRealmData1 = 0;
         return;
       }
 
-      *pnParam1 = pItemData->unk0x1C;
-      *pnParam2 = pItemData->unk0x20;
+      *pnRealmData0 = pItemData->nRealmData0;
+      *pnRealmData1 = pItemData->nRealmData1;
       return;
     }
 
-    *pnParam1 = 0;
-    *pnParam2 = 0;
+    *pnRealmData0 = 0;
+    *pnRealmData1 = 0;
 }
 
-void __stdcall SetUnknown1(D2UnitStrc * pUnit, int32_t pWaypoint0, int32_t pWaypoint1) {
+void __stdcall SetUnknown1(D2UnitStrc * pUnit, int32_t nRealmData0, int32_t nRealmData1) {
     if (!(pUnit && UnitGetType(pUnit) == UNIT_ITEM)) {
       return;
     }
@@ -1750,8 +1750,8 @@ void __stdcall SetUnknown1(D2UnitStrc * pUnit, int32_t pWaypoint0, int32_t pWayp
       return;
     }
 
-    pItemData->unk0x1C = pWaypoint0;
-    pItemData->unk0x20 = pWaypoint1;
+    pItemData->nRealmData0 = nRealmData0;
+    pItemData->nRealmData1 = nRealmData1;
 }
 
 // 1.14d mac: 00174968

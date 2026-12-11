@@ -33,7 +33,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2DrlgSubLevelPlaceStrc {
     /* 0x28 */ int32_t nGridX;
     /* 0x2C */ int32_t nGridY;
     /* 0x30 */ int32_t * pCellMap;
-    /* 0x34 */ uint8_t field_0x34;
+    /* 0x34 */ uint8_t nSpecialPresetCellCount;
     /* 0x35 */ uint8_t field_0x35;
     /* 0x36 */ uint8_t field_0x36;
     /* 0x37 */ uint8_t field_0x37;
