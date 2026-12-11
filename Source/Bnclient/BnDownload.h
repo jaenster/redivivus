@@ -21,18 +21,18 @@ struct D2ArchiveStrc;
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Bnclient)
 D2_PACKED_BEGIN struct __attribute__((packed)) D2BnetDownloadStateStrc {
     /* 0x000 */ uint16_t nSendSize; // size of packet to send (*pDownloadCtx)
-    /* 0x002 */ uint8_t nUnk0x02;
-    /* 0x003 */ uint8_t nUnk0x03;
+    /* 0x002 */ uint8_t byProtocolVersionLo;
+    /* 0x003 */ uint8_t byProtocolVersionHi;
     /* 0x004 */ uint32_t dwPlatformId;
     /* 0x008 */ uint32_t dwProductId;
-    /* 0x00C */ uint32_t nUnk0x0C;
-    /* 0x010 */ uint32_t nUnk0x10;
-    /* 0x014 */ uint32_t nCachedFileSize; // cached file size (puVar1+10 as ushort* = byte 0x14)
+    /* 0x00C */ uint32_t dwAdBannerId;
+    /* 0x010 */ uint32_t dwAdBannerExt;
+    /* 0x014 */ uint32_t dwStartPosition; // BNFTP start position: the cached file size to resume from (puVar1+10 as ushort* = byte 0x14)
     /* 0x018 */ FILETIME ftFileTime;
     /* 0x020 */ char szFileName[260];
     /* 0x124 */ char szOutputPath[260]; // output file path buffer (puVar1+0x92 as ushort* = byte 0x124)
-    /* 0x228 */ int nConnMode; // connection/retry mode (-0x7ffffffe=retry; pDownloadCtx+0x114 as ushort* = byte 0x228)
-    /* 0x22C */ int nFileType; // file transfer type (2=direct recv; pDownloadCtx+0x116 as ushort* = byte 0x22c)
+    /* 0x228 */ int dwRequestId; // request id 0x80000001-3 or the SID_GETFILETIME id -0x7ffffffe (pDownloadCtx+0x114 as ushort* = byte 0x228)
+    /* 0x22C */ int dwDownloadFlags; // download flags (2=direct recv; pDownloadCtx+0x116 as ushort* = byte 0x22c)
 }; D2_PACKED_END
 
 #endif // D2_MODULE_Bnclient

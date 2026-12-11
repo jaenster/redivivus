@@ -767,7 +767,7 @@ uint32_t __stdcall BnetDownloadFileII(void * lpThreadParam) {
     if (hSocket != INVALID_SOCKET)
     for (;;) {
       if (connect(hSocket, (sockaddr*)&sAddr, sizeof(sAddr)) == SOCKET_ERROR) {
-        if (gbBnetDownloadCancelFlag || pDownloadCtx->nConnMode != -0x7ffffffe) {
+        if (gbBnetDownloadCancelFlag || pDownloadCtx->dwRequestId != -0x7ffffffe) {
           Debug::BnclientDebugTrace3("Canceled download.");
           break;
         }
@@ -843,10 +843,10 @@ uint32_t __stdcall BnetDownloadFileII(void * lpThreadParam) {
         break;
       }
 
-      if (pDownloadCtx->nFileType == 2) {
+      if (pDownloadCtx->dwDownloadFlags == 2) {
         nCachedSize = sGetCachedFileSize(pHeader->szFileName, &pHeader->ftFileTime);
-        if (nCachedSize != pDownloadCtx->nCachedFileSize) {
-          pDownloadCtx->nCachedFileSize = nCachedSize;
+        if (nCachedSize != pDownloadCtx->dwStartPosition) {
+          pDownloadCtx->dwStartPosition = nCachedSize;
           Fog::Src::Safesock::CloseSocket(hSocket);
           Storm::Source::SMem::SMemFree(pHeader, ".\\BnDownload.cpp", 0x311, 0);
           pHeader = nullptr;
@@ -859,8 +859,8 @@ uint32_t __stdcall BnetDownloadFileII(void * lpThreadParam) {
         }
       }
 
-      if (pDownloadCtx->nFileType == 2) {
-        if (!sReceiveFileFromSocket(hSocket, pHeader->szFileName, &pHeader->ftFileTime, pDownloadCtx->nCachedFileSize, pHeader->dwFileSize, pDownloadCtx->nConnMode)) {
+      if (pDownloadCtx->dwDownloadFlags == 2) {
+        if (!sReceiveFileFromSocket(hSocket, pHeader->szFileName, &pHeader->ftFileTime, pDownloadCtx->dwStartPosition, pHeader->dwFileSize, pDownloadCtx->dwRequestId)) {
           if (gbBnetDownloadCancelFlag) {
             Debug::BnclientDebugTrace3("ERROR: Cancelled download.");
             break;
@@ -873,7 +873,7 @@ uint32_t __stdcall BnetDownloadFileII(void * lpThreadParam) {
           goto next_attempt;
         }
       } else {
-        if (!sBnetDownloadFile(hSocket, pHeader->szFileName, &pHeader->ftFileTime, pDownloadCtx->nConnMode, pDownloadCtx->nFileType, &pFileData, pHeader->dwFileSize)) {
+        if (!sBnetDownloadFile(hSocket, pHeader->szFileName, &pHeader->ftFileTime, pDownloadCtx->dwRequestId, pDownloadCtx->dwDownloadFlags, &pFileData, pHeader->dwFileSize)) {
           if (gbBnetDownloadCancelFlag) {
             Debug::BnclientDebugTrace3("ERROR: Cancelled download(2).");
             break;
@@ -887,7 +887,7 @@ uint32_t __stdcall BnetDownloadFileII(void * lpThreadParam) {
         }
       }
 
-      ProcessFile(pDownloadCtx->nConnMode, pDownloadCtx->nFileType, pHeader->dwAdBannerId, pHeader->dwAdBannerExt, (LPCSTR)&pHeader->ftFileTime, pHeader->szFileName, pDownloadCtx->szOutputPath, pFileData, pHeader->dwFileSize, 0);
+      ProcessFile(pDownloadCtx->dwRequestId, pDownloadCtx->dwDownloadFlags, pHeader->dwAdBannerId, pHeader->dwAdBannerExt, (LPCSTR)&pHeader->ftFileTime, pHeader->szFileName, pDownloadCtx->szOutputPath, pFileData, pHeader->dwFileSize, 0);
       break;
 
     next_attempt:
@@ -903,7 +903,7 @@ uint32_t __stdcall BnetDownloadFileII(void * lpThreadParam) {
     }
 
   cleanup:
-    int nConnMode = pDownloadCtx->nConnMode;
+    int nRequestId = pDownloadCtx->dwRequestId;
     if (hSocket != INVALID_SOCKET) {
       Fog::Src::Safesock::CloseSocket(hSocket);
     }
@@ -915,7 +915,7 @@ uint32_t __stdcall BnetDownloadFileII(void * lpThreadParam) {
     }
 
     Storm::Source::SMem::SMemFree(pDownloadCtx, ".\\BnDownload.cpp", 0x368, 0);
-    if (nConnMode == -0x7ffffffe && gnNetworkSendState < 100) {
+    if (nRequestId == -0x7ffffffe && gnNetworkSendState < 100) {
       EnterCriticalSection(&lpCriticalSection_00881f64);
       gbBnetFtpFileTransferActive[0] = '\0';
       gbBnetFtpFileTransferActive[1] = '\0';
@@ -966,19 +966,19 @@ void __fastcall InitiateFileDownload(int32_t pDownloadCtx, uint32_t dwDownloadFl
 
     memset(pThreadCtx, 0, sizeof(D2BnetDownloadStateStrc));
     pThreadCtx->nSendSize = (short int)(strlen(szBufferInput) + 0x21);
-    pThreadCtx->nUnk0x0C = eFileType;
-    pThreadCtx->nUnk0x02 = 0;
-    pThreadCtx->nUnk0x03 = 1;
+    pThreadCtx->dwAdBannerId = eFileType;
+    pThreadCtx->byProtocolVersionLo = 0;
+    pThreadCtx->byProtocolVersionHi = 1;
 #if !defined(_WIN32) && D2_OS_MAC
     pThreadCtx->dwPlatformId = 0x584d4143; // 'XMAC'
 #else
     pThreadCtx->dwPlatformId = 0x49583836; // 'IX86'
 #endif
     pThreadCtx->dwProductId = 0x44324456;
-    pThreadCtx->nUnk0x10 = nOpcode;
-    pThreadCtx->nCachedFileSize = 0;
-    pThreadCtx->nConnMode = pDownloadCtx;
-    pThreadCtx->nFileType = dwDownloadFlags;
+    pThreadCtx->dwAdBannerExt = nOpcode;
+    pThreadCtx->dwStartPosition = 0;
+    pThreadCtx->dwRequestId = pDownloadCtx;
+    pThreadCtx->dwDownloadFlags = dwDownloadFlags;
     pThreadCtx->ftFileTime.dwLowDateTime = pFileTime->dwLowDateTime;
     pThreadCtx->ftFileTime.dwHighDateTime = pFileTime->dwHighDateTime;
     Storm::Source::SSTR::SStrCopy(pThreadCtx->szFileName, szBufferInput, 0x104);
@@ -1184,19 +1184,19 @@ uintptr_t __fastcall InitiatePatchDownload(BYTE * pPatchList, uint32_t nSize) {
     uint8_t* pbNameEnd = pPatchList;
     pbNameEnd = pbNameEnd + strlen((char*)pbNameEnd) + 1;
     pThreadCtx->nSendSize = (short int)(uintptr_t)pbNameEnd - ((short int)(uintptr_t)pPatchList + 1) + 0x21;
-    pThreadCtx->nUnk0x02 = '\0';
-    pThreadCtx->nUnk0x03 = '\x01';
+    pThreadCtx->byProtocolVersionLo = '\0';
+    pThreadCtx->byProtocolVersionHi = '\x01';
 #if !defined(_WIN32) && D2_OS_MAC
     pThreadCtx->dwPlatformId = 0x584d4143; // 'XMAC'
 #else
     pThreadCtx->dwPlatformId = 0x49583836; // 'IX86'
 #endif
     pThreadCtx->dwProductId = 0x44324456;
-    pThreadCtx->nUnk0x0C = 0;
-    pThreadCtx->nUnk0x10 = 0;
-    pThreadCtx->nCachedFileSize = 0;
-    pThreadCtx->nConnMode = -0x7ffffffe;
-    pThreadCtx->nFileType = 2;
+    pThreadCtx->dwAdBannerId = 0;
+    pThreadCtx->dwAdBannerExt = 0;
+    pThreadCtx->dwStartPosition = 0;
+    pThreadCtx->dwRequestId = -0x7ffffffe;
+    pThreadCtx->dwDownloadFlags = 2;
     pThreadCtx->ftFileTime.dwLowDateTime = ftZero.dwLowDateTime;
     pThreadCtx->ftFileTime.dwHighDateTime = ftZero.dwHighDateTime;
     Storm::Source::SSTR::SStrCopy(pThreadCtx->szFileName, (char*)pPatchList, 0x104);
