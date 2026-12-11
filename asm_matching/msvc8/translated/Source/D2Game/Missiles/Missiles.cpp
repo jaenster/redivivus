@@ -31,7 +31,7 @@ void __fastcall ItemsRemoveAll(::SGAMEDATA * pGame) {
       D2UnitStrc* pUnit;
       pUnit = *ppUnitSlot;
       while (pUnit) {
-        if (pUnit->eAnimMode.ePlayerMode != TownWalk) {
+        if (UnitGetMode(pUnit) != TownWalk) {
           UNIT::SUnit::FreeServerUnit(pGame, pUnit);
           pUnit = *ppUnitSlot;
         } else {

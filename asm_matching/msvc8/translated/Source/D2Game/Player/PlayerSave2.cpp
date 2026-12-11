@@ -126,7 +126,7 @@ void __fastcall SaveMercData(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2SaveFile
     pSaveHeader->sMerc.dwExperience = dwMercExperience;
     pSaveHeader->sMerc.dwFlags = 0;
     pSaveHeader->sMerc.wNameIndex -= pHirelingTxt->nNameFirst;
-    bIsDead = UNIT::SUnit::CheckForModeZeroDeath(pMerc);
+    bIsDead = UnitIsDead(pMerc);
     if (!bIsDead) {
       return;
     }
@@ -1247,7 +1247,7 @@ int __fastcall LoadMerc2(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2UnitStrc *
 
       ITEMS::ItemMode::RecalcAndRefreshInventory(pGame, pUnit, 0, 0);
       ITEMS::ItemMode::OnInventoryRefreshed(pGame, pUnit, 0);
-      bIsDead = UNIT::SUnit::CheckForModeZeroDeath(pUnit);
+      bIsDead = UnitIsDead(pUnit);
       if (!bIsDead) {
         D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_hitpoints, D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pUnit), (uint16_t)bIsDead);
       }

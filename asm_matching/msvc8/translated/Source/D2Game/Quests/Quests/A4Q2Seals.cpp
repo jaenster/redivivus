@@ -59,6 +59,7 @@
 #include "Source/D2Game/Quests/Quests/Quest38.h"
 #include "Source/D2Game/Quests/Quests/Quest39.h"
 #include "Source/D2Game/Quests/Quests/Quest40.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
 namespace D2Game { namespace Quests { namespace QUESTS {
@@ -92,7 +93,7 @@ BOOL __fastcall OperateFuncA4Q2DiabloSealCreateGlow1(D2ObjectOperateFnArg * pOpe
     D2QuestDataA4Q2Strc* pA4Q2Data;
     POINT* pGlowCoord;
     D2UnitStrc* pVictim = pOperation->sArg.pVictim;
-    if (!pVictim || pVictim->eAnimMode.ePlayerMode == Death) {
+    if (!pVictim || UnitGetMode(pVictim) == Death) {
       D2QuestDataStrc* pQuestData;
       pQuestData = GetQuestDataByQuestNoInternal(pOperation->sArg.pGame, QUESTINT_TerrorsEnd);
       if (pQuestData) {
@@ -113,7 +114,7 @@ BOOL __fastcall OperateFuncA4Q2DiabloSealCreateGlow2(D2ObjectOperateFnArg * pOpe
     D2QuestDataA4Q2Strc* pA4Q2Data;
     POINT* pCoord;
     D2UnitStrc* pVictim = pOperation->sArg.pVictim;
-    if (!pVictim || pVictim->eAnimMode.ePlayerMode == Death) {
+    if (!pVictim || UnitGetMode(pVictim) == Death) {
       D2QuestDataStrc* pQuestData;
       pQuestData = GetQuestDataByQuestNoInternal(pOperation->sArg.pGame, QUESTINT_TerrorsEnd);
       if (pQuestData) {
@@ -134,7 +135,7 @@ BOOL __fastcall OperateFuncA4Q2DiabloSealCreateGlow3(D2ObjectOperateFnArg * pOpe
     D2QuestDataA4Q2Strc* pA4Q2Data;
     POINT* pCoord;
     D2UnitStrc* pVictim = pOperation->sArg.pVictim;
-    if (!pVictim || pVictim->eAnimMode.ePlayerMode == Death) {
+    if (!pVictim || UnitGetMode(pVictim) == Death) {
       D2QuestDataStrc* pQuestData;
       pQuestData = GetQuestDataByQuestNoInternal(pOperation->sArg.pGame, QUESTINT_TerrorsEnd);
       if (pQuestData) {

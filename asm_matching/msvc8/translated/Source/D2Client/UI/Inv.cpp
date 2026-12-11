@@ -6810,7 +6810,7 @@ void __fastcall ItemBuildSetItemTooltip(D2UnitStrc * pUnit) {
     wszItemBuffs[0] = L'\0';
     SkillDesc::AppendItemBuffText(pOwner, pItemToDescribe, wszItemBuffs, 0x200);
     wszSetStateBuffs[0] = L'\0';
-    if (pItemToDescribe && pItemToDescribe->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Neutral) {
+    if (pItemToDescribe && UnitGetMode(pItemToDescribe) == eD2PlayerAnimMode_ns::Neutral) {
       SkillDesc::AppendSetBonusTextByStateValue(pOwner, pItemToDescribe, wszSetStateBuffs, 0x200);
     }
 
@@ -7396,7 +7396,7 @@ void __stdcall LoadItemDesc(D2UnitStrc * pUnit, int32_t bUsePlayer) {
         }
 
         if (pItemsTxt->bQuest && pItemsTxt->dwCode != 0x2067656c) {
-          if (!g_nCurrentInventoryPage && (!pItemToDescribe || pItemToDescribe->eAnimMode.ePlayerMode == Death)) {
+          if (!g_nCurrentInventoryPage && (!pItemToDescribe || UnitGetMode(pItemToDescribe) == Death)) {
             if (pItemsTxt->dwCode == 0x20646b62) {
               D2Lang::Unicode::UNISYS::strcpy(wszWorkBuf, szItemDescription);
               D2Lang::Unicode::UNISYS::strcpy(szItemDescription, D2Lang::StrTable::strtable::GetLocaleString(0x89d));
@@ -7879,7 +7879,7 @@ static BOOL __stdcall sClickItemLeft(D2UnitStrc * pUnit, D2InventoryStrc * pInve
                 if (pNpc) {
                   if (D2Common::ITEMS::Items::CheckItemDataD2ItemFlagMonster(pItem)) {
                     const int32_t nCost = D2Common::ITEMS::Items::CalcTransactionCostThunk(UNIT::Player::UnitGetControlUnit(), pItem, GAME::Game::GetDificulity(), npcmenu::GetQuestInfo(), !pNpc ? -1 : UnitGetClass(pNpc), 1);
-                    /* sell the item to the NPC */ GAME::Msg::D2GSSendIntIntIntInt(0x33, !pNpc ? -1 : UnitGetId(pNpc), !pItem ? -1 : UnitGetId(pItem), !pItem ? -1 : pItem->eAnimMode.ePlayerMode, nCost);
+                    /* sell the item to the NPC */ GAME::Msg::D2GSSendIntIntIntInt(0x33, !pNpc ? -1 : UnitGetId(pNpc), !pItem ? -1 : UnitGetId(pItem), !pItem ? -1 : UnitGetMode(pItem), nCost);
                   } else {
                     UNIT::UnitSnd::PlayPlayerSound(pUnit, 0x13);
                   }

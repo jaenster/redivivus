@@ -309,7 +309,7 @@ int32_t __stdcall TestUnit(D2UnitStrc * pUnit, D2UnitFindArgStrc * pUnitFindArg)
         if (!(pArgs->nFlags & 1U)) {
           return 0;
         }
-      ePlayerMode = pTestUnit->eAnimMode.ePlayerMode;
+      ePlayerMode = UnitGetMode(pTestUnit);
       if (pArgs->nFlags & 0x1000U) {
         if (ePlayerMode != eD2PlayerAnimMode_ns::Dead) {
           return 0;
@@ -337,7 +337,7 @@ int32_t __stdcall TestUnit(D2UnitStrc * pUnit, D2UnitFindArgStrc * pUnitFindArg)
         return 0;
       }
 
-      nMonsterMode = pTestUnit->eAnimMode.ePlayerMode;
+      nMonsterMode = UnitGetMode(pTestUnit);
       if (nSearchFlags & 0x1000) {
         if (nMonsterMode != 0xc) {
           return 0;

@@ -201,7 +201,7 @@ void __fastcall InteractAnyObject(uint16_t eUnitType, DWORD nUnitGUID) {
           memset(aSkillCastMsg, 0, sizeof(aSkillCastMsg));
           aSkillCastMsg[0] = D2Common::Skills::GetSkillId(D2Common::Skills::GetSkillByEnum(pPlayerUnit, SKILL_Kick), ".\\UNIT\\UnitMode.cpp", 525);
           if (UnitGetClass(pTargetUnit) == 0x194) {
-            if (pTargetUnit->eAnimMode.ePlayerMode == Death) {
+            if (UnitGetMode(pTargetUnit) == Death) {
               D2UnitStrc* pWeapon = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pPlayerUnit->pInventory);
               if (!pWeapon || D2Common::ITEMS::Items::GetItemsTxtCode(pWeapon) != 0x20326671) {
                 UnitSnd::PlayPlayerSound(pPlayerUnit, 0x13);
@@ -211,12 +211,12 @@ void __fastcall InteractAnyObject(uint16_t eUnitType, DWORD nUnitGUID) {
               aSkillCastMsg[0] = D2Common::Skills::GetSkillId(D2Common::Skills::GetSkillByIdAndOwner(pPlayerUnit, SKILL_Attack, -1), ".\\UNIT\\UnitMode.cpp", 536);
             }
           } else if (UnitGetClass(pTargetUnit) == 0x178) {
-            if (pTargetUnit->eAnimMode.ePlayerMode == Death) {
+            if (UnitGetMode(pTargetUnit) == Death) {
               GAME::Msg::D2GSSendIntInt(0x13, eUnitType, nUnitGUID);
               return;
             }
 
-            if (pTargetUnit->eAnimMode.ePlayerMode == Walk) {
+            if (UnitGetMode(pTargetUnit) == Walk) {
               D2UnitStrc* pWeapon = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pPlayerUnit->pInventory);
               if (!pWeapon || D2Common::ITEMS::Items::GetItemsTxtCode(pWeapon) != 0x20686668) {
                 UnitSnd::PlayPlayerSound(pPlayerUnit, 0x13);
@@ -299,7 +299,7 @@ static uint32_t sCanInterruptSkill(D2UnitStrc * pUnit) {
       eD2Skills eSkillId;
       eSkillId = D2Common::Skills::GetSkillId(pSkill, ".\\UNIT\\UnitMode.cpp", 0x2cc);
       D2SkillsTxt* pSkillsTxt;
-      if ((pSkillsTxt = (int)eSkillId >= 0 && (int)eSkillId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId : nullptr) && !(pSkillsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[7]) && (!pUnit || pUnit->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::Neutral && pUnit->eAnimMode.ePlayerMode != TownNeutral)) {
+      if ((pSkillsTxt = (int)eSkillId >= 0 && (int)eSkillId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId : nullptr) && !(pSkillsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[7]) && (!pUnit || UnitGetMode(pUnit) != eD2PlayerAnimMode_ns::Neutral && UnitGetMode(pUnit) != TownNeutral)) {
         return 0;
       }
     }

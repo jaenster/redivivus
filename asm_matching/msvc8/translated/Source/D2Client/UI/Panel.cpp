@@ -474,7 +474,7 @@ void __stdcall DrawHealthOrb() {
     int nPercentHideFromBottom = nLife * 0x50 / nMaxLife;
     if (nPercentHideFromBottom >= 0x1 && nPercentHideFromBottom <= 0x2) {
       pUnit = UNIT::Player::GetPlayerUnitUI();
-      if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pUnit->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::Dead) {
+      if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && UnitGetMode(pUnit) != eD2PlayerAnimMode_ns::Dead) {
         nPercentHideFromBottom = 2;
       }
     }
@@ -1187,7 +1187,7 @@ void __stdcall DrawPanelLayout() {
       int nLife = sGetSmoothedStatValue(UNITSTAT_hitpoints) >> 8;
       int nMaxLife = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pPlayer) >> 8;
       D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
-      if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pUnit->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::Dead && nLife >= 0 && nLife <= 1) {
+      if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && UnitGetMode(pUnit) != eD2PlayerAnimMode_ns::Dead && nLife >= 0 && nLife <= 1) {
         nLife = 1;
       }
 

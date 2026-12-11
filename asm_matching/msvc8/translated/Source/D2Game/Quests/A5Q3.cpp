@@ -1339,7 +1339,7 @@ void __fastcall AnyaTimerCallback(D2QuestDataStrc * pQuestData, D2UnitStrc * pUn
     if (!pUnit) {
       eCurrentMode = Death;
     } else {
-      eCurrentMode = pUnit->eAnimMode.ePlayerMode;
+      eCurrentMode = UnitGetMode(pUnit);
     }
 
     switch (eCurrentMode) {

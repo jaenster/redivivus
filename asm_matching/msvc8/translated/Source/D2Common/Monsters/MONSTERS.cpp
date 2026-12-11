@@ -95,7 +95,7 @@ eMissilesId __stdcall GetMissileForAnimEvent(D2UnitStrc * pUnit, int32_t pCurren
     if (!pUnit) {
       eAnimMode = Death;
     } else {
-      eAnimMode = pUnit->eAnimMode.ePlayerMode;
+      eAnimMode = UnitGetMode(pUnit);
     }
 
     int nMissileFieldOffset = gaMonStatsMissileFieldOffsets[eAnimMode];
@@ -458,7 +458,7 @@ BOOL __stdcall CheckIfMonsterIsDead(D2UnitStrc * pUnit) {
     if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) != UNIT_MONSTER) {
       return 0;
     }
-    if (!(pUnit->eAnimMode.ePlayerMode == Death || pUnit->eAnimMode.ePlayerMode == Kick)) {
+    if (!(UnitGetMode(pUnit) == Death || UnitGetMode(pUnit) == Kick)) {
       return 0;
     }
 

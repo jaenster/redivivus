@@ -1055,7 +1055,7 @@ uint8_t __fastcall TimerCreatePortal(::SGAMEDATA * pGame, D2QuestDataStrc * pQue
         pDVar1 = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_OBJECT, pQuestSpecific->nChamberObjectGUID);
         if (pDVar1) {
           nObjectsReady = 1;
-          if (pDVar1->eAnimMode.ePlayerMode == Death) {
+          if (UnitGetMode(pDVar1) == Death) {
             if (pQuestSpecific->nStateResumeFlag) {
               D2Common::Units::ChangeAnimMode(pDVar1, 2);
             } else {
@@ -1119,7 +1119,7 @@ uint32_t __fastcall OperateStairsToTombs(D2ObjectOperateFnArg * pOperateArg) {
     }
 
     D2UnitStrc* pDVar1 = pOperateArg->sArg.pVictim;
-    if (!(pDVar1 && pDVar1->eAnimMode.ePlayerMode == Walk)) {
+    if (!(pDVar1 && UnitGetMode(pDVar1) == Walk)) {
       return 0;
     }
 
@@ -1271,7 +1271,7 @@ BOOL __fastcall OperateFuncUseHoradricOrifice(D2ObjectOperateFnArg * pOperation)
     if (!pInteractedNpc) {
       eOrificeAnimMode = eD2ObjectAnimMode_ns::Neutral;
     } else {
-      eOrificeAnimMode = pInteractedNpc->eAnimMode.ePlayerMode;
+      eOrificeAnimMode = UnitGetMode(pInteractedNpc);
     }
     switch (eOrificeAnimMode) {
     case eD2ObjectAnimMode_ns::Neutral:

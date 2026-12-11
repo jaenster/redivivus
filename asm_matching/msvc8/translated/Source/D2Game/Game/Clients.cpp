@@ -1904,7 +1904,7 @@ void __fastcall FillCharacterPreviewInfo(D2ClientStrc * pClient, uint8_t * pPrev
       const uint8_t nLevelIndex = nLevel - 1;
       pRecord->nLevel = nLevelIndex <= 0x62 ? nLevel : 1;
 
-      const uint32_t eMode = pUnit->eAnimMode.ePlayerMode;
+      const uint32_t eMode = UnitGetMode(pUnit);
       const uint16_t wCharStatus = pClient->nCharacterStatus;
       uint32_t nCharStatus = wCharStatus;
       if ((eMode == eD2PlayerAnimMode_ns::Dead || eMode == Death) && (wCharStatus & 4)) {

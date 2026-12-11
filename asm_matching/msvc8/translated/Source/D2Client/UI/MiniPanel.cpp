@@ -581,7 +581,7 @@ void __stdcall InputMiniPanelMouseDown(D2UIMouseMsgStrc * pMsg) {
     }
 
     if (gnMiniPanelButtonFrame[nButtonIndex] != 7) {
-      if (UnitGetType(pPlayer) != UNIT_PLAYER || pPlayer->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Dead) {
+      if (UnitGetType(pPlayer) != UNIT_PLAYER || UnitGetMode(pPlayer) == eD2PlayerAnimMode_ns::Dead) {
         goto consume_click;
       }
 

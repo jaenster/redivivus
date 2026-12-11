@@ -699,7 +699,7 @@ BOOL __fastcall OperateFuncReadHorazonsJournal(D2ObjectOperateFnArg * pOperation
     D2RoomStrc* pAltarRoom;
     D2QuestDataA2Q4Strc* pA2Q4Specific;
     D2UnitStrc* pUnit = pOperation->sArg.pVictim;
-    if (!pUnit || pUnit->eAnimMode.ePlayerMode == Death) {
+    if (!pUnit || UnitGetMode(pUnit) == Death) {
       D2ObjectsTxt* pTxtObjects;
       D2Common::Units::ChangeAnimMode(pUnit, 1);
       pTxtObjects = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(pOperation->nObjectClassId);

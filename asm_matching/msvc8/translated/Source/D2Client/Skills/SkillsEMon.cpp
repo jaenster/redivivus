@@ -784,7 +784,7 @@ BOOL __fastcall CltDoFuncEMonVineAttack(D2UnitStrc * pUnit, eD2Skills eSkill, in
     }
 
     int32_t nMissileId;
-    switch (pUnit->eAnimMode.eMonsterMode) {
+    switch (UnitGetMode(pUnit)) {
       case eD2MonsterAnimMode_ns::Neutral:
         if (bFire) {
           D2UnitStrc* pHitUnit = D2Common::Collision::CallCollisionFunc(D2Common::Units::UnitGetRoom(pUnit), D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), (fpMissileSrvDoFuncData)SkillsCltCheckSkillIsValid, nullptr, 1);

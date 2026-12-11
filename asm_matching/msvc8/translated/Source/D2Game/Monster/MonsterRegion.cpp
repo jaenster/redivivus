@@ -252,7 +252,7 @@ void __fastcall DecreaseMonsterSpawnCount(D2MonsterRegionStrc * * ppMonsterRegio
       return;
     }
 
-    BOOL bModeZeroDeath = UNIT::SUnit::CheckForModeZeroDeath(pUnit);
+    BOOL bModeZeroDeath = UnitIsDead(pUnit);
     if (bModeZeroDeath) {
       return;
     }

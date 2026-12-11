@@ -1050,7 +1050,7 @@ void DrawOverlaySecondsLeftToGame() {
     }
 
     D2UnitStrc* pQuestMonster = UNIT::CUnit::UnitGetFromId(gnQuestMonsterUnitId, UNIT_MONSTER);
-    if (!(!pQuestMonster || pQuestMonster->eAnimMode.ePlayerMode == Kick || gnGameEndTime - 0x46 <= nHighResTime)) {
+    if (!(!pQuestMonster || UnitGetMode(pQuestMonster) == Kick || gnGameEndTime - 0x46 <= nHighResTime)) {
       return;
     }
 
@@ -1248,7 +1248,7 @@ eD2UnitType __fastcall FindNearbyCorpseCallback(D2UnitStrc * pSourceUnit, D2Unit
       return UNIT_PLAYER;
     }
 
-    eD2PlayerAnimMode eAnimMode = pCandidate->eAnimMode.ePlayerMode;
+    eD2PlayerAnimMode eAnimMode = UnitGetMode(pCandidate);
     if (eCandidateType == UNIT_PLAYER) {
       if (eAnimMode != Death && eAnimMode != eD2PlayerAnimMode_ns::Dead) {
         return UNIT_PLAYER;
@@ -1311,7 +1311,7 @@ static D2UnitStrc * __stdcall sFindClosestTrackedUnit(D2UnitStrc * pUnit, int * 
     do {
       D2UnitStrc* pTarget;
       pTarget = *ppSlot;
-      if (pTarget && pTarget->eAnimMode.ePlayerMode != Death && pTarget->eAnimMode.ePlayerMode != Kick) {
+      if (pTarget && UnitGetMode(pTarget) != Death && UnitGetMode(pTarget) != Kick) {
         nDist = D2Common::Collision::GetCollisionDistance(pUnit, pTarget);
         if (nDist < *pnClosestDist) {
           pClosest = *ppSlot;
@@ -1626,7 +1626,7 @@ static void sMonsterFindAndChaseNearestEnemy(D2UnitStrc * pUnit) {
     __frame0_t __frame0;
     int32_t* pnAiDelay;
     uint32_t nRng;
-    if ((pUnit ? pUnit->eAnimMode.ePlayerMode : Death) != eD2PlayerAnimMode_ns::Neutral) {
+    if ((pUnit ? UnitGetMode(pUnit) : Death) != eD2PlayerAnimMode_ns::Neutral) {
       return;
     }
 
@@ -1662,7 +1662,7 @@ static void sMonsterFindAndChaseNearestEnemy(D2UnitStrc * pUnit) {
 }
 
 static void __stdcall sMonsterAiIdleWanderBehavior(D2UnitStrc * pTarget, uint32_t nTargetDistance, D2UnitStrc * pUnit) {
-    if ((pUnit ? pUnit->eAnimMode.ePlayerMode : Death) != eD2PlayerAnimMode_ns::Neutral) {
+    if ((pUnit ? UnitGetMode(pUnit) : Death) != eD2PlayerAnimMode_ns::Neutral) {
       return;
     }
     if (nTargetDistance < 5) {
@@ -1744,7 +1744,7 @@ static void sMonsterIdleApproach(D2UnitStrc * pUnit) {
 }
 
 static void __stdcall sMonsterThinkBehavior(D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
-    eD2PlayerAnimMode eAnimMode = !pUnit ? Death : pUnit->eAnimMode.ePlayerMode;
+    eD2PlayerAnimMode eAnimMode = !pUnit ? Death : UnitGetMode(pUnit);
     BOOL bIsDead = D2Common::Monsters::MONSTERS::CheckIfMonsterIsDead(pUnit);
     if (bIsDead) {
       return;
@@ -1779,7 +1779,7 @@ static void __stdcall sMonsterAiCorpseSeekerBehavior(uint32_t nTargetDistance, D
       return;
     }
 
-    const eD2MonsterAnimMode nTargetState = pUnit->eAnimMode.eMonsterMode;
+    const eD2MonsterAnimMode nTargetState = UnitGetMode(pUnit);
     if (nTargetState == eD2MonsterAnimMode_ns::Dead || nTargetState == Death) {
       return;
     }
@@ -1868,7 +1868,7 @@ static void __stdcall sMonsterAiBasicChaseBehavior(uint32_t nTargetDistance, D2U
       sSendMonsterAttackMessage(pUnit);
       return;
     }
-    if ((pUnit ? pUnit->eAnimMode.ePlayerMode : Death) != eD2PlayerAnimMode_ns::Neutral) {
+    if ((pUnit ? UnitGetMode(pUnit) : Death) != eD2PlayerAnimMode_ns::Neutral) {
       return;
     }
     if (nTargetDistance <= 1) {
@@ -1903,7 +1903,7 @@ static void sMonsterSeekCorpse(D2UnitStrc * pUnit) {
     int nY;
     int nX;
     uint32_t nRng;
-    if ((pUnit ? pUnit->eAnimMode.ePlayerMode : Death) != eD2PlayerAnimMode_ns::Neutral) {
+    if ((pUnit ? UnitGetMode(pUnit) : Death) != eD2PlayerAnimMode_ns::Neutral) {
       return;
     }
 
@@ -2022,7 +2022,7 @@ static void sMonsterProcessPathCallback(D2UnitStrc * pUnit, D2UnitStrc * pTarget
     if (!pUnit) {
       nTargetStateRng = Death;
     } else {
-      nTargetStateRng = pUnit->eAnimMode.ePlayerMode;
+      nTargetStateRng = UnitGetMode(pUnit);
     }
 
     BOOL bIsDead = D2Common::Monsters::MONSTERS::CheckIfMonsterIsDead(pUnit);

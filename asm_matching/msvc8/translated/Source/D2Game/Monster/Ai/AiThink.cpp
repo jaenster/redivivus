@@ -450,7 +450,7 @@ BOOL __fastcall SummonCheckOwnerAlive(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
       (*(D2AiGeneralStrc* volatile*)&pAi)->nOwnerGUID = -1;
       return 0;
     }
-    if (UNIT::SUnit::CheckForModeZeroDeath(pOwner)) {
+    if (UnitIsDead(pOwner)) {
       (*(D2AiGeneralStrc* volatile*)&pAi)->nOwnerGUID = -1;
       return 0;
     }
@@ -528,7 +528,7 @@ BOOL __fastcall MonsterIsBossHasCloseByPlayerTarget(::SGAMEDATA * pGame, D2UnitS
 // Decides whether a boss monster should emergency-teleport. Returns 1 and triggers teleport if: unit is alive, AI flag 0x20 is set, a 40% seed roll passes, and either HP is below 30% or the monster is melee-type with its dwArg5 threshold exceeded — and a 15% secondary roll hits. Finds a valid non-town spawn position; if HP &lt; 30% and a 25% roll hits and STATE_preventheal is absent, heals the boss by level*256 HP (capped at max). Casts SKILL_MonTeleport to the new position. Returns 0 if any check fails.
 // 1.14d mac: 001a4a78
 BOOL __fastcall CheckIfBossNeedsToTeleport(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiGeneral) {
-    if (UNIT::SUnit::CheckForModeZeroDeath(pUnit)) {
+    if (UnitIsDead(pUnit)) {
       return 0;
     }
 

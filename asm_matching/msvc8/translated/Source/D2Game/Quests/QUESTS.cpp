@@ -685,7 +685,7 @@ static void __stdcall sRemoveItemFromInventory(D2InventoryStrc * pInventory, D2U
     if (!pItem) {
       eItemMode = Container;
     } else {
-      eItemMode = pItem->eAnimMode.ePlayerMode;
+      eItemMode = UnitGetMode(pItem);
     }
 
     switch (eItemMode) {
@@ -1096,7 +1096,7 @@ void __fastcall InitFuncTaintedSunAltar(D2ObjectInitFnArg * pInitArg) {
     }
 
     D2UnitStrc* pUnit = pInitArg->pObject;
-    if (!(!pUnit || pUnit->eAnimMode.ePlayerMode != Walk)) {
+    if (!(!pUnit || UnitGetMode(pUnit) != Walk)) {
       return;
     }
 
@@ -1117,7 +1117,7 @@ void __fastcall InitFuncMalus(D2ObjectInitFnArg * pInitArg) {
     }
 
     D2UnitStrc* pUnit = pInitArg->pObject;
-    if (!(!pUnit || pUnit->eAnimMode.ePlayerMode != Walk)) {
+    if (!(!pUnit || UnitGetMode(pUnit) != Walk)) {
       return;
     }
 
@@ -1138,7 +1138,7 @@ void __fastcall InitFuncCainGibbet(D2ObjectInitFnArg * pInitArg) {
     }
 
     D2UnitStrc* pUnit = pInitArg->pObject;
-    if (!(!pUnit || pUnit->eAnimMode.ePlayerMode != Walk)) {
+    if (!(!pUnit || UnitGetMode(pUnit) != Walk)) {
       return;
     }
 
@@ -1170,7 +1170,7 @@ void __fastcall DispatchObjectEvent(::SGAMEDATA * pGame, D2UnitStrc * pObject) {
         return;
       case 0x83:
         if (pRoom) {
-          if (pObject && pObject->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Neutral) {
+          if (pObject && UnitGetMode(pObject) == eD2PlayerAnimMode_ns::Neutral) {
             D2Common::Units::ChangeAnimMode(pObject, 2);
           }
           eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);

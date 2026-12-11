@@ -1972,7 +1972,7 @@ static uint32_t sGetUnitColor(D2UnitStrc * pUnit, uint8_t * pbColorOut) {
     switch (D2Common::Units::GetTypeInline(pUnit)) {
       case UNIT_PLAYER:
         {
-          if (pUnit && pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Dead) {
+          if (pUnit && UnitGetMode(pUnit) == eD2PlayerAnimMode_ns::Dead) {
             D2InventoryStrc* pInventory = pUnit->pInventory;
             if (!pInventory || D2Common::INVENTORY::Inventory::GetOwnerGUID(pInventory) != UnitGetId(pUnit)) {
               return 0;
@@ -1998,7 +1998,7 @@ static uint32_t sGetUnitColor(D2UnitStrc * pUnit, uint8_t * pbColorOut) {
       case UNIT_MONSTER:
         {
           if (pUnit) {
-            if (pUnit->eAnimMode.eMonsterMode == eD2MonsterAnimMode_ns::Dead) {
+            if (UnitGetMode(pUnit) == eD2MonsterAnimMode_ns::Dead) {
               return 0;
             }
             if (FlagBit_D2UnitStrc_eUnitFlags_21(pUnit)) {

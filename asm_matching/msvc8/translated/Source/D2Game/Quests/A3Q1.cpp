@@ -571,7 +571,7 @@ BOOL __fastcall OperateFuncActivateLamEsensTome(D2ObjectOperateFnArg * pOperatio
     }
 
     D2UnitStrc* pVictim = pOperation->sArg.pVictim;
-    if (!pVictim || pVictim->eAnimMode.ePlayerMode == Death) {
+    if (!pVictim || UnitGetMode(pVictim) == Death) {
       ::SGAMEDATA* pGame = pOperation->sArg.pGame;
       D2BitBufferStrc* pQuestRecord = D2Common::Units::GetPlayerData(pOperation->pAttacker)->pQuestRecord[pGame->nDifficulty];
       BOOL bQuestCompleted = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_LamEsensTome, QUESTSTATE_Completed);

@@ -246,7 +246,7 @@ void __fastcall InitFuncWaypoint(D2ObjectInitFnArg * pInitArg) {
       do {
         if (pSub0x1110->pRoom == pInitArg->pRoom || pInitArg->pRoom && (nCoord = pSub0x1110->sCoords.x , nCoord >= pInitArg->pRoom->sCoords.dwXStart) && nCoord < pInitArg->pRoom->sCoords.dwXSize + pInitArg->pRoom->sCoords.dwXStart && (nCoord = pSub0x1110->sCoords.y , nCoord >= pInitArg->pRoom->sCoords.dwYStart && nCoord < pInitArg->pRoom->sCoords.dwYSize + pInitArg->pRoom->sCoords.dwYStart)) {
           pUnit = pInitArg->pObject;
-          if (!pUnit || pUnit->eAnimMode.ePlayerMode == Death) {
+          if (!pUnit || UnitGetMode(pUnit) == Death) {
             D2Common::Units::ChangeAnimMode(pUnit, 1);
             if (!pInitArg->pObject) {
               dwUnitClassId = -1;

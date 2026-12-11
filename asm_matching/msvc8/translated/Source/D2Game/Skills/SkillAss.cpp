@@ -1632,7 +1632,7 @@ uint32_t __fastcall ApplyTimedStateWithCurseExpiry(D2SkillCallbackContextStrc * 
     int nStatCount;
     eD2Skills* pStatId = (eD2Skills*)pContext->pCallbackArg;
     D2SkillCallbackContextStrc* pContextSaved = pContext;
-    BOOL bCheckResult = UNIT::SUnit::CheckForModeZeroDeath(pUnit);
+    BOOL bCheckResult = UnitIsDead(pUnit);
     if (bCheckResult) {
       return 0;
     }
@@ -2104,7 +2104,7 @@ BOOL __fastcall SrvDoFuncDragonTailFireExplosion(::SGAMEDATA * pGame, D2UnitStrc
     sDamage = *pCombatQueueEntry;
     ReleaseChargeUpAttack(pGame, pUnit, pCombatQueueEntry);
     UNIT::SUnitDmg::DamageProcessCombatQueueEntry(pGame, pUnit, pTarget, 0);
-    if (!UNIT::SUnit::CheckForModeZeroDeath(pUnit)) {
+    if (!UnitIsDead(pUnit)) {
       memset(&sFireExplosionDamage, 0, sizeof(sFireExplosionDamage));
       sFireExplosionDamage.dwFireDmg = D2Common::DATATBLS::DataTbls::D2ApplyPercent(sDamage.dwPhysDamage, D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->calc[0], eSkill, nSkillLvl) + D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_passive_fire_mastery, 0), 100);
       sFireExplosionDamage.wResultFlags = 9;

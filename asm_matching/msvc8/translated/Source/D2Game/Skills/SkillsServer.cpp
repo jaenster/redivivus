@@ -550,7 +550,7 @@ uint32_t __fastcall CheckTargetFlags(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, ui
         if (!(nTargetFlags & 1)) {
           return 0;
         }
-      eAnimMode = pUnit2->eAnimMode.ePlayerMode;
+      eAnimMode = UnitGetMode(pUnit2);
       if (nTargetFlags & 0x1000) {
         bFlagCheck = eAnimMode == eD2PlayerAnimMode_ns::Dead;
         if (!bFlagCheck) {
@@ -573,7 +573,7 @@ uint32_t __fastcall CheckTargetFlags(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, ui
         if (!(nTargetFlags & 2)) {
           return 0;
         }
-      eAnimMode = pUnit2->eAnimMode.ePlayerMode;
+      eAnimMode = UnitGetMode(pUnit2);
       if (nTargetFlags & 0x1000) {
         if (eAnimMode != Kick) {
           return 0;
@@ -1712,7 +1712,7 @@ static BOOL __stdcall sCheckSkillTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
 
     if (!FlagBit_D2UnitStrc_eUnitFlags_1(pTarget)) {
       D2Common::Units::SetTargetUnitForDynamicUnit(pUnit, nullptr);
-    } else if (UnitGetType(pTarget) == UNIT_MONSTER && pTarget->eAnimMode.eMonsterMode == eD2MonsterAnimMode_ns::Dead) {
+    } else if (UnitGetType(pTarget) == UNIT_MONSTER && UnitGetMode(pTarget) == eD2MonsterAnimMode_ns::Dead) {
       if (!(pSkillTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0])) {
         D2Common::Units::SetTargetUnitForDynamicUnit(pUnit, nullptr);
       }
@@ -3143,7 +3143,7 @@ void __fastcall DefaultExpireFunc(D2UnitStrc * pUnit, eD2States eState, D2StatLi
     int32_t nAuraEventArg = 1;
     eD2States pStateArg = eState;
     UNIT::SUnitEvent::RemoveEventsByQueueAndOwner(UNIT::SUnit::GetGamePointer(pUnit), pUnit, nAuraEventArg, pStateArg);
-    BOOL bModeZeroDeath = UNIT::SUnit::CheckForModeZeroDeath(pUnit);
+    BOOL bModeZeroDeath = UnitIsDead(pUnit);
     if (bModeZeroDeath) {
       uint32_t bStateActive;
       bStateActive = D2Common::DATATBLS::ItemStats::StatesDoesStateStayOnDeath(pUnit, eState);
@@ -4056,7 +4056,7 @@ void __fastcall PeriodicSkillsCallback(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
         eD2Skills eSkill = D2Common::Skills::GetSkillId(pSkill, ".\\SKILLS\\Skills.cpp", 0xcbb);
         int32_t nSkillLevel = D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1);
         D2SkillsTxt* pSkillsTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
-        if (pSkillsTxt && pSkillsTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[5] && !UNIT::SUnit::CheckForModeZeroDeath(pUnit)) {
+        if (pSkillsTxt && pSkillsTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[5] && !UnitIsDead(pUnit)) {
           SpawnMissileFunc(pGame, pUnit, eSkill, nSkillLevel, 1, 0, 0);
           SetPeriodicSkillTimer(pGame, pUnit, eSkill, nSkillLevel, 1);
           return;
@@ -4100,7 +4100,7 @@ void __fastcall PeriodicStatsCallback(::SGAMEDATA * pGame, D2UnitStrc * pUnit, i
       return;
     }
 
-    if (UNIT::SUnit::CheckForModeZeroDeath(pUnit)) {
+    if (UnitIsDead(pUnit)) {
       GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_PERIODICSTATS, nOwnerGUID);
       return;
     }

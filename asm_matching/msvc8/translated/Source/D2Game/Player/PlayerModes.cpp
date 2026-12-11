@@ -195,7 +195,7 @@ static BOOL sPlrModesCanInterruptCurrentMode(uint32_t nNewMode, ::SGAMEDATA * pG
         return 1;
     }
 
-    switch (pUnit->eAnimMode.ePlayerMode) {
+    switch (UnitGetMode(pUnit)) {
       case Death:
       case eD2PlayerAnimMode_ns::GetHit:
       case eD2PlayerAnimMode_ns::Block:
@@ -245,10 +245,10 @@ int __fastcall PlrModesTryCancelModeAndMoveToLocation(::SGAMEDATA * pGame, D2Uni
     if (!pUnit) {
       return 0;
     }
-    if (pUnit->eAnimMode.ePlayerMode == Death) {
+    if (UnitGetMode(pUnit) == Death) {
       return 0;
     }
-    if (pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Dead) {
+    if (UnitGetMode(pUnit) == eD2PlayerAnimMode_ns::Dead) {
       return 0;
     }
     if (!nModeIndex || !bCheckInterrupt) {
@@ -385,7 +385,7 @@ void __fastcall PlrModesSetTargetAndStartPath(::SGAMEDATA * pGame, D2UnitStrc * 
     }
 
     D2PathUnion t2_c3 = pUnit->pPath;
-    if (!(nModeIndex != 0x13 || pUnit->eAnimMode.ePlayerMode != KnockBack)) {
+    if (!(nModeIndex != 0x13 || UnitGetMode(pUnit) != KnockBack)) {
       return;
     }
 
@@ -582,7 +582,7 @@ static void __stdcall sPlrModesDropAllEquipmentAndGold(::SGAMEDATA * pGame, D2Un
           D2Common::INVENTORY::Inventory::UpsertToUpdateList(pHandInventory, pItem);
           D2Common::Units::RefreshInventory(pUnit, 1);
         } else {
-          if (pItem->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::Neutral) {
+          if (UnitGetMode(pItem) != eD2PlayerAnimMode_ns::Neutral) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2a8);
             exit(-1);
           }
@@ -701,7 +701,7 @@ D2UnitStrc * __fastcall PlrModesCreateDeadBody(::SGAMEDATA * pGame, D2UnitStrc *
       if (nBodyLoc == -1) {
         sPlrModesClearCursorAndDeleteItem(pItem, pUnit);
       } else {
-        if (pItem->eAnimMode.eItemMode != eD2ItemAnimMode_ns::Equipment) {
+        if (UnitGetMode(pItem) != eD2ItemAnimMode_ns::Equipment) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x339);
           exit(-1);
         }
@@ -1222,7 +1222,7 @@ int32_t __fastcall PlrModesModeCallbackAttackSkill(::SGAMEDATA * pGame, D2UnitSt
 refresh_skill:
     SKILLS::SkillsServer::PeriodicSkillSpawnAndTimer(pGame, pUnit);
 done:
-    bIsDead = UNIT::SUnit::CheckForModeZeroDeath(pUnit);
+    bIsDead = UnitIsDead(pUnit);
     return bIsDead != 0 ? 2 : 1;
 }
 
@@ -1235,7 +1235,7 @@ static void sPlrModesRecoverStamina(D2UnitStrc * pUnit) {
     if (!pUnit) {
       eAnimMode = Death;
     } else {
-      eAnimMode = pUnit->eAnimMode.ePlayerMode;
+      eAnimMode = UnitGetMode(pUnit);
     }
 
     switch (eAnimMode) {
@@ -1402,7 +1402,7 @@ void __fastcall PlrModesRemoveExpiredStatLists(::SGAMEDATA * pGame, D2UnitStrc *
 void __fastcall PlrModesPeriodicStatRegen(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nArg1, int32_t nArg2) {
     bool bHpRegenOk;
     GAME::Event::SetEvent(pGame, pUnit, 3, pGame->dwGameFrame + 1, nArg1, nArg2);
-    BOOL bIsDead = UNIT::SUnit::CheckForModeZeroDeath(pUnit);
+    BOOL bIsDead = UnitIsDead(pUnit);
     if (bIsDead) {
       return;
     }
@@ -1670,7 +1670,7 @@ int32_t __fastcall PlrModesModeCallbackWalkRunBlock(::SGAMEDATA * pGame, D2UnitS
     if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_blaze)) {
       SKILLS::SkillSor::BlazePath(pGame, pUnit);
     }
-    if (pUnit && pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Run && !sPlrModesDrainStamina(pUnit)) {
+    if (pUnit && UnitGetMode(pUnit) == eD2PlayerAnimMode_ns::Run && !sPlrModesDrainStamina(pUnit)) {
       sPlrModesStartPathAndChangeMode(pGame, Walk, pUnit);
     }
 
@@ -1856,7 +1856,7 @@ void __fastcall PlrModesOnModeComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
         }
       }
     } else {
-      nMode = pUnit->eAnimMode.ePlayerMode;
+      nMode = UnitGetMode(pUnit);
       if ((int)nMode < 7 || (int)nMode > 8 && nMode != Throw) {
         goto check_skill_durability;
       }
@@ -1880,7 +1880,7 @@ void __fastcall PlrModesOnModeComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
           }
         }
         if (!false) {
-          switch (pUnit->eAnimMode.ePlayerMode) {
+          switch (UnitGetMode(pUnit)) {
             case Death:
 
             case eD2PlayerAnimMode_ns::GetHit:

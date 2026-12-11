@@ -774,7 +774,7 @@ void __stdcall CmdStopRun() {
     }
 
     _bAlwaysRun = GAME::Game::GetGlobalAlwaysRun();
-    if (!(!_bAlwaysRun && UnitGetType(pUnit) == UNIT_PLAYER && pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Run)) {
+    if (!(!_bAlwaysRun && UnitGetType(pUnit) == UNIT_PLAYER && UnitGetMode(pUnit) == eD2PlayerAnimMode_ns::Run)) {
       return;
     }
 

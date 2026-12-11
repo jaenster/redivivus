@@ -783,7 +783,7 @@ static D2_FORCEINLINE D2BitBufferStrc * A3Q5_GetQuestRecord(::SGAMEDATA * pGame,
 // Slot from objects.txt OperateFn 53.
 // 1.14d mac: 00231721
 BOOL __fastcall OperateFuncSmashCompellingOrb(D2ObjectOperateFnArg * pOperation) {
-    if (!pOperation->sArg.pVictim || pOperation->sArg.pVictim->eAnimMode.ePlayerMode == Death) {
+    if (!pOperation->sArg.pVictim || UnitGetMode(pOperation->sArg.pVictim) == Death) {
       D2UnitStrc* pWeapon = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pOperation->pAttacker->pInventory);
       if (pWeapon && D2Common::ITEMS::Items::GetItemsTxtCode(pWeapon) == 0x20326671) {
         D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pOperation->sArg.pGame, QUESTINT_TheBlackenedTemple);

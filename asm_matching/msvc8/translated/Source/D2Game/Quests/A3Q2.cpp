@@ -289,7 +289,7 @@ void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestA
 // 1.14d mac: 0022df5f
 BOOL __fastcall OperateFuncUseStairDirect(D2ObjectOperateFnArg * pOperation) {
     D2UnitStrc* pVictim = pOperation->sArg.pVictim;
-    if (pVictim && pVictim->eAnimMode.ePlayerMode == Walk) {
+    if (pVictim && UnitGetMode(pVictim) == Walk) {
       A2Q6::TakeStairs(pOperation);
     }
 

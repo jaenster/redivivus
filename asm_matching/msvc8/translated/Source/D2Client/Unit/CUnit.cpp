@@ -385,7 +385,7 @@ static void sSendIdlePlayerMessage(D2UnitStrc * pUnit) {
       return;
     }
 
-    eD2PlayerAnimMode eAnimMode = pUnit->eAnimMode.ePlayerMode;
+    eD2PlayerAnimMode eAnimMode = UnitGetMode(pUnit);
     if (!D2Common::Units::UnitGetRoom(pUnit)) {
       return;
     }
@@ -713,7 +713,7 @@ void __fastcall TurnPlayerToFaceUnit(D2UnitStrc * pUnit) {
     int nTargetY;
     int32_t nTargetX;
     D2UnitStrc* pPlayer = pPlayerUnit;
-    if (!(pPlayer && (pPlayer->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Neutral || pPlayer->eAnimMode.ePlayerMode == TownNeutral))) {
+    if (!(pPlayer && (UnitGetMode(pPlayer) == eD2PlayerAnimMode_ns::Neutral || UnitGetMode(pPlayer) == TownNeutral))) {
       return;
     }
 
@@ -771,7 +771,7 @@ BOOL __fastcall PlayerCanBeInterrupted(D2UnitStrc * pUnit, D2SkillStrc * pSkill)
       return 0;
     }
 
-    switch (pUnit->eAnimMode.ePlayerMode) {
+    switch (UnitGetMode(pUnit)) {
       case Death:
 
       case eD2PlayerAnimMode_ns::GetHit:
@@ -924,7 +924,7 @@ int __fastcall IsActive(D2UnitStrc * pUnit) {
       return 1;
     }
 
-    eD2PlayerAnimMode nAnimMode = pUnit->eAnimMode.ePlayerMode;
+    eD2PlayerAnimMode nAnimMode = UnitGetMode(pUnit);
     switch (UnitGetType(pUnit)) {
       case UNIT_PLAYER:
         if (nAnimMode == Death || nAnimMode == eD2PlayerAnimMode_ns::Dead) {
@@ -950,7 +950,7 @@ int32_t __fastcall IsAlive(D2UnitStrc * pUnit) {
     bool bIsUnflatDead;
     D2ObjectsTxt* pObjectsTxt;
     if (pUnit) {
-    eD2ObjectAnimMode nAnimMode = pUnit->eAnimMode.eObjectMode;
+    eD2ObjectAnimMode nAnimMode = UnitGetMode(pUnit);
     switch (UnitGetType(pUnit)) {
       case UNIT_OBJECT:
         pObjectsTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(GetClassIdInline(pUnit));
@@ -1079,7 +1079,7 @@ uint16_t * __fastcall GetName(D2UnitStrc * pUnit) {
 
     switch (UnitGetType(pUnit)) {
       case UNIT_OBJECT: {
-        if (pUnit->pUnitData.pUnitDataObject->pTxtObjectsLine->OpenWarp && pUnit->eAnimMode.eObjectMode == eD2ObjectAnimMode_ns::Opened) {
+        if (pUnit->pUnitData.pUnitDataObject->pTxtObjectsLine->OpenWarp && UnitGetMode(pUnit) == eD2ObjectAnimMode_ns::Opened) {
           pRoom = D2Common::Units::UnitGetRoom(pUnit);
           pWarpUnit = sIterateUntilWarp((int*)pRoom->pUnitList);
           if (pWarpUnit) {
@@ -1098,7 +1098,7 @@ uint16_t * __fastcall GetName(D2UnitStrc * pUnit) {
         }
 
         if (pUnit->pUnitData.pUnitDataObject->pTxtObjectsLine->IsDoor) {
-          eD2ObjectAnimMode eMode = pUnit->eAnimMode.eObjectMode;
+          eD2ObjectAnimMode eMode = UnitGetMode(pUnit);
           uint16_t nStrId = 0xc9b;
           if (eMode == eD2ObjectAnimMode_ns::Special3 || eMode == eD2ObjectAnimMode_ns::Special2) {
             nStrId = 0xc9c;
@@ -1421,8 +1421,8 @@ void __fastcall SyncPathFromServer(D2UnitStrc * pUnit) {
     pDstPath->dwPrevPathType = pSrcPath->dwPrevPathType;
     pDstPath->nUnitSize = pSrcPath->nUnitSize;
     D2Common::PATH::DynamicPath::SetUnsetFlags0x20(pDstPath, D2Common::PATH::DynamicPath::GetFlags0x20(pSrcPath));
-    eD2PlayerAnimMode eMode = pUnit->eAnimMode.ePlayerMode;
-    eD2PlayerAnimMode eServerMode = pServerUnit->eAnimMode.ePlayerMode;
+    eD2PlayerAnimMode eMode = UnitGetMode(pUnit);
+    eD2PlayerAnimMode eServerMode = UnitGetMode(pServerUnit);
     if (eMode != eServerMode) {
       switch (UnitGetType(pUnit)) {
         case UNIT_PLAYER:
@@ -1596,7 +1596,7 @@ void __fastcall TeleportUnitToPosition(D2UnitStrc * pUnit, int32_t nX, int32_t n
         return;
       }
 
-      eUnitAnimMode = pUnit->eAnimMode.ePlayerMode;
+      eUnitAnimMode = UnitGetMode(pUnit);
       switch (UnitGetType(pUnit)) {
         case UNIT_PLAYER:
           {
@@ -1955,7 +1955,7 @@ static D2_FORCEINLINE int CUNIT_IsActiveInline(D2UnitStrc * pUnit) {
       return 1;
     }
 
-    eD2PlayerAnimMode nAnimMode = pUnit->eAnimMode.ePlayerMode;
+    eD2PlayerAnimMode nAnimMode = UnitGetMode(pUnit);
     switch (UnitGetType(pUnit)) {
       case UNIT_PLAYER:
         if (nAnimMode == Death || nAnimMode == eD2PlayerAnimMode_ns::Dead) {
@@ -2584,7 +2584,7 @@ uint32_t __fastcall HitTestScreen(D2UnitStrc * pUnit, int32_t nClickX, int32_t n
         }
         break;
       case UNIT_ITEM:
-        if (pUnit->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::Run || UI::ui::GetUIFlag(UI_HOLDALT)) {
+        if (UnitGetMode(pUnit) != eD2PlayerAnimMode_ns::Run || UI::ui::GetUIFlag(UI_HOLDALT)) {
           return 0;
         }
         break;
@@ -2600,7 +2600,7 @@ uint32_t __fastcall HitTestScreen(D2UnitStrc * pUnit, int32_t nClickX, int32_t n
           exit(-1);
         }
         if (pObjectTxt->IsDoor) {
-          if (pUnit->eAnimMode.ePlayerMode == Walk || pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::GetHit || pUnit->eAnimMode.ePlayerMode == TownNeutral) {
+          if (UnitGetMode(pUnit) == Walk || UnitGetMode(pUnit) == eD2PlayerAnimMode_ns::GetHit || UnitGetMode(pUnit) == TownNeutral) {
             return sIsClickInSpriteBounds(nClickY, pUnit, pObjectTxt, nClickX);
           }
         } else if (pObjectTxt->CollisionSubst) {
@@ -2630,7 +2630,7 @@ uint32_t __fastcall HitTestScreen(D2UnitStrc * pUnit, int32_t nClickX, int32_t n
     rcBounds.top = 0;
     rcBounds.right = 0;
     rcBounds.bottom = 0;
-    if (UnitGetType(pUnit) == UNIT_PLAYER && UnitGetClass(pUnit) == 4 && pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Sequence) {
+    if (UnitGetType(pUnit) == UNIT_PLAYER && UnitGetClass(pUnit) == 4 && UnitGetMode(pUnit) == eD2PlayerAnimMode_ns::Sequence) {
       return 1;
     }
 
@@ -2844,7 +2844,7 @@ uint32_t __stdcall IsPlayerDead() {
       return 1;
     }
 
-    return (uint32_t)(CUnit::pPlayerUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Dead);
+    return (uint32_t)(UnitGetMode(CUnit::pPlayerUnit) == eD2PlayerAnimMode_ns::Dead);
 }
 
 static void * keep_00463bc0 = (0 ? (sPlaceUnitInRoom(*(int32_t *)0, *(D2RoomStrc * *)0, *(D2UnitStrc * *)0, *(int32_t *)0), (void *)0) : (void *)0);

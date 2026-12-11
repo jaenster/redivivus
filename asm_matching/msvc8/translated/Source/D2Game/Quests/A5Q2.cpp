@@ -440,7 +440,7 @@ void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
         D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &ppAdjacentRooms, &nAdjacentRooms);
         for (uint32_t i = 0; i < (uint32_t)nAdjacentRooms; ++i) {
           for (D2UnitStrc* pUnit = ppAdjacentRooms[i]->pUnitList; pUnit; pUnit = pUnit->pRoomNext) {
-            if (D2Common::Units::GetTypeInline(pUnit) == UNIT_MONSTER && UnitGetClass(pUnit) == MonsterUnitPOW && pUnit->eAnimMode.eMonsterMode != eD2MonsterAnimMode_ns::Dead && pUnit->eAnimMode.eMonsterMode != eD2MonsterAnimMode_ns::Death && D2Common::Collision::GetCollisionDistance(pUnit, pQuestArgs->pTarget) < 15) {
+            if (D2Common::Units::GetTypeInline(pUnit) == UNIT_MONSTER && UnitGetClass(pUnit) == MonsterUnitPOW && UnitGetMode(pUnit) != eD2MonsterAnimMode_ns::Dead && UnitGetMode(pUnit) != eD2MonsterAnimMode_ns::Death && D2Common::Collision::GetCollisionDistance(pUnit, pQuestArgs->pTarget) < 15) {
               pA5Q2Data->anWussieMonsterGUIDs[pA5Q2Data->nWussieMonsterCount] = D2Common::Units::GetGUIDInline(pUnit);
               pA5Q2Data->nWussieMonsterCount++;
               pA5Q2Data->nPrisonersFreed++;
@@ -861,7 +861,7 @@ void __fastcall OnBarricadeDestroyed(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
       for (uint32_t nRoom = 0; nRoom < nRoomCount; ++nRoom) {
         D2UnitStrc* pPrisoner = ppAdjacentRooms[nRoom]->pUnitList;
         while (pPrisoner) {
-          if (D2Common::Units::GetTypeInline(pPrisoner) == UNIT_MONSTER && UnitGetClass(pPrisoner) == 0x1b2 && pPrisoner->eAnimMode.eMonsterMode == eD2MonsterAnimMode_ns::Dead && D2Common::Collision::GetCollisionDistance(pPrisoner, pBarricadeUnit) < 15) {
+          if (D2Common::Units::GetTypeInline(pPrisoner) == UNIT_MONSTER && UnitGetClass(pPrisoner) == 0x1b2 && UnitGetMode(pPrisoner) == eD2MonsterAnimMode_ns::Dead && D2Common::Collision::GetCollisionDistance(pPrisoner, pBarricadeUnit) < 15) {
             break;
           }
 

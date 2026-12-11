@@ -465,7 +465,7 @@ static D2_FORCEINLINE BOOL MONSTERAI_IsLiveTargetInline(D2UnitStrc * pTarget) {
     switch (nUnitType) {
       case UNIT_PLAYER:
       case UNIT_MONSTER:
-        return !UNIT::SUnit::CheckForModeZeroDeath(pTarget);
+        return !UnitIsDead(pTarget);
       case UNIT_MISSILE:
         return TRUE;
     }
@@ -487,7 +487,7 @@ D2UnitStrc * __fastcall FindNearestAllyCallback(::SGAMEDATA * pGame, D2UnitStrc 
       return 0;
     }
 
-    _bIsDead = UNIT::SUnit::CheckForModeZeroDeath(pOther);
+    _bIsDead = UnitIsDead(pOther);
     if (_bIsDead) {
       return 0;
     }
@@ -516,7 +516,7 @@ D2UnitStrc * __fastcall FindDyingMonsterCallback(::SGAMEDATA * pGame, D2UnitStrc
     if ((pOther ? UnitGetType(pOther) : UNIT_COUNT) != UNIT_MONSTER) {
       return nullptr;
     }
-    if (pOther->eAnimMode.ePlayerMode != Death) {
+    if (UnitGetMode(pOther) != Death) {
       return nullptr;
     }
 
@@ -559,12 +559,12 @@ static uint32_t __stdcall sCanTargetUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit
       return 0;
     }
 
-    BOOL bCheckResult = UNIT::SUnit::CheckForModeZeroDeath(pTarget);
+    BOOL bCheckResult = UnitIsDead(pTarget);
     if (bCheckResult) {
       return 0;
     }
 
-    bCheckResult = UNIT::SUnit::CheckForModeZeroDeath(pUnit);
+    bCheckResult = UnitIsDead(pUnit);
     if (bCheckResult) {
       return 0;
     }
@@ -617,7 +617,7 @@ static uint32_t __stdcall sIsValidTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit
       return 0;
     }
 
-    BOOL bIsDead = UNIT::SUnit::CheckForModeZeroDeath(pUnit2);
+    BOOL bIsDead = UnitIsDead(pUnit2);
     if (!bIsDead && FlagBit_D2UnitStrc_eUnitFlags_2(pUnit2)) {
       _bCanAttack = UNIT::SUnit::CheckIfCanAttackTarget(pGame, pUnit, pUnit2);
       return _bCanAttack;
@@ -638,7 +638,7 @@ D2UnitStrc * __fastcall ScanTargetsByThreatCallback(::SGAMEDATA * pGame, D2UnitS
     if (!pOther) {
       return 0;
     }
-    if ((int)UnitGetType(pOther) < 0 || (int)UnitGetType(pOther) > 1 || (_bIsDead = UNIT::SUnit::CheckForModeZeroDeath(pOther) , _bIsDead != 0) || !FlagBit_D2UnitStrc_eUnitFlags_2(pOther) || (_bCanAttack = UNIT::SUnit::CheckIfCanAttackTarget(pGame, pUnit, pOther) , !_bCanAttack)) {
+    if ((int)UnitGetType(pOther) < 0 || (int)UnitGetType(pOther) > 1 || (_bIsDead = UnitIsDead(pOther) , _bIsDead != 0) || !FlagBit_D2UnitStrc_eUnitFlags_2(pOther) || (_bCanAttack = UNIT::SUnit::CheckIfCanAttackTarget(pGame, pUnit, pOther) , !_bCanAttack)) {
       int32_t nOtherY;
       if (UnitGetType(pOther) == UNIT_MONSTER && (!pUnit || UnitGetType(pUnit) != UNIT_PLAYER)) {
         nOtherY = D2Common::Stats::StatsEx::StatsGetAlignment(pUnit);
@@ -764,7 +764,7 @@ D2UnitStrc * __fastcall AltHittableTargetCallback(::SGAMEDATA * pGame, D2UnitStr
     uint32_t nThreatLevelOther;
     if (pOther != ppResults->pLOSFlagOrSecondary && pOther && (int)UnitGetType(pOther) >= 0 && (int)UnitGetType(pOther) <= 1) {
       BOOL bIsDead;
-      bIsDead = UNIT::SUnit::CheckForModeZeroDeath(pOther);
+      bIsDead = UnitIsDead(pOther);
       if (!bIsDead && FlagBit_D2UnitStrc_eUnitFlags_2(pOther)) {
         nThreatLevel = UNIT::SUnit::CheckIfCanAttackTarget(pGame, pUnit, pOther);
         if (nThreatLevel) {
@@ -792,7 +792,7 @@ D2UnitStrc * __fastcall NearestClosedDoorCallback(::SGAMEDATA * pGame, int * pSo
     if (pUnit && UnitGetType(pUnit) == UNIT_OBJECT) {
       BOOL bIsDoor;
       bIsDoor = D2Common::Units::IsDoor(pUnit);
-      if (bIsDoor && pUnit->eAnimMode.ePlayerMode == Death) {
+      if (bIsDoor && UnitGetMode(pUnit) == Death) {
         pDistAsUnit = GetDistanceBetween(pUnit, (D2UnitStrc*)pSourceUnit);
         if ((int)pDistAsUnit < (int)ppResults->nBestDistance) {
           ppResults->pBestUnit = pUnit;
@@ -809,7 +809,7 @@ D2UnitStrc * __fastcall FindOwnMinionCorpseCallback(::SGAMEDATA * pGame, D2UnitS
     int _bHasPassiveState;
     bool bHasPassiveState;
     int32_t pDistAsUnit = AI::GetDistance(pUnit, pOther);
-    if (pDistAsUnit <= pScan->nMaxScanRadius && (pOther ? UnitGetType(pOther) : UNIT_COUNT) == UNIT_MONSTER && pOther->eAnimMode.ePlayerMode == Kick && FlagBit_D2UnitStrc_eUnitFlags_1(pOther)) {
+    if (pDistAsUnit <= pScan->nMaxScanRadius && (pOther ? UnitGetType(pOther) : UNIT_COUNT) == UNIT_MONSTER && UnitGetMode(pOther) == Kick && FlagBit_D2UnitStrc_eUnitFlags_1(pOther)) {
       D2UnitStrc* pOwner;
       _bHasPassiveState = D2Common::DATATBLS::ItemStats::StatesHasUdeadFlagState(pOther);
       if (!_bHasPassiveState) {
@@ -836,7 +836,7 @@ D2UnitStrc * __fastcall CountClassInRangeCallback(::SGAMEDATA * pGame, D2UnitStr
       return 0;
     }
 
-    _bIsDead = UNIT::SUnit::CheckForModeZeroDeath(pOther);
+    _bIsDead = UnitIsDead(pOther);
     if (_bIsDead) {
       return 0;
     }
@@ -919,7 +919,7 @@ static D2UnitStrc * __stdcall sForEachCallType2(::SGAMEDATA * pGame, D2MonsterAi
       return 0;
     }
 
-    BOOL bIsTown = UNIT::SUnit::CheckForModeZeroDeath(pUnit);
+    BOOL bIsTown = UnitIsDead(pUnit);
     if (bIsTown) {
       return 0;
     }
@@ -1080,7 +1080,7 @@ uint32_t __fastcall CountNearbyMinionsByClass(uint32_t nUnused, D2UnitStrc * pUn
       return 0;
     }
 
-    BOOL bIsDead = UNIT::SUnit::CheckForModeZeroDeath(pOther);
+    BOOL bIsDead = UnitIsDead(pOther);
     if (bIsDead) {
       return 0;
     }
@@ -1284,7 +1284,7 @@ BOOL __fastcall CanSwitchAi2(D2UnitStrc * pUnit, int32_t nAiSpecialState) {
       return 0;
     }
 
-    if (!D2Common::Units::CheckFlags(pUnit, UNITFLAG_CANBEATTACKED) && !UNIT::SUnit::CheckForModeZeroDeath(pUnit)) {
+    if (!D2Common::Units::CheckFlags(pUnit, UNITFLAG_CANBEATTACKED) && !UnitIsDead(pUnit)) {
       return 0;
     }
 
@@ -1545,7 +1545,7 @@ D2UnitStrc * __fastcall FindBestTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
               }
 
               if (nDist < 55) {
-                if (UNIT::SUnit::CheckForModeZeroDeath(pPlayer)) {
+                if (UnitIsDead(pPlayer)) {
                   nDist = 0x7fffffff;
                 }
 
@@ -1692,7 +1692,7 @@ D2UnitStrc * __fastcall FindTargetAndDistance(::SGAMEDATA * pGame, D2UnitStrc * 
 // 1.14d mac: 001a6a60
 void __fastcall ApplyTerrorToMonster(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTargetMonster, uint32_t nUnused, uint32_t nUnused2, int32_t nTerrorDurationFrames) {
     D2AiGeneralStrc* pMonsterAiGeneral;
-    BOOL bIsDead = UNIT::SUnit::CheckForModeZeroDeath(pTargetMonster);
+    BOOL bIsDead = UnitIsDead(pTargetMonster);
     if (!(!bIsDead && (pTargetMonster ? UnitGetType(pTargetMonster) : UNIT_COUNT) == UNIT_MONSTER)) {
       return;
     }
@@ -1709,7 +1709,7 @@ void __fastcall ApplyTerrorToMonster(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
 
     uint32_t nCheckResult = D2Common::Units::CheckFlags(pTargetMonster, UNITFLAG_CANBEATTACKED);
     if (!nCheckResult) {
-      bIsDead = UNIT::SUnit::CheckForModeZeroDeath(pTargetMonster);
+      bIsDead = UnitIsDead(pTargetMonster);
       if (!bIsDead) {
         return;
       }

@@ -509,7 +509,7 @@ BOOL __fastcall CltDoFuncPalCharge(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t
       D2Common::PATH::DynamicPath::SetDirectionToTarget(pUnit->pPath.pDynamicPath, D2Common::Units::GetXPosFromDynamicPathUnit(pCurrentTarget), D2Common::Units::GetYPosFromDynamicPathUnit(pCurrentTarget), 0);
       return 1;
     } else {
-      UNIT::UnitSnd::PlayAttackSound(pUnit, pUnit->eAnimMode.ePlayerMode, 0);
+      UNIT::UnitSnd::PlayAttackSound(pUnit, UnitGetMode(pUnit), 0);
     }
 
     return 0;

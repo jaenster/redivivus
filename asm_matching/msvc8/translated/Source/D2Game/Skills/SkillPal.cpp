@@ -803,7 +803,7 @@ BOOL __fastcall SrvDoFuncCharge(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skil
     if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER) {
       nRange = 3;
     }
-    if (D2Common::Units::IsInMeleeRange(pUnit, pHitTarget, nRange) && !UNIT::SUnit::CheckForModeZeroDeath(pUnit)) {
+    if (D2Common::Units::IsInMeleeRange(pUnit, pHitTarget, nRange) && !UnitIsDead(pUnit)) {
       D2DamageStrc sDamage;
       memset(&sDamage, 0, sizeof(sDamage));
       if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER) {
@@ -1240,7 +1240,7 @@ BOOL __fastcall SrvDoFuncFistOfTheHeavens(::SGAMEDATA * pGame, D2UnitStrc * pUni
 
 // 1.14d mac: 00275c8e
 void __fastcall OnFreezeExpire(D2UnitStrc * pUnit, eD2States eState, uint32_t dwParam) {
-    BOOL bIsModeZeroDead = UNIT::SUnit::CheckForModeZeroDeath(pUnit);
+    BOOL bIsModeZeroDead = UnitIsDead(pUnit);
     if (bIsModeZeroDead) {
       uint32_t bIsStateActive;
       bIsStateActive = D2Common::DATATBLS::ItemStats::StatesDoesStateStayOnDeath(pUnit, eState);
@@ -1250,7 +1250,7 @@ void __fastcall OnFreezeExpire(D2UnitStrc * pUnit, eD2States eState, uint32_t dw
     }
 
     D2Common::DATATBLS::ItemStats::SetState(pUnit, eState, 0);
-    bIsModeZeroDead = UNIT::SUnit::CheckForModeZeroDeath(pUnit);
+    bIsModeZeroDead = UnitIsDead(pUnit);
     if (!bIsModeZeroDead) {
       D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_shatter, 0);
     }

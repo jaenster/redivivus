@@ -1524,7 +1524,7 @@ static void __stdcall sInitTargetAndRange(D2UnitStrc * pUnit, D2UnitStrc * pUnit
     }
     if (pUnit) {
       BOOL bIsDead;
-      bIsDead = UNIT::SUnit::CheckForModeZeroDeath(pUnit);
+      bIsDead = UnitIsDead(pUnit);
       if (bIsDead) {
         pUnit = 0;
       }
@@ -2872,7 +2872,7 @@ BOOL __fastcall SrvHitFuncActivateObjectOnWallHit(::SGAMEDATA * pGame, D2UnitStr
     if (pRoom) {
       D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(pRoom, 1);
     }
-    if (pUnit_00->eAnimMode.ePlayerMode == Death) {
+    if (UnitGetMode(pUnit_00) == Death) {
       D2ObjectsTxt* pObjTxt;
       D2Common::Units::ChangeAnimMode(pUnit_00, 1);
       pObjTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(GetClassIdInline(pUnit_00));
@@ -4626,7 +4626,7 @@ int __fastcall SrvDoFuncGuidedMissile(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
       return 2;
     }
 
-    _bIsDead = UNIT::SUnit::CheckForModeZeroDeath(pOwner);
+    _bIsDead = UnitIsDead(pOwner);
     if (_bIsDead) {
       return 2;
     }
@@ -4641,7 +4641,7 @@ int __fastcall SrvDoFuncGuidedMissile(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
         pDynamicPath = pUnit->pPath.pDynamicPath;
         pTargetUnit = UNIT::SUnit::GetTargetEx(pGame, pUnit);
         if (pTargetUnit) {
-          _bIsDead = UNIT::SUnit::CheckForModeZeroDeath(pTargetUnit);
+          _bIsDead = UnitIsDead(pTargetUnit);
           if (_bIsDead || (_bCanAttack = UNIT::SUnit::CheckIfCanAttackTarget(pGame, pOwner, pTargetUnit) , !_bCanAttack)) {
             pTargetUnit = 0;
           }
@@ -5292,7 +5292,7 @@ int __fastcall SrvDoFuncBladeCreeper(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     D2UnitStrc* pUnit_00 = UNIT::SUnit::GetOwnerUnit(pGame, pUnit);
     if (pUnit_00) {
       BOOL bOwnerDead;
-      bOwnerDead = UNIT::SUnit::CheckForModeZeroDeath(pUnit_00);
+      bOwnerDead = UnitIsDead(pUnit_00);
       if (!bOwnerDead) {
         sUpdatePathToOwner(pGame, pUnit);
         D2Common::Units::Missile::SetCurrentFrame(pUnit, 10);
@@ -5581,7 +5581,7 @@ int __fastcall SrvDoFuncRecyclerDelay(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     }
 
     D2UnitStrc* pOwner = UNIT::SUnit::GetOwnerUnit(pGame, pUnit);
-    if (!pOwner || UNIT::SUnit::CheckForModeZeroDeath(pOwner)) {
+    if (!pOwner || UnitIsDead(pOwner)) {
       return SrvDoFuncBasicMissile(pGame, pUnit);
     }
 
@@ -5625,7 +5625,7 @@ int __fastcall SrvDoFuncVineRecyclerDelay(::SGAMEDATA * pGame, D2UnitStrc * pUni
     }
 
     D2UnitStrc* pOwner = UNIT::SUnit::GetOwnerUnit(pGame, pUnit);
-    if (!pOwner || UNIT::SUnit::CheckForModeZeroDeath(pOwner)) {
+    if (!pOwner || UnitIsDead(pOwner)) {
       return SrvDoFuncBasicMissile(pGame, pUnit);
     }
 
@@ -5665,7 +5665,7 @@ int __fastcall SrvDoFuncRabiesPlague(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 
     D2UnitStrc* pTarget = UNIT::SUnit::FindUnitFromTable(pGame, D2Common::Units::Missile::GetTargetX(pUnit), D2Common::Units::Missile::GetTargetY(pUnit));
     D2UnitStrc* pOwner = UNIT::SUnit::GetOwnerUnit(pGame, pUnit);
-    if (!pTarget || !pOwner || UNIT::SUnit::CheckForModeZeroDeath(pOwner) || D2Common::Units::Missile::GetCurrentFrame(pUnit) < 0) {
+    if (!pTarget || !pOwner || UnitIsDead(pOwner) || D2Common::Units::Missile::GetCurrentFrame(pUnit) < 0) {
       Hits(pGame, pUnit, nullptr, 1);
       return 2;
     }

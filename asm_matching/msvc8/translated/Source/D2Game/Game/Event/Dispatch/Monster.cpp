@@ -159,7 +159,7 @@ D2_INLINE void __fastcall DefaultCallback(::SGAMEDATA * pGame, D2UnitStrc * pUni
       case UNITEVENTCALLBACK_REMOVESTATE:
         break;
       default:
-        if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_freeze) && !UNIT::SUnit::CheckForModeZeroDeath(pUnit)) {
+        if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_freeze) && !UnitIsDead(pUnit)) {
           return;
         }
         break;
@@ -218,7 +218,7 @@ void __fastcall EndOfFrameAiDispatch(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     0x1
 }; D2_STATIC_GUARD(UnknownModeValueArray, "D2Game::GAME::Event::Dispatch::Monster::EndOfFrameAiDispatch::UnknownModeValueArray");
 
-    const eD2MonsterAnimMode eAnimMode = !pUnit ? eD2MonsterAnimMode_ns::Death : pUnit->eAnimMode.eMonsterMode;
+    const eD2MonsterAnimMode eAnimMode = !pUnit ? eD2MonsterAnimMode_ns::Death : UnitGetMode(pUnit);
     const int32_t nClassBaseId = D2Common::Units::GetTypeInline(pUnit) == UNIT_MONSTER ? MONSTER_GetClassBaseIdInline(UnitGetClass(pUnit)) : -1;
     const int32_t nBaseId = D2Common::DATATBLS::MonsterTbls::ValidateClassIdInline(nClassBaseId);
     const D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nClassBaseId);
@@ -261,7 +261,7 @@ void __fastcall EndOfFrameAiDispatch(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 
     if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_uninterruptable)) {
       UNIT::SUnit::SetUninterruptableState(pUnit, 0);
-      if (UNIT::SUnit::CheckForModeZeroDeath(pUnit)) {
+      if (UnitIsDead(pUnit)) {
         return;
       }
     }
@@ -298,7 +298,7 @@ void __fastcall MonmodeEndTrappedSoulAttack(::SGAMEDATA * pGame, D2UnitStrc * pU
     D2Game::Monster::MonsterMode::ExecuteLifecycleTransition(pGame, &sMonsterKill, 1);
     BOOL eState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_freeze);
     if (eState) {
-      eState = UNIT::SUnit::CheckForModeZeroDeath(pUnit);
+      eState = UnitIsDead(pUnit);
       if (!eState) {
         return;
       }
@@ -331,7 +331,7 @@ void __fastcall MonmodeEndTrappedSoulSkill(::SGAMEDATA * pGame, D2UnitStrc * pUn
     D2Game::Monster::MonsterMode::ExecuteLifecycleTransition(pGame, &sMonsterKill, 1);
     BOOL eState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_freeze);
     if (eState) {
-      eState = UNIT::SUnit::CheckForModeZeroDeath(pUnit);
+      eState = UnitIsDead(pUnit);
       if (!eState) {
         return;
       }

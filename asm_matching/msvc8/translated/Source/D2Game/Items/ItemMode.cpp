@@ -320,7 +320,7 @@ void __fastcall StatsListExFuncCallback(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
         } else {
           eD2UnitType eUnitType = UnitGetType(pUnit);
           int nClassId = UnitGetClass(pUnit);
-          int nAnimMode = (int)pUnit->eAnimMode.ePlayerMode;
+          int nAnimMode = (int)UnitGetMode(pUnit);
           D2Common::Skills::GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nAnimMode, ".\\ITEMS\\ItemMode.cpp", 0x130);
           if (eUnitType == UNIT_PLAYER && nClassId == (uint16_t)eSkill) {
             SKILLS::SkillsServer::ApplyAllPassiveStates(pUnit);
@@ -335,7 +335,7 @@ void __fastcall StatsListExFuncCallback(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
         } else {
           eD2UnitType eUnitType = UnitGetType(pUnit);
           int nClassId = UnitGetClass(pUnit);
-          int nAnimMode = (int)pUnit->eAnimMode.ePlayerMode;
+          int nAnimMode = (int)UnitGetMode(pUnit);
           D2Common::Skills::GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nAnimMode, ".\\ITEMS\\ItemMode.cpp", 0x145);
           if (eUnitType == UNIT_PLAYER && nClassId == (uint16_t)eSkill >> 3) {
             SKILLS::SkillsServer::ApplyAllPassiveStates(pUnit);
@@ -413,7 +413,7 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_12(D2UnitStrc * p) 
 
 // 1.14d mac: 001b6418
 void __fastcall SendDropItemPacket(D2UnitStrc * pUnit, D2ClientStrc * pClient) {
-    if (!(pUnit && !FlagBit_D2UnitStrc_eUnitFlags_4(pUnit) && pUnit->eAnimMode.eItemMode == eD2ItemAnimMode_ns::Ground)) {
+    if (!(pUnit && !FlagBit_D2UnitStrc_eUnitFlags_4(pUnit) && UnitGetMode(pUnit) == eD2ItemAnimMode_ns::Ground)) {
       return;
     }
 
@@ -1238,7 +1238,7 @@ void __fastcall PickToCursor(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nIte
       if (!(pItem && UnitGetType(pItem) == UNIT_ITEM)) {
         return;
       }
-      if (pItem->eAnimMode.eItemMode != eD2ItemAnimMode_ns::Ground) {
+      if (UnitGetMode(pItem) != eD2ItemAnimMode_ns::Ground) {
         *pbResult = 1;
         return;
       }
@@ -2086,7 +2086,7 @@ BOOL __fastcall SpecialItemsBonuses(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWO
       return 0;
     }
 
-    if (pItem->eAnimMode.eItemMode != eD2ItemAnimMode_ns::Container || !D2Common::ITEMS::Items::IsUseable(pItem)) {
+    if (UnitGetMode(pItem) != eD2ItemAnimMode_ns::Container || !D2Common::ITEMS::Items::IsUseable(pItem)) {
       *bResult = 1;
       return 0;
     }
@@ -2421,7 +2421,7 @@ BOOL __fastcall TryPlaceInBelt(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nI
       if (UnitGetType(pBeltItem) != UNIT_ITEM) {
         return 0;
       }
-      if (pBeltItem->eAnimMode.eItemMode != eD2ItemAnimMode_ns::Cursor) {
+      if (UnitGetMode(pBeltItem) != eD2ItemAnimMode_ns::Cursor) {
         *pbResultSaved = 1;
         return 0;
       }
@@ -2494,7 +2494,7 @@ BOOL __fastcall BeltSwapItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nIte
       *pbBadParams = 0;
       SendStackableUsagePackets(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x1290);
       pNewItem = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nItemGUID);
-      if (!(pNewItem && UnitGetType(pNewItem) == UNIT_ITEM && pNewItem->eAnimMode.eItemMode == eD2ItemAnimMode_ns::Cursor)) {
+      if (!(pNewItem && UnitGetType(pNewItem) == UNIT_ITEM && UnitGetMode(pNewItem) == eD2ItemAnimMode_ns::Cursor)) {
         return 0;
       }
 
@@ -2507,7 +2507,7 @@ BOOL __fastcall BeltSwapItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nIte
       if (!(pExistingBeltItem && UnitGetType(pExistingBeltItem) == UNIT_ITEM)) {
         return 0;
       }
-      const eD2ItemAnimMode eBeltMode = pExistingBeltItem->eAnimMode.eItemMode;
+      const eD2ItemAnimMode eBeltMode = UnitGetMode(pExistingBeltItem);
       if (eBeltMode != eD2ItemAnimMode_ns::Belt) {
         *pbBadParams = 1;
         return 0;
@@ -2691,7 +2691,7 @@ BOOL __fastcall InsertScrollIntoBook(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DW
       return 0;
     }
 
-    if (pScroll->eAnimMode.eItemMode != eD2ItemAnimMode_ns::Ground && pScroll->eAnimMode.eItemMode != eD2ItemAnimMode_ns::Cursor || !D2Common::ITEMS::Items::ITEMSIsA(pScroll, ITEMTYPE_Scroll)) {
+    if (UnitGetMode(pScroll) != eD2ItemAnimMode_ns::Ground && UnitGetMode(pScroll) != eD2ItemAnimMode_ns::Cursor || !D2Common::ITEMS::Items::ITEMSIsA(pScroll, ITEMTYPE_Scroll)) {
       *pbBadParams = 1;
       return 0;
     }
@@ -2706,7 +2706,7 @@ BOOL __fastcall InsertScrollIntoBook(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DW
       return 0;
     }
 
-    if (pBook->eAnimMode.eItemMode != eD2ItemAnimMode_ns::Container || D2Common::ITEMS::Items::GetItemDataType(pBook) != ITEMTYPE_Book) {
+    if (UnitGetMode(pBook) != eD2ItemAnimMode_ns::Container || D2Common::ITEMS::Items::GetItemDataType(pBook) != ITEMTYPE_Book) {
       *pbBadParams = 1;
       return 0;
     }
@@ -3167,7 +3167,7 @@ void __fastcall RebuildBookScrollSkillQuantities(::SGAMEDATA * pGameStrc, D2Unit
     do {
       pNextItem = D2Common::INVENTORY::Inventory::GetNextItem(pCurItem);
       pCurItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pCurItem);
-      if (!pCurItem || pCurItem->eAnimMode.eItemMode == eD2ItemAnimMode_ns::Container) {
+      if (!pCurItem || UnitGetMode(pCurItem) == eD2ItemAnimMode_ns::Container) {
         ResetBookScrollSkillQuantity(pUnit, pCurItem);
         eInvPage = D2Common::ITEMS::Items::GetContainingInventoryPage(pCurItem);
         if (eInvPage == INVPAGE_INVENTORY) {
@@ -3186,7 +3186,7 @@ void __fastcall RebuildBookScrollSkillQuantities(::SGAMEDATA * pGameStrc, D2Unit
     while (pCurItem) {
       pNextItem = D2Common::INVENTORY::Inventory::GetNextItem(pCurItem);
       pExpiredScrollItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pCurItem);
-      if ((!pExpiredScrollItem || pExpiredScrollItem->eAnimMode.eItemMode == eD2ItemAnimMode_ns::Container) && D2Common::ITEMS::Items::GetContainingInventoryPage(pExpiredScrollItem) == INVPAGE_INVENTORY) {
+      if ((!pExpiredScrollItem || UnitGetMode(pExpiredScrollItem) == eD2ItemAnimMode_ns::Container) && D2Common::ITEMS::Items::GetContainingInventoryPage(pExpiredScrollItem) == INVPAGE_INVENTORY) {
         sUpdateItemSkill(1, pExpiredScrollItem, pUnit);
         if (!--nExpiredScrollCount) {
           return;
@@ -3327,7 +3327,7 @@ void __fastcall UpdatePlayerItemState(::SGAMEDATA * pGame, D2UnitStrc * pUnit, i
 // 1.14d mac: 001bea91
 void __fastcall SetItemIdentified(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pOwner) {
     D2Common::ITEMS::Items::EditItemDataItemFlag(pUnit, ITEMFLAG_IDENTIFIED, 1);
-    if (!(!pUnit || pUnit->eAnimMode.eItemMode == eD2ItemAnimMode_ns::Container)) {
+    if (!(!pUnit || UnitGetMode(pUnit) == eD2ItemAnimMode_ns::Container)) {
       return;
     }
 
@@ -3507,7 +3507,7 @@ static D2_FORCEINLINE int ITEMMODE_ItemToInventoryInline(char* szSourceFile, int
 
     SendStackableUsagePackets(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x87b);
     D2UnitStrc* pItem = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nItemGUID);
-    if (!pItem || UnitGetType(pItem) != UNIT_ITEM || pItem->eAnimMode.eItemMode != eD2ItemAnimMode_ns::Cursor) {
+    if (!pItem || UnitGetType(pItem) != UNIT_ITEM || UnitGetMode(pItem) != eD2ItemAnimMode_ns::Cursor) {
       return 0;
     }
 
@@ -3607,7 +3607,7 @@ int __fastcall ItemToInventory(char * szSourceFile, int32_t bAutoPlaceGrid2, ::S
     if (UnitGetType(pItem) != UNIT_ITEM) {
       return 0;
     }
-    if (pItem->eAnimMode.eItemMode != eD2ItemAnimMode_ns::Cursor) {
+    if (UnitGetMode(pItem) != eD2ItemAnimMode_ns::Cursor) {
       return 0;
     }
 
@@ -3747,7 +3747,7 @@ BOOL __fastcall TakeItemToCursor(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD 
         }
       }
     }
-    if (pItem->eAnimMode.eItemMode != eD2ItemAnimMode_ns::Container) {
+    if (UnitGetMode(pItem) != eD2ItemAnimMode_ns::Container) {
       *pdwResult = 1;
       return 0;
     }
@@ -3861,7 +3861,7 @@ BOOL __fastcall EquipItemToBodyLoc(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWOR
       return 0;
     }
 
-    if (pItem->eAnimMode.eItemMode != eD2ItemAnimMode_ns::Cursor) {
+    if (UnitGetMode(pItem) != eD2ItemAnimMode_ns::Cursor) {
       if (pbBadParams) {
         *pbBadParams = 1;
       }
@@ -4119,7 +4119,7 @@ BOOL __fastcall Swap2HandItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nIt
     if (UnitGetType(pItem) != UNIT_ITEM) {
       return 0;
     }
-    if (pItem->eAnimMode.eItemMode != eD2ItemAnimMode_ns::Cursor) {
+    if (UnitGetMode(pItem) != eD2ItemAnimMode_ns::Cursor) {
       *pbBadParams = 0;
       return 0;
     }
@@ -4142,7 +4142,7 @@ BOOL __fastcall Swap2HandItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nIt
     if (!pBodyLocItem) {
       goto lFailed;
     }
-    if (pBodyLocItem->eAnimMode.eItemMode != eD2ItemAnimMode_ns::Equipment) {
+    if (UnitGetMode(pBodyLocItem) != eD2ItemAnimMode_ns::Equipment) {
 lFailed:
       *pbBadParams = 1;
       return 0;
@@ -4234,7 +4234,7 @@ BOOL __fastcall EquipItemToBodyLoc2(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWO
 
     *pOutToken = 0;
     D2UnitStrc* pItem = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nItemGUID);
-    if (!pItem || UnitGetType(pItem) != UNIT_ITEM || pItem->eAnimMode.eItemMode != eD2ItemAnimMode_ns::Cursor) {
+    if (!pItem || UnitGetType(pItem) != UNIT_ITEM || UnitGetMode(pItem) != eD2ItemAnimMode_ns::Cursor) {
       return 0;
     }
 
@@ -4318,7 +4318,7 @@ BOOL __fastcall EquipItemToBodyLoc2(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWO
       exit(-1);
     }
 
-    if (pEquipped->eAnimMode.eItemMode != eD2ItemAnimMode_ns::Equipment) {
+    if (UnitGetMode(pEquipped) != eD2ItemAnimMode_ns::Equipment) {
       *pOutToken = 1;
       return 0;
     }
@@ -4570,7 +4570,7 @@ int __fastcall ExchangeInventoryItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DW
     *pbBadParams = 0;
     SendStackableUsagePackets(pUnit, ".\\ITEMS\\ItemMode.cpp", 0xec6);
     D2UnitStrc* pSrcItem = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nCursorItemGUID);
-    if (!pSrcItem || UnitGetType(pSrcItem) != UNIT_ITEM || pSrcItem->eAnimMode.eItemMode != eD2ItemAnimMode_ns::Cursor) {
+    if (!pSrcItem || UnitGetType(pSrcItem) != UNIT_ITEM || UnitGetMode(pSrcItem) != eD2ItemAnimMode_ns::Cursor) {
       return 0;
     }
 
@@ -4597,7 +4597,7 @@ int __fastcall ExchangeInventoryItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DW
       return 0;
     }
 
-    if (pDestItem->eAnimMode.eItemMode != eD2ItemAnimMode_ns::Container) {
+    if (UnitGetMode(pDestItem) != eD2ItemAnimMode_ns::Container) {
       return 0;
     }
 
@@ -4731,8 +4731,8 @@ BOOL __fastcall UseItemOnItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t n
       return 0;
     }
 
-    const eD2ItemAnimMode eTargetAnimMode = pTargetItem->eAnimMode.eItemMode;
-    const eD2ItemAnimMode eScrollAnimMode = pScrollItem->eAnimMode.eItemMode;
+    const eD2ItemAnimMode eTargetAnimMode = UnitGetMode(pTargetItem);
+    const eD2ItemAnimMode eScrollAnimMode = UnitGetMode(pScrollItem);
     if (eTargetAnimMode != eD2ItemAnimMode_ns::Container && eTargetAnimMode != eD2ItemAnimMode_ns::Equipment) {
       if (eScrollAnimMode == eD2ItemAnimMode_ns::Belt) {
         SendStackableUsagePackets(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x1010);
@@ -4839,7 +4839,7 @@ BOOL __fastcall BeltTakeItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nIte
         return 0;
       }
       if (UnitGetType(pItem) == UNIT_ITEM) {
-        if (pItem->eAnimMode.eItemMode != eD2ItemAnimMode_ns::Belt) {
+        if (UnitGetMode(pItem) != eD2ItemAnimMode_ns::Belt) {
           *pdwResult = 1;
           return 0;
         }
@@ -4894,7 +4894,7 @@ BOOL __fastcall UseItemAtCoords(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD n
       return 0;
     }
 
-    if (pItem->eAnimMode.eItemMode != eD2ItemAnimMode_ns::Belt || !D2Common::ITEMS::Items::IsUseable(pItem)) {
+    if (UnitGetMode(pItem) != eD2ItemAnimMode_ns::Belt || !D2Common::ITEMS::Items::IsUseable(pItem)) {
       *pbBadItem = 1;
       return 0;
     }
@@ -5000,7 +5000,7 @@ BOOL __fastcall PutItemInItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nIt
       return 0;
     }
 
-    if (pSocketable->eAnimMode.eItemMode != eD2ItemAnimMode_ns::Cursor) {
+    if (UnitGetMode(pSocketable) != eD2ItemAnimMode_ns::Cursor) {
       *pnOutResult = 1;
       return 0;
     }
@@ -5019,7 +5019,7 @@ BOOL __fastcall PutItemInItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nIt
       return 0;
     }
 
-    if (bCheckAnimMode && pContainer->eAnimMode.eItemMode != eD2ItemAnimMode_ns::Container && pContainer->eAnimMode.eItemMode != eD2ItemAnimMode_ns::Equipment) {
+    if (bCheckAnimMode && UnitGetMode(pContainer) != eD2ItemAnimMode_ns::Container && UnitGetMode(pContainer) != eD2ItemAnimMode_ns::Equipment) {
       return 0;
     }
 
@@ -5126,7 +5126,7 @@ BOOL __fastcall PlaceItemInCube(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t
       return 0;
     }
 
-    if (pCursorItem->eAnimMode.eItemMode != eD2ItemAnimMode_ns::Ground && pCursorItem->eAnimMode.eItemMode != eD2ItemAnimMode_ns::Cursor) {
+    if (UnitGetMode(pCursorItem) != eD2ItemAnimMode_ns::Ground && UnitGetMode(pCursorItem) != eD2ItemAnimMode_ns::Cursor) {
       *eResult = 1;
       return 0;
     }
@@ -5173,7 +5173,7 @@ BOOL __fastcall EquipStoredItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t
     if (UnitGetType(pItem) != UNIT_ITEM) {
       return 0;
     }
-    if (pItem->eAnimMode.eItemMode != eD2ItemAnimMode_ns::Container) {
+    if (UnitGetMode(pItem) != eD2ItemAnimMode_ns::Container) {
       return 0;
     }
 
@@ -5583,7 +5583,7 @@ void __fastcall RemoveItemFromCurrentLocation(::SGAMEDATA * pGame, D2UnitStrc * 
       return;
     }
 
-    switch (pItem->eAnimMode.eItemMode) {
+    switch (UnitGetMode(pItem)) {
       case Container:
         {
           D2Common::ITEMS::Items::SetItemDataPreviousPage(pItem, D2Common::ITEMS::Items::GetContainingInventoryPage(pItem));
@@ -5648,7 +5648,7 @@ BOOL __fastcall PickToInventory(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD i
     }
 
     if (UnitGetType(pItem) == UNIT_ITEM) {
-      if (pItem->eAnimMode.eItemMode != eD2ItemAnimMode_ns::Ground) {
+      if (UnitGetMode(pItem) != eD2ItemAnimMode_ns::Ground) {
         *pbResult = 1;
         return 0;
       }
@@ -5817,7 +5817,7 @@ void __fastcall DropItemFromPlayer(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWOR
 
       SendStackableUsagePackets(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x837);
       pItem = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nItemGUID);
-      if (!(pItem && UnitGetType(pItem) == UNIT_ITEM && pItem->eAnimMode.eItemMode == eD2ItemAnimMode_ns::Cursor)) {
+      if (!(pItem && UnitGetType(pItem) == UNIT_ITEM && UnitGetMode(pItem) == eD2ItemAnimMode_ns::Cursor)) {
         return;
       }
 
@@ -5873,7 +5873,7 @@ BOOL __fastcall EquipItemToSwapBodyLoc(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
       return 0;
     }
 
-    if (pItem->eAnimMode.eItemMode != eD2ItemAnimMode_ns::Cursor) {
+    if (UnitGetMode(pItem) != eD2ItemAnimMode_ns::Cursor) {
       *pbBadParams = 1;
       return 0;
     }
@@ -6004,7 +6004,7 @@ BOOL __fastcall Transmorgify(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc
         exit(-1);
       }
 
-      if (pItem->eAnimMode.eItemMode == eD2ItemAnimMode_ns::Container) {
+      if (UnitGetMode(pItem) == eD2ItemAnimMode_ns::Container) {
         D2ItemGenContextStrc sItemGenCtx;
         sInitItemCreateContext(nTmogClassId, pGame, pItem, &sItemGenCtx);
         sConsumeItem(pGame, pUnit, pItem);

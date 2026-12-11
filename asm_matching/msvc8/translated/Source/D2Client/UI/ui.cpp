@@ -3372,7 +3372,7 @@ static void __stdcall sFormatPlayerNameAndStatus(D2UnitStrc * pUnit, uint16_t * 
     int nRoster1GUID;
     char* pRosterName = GAME::Roster::GetPlayerRosterName(pUnit);
     char* pszRosterNameCopy = pRosterName;
-    if (pUnit && pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Dead) {
+    if (pUnit && UnitGetMode(pUnit) == eD2PlayerAnimMode_ns::Dead) {
       uint16_t wszDeadName[128];
       *pnHpBarValue = 0;
       for (nUnitGUID = 0; nUnitGUID < 0x80; nUnitGUID++) {
@@ -3446,7 +3446,7 @@ static uint32_t __stdcall sGetRosterPlayerInfoForDisplay(uint16_t * wszText, int
     if (nRosterGUID == -1) {
       return 0;
     }
-    if (!(pPetEntry && pPetEntry->eAnimMode.ePlayerMode != Death && pPetEntry->eAnimMode.ePlayerMode != Kick)) {
+    if (!(pPetEntry && UnitGetMode(pPetEntry) != Death && UnitGetMode(pPetEntry) != Kick)) {
       return 1;
     }
 
@@ -3978,7 +3978,7 @@ static D2_INLINE uint32_t sHandleKeyInputAndDismiss(int32_t nKeyAction, int32_t 
         if (!pPlayerUnit_lcl) {
           return 0;
         }
-        if (UnitGetType(pPlayerUnit_lcl) == UNIT_PLAYER && pPlayerUnit_lcl->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Dead) {
+        if (UnitGetType(pPlayerUnit_lcl) == UNIT_PLAYER && UnitGetMode(pPlayerUnit_lcl) == eD2PlayerAnimMode_ns::Dead) {
           UNIT::CUnit::ClearDeadSetAttackable(pPlayerUnit_lcl);
           GAME::Msg::D2GSSendCmd(0x41);
           bTextScrolling = ClientModeInGame::IsHardcoreCharacter();
@@ -4733,7 +4733,7 @@ void __fastcall DrawMonsterHealthBar(D2UnitStrc * pUnit) {
       D2Lang::Unicode::UNISYS::toUnicode(wszNameBuf, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
       D2Lang::Unicode::UNISYS::toUnicode(wszNameBuf, UNIT::CUnit::GetName(pUnit));
       D2Lang::Unicode::UNISYS::toUnicode(wszNameBuf, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
-      if (pUnit && pUnit->eAnimMode.ePlayerMode == Kick) {
+      if (pUnit && UnitGetMode(pUnit) == Kick) {
         if (D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(D2Common::Units::UnitGetRoom(pUnit))) {
           return;
         }
