@@ -1,4 +1,6 @@
+4	Redivivus/Server/test/engine/d2game_players/scmd_simple_test.cpp
 2	Redivivus/Server/test/engine/itemroll_test.cpp
+1	Redivivus/Server/test/engine/storm/sstr_test.cpp
 2	Redivivus/Server/test/server_test.c
 1	Redivivus/d2_control.cpp
 1	Redivivus/d2_patch.cpp
