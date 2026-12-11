@@ -8,10 +8,11 @@
  * that a run without data reports RD_ERR_DATA, then says the rest was skipped. With the 1.14d
  * MPQs (D2_MPQ_DIR, or RD_TEST_DATA_DIR) it also runs the server: it creates a game from another
  * thread through rd_server_post, lists, reads and refuses to duplicate it, closes a second one,
- * and, given a character (RD_TEST_D2S, a .d2s file; POSIX only), plays a client's join over
- * TCP so the engine drives the realm: the token lookup (validate_join), the character load
- * answered from another thread, the player entering, leaving and being saved, and the save
- * coming back as the same character. The data is never shipped: it is the tester's own.
+ * and (POSIX only) plays a client's join over TCP so the engine drives the realm: the token
+ * lookup (validate_join), the character load answered from another thread, the player entering,
+ * leaving and being saved (or found unchanged), and the save coming back as the same character.
+ * The character is a new one the engine makes from a bare header, or the tester's own .d2s
+ * (RD_TEST_D2S). The data is never shipped: it is the tester's own.
  *
  *   redivivus_server_test            exit 0: passed (or passed what it could, and said so)
  */
@@ -331,11 +332,6 @@ static int32_t RD_CALL OnTick(void * pUser) {
             CHECK_EQ(rd_game_close(r->pServer, gnSecondGame), RD_ERR_NOT_FOUND);
             CHECK_EQ(rd_game_list(r->pServer, NULL, 0), 1);
             CHECK_EQ(rd_player_kick(r->pServer, "Nobody"), RD_ERR_NOT_FOUND);
-            if (!r->nSaveSize) {
-                printf("SKIP: no character (RD_TEST_D2S), the join is not played\n");
-                Advance(STEP_CLOSE);
-                return 0;
-            }
 #if defined(RD_TEST_CLIENT)
             Advance(STEP_CONNECT);
 #else
@@ -436,6 +432,16 @@ static void RD_CALL QuietLog(void * pUser, int32_t nLevel, const char * szMessag
     fflush(stdout);
 }
 
+static void FixChecksum(uint8_t * p, uint32_t n) {
+    uint32_t nSum = 0, i;
+    memset(p + 0x0c, 0, 4);
+    for (i = 0; i < n; i++) {
+        nSum = ((nSum << 1) | (nSum >> 31)) + p[i];
+    }
+    p[0x0c] = (uint8_t)nSum; p[0x0d] = (uint8_t)(nSum >> 8);
+    p[0x0e] = (uint8_t)(nSum >> 16); p[0x0f] = (uint8_t)(nSum >> 24);
+}
+
 static int ReadSave(const char * szPath) {
     FILE * f = fopen(szPath, "rb");
     size_t n;
@@ -452,6 +458,31 @@ static int ReadSave(const char * szPath) {
     gRealm.nCharStatus = gRealm.aSave[0x24];
     gRealm.nCharClass = gRealm.aSave[0x28];
     return 1;
+}
+
+/* Without RD_TEST_D2S: a character the realm has just made, as a realm hands one to the game
+ * server. Only the .d2s header, with status bit 0 set ("new"): the engine's header parse
+ * (ParseHeaderAndCreateUnit) answers 2 at a header that ends the file, and the load builds a
+ * fresh character of the class (sCreateNewCharacter). An expansion sorceress, level 1. */
+#define TEST_NEW_CHAR_NAME "Rdtest"
+#define TEST_D2S_HEADER_SIZE 0x14f
+static void MakeNewCharacter(void) {
+    uint8_t * p = gRealm.aSave;
+    const uint32_t nSize = TEST_D2S_HEADER_SIZE;
+    const uint32_t nStatus = RD_STATUS_EXPANSION | 0x01;
+    memset(p, 0, nSize);
+    p[0x00] = 0x55; p[0x01] = 0xaa; p[0x02] = 0x55; p[0x03] = 0xaa;
+    p[0x04] = 0x60;  /* the 1.10+ file version */
+    p[0x08] = (uint8_t)nSize; p[0x09] = (uint8_t)(nSize >> 8);
+    memcpy(p + 0x14, TEST_NEW_CHAR_NAME, strlen(TEST_NEW_CHAR_NAME));
+    p[0x24] = (uint8_t)nStatus;
+    p[0x28] = RD_CLASS_SORCERESS;
+    p[0x2b] = 1;     /* level */
+    FixChecksum(p, nSize);
+    gRealm.nSaveSize = nSize;
+    CopyName(gRealm.szCharName, sizeof(gRealm.szCharName), TEST_NEW_CHAR_NAME);
+    gRealm.nCharStatus = RD_STATUS_EXPANSION;
+    gRealm.nCharClass = RD_CLASS_SORCERESS;
 }
 
 /* ---------------------------------------------------------------------------------------
@@ -491,7 +522,7 @@ typedef struct TestClient {
     int nGameIndex;      /* the game of this round */
     int bAuthorised;     /* the realm issued the join for nGameIndex */
     /* what the realm saw for it */
-    int nValidate, nLoad, nEnter, nLeave, nSave;
+    int nValidate, nLoad, nEnter, nLeave, nSave, nUnchanged;
     int nLoadsSeen;
     /* the stream of the current connection */
     uint8_t aIn[8192];
@@ -575,16 +606,6 @@ static int HuffFirstByte(const uint8_t * p, size_t n) {
 }
 
 /* The .d2s checksum: each byte added to the sum rotated left by one, the field itself zero. */
-static void FixChecksum(uint8_t * p, uint32_t n) {
-    uint32_t nSum = 0, i;
-    memset(p + 0x0c, 0, 4);
-    for (i = 0; i < n; i++) {
-        nSum = ((nSum << 1) | (nSum >> 31)) + p[i];
-    }
-    p[0x0c] = (uint8_t)nSum; p[0x0d] = (uint8_t)(nSum >> 8);
-    p[0x0e] = (uint8_t)(nSum >> 16); p[0x0f] = (uint8_t)(nSum >> 24);
-}
-
 static TestClient * ClientByName(const char * szName) {
     int i;
     for (i = 0; gpScn && i < gpScn->nClients; i++) {
@@ -666,6 +687,18 @@ static void RD_CALL ScnSave(void * pUser, const rd_character_save * s) {
         memcpy(c->aSave, s->data, s->size);
         c->nSaveSize = s->size;
     }
+}
+
+/* The engine found the character as the realm holds it (SaveToFileBnet compares the new save
+ * with the one delivered, less its checksum, times and seed) and saved nothing. */
+static void RD_CALL ScnUnchanged(void * pUser, const char * szChar, const char * szAccount) {
+    TestClient * c = ClientByName(szChar);
+    (void)pUser;
+    if (!c) {
+        return;
+    }
+    c->nUnchanged++;
+    CHECK(strcmp(szAccount, c->szAccount) == 0);
 }
 
 static void RD_CALL ScnRelease(void * pUser, rd_game_id nGame, const char * szChar, const char * szAccount) {
@@ -1000,6 +1033,7 @@ static int RunScenario(const Scenario * pScn) {
     tRealm.validate_join = ScnValidate;
     tRealm.load_character = ScnLoad;
     tRealm.save_character = ScnSave;
+    tRealm.character_unchanged = ScnUnchanged;
     tRealm.release_character = ScnRelease;
     tRealm.on_player_enter = ScnEnter;
     tRealm.on_player_leave = ScnLeave;
@@ -1026,7 +1060,8 @@ static int RunScenario(const Scenario * pScn) {
             CHECK_EQ(c->nValidate, pScn->nRounds);
             CHECK_EQ(c->nEnter, pScn->nRounds);
             CHECK_EQ(c->nLeave, pScn->nRounds);
-            CHECK(c->nSave >= 1);
+            /* Every leave saves the character or reports it unchanged. */
+            CHECK(c->nSave + c->nUnchanged >= pScn->nRounds);
             nEntered += c->nEnter;
         }
         printf("[%s] %d games, %d clients: %d of %d joins entered (port %u, %s stream)\n", pScn->szName, pScn->nGames,
@@ -1089,9 +1124,13 @@ int main(void) {
     rd_game_id nGame = 0;
 
     memset(&gRealm, 0, sizeof(gRealm));
-    if (szSave && *szSave && !ReadSave(szSave)) {
-        fprintf(stderr, "FAIL: %s is not a .d2s\n", szSave);
-        return 1;
+    if (szSave && *szSave) {
+        if (!ReadSave(szSave)) {
+            fprintf(stderr, "FAIL: %s is not a .d2s\n", szSave);
+            return 1;
+        }
+    } else {
+        MakeNewCharacter();
     }
 
     /* The contract, before anything runs. */
