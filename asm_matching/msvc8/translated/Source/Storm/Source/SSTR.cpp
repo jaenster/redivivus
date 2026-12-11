@@ -1952,7 +1952,7 @@ int64_t __stdcall SStrToInt64(char * pStr) {
 }
 
 // Builds the conversion tables on first use. Nothing in 1.14d calls it.
-void __stdcall SSTR_EnsureInitialized() {
+void __stdcall EnsureInitialized() {
     if (!gbSStrConversionTablesInitialized) {
       SStrInitialize();
     }

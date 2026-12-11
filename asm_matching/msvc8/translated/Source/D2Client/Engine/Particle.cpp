@@ -424,7 +424,7 @@ void __fastcall SetReverseDirection(D2UnitStrc * pUnit, BOOL bReset) {
 
 // Reads back the reverse-direction flag (0x20) SetReverseDirection sets; 0 when the
 // unit has no particle.
-BOOL __fastcall Unreferenced_004da700(D2UnitStrc * pUnit) {
+BOOL __fastcall IsReverseDirection(D2UnitStrc * pUnit) {
     D2ParticleStrc* pParticle = Gfx::GetParticleFromUnit(pUnit);
     if (pParticle) {
       return ((uint8_t)pParticle->nFlags >> 5) & 1;

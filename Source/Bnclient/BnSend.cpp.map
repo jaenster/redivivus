@@ -630,7 +630,7 @@
       "dh": "2614c197"
     },
     {
-      "name": "thunk_NET_SID_CLIENT_Send",
+      "name": "SIDSendThunk",
       "address": "0051b1b6",
       "lines": [
         {
@@ -640,7 +640,7 @@
       ],
       "namespace": "Bnclient::BnSend",
       "calledFunctions": [
-        "thunk_NET_SID_CLIENT_Send",
+        "SIDSendThunk",
         "SIDSend"
       ],
       "usedTypes": [
@@ -2387,7 +2387,7 @@
       ]
     },
     {
-      "name": "BNSEND_NibbleToHexDigit",
+      "name": "NibbleToHexDigit",
       "address": "0051dd10",
       "lines": [
         {
@@ -2397,7 +2397,7 @@
       ],
       "namespace": "Bnclient::BnSend",
       "calledFunctions": [
-        "BNSEND_NibbleToHexDigit"
+        "NibbleToHexDigit"
       ],
       "usedTypes": [],
       "paramStorage": [
@@ -2433,7 +2433,7 @@
       ]
     },
     {
-      "name": "BNSEND_LookupCDKeyChar",
+      "name": "FindCDKeyChar",
       "address": "0051dd40",
       "lines": [
         {
@@ -2443,7 +2443,7 @@
       ],
       "namespace": "Bnclient::BnSend",
       "calledFunctions": [
-        "BNSEND_LookupCDKeyChar"
+        "FindCDKeyChar"
       ],
       "paramStorage": [
         [

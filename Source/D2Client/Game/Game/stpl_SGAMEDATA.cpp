@@ -64,7 +64,7 @@ template<> void TSExplicitList<SGAMEDATA, -572662307>::HashObjectDestructorThunk
 
 // Constructs a list from a source list's link offset; same code as CELLIST's ConstructWithLinkOffset.
 // 0044fd60 is an out-of-line COMDAT copy with no callers.
-void __fastcall Unreferenced_0044fd60(StormLinkedListStrc * pList, int32_t * pnLinkOffset) {
+void __fastcall PlacementCopyConstructor(StormLinkedListStrc * pList, int32_t * pnLinkOffset) {
     if (!pList) {
       return;
     }
@@ -131,13 +131,13 @@ template<> void __fastcall TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>
 
 // The first field less the second; same code as TSHashTableReuse<CELLIST>::Unknown1.
 // 00450800 is an out-of-line COMDAT copy with no callers.
-int32_t __fastcall Unreferenced_00450800(const int32_t * pFields) {
+int32_t __fastcall Unknown3(const int32_t * pFields) {
     return pFields[0] - pFields[1];
 }
 
 // Zeroes the four words after the first; same code as TSExplicitList<CELLIST>::Unknown3.
 // 00450880 is an out-of-line COMDAT copy with no callers.
-void* __fastcall Unreferenced_00450880(void* param_1, int param_2, int param_3) {
+void* __fastcall Unknown4(void* param_1, int param_2, int param_3) {
     uint32_t* pWords = (uint32_t*)param_1;
     pWords[1] = 0;
     pWords[2] = 0;
@@ -389,7 +389,7 @@ template<> void TSHashTable<SGAMEDATA, HASHKEY_NONE>::Clear() {
 
 // Zeroes the four words after the first when given an object; the null-checked form of Unknown1.
 // 00450d30 is an out-of-line COMDAT copy with no callers.
-void __fastcall Unreferenced_00450d30(uint32_t * param_1) {
+void __fastcall Unknown5(uint32_t * param_1) {
     if (param_1) {
       param_1[1] = 0;
       param_1[2] = 0;

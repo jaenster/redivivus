@@ -160,7 +160,7 @@ void __stdcall CreateVerticesFromEdges(D2PoolManagerStrc * pMemory, D2DrlgVertex
 
 // Moves every vertex of the ring starting at pFirstVertex into room-relative coordinates.
 // 0067d030 is the out-of-line copy, with no callers; CreateRoomVertices expands it.
-static inline void DRLGVER_MakeVerticesRelative(D2DrlgVertexStrc * pFirstVertex, D2DrlgCoordStrc * pDrlgCoord) {
+static inline void MakeVerticesRelative(D2DrlgVertexStrc * pFirstVertex, D2DrlgCoordStrc * pDrlgCoord) {
     D2DrlgVertexStrc* pVertex = pFirstVertex;
     do {
       pVertex->nPosX -= pDrlgCoord->nPosX;
@@ -206,7 +206,7 @@ void __fastcall CreateRoomVertices(D2PoolManagerStrc * pMemory, D2DrlgVertexStrc
     pVertexNext->nPosY = pDrlgCoord->nPosY + pDrlgCoord->nHeight;
     pVertexNext->pNext = *ppVertices;
     CreateVerticesFromEdges(pMemory, *ppVertices, pDrlgCoord, nDirection, pDrlgRoomData);
-    DRLGVER_MakeVerticesRelative(*ppVertices, pDrlgCoord);
+    MakeVerticesRelative(*ppVertices, pDrlgCoord);
 
     pDrlgCoord->nWidth++;
     pDrlgCoord->nHeight++;
@@ -274,7 +274,7 @@ void __fastcall GetCoordDiff(D2DrlgVertexStrc * pDrlgVertex, int * pDiffX, int *
     *pDiffY = 1;
 }
 
-static void * keep_0067d030 = (0 ? (DRLGVER_MakeVerticesRelative(*(D2DrlgVertexStrc * *)0, *(D2DrlgCoordStrc * *)0), (void *)0) : (void *)0);
+static void * keep_0067d030 = (0 ? (MakeVerticesRelative(*(D2DrlgVertexStrc * *)0, *(D2DrlgCoordStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0067ce00 = (0 ? (sSetVertexFlags(*(D2DrlgVertexStrc * *)0, *(int *)0), (void *)0) : (void *)0);
 
 } // namespace D2Common::Drlg::DrlgVer

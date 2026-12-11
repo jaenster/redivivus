@@ -1575,7 +1575,7 @@
       ]
     },
     {
-      "name": "ITEM_FindUniqueItemByFileIndex",
+      "name": "FindUniqueItemByFileIndex",
       "address": "00558070",
       "lines": [
         {
@@ -1585,7 +1585,7 @@
       ],
       "namespace": "D2Game::ITEMS::Items::Drop",
       "calledFunctions": [
-        "ITEM_FindUniqueItemByFileIndex"
+        "FindUniqueItemByFileIndex"
       ],
       "paramStorage": [
         [
@@ -2128,7 +2128,7 @@
       ]
     },
     {
-      "name": "ITEM_FreeGroundItem",
+      "name": "FreeGroundItem",
       "address": "00558b40",
       "lines": [
         {
@@ -2138,7 +2138,7 @@
       ],
       "namespace": "D2Game::ITEMS::Items::Drop",
       "calledFunctions": [
-        "ITEM_FreeGroundItem"
+        "FreeGroundItem"
       ],
       "paramStorage": [
         [

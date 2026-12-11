@@ -61,7 +61,7 @@
       ]
     },
     {
-      "name": "Return1",
+      "name": "CanHitUnit",
       "address": "00663df0",
       "lines": [
         {
@@ -71,7 +71,7 @@
       ],
       "namespace": "D2Common::Units::MissileStream",
       "calledFunctions": [
-        "Return1"
+        "CanHitUnit"
       ],
       "usedTypes": [
         "D2UnitStrc",

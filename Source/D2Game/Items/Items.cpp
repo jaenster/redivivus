@@ -16,7 +16,7 @@ struct D2Unref0059f820Strc {
     uint8_t aCleared[0x7a00];
 };
 
-void __fastcall Unreferenced_0059f820(D2Unref0059f820Strc * pObject) {
+void __fastcall Unknown1(D2Unref0059f820Strc * pObject) {
     memset(pObject->aCleared, 0, sizeof(pObject->aCleared));
 }
 

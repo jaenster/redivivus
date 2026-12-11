@@ -4406,7 +4406,7 @@ D2StatListStrc * __fastcall CreateTimedAuraStatList(::SGAMEDATA * pGame, D2UnitS
 }
 
 // Returns 5. Unreferenced in 1.14d.
-int Unreferenced_00570680() {
+int Unknown1() {
     return 5;
 }
 

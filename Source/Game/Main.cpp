@@ -683,7 +683,7 @@ void * OperatorNewShim(uint32_t nSize) {
 #if !D2_MAC_CARBON
 // Builds the path of D2.ini beside the executable. Expanded inline by GetValueFromD2Ini;
 // 1.14d also keeps an unreferenced out-of-line copy (keep_ below).
-static inline void MISC_GetD2IniPath(char * szIniPath) {
+static inline void GetD2IniPath(char * szIniPath) {
     Fog::Source::SFile::GetExecutableDirectory(szIniPath, MAX_PATH);
     Storm::Source::SSTR::SStrPack(szIniPath, "D2.ini", MAX_PATH);
 }
@@ -693,7 +693,7 @@ void __stdcall GetValueFromD2Ini(D2IniConfigStrc * pD2IniData) {
     char* pDestField;
     char szIniPath[260];
     uint8_t nArgType;
-    MISC_GetD2IniPath(szIniPath);
+    GetD2IniPath(szIniPath);
     uint32_t nEntryOffset = 0;
     do {
       nArgType = (char)D2IniConfigValues[nEntryOffset].nType;
@@ -1838,7 +1838,7 @@ void __fastcall PreInitApplication(int32_t argc, char * * argv) {
 // SERVICE_RUNNING via SetServiceStatus, runs PreInitApplication(argc, argv), then reports stopped.
 // Signature fixed by RET 0x8 and the two [EBP+8]/[EBP+0xc] argument reads; installed as
 // lpServiceProc in StartDiablo2ServerAsService, so it is an LPSERVICE_MAIN_FUNCTIONA.
-void __stdcall Main(DWORD dwNumServicesArgs, LPSTR * lpServiceArgVectors) {
+void __stdcall ServiceMainCallback(DWORD dwNumServicesArgs, LPSTR * lpServiceArgVectors) {
     /* LPHANDLER_FUNCTION lpHandlerProc for RegisterServiceCtrlHandlerA */ /* LPCSTR lpServiceName for RegisterServiceCtrlHandlerA */ gnServiceRunning = 1;
     ghServiceCtrlHandler = RegisterServiceCtrlHandlerA(s_DIABLO2SRV_007065dc, (LPHANDLER_FUNCTION)ErrorManagerServiceControlHandler);
     /* LPSERVICE_STATUS lpServiceStatus for SetServiceStatus */ /* SERVICE_STATUS_HANDLE hServiceStatus for SetServiceStatus */ SetServiceStatus(ghServiceCtrlHandler, &lpServiceStatus_007065fc);
@@ -1863,7 +1863,7 @@ BOOL StartDiablo2ServerAsService() {
           aServiceTable[1].lpServiceName = (LPSTR)0x0;
           aServiceTable[1].lpServiceProc = (LPSERVICE_MAIN_FUNCTIONA)0x0;
           aServiceTable[0].lpServiceName = s_DIABLO2SRV_007065dc;
-          aServiceTable[0].lpServiceProc = (LPSERVICE_MAIN_FUNCTIONA)Main;
+          aServiceTable[0].lpServiceProc = (LPSERVICE_MAIN_FUNCTIONA)ServiceMainCallback;
           return StartServiceCtrlDispatcherA(aServiceTable) != 0;
         }
       }
@@ -1891,7 +1891,7 @@ int32_t __stdcall WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lp
     return 0;
 }
 
-static void * keep_00405430 = (0 ? (MISC_GetD2IniPath(*(char * *)0), (void *)0) : (void *)0);
+static void * keep_00405430 = (0 ? (GetD2IniPath(*(char * *)0), (void *)0) : (void *)0);
 static void * keep_00406190 = (0 ? (sErrorManagerTryGetProcAddress(*(HMODULE *)0, *(FARPROC * *)0, *(LPCSTR *)0), (void *)0) : (void *)0);
 static void * keep_00406470 = (0 ? (OpenDiablo2Service(*(SC_HANDLE * *)0, *(SC_HANDLE * *)0), (void *)0) : (void *)0);
 #endif

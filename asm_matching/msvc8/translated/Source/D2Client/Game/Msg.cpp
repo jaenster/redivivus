@@ -548,7 +548,7 @@ void __fastcall SendWardenResponse(void * pData, uint32_t nLen) {
     exit(-1);
 }
 
-void __stdcall NET_D2GS_CLIENT_Send_0x66_HaltTail(int nLine) {
+void __stdcall SendWardenResponseHaltTail(int nLine) {
     Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), nLine);
     exit(-1);
 }

@@ -235,7 +235,7 @@ int __stdcall SendCheckAd();
 int __fastcall SendDisplayAd(char * szDestPath, void * pPoolMgr);
 BOOL __fastcall SendStartAdVex3(char * szGameName, char * szGamePassword, char * szGameDescription, int32_t nFlags);
 DWORD __stdcall SendKeepAlive();
-uint32_t __fastcall thunk_NET_SID_CLIENT_Send(uint8_t nPacketId, char * szText);
+uint32_t __fastcall SIDSendThunk(uint8_t nPacketId, char * szText);
 int __stdcall SendLeaveGame();
 BOOL __fastcall GetEnterChatResponseFlags(uint32_t * pOutFlags);
 // @sourcefile .\BnSend.cpp

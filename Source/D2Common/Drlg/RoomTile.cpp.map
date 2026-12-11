@@ -176,7 +176,7 @@
       ]
     },
     {
-      "name": "DRLGROOMTILE_MiniMapToTileScreen",
+      "name": "MiniMapToTileScreen",
       "address": "0066d800",
       "lines": [
         {
@@ -186,7 +186,7 @@
       ],
       "namespace": "D2Common::Drlg::RoomTile",
       "calledFunctions": [
-        "DRLGROOMTILE_MiniMapToTileScreen"
+        "MiniMapToTileScreen"
       ],
       "paramStorage": [
         [

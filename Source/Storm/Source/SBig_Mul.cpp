@@ -146,7 +146,7 @@ __attribute__((noinline)) uint32_t __thiscall BigBufferGetWord(BigBuffer * pThis
 }
 
 // The 64-bit accumulator, handing out its low limb and keeping the carry. A member rather than
-// SBig.cpp's SBIG_ExtractLowPart: VC8 leaves an inline function's body in the object, and a second
+// SBig.cpp's ExtractLowPart: VC8 leaves an inline function's body in the object, and a second
 // body identical to the original's one copy (00420e90) would leave that copy unplaceable.
 // codegen-chosen: the low-limb helper as a member of an accumulator struct
 struct SBigMulAccum {

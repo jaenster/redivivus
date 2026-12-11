@@ -398,7 +398,7 @@
         "UnrecoverableInternalErrorHalt",
         "exit",
         "memset",
-        "DrawSolidRect_HaltTail"
+        "DrawSolidRectHaltTail"
       ],
       "usedTypes": [
         "tagRECT",
@@ -417,7 +417,7 @@
       ]
     },
     {
-      "name": "DrawSolidRect_HaltTail",
+      "name": "DrawSolidRectHaltTail",
       "address": "006c90f5",
       "lines": [
         {
@@ -427,7 +427,7 @@
       ],
       "namespace": "D2Gdi::Renderer::Windowed",
       "calledFunctions": [
-        "DrawSolidRect_HaltTail",
+        "DrawSolidRectHaltTail",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"

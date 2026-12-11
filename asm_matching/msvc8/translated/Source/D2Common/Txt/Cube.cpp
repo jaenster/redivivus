@@ -123,7 +123,7 @@ static int32_t sTokenizeAndParseInt(char * * ppszText, char * szText) {
 }
 
 // Skips a leading quote and cuts the field at every other quote; returns the unquoted field.
-static inline char * CUBE_StripQuotesInline(char * szText) {
+static inline char * StripQuotesInline(char * szText) {
     if (*szText == '"') {
       ++szText;
     }
@@ -181,7 +181,7 @@ static BOOL __stdcall sParseInputItem(char * pszField, D2CubeInputStrc * pInput)
     // Static local variables (originally global data)
     static int gaCubeRecipeItemTypeFlags_8 = 0x796e61; D2_STATIC_GUARD(gaCubeRecipeItemTypeFlags_8, "D2Common::Txt::Cube::sParseInputItem::gaCubeRecipeItemTypeFlags_8");
 
-    pszField = CUBE_StripQuotesInline(pszField);
+    pszField = StripQuotesInline(pszField);
 
     if (!*pszField) {
       return TRUE;
@@ -285,7 +285,7 @@ static BOOL __stdcall sParseInputItem(char * pszField, D2CubeInputStrc * pInput)
     return TRUE;
 }
 
-static inline char * CUBE_NextToken(char * * ppszText, const char * szSet) {
+static inline char * NextToken(char * * ppszText, const char * szSet) {
     char* szToken = *ppszText;
     *ppszText += strcspn(szToken, szSet);
     if (**ppszText) {
@@ -386,7 +386,7 @@ static D2_FORCEINLINE BOOL CUBE_SetOutputItemBySpecialName(D2CubeOutputStrc * pO
 // Parses cubeserver output token into D2CubeOutputStrc (portals/useitem/usetype/item code, qty, pre/suf, quality, flags: eth/sock/mod/uns/rem/reg/exc/eli/rep/rch).
 // 1.14d mac: 001417d2
 static BOOL __stdcall sParseOutputItem(D2CubeOutputStrc * pOutput, char * pszField) {
-    char* szText = CUBE_StripQuotesInline(pszField);
+    char* szText = StripQuotesInline(pszField);
 
     char* pszNext = &szText[strcspn(szText, ",")];
     if (*pszNext) {
@@ -406,18 +406,18 @@ static BOOL __stdcall sParseOutputItem(D2CubeOutputStrc * pOutput, char * pszFie
       pSuffix = pOutput->wSuffixId;
       pPrefix = pOutput->wPrefixId;
       do {
-        char* pszToken = CUBE_NextToken(&pszNext, "=,");
+        char* pszToken = NextToken(&pszNext, "=,");
         if (!pszToken) {
           break;
         }
 
         if (!strcmp(pszToken, "qty")) {
-          pOutput->nQuantity = atoi(CUBE_NextToken(&pszNext, ","));
+          pOutput->nQuantity = atoi(NextToken(&pszNext, ","));
         } else if (!strcmp(pszToken, "pre")) {
-          *pPrefix = atoi(CUBE_NextToken(&pszNext, ","));
+          *pPrefix = atoi(NextToken(&pszNext, ","));
           ++pPrefix;
         } else if (!strcmp(pszToken, "suf")) {
-          *pSuffix = atoi(CUBE_NextToken(&pszNext, ","));
+          *pSuffix = atoi(NextToken(&pszNext, ","));
           ++pSuffix;
         } else if (!strcmp(pszToken, "low")) {
           pOutput->nQuality = QUALITY_LOW;
@@ -767,7 +767,7 @@ static void PadItemCodeString(char * szText1, char * szText2) {
     szText2[3] = cVar1;
 }
 
-static void * keep_00668560 = (0 ? (CUBE_StripQuotesInline(*(char * *)0), (void *)0) : (void *)0);
+static void * keep_00668560 = (0 ? (StripQuotesInline(*(char * *)0), (void *)0) : (void *)0);
 static void * keep_006bcd50 = (0 ? (PadItemCodeString(*(char * *)0, *(char * *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Common::Txt::Cube

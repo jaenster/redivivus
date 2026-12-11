@@ -324,7 +324,7 @@ void __fastcall SetNecroPetGUID(D2UnitStrc * pUnit, int nNecroPetGUID) {
 }
 
 // The GUID of the necromancer who raised the monster, or -1 for a unit that is not a monster.
-int __fastcall MONSTER_GetNecroPetGUID(D2UnitStrc * pUnit) {
+int __fastcall GetNecroPetGUID(D2UnitStrc * pUnit) {
     D2UnitDataMonsterStrc* pMonsterData = pUnit && UnitGetType(pUnit) == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : nullptr;
     if (!pMonsterData) {
       return -1;

@@ -1671,7 +1671,7 @@ static int32_t sCalcMissilePath(D2DynamicPathStrc * pDynamicPath, D2UnitStrc * p
 
 // Aims a path at the open side of its target door: two subtiles past the door along the axis it opens on, on the far
 // side from the unit. Returns 2. Halts if the target is not a door.
-static uint8_t PATH_AimAtDoorSide(D2PathTypeArg * pPathTypeArg) {
+static uint8_t AimAtDoorSide(D2PathTypeArg * pPathTypeArg) {
     D2DynamicPathStrc* pDynamicPath = pPathTypeArg->pDynamicPath;
     D2UnitStrc* pTargetUnit = pDynamicPath->pTargetUnit;
     if (!Units::IsDoor(pTargetUnit)) {
@@ -1698,7 +1698,7 @@ static uint8_t PATH_AimAtDoorSide(D2PathTypeArg * pPathTypeArg) {
     return 2;
 }
 
-// Resolves the dynamic-path target position for pPathTypeArg's pTargetUnit. Reads the target's current X/Y (from static path for objects/tiles, dynamic path otherwise) into pDynamicPath->nTargetX/nTargetY. Returns 1 if there is no target unit; 0 if the resolved position is (0,0). For players/monsters applies a missile offset if set. Door objects are aimed at their open side (PATH_AimAtDoorSide). Items and other objects return 2.
+// Resolves the dynamic-path target position for pPathTypeArg's pTargetUnit. Reads the target's current X/Y (from static path for objects/tiles, dynamic path otherwise) into pDynamicPath->nTargetX/nTargetY. Returns 1 if there is no target unit; 0 if the resolved position is (0,0). For players/monsters applies a missile offset if set. Door objects are aimed at their open side (AimAtDoorSide). Items and other objects return 2.
 static uint8_t sResolveTargetPosition(D2PathTypeArg * pPathTypeArg, int32_t nDistMax) {
     D2DynamicPathStrc* pDynamicPath = pPathTypeArg->pDynamicPath;
     D2UnitStrc* pTargetUnit = pDynamicPath->pTargetUnit;
@@ -1718,7 +1718,7 @@ static uint8_t sResolveTargetPosition(D2PathTypeArg * pPathTypeArg, int32_t nDis
 
       case UNIT_OBJECT:
         if (Units::IsDoor(pTargetUnit)) {
-          return PATH_AimAtDoorSide(pPathTypeArg);
+          return AimAtDoorSide(pPathTypeArg);
         }
 
         return 2;

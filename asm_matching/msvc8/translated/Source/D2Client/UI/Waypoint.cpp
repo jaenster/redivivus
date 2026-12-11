@@ -76,7 +76,7 @@ static uint32_t NoOtherWaypointAvailableBool = 0; D2_STATIC_GUARD(NoOtherWaypoin
 namespace D2Client { namespace UI { namespace Waypoint {
 
 // The point lies on the waypoint panel's close button.
-static inline bool WAYPOINT_IsOnCloseButton(int nX, int nY) {
+static inline bool IsOnCloseButton(int nX, int nY) {
     if (nX >= 0x111 && nX <= 0x134 && nY >= 0x183 && nY <= 0x1a4) {
       return true;
     }
@@ -482,7 +482,7 @@ void __stdcall DrawWaypoint() {
       D2Win::Src::D2WinFont::D2WinFontDrawText(ui::GetLevelNameByLevelId(gaWaypointListEntries[nRow].eLevelId), gaWaypointRowLayout[nRow].nTextX + Inv::gnPanelOffsetX, gaWaypointRowLayout[nRow].nTextY - Inv::gnPanelOffsetY, nColor, 0);
     }
 
-    if (WAYPOINT_IsOnCloseButton(nMouseX, nMouseY)) {
+    if (IsOnCloseButton(nMouseX, nMouseY)) {
       uint16_t* pwszText = D2Lang::StrTable::strtable::GetLocaleString(0x1022);
       int nWidth = D2Win::Src::D2WinFont::DrawText0(pwszText);
       D2gfx::D2GFX::DrawSolidRectEx(Inv::gnPanelOffsetX - nWidth / 2 + 0x11f, 0x172 - Inv::gnPanelOffsetY, nWidth / 2 + Inv::gnPanelOffsetX + 0x126, 0x183 - Inv::gnPanelOffsetY, 0, DRAW_LESSTRANSPARENT);
@@ -580,7 +580,7 @@ void __stdcall InputWaypointMouseUp(D2UIMouseMsgStrc * pMsg) {
       nMouseX -= Inv::gnPanelOffsetX;
       nMouseY += Inv::gnPanelOffsetY;
       if (gbWaypointButtonPressed) {
-        if (WAYPOINT_IsOnCloseButton(nMouseX, nMouseY)) {
+        if (IsOnCloseButton(nMouseX, nMouseY)) {
           ui::SetUIFlag(UI_WAYPOINT, UI_RESET, 0);
           SendClosePacket();
         }
@@ -643,7 +643,7 @@ void __stdcall InputWaypointMouseDown(D2UIMouseMsgStrc * pMsg) {
     }
 
     ClickingDownOnWaypointEntry = -1;
-    if (WAYPOINT_IsOnCloseButton(nMouseX, nMouseY)) {
+    if (IsOnCloseButton(nMouseX, nMouseY)) {
       gbWaypointButtonPressed = 1;
       Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
     } else {
@@ -660,6 +660,6 @@ void __stdcall InputWaypointMouseDown(D2UIMouseMsgStrc * pMsg) {
     }
 }
 
-static void * keep_0049c470 = (0 ? (WAYPOINT_IsOnCloseButton(*(int *)0, *(int *)0), (void *)0) : (void *)0);
+static void * keep_0049c470 = (0 ? (IsOnCloseButton(*(int *)0, *(int *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Client::UI::Waypoint

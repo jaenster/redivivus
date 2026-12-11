@@ -1362,7 +1362,7 @@ BOOL __fastcall ApplyCrudeQualityVersioned(D2UnitStrc * pUnit, D2ItemGenContextS
 }
 
 // Returns 0x2b. Unreferenced in 1.14d.
-int Unreferenced_005c2fe0() {
+int Unknown1() {
     return 0x2b;
 }
 

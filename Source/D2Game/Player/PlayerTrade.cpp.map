@@ -4,7 +4,7 @@
   "file": "Source/D2Game/Player/PlayerTrade.cpp",
   "functions": [
     {
-      "name": "PLAYERTRADE_SetItemClassId",
+      "name": "SetItemClassId",
       "address": "00564cc0",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerTrade",
       "calledFunctions": [
-        "PLAYERTRADE_SetItemClassId"
+        "SetItemClassId"
       ],
       "paramStorage": [
         [
@@ -1191,7 +1191,7 @@
       ]
     },
     {
-      "name": "PLAYERTRADE_WalkUidPairs",
+      "name": "WalkUidPairs",
       "address": "005673a0",
       "lines": [
         {
@@ -1201,7 +1201,7 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerTrade",
       "calledFunctions": [
-        "PLAYERTRADE_WalkUidPairs"
+        "WalkUidPairs"
       ],
       "paramStorage": [
         [
@@ -1920,7 +1920,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00568d10",
+      "name": "RestoreInventoryAfterTrade",
       "address": "00568d10",
       "lines": [
         {

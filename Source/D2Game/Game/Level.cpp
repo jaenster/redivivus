@@ -244,7 +244,7 @@ void __fastcall SendRemoveObjectsForAdjacentRooms(D2RoomStrc * pRoom, D2ClientSt
 
 // Removes the AI and regeneration timers of every monster in a room. 0053a8b0 is the out-of-line
 // copy, with no callers; RoomClearForClientAndHideMap expands it.
-static inline void LEVEL_RemoveRoomMonsterTimers(::SGAMEDATA * pGame, D2RoomStrc * pRoom) {
+static inline void RemoveRoomMonsterTimers(::SGAMEDATA * pGame, D2RoomStrc * pRoom) {
     for (D2UnitStrc* pRoomUnit = pRoom->pUnitList; pRoomUnit; pRoomUnit = pRoomUnit->pRoomNext) {
       eD2UnitType eUnitType;
       if (!pRoomUnit) {
@@ -264,7 +264,7 @@ static inline void LEVEL_RemoveRoomMonsterTimers(::SGAMEDATA * pGame, D2RoomStrc
 
 // Reschedules the AI think of every monster in a room. 0053a880 is the out-of-line copy, with
 // no callers; RevealRoomAndSendUnits expands it.
-static D2_FORCEINLINE void LEVEL_RescheduleRoomMonsterThink(::SGAMEDATA * pGame, D2RoomStrc * pRoom) {
+static D2_FORCEINLINE void RescheduleRoomMonsterThink(::SGAMEDATA * pGame, D2RoomStrc * pRoom) {
     for (D2UnitStrc* pRoomUnit = pRoom->pUnitList; pRoomUnit; pRoomUnit = pRoomUnit->pRoomNext) {
       eD2UnitType eUnitType;
       if (!pRoomUnit) {
@@ -299,7 +299,7 @@ void __fastcall RevealRoomAndSendUnits(::SGAMEDATA * pGame, D2RoomStrc * pRoom, 
       SCmd::SendMapReveal(pClient, D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom), (uint16_t)sRoomCoords.sTileRect.left, (uint16_t)sRoomCoords.sTileRect.top);
       D2Common::DUNGEON::Dungeon::DrlgRoomAddClientToRoom(pRoom, pClient);
       if ((uint32_t)pRoom->nClientsCount <= 1) {
-        LEVEL_RescheduleRoomMonsterThink(pGameSave, pRoom);
+        RescheduleRoomMonsterThink(pGameSave, pRoom);
       }
 
       pRoomUnit = pRoom->pUnitList;
@@ -331,7 +331,7 @@ void __fastcall RoomClearForClientAndHideMap(::SGAMEDATA * pGame, D2RoomStrc * p
 
       D2Common::DUNGEON::Dungeon::DrlgRoomRemoveClientFromRoom(pRoom, pClient);
       if (!pRoom->nClientsCount) {
-        LEVEL_RemoveRoomMonsterTimers(pGameSave, pRoom);
+        RemoveRoomMonsterTimers(pGameSave, pRoom);
       }
 
       D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &sRoomCoords);
@@ -582,7 +582,7 @@ int __fastcall CountRoomsInAct(::SGAMEDATA * pGame, uint8_t nAct) {
     return iVar1;
 }
 
-static void * keep_0053a880 = (0 ? (LEVEL_RescheduleRoomMonsterThink(*(::SGAMEDATA * *)0, *(D2RoomStrc * *)0), (void *)0) : (void *)0);
-static void * keep_0053a8b0 = (0 ? (LEVEL_RemoveRoomMonsterTimers(*(::SGAMEDATA * *)0, *(D2RoomStrc * *)0), (void *)0) : (void *)0);
+static void * keep_0053a880 = (0 ? (RescheduleRoomMonsterThink(*(::SGAMEDATA * *)0, *(D2RoomStrc * *)0), (void *)0) : (void *)0);
+static void * keep_0053a8b0 = (0 ? (RemoveRoomMonsterTimers(*(::SGAMEDATA * *)0, *(D2RoomStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Game::GAME::Level

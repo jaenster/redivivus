@@ -2304,7 +2304,7 @@ D2GSPacketSrv0x27_TextStrc * __stdcall PartyGetPanelInvGoldBtn() {
 
 // Stores a unit's overhead hover text. 0049d2f0 is the out-of-line copy, with no callers;
 // sSetUnitHoverText and ClearUnitHoverText expand it, as does the Mac.
-D2_INLINE void __fastcall TEXT_SetHoverTextOfUnit(D2UnitStrc * pUnit, D2HoverTextStrc * pHoverText) {
+D2_INLINE void __fastcall SetHoverTextOfUnit(D2UnitStrc * pUnit, D2HoverTextStrc * pHoverText) {
     if (pUnit) {
       pUnit->pHoverText = pHoverText;
     }
@@ -2312,7 +2312,7 @@ D2_INLINE void __fastcall TEXT_SetHoverTextOfUnit(D2UnitStrc * pUnit, D2HoverTex
 
 // A unit's overhead hover text. 0049d300 is the out-of-line copy, with no callers;
 // sSetUnitHoverText and ClearUnitHoverText expand it, as does the Mac.
-D2_INLINE D2HoverTextStrc * __fastcall TEXT_GetHoverTextOfUnit(D2UnitStrc * pUnit) {
+D2_INLINE D2HoverTextStrc * __fastcall GetHoverTextOfUnit(D2UnitStrc * pUnit) {
     if (!pUnit) {
       return nullptr;
     }
@@ -2331,7 +2331,7 @@ static void sFreeTextLineList(D2TextLineStrc * pLine) {
 }
 
 // Restarts the text box's scroll at its configured rate.
-static inline void TEXT_ResetScrollRate(D2TextBoxStrc * pTextBox) {
+static inline void ResetScrollRate(D2TextBoxStrc * pTextBox) {
     pTextBox->nScrollRateCopy = pTextBox->nScrollRate;
 }
 
@@ -2340,7 +2340,7 @@ static void sRecalcTextBoxDimensions(D2TextBoxStrc * pTextBox) {
     D2TextLineStrc* pDVar1 = pTextBox->pLineList;
     int nMaxWidth = 0;
     pTextBox->unk0x08 = 0;
-    TEXT_ResetScrollRate(pTextBox);
+    ResetScrollRate(pTextBox);
     for (; pDVar1; pDVar1 = pDVar1->pNext) {
       nWidth = D2Win::Src::D2WinFont::DrawText0(pDVar1->wszLine);
       if (nMaxWidth <= nWidth) {
@@ -2957,7 +2957,7 @@ static bool __stdcall sFindNonOverlappingRect(int32_t nRectCount, RECT * pRect) 
 // Whether text in nLanguage reads in the game's language: the same one, or 7 and 0xc either way.
 // sConvertCharToWideWithLanguage makes the same test inline; 1.14d also keeps this unreferenced
 // out-of-line copy (keep_ below).
-static inline bool Unreferenced_0049e250(uint32_t nLanguage) {
+static inline bool IsLanguageCompatible(uint32_t nLanguage) {
     const uint32_t nCurLanguage = D2Lang::StrTable::strtable::GetLanguageCode();
     // codegen-chosen: the mismatch branch holds every test and the shared true return comes last
     if (nCurLanguage != nLanguage) {
@@ -3562,21 +3562,21 @@ static void __stdcall sSetUnitHoverText(uint32_t dwUnused, char * szText, uint8_
 
     char* pszScan;
     if (strlen(szText) == 0) {
-      if (TEXT_GetHoverTextOfUnit(pUnit)) {
-        D2Common::Chat::Free(nullptr, TEXT_GetHoverTextOfUnit(pUnit));
+      if (GetHoverTextOfUnit(pUnit)) {
+        D2Common::Chat::Free(nullptr, GetHoverTextOfUnit(pUnit));
       }
 
-      TEXT_SetHoverTextOfUnit(pUnit, nullptr);
+      SetHoverTextOfUnit(pUnit, nullptr);
       return;
     }
 
     D2HoverTextStrc* pHover = D2Common::Chat::Alloc(nullptr, szText, gTextState.nTextOverheadCounter);
     D2Common::Chat::SetLanguageCode(pHover, nLanguageCode);
-    if (TEXT_GetHoverTextOfUnit(pUnit)) {
-      D2Common::Chat::Free(nullptr, TEXT_GetHoverTextOfUnit(pUnit));
+    if (GetHoverTextOfUnit(pUnit)) {
+      D2Common::Chat::Free(nullptr, GetHoverTextOfUnit(pUnit));
     }
 
-    TEXT_SetHoverTextOfUnit(pUnit, pHover);
+    SetHoverTextOfUnit(pUnit, pHover);
 }
 
 // Converts and displays game message - handles player names, ignore lists, colored text formatting
@@ -3701,11 +3701,11 @@ void __fastcall ClearUnitHoverText(D2GSPacketSrv0x76 * pPacket) {
     if (!pUnit) {
       return;
     }
-    if (TEXT_GetHoverTextOfUnit(pUnit)) {
-      D2Common::Chat::Free(nullptr, TEXT_GetHoverTextOfUnit(pUnit));
+    if (GetHoverTextOfUnit(pUnit)) {
+      D2Common::Chat::Free(nullptr, GetHoverTextOfUnit(pUnit));
     }
 
-    TEXT_SetHoverTextOfUnit(pUnit, nullptr);
+    SetHoverTextOfUnit(pUnit, nullptr);
 }
 
 // 1.14d mac: 000f2e23
@@ -7048,8 +7048,8 @@ void StaticInitGnTextBoxExclusionX() {
     gnTextBoxExclusionX = (ui::ScreenSizeX - 0x145) / 2;
 }
 
-static void * keep_0049d3b0 = (0 ? (TEXT_ResetScrollRate(*(D2TextBoxStrc * *)0), (void *)0) : (void *)0);
+static void * keep_0049d3b0 = (0 ? (ResetScrollRate(*(D2TextBoxStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0049d590 = (0 ? (Unknown1(*(int *)0), (void *)0) : (void *)0);
-static void * keep_0049e250 = (0 ? (Unreferenced_0049e250(*(uint32_t *)0), (void *)0) : (void *)0);
+static void * keep_0049e250 = (0 ? (IsLanguageCompatible(*(uint32_t *)0), (void *)0) : (void *)0);
 
 } // namespace D2Client::UI::Text

@@ -53,7 +53,7 @@
       ]
     },
     {
-      "name": "PLAYERLIST_FindEntry",
+      "name": "FindEntry",
       "address": "004dc2f0",
       "lines": [
         {
@@ -63,7 +63,7 @@
       ],
       "namespace": "D2Client::UNIT::PlayerList",
       "calledFunctions": [
-        "PLAYERLIST_FindEntry"
+        "FindEntry"
       ]
     },
     {

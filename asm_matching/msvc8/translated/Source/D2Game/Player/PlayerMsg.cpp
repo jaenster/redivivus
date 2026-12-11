@@ -1347,7 +1347,7 @@ static eD2ServerIncomingStatus __stdcall sCloseEnoughToInteract(::SGAMEDATA * pG
 }
 
 // Rejects a skill packet when the unit has no left skill selected.
-static inline eD2ServerIncomingStatus PLRMSG_CheckLeftSkill(D2UnitStrc * pUnit) {
+static inline eD2ServerIncomingStatus PlrMsgCheckLeftSkill(D2UnitStrc * pUnit) {
     if (!D2Common::Units::GetLeftSkill(pUnit)) {
       return SERVERSTATUS_BAD_PARAMS;
     }
@@ -1356,7 +1356,7 @@ static inline eD2ServerIncomingStatus PLRMSG_CheckLeftSkill(D2UnitStrc * pUnit) 
 }
 
 // Rejects a skill packet when the unit has no right skill selected.
-static inline eD2ServerIncomingStatus PLRMSG_CheckRightSkill(D2UnitStrc * pUnit) {
+static inline eD2ServerIncomingStatus PlrMsgCheckRightSkill(D2UnitStrc * pUnit) {
     if (!D2Common::Units::GetRightSkill(pUnit)) {
       return SERVERSTATUS_BAD_PARAMS;
     }
@@ -1365,7 +1365,7 @@ static inline eD2ServerIncomingStatus PLRMSG_CheckRightSkill(D2UnitStrc * pUnit)
 }
 
 // Rejects chat text that fills the whole 256-byte buffer or carries a 0xFF colour-escape byte.
-static inline eD2ServerIncomingStatus PLRMSG_CheckChatText(char * szMessage) {
+static inline eD2ServerIncomingStatus PlrMsgCheckChatText(char * szMessage) {
     if (szMessage[0xff] == '\0') {
       return Storm::Source::SSTR::SStrChr(szMessage, -1) ? SERVERSTATUS_BAD_DATA : SERVERSTATUS_OK;
     }
@@ -1449,7 +1449,7 @@ static eD2ServerIncomingStatus __stdcall sItemIsOfPlayerAndNotOnCursor(uint32_t 
 }
 
 // Rejects a body location outside BODYLOC_HEAD..BODYLOC_GLOVES (one unsigned compare).
-static inline eD2ServerIncomingStatus PLRMSG_CheckBodyLoc(uint32_t nBodyLoc) {
+static inline eD2ServerIncomingStatus PlrMsgCheckBodyLoc(uint32_t nBodyLoc) {
     if (nBodyLoc - BODYLOC_HEAD > (uint32_t)(BODYLOC_GLOVES - BODYLOC_HEAD)) {
       return SERVERSTATUS_BAD_DATA;
     }
@@ -1587,7 +1587,7 @@ static int32_t sCheckIfCanBeSkilled(D2UnitStrc * pUnit, eD2Skills eSkill) {
 }
 
 // Rejects a skill id outside Skills.txt, one the unit does not own from dwOwnerGUID, or one it has no level in.
-static inline eD2ServerIncomingStatus PLRMSG_CheckOwnedSkill(D2UnitStrc * pUnit, int nSkillId, uint32_t dwOwnerGUID) {
+static inline eD2ServerIncomingStatus PlrMsgCheckOwnedSkill(D2UnitStrc * pUnit, int nSkillId, uint32_t dwOwnerGUID) {
     if (nSkillId < 0 || nSkillId >= D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
       return SERVERSTATUS_BAD_PARAMS;
     }
@@ -1993,7 +1993,7 @@ eD2ServerIncomingStatus __fastcall ReceiveLeftSkillOnLocation(::SGAMEDATA * pGam
       return (eD2ServerIncomingStatus)nStatus;
     }
 
-    nStatus = PLRMSG_CheckLeftSkill(pUnit);
+    nStatus = PlrMsgCheckLeftSkill(pUnit);
     if (nStatus) {
       return (eD2ServerIncomingStatus)nStatus;
     }
@@ -2013,7 +2013,7 @@ eD2ServerIncomingStatus __fastcall ReceiveLeftSkillOnEntity(::SGAMEDATA * pGame,
     if (nStatus != SERVERSTATUS_OK) {
       return (eD2ServerIncomingStatus)nStatus;
     }
-    nStatus = PLRMSG_CheckLeftSkill(pUnit);
+    nStatus = PlrMsgCheckLeftSkill(pUnit);
     if (nStatus) {
       return nStatus;
     }
@@ -2037,7 +2037,7 @@ eD2ServerIncomingStatus __fastcall ReceiveLeftSkillOnEntityEx(::SGAMEDATA * pGam
     if (nStatus != SERVERSTATUS_OK) {
       return (eD2ServerIncomingStatus)nStatus;
     }
-    nStatus = PLRMSG_CheckLeftSkill(pUnit);
+    nStatus = PlrMsgCheckLeftSkill(pUnit);
     if (nStatus) {
       return nStatus;
     }
@@ -2063,7 +2063,7 @@ eD2ServerIncomingStatus __fastcall ReceiveLeftSkillOnLocationEx(::SGAMEDATA * pG
       return (eD2ServerIncomingStatus)nStatus;
     }
 
-    nStatus = PLRMSG_CheckLeftSkill(pUnit);
+    nStatus = PlrMsgCheckLeftSkill(pUnit);
     if (nStatus) {
       return (eD2ServerIncomingStatus)nStatus;
     }
@@ -2084,7 +2084,7 @@ eD2ServerIncomingStatus __fastcall ReceiveCheckRangeThenLeftSkillOnEntity(::SGAM
       return nStatus;
     }
 
-    nStatus = PLRMSG_CheckLeftSkill(pUnit);
+    nStatus = PlrMsgCheckLeftSkill(pUnit);
     if (nStatus) {
       return nStatus;
     }
@@ -2105,7 +2105,7 @@ eD2ServerIncomingStatus __fastcall ReceiveLeftSkillOnEntityEx3(::SGAMEDATA * pGa
       return nStatus;
     }
 
-    nStatus = PLRMSG_CheckLeftSkill(pUnit);
+    nStatus = PlrMsgCheckLeftSkill(pUnit);
     if (nStatus) {
       return nStatus;
     }
@@ -2134,7 +2134,7 @@ eD2ServerIncomingStatus __fastcall ReceiveRightSkillOnLocation(::SGAMEDATA * pGa
       return (eD2ServerIncomingStatus)nStatus;
     }
 
-    nStatus = PLRMSG_CheckRightSkill(pUnit);
+    nStatus = PlrMsgCheckRightSkill(pUnit);
     if (nStatus) {
       return (eD2ServerIncomingStatus)nStatus;
     }
@@ -2154,7 +2154,7 @@ eD2ServerIncomingStatus __fastcall ReceiveRightSkillOnEntity(::SGAMEDATA * pGame
     if (nStatus != SERVERSTATUS_OK) {
       return (eD2ServerIncomingStatus)nStatus;
     }
-    nStatus = PLRMSG_CheckRightSkill(pUnit);
+    nStatus = PlrMsgCheckRightSkill(pUnit);
     if (nStatus) {
       return nStatus;
     }
@@ -2177,7 +2177,7 @@ eD2ServerIncomingStatus __fastcall ReceiveRightSkillOnEntityEx(::SGAMEDATA * pGa
     if (nStatus != SERVERSTATUS_OK) {
       return (eD2ServerIncomingStatus)nStatus;
     }
-    nStatus = PLRMSG_CheckRightSkill(pUnit);
+    nStatus = PlrMsgCheckRightSkill(pUnit);
     if (nStatus) {
       return nStatus;
     }
@@ -2202,7 +2202,7 @@ eD2ServerIncomingStatus __fastcall ReceiveRightSkillOnLocationEx(::SGAMEDATA * p
       return (eD2ServerIncomingStatus)nStatus;
     }
 
-    nStatus = PLRMSG_CheckRightSkill(pUnit);
+    nStatus = PlrMsgCheckRightSkill(pUnit);
     if (nStatus) {
       return (eD2ServerIncomingStatus)nStatus;
     }
@@ -2223,7 +2223,7 @@ eD2ServerIncomingStatus __fastcall ReceiveCheckRangeThenRightSkillOnEntity(::SGA
       return nStatus;
     }
 
-    nStatus = PLRMSG_CheckRightSkill(pUnit);
+    nStatus = PlrMsgCheckRightSkill(pUnit);
     if (nStatus) {
       return nStatus;
     }
@@ -2244,7 +2244,7 @@ eD2ServerIncomingStatus __fastcall ReceiveRightSkillOnEntityEx3(::SGAMEDATA * pG
       return nStatus;
     }
 
-    nStatus = PLRMSG_CheckRightSkill(pUnit);
+    nStatus = PlrMsgCheckRightSkill(pUnit);
     if (nStatus) {
       return nStatus;
     }
@@ -2830,7 +2830,7 @@ eD2ServerIncomingStatus __fastcall ReceiveUnequipToCursor(::SGAMEDATA * pGame, D
 
     uint32_t wBodyLoc = pPacket->nBodyLoc;
     uint32_t nBodyLoc = wBodyLoc;
-    eD2ServerIncomingStatus eStatus = PLRMSG_CheckBodyLoc(nBodyLoc);
+    eD2ServerIncomingStatus eStatus = PlrMsgCheckBodyLoc(nBodyLoc);
     if (eStatus != SERVERSTATUS_OK) {
       return eStatus;
     }
@@ -2868,7 +2868,7 @@ eD2ServerIncomingStatus __fastcall ReceiveSwapBodyItem(::SGAMEDATA * pGame, D2Un
     }
 
     uint32_t nGridOffset = nBodyLoc;
-    eVar1 = PLRMSG_CheckBodyLoc(nGridOffset);
+    eVar1 = PlrMsgCheckBodyLoc(nGridOffset);
     if (eVar1 != SERVERSTATUS_OK) {
       return eVar1;
     }
@@ -2912,7 +2912,7 @@ eD2ServerIncomingStatus __fastcall ReceiveEquipToWeaponSwap(::SGAMEDATA * pGame,
     }
 
     uint32_t nGridOffset = (uint32_t)eTargetBodyLoc;
-    eStatus = PLRMSG_CheckBodyLoc(nGridOffset);
+    eStatus = PlrMsgCheckBodyLoc(nGridOffset);
     if (eStatus != SERVERSTATUS_OK) {
       return eStatus;
     }
@@ -3682,7 +3682,7 @@ eD2ServerIncomingStatus __fastcall ReceiveSelectSkill(::SGAMEDATA * pGame, D2Uni
     uint32_t dwSkillOwnerId = pPacket->dwOwnerId;
     int nHand = dwSkillIdWithHand >> 0x1f;
     int nSkillId = dwSkillIdWithHand & 0x7fffffff;
-    eD2ServerIncomingStatus nStatus = PLRMSG_CheckOwnedSkill(pUnit, nSkillId, dwSkillOwnerId);
+    eD2ServerIncomingStatus nStatus = PlrMsgCheckOwnedSkill(pUnit, nSkillId, dwSkillOwnerId);
     if (nStatus) {
       return nStatus;
     }
@@ -3946,7 +3946,7 @@ eD2ServerIncomingStatus __fastcall ReceiveStaffInOrifice(::SGAMEDATA * pGame, D2
         dwPlayerGUID = UnitGetId(pUnit);
       }
 
-      Objects::ObjectsMode::_x44PacketHandler(pGame, dwPlayerGUID, dwObjectGUID, dwStaffGUID, nItemId);
+      Objects::ObjectsMode::ReceiveItemToObject(pGame, dwPlayerGUID, dwObjectGUID, dwStaffGUID, nItemId);
     }
 
     return (eD2ServerIncomingStatus)eVar1;
@@ -4811,7 +4811,7 @@ eD2ServerIncomingStatus __fastcall ReceiveItemToBeltAuto(::SGAMEDATA * pGame, D2
 
       uint8_t nPage = D2Common::ITEMS::Items::GetContainingInventoryPage(pItem);
       int nInventoryRecordId = D2Common::Units::GetInventoryRecordId(pUnit, nPage, pGame->bExpansion);
-      D2Common::INVENTORY::Inventory::Debug(".\\PLAYER\\PlrMsg.cpp", 0x1830, pInventory, D2Common::Units::GetXPosFromDynamicPathUnit(pItem), D2Common::Units::GetYPosFromDynamicPathUnit(pItem), nInventoryRecordId, 0, nPage);
+      D2Common::INVENTORY::Inventory::CheckDebug(".\\PLAYER\\PlrMsg.cpp", 0x1830, pInventory, D2Common::Units::GetXPosFromDynamicPathUnit(pItem), D2Common::Units::GetYPosFromDynamicPathUnit(pItem), nInventoryRecordId, 0, nPage);
       D2Common::ITEMS::Items::SetItemDataPreviousPage(pItem, nPage);
       D2Common::ITEMS::Items::SetItemDataPage(pItem, INVPAGE_None);
       GAME::SCmd::SendRemoveItemFromContainer(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrMsg.cpp", 0x1834), pUnit, pItem, 0);
@@ -4972,11 +4972,11 @@ void __fastcall SendPlayerStopAndAtributeUpdate(::SGAMEDATA * pGame, D2UnitStrc 
     SendAttributeUpdate(pUnit, 0xaf, nGoldLost, pUnit);
 }
 
-static void * keep_00549080 = (0 ? (PLRMSG_CheckLeftSkill(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
-static void * keep_005490a0 = (0 ? (PLRMSG_CheckRightSkill(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
-static void * keep_005494e0 = (0 ? (PLRMSG_CheckOwnedSkill(*(D2UnitStrc * *)0, *(int *)0, *(uint32_t *)0), (void *)0) : (void *)0);
-static void * keep_00549290 = (0 ? (PLRMSG_CheckBodyLoc(*(uint32_t *)0), (void *)0) : (void *)0);
-static void * keep_005490c0 = (0 ? (PLRMSG_CheckChatText(*(char * *)0), (void *)0) : (void *)0);
+static void * keep_00549080 = (0 ? (PlrMsgCheckLeftSkill(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
+static void * keep_005490a0 = (0 ? (PlrMsgCheckRightSkill(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
+static void * keep_005494e0 = (0 ? (PlrMsgCheckOwnedSkill(*(D2UnitStrc * *)0, *(int *)0, *(uint32_t *)0), (void *)0) : (void *)0);
+static void * keep_00549290 = (0 ? (PlrMsgCheckBodyLoc(*(uint32_t *)0), (void *)0) : (void *)0);
+static void * keep_005490c0 = (0 ? (PlrMsgCheckChatText(*(char * *)0), (void *)0) : (void *)0);
 static void * keep_005492a0 = (0 ? (IsGridOffsetEmpty(*(D2UnitStrc * *)0, *(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_005492c0 = (0 ? (sPlrMsgCheckWeaponSlotEmpty(*(D2UnitStrc * *)0, *(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_00549410 = (0 ? (sMonsterFindNearbyAllyUnit(*(::SGAMEDATA * *)0, *(int32_t *)0, *(D2UnitStrc * * *)0, *(D2UnitStrc * *)0, *(DWORD *)0), (void *)0) : (void *)0);

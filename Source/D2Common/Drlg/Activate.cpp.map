@@ -4,7 +4,7 @@
   "file": "Source/D2Common/Drlg/Activate.cpp",
   "functions": [
     {
-      "name": "DRLGROOMEX_ResetActivationCountdown",
+      "name": "DrlgRoomExResetActivationCountdown",
       "address": "0061b170",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Common::DUNGEON::Dungeon",
       "calledFunctions": [
-        "DRLGROOMEX_ResetActivationCountdown"
+        "DrlgRoomExResetActivationCountdown"
       ],
       "paramStorage": [
         [
@@ -969,7 +969,7 @@
       ]
     },
     {
-      "name": "thunk_DRLGROOMEX_ActivateRoomEx",
+      "name": "DrlgRoomExActivateRoomExThunk",
       "address": "0061bb44",
       "lines": [],
       "namespace": "D2Common::DUNGEON::Dungeon",

@@ -65,7 +65,7 @@ D2SoundChannelStrc * __fastcall FindChannelByHandle(int nChannelHandle) {
 }
 
 // Drops the channel from the sound records of every unit on its list, then frees the list.
-static D2_FORCEINLINE void SOUND_FreeChannelUnitList(D2SoundChannelStrc * pChannel) {
+static D2_FORCEINLINE void FreeChannelUnitList(D2SoundChannelStrc * pChannel) {
     for (D2SoundListNodeStrc* pSfxNode = pChannel->pUnitList; pSfxNode; pSfxNode = pSfxNode->pNext) {
       UNIT::UnitSnd::FreeSfxData((D2UnitStrc*)pSfxNode->nItemKey, pChannel->nChannelHandle);
     }
@@ -95,7 +95,7 @@ static void sReleaseChannel(D2SoundChannelStrc * pChannel) {
     }
 
     D2Sound::D2SoundUntil::D2SoundSmpFree((D2SoundListNodeStrc**)&gpActiveSoundChannelsHead, (intptr_t)pChannel);
-    SOUND_FreeChannelUnitList(pChannel);
+    FreeChannelUnitList(pChannel);
     if (pChannel->nPlayMode == 1) {
       GAME::Sound::StopAndDetach(pChannel->pClientChannel);
     }
@@ -697,12 +697,12 @@ void __fastcall StopChannelGracefully(int32_t nSoundId, int32_t nFadeTarget, int
 }
 
 // Whether a channel is fading (its argument arrives in eax). Unreferenced in 1.14d.
-static int Unreferenced_004b9bb0(D2SoundChannelStrc * pChannel) {
+static int IsChannelFading(D2SoundChannelStrc * pChannel) {
     return pChannel->bFadeActive;
 }
 
 // A channel fading out to silence: it is let run out rather than stopped.
-static inline BOOL SOUND_IsFadingToSilence(D2SoundChannelStrc * pChannel) {
+static inline BOOL IsFadingToSilence(D2SoundChannelStrc * pChannel) {
     return pChannel->bFadeActive && !pChannel->nFadeDir;
 }
 
@@ -743,7 +743,7 @@ void __fastcall UpdateAllChannels(uint32_t nFrameTime) {
 
     for (pNode = gpActiveSoundChannelsHead; pNode; pNode = pNode->pNext) {
       D2SoundChannelStrc* pChannel = pNode->pChannel;
-      if (pChannel->bStopFlag && !SOUND_IsFadingToSilence(pChannel)) {
+      if (pChannel->bStopFlag && !IsFadingToSilence(pChannel)) {
         if (!pChannel->nPlayMode) {
           pChannel->nPlayMode = 2;
         }
@@ -944,7 +944,7 @@ void __fastcall UpdateAllChannels(uint32_t nFrameTime) {
     BOOL bSoloPlaying = 0;
     for (pNode = gpActiveSoundChannelsHead; pNode; pNode = pNode->pNext) {
       D2SoundChannelStrc* pChannel = pNode->pChannel;
-      if (SoundHdr::SoundsGetLineBySoundId(pChannel->nSoundId)->Solo && !SOUND_IsFadingToSilence(pChannel)) {
+      if (SoundHdr::SoundsGetLineBySoundId(pChannel->nSoundId)->Solo && !IsFadingToSilence(pChannel)) {
         bSoloPlaying = 1;
         break;
       }
@@ -1022,10 +1022,10 @@ void __fastcall StopUnitSoundByIndex(int32_t nChannelHandle, D2UnitStrc * pUnit,
     sStopUnitSound(nChanDataPtr);
 }
 
-static void * keep_004b9470 = (0 ? (SOUND_FreeChannelUnitList(*(D2SoundChannelStrc * *)0), (void *)0) : (void *)0);
+static void * keep_004b9470 = (0 ? (FreeChannelUnitList(*(D2SoundChannelStrc * *)0), (void *)0) : (void *)0);
 static void * keep_004b94a0 = (0 ? (StopChannel(*(D2SoundChannelStrc * *)0), (void *)0) : (void *)0);
 static void * keep_004b9eb0 = (0 ? (PlayRandomSound(), (void *)0) : (void *)0);
-static void * keep_004b9bb0 = (0 ? (Unreferenced_004b9bb0(*(D2SoundChannelStrc * *)0), (void *)0) : (void *)0);
+static void * keep_004b9bb0 = (0 ? (IsChannelFading(*(D2SoundChannelStrc * *)0), (void *)0) : (void *)0);
 
 // 1.14d mac: 00095f61
 void __fastcall StopById(int32_t nChannelHandle) {

@@ -251,7 +251,7 @@ BOOL __fastcall Draw(D2WinImageEx * pImageEx) {
 
 // Whether a point lies in an image hit area (its y is the bottom edge, growing upwards).
 // 004fd5a0 is the out-of-line copy, with no callers; Push expands it (the Mac too).
-static inline BOOL D2WINIMAGE_IsPointInHitArea(const D2WinImageHitArea * pHitArea, int nX, int nY) {
+static inline BOOL IsPointInHitArea(const D2WinImageHitArea * pHitArea, int nX, int nY) {
     const int nAreaX = pHitArea->nX;
     const int nAreaY = pHitArea->nY;
     return nX >= nAreaX && nY >= nAreaY - pHitArea->nHeight && nX < pHitArea->nWidth + nAreaX && nY < nAreaY;
@@ -272,7 +272,7 @@ BOOL __stdcall Push(D2ControlMsg * pControlMsg) {
       const D2WinImageHitArea* pHitAreaTable = pImage->pHitAreas;
       if (pHitAreaTable) {
         for (int nHitAreaIdx = 0; pHitAreaTable[nHitAreaIdx].pfnOnHit; ++nHitAreaIdx) {
-          if (D2WINIMAGE_IsPointInHitArea(&pHitAreaTable[nHitAreaIdx], nRelMouseX, nRelMouseY)) {
+          if (IsPointInHitArea(&pHitAreaTable[nHitAreaIdx], nRelMouseX, nRelMouseY)) {
             return pHitAreaTable[nHitAreaIdx].pfnOnHit(pControlMsg);
           }
         }
@@ -343,6 +343,6 @@ D2WinImageEx * __fastcall CreateImageEx(int32_t nPosX, int32_t nPosY, int32_t nS
     return pNewImageEx;
 }
 
-static void * keep_004fd5a0 = (0 ? (D2WINIMAGE_IsPointInHitArea(*(const D2WinImageHitArea * *)0, *(int *)0, *(int *)0), (void *)0) : (void *)0);
+static void * keep_004fd5a0 = (0 ? (IsPointInHitArea(*(const D2WinImageHitArea * *)0, *(int *)0, *(int *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Win::Src::D2WinImage

@@ -729,7 +729,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00426920",
+      "name": "TSLinkConstructor",
       "address": "00426920",
       "lines": [
         {
@@ -1132,7 +1132,7 @@
       ]
     },
     {
-      "name": "TSLink_Construct_00426ca0",
+      "name": "TSLinkConstruct3",
       "address": "00426ca0",
       "lines": [
         {
@@ -1514,7 +1514,7 @@
       ]
     },
     {
-      "name": "Head",
+      "name": "GetHead",
       "address": "0044ed10",
       "lines": [
         {
@@ -1524,7 +1524,7 @@
       ],
       "namespace": "Storm::Source::SEVT",
       "calledFunctions": [
-        "Head"
+        "GetHead"
       ],
       "usedTypes": [
         "uint32_t"
@@ -1759,7 +1759,7 @@
       ]
     },
     {
-      "name": "Head2",
+      "name": "GetHead2",
       "address": "006020c0",
       "lines": [
         {
@@ -1769,7 +1769,7 @@
       ],
       "namespace": "Storm::Source::SEVT",
       "calledFunctions": [
-        "Head2"
+        "GetHead2"
       ],
       "usedTypes": [
         "uint32_t"
@@ -1857,7 +1857,7 @@
       ]
     },
     {
-      "name": "TSLink_Construct_0060e3f0",
+      "name": "TSLinkConstruct4",
       "address": "0060e3f0",
       "lines": [
         {

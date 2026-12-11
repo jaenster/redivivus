@@ -103,7 +103,7 @@
       ]
     },
     {
-      "name": "CODEC_BeginFrameIterator",
+      "name": "BeginFrameIterator",
       "address": "0060b480",
       "lines": [
         {
@@ -113,7 +113,7 @@
       ],
       "namespace": "D2CMP::SRC::Codec",
       "calledFunctions": [
-        "CODEC_BeginFrameIterator"
+        "BeginFrameIterator"
       ],
       "usedTypes": [],
       "paramStorage": [
@@ -265,7 +265,7 @@
       ]
     },
     {
-      "name": "CODEC_GetRunBits",
+      "name": "GetRunBits",
       "address": "0060b780",
       "lines": [
         {
@@ -275,7 +275,7 @@
       ],
       "namespace": "D2CMP::SRC::Codec",
       "calledFunctions": [
-        "CODEC_GetRunBits"
+        "GetRunBits"
       ],
       "usedTypes": [],
       "paramStorage": [

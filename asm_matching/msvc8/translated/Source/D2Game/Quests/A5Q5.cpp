@@ -1131,28 +1131,28 @@ void __fastcall InitFuncAncientStatue1(D2ObjectInitFnArg * pInitArg) {
 }
 
 // Plays the "locked" sound (update event 0x13) for the player operating an Arreat Summit object.
-static inline void Q35_PlayLockedSound(D2ObjectOperateFnArg * pOperation) {
+static inline void PlayLockedSound(D2ObjectOperateFnArg * pOperation) {
     UNIT::SUnit::InitUpdateEventAttachEventSound(pOperation->pAttacker, 0x13, pOperation->pAttacker);
 }
 
 // [A5Q5 = Rite of Passage] ObjOpAncientsTriggerSound1: object-operate stub that plays the "locked" sound (event 0x13) on the altar. No quest-state writes.
 // 1.14d mac: 002422c7
 BOOL __fastcall ObjOpAncientsTriggerSound1(D2ObjectOperateFnArg * pOperation) {
-    Q35_PlayLockedSound(pOperation);
+    PlayLockedSound(pOperation);
     return 0;
 }
 
 // [A5Q5 = Rite of Passage] ObjOpAncientsTriggerSound2: object-operate stub that plays the "locked" sound (event 0x13). No quest-state writes.
 // 1.14d mac: 002422ee
 BOOL __fastcall ObjOpAncientsTriggerSound2(D2ObjectOperateFnArg * pOperation) {
-    Q35_PlayLockedSound(pOperation);
+    PlayLockedSound(pOperation);
     return 0;
 }
 
 // [A5Q5 = Rite of Passage] ObjOpAncientsTriggerSound3: object-operate stub that plays the "locked" sound (event 0x13). No quest-state writes.
 // 1.14d mac: 00242315
 BOOL __fastcall ObjOpAncientsTriggerSound3(D2ObjectOperateFnArg * pOperation) {
-    Q35_PlayLockedSound(pOperation);
+    PlayLockedSound(pOperation);
     return 0;
 }
 
@@ -1269,14 +1269,14 @@ BOOL __fastcall ObjOpWorldstonePortalActivate(D2ObjectOperateFnArg * pOperation)
       if (!bQuestState) {
         bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_RewardAwaits);
         if (!bQuestState) {
-          Q35_PlayLockedSound(pOperation);
+          PlayLockedSound(pOperation);
           return 0;
         }
       }
 
       D2QuestDataA5Q5Strc* pA5Q5Specific = pQuestData->pQuestSpecificData.pA5Q5;
       if (pQuestData->bIsNotIntroduction != '\0' && !pA5Q5Specific->bAncientsDefeated || pA5Q5Specific->bAncientsSpawned && !pA5Q5Specific->bAncientsDefeated) {
-        Q35_PlayLockedSound(pOperation);
+        PlayLockedSound(pOperation);
         return 0;
       }
 
@@ -1430,7 +1430,7 @@ BOOL __fastcall ObjOpWorldstoneStairPortal(D2ObjectOperateFnArg * pOperation) {
       case Opened:
         {
           if (!pQuestSpecificData->bAncientsDefeated) {
-            Q35_PlayLockedSound(pOperation);
+            PlayLockedSound(pOperation);
           } else if (pQuestSpecificData->bAncientsSpawned) {
             D2Common::Units::ChangeAnimMode(pUnit, 0);
             pQuestSpecificData->nSummitDoorObjectMode = 0;
@@ -1439,7 +1439,7 @@ BOOL __fastcall ObjOpWorldstoneStairPortal(D2ObjectOperateFnArg * pOperation) {
       case Operating:
         {
           if (!pQuestSpecificData->bAncientsDefeated) {
-            Q35_PlayLockedSound(pOperation);
+            PlayLockedSound(pOperation);
             D2Common::Units::ChangeAnimMode(pOperation->sArg.pVictim, 2);
             return 0;
           }
@@ -1464,6 +1464,6 @@ BOOL __fastcall ObjOpWorldstoneStairPortal(D2ObjectOperateFnArg * pOperation) {
     return 0;
 }
 
-static void * keep_0058d1d0 = (0 ? (Q35_PlayLockedSound(*(D2ObjectOperateFnArg * *)0), (void *)0) : (void *)0);
+static void * keep_0058d1d0 = (0 ? (PlayLockedSound(*(D2ObjectOperateFnArg * *)0), (void *)0) : (void *)0);
 
 }}}} // namespace D2Game::Quests::QUESTS::A5Q5

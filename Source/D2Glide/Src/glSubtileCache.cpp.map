@@ -78,7 +78,7 @@
       ]
     },
     {
-      "name": "GLSUBTILE_AppendNodeToFreeTail",
+      "name": "AppendNodeToFreeTail",
       "address": "0050ef60",
       "lines": [
         {
@@ -88,7 +88,7 @@
       ],
       "namespace": "D2Glide::glSubtileCache",
       "calledFunctions": [
-        "GLSUBTILE_AppendNodeToFreeTail"
+        "AppendNodeToFreeTail"
       ],
       "usedTypes": [],
       "paramStorage": [
@@ -133,7 +133,7 @@
       ]
     },
     {
-      "name": "GLSUBTILE_PopFreeHead",
+      "name": "PopFreeHead",
       "address": "0050efb0",
       "lines": [
         {
@@ -143,7 +143,7 @@
       ],
       "namespace": "D2Glide::glSubtileCache",
       "calledFunctions": [
-        "GLSUBTILE_PopFreeHead"
+        "PopFreeHead"
       ],
       "usedTypes": [],
       "paramStorage": [
@@ -252,7 +252,7 @@
       ]
     },
     {
-      "name": "GLSUBTILE_EvictLRUInline",
+      "name": "EvictLRUInline",
       "address": "0050f150",
       "lines": [
         {
@@ -262,7 +262,7 @@
       ],
       "namespace": "D2Glide::glSubtileCache",
       "calledFunctions": [
-        "GLSUBTILE_EvictLRUInline"
+        "EvictLRUInline"
       ],
       "usedTypes": [],
       "paramStorage": [

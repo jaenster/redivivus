@@ -235,21 +235,21 @@ static inline uint32_t BigBuffer_Count(BigBuffer * pBig) {
     return pBig->nCount - pBig->nStartWord;
 }
 // BigData's scratch stack. 00420e60 and 00420e70 are two identical copies, with no callers.
-BigStack * __thiscall Unreferenced_00420e60(BigData * pBigData) {
+BigStack * __thiscall Unknown1(BigData * pBigData) {
     return &pBigData->sStack;
 }
 
-BigStack * __thiscall Unreferenced_00420e70(BigData * pBigData) {
+BigStack * __thiscall Unknown2(BigData * pBigData) {
     return &pBigData->sStack;
 }
 
 // BigData's byte output buffer. Unreferenced in 1.14d.
-TSGrowableArray_Uc * __thiscall Unreferenced_00420e80(BigData * pBigData) {
+TSGrowableArray_Uc * __thiscall Unknown3(BigData * pBigData) {
     return &pBigData->sOutBuffer;
 }
 
 // The low limb of a 64-bit accumulator, leaving the carry in it.
-static inline uint32_t SBIG_ExtractLowPart(uint64_t * pnAccum) {
+static inline uint32_t ExtractLowPart(uint64_t * pnAccum) {
     uint32_t nLow = (uint32_t)*pnAccum;
     *pnAccum >>= 32;
     return nLow;
@@ -257,7 +257,7 @@ static inline uint32_t SBIG_ExtractLowPart(uint64_t * pnAccum) {
 // The same for a borrow: the remaining high part is sign-extended.
 // 00420f00 is the out-of-line copy, with no callers; BigBufferSubUi expands it (BigBufferSub its
 // reference-taking twin SBigSubLowPart).
-static inline uint32_t SBIG_ExtractLowPartSigned(uint64_t * pnAccum) {
+static inline uint32_t ExtractLowPartSigned(uint64_t * pnAccum) {
     uint32_t nLow = (uint32_t)*pnAccum;
     *pnAccum >>= 32;
     if (*pnAccum >= 0x80000000) {
@@ -1299,7 +1299,7 @@ static void __stdcall BigBufferAddUi(BigBuffer * pDest, BigBuffer * pSource, uin
     uint32_t i = 0;
     for (; nCarry || BigBuffer_IsUsed(pSource, i); i++) {
       nCarry += BigBuffer_Get(pSource, i);
-      *BigBuffer_At(pDest, i) = SBIG_ExtractLowPart(&nCarry);
+      *BigBuffer_At(pDest, i) = ExtractLowPart(&nCarry);
     }
     BigBuffer_SetCount(pDest, i);
 }
@@ -1312,7 +1312,7 @@ static void __stdcall BigBufferAdd(BigBuffer * pSourceA, BigBuffer * pSourceB, B
     uint32_t i = 0;
     for (; nCarry || BigBuffer_IsUsed(pSourceA, i) || BigBuffer_IsUsed(pSourceB, i); i++) {
       nCarry += (uint64_t)BigBuffer_Get(pSourceA, i) + BigBuffer_Get(pSourceB, i);
-      *BigBuffer_At(pDest, i) = SBIG_ExtractLowPart(&nCarry);
+      *BigBuffer_At(pDest, i) = ExtractLowPart(&nCarry);
     }
 
     uint32_t nNewCount = pDest->nStartWord + i;
@@ -1469,7 +1469,7 @@ static void __stdcall BigBufferMulUx(BigBuffer * pDest, BigBuffer * pSource, uin
     uint32_t i = 0;
     for (; nCarry || BigBuffer_IsUsed(pSource, i); i++) {
       nCarry += BigBuffer_Get(pSource, i) * nMultiplier;
-      *BigBuffer_At(pDest, i) = SBIG_ExtractLowPart(&nCarry);
+      *BigBuffer_At(pDest, i) = ExtractLowPart(&nCarry);
     }
     BigBuffer_SetCount(pDest, i);
 }
@@ -1747,7 +1747,7 @@ static void __stdcall BigBufferSubUi(BigBuffer * pResult, BigBuffer * pSrc, uint
       uint32_t nSrcIndex = pSrc->nStartWord + i;
       uint32_t nSrcWord = nSrcIndex < nSrcCount ? pSrc->pData[nSrcIndex] : 0;
       nAccum += nSrcWord;
-      uint32_t nResultWord = SBIG_ExtractLowPartSigned(&nAccum);
+      uint32_t nResultWord = ExtractLowPartSigned(&nAccum);
 
       uint32_t nDstIndex = pResult->nStartWord + i;
       if (nDstIndex >= pResult->nCount) {
@@ -3363,7 +3363,7 @@ BigBuffer * __fastcall TSBaseArrayUcAltConstructor9(BigBuffer * pBitSet) {
     return pBitSet;
 }
 
-static void * keep_00420f00 = (0 ? (SBIG_ExtractLowPartSigned(*(uint64_t * *)0), (void *)0) : (void *)0);
+static void * keep_00420f00 = (0 ? (ExtractLowPartSigned(*(uint64_t * *)0), (void *)0) : (void *)0);
 static void * keep_00420f30 = (0 ? (AccumulatorMulAndAdd(*(uint32_t * *)0, *(uint32_t *)0), (void *)0) : (void *)0);
 static void * keep_00420f60 = (0 ? (AccumulatorCalcOffset(*(uint32_t *)0, *(uint32_t *)0), (void *)0) : (void *)0);
 

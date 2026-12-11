@@ -62,7 +62,7 @@ BOOL __stdcall LoaderRunInsertDiscPopup();
 uint32_t __stdcall LoaderPopupGameLoopCallback(uint32_t dwArg1);
 BOOL __stdcall UIShowPopupDialog();
 // Sets draw function mode, registers event handlers, runs game loop with custom fpGameLoopFunction, then cleans up
-BOOL __fastcall ENGINE_RunDrawModeGameLoop(int32_t nDrawMode);
+BOOL __fastcall RunDrawModeGameLoop(int32_t nDrawMode);
 void __fastcall SetUnitFlag(struct D2UnitStrc * pUnit, uint16_t wFlag, BOOL bSet);
 void __fastcall SetPlayerPendingInteract(struct D2UnitStrc * pUnit, int bPendingInteract);
 int __fastcall GetPlayerQueuedSkill(struct D2UnitStrc * pUnit);

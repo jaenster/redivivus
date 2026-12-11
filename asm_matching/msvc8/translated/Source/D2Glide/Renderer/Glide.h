@@ -133,7 +133,7 @@ BOOL __fastcall RendererCreateWindow(HWND hWnd, int32_t nResolutionMode);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Glide)
 BOOL __stdcall LoadLibrarySymbols();
-void __stdcall RENDERER_GLIDE_LoadLibrarySymbols_HaltTail(int nLine);
+void __stdcall LoadLibrarySymbolsHaltTail(int nLine);
 BOOL __fastcall Init(HINSTANCE hInstance);
 void __fastcall ClearCaches();
 BOOL __fastcall CheckCutScene();

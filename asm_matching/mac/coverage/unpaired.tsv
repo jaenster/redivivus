@@ -185,7 +185,7 @@ addr	class	win_addr	evidence
 000a597c	compiler		EditBoxWrapper destructor forwarder
 000a59b6	mac-only		forwards args to EditBoxWrapper::Constructor; no verified Win twin
 000a5d2d	shared-unpaired	004953c0	CenterTextAndGetX: string lookup, copy to 100-wchar buf, DrawText0/2, return center-width
-000a8680	shared-unpaired	004967aa	HELP_SetUIVarW/OnEscapeOrSpace (inlined gbMiniPanel reset)
+000a8680	shared-unpaired	004967aa	SetUIVarW/OnEscapeOrSpace (inlined gbMiniPanel reset)
 000a8b3d	shared-unpaired	004952b0	InputHelpScrollButtonDown (rect test inlined, same 0x23/0x24 box)
 000a9df8	shared-unpaired		inlined in InputHireableHireClick 004936e0, HandleHirelingTooltipHoverTimer 00493760, InputHireableLongPress 004938e0: Win source repeats the gnHireIconDrawX..+0x2e, y 0x18..0x3c test inline at those three sites [med confidence]
 000aa1f4	shared-unpaired	004934b0	GetPlayerCursorItem: identical body
@@ -196,7 +196,7 @@ addr	class	win_addr	evidence
 000aa9df	shared-unpaired	004605a0	Win LoaderRunInsertDiscPopup per tool note; same popup sequence (LoadPopupImages, SetDrawMode 1, MessageGameLoop)
 000aaadd	shared-unpaired	00460500	fpRequiredUserAction: same popup/loop/free sequence
 000aac00	shared-unpaired	0045fb80	sUIIsMouseInRect (constants 0x60,0x20 inlined)
-000aaffc	shared-unpaired	004606de	ENGINE_RunDrawModeGameLoopAlt: draw mode 2, popup callback, cancel flag
+000aaffc	shared-unpaired	004606de	RunDrawModeGameLoopAlt: draw mode 2, popup callback, cancel flag
 000ab26f	mac-only		walks volumes with _PBHGetVInfoSync and _EqualString, Storm::STORM_IsCDVolume; classic Mac File Manager
 000b6705	shared-unpaired	00487cc0	SelectDefaultNpcButton: first nonzero 20-byte button entry index (gnInvShopButton) then enter shop mode (inlined in Win)
 000b6744	shared-unpaired	00487d30	SetIdentifyMode: sets inventory page/state = 7
@@ -312,7 +312,7 @@ addr	class	win_addr	evidence
 000e5e50	shared-unpaired		004eef00 BuildSkillTooltip (and 004ef410 _NoMaxLevelCheck): Win inlines GetSkillLevel(.,1)!=0 && GetSkillLevel(.,0)==0 at SkillDesc.cpp:7060 and :7263; mac callers are the same two fns
 000e5eb4	shared-unpaired		004eef00 BuildSkillTooltip (and 004ef410 _NoMaxLevelCheck): mac callers are the two tooltip builders; Win inlines name-string+newline append [med confidence]
 000e7a2e	shared-unpaired	004e75b0	sFormatDamageRangeWithCalc: min==max ? %d : FormatDamageRange; source fn exists with no mac tag (keep_004e75b0 stub)
-000e929b	shared-unpaired		004e7b90 sFormatDecimalWithLabel (inlines static SKILLDESC_FormatIntOrDecimal): source helper SKILLDESC_FormatIntOrDecimal (no own addr/map entry) = nothing if both zero else decimal/int; same-job different name [med confidence]
+000e929b	shared-unpaired		004e7b90 sFormatDecimalWithLabel (inlines static FormatIntOrDecimal): source helper FormatIntOrDecimal (no own addr/map entry) = nothing if both zero else decimal/int; same-job different name [med confidence]
 000ec5d0	shared-unpaired	004a9e60	inlined in HandleSkillSelection
 000ed666	mac-only		resets spell-select grid region and rebuilds both hand grids via Mac-only FUN_000ed6c7/718/773; no win twin
 000ed6c7	shared-unpaired	004aa680	DrawLeftSkillGrid
@@ -375,7 +375,7 @@ addr	class	win_addr	evidence
 0011e970	compiler	006cad00	StaticInitGnMonsterUniqueNameBuffer: resets the unique-name global (static initialiser table entry on the Mac)
 00122e48	shared-unpaired	00462930	IsUnitNotMoving: flags 0x10/4/8 state machine on static click state, identical logic; source fn untagged
 00122ed9	shared-unpaired	004625b0	sInputExecuteSkillCommand: mac inlines sInputCheckSkillAction; GetSkillId asserts 0x75a/0x7af and halt 0x4c4 all appear in Win Player.cpp
-00124756	shared-unpaired	0055b110	same-name Windows function 0055b110 (PLAYERLIST_FindEntry); was: roster list walk; Win PLAYERLIST_FindEntry is D2Game-side (0055b110), no client twin verified
+00124756	shared-unpaired	0055b110	same-name Windows function 0055b110 (FindEntry); was: roster list walk; Win FindEntry is D2Game-side (0055b110), no client twin verified
 001286ca	shared-unpaired	00480e70	SetAnimMode: ChangeAnimMode and COF load (Mac keeps that in sSetModeAndLoadCof), then ShowElementalHitOverlay and the mode-change sound
 0012875b	shared-unpaired	00480ec0	SetAnimModeSilent: the same SetModeAndLoadCof body without the effects; Mac wrapper
 0012876a	shared-unpaired	00480c80	sIsTargetInActionRange: same range test, the Mac passes (unit, target) in ecx and edx where the Windows twin takes (target, unit)

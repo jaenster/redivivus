@@ -393,7 +393,7 @@ void __fastcall EncodeFile(uint32_t * pdwData, uint32_t nDataSize, int32_t nBuff
 void __stdcall DecodeAndLoadKeys();
 void __stdcall FreeKeys();
 uint32_t __stdcall GetProductId();
-uint32_t __stdcall NET_SID_CLIENT_HashKeyClassic();
+uint32_t __stdcall HashKeyClassic();
 char * __stdcall GetCdKeyOwner();
 char * __fastcall GetCdKeyByType(int32_t nProductType);
 void __fastcall ShaGetLastHash(int32_t nCtxIndex, uint32_t * pdwStateOut);

@@ -309,7 +309,7 @@ int32_t __fastcall GetUnitStatValue(eD2UnitStat eUnitStat, int32_t nShiftCount, 
 }
 
 // Finds the unit's skill of this id granted by this owner (-1: its own).
-static inline D2SkillStrc * SKILLS_FindSkillByIdAndOwner(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nOwnerGUID) {
+static inline D2SkillStrc * FindSkillByIdAndOwner(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nOwnerGUID) {
     if (!pUnit->pSkillsList) {
       return nullptr;
     }
@@ -431,12 +431,12 @@ D2SkillStrc * __fastcall GetCurrentSkill(D2SkillListStrc * pSkillsList) {
 
 // 1.14d mac: 0018693f
 D2SkillStrc * __fastcall GetSkillByIdAndOwner(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nOwnerGUID) {
-    return SKILLS_FindSkillByIdAndOwner(pUnit, eSkill, nOwnerGUID);
+    return FindSkillByIdAndOwner(pUnit, eSkill, nOwnerGUID);
 }
 
 // GetSkillByIdAndOwner's inline twin for the call sites that expand it (the Mac build calls GetSkillByIdAndOwner there).
 static D2_INLINE D2SkillStrc * GetSkillByIdAndOwnerInline(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nOwnerGUID) {
-    return SKILLS_FindSkillByIdAndOwner(pUnit, eSkill, nOwnerGUID);
+    return FindSkillByIdAndOwner(pUnit, eSkill, nOwnerGUID);
 }
 
 // 1.14d mac: 00186035
@@ -1713,7 +1713,7 @@ extern "C" void _ReadWriteBarrier(void);
 
 void __stdcall InitSkillSequence(D2UnitStrc * pUnit, int32_t bIsPlayerUnit, int32_t nSeqId) {
     // codegen-chosen: compiler barriers pin the original's load and store order
-    D2SkillStrc* pSeqEntry = SKILLS_FindSkillByIdAndOwner(pUnit, (eD2Skills)nSeqId, -1);
+    D2SkillStrc* pSeqEntry = FindSkillByIdAndOwner(pUnit, (eD2Skills)nSeqId, -1);
     int nPosSeed;
     if (bIsPlayerUnit) {
       const int nType = UnitGetType(pUnit);
@@ -3634,7 +3634,7 @@ void __stdcall FillSkillsList(D2UnitStrc * pUnit) {
     SelectSkillRight(pUnit, 0, -1);
 }
 
-static void * keep_006437e0 = (0 ? (SKILLS_FindSkillByIdAndOwner(*(D2UnitStrc * *)0, *(eD2Skills *)0, *(int32_t *)0), (void *)0) : (void *)0);
+static void * keep_006437e0 = (0 ? (FindSkillByIdAndOwner(*(D2UnitStrc * *)0, *(eD2Skills *)0, *(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_00645160 = (0 ? (sGetAnimModeIndex(*(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_006454c0 = (0 ? (sCheckMonsterCorpseSelectable(*(int32_t *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
 

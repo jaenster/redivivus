@@ -4,7 +4,7 @@
   "file": "Source/D2Client/Skills/Skills.cpp",
   "functions": [
     {
-      "name": "Unreferenced_004c51d0",
+      "name": "GetStatesTxtRecordCount",
       "address": "004c51d0",
       "lines": [
         {
@@ -2182,7 +2182,7 @@
       ]
     },
     {
-      "name": "Unreferenced_004c7c80",
+      "name": "GetMissilesTxtRecordCount",
       "address": "004c7c80",
       "lines": [
         {

@@ -87,7 +87,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00601c60",
+      "name": "GameNext",
       "address": "00601c60",
       "lines": [
         {
@@ -173,7 +173,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00601ce0",
+      "name": "GameNext2",
       "address": "00601ce0",
       "lines": [
         {
@@ -227,7 +227,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00601d10",
+      "name": "Unknown8",
       "address": "00601d10",
       "lines": [
         {
@@ -267,7 +267,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00601da0",
+      "name": "ApplyLinkOffset",
       "address": "00601da0",
       "lines": [
         {
@@ -278,7 +278,7 @@
       "namespace": ""
     },
     {
-      "name": "Unreferenced_00601de0",
+      "name": "ApplyLinkOffset2",
       "address": "00601de0",
       "lines": [
         {
@@ -289,7 +289,7 @@
       "namespace": ""
     },
     {
-      "name": "Unreferenced_00601df0",
+      "name": "InitTerminator3",
       "address": "00601df0",
       "lines": [
         {
@@ -300,7 +300,7 @@
       "namespace": ""
     },
     {
-      "name": "Unreferenced_00601e10",
+      "name": "InitTerminator4",
       "address": "00601e10",
       "lines": [
         {
@@ -412,7 +412,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00602130",
+      "name": "InitLink",
       "address": "00602130",
       "lines": [
         {
@@ -447,7 +447,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00602180",
+      "name": "InitLink2",
       "address": "00602180",
       "lines": [
         {
@@ -701,7 +701,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00602420",
+      "name": "InitLink3",
       "address": "00602420",
       "lines": [
         {
@@ -917,7 +917,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00602710",
+      "name": "InitList3",
       "address": "00602710",
       "lines": [
         {
@@ -1299,7 +1299,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00603530",
+      "name": "Unknown9",
       "address": "00603530",
       "lines": [
         {
@@ -1310,7 +1310,7 @@
       "namespace": ""
     },
     {
-      "name": "Unreferenced_00603550",
+      "name": "InitList2",
       "address": "00603550",
       "lines": [
         {

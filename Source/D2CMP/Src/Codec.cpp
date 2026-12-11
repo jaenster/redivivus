@@ -231,7 +231,7 @@ static BOOL sAdvanceFrameIterator(D2CodecFrameBoundsStrc * pFrameBounds, D2Codec
 
 // Starts a walk over the frame's blocks: clears the iterator and steps to the first block. Returns 0 when the
 // frame has no components. Unreferenced in 1.14d.
-static BOOL CODEC_BeginFrameIterator(D2CodecFrameBoundsStrc * pFrameBounds, D2CodecFrameIterStrc * pIterState) {
+static BOOL BeginFrameIterator(D2CodecFrameBoundsStrc * pFrameBounds, D2CodecFrameIterStrc * pIterState) {
     if (!pFrameBounds->nFrameCount) {
       return 0;
     }
@@ -335,7 +335,7 @@ static void __fastcall BuildInversePaletteFromBitmask(D2CodecPaletteMapStrc * pP
 
 // The bits per pixel code of a cell: how many of its first value pairs differ. Expanded inline by
 // sDecodeFramePixels; 1.14d also keeps an unreferenced out-of-line copy (keep_ below).
-static inline int CODEC_GetRunBits(uint8_t * pValues) {
+static inline int GetRunBits(uint8_t * pValues) {
     int nBits;
     for (nBits = 0; (1 << nBits) + 1 <= 4; ++nBits) {
       if (pValues[1 << nBits] == pValues[(1 << nBits) - 1]) {
@@ -378,7 +378,7 @@ static void __stdcall sDecodeFramePixels(D2CodecPixelBufferEntryStrc * pCurIterS
     }
 
     uint8_t* pOutRow = pCurIterState->nDstPixelAddress;
-    int nCodeWidth = CODEC_GetRunBits(pCurIterState->pPrevPixels);
+    int nCodeWidth = GetRunBits(pCurIterState->pPrevPixels);
     if (!nCodeWidth) {
       int nFillValue = **ppPixelValues;
       for (int nRow = 0; nRow < pCurIterState->nHeight; ++nRow) {
@@ -399,7 +399,7 @@ static void __stdcall sDecodeFramePixels(D2CodecPixelBufferEntryStrc * pCurIterS
 }
 
 // codegen-chosen: the frame walk's start expanded in place, as the original's decoder has it; the
-// out-of-line CODEC_BeginFrameIterator stays for its own address
+// out-of-line BeginFrameIterator stays for its own address
 static D2_FORCEINLINE BOOL CODEC_BeginFrameIteratorInline(D2CodecFrameBoundsStrc * pFrameBounds, D2CodecFrameIterStrc * pIterState) {
     if (!pFrameBounds->nFrameCount) {
       return 0;
@@ -539,7 +539,7 @@ struct D2CodecRemapBufferStrc {
 
 // Maps every byte of a run through a lookup table. 0060bd90 is the out-of-line copy, with no
 // callers; DecompressAllFrames expands it.
-static inline void CODEC_RemapBytes(D2CodecRemapBufferStrc * pBuffer, uint8_t * pLookup) {
+static inline void RemapBytes(D2CodecRemapBufferStrc * pBuffer, uint8_t * pLookup) {
     for (int i = 0; i < pBuffer->nSize; i++) {
       pBuffer->pData[i] = pLookup[pBuffer->pData[i]];
     }
@@ -837,7 +837,7 @@ void * __fastcall DecompressAllFrames(uint32_t * pdwCompressedData, D2PoolManage
         CODEC_SkipBits(&sBitState, nBitsUsed);
       }
 
-      CODEC_RemapBytes(&sRemapOutput, sInversePalette.aMap);
+      RemapBytes(&sRemapOutput, sInversePalette.aMap);
 
       for (D2CodecFrameComponentStrc* pPosComp = gCodecFrameWorkBuffer; pPosComp < pCompEnd; ++pPosComp) {
         const int nX = pPosComp->nHeight - sFrameBounds.nMinX;
@@ -900,11 +900,11 @@ void * __fastcall DecompressAllFrames(uint32_t * pdwCompressedData, D2PoolManage
     return pOutBuffer;
 }
 
-static void * keep_0060b480 = (0 ? (CODEC_BeginFrameIterator(*(D2CodecFrameBoundsStrc * *)0, *(D2CodecFrameIterStrc * *)0), (void *)0) : (void *)0);
+static void * keep_0060b480 = (0 ? (BeginFrameIterator(*(D2CodecFrameBoundsStrc * *)0, *(D2CodecFrameIterStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0060b280 = (0 ? (sReadBitsWithTransparency(*(uint32_t *)0, *(D2CodecBitStateStrc * *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_0060b5f0 = (0 ? (sBuildInversePalette(*(CodecInversePaletteArg *)0, *(const uint8_t * *)0, *(D2CodecPaletteMapStrc * *)0), (void *)0) : (void *)0);
-static void * keep_0060b780 = (0 ? (CODEC_GetRunBits(*(uint8_t * *)0), (void *)0) : (void *)0);
+static void * keep_0060b780 = (0 ? (GetRunBits(*(uint8_t * *)0), (void *)0) : (void *)0);
 
-static void * keep_0060bd90 = (0 ? (CODEC_RemapBytes(*(D2CodecRemapBufferStrc * *)0, *(uint8_t * *)0), (void *)0) : (void *)0);
+static void * keep_0060bd90 = (0 ? (RemapBytes(*(D2CodecRemapBufferStrc * *)0, *(uint8_t * *)0), (void *)0) : (void *)0);
 
 } // namespace D2CMP::SRC::Codec

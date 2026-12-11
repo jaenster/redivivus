@@ -228,7 +228,7 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "ASYNCDATA_HaltSetPriorityAtLine"
+        "HaltSetPriorityAtLine"
       ],
       "usedTypes": [
         "D2AsyncData_Line0x128",
@@ -247,7 +247,7 @@
       ]
     },
     {
-      "name": "ASYNCDATA_HaltSetPriorityAtLine",
+      "name": "HaltSetPriorityAtLine",
       "address": "0040a859",
       "lines": [
         {
@@ -260,7 +260,7 @@
         "UnrecoverableInternalErrorHalt",
         "GetInstructionPointer",
         "exit",
-        "ASYNCDATA_HaltSetPriorityAtLine"
+        "HaltSetPriorityAtLine"
       ],
       "dh": "4ff445e7",
       "paramStorage": [

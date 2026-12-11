@@ -551,7 +551,7 @@ enum D2BidiClass {
     BIDI_NEUTRAL = 0xf2,
 };
 
-int __fastcall UNICODE_GetBidiClass(const uint16_t * pChar) {
+int __fastcall GetBidiClass(const uint16_t * pChar) {
     if (*pChar >= 0x590 && *pChar <= 0x8ff) {
       return BIDI_RIGHT_TO_LEFT;
     }

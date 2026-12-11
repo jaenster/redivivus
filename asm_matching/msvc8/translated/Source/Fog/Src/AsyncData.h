@@ -90,7 +90,7 @@ struct D2AsyncDataSlotStrc * __stdcall AllocSlot();
 void __fastcall SetPriority(struct D2AsyncData_Line0x128 * pAsyncData, int nPriority);
 // Shared halt tail of SetPriority: UnrecoverableInternalErrorHalt("", GetInstructionPointer(), nLine) then exit(-1). nLine is the word the caller pushed last (AsyncData.cpp line 0x1da/0x1db/0x1dc).
 // Split out because the NULL path reaches it at ESP-4 but the other two after PUSH ESI at ESP-8; the two JMPs carry CALL_RETURN and nLine sits at Stack[0x0] (no return address). 1.14d: 0040a859
-void ASYNCDATA_HaltSetPriorityAtLine(int nLine);
+void HaltSetPriorityAtLine(int nLine);
 // bDefer != 0: increments gnAsyncDataPriorityDeferDepth. bDefer == 0: halts if the depth is not > 0 (AsyncData.cpp line 0x211), decrements it, and at 0 walks
 // gpAsyncDataDeferredList: re-applies nPriority through SetRequestPriorityByBuffer when it differs from nPriorityBeforeDefer, clears nFlags bit 8,
 // nPriorityBeforeDefer and pNextDeferred, then empties the list.

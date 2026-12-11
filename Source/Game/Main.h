@@ -62,7 +62,7 @@ void __fastcall PreInitApplication(int32_t argc, char * * argv);
 // SERVICE_RUNNING via SetServiceStatus, runs PreInitApplication(argc, argv), then reports stopped.
 // Signature fixed by RET 0x8 and the two [EBP+8]/[EBP+0xc] argument reads; installed as
 // lpServiceProc in StartDiablo2ServerAsService, so it is an LPSERVICE_MAIN_FUNCTIONA.
-void __stdcall Main(DWORD dwNumServicesArgs, LPSTR * lpServiceArgVectors);
+void __stdcall ServiceMainCallback(DWORD dwNumServicesArgs, LPSTR * lpServiceArgVectors);
 BOOL StartDiablo2ServerAsService();
 // WinMain: decide server/service vs client, load advapi, then PreInitApplication.
 int32_t __stdcall WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int32_t nShowCmd);

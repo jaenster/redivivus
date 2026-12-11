@@ -4,7 +4,7 @@
   "file": "Source/D2Common/Items/ItemMods.cpp",
   "functions": [
     {
-      "name": "Unreferenced_0065c5d0",
+      "name": "GetPropertiesTxtCount",
       "address": "0065c5d0",
       "lines": [
         {

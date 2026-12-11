@@ -186,7 +186,7 @@ void __stdcall SpawnVerticalBorderPresets(D2DrlgLevelStrc * pLevel, int32_t nCol
     sPlaceRiverCrossingPreset(pLevel, nColumn);
 }
 
-static inline BOOL DRLGOUTROOM_IsBorderCornerInline(D2DrlgVertexStrc * pVertex, D2DrlgVertexStrc * pPrevious) {
+static inline BOOL IsBorderCornerInline(D2DrlgVertexStrc * pVertex, D2DrlgVertexStrc * pPrevious) {
     D2DrlgVertexStrc* pNext = pVertex->pNext;
     if (pVertex->nPosX < pNext->nPosX && pPrevious->nPosY > pVertex->nPosY && !(pVertex->dwFlags & 1) && !(pPrevious->dwFlags & 1)) {
       return TRUE;
@@ -198,7 +198,7 @@ static inline BOOL DRLGOUTROOM_IsBorderCornerInline(D2DrlgVertexStrc * pVertex, 
     return FALSE;
 }
 
-static inline BOOL DRLGOUTROOM_IsJunctionVertexInline(D2DrlgVertexStrc * pVertex) {
+static inline BOOL IsJunctionVertexInline(D2DrlgVertexStrc * pVertex) {
     D2DrlgVertexStrc* pNext = pVertex->pNext;
     if (pVertex->nPosX < pVertex->pNext->nPosX && pNext->nPosY < pNext->pNext->nPosY && !(pVertex->dwFlags & 1) && !(pNext->dwFlags & 1)) {
       return TRUE;
@@ -210,7 +210,7 @@ static inline BOOL DRLGOUTROOM_IsJunctionVertexInline(D2DrlgVertexStrc * pVertex
     return FALSE;
 }
 
-static inline BOOL DRLGOUTROOM_IsBorderRunEndInline(D2DrlgVertexStrc * pVertex) {
+static inline BOOL IsBorderRunEndInline(D2DrlgVertexStrc * pVertex) {
     D2DrlgVertexStrc* pNext = pVertex->pNext;
     if (pVertex->nPosY < pNext->nPosY) {
       return TRUE;
@@ -239,17 +239,17 @@ static void sMarkBorderJunctions(D2DrlgLevelStrc * pLevel) {
     }
 
     do {
-      if (DRLGOUTROOM_IsBorderCornerInline(pVertex, pPrevious)) {
+      if (IsBorderCornerInline(pVertex, pPrevious)) {
         D2DrlgVertexStrc* pFirst = pVertex;
         D2DrlgVertexStrc* pJunction = nullptr;
         do {
           if (pVertex == pWildData->pVertices) {
             bComplete = TRUE;
           }
-          if (DRLGOUTROOM_IsBorderRunEndInline(pVertex)) {
+          if (IsBorderRunEndInline(pVertex)) {
             break;
           }
-          if (DRLGOUTROOM_IsJunctionVertexInline(pVertex)) {
+          if (IsJunctionVertexInline(pVertex)) {
             pJunction = pVertex;
           }
 
@@ -524,8 +524,8 @@ void __fastcall InitAct1OutdoorLevel(D2DrlgLevelStrc * pLevel) {
 }
 
 static void * keep_0067fcd0 = (0 ? (sGetPresetVariantFromGridCell(*(uint32_t *)0, *(int *)0, *(int *)0), (void *)0) : (void *)0);
-static void * keep_0067ffb0 = (0 ? (DRLGOUTROOM_IsBorderCornerInline(*(D2DrlgVertexStrc * *)0, *(D2DrlgVertexStrc * *)0), (void *)0) : (void *)0);
-static void * keep_0067fff0 = (0 ? (DRLGOUTROOM_IsJunctionVertexInline(*(D2DrlgVertexStrc * *)0), (void *)0) : (void *)0);
-static void * keep_00680040 = (0 ? (DRLGOUTROOM_IsBorderRunEndInline(*(D2DrlgVertexStrc * *)0), (void *)0) : (void *)0);
+static void * keep_0067ffb0 = (0 ? (IsBorderCornerInline(*(D2DrlgVertexStrc * *)0, *(D2DrlgVertexStrc * *)0), (void *)0) : (void *)0);
+static void * keep_0067fff0 = (0 ? (IsJunctionVertexInline(*(D2DrlgVertexStrc * *)0), (void *)0) : (void *)0);
+static void * keep_00680040 = (0 ? (IsBorderRunEndInline(*(D2DrlgVertexStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Common::Drlg::OutWild

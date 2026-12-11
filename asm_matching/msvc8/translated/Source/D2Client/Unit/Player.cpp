@@ -329,7 +329,7 @@ void __fastcall JoinRoomSetup(D2UnitStrc * pUnit, D2RoomStrc * pRoom, int32_t nX
     }
 
     D2UnitStrc* pPlayerUnit_lcl = GetPlayerUnitUI();
-    int32_t nTmp = D2Common::DUNGEON::Dungeon::Return0(pRoom);
+    int32_t nTmp = D2Common::DUNGEON::Dungeon::Unknown1(pRoom);
     if (!nTmp) {
       D2LightMapStrc* pLightMap;
       if (!pPlayerUnit_lcl || pUnit == pPlayerUnit_lcl) {
@@ -356,7 +356,7 @@ void __fastcall JoinRoomSetup(D2UnitStrc * pUnit, D2RoomStrc * pRoom, int32_t nX
     Engine::PreloadMonsterCofsInAdjacentRooms();
 }
 
-static inline void PLAYER_FreeUnitLightMap(D2UnitStrc * pUnit);
+static inline void FreeUnitLightMap(D2UnitStrc * pUnit);
 
 void __fastcall FreePlayerUnit(D2UnitStrc * pUnit) {
     Source::ClientEngine::UnregisterActiveUnitFromSlot(pUnit);
@@ -371,7 +371,7 @@ void __fastcall FreePlayerUnit(D2UnitStrc * pUnit) {
     CUnit::FreeInventory(pUnit, 0);
     D2Common::INVENTORY::Inventory::FreeInventory(pUnit->pInventory);
     pUnit->pInventory = 0;
-    PLAYER_FreeUnitLightMap(pUnit);
+    FreeUnitLightMap(pUnit);
 
     CUnit::FreeLightMap(pUnit);
     D2UnitStrc* pPlayerUnit_lcl = GetPlayerUnitUI();
@@ -469,7 +469,7 @@ static void sResolvePlayerCollision(D2UnitStrc * pUnit) {
 }
 
 // Detaches the unit's light map and frees it.
-static inline void PLAYER_FreeUnitLightMap(D2UnitStrc * pUnit) {
+static inline void FreeUnitLightMap(D2UnitStrc * pUnit) {
     D2LightMapStrc* pLightMap = D2Common::Skills::SwapLightMap(pUnit, nullptr);
     if (pLightMap) {
       Draw::LightMap::FreeLightMap(pLightMap);
@@ -561,12 +561,12 @@ static uint32_t __stdcall sCheckSkillUsability(D2SkillStrc * * ppSkill, int * pn
 // it sees called, so that copy exists for VC8 with a keeper that calls it.
 // codegen-chosen: file-local under VC8 with an added caller
 #if defined(_MSC_VER) && _MSC_VER < 1800
-static __declspec(noinline) uint32_t __stdcall PLAYER_CheckUnderMouseSkill(D2UnderMouseStrc * pUnderMouse, int * pnUsabilityCode) {
+static __declspec(noinline) uint32_t __stdcall CheckUnderMouseSkill(D2UnderMouseStrc * pUnderMouse, int * pnUsabilityCode) {
     return sCheckSkillUsability(&pUnderMouse->pSkill, pnUsabilityCode, pUnderMouse->pPlayer);
 }
 
 void __fastcall PLAYER_KeepCheckUnderMouseSkill(D2UnderMouseStrc * pUnderMouse, int * pnUsabilityCode) {
-    PLAYER_CheckUnderMouseSkill(pUnderMouse, pnUsabilityCode);
+    CheckUnderMouseSkill(pUnderMouse, pnUsabilityCode);
 }
 #endif
 
@@ -633,7 +633,7 @@ static void __stdcall sApplyCurrentSkillFlags(int32_t bIsLocalPlayer, D2UnitStrc
 // Client-side player message/command dispatcher: applies a queued action (nMessageType) to a player unit from a D2ServerMessageHandleStrc. Frees any active light map and clears the current skill (except for type 0x13), restores path velocity, and resolves town vs non-town neutral mode. Switches on the message type to: set move/attack/interact targets (0/1/2/0x17/0x18), play a get-hit (6) / block (0x12) / cold-hit overlay+sound (0x13) / knockback (0x14) reaction, run skill cast/validate paths (0x15/0x16) , handle death (8/9) including closing panels and clearing trade/selection, and set run/skill anim modes (0x19). Returns 1 on success; on a failed skill/target it falls through to sSetAnimModeAndMoveToCurrentPos and returns 0. Halts via Fog ErrorManager on an invalid message type.
 // 1.14d mac: 00121afd
 D2_INLINE BOOL __fastcall PlayerMessage(int32_t nMessageType, D2UnitStrc * pUnit, D2ServerMessageHandleStrc * pMessage, int32_t eNeutralMode) {
-    PLAYER_FreeUnitLightMap(pUnit);
+    FreeUnitLightMap(pUnit);
     D2UnitStrc* pPlayerUnit = GetPlayerUnitUI();
     if (nMessageType != 0x13) {
       BOOL bIsLocalPlayer = pUnit == pPlayerUnit; // steer-ok: inlined copies keep the flag in a register of its own (sete dl, then mov eax, edx before the push)
@@ -2347,6 +2347,6 @@ void __fastcall UnitProcessPlayerModeSimulation(D2UnitStrc * pUnit) {
 }
 
 
-static void * keep_00460ff0 = (0 ? (PLAYER_FreeUnitLightMap(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
+static void * keep_00460ff0 = (0 ? (FreeUnitLightMap(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Client::UNIT::Player

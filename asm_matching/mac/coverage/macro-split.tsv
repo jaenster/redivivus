@@ -159,11 +159,11 @@ Source/D2Hell/D2HellRoot.cpp	246	CARBON	Win: GetLogicalDriveStringsA, GetDriveTy
 Source/D2Hell/D2HellRoot.cpp	320	CARBON	Win: GetModuleFileNameA + SFileOpenArchive path search; Mac inlines it into its Carbon ArchiveLoadMPQ (3477)
 Source/D2Hell/D2HellRoot.cpp	357	CARBON	Win: ArchiveLoadMPQ, Sleep, FindMpqFromDiskOrCd; Mac twin at 3477 is Carbon (PBHGetVInfoSync)
 Source/D2Hell/D2HellRoot.cpp	410	CARBON	Win: TerminateProcess(GetCurrentProcess()); absent from Win32Mac/1.14d Mac
-Source/D2Hell/D2HellRoot.cpp	418	CARBON	Win: MessageBoxA + FAULT_TerminateCurrentProcess; not in 1.14d Mac binary, plain Win32
+Source/D2Hell/D2HellRoot.cpp	418	CARBON	Win: MessageBoxA + FaultTerminateCurrentProcess; not in 1.14d Mac binary, plain Win32
 Source/D2Hell/D2HellRoot.cpp	425	CARBON	Win: MessageBoxA; Mac inlines it (block 709)
 Source/D2Hell/D2HellRoot.cpp	432	CARBON	Win: wsprintfA, MessageBoxA assert box; not in 1.14d Mac binary, plain Win32
 Source/D2Hell/D2HellRoot.cpp	675	CARBON	Win: wvsprintfA, MessageBoxA; not in 1.14d Mac binary, plain Win32
-Source/D2Hell/D2HellRoot.cpp	690	CARBON	Win: wvsprintfA, FAULT_ShowErrorAndTerminate; not in 1.14d Mac binary
+Source/D2Hell/D2HellRoot.cpp	690	CARBON	Win: wvsprintfA, FaultShowErrorAndTerminate; not in 1.14d Mac binary
 Source/D2Hell/D2HellRoot.cpp	709	CARBON	Mac: vsprintf + inlined Win32Mac MessageBoxA; Win: wvsprintfA, FaultShowErrorMessageBox
 Source/D2Hell/D2HellRoot.cpp	851	NOTWIN	Win: WinVerifyTrust, MultiByteToWideChar (Authenticode); Mac uses Security.framework (MACSEC.cpp)
 Source/D2Hell/D2HellRoot.cpp	917	NOTWIN	Win: CryptQueryObject, CertFindCertificateInStore, CertGetNameStringW, CryptMsgGetParam (Crypt32)
@@ -251,7 +251,7 @@ Source/D2Sound/Sound.h	45	CARBON	Win32 SDK stand-ins, off where a Win32 layer ow
 Source/D2Sound/Src/D2SoundFast.cpp	76	MAC	Mac: SOUND_AMBIENT_ENTRY_COUNT compile-time sizeof (clang folds the count); calls nothing Carbon
 Source/D2Sound/Src/D2SoundFast.cpp	88	MAC	Mac: folded ambient count check in sGetAmbientSoundEntry; Win: runtime count compare; both portable
 Source/D2Sound/Src/D2SoundFast.cpp	137	MAC	Mac: ResetAmbientSoundFlags loop over compile-time count; portable, 1.14d Mac shape
-Source/D2Sound/Src/D2SoundFast.cpp	226	MAC	Mac: PlayNextAmbientSound via SOUNDSTRM_PlayMusicFile, rand(); portable 1.14d Mac shape
+Source/D2Sound/Src/D2SoundFast.cpp	226	MAC	Mac: PlayNextAmbientSound via PlayMusicFile, rand(); portable 1.14d Mac shape
 Source/D2Sound/Src/D2SoundFast.cpp	403	MAC	SOUND_MIXER_TYPE_COUNT 4 on Mac vs 3: the Mac 'Sound Mixer' pref limit (SRegLoadValue)
 Source/D2Sound/Src/D2SoundSmp.cpp	30	CARBON	static_assert D2SoundSmpStrc 0x58 on Mac vs 0x60: no 3D/EAX pointers, Win32Mac DirectSound shape
 Source/D2Sound/Src/D2SoundSmp.cpp	195	CARBON	Mac: sCreateSoundBuffer without 3D caps/QueryInterface (Win32Mac DS, clang fastcc); Win: QueryInterface/QuerySupport
@@ -263,7 +263,7 @@ Source/D2Sound/Src/D2SoundSmp.cpp	825	CARBON	Win: IDirectSound3DBuffer local; Wi
 Source/D2Sound/Src/D2SoundSmp.cpp	856	CARBON	Mac: SetPan(0x80); Win: SetMaxDistance/SetMinDistance/Set3DPosition (3D buffer absent in Win32Mac)
 Source/D2Sound/Src/D2SoundSmp.cpp	915	CARBON	Mac: Wnd_ReturnZero (Win32Mac IsIconic stub); Win: IsIconic
 Source/D2Sound/Src/D2SoundSmp.cpp	1038	CARBON	Mac: Win32Mac 7-arg CreateThread with thread name; Win: CreateThread
-Source/D2Sound/Src/D2SoundStrm.cpp	9	MAC	Mac: SOUNDSTRM_PlayMusicFile, Mac unit placement of the play step; portable SOUNDSMP_* calls only
+Source/D2Sound/Src/D2SoundStrm.cpp	9	MAC	Mac: PlayMusicFile, Mac unit placement of the play step; portable SOUNDSMP_* calls only
 Source/D2Uni/D2Uni.h	14	CARBON	classic PPC Toolbox: EventRecord/Point Mac renderer slots (ProcessEvent, GlobalToLocal)
 Source/D2Uni/Src/dspCore.cpp	19	CARBON	classic PPC: DrawSprocket DSpContext_*, QuickDraw CopyBits
 Source/D2Uni/Src/qdCore.cpp	17	CARBON	classic PPC: QuickDraw/Palette Mgr (ActivatePalette, CopyBits, GetDeviceList, HLock, DisposeWindow)
@@ -413,7 +413,7 @@ Source/Fog/Source/SFile.cpp	678	MAC	Mac: "BOOL" declaration of bGotName, needed 
 Source/Fog/Source/SFile.h	22	CARBON	Win32 SDK stand-ins, off where a Win32 layer owns the types (Win32Mac or Win32Posix): no-layer fallback _SYSTEM_INFO/_WIN32_FIND_DATAA; Win32Mac.h supplies them.
 Source/Fog/Source/SFile.h	105	NOTWIN	Win: GetAndCreateSavePath (registry+SHGetFolderPath); Mac: FOG_GetSavePath exe dir+"Save\" LAYER (GetModuleFileNameA)
 Source/Fog/Src/AsyncData.cpp	281	CARBON	Win: SetPriority -> Storm SetRequestPriorityByBuffer; absent from Mac binary (StormMac SFilePrioritizeRequest)
-Source/Fog/Src/AsyncData.cpp	322	CARBON	Win: ASYNCDATA_HaltSetPriorityAtLine, halt tail of SetPriority (absent from Mac binary)
+Source/Fog/Src/AsyncData.cpp	322	CARBON	Win: HaltSetPriorityAtLine, halt tail of SetPriority (absent from Mac binary)
 Source/Fog/Src/AsyncData.cpp	331	CARBON	Win: DeferPriorityUpdates -> Storm SetRequestPriorityByBuffer; absent from Mac binary
 Source/Fog/Src/AsyncData.cpp	374	CARBON	Mac: SFilePrioritizeRequest decl (StormMac/SOURCE/SFILE.CPP only)
 Source/Fog/Src/AsyncData.cpp	395	CARBON	Mac: SFilePrioritizeRequest (StormMac); Win: Storm SetRequestPriorityByBuffer

@@ -116,7 +116,7 @@
       ]
     },
     {
-      "name": "Q31_HandleLarzukRewardState",
+      "name": "HandleLarzukRewardState",
       "address": "00586d88",
       "lines": [
         {
@@ -126,7 +126,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q1",
       "calledFunctions": [
-        "Q31_HandleLarzukRewardState",
+        "HandleLarzukRewardState",
         "SetStateAndBroadcast"
       ],
       "usedTypes": [

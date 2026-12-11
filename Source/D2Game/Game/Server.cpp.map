@@ -1614,7 +1614,7 @@
       ]
     },
     {
-      "name": "GAME_ClearGameToken",
+      "name": "ClearGameToken",
       "address": "0052c7c0",
       "lines": [
         {
@@ -1624,7 +1624,7 @@
       ],
       "namespace": "D2Game::GAME::Server",
       "calledFunctions": [
-        "GAME_ClearGameToken"
+        "ClearGameToken"
       ],
       "paramStorage": [
         [
@@ -2114,7 +2114,7 @@
       ]
     },
     {
-      "name": "GAME_FreeActDungeons",
+      "name": "FreeActDungeons",
       "address": "0052d2e0",
       "lines": [
         {
@@ -2124,7 +2124,7 @@
       ],
       "namespace": "D2Game::GAME::Server",
       "calledFunctions": [
-        "GAME_FreeActDungeons"
+        "FreeActDungeons"
       ],
       "paramStorage": [
         [
@@ -2525,7 +2525,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0052db30",
+      "name": "GetActiveGameTokenCount",
       "address": "0052db30",
       "lines": [
         {
@@ -2535,7 +2535,7 @@
       ],
       "namespace": "D2Game::GAME::Server",
       "calledFunctions": [
-        "Unreferenced_0052db30"
+        "GetActiveGameTokenCount"
       ]
     },
     {
@@ -3216,7 +3216,7 @@
       ]
     },
     {
-      "name": "GAME_SendPendingSaveFile",
+      "name": "SendPendingSaveFile",
       "address": "0052e260",
       "lines": [
         {
@@ -3226,7 +3226,7 @@
       ],
       "namespace": "D2Game::GAME::Server",
       "calledFunctions": [
-        "GAME_SendPendingSaveFile"
+        "SendPendingSaveFile"
       ],
       "paramStorage": [
         [
@@ -5370,7 +5370,7 @@
       "dh": "94d700a9"
     },
     {
-      "name": "Unreferenced_0044bde0",
+      "name": "Unknown1",
       "address": "0044bde0",
       "lines": [
         {
@@ -5381,7 +5381,7 @@
       "namespace": "D2Game::GAME::Server"
     },
     {
-      "name": "Unreferenced_0060e0b0",
+      "name": "Unknown25",
       "address": "0060e0b0",
       "lines": [
         {

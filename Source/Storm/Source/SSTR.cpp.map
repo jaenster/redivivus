@@ -765,7 +765,7 @@
       ]
     },
     {
-      "name": "SSTR_EnsureInitialized",
+      "name": "EnsureInitialized",
       "address": "004144b0",
       "lines": [
         {

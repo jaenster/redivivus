@@ -1778,7 +1778,7 @@
         "GetInventoryRecordId",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
-        "Debug",
+        "CheckDebug",
         "SetItemDataPage",
         "UnitGetClient",
         "SendRemoveObject",
@@ -3787,7 +3787,7 @@
         "GetInventoryRecordId",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
-        "Debug",
+        "CheckDebug",
         "SetItemDataPreviousPage",
         "SetItemDataPage",
         "SetCursorItem",
@@ -4339,7 +4339,7 @@
         "GetInventoryRecordId",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
-        "Debug",
+        "CheckDebug",
         "SetItemDataPage",
         "SetCursorItem",
         "RemoveItemStates",
@@ -4848,7 +4848,7 @@
         "GetInventoryRecordId",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
-        "Debug",
+        "CheckDebug",
         "SetItemDataPage",
         "GetItemAtBodyLoc",
         "PutItemInInventory",
@@ -5364,11 +5364,11 @@
         "UnitGetClient",
         "SendRemoveItemFromContainer",
         "RemoveItem",
-        "ITEMMODE_RemoveItemsFromCube_HaltTail",
+        "RemoveItemsFromCubeHaltTail",
         "GetInventoryRecordId",
         "GetYPos",
         "GetXPos",
-        "Debug",
+        "CheckDebug",
         "ChangeAnimMode",
         "SetItemDataPage",
         "SendStackableUsagePackets",
@@ -5424,7 +5424,7 @@
       ]
     },
     {
-      "name": "ITEMMODE_RemoveItemsFromCube_HaltTail",
+      "name": "RemoveItemsFromCubeHaltTail",
       "address": "00563864",
       "lines": [
         {
@@ -5434,7 +5434,7 @@
       ],
       "namespace": "D2Game::ITEMS::ItemMode",
       "calledFunctions": [
-        "ITEMMODE_RemoveItemsFromCube_HaltTail",
+        "RemoveItemsFromCubeHaltTail",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"

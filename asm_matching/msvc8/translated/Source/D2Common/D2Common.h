@@ -8450,7 +8450,7 @@ void __stdcall DrlgRoomSetUnitInactiveProcessed(struct D2RoomStrc * pRoom, BOOL 
 // Adds nClientId to the room's pClients array. Grows the array by 4 slots via ReAllocServerMemory when at capacity (nClientsMax). Appends the client ID, increments nClientsCount, then re-sorts the client list. Validates the room and client ID are non-null/non-zero before proceeding; halts on assertion failure. Called when a client enters a room's visibility range.
 // @sourcefile .\DUNGEON\Dungeon.cpp
 void __stdcall DrlgRoomAddClientToRoom(struct D2RoomStrc * pRoom, struct D2ClientStrc * nClientId);
-// Removes nClientId from the room's pClients array by linear search. Fills the vacated slot with the last element, decrements nClientsCount, then re-sorts the client list. Halts if the room pointer is null, the client ID is zero, the client is not found (assertion 0x490), or validation fails. Each halt pushes its __LINE__ and enters the shared tail DRLGROOM_RemoveClientFromRoom_HaltTail.
+// Removes nClientId from the room's pClients array by linear search. Fills the vacated slot with the last element, decrements nClientsCount, then re-sorts the client list. Halts if the room pointer is null, the client ID is zero, the client is not found (assertion 0x490), or validation fails. Each halt pushes its __LINE__ and enters the shared tail DrlgRoomRemoveClientFromRoomHaltTail.
 void __stdcall DrlgRoomRemoveClientFromRoom(struct D2RoomStrc * pRoom, struct D2ClientStrc * nClientId);
 int32_t __stdcall DrlgRoomGetIdleTicks(struct D2RoomStrc * pRoom);
 // Unlinks pRoom from pDrlgAct's room linked list and removes it from the adjacency lists of all neighboring rooms. After unlinking, frees the room's DrlgRoomEx data and the room itself via FreeRoom. Halts with an internal error if pRoom is null or not found in the act's list.
@@ -8464,7 +8464,7 @@ int32_t __stdcall GetInitSeedFromAct(struct D2DrlgActStrc * pDrlgAct);
 struct D2RoomExStrc * __fastcall GetRoomExFromRoom(struct D2RoomStrc * pRoom);
 BOOL __stdcall IsTownLevelId(int32_t nLevelId);
 BOOL __stdcall DrlgRoomIsRoomInTown(struct D2RoomStrc * pRoom);
-int32_t __stdcall Return0(struct D2RoomStrc * pRoom);
+int32_t __stdcall Unknown1(struct D2RoomStrc * pRoom);
 eD2LevelId __stdcall GetTownLevelIdFromActNo(uint8_t nAct);
 // Checks whether a room has an outdoor border by examining its RoomEx preset type and outdoor border flag. Returns true for outdoor-type rooms with border flags set.
 BOOL __stdcall DrlgRoomHasOutdoorBorder(struct D2RoomStrc * pRoom);
@@ -8533,7 +8533,7 @@ BOOL __stdcall CheckGridCollisions(struct D2InventoryStrc * pInventory, struct D
 // @sourcefile .\INVENTORY\Inventory.cpp
 BOOL __stdcall CheckGridOccupancy(struct D2InventoryStrc * pInventory, struct D2UnitStrc * pUnit, int32_t nGridX, int32_t nGridY, int32_t eInvPage, struct D2UnitStrc * * pnOutItem, uint8_t nPageByte, int bCheckBox);
 BOOL __stdcall PlaceItemAtCoords(struct D2InventoryStrc * pInventory, struct D2UnitStrc * pUnit, int32_t nGridX, int32_t nGridY, int32_t eInvPage, int32_t nUnused, uint8_t bGridIndex);
-void __stdcall Debug(char * szFilename, uint32_t nLine, struct D2InventoryStrc * pInventory, int32_t nX, int32_t nY, eInventoryPage eDebugPage, uint32_t dwParam, uint8_t nInvPage);
+void __stdcall CheckDebug(char * szFilename, uint32_t nLine, struct D2InventoryStrc * pInventory, int32_t nX, int32_t nY, eInventoryPage eDebugPage, uint32_t dwParam, uint8_t nInvPage);
 void __stdcall GetResurrectLevelOverride(struct D2InventoryStrc * pInventory);
 struct D2UnitStrc * __stdcall GetUnitAndXAndY(struct D2InventoryStrc * pInventory, int32_t nGridX, int32_t nGridY, int * pnOutX, int * pnOutY, int32_t eInvPage, uint8_t nGridSize);
 BOOL __stdcall GetItemAtBodyLoc(struct D2InventoryStrc * pInventory, struct D2UnitStrc * pUnit, int32_t eBodyLoc);

@@ -575,7 +575,7 @@ static void sSetItemGfxFile(D2GfxDataStrc * pGfxData, D2UnitStrc * pUnit) {
 }
 
 // Points the gfx data at its overlay's file.
-static inline void GFXUTIL_SetOverlayGfxFile(D2GfxDataStrc * pGfxData) {
+static inline void SetOverlayGfxFile(D2GfxDataStrc * pGfxData) {
     int32_t nOverlayId = pGfxData->nOverlayId;
     D2OverlayTxt* pOverlayTxt = nOverlayId >= 0 && nOverlayId < D2Common::ITEMS::Items::sgptDataTable->nTxtOverlaySize ? D2Common::ITEMS::Items::sgptDataTable->pTxtOverlay + nOverlayId : nullptr;
     if (pOverlayTxt) {
@@ -766,7 +766,7 @@ static int32_t __stdcall sGetNumDirectionsForUnit(D2UnitStrc * pUnit, eD2UnitTyp
 }
 
 // 1.14d mac: 0006ae26
-void * __fastcall Identity(void * pData) {
+void * __fastcall GetCofHeader(void * pData) {
     return pData;
 }
 
@@ -1553,14 +1553,14 @@ uint32_t __fastcall IsUnitSpriteOnScreen(D2UnitStrc * pUnit, int32_t nWorldX, in
     return 0;
 }
 
-void * __fastcall Identity2(void * pData) {
+void * __fastcall Unknown1(void * pData) {
     return pData;
 }
 
-void * __fastcall Identity3(void * pData) {
+void * __fastcall Unknown2(void * pData) {
     return pData;
 }
 
-static void * keep_004dad20 = (0 ? (GFXUTIL_SetOverlayGfxFile(*(D2GfxDataStrc * *)0), (void *)0) : (void *)0);
+static void * keep_004dad20 = (0 ? (SetOverlayGfxFile(*(D2GfxDataStrc * *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Client::Engine::GfxUtil

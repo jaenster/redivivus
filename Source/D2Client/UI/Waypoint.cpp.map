@@ -4,7 +4,7 @@
   "file": "Source/D2Client/UI/Waypoint.cpp",
   "functions": [
     {
-      "name": "WAYPOINT_IsOnCloseButton",
+      "name": "IsOnCloseButton",
       "address": "0049c470",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Client::UI::Waypoint",
       "calledFunctions": [
-        "WAYPOINT_IsOnCloseButton"
+        "IsOnCloseButton"
       ]
     },
     {

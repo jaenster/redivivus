@@ -1247,7 +1247,7 @@
       ]
     },
     {
-      "name": "Q35_PlayLockedSound",
+      "name": "PlayLockedSound",
       "address": "0058d1d0",
       "lines": [
         {
@@ -1257,7 +1257,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q5",
       "calledFunctions": [
-        "Q35_PlayLockedSound"
+        "PlayLockedSound"
       ],
       "paramStorage": [
         [

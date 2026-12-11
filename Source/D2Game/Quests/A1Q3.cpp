@@ -346,7 +346,7 @@ void __fastcall ItemPickedUpCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
 
 // Arms the "Malus in hand" sub-state. 005919c0 is the out-of-line copy, with no callers;
 // PlayerJoinedGameCallback expands it, and the Mac (002199b1) expands it too.
-static inline void Q03_SetMalusInHandState(D2QuestDataStrc * pQuestData) {
+static inline void SetMalusInHandState(D2QuestDataStrc * pQuestData) {
     pQuestData->nStateFlagPrev = 2;
 }
 
@@ -364,7 +364,7 @@ void __fastcall PlayerJoinedGameCallback(D2QuestDataStrc * pQuestData, D2QuestAr
       return;
     }
 
-    Q03_SetMalusInHandState(pQuestData);
+    SetMalusInHandState(pQuestData);
 }
 
 // Q03_Callback_09 (A1Q3) — item-drop/remove hook (handler slot 9). When the Malus leaves the player (and nStateFlag != 5): decrement nQuestItemCount; if it hits 0 and bMalusTaken and nMalusMode==2, broadcast state 3 via NpcGossipHandler. No quest-record writes.
@@ -710,6 +710,6 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     SetPlayerCountToZero(&pQuestSpecificData->sQuestGUID);
 }
 
-static void * keep_005919c0 = (0 ? (Q03_SetMalusInHandState(*(D2QuestDataStrc * *)0), (void *)0) : (void *)0);
+static void * keep_005919c0 = (0 ? (SetMalusInHandState(*(D2QuestDataStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Game::Quests::QUESTS::A1Q3

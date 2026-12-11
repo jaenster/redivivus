@@ -303,7 +303,7 @@
       ]
     },
     {
-      "name": "STATES_GetFlagWordCount",
+      "name": "StatesGetFlagWordCount",
       "address": "0063a110",
       "lines": [
         {

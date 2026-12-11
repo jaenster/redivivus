@@ -975,7 +975,7 @@ BOOL __stdcall LoadLibrarySymbols() {
     return 1;
 }
 
-void __stdcall RENDERER_GLIDE_LoadLibrarySymbols_HaltTail(int nLine) {
+void __stdcall LoadLibrarySymbolsHaltTail(int nLine) {
     Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), nLine);
     exit(-1);
 }

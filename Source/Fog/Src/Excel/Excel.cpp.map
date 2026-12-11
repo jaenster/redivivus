@@ -54,7 +54,7 @@
       ]
     },
     {
-      "name": "EXCEL_HashFieldName",
+      "name": "HashFieldName",
       "address": "006bcdf0",
       "lines": [
         {
@@ -65,7 +65,7 @@
       "namespace": "Fog::Src::Excel"
     },
     {
-      "name": "EXCEL_HashBucket",
+      "name": "HashBucket",
       "address": "006bce00",
       "lines": [
         {
@@ -75,7 +75,7 @@
       ],
       "namespace": "Fog::Src::Excel",
       "calledFunctions": [
-        "EXCEL_HashBucket"
+        "HashBucket"
       ],
       "paramStorage": [
         [

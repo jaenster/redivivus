@@ -762,7 +762,7 @@ void __stdcall DrawUnitStates(D2UnitStrc * pUnit, int32_t nBlendMode, int32_t bS
     }
 }
 
-void __stdcall DRAW_UNIT_States_HaltTail(int nLine) {
+void __stdcall DrawUnitStatesHaltTail(int nLine) {
     Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), nLine);
     exit(-1);
 }
@@ -1037,14 +1037,14 @@ static uint32_t sLoadGenericModeCof(D2UnitStrc * pUnit, uint32_t nComponent) {
 }
 
 // Clears the loaded flag of each of a player's twenty component modes.
-static D2_FORCEINLINE void GFX_ClearPlayerGfxComponents(D2UnitStrc * pUnit) {
+static D2_FORCEINLINE void ClearPlayerGfxComponents(D2UnitStrc * pUnit) {
     for (uint32_t nComponent = 0; nComponent < 0x14; nComponent++) {
       GfxUtil::SetGfxInfoComponent(pUnit, nComponent, '\0');
     }
 }
 
 // The same for a monster's sixteen modes.
-static D2_FORCEINLINE void GFX_ClearMonsterGfxComponents(D2UnitStrc * pUnit) {
+static D2_FORCEINLINE void ClearMonsterGfxComponents(D2UnitStrc * pUnit) {
     for (int nComponent = 0; nComponent < 0x10; nComponent++) {
       GfxUtil::SetGfxInfoComponent(pUnit, nComponent, '\0');
     }
@@ -1061,7 +1061,7 @@ static void __stdcall sFreeAllGfxInfoEntries(int32_t nComponentCount, D2UnitStrc
 
     {
       D2GfxInfoStrc* pGfxInfo;
-      GFX_ClearMonsterGfxComponents(pUnit);
+      ClearMonsterGfxComponents(pUnit);
       pGfxInfo = UNIT::CUnit::GetGfxInfo(pUnit);
       if (!pGfxInfo) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x668);
@@ -1081,7 +1081,7 @@ static void __stdcall sFreeAllGfxInfoEntries(int32_t nComponentCount, D2UnitStrc
 }
 
 // The same for an object's eight modes.
-static D2_FORCEINLINE void GFX_ClearObjectGfxComponents(D2UnitStrc * pUnit) {
+static D2_FORCEINLINE void ClearObjectGfxComponents(D2UnitStrc * pUnit) {
     for (int nComponent = 0; nComponent < 8; nComponent++) {
       GfxUtil::SetGfxInfoComponent(pUnit, nComponent, '\0');
     }
@@ -1335,7 +1335,7 @@ void __fastcall SetParticle(D2UnitStrc * pUnit, D2ParticleStrc * pParticle) {
 }
 
 // Overlays may be drawn on any unit but a monster whose MonStats2 row sets noOvly.
-static BOOL GFX_CanUnitShowOverlays(D2UnitStrc * pUnit) {
+static BOOL CanUnitShowOverlays(D2UnitStrc * pUnit) {
     if (D2Common::Units::GetTypeInline(pUnit) != UNIT_MONSTER) {
       return TRUE;
     }
@@ -1436,17 +1436,17 @@ void __fastcall ClearAllModeFlags(D2UnitStrc * pUnit, int32_t nMaxMode) {
     switch (eUnitType) {
       case UNIT_PLAYER:
         {
-          GFX_ClearPlayerGfxComponents(pUnit);
+          ClearPlayerGfxComponents(pUnit);
           break;
         }
       case UNIT_MONSTER:
         {
-          GFX_ClearMonsterGfxComponents(pUnit);
+          ClearMonsterGfxComponents(pUnit);
           return;
         }
       case UNIT_OBJECT:
         {
-          GFX_ClearObjectGfxComponents(pUnit);
+          ClearObjectGfxComponents(pUnit);
           return;
         }
       default:
@@ -1594,7 +1594,7 @@ static void __stdcall sPrecacheMonsterCofSprites(D2MonStatsTxt * pMonStatsTxt, u
       exit(-1);
     }
 
-    uint8_t* pLayerCount = (uint8_t*)GfxUtil::Identity(pCofData);
+    uint8_t* pLayerCount = (uint8_t*)GfxUtil::GetCofHeader(pCofData);
     if (!pLayerCount) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xecb);
       exit(-1);
@@ -1817,7 +1817,7 @@ static int __stdcall AsyncLoadUnitSprites(int32_t nAsyncBlockId, D2UnitStrc * pU
       return 0;
     }
 
-    uint8_t* pCofHeader = (uint8_t*)GfxUtil::Identity(pCofData);
+    uint8_t* pCofHeader = (uint8_t*)GfxUtil::GetCofHeader(pCofData);
     if (!pCofHeader) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6c3);
       exit(-1);
@@ -1936,7 +1936,7 @@ static void __stdcall sAsyncLoadPlayerSprites(int32_t nAsyncBlockId, int32_t nMo
 }
 
 // Starts the async sprite load of every precached player mode for pUnit.
-static inline void GFX_PrecachePlayerModeSprites(int32_t nAsyncBlockId, D2UnitStrc * pUnit) {
+static inline void PrecachePlayerModeSprites(int32_t nAsyncBlockId, D2UnitStrc * pUnit) {
     for (uint32_t nModeIdx = 0; nModeIdx < gnNearbyPlayerCofCount; ++nModeIdx) {
       sAsyncLoadPlayerSprites(nAsyncBlockId, gaNearbyPlayerCofUpdateQueue[nModeIdx], pUnit);
     }
@@ -1982,7 +1982,7 @@ static void sUpdateNearbyUnitGfx(int32_t bShowLoadingUi) {
             bShowLoadingUi = 0;
           }
 
-          GFX_PrecachePlayerModeSprites(bShowLoadingUi, pUnit);
+          PrecachePlayerModeSprites(bShowLoadingUi, pUnit);
         }
 
         if (!gnGfxThrottleUpdateFrameCountDynamic && D2CMP::SRC::SpriteCache::CountPendingLoads() >= 0x1e) {
@@ -2298,7 +2298,7 @@ BOOL __fastcall IsUnitInsideBounds(D2UnitStrc * pUnit, int32_t nOriginX, int32_t
     D2Common::Skills::GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &pSeqMode, ".\\ENGINE\\Gfx.cpp", 0xd90);
     pData = GetGfxInfoCofData(pUnit, pSeqMode);
     if (pData) {
-      pCofHeader = (D2CofHeaderDisk*)GfxUtil::Identity(pData);
+      pCofHeader = (D2CofHeaderDisk*)GfxUtil::GetCofHeader(pData);
       if (!pCofHeader) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xda4);
         exit(-1);
@@ -2339,7 +2339,7 @@ BOOL __fastcall IsUnitOnScreen(D2UnitStrc * pUnit, int32_t nOriginX, int32_t nOr
       return 0;
     }
 
-    D2CofHeaderDisk* pCofHeader = (D2CofHeaderDisk*)GfxUtil::Identity(pCofData);
+    D2CofHeaderDisk* pCofHeader = (D2CofHeaderDisk*)GfxUtil::GetCofHeader(pCofData);
     if (!pCofHeader) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xdd3);
       exit(-1);
@@ -2624,7 +2624,7 @@ static BOOL __stdcall sDrawUnitComponents(int32_t nWorldX, uint32_t nLightColor,
       return 0;
     }
 
-    uint8_t* pCofIdentity = (uint8_t*)GfxUtil::Identity(pCofData);
+    uint8_t* pCofIdentity = (uint8_t*)GfxUtil::GetCofHeader(pCofData);
     if (!pPalShift) {
       pPalShift = (D2GamePalShiftGreenBloodStrc*)GAME::PalShift::GetMonsterTransform(pUnit);
     }
@@ -2917,7 +2917,7 @@ int32_t __fastcall DrawUnitShadows(D2UnitStrc * pUnit) {
       return 0;
     }
 
-    pCofHeader = (uint8_t*)GfxUtil::Identity(pCofData);
+    pCofHeader = (uint8_t*)GfxUtil::GetCofHeader(pCofData);
     nDirection = D2Common::Units::GetDirection(pUnit);
     GfxUtil::CalcDirectionAndFrame(pUnit, eUnitType, nClassId, nMode, &nDirection, &nComponent, &nNumDirections, pCofHeader[2], 1);
     pLayerOrder = GfxUtil::GetCofLayerData(pCofData, nComponent, nFrame);
@@ -3076,7 +3076,7 @@ BOOL __fastcall DrawUnitSelectionShape(D2UnitStrc * pUnit) {
         return 0;
       }
 
-      uint8_t* pCofHeader = (uint8_t*)GfxUtil::Identity(pCofData);
+      uint8_t* pCofHeader = (uint8_t*)GfxUtil::GetCofHeader(pCofData);
       uint32_t nCofDirection;
       int nNumDirections;
       GfxUtil::CalcDirectionAndFrame(pUnit, eUnitType, nClassId, nSeqMode, &nDirection, &nCofDirection, &nNumDirections, pCofHeader[2], 1);
@@ -3258,10 +3258,10 @@ int __stdcall GetWeatherCurrentTransitionState() {
 }
 
 static void * keep_0046ea50 = (0 ? (sLoadGenericModeCof(*(D2UnitStrc * *)0, *(uint32_t *)0), (void *)0) : (void *)0);
-static void * keep_0046ea80 = (0 ? (GFX_ClearPlayerGfxComponents(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
-static void * keep_0046eaa0 = (0 ? (GFX_ClearMonsterGfxComponents(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
-static void * keep_0046eb50 = (0 ? (GFX_ClearObjectGfxComponents(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
-static void * keep_0046f090 = (0 ? (GFX_CanUnitShowOverlays(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
-static void * keep_00470040 = (0 ? (GFX_PrecachePlayerModeSprites(*(int32_t *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
+static void * keep_0046ea80 = (0 ? (ClearPlayerGfxComponents(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
+static void * keep_0046eaa0 = (0 ? (ClearMonsterGfxComponents(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
+static void * keep_0046eb50 = (0 ? (ClearObjectGfxComponents(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
+static void * keep_0046f090 = (0 ? (CanUnitShowOverlays(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
+static void * keep_00470040 = (0 ? (PrecachePlayerModeSprites(*(int32_t *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Client::Engine::Gfx

@@ -2368,39 +2368,39 @@ static int32_t sCountContainerItems(D2UnitStrc * pItem) {
 
 // Deserializes an item's header from a bit-buffer (save/network item blob) into pItem. Reads the 10-bit item version, a 3-bit location code (3/5 = absolute X/Y world coords for ground/static placement, else body-loc + grid X/Y + inventory page), and the owner/flags. For normal items reads a 4-char item code (resolving nClassId), special-cases gold (12- or 32-bit amount stat) and identified scrolls; for ear/personalized items reads the inscribed player name. For file versions > 0x5c attaches a quest-item-difficulty stat when the item is a quest item with diff-check. Optionally reads ground-placement seeds (ver > 0x56/0x5d). Resets seed/init-seed state. Returns 1 on success, -1 if the item code can't be resolved (uses custom register args: pItem in EAX, pBitBuffer in EDI).
 static int __stdcall sDeserializeItemHeader(int32_t bIsOnGround, uint32_t nFileVersion, D2UnitStrc * pItem, D2BitBufferStrc * pBitBuffer) {
-    SetItemDataItemVersion(pItem, (int16_t)BITMANIP_ReadInline(pBitBuffer, 10));
+    SetItemDataItemVersion(pItem, (int16_t)BitManipReadInline(pBitBuffer, 10));
 
-    uint32_t nAnimMode = BITMANIP_ReadInline(pBitBuffer, 3);
+    uint32_t nAnimMode = BitManipReadInline(pBitBuffer, 3);
     if (nAnimMode == 3 || nAnimMode == 5) {
-      Units::SetXForStaticUnit(pItem, BITMANIP_ReadInline(pBitBuffer, 16));
-      Units::SetYForStaticUnit(pItem, BITMANIP_ReadInline(pBitBuffer, 16));
+      Units::SetXForStaticUnit(pItem, BitManipReadInline(pBitBuffer, 16));
+      Units::SetYForStaticUnit(pItem, BitManipReadInline(pBitBuffer, 16));
     } else {
-      SetBodyLoc(pItem, (eD2BodyLoc)BITMANIP_ReadInline(pBitBuffer, 4));
-      Units::SetXForStaticUnit(pItem, BITMANIP_ReadInline(pBitBuffer, 4));
-      Units::SetYForStaticUnit(pItem, BITMANIP_ReadInline(pBitBuffer, 4));
-      SetItemDataPage(pItem, (eInventoryPage)(BITMANIP_ReadInline(pBitBuffer, 3) - 1));
+      SetBodyLoc(pItem, (eD2BodyLoc)BitManipReadInline(pBitBuffer, 4));
+      Units::SetXForStaticUnit(pItem, BitManipReadInline(pBitBuffer, 4));
+      Units::SetYForStaticUnit(pItem, BitManipReadInline(pBitBuffer, 4));
+      SetItemDataPage(pItem, (eInventoryPage)(BitManipReadInline(pBitBuffer, 3) - 1));
     }
     Units::ChangeAnimMode(pItem, nAnimMode);
 
     if (ITEM_GetItemData_eD2ItemFlagInline(pItem) & ITEMFLAG_BODYPART) {
       char* szName = GetItemDataPlayerName(pItem);
-      SetItemDataFileIndex(pItem, BITMANIP_ReadInline(pBitBuffer, 3));
-      SetItemDataEarLevel(pItem, (uint8_t)BITMANIP_ReadInline(pBitBuffer, 7));
+      SetItemDataFileIndex(pItem, BitManipReadInline(pBitBuffer, 3));
+      SetItemDataEarLevel(pItem, (uint8_t)BitManipReadInline(pBitBuffer, 7));
       do {
-        *szName = (char)BITMANIP_ReadInline(pBitBuffer, 7);
+        *szName = (char)BitManipReadInline(pBitBuffer, 7);
       } while (*szName++);
     } else {
-      uint32_t dwCode = BITMANIP_ReadInline(pBitBuffer, 32);
+      uint32_t dwCode = BitManipReadInline(pBitBuffer, 32);
       int32_t nClassId = DATATBLS::ItemTbls::ItemsConvertItemCodeToItemClassId(dwCode);
       if (pItem) {
         pItem->nClassId = nClassId;
       }
 
       if (ITEMSIsA(pItem, ITEMTYPE_Gold)) {
-        if (BITMANIP_ReadInline(pBitBuffer, 1)) {
-          Stats::StatsEx::SetUnitStat(pItem, UNITSTAT_gold, BITMANIP_ReadInline(pBitBuffer, 32), 0);
+        if (BitManipReadInline(pBitBuffer, 1)) {
+          Stats::StatsEx::SetUnitStat(pItem, UNITSTAT_gold, BitManipReadInline(pBitBuffer, 32), 0);
         } else {
-          Stats::StatsEx::SetUnitStat(pItem, UNITSTAT_gold, BITMANIP_ReadInline(pBitBuffer, 12), 0);
+          Stats::StatsEx::SetUnitStat(pItem, UNITSTAT_gold, BitManipReadInline(pBitBuffer, 12), 0);
         }
       }
 
@@ -2426,7 +2426,7 @@ static int __stdcall sDeserializeItemHeader(int32_t bIsOnGround, uint32_t nFileV
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1607);
           exit(-1);
         }
-        int32_t nQuestDifficulty = BITMANIP_ReadInline(pBitBuffer, pStatCostTxt->saveBits[0]) - pStatCostTxt->saveAdd[0] << D2_SHIFT_COUNT(pStatCostTxt->valshift);
+        int32_t nQuestDifficulty = BitManipReadInline(pBitBuffer, pStatCostTxt->saveBits[0]) - pStatCostTxt->saveAdd[0] << D2_SHIFT_COUNT(pStatCostTxt->valshift);
         D2StatListExStrc* pStatList = Stats::StatsEx::GetStatListByStateOrFlagsIfNotExists(pItem, STATE_none, 0x40);
         if (!pStatList) {
           pStatList = (D2StatListExStrc*)Stats::StatsEx::AllocStatList(!pItem ? nullptr : pItem->pMemory, 0x40, 0, UNIT_ITEM, !pItem ? -1 : UnitGetId(pItem));
@@ -2436,11 +2436,11 @@ static int __stdcall sDeserializeItemHeader(int32_t bIsOnGround, uint32_t nFileV
       }
     }
 
-    if (bIsOnGround && nFileVersion > 0x56 && BITMANIP_ReadInline(pBitBuffer, 1)) {
-      uint32_t dwFirst = BITMANIP_ReadInline(pBitBuffer, 32);
-      SetItemData0x1Cand0x20(pItem, dwFirst, BITMANIP_ReadInline(pBitBuffer, 32));
+    if (bIsOnGround && nFileVersion > 0x56 && BitManipReadInline(pBitBuffer, 1)) {
+      uint32_t dwFirst = BitManipReadInline(pBitBuffer, 32);
+      SetItemData0x1Cand0x20(pItem, dwFirst, BitManipReadInline(pBitBuffer, 32));
       if (nFileVersion > 0x5d) {
-        BITMANIP_ReadInline(pBitBuffer, 32);
+        BitManipReadInline(pBitBuffer, 32);
       }
     }
 
@@ -3728,22 +3728,22 @@ static int32_t __stdcall DeserializeFromBitBuffer(D2UnitStrc * pUnit, D2BitBuffe
     uint32_t nCharges;
     uint32_t nMaxCharges;
 
-    SetItemDataItemVersion(pUnit, BITMANIP_ReadInline(pBitBuffer, 10));
+    SetItemDataItemVersion(pUnit, BitManipReadInline(pBitBuffer, 10));
 
-    uint32_t nAnimMode = BITMANIP_ReadInline(pBitBuffer, 3);
+    uint32_t nAnimMode = BitManipReadInline(pBitBuffer, 3);
     if (nAnimMode != eD2ItemAnimMode_ns::Ground && nAnimMode != eD2ItemAnimMode_ns::Dropped) {
-      SetBodyLoc(pUnit, BITMANIP_ReadInline(pBitBuffer, 4));
-      Units::SetXForStaticUnit(pUnit, BITMANIP_ReadInline(pBitBuffer, 4));
-      Units::SetYForStaticUnit(pUnit, BITMANIP_ReadInline(pBitBuffer, 4));
-      SetItemDataPage(pUnit, BITMANIP_ReadInline(pBitBuffer, 3) - 1);
+      SetBodyLoc(pUnit, BitManipReadInline(pBitBuffer, 4));
+      Units::SetXForStaticUnit(pUnit, BitManipReadInline(pBitBuffer, 4));
+      Units::SetYForStaticUnit(pUnit, BitManipReadInline(pBitBuffer, 4));
+      SetItemDataPage(pUnit, BitManipReadInline(pBitBuffer, 3) - 1);
     } else {
-      Units::SetXForStaticUnit(pUnit, BITMANIP_ReadInline(pBitBuffer, 0x10));
-      Units::SetYForStaticUnit(pUnit, BITMANIP_ReadInline(pBitBuffer, 0x10));
+      Units::SetXForStaticUnit(pUnit, BitManipReadInline(pBitBuffer, 0x10));
+      Units::SetYForStaticUnit(pUnit, BitManipReadInline(pBitBuffer, 0x10));
     }
 
     Units::ChangeAnimMode(pUnit, nAnimMode);
 
-    dwItemCode = BITMANIP_ReadInline(pBitBuffer, 0x20);
+    dwItemCode = BitManipReadInline(pBitBuffer, 0x20);
     int32_t nClassId = DATATBLS::ItemTbls::ItemsConvertItemCodeToItemClassId(dwItemCode);
     if (nClassId >= 0 && pUnit) {
       pUnit->nClassId = nClassId;
@@ -3755,26 +3755,26 @@ static int32_t __stdcall DeserializeFromBitBuffer(D2UnitStrc * pUnit, D2BitBuffe
       return 1;
     }
 
-    uint32_t nSocketedItemCount = BITMANIP_ReadInline(pBitBuffer, 3);
+    uint32_t nSocketedItemCount = BitManipReadInline(pBitBuffer, 3);
     if (pnSocketedItemCount) {
       *pnSocketedItemCount = nSocketedItemCount;
     }
 
     if (nParam1) {
-      pUnit->nInitSeed = BITMANIP_ReadInline(pBitBuffer, 0x20);
+      pUnit->nInitSeed = BitManipReadInline(pBitBuffer, 0x20);
       Seed::InitSeedParam666(&pUnit->sSeed, pUnit->nInitSeed);
     }
 
-    int32_t nItemLevel = BITMANIP_ReadInline(pBitBuffer, 7);
+    int32_t nItemLevel = BitManipReadInline(pBitBuffer, 7);
     if (nItemLevel < 0) {
       nItemLevel = 1;
     }
     SetItemDataItemLevel(pUnit, nItemLevel);
 
-    SetItemQuality(pUnit, BITMANIP_ReadInline(pBitBuffer, 4));
+    SetItemQuality(pUnit, BitManipReadInline(pBitBuffer, 4));
 
-    if (BITMANIP_ReadInline(pBitBuffer, 1)) {
-      SetItemDataVariant(pUnit, BITMANIP_ReadInline(pBitBuffer, 3));
+    if (BitManipReadInline(pBitBuffer, 1)) {
+      SetItemDataVariant(pUnit, BitManipReadInline(pBitBuffer, 3));
     }
 
     D2MagicAffixTableStrc* pAffixTable = DATATBLS::ItemTbls::MagicAffixesGetTableInfo();
@@ -3806,8 +3806,8 @@ static int32_t __stdcall DeserializeFromBitBuffer(D2UnitStrc * pUnit, D2BitBuffe
         break;
     }
 
-    if (BITMANIP_ReadInline(pBitBuffer, 1)) {
-      uint16_t wAutoMagic = BITMANIP_ReadInline(pBitBuffer, 0xb);
+    if (BitManipReadInline(pBitBuffer, 1)) {
+      uint16_t wAutoMagic = BitManipReadInline(pBitBuffer, 0xb);
       if (nFileVersion <= 0x58) {
         wAutoMagic = 0;
       } else {
@@ -3826,41 +3826,41 @@ static int32_t __stdcall DeserializeFromBitBuffer(D2UnitStrc * pUnit, D2BitBuffe
     switch (ITEMS_GetItemQuality(pUnit)) {
       case QUALITY_LOW:
       case QUALITY_SUPERIOR:
-        SetItemDataFileIndex(pUnit, BITMANIP_ReadInline(pBitBuffer, 3));
+        SetItemDataFileIndex(pUnit, BitManipReadInline(pBitBuffer, 3));
         break;
       case QUALITY_NORMAL:
         if (ITEMSIsA(pUnit, ITEMTYPE_Charm)) {
           if (nParam1 || GetItemDataD2ItemFlag(pUnit) & ITEMFLAG_IDENTIFIED) {
-            if (BITMANIP_ReadInline(pBitBuffer, 1)) {
-              uint16_t wPrefix = BITMANIP_ReadInline(pBitBuffer, 0xb);
+            if (BitManipReadInline(pBitBuffer, 1)) {
+              uint16_t wPrefix = BitManipReadInline(pBitBuffer, 0xb);
               if (wPrefix > 0) {
                 wPrefix += nPrefixOffset;
               }
               SetMagixPrefix(pUnit, wPrefix, 0);
             } else {
-              SetMagicSuffix(pUnit, BITMANIP_ReadInline(pBitBuffer, 0xb), 0);
+              SetMagicSuffix(pUnit, BitManipReadInline(pBitBuffer, 0xb), 0);
             }
           }
         }
 
         if (ITEMSIsA(pUnit, ITEMTYPE_BodyPart) && !ITEMSIsA(pUnit, ITEMTYPE_PlayerBodyPart)) {
-          SetItemDataFileIndex(pUnit, BITMANIP_ReadInline(pBitBuffer, 10));
+          SetItemDataFileIndex(pUnit, BitManipReadInline(pBitBuffer, 10));
         }
 
         if (ITEMSIsA(pUnit, ITEMTYPE_Scroll) || ITEMSIsA(pUnit, ITEMTYPE_Book)) {
-          SetMagicSuffix(pUnit, BITMANIP_ReadInline(pBitBuffer, 5), 0);
+          SetMagicSuffix(pUnit, BitManipReadInline(pBitBuffer, 5), 0);
         }
         break;
       case QUALITY_RARE:
       case QUALITY_CRAFTED:
         if (nParam1 || GetItemDataD2ItemFlag(pUnit) & ITEMFLAG_IDENTIFIED) {
-          SetRarePrefix(pUnit, BITMANIP_ReadInline(pBitBuffer, 8));
-          SetRareSuffix(pUnit, BITMANIP_ReadInline(pBitBuffer, 8));
+          SetRarePrefix(pUnit, BitManipReadInline(pBitBuffer, 8));
+          SetRareSuffix(pUnit, BitManipReadInline(pBitBuffer, 8));
         }
 
         for (int i = 0; i < 3; i++) {
-          if (BITMANIP_ReadInline(pBitBuffer, 1)) {
-            uint16_t wPrefix = BITMANIP_ReadInline(pBitBuffer, 0xb);
+          if (BitManipReadInline(pBitBuffer, 1)) {
+            uint16_t wPrefix = BitManipReadInline(pBitBuffer, 0xb);
             if (nFileVersion <= 0x59) {
               wPrefix++;
             }
@@ -3872,8 +3872,8 @@ static int32_t __stdcall DeserializeFromBitBuffer(D2UnitStrc * pUnit, D2BitBuffe
             SetMagixPrefixInline(pUnit, 0, i);
           }
 
-          if (BITMANIP_ReadInline(pBitBuffer, 1)) {
-            uint16_t wSuffix = BITMANIP_ReadInline(pBitBuffer, 0xb);
+          if (BitManipReadInline(pBitBuffer, 1)) {
+            uint16_t wSuffix = BitManipReadInline(pBitBuffer, 0xb);
             if (nFileVersion <= 0x59) {
               wSuffix++;
             }
@@ -3885,25 +3885,25 @@ static int32_t __stdcall DeserializeFromBitBuffer(D2UnitStrc * pUnit, D2BitBuffe
         break;
       case QUALITY_TAMPERED:
         if (nParam1 || GetItemDataD2ItemFlag(pUnit) & ITEMFLAG_IDENTIFIED) {
-          SetRarePrefix(pUnit, BITMANIP_ReadInline(pBitBuffer, 8));
-          SetRareSuffix(pUnit, BITMANIP_ReadInline(pBitBuffer, 8));
+          SetRarePrefix(pUnit, BitManipReadInline(pBitBuffer, 8));
+          SetRareSuffix(pUnit, BitManipReadInline(pBitBuffer, 8));
         }
         break;
       case QUALITY_MAGIC:
         if (nParam1 || GetItemDataD2ItemFlag(pUnit) & ITEMFLAG_IDENTIFIED) {
-          uint16_t wPrefix = BITMANIP_ReadInline(pBitBuffer, 0xb);
+          uint16_t wPrefix = BitManipReadInline(pBitBuffer, 0xb);
           if (wPrefix > 0) {
             wPrefix += nPrefixOffset;
           }
           SetMagixPrefix(pUnit, wPrefix, 0);
 
-          uint16_t wSuffix = BITMANIP_ReadInline(pBitBuffer, 0xb);
+          uint16_t wSuffix = BitManipReadInline(pBitBuffer, 0xb);
           SetMagicSuffix(pUnit, wSuffix, 0);
         }
         break;
       case QUALITY_UNIQUE:
         if (nParam1 || GetItemDataD2ItemFlag(pUnit) & ITEMFLAG_IDENTIFIED) {
-          int nFileIndex = BITMANIP_ReadInline(pBitBuffer, 0xc);
+          int nFileIndex = BitManipReadInline(pBitBuffer, 0xc);
           if (nFileIndex < 0) {
             nFileIndex = -1;
           }
@@ -3915,7 +3915,7 @@ static int32_t __stdcall DeserializeFromBitBuffer(D2UnitStrc * pUnit, D2BitBuffe
         break;
       case QUALITY_SET:
         if (nParam1 || GetItemDataD2ItemFlag(pUnit) & ITEMFLAG_IDENTIFIED) {
-          int nSetId = BITMANIP_ReadInline(pBitBuffer, 0xc);
+          int nSetId = BitManipReadInline(pBitBuffer, 0xc);
           if (nFileVersion <= 0x5c) {
             D2SetsTxt* pSetsTxt = DATATBLS::ItemTbls::GetSetsLine(nSetId);
             if (pSetsTxt) {
@@ -3953,30 +3953,30 @@ static int32_t __stdcall DeserializeFromBitBuffer(D2UnitStrc * pUnit, D2BitBuffe
     int bRuneword = 0;
     if (ITEM_GetItemData_eD2ItemFlagInline(pUnit) & ITEMFLAG_RUNEWORD) {
       bRuneword = 1;
-      SetMagixPrefixInline(pUnit, BITMANIP_ReadInline(pBitBuffer, 0x10), 0);
+      SetMagixPrefixInline(pUnit, BitManipReadInline(pBitBuffer, 0x10), 0);
     }
 
     if (ITEM_GetItemData_eD2ItemFlagInline(pUnit) & ITEMFLAG_BODYPART) {
       szPlayerName = GetItemDataPlayerName(pUnit);
-      SetItemDataFileIndex(pUnit, BITMANIP_ReadInline(pBitBuffer, 3));
-      SetItemDataEarLevel(pUnit, BITMANIP_ReadInline(pBitBuffer, 7));
+      SetItemDataFileIndex(pUnit, BitManipReadInline(pBitBuffer, 3));
+      SetItemDataEarLevel(pUnit, BitManipReadInline(pBitBuffer, 7));
       do {
-        cNameChar = BITMANIP_ReadInline(pBitBuffer, 7);
+        cNameChar = BitManipReadInline(pBitBuffer, 7);
         *szPlayerName++ = cNameChar;
       } while (cNameChar);
     } else if (ITEM_GetItemData_eD2ItemFlagInline(pUnit) & ITEMFLAG_PLAYERNAME) {
       szPlayerName = GetItemDataPlayerName(pUnit);
       do {
-        cNameChar = BITMANIP_ReadInline(pBitBuffer, 7);
+        cNameChar = BitManipReadInline(pBitBuffer, 7);
         *szPlayerName++ = cNameChar;
       } while (cNameChar);
     }
 
-    if (nParam1 && nFileVersion > 0x56 && BITMANIP_ReadInline(pBitBuffer, 1)) {
-      int nRealmData0 = BITMANIP_ReadInline(pBitBuffer, 0x20);
-      int nRealmData1 = BITMANIP_ReadInline(pBitBuffer, 0x20);
+    if (nParam1 && nFileVersion > 0x56 && BitManipReadInline(pBitBuffer, 1)) {
+      int nRealmData0 = BitManipReadInline(pBitBuffer, 0x20);
+      int nRealmData1 = BitManipReadInline(pBitBuffer, 0x20);
       if (nFileVersion > 0x5d) {
-        BITMANIP_ReadInline(pBitBuffer, 0x20);
+        BitManipReadInline(pBitBuffer, 0x20);
       }
       SetItemData0x1Cand0x20(pUnit, nRealmData0, nRealmData1);
     }
@@ -3988,7 +3988,7 @@ static int32_t __stdcall DeserializeFromBitBuffer(D2UnitStrc * pUnit, D2BitBuffe
 
     if (ITEMSIsA(pUnit, ITEMTYPE_AnyArmor)) {
       pStatCostTxt = ITEMS_GetItemStatCostTxtInline(UNITSTAT_armorclass);
-      nValue = BITMANIP_ReadInline(pBitBuffer, pStatCostTxt->saveBits[nStatIndex]) - pStatCostTxt->saveAdd[nStatIndex];
+      nValue = BitManipReadInline(pBitBuffer, pStatCostTxt->saveBits[nStatIndex]) - pStatCostTxt->saveAdd[nStatIndex];
       Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_armorclass, nValue, 0);
 
       pItemsTxt = DATATBLS::ItemTbls::ItemsGetLine(Units::GetClassIdInline(pUnit));
@@ -4001,7 +4001,7 @@ static int32_t __stdcall DeserializeFromBitBuffer(D2UnitStrc * pUnit, D2BitBuffe
       Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_velocitypercent, -pItemsTxt->dwSpeed, 0);
 
       pStatCostTxt = ITEMS_GetItemStatCostTxtInline(UNITSTAT_maxdurability);
-      nValue = BITMANIP_ReadInline(pBitBuffer, pStatCostTxt->saveBits[nStatIndex]) - pStatCostTxt->saveAdd[nStatIndex];
+      nValue = BitManipReadInline(pBitBuffer, pStatCostTxt->saveBits[nStatIndex]) - pStatCostTxt->saveAdd[nStatIndex];
       Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_maxdurability, nValue, 0);
       if (nValue) {
         pStatCostTxt = ITEMS_GetItemStatCostTxtInline(UNITSTAT_durability);
@@ -4009,7 +4009,7 @@ static int32_t __stdcall DeserializeFromBitBuffer(D2UnitStrc * pUnit, D2BitBuffe
         if (nFileVersion <= 0x5f) {
           nBits = 8;
         }
-        nValue = BITMANIP_ReadInline(pBitBuffer, nBits) - pStatCostTxt->saveAdd[nStatIndex];
+        nValue = BitManipReadInline(pBitBuffer, nBits) - pStatCostTxt->saveAdd[nStatIndex];
         Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_durability, nValue, 0);
       }
     } else if (ITEMSIsA(pUnit, ITEMTYPE_Weapon)) {
@@ -4083,7 +4083,7 @@ static int32_t __stdcall DeserializeFromBitBuffer(D2UnitStrc * pUnit, D2BitBuffe
       }
 
       pStatCostTxt = ITEMS_GetItemStatCostTxtInline(UNITSTAT_maxdurability);
-      nValue = BITMANIP_ReadInline(pBitBuffer, pStatCostTxt->saveBits[nStatIndex]) - pStatCostTxt->saveAdd[nStatIndex];
+      nValue = BitManipReadInline(pBitBuffer, pStatCostTxt->saveBits[nStatIndex]) - pStatCostTxt->saveAdd[nStatIndex];
       Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_maxdurability, nValue, 0);
       if (nValue) {
         pStatCostTxt = ITEMS_GetItemStatCostTxtInline(UNITSTAT_durability);
@@ -4091,28 +4091,28 @@ static int32_t __stdcall DeserializeFromBitBuffer(D2UnitStrc * pUnit, D2BitBuffe
         if (nFileVersion <= 0x5f) {
           nBits = 8;
         }
-        nValue = BITMANIP_ReadInline(pBitBuffer, nBits) - pStatCostTxt->saveAdd[nStatIndex];
+        nValue = BitManipReadInline(pBitBuffer, nBits) - pStatCostTxt->saveAdd[nStatIndex];
         Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_durability, nValue, 0);
       }
     } else if (ITEMSIsA(pUnit, ITEMTYPE_Gold)) {
-      if (BITMANIP_ReadInline(pBitBuffer, 1)) {
-        Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_gold, BITMANIP_ReadInline(pBitBuffer, 0x20), 0);
+      if (BitManipReadInline(pBitBuffer, 1)) {
+        Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_gold, BitManipReadInline(pBitBuffer, 0x20), 0);
       } else {
-        Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_gold, BITMANIP_ReadInline(pBitBuffer, 0xc), 0);
+        Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_gold, BitManipReadInline(pBitBuffer, 0xc), 0);
       }
     }
 
     if (IsStackable(pUnit)) {
       if (nFileVersion <= 0x50) {
-        Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_quantity, BITMANIP_ReadInline(pBitBuffer, 8), 0);
+        Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_quantity, BitManipReadInline(pBitBuffer, 8), 0);
       } else {
-        Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_quantity, BITMANIP_ReadInline(pBitBuffer, 9), 0);
+        Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_quantity, BitManipReadInline(pBitBuffer, 9), 0);
       }
     }
 
     if (ITEM_GetItemData_eD2ItemFlagInline(pUnit) & ITEMFLAG_SOCKETED) {
       pStatCostTxt = ITEMS_GetItemStatCostTxtInline(UNITSTAT_item_numsockets);
-      SetSocketCount(pUnit, BITMANIP_ReadInline(pBitBuffer, pStatCostTxt->saveBits[nStatIndex]));
+      SetSocketCount(pUnit, BitManipReadInline(pBitBuffer, pStatCostTxt->saveBits[nStatIndex]));
     }
 
     if (nParam1 || ITEM_GetItemData_eD2ItemFlagInline(pUnit) & ITEMFLAG_IDENTIFIED) {
@@ -4120,7 +4120,7 @@ static int32_t __stdcall DeserializeFromBitBuffer(D2UnitStrc * pUnit, D2BitBuffe
       uint32_t nSetBitMask = 0;
       if (nFileVersion > 0x54 && ITEMS_GetItemQuality(pUnit) == QUALITY_SET) {
         nStatListCount = 5;
-        nSetBitMask = BITMANIP_ReadInline(pBitBuffer, 5);
+        nSetBitMask = BitManipReadInline(pBitBuffer, 5);
       }
 
       if (bRuneword) {
@@ -4151,7 +4151,7 @@ static int32_t __stdcall DeserializeFromBitBuffer(D2UnitStrc * pUnit, D2BitBuffe
         }
 
         eD2UnitStat eLastStatId = -1;
-        eStatId = BITMANIP_ReadInline(pBitBuffer, 9);
+        eStatId = BitManipReadInline(pBitBuffer, 9);
         if (eStatId != 0x1ff) {
           do {
             if (eStatId == UNITSTAT_strength && eLastStatId == UNITSTAT_strength) {
@@ -4168,34 +4168,34 @@ static int32_t __stdcall DeserializeFromBitBuffer(D2UnitStrc * pUnit, D2BitBuffe
             switch (eStatId) {
               case UNITSTAT_strength:
               case UNITSTAT_dexterity:
-                nValue = BITMANIP_ReadInline(pBitBuffer, pStatCostTxt->saveBits[nStatIndex]) - pStatCostTxt->saveAdd[nStatIndex];
+                nValue = BitManipReadInline(pBitBuffer, pStatCostTxt->saveBits[nStatIndex]) - pStatCostTxt->saveAdd[nStatIndex];
                 Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, eStatId, nValue, 0);
                 break;
               case UNITSTAT_vitality:
-                nValue = BITMANIP_ReadInline(pBitBuffer, pStatCostTxt->saveBits[nStatIndex]) - pStatCostTxt->saveAdd[nStatIndex];
+                nValue = BitManipReadInline(pBitBuffer, pStatCostTxt->saveBits[nStatIndex]) - pStatCostTxt->saveAdd[nStatIndex];
                 Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_vitality, nValue, 0);
                 if (nFileVersion <= 0x55) {
                   pStatCostTxt = ITEMS_GetStatCostRecordInline(UNITSTAT_maxhp);
-                  nValue = BITMANIP_ReadInline(pBitBuffer, pStatCostTxt->saveBits[nStatIndex]) - pStatCostTxt->saveAdd[nStatIndex];
+                  nValue = BitManipReadInline(pBitBuffer, pStatCostTxt->saveBits[nStatIndex]) - pStatCostTxt->saveAdd[nStatIndex];
                   Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_maxhp, nValue << 8, 0);
                 }
                 break;
               case UNITSTAT_energy:
-                nValue = BITMANIP_ReadInline(pBitBuffer, pStatCostTxt->saveBits[nStatIndex]) - pStatCostTxt->saveAdd[nStatIndex];
+                nValue = BitManipReadInline(pBitBuffer, pStatCostTxt->saveBits[nStatIndex]) - pStatCostTxt->saveAdd[nStatIndex];
                 Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_energy, nValue, 0);
                 if (nFileVersion <= 0x55) {
                   pStatCostTxt = ITEMS_GetStatCostRecordInline(UNITSTAT_maxmana);
-                  nValue = BITMANIP_ReadInline(pBitBuffer, pStatCostTxt->saveBits[nStatIndex]) - pStatCostTxt->saveAdd[nStatIndex];
+                  nValue = BitManipReadInline(pBitBuffer, pStatCostTxt->saveBits[nStatIndex]) - pStatCostTxt->saveAdd[nStatIndex];
                   Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_maxmana, nValue, 0);
                 }
                 break;
               case UNITSTAT_item_maxdamage_percent:
                 sResolvePercentStatToBaseValue(UNITSTAT_item_maxdamage_percent, pUnit);
-                nValue = BITMANIP_ReadInline(pBitBuffer, pStatCostTxt->saveBits[nStatIndex]) - pStatCostTxt->saveAdd[nStatIndex];
+                nValue = BitManipReadInline(pBitBuffer, pStatCostTxt->saveBits[nStatIndex]) - pStatCostTxt->saveAdd[nStatIndex];
                 Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_item_maxdamage_percent, nValue, 0);
                 sResolvePercentStatToBaseValue(UNITSTAT_item_mindamage_percent, pUnit);
                 pStatCostTxt = ITEMS_GetStatCostRecordInline(UNITSTAT_item_mindamage_percent);
-                nValue = BITMANIP_ReadInline(pBitBuffer, pStatCostTxt->saveBits[nStatIndex]) - pStatCostTxt->saveAdd[nStatIndex];
+                nValue = BitManipReadInline(pBitBuffer, pStatCostTxt->saveBits[nStatIndex]) - pStatCostTxt->saveAdd[nStatIndex];
                 Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_item_mindamage_percent, nValue, 0);
                 break;
               case UNITSTAT_firemindam:
@@ -4203,46 +4203,46 @@ static int32_t __stdcall DeserializeFromBitBuffer(D2UnitStrc * pUnit, D2BitBuffe
                 if (nFileVersion <= 0x51) {
                   nBits = 6;
                 }
-                nValue = BITMANIP_ReadInline(pBitBuffer, nBits) - pStatCostTxt->saveAdd[nStatIndex];
+                nValue = BitManipReadInline(pBitBuffer, nBits) - pStatCostTxt->saveAdd[nStatIndex];
                 Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_firemindam, nValue, 0);
                 pStatCostTxt = ITEMS_GetStatCostRecordInline(UNITSTAT_firemaxdam);
                 nBits = pStatCostTxt->saveBits[nStatIndex];
                 if (nFileVersion <= 0x51) {
                   nBits = 7;
                 }
-                nValue = BITMANIP_ReadInline(pBitBuffer, nBits) - pStatCostTxt->saveAdd[nStatIndex];
+                nValue = BitManipReadInline(pBitBuffer, nBits) - pStatCostTxt->saveAdd[nStatIndex];
                 Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_firemaxdam, nValue, 0);
                 break;
               case UNITSTAT_lightmindam:
-                nValue = BITMANIP_ReadInline(pBitBuffer, pStatCostTxt->saveBits[nStatIndex]) - pStatCostTxt->saveAdd[nStatIndex];
+                nValue = BitManipReadInline(pBitBuffer, pStatCostTxt->saveBits[nStatIndex]) - pStatCostTxt->saveAdd[nStatIndex];
                 Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_lightmindam, nValue, 0);
                 pStatCostTxt = ITEMS_GetStatCostRecordInline(UNITSTAT_lightmaxdam);
                 nBits = pStatCostTxt->saveBits[nStatIndex];
                 if (nFileVersion <= 0x51) {
                   nBits = 7;
                 }
-                nValue = BITMANIP_ReadInline(pBitBuffer, nBits) - pStatCostTxt->saveAdd[nStatIndex];
+                nValue = BitManipReadInline(pBitBuffer, nBits) - pStatCostTxt->saveAdd[nStatIndex];
                 Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_lightmaxdam, nValue, 0);
                 break;
               case UNITSTAT_magicmindam:
-                nValue = BITMANIP_ReadInline(pBitBuffer, pStatCostTxt->saveBits[nStatIndex]) - pStatCostTxt->saveAdd[nStatIndex];
+                nValue = BitManipReadInline(pBitBuffer, pStatCostTxt->saveBits[nStatIndex]) - pStatCostTxt->saveAdd[nStatIndex];
                 Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_magicmindam, nValue, 0);
                 pStatCostTxt = ITEMS_GetStatCostRecordInline(UNITSTAT_magicmaxdam);
-                nValue = BITMANIP_ReadInline(pBitBuffer, pStatCostTxt->saveBits[nStatIndex]) - pStatCostTxt->saveAdd[nStatIndex];
+                nValue = BitManipReadInline(pBitBuffer, pStatCostTxt->saveBits[nStatIndex]) - pStatCostTxt->saveAdd[nStatIndex];
                 Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_magicmaxdam, nValue, 0);
                 break;
               case UNITSTAT_coldmindam:
-                nValue = BITMANIP_ReadInline(pBitBuffer, pStatCostTxt->saveBits[nStatIndex]) - pStatCostTxt->saveAdd[nStatIndex];
+                nValue = BitManipReadInline(pBitBuffer, pStatCostTxt->saveBits[nStatIndex]) - pStatCostTxt->saveAdd[nStatIndex];
                 Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_coldmindam, nValue, 0);
                 pStatCostTxt = ITEMS_GetStatCostRecordInline(UNITSTAT_coldmaxdam);
                 nBits = pStatCostTxt->saveBits[nStatIndex];
                 if (nFileVersion <= 0x51) {
                   nBits = 7;
                 }
-                nValue = BITMANIP_ReadInline(pBitBuffer, nBits) - pStatCostTxt->saveAdd[nStatIndex];
+                nValue = BitManipReadInline(pBitBuffer, nBits) - pStatCostTxt->saveAdd[nStatIndex];
                 Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_coldmaxdam, nValue, 0);
                 pStatCostTxt = ITEMS_GetStatCostRecordInline(UNITSTAT_coldlength);
-                nValue = BITMANIP_ReadInline(pBitBuffer, pStatCostTxt->saveBits[nStatIndex]) - pStatCostTxt->saveAdd[nStatIndex];
+                nValue = BitManipReadInline(pBitBuffer, pStatCostTxt->saveBits[nStatIndex]) - pStatCostTxt->saveAdd[nStatIndex];
                 Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_coldlength, nValue, 0);
                 break;
               case UNITSTAT_poisonmindam:
@@ -4250,23 +4250,23 @@ static int32_t __stdcall DeserializeFromBitBuffer(D2UnitStrc * pUnit, D2BitBuffe
                 if (nFileVersion <= 0x51) {
                   nBits = 7;
                 }
-                nValue = BITMANIP_ReadInline(pBitBuffer, nBits) - pStatCostTxt->saveAdd[nStatIndex];
+                nValue = BitManipReadInline(pBitBuffer, nBits) - pStatCostTxt->saveAdd[nStatIndex];
                 Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_poisonmindam, nValue, 0);
                 pStatCostTxt = ITEMS_GetStatCostRecordInline(UNITSTAT_poisonmaxdam);
                 nBits = pStatCostTxt->saveBits[nStatIndex];
                 if (nFileVersion <= 0x51) {
                   nBits = 8;
                 }
-                nValue = BITMANIP_ReadInline(pBitBuffer, nBits) - pStatCostTxt->saveAdd[nStatIndex];
+                nValue = BitManipReadInline(pBitBuffer, nBits) - pStatCostTxt->saveAdd[nStatIndex];
                 Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_poisonmaxdam, nValue, 0);
                 pStatCostTxt = ITEMS_GetStatCostRecordInline(UNITSTAT_poisonlength);
-                nValue = BITMANIP_ReadInline(pBitBuffer, pStatCostTxt->saveBits[nStatIndex]) - pStatCostTxt->saveAdd[nStatIndex];
+                nValue = BitManipReadInline(pBitBuffer, pStatCostTxt->saveBits[nStatIndex]) - pStatCostTxt->saveAdd[nStatIndex];
                 Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_poisonlength, nValue, 0);
                 Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_poison_count, 1, 0);
                 break;
               case UNITSTAT_item_freeze:
                 if (nFileVersion <= 0x59) {
-                  BITMANIP_ReadInline(pBitBuffer, 0x10);
+                  BitManipReadInline(pBitBuffer, 0x10);
                   Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_item_freeze, 1, 0);
                 } else {
                   sDeserializeSingleStat(pBitBuffer, pStatsEx, pStatCostTxt, UNITSTAT_item_freeze, nFileVersion, nStatIndex);
@@ -4274,7 +4274,7 @@ static int32_t __stdcall DeserializeFromBitBuffer(D2UnitStrc * pUnit, D2BitBuffe
                 break;
               case UNITSTAT_item_addclassskills:
                 if (nFileVersion <= 0x5c) {
-                  nValue = BITMANIP_ReadInline(pBitBuffer, 3);
+                  nValue = BitManipReadInline(pBitBuffer, 3);
                   Stats::StatsEx::SetStatValue(pStatsEx, UNITSTAT_item_addclassskills, nValue, 0);
                 } else {
                   sDeserializeSingleStat(pBitBuffer, pStatsEx, pStatCostTxt, UNITSTAT_item_addclassskills, nFileVersion, nStatIndex);
@@ -4282,7 +4282,7 @@ static int32_t __stdcall DeserializeFromBitBuffer(D2UnitStrc * pUnit, D2BitBuffe
                 break;
               case UNITSTAT_unsentparam1:
                 if (nFileVersion <= 0x5c) {
-                  nValue = BITMANIP_ReadInline(pBitBuffer, 3);
+                  nValue = BitManipReadInline(pBitBuffer, 3);
                   Stats::StatsEx::SetStatValue(pStatsEx, UNITSTAT_item_addclassskills, nValue, 3);
                 } else {
                   sDeserializeSingleStat(pBitBuffer, pStatsEx, pStatCostTxt, UNITSTAT_unsentparam1, nFileVersion, nStatIndex);
@@ -4290,7 +4290,7 @@ static int32_t __stdcall DeserializeFromBitBuffer(D2UnitStrc * pUnit, D2BitBuffe
                 break;
               case UNITSTAT_item_addexperience:
                 if (nFileVersion <= 0x5c) {
-                  nValue = BITMANIP_ReadInline(pBitBuffer, 3);
+                  nValue = BitManipReadInline(pBitBuffer, 3);
                   Stats::StatsEx::SetStatValue(pStatsEx, UNITSTAT_item_addclassskills, nValue, 2);
                 } else {
                   sDeserializeSingleStat(pBitBuffer, pStatsEx, pStatCostTxt, UNITSTAT_item_addexperience, nFileVersion, nStatIndex);
@@ -4298,7 +4298,7 @@ static int32_t __stdcall DeserializeFromBitBuffer(D2UnitStrc * pUnit, D2BitBuffe
                 break;
               case UNITSTAT_item_healafterkill:
                 if (nFileVersion <= 0x5c) {
-                  nValue = BITMANIP_ReadInline(pBitBuffer, 3);
+                  nValue = BitManipReadInline(pBitBuffer, 3);
                   Stats::StatsEx::SetStatValue(pStatsEx, UNITSTAT_item_addclassskills, nValue, 1);
                 } else {
                   sDeserializeSingleStat(pBitBuffer, pStatsEx, pStatCostTxt, UNITSTAT_item_healafterkill, nFileVersion, nStatIndex);
@@ -4306,7 +4306,7 @@ static int32_t __stdcall DeserializeFromBitBuffer(D2UnitStrc * pUnit, D2BitBuffe
                 break;
               case UNITSTAT_item_reducedprices:
                 if (nFileVersion <= 0x5c) {
-                  nValue = BITMANIP_ReadInline(pBitBuffer, 3);
+                  nValue = BitManipReadInline(pBitBuffer, 3);
                   Stats::StatsEx::SetStatValue(pStatsEx, UNITSTAT_item_addclassskills, nValue, 4);
                 } else {
                   sDeserializeSingleStat(pBitBuffer, pStatsEx, pStatCostTxt, UNITSTAT_item_reducedprices, nFileVersion, nStatIndex);
@@ -4314,7 +4314,7 @@ static int32_t __stdcall DeserializeFromBitBuffer(D2UnitStrc * pUnit, D2BitBuffe
                 break;
               case UNITSTAT_attack_vs_montype:
                 if (nFileVersion <= 0x5c) {
-                  nValue = BITMANIP_ReadInline(pBitBuffer, 3);
+                  nValue = BitManipReadInline(pBitBuffer, 3);
                   Stats::StatsEx::SetStatValue(pStatsEx, UNITSTAT_item_addclassskills, nValue, 5);
                 } else {
                   sDeserializeSingleStat(pBitBuffer, pStatsEx, pStatCostTxt, UNITSTAT_attack_vs_montype, nFileVersion, nStatIndex);
@@ -4322,7 +4322,7 @@ static int32_t __stdcall DeserializeFromBitBuffer(D2UnitStrc * pUnit, D2BitBuffe
                 break;
               case UNITSTAT_damage_vs_montype:
                 if (nFileVersion <= 0x5c) {
-                  nValue = BITMANIP_ReadInline(pBitBuffer, 3);
+                  nValue = BitManipReadInline(pBitBuffer, 3);
                   Stats::StatsEx::SetStatValue(pStatsEx, UNITSTAT_item_addclassskills, nValue, 6);
                 } else {
                   sDeserializeSingleStat(pBitBuffer, pStatsEx, pStatCostTxt, UNITSTAT_damage_vs_montype, nFileVersion, nStatIndex);
@@ -4335,7 +4335,7 @@ static int32_t __stdcall DeserializeFromBitBuffer(D2UnitStrc * pUnit, D2BitBuffe
               case UNITSTAT_unused192:
               case UNITSTAT_unused193:
                 if (nFileVersion <= 0x5c) {
-                  nValue = BITMANIP_ReadInline(pBitBuffer, 10);
+                  nValue = BitManipReadInline(pBitBuffer, 10);
                   ItemMods::UnpackSkillTab(nValue, &nSkillTabGroup, &nSkillTabIdx, &nSkillTabLevel);
                   if ((int)nSkillTabLevel > 7) {
                     nSkillTabLevel = 7;
@@ -4347,7 +4347,7 @@ static int32_t __stdcall DeserializeFromBitBuffer(D2UnitStrc * pUnit, D2BitBuffe
                 break;
               case UNITSTAT_item_elemskill:
                 if (nFileVersion <= 0x5c) {
-                  nValue = BITMANIP_ReadInline(pBitBuffer, 4);
+                  nValue = BitManipReadInline(pBitBuffer, 4);
                   Stats::StatsEx::SetStatValue(pStatsEx, UNITSTAT_item_elemskill, nValue, 1);
                 } else {
                   sDeserializeSingleStat(pBitBuffer, pStatsEx, pStatCostTxt, UNITSTAT_item_elemskill, nFileVersion, nStatIndex);
@@ -4364,7 +4364,7 @@ static int32_t __stdcall DeserializeFromBitBuffer(D2UnitStrc * pUnit, D2BitBuffe
               case UNITSTAT_unused186:
               case UNITSTAT_unused187:
                 if (nFileVersion <= 0x5c) {
-                  nValue = BITMANIP_ReadInline(pBitBuffer, 0xe);
+                  nValue = BitManipReadInline(pBitBuffer, 0xe);
                   ItemMods::UnpackSkillAndLevel(nValue, &nSkillId, &nSkillLevel);
 
                   int nMaxLevel = 7;
@@ -4386,7 +4386,7 @@ static int32_t __stdcall DeserializeFromBitBuffer(D2UnitStrc * pUnit, D2BitBuffe
               case UNITSTAT_item_skillonkill:
               case UNITSTAT_item_skillondeath:
                 if (nFileVersion <= 0x5c) {
-                  nValue = BITMANIP_ReadInline(pBitBuffer, 0x15);
+                  nValue = BitManipReadInline(pBitBuffer, 0x15);
                   ItemMods::UnpackSkillLevelChance(nValue, &nOnAttackSkillId, &nOnAttackSkillLevel, &nOnAttackChance);
                   Stats::StatsEx::SetStatValue(pStatsEx, UNITSTAT_item_skillonattack, nOnAttackChance, (nOnAttackSkillLevel & 0x3f) + ((uint16_t)nOnAttackSkillId << 6));
                 } else {
@@ -4397,7 +4397,7 @@ static int32_t __stdcall DeserializeFromBitBuffer(D2UnitStrc * pUnit, D2BitBuffe
               case UNITSTAT_item_skillonlevelup:
               case UNITSTAT_unused200:
                 if (nFileVersion <= 0x5c) {
-                  nValue = BITMANIP_ReadInline(pBitBuffer, 0x15);
+                  nValue = BitManipReadInline(pBitBuffer, 0x15);
                   ItemMods::UnpackSkillLevelChance(nValue, &nOnHitSkillId, &nOnHitSkillLevel, &nOnHitChance);
                   Stats::StatsEx::SetStatValue(pStatsEx, UNITSTAT_item_skillonhit, nOnHitChance, (nOnHitSkillLevel & 0x3f) + ((uint16_t)nOnHitSkillId << 6));
                 } else {
@@ -4408,7 +4408,7 @@ static int32_t __stdcall DeserializeFromBitBuffer(D2UnitStrc * pUnit, D2BitBuffe
               case UNITSTAT_unused202:
               case UNITSTAT_unused203:
                 if (nFileVersion <= 0x5c) {
-                  nValue = BITMANIP_ReadInline(pBitBuffer, 0x15);
+                  nValue = BitManipReadInline(pBitBuffer, 0x15);
                   ItemMods::UnpackSkillLevelChance(nValue, &nOnGetHitSkillId, &nOnGetHitSkillLevel, &nOnGetHitChance);
                   Stats::StatsEx::SetStatValue(pStatsEx, UNITSTAT_item_skillongethit, nOnGetHitChance, (nOnGetHitSkillLevel & 0x3f) + ((uint16_t)nOnGetHitSkillId << 6));
                 } else {
@@ -4427,9 +4427,9 @@ static int32_t __stdcall DeserializeFromBitBuffer(D2UnitStrc * pUnit, D2BitBuffe
               case UNITSTAT_unused212:
                 if (nFileVersion <= 0x5c) {
                   if (nFileVersion <= 0x49) {
-                    nValue = BITMANIP_ReadInline(pBitBuffer, 0x1d);
+                    nValue = BitManipReadInline(pBitBuffer, 0x1d);
                   } else {
-                    nValue = BITMANIP_ReadInline(pBitBuffer, 0x1e);
+                    nValue = BitManipReadInline(pBitBuffer, 0x1e);
                   }
                   ItemMods::UnpackChargedSkill(nValue, &nChargeSkillId, &nChargeSkillLevel, &nCharges, &nMaxCharges);
                   Stats::StatsEx::SetStatValue(pStatsEx, UNITSTAT_item_charged_skill, (nCharges & 0xff) + (nMaxCharges << 8), (nChargeSkillLevel & (uint16_t)sgptDataTable->dwChargedSkillLevelMask) + ((uint16_t)nChargeSkillId << sgptDataTable->nChargedSkillLevelBits));
@@ -4441,7 +4441,7 @@ static int32_t __stdcall DeserializeFromBitBuffer(D2UnitStrc * pUnit, D2BitBuffe
                 sDeserializeSingleStat(pBitBuffer, pStatsEx, pStatCostTxt, eStatId, nFileVersion, nStatIndex);
                 break;
             }
-          } while ((eStatId = BITMANIP_ReadInline(pBitBuffer, 9)) != 0x1ff);
+          } while ((eStatId = BitManipReadInline(pBitBuffer, 9)) != 0x1ff);
         }
 
         if (nFileVersion <= 0x5c) {
@@ -6067,8 +6067,8 @@ BOOL __stdcall Unknown5(D2UnitStrc * pUnit, D2UnitStrc * pItem) {
     return 0;
 }
 
-// 0062a960 is BITMANIP_ReadInline's out-of-line copy, with no callers; sDeserializeItemHeader
+// 0062a960 is BitManipReadInline's out-of-line copy, with no callers; sDeserializeItemHeader
 // expands it.
-static void * keep_0062a960 = (0 ? (BITMANIP_ReadInline(*(D2BitBufferStrc * *)0, *(int32_t *)0), (void *)0) : (void *)0);
+static void * keep_0062a960 = (0 ? (BitManipReadInline(*(D2BitBufferStrc * *)0, *(int32_t *)0), (void *)0) : (void *)0);
 
 } // namespace D2Common::ITEMS::Items

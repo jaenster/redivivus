@@ -1469,7 +1469,7 @@
       ]
     },
     {
-      "name": "Debug",
+      "name": "CheckDebug",
       "address": "0063bcf0",
       "lines": [
         {
@@ -1479,7 +1479,7 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "Debug"
+        "CheckDebug"
       ],
       "usedTypes": [
         "D2InventoryStrc",

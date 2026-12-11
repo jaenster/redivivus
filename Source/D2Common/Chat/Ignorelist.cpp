@@ -791,12 +791,12 @@ template<> TSHashTable<StringEntryNode, HASHKEY_STRI>::~TSHashTable() {
 }
 
 // Unreferenced copies of the string key's default constructor: no string; returns this.
-::HASHKEY_STRI * __thiscall Unreferenced_0060fe30(::HASHKEY_STRI * pThis) {
+::HASHKEY_STRI * __thiscall Constructor4(::HASHKEY_STRI * pThis) {
     pThis->szString = 0;
     return pThis;
 }
 
-::HASHKEY_STRI * __thiscall Unreferenced_0060fe40(::HASHKEY_STRI * pThis) {
+::HASHKEY_STRI * __thiscall Constructor5(::HASHKEY_STRI * pThis) {
     pThis->szString = 0;
     return pThis;
 }

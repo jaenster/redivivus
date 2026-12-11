@@ -759,7 +759,7 @@
       "dh": "e97902bd"
     },
     {
-      "name": "ENGINE_RunDrawModeGameLoop",
+      "name": "RunDrawModeGameLoop",
       "address": "004605f0",
       "lines": [
         {
@@ -769,7 +769,7 @@
       ],
       "namespace": "D2Client::Engine",
       "calledFunctions": [
-        "ENGINE_RunDrawModeGameLoop",
+        "RunDrawModeGameLoop",
         "SetDrawFunc",
         "GetHwnd",
         "RegisterEventHandlerBatch",
@@ -789,7 +789,7 @@
       ]
     },
     {
-      "name": "ENGINE_RunDrawModeGameLoopAlt",
+      "name": "RunDrawModeGameLoopAlt",
       "address": "004606de",
       "lines": [
         {
@@ -799,7 +799,7 @@
       ],
       "namespace": "D2Client::Engine",
       "calledFunctions": [
-        "ENGINE_RunDrawModeGameLoopAlt",
+        "RunDrawModeGameLoopAlt",
         "SetDrawFunc",
         "GetHwnd",
         "RegisterEventHandlerBatch",
@@ -1072,7 +1072,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00480400",
+      "name": "Unknown1",
       "address": "00480400",
       "lines": [
         {

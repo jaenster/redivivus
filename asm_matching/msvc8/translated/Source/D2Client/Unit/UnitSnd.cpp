@@ -2498,7 +2498,7 @@ namespace D2Client { namespace UNIT { namespace UnitSnd {
 
 // The number of Levels.txt records. 004ca270 is the out-of-line copy, with no callers;
 // SoundUpdateAmbientMusic expands it, as does the Mac.
-D2_INLINE int __fastcall UNITSND_GetLevelsTxtCount() {
+D2_INLINE int __fastcall GetLevelsTxtCount() {
     return D2Common::ITEMS::Items::sgptDataTable->nTxtLevelsSize;
 }
 
@@ -4117,7 +4117,7 @@ void __fastcall MuteOrUnmuteUnitSounds(D2UnitStrc * pUnit, int32_t nMuteDelta) {
 }
 
 // The level is one of the music set's levels (up to ten, ended by LEVEL_None).
-static inline BOOL UNITSND_IsLevelInMusicSet(int * pLevelSet, eD2LevelId eLevelId) {
+static inline BOOL IsLevelInMusicSet(int * pLevelSet, eD2LevelId eLevelId) {
     for (int nIndex = 0; nIndex < 10; nIndex++) {
       if (pLevelSet[nIndex] == LEVEL_None) {
         return FALSE;
@@ -4168,7 +4168,7 @@ void __stdcall SoundUpdateAmbientMusic() {
 
     eD2LevelId eCurrentLevelId;
     eCurrentLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-    if ((int)eCurrentLevelId >= UNITSND_GetLevelsTxtCount()) {
+    if ((int)eCurrentLevelId >= GetLevelsTxtCount()) {
       return;
     }
     if (eCurrentLevelId == geLastProcessedAmbientMusicLevelId) {
@@ -4188,7 +4188,7 @@ void __stdcall SoundUpdateAmbientMusic() {
         return;
       }
 
-      if (UNITSND_IsLevelInMusicSet(nMusicTableEntryPtr, eCurrentLevelId)) {
+      if (IsLevelInMusicSet(nMusicTableEntryPtr, eCurrentLevelId)) {
         goto mark_set_played;
       }
 
@@ -4466,6 +4466,6 @@ static void * keep_004cac00 = (0 ? (GetSfxStepTicks(*(D2UnitStrc * *)0), (void *
 static void * keep_004caca0 = (0 ? (sSetHasActiveSound(*(D2UnitStrc * *)0, *(BOOL *)0), (void *)0) : (void *)0);
 static void * keep_004cb170 = (0 ? (GetNeutralSound(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
 static void * keep_004cb180 = (0 ? (GetTauntSound(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
-static void * keep_004cc250 = (0 ? (UNITSND_IsLevelInMusicSet(*(int * *)0, *(eD2LevelId *)0), (void *)0) : (void *)0);
+static void * keep_004cc250 = (0 ? (IsLevelInMusicSet(*(int * *)0, *(eD2LevelId *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Client::UNIT::UnitSnd

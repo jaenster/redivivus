@@ -71,7 +71,7 @@ void __fastcall AnimDataFreeAnimDataRecord(D2AnimDataStrc * pAnimData) {
 
 // The AnimData hash bucket of a name: the low byte of the sum of its bytes.
 // 0066a870 is the out-of-line copy, with no callers; sAnimDataGetRecordByNameHash expands it.
-static inline int ANIMDATA_HashName(LPSTR szName) {
+static inline int AnimDataHashName(LPSTR szName) {
     int nHashValue = 0;
     for (uint8_t* pbCursor = (uint8_t*)szName; *pbCursor; pbCursor++) {
       nHashValue += *pbCursor;
@@ -117,7 +117,7 @@ static D2AnimDataRecordStrc * sAnimDataGetRecordByNameHash(LPSTR szCofName) {
     }
 
     D2AnimDataStrc* pAnimTbls = DataTbls::AnimTblsGet();
-    D2AnimDataBucketStrc* pBucket = pAnimTbls->pHashTable[ANIMDATA_HashName(szCofName)];
+    D2AnimDataBucketStrc* pBucket = pAnimTbls->pHashTable[AnimDataHashName(szCofName)];
     int nRecordCount = pBucket->nCount;
     D2AnimDataRecordStrc* szRecordName = pBucket->aRecords;
     uint32_t nNameLen;
@@ -211,6 +211,6 @@ BOOL __stdcall AnimDataGetFramesSpeedAndTrigger(char * pszName, uint32_t * pnFra
 
 static void * keep_0066a890 = (0 ? (AnimDataCompareNames(*(uint32_t * *)0, *(uint32_t * *)0), (void *)0) : (void *)0);
 
-static void * keep_0066a870 = (0 ? (ANIMDATA_HashName(*(LPSTR *)0), (void *)0) : (void *)0);
+static void * keep_0066a870 = (0 ? (AnimDataHashName(*(LPSTR *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Common::DATATBLS::AnimTbls

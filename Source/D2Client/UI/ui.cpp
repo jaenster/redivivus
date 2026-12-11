@@ -2911,7 +2911,7 @@ void * __fastcall MoveArgumentToEAX17(void * pParam) {
     return pParam;
 }
 
-uint32_t * __fastcall Unreferenced_00452070(uint32_t * pObject) {
+uint32_t * __fastcall Unknown1(uint32_t * pObject) {
     for (int i = 0; i < 0x80; i++) {
         pObject[i] = 0;
     }
@@ -6171,7 +6171,7 @@ void __stdcall FreeDraw() {
 // GFX_bShowUIFlag controls visibility. UI drawn in screen space (not world).
 // EDI is not an argument: never read; the callee DrawInteraction does not take it either.
 // 1.14d mac: 000f76ce
-void __fastcall UI(D2GameViewStrc * pGameView) {
+void __fastcall DrawUI(D2GameViewStrc * pGameView) {
     uint32_t eBorderType;
     int bIsActive;
     eD2GSGameType eGameType;

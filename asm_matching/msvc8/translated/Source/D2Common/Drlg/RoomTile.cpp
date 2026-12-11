@@ -283,7 +283,7 @@ static D2_INLINE void __stdcall sSetWallTileFlags(D2RoomExStrc * pRoomEx, D2Drlg
 // Converts a minimap tile position to the screen position of the tile's top corner: one row down,
 // through CoordsMiniMapToScreen, then 40 pixels down. Unreferenced out-of-line copy at 0066d800;
 // sWorldToTileScreenPos expands it.
-D2_INLINE void __fastcall DRLGROOMTILE_MiniMapToTileScreen(int * pX, int * pY) {
+D2_INLINE void __fastcall MiniMapToTileScreen(int * pX, int * pY) {
     ++*pY;
     Transform::CoordsMiniMapToScreen(pX, pY);
     *pY += 0x28;
@@ -293,7 +293,7 @@ D2_INLINE void __fastcall DRLGROOMTILE_MiniMapToTileScreen(int * pX, int * pY) {
 static D2_INLINE void __stdcall sWorldToTileScreenPos(D2DrlgTileDataStrc * pTileData, D2RoomExStrc * pRoomEx, int nWorldX, int nWorldY) {
     pTileData->nPosX = nWorldX - pRoomEx->sCoords.WorldPosition.x;
     pTileData->nPosY = nWorldY - pRoomEx->sCoords.WorldPosition.y;
-    DRLGROOMTILE_MiniMapToTileScreen(&nWorldX, &nWorldY);
+    MiniMapToTileScreen(&nWorldX, &nWorldY);
     pTileData->nScreenX = nWorldX;
     pTileData->nScreenY = nWorldY;
 }
@@ -1163,7 +1163,7 @@ void __fastcall FreeRoomTilesAll(D2RoomExStrc * pRoomEx) {
 namespace D2Common { namespace Drlg {
 
 // Drops the tile lists the room's warp tile nodes flag on selection.
-static inline void DRLGROOMTILE_ClearSelectTileListsInline(D2RoomExStrc * pRoomEx) {
+static inline void ClearSelectTileListsInline(D2RoomExStrc * pRoomEx) {
     for (D2DrlgRoomExRoomTileNodeStrc* pTileNode = pRoomEx->pRoomTileNodes; pTileNode; pTileNode = pTileNode->pRoomTileNext) {
       pTileNode->pTileListClearedOnSelect = 0;
       pTileNode->pTileListSetOnSelect = 0;
@@ -1198,7 +1198,7 @@ void __fastcall FreeRoomEx(D2RoomExStrc * pRoomEx, BOOL bServerSide) {
         }
     }
 
-    DRLGROOMTILE_ClearSelectTileListsInline(pRoomEx);
+    ClearSelectTileListsInline(pRoomEx);
 
     if (!bServerSide) {
       return;
@@ -1492,9 +1492,9 @@ void __fastcall SubTypeWpShrine(D2DrlgWallLayerGridsStrc * pWallLayerGrids) {
 
 namespace D2Common { namespace Drlg { namespace RoomTile {
 
-static void * keep_0066d800 = (0 ? (DRLGROOMTILE_MiniMapToTileScreen(*(int * *)0, *(int * *)0), (void *)0) : (void *)0);
+static void * keep_0066d800 = (0 ? (MiniMapToTileScreen(*(int * *)0, *(int * *)0), (void *)0) : (void *)0);
 static void * keep_0066dc10 = (0 ? (sWorldToTileScreenPos(*(D2DrlgTileDataStrc * *)0, *(D2RoomExStrc * *)0, *(int *)0, *(int *)0), (void *)0) : (void *)0);
-static void * keep_0066f180 = (0 ? (DRLGROOMTILE_ClearSelectTileListsInline(*(D2RoomExStrc * *)0), (void *)0) : (void *)0);
+static void * keep_0066f180 = (0 ? (ClearSelectTileListsInline(*(D2RoomExStrc * *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Common::Drlg::RoomTile
 

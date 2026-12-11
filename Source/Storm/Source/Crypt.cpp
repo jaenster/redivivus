@@ -30,39 +30,39 @@ namespace Storm::Source::SSignature {
 
 
 // Rotates a word left. Expanded inline by the SHA-1 rounds; 1.14d also keeps an unreferenced out-of-line copy (keep_ below).
-inline uint32_t __fastcall SHA1_Rotl(uint32_t nValue, int nBits) {
+inline uint32_t __fastcall SHA1Rotl(uint32_t nValue, int nBits) {
     return _rotl(nValue, nBits);
 }
 
 // @oracle 2026-08-28 pass 5. Oracle: Mac PPC 1.10b Storm.
 // Was SBIG_SHA1_Round1, filed under SBig. CONFIRMED CORRECT as to operation and ordering - one of the few Storm names in this database that survived checking. Body: E += rol(A,5) + ((~B & D) | (B & C)) + 0x5A827999 + W; B = rol(B,30). That is Ch with K1, i.e. SHA-1 rounds 0..19. No PPC counterpart: MWCC inlined every round into Sha1::Pump, so these four are MSVC out-of-line COMDAT copies with zero callers in this build. Kept the descriptive name (uppercase SHA1_, deliberately unlike the oracle-derived Sha1_ methods) and moved to the SSignature module.
 inline void __fastcall SHA1Round1(uint32_t nA, uint32_t * pnB, uint32_t nC, uint32_t nD, uint32_t * pnE, uint32_t * pnW) {
-    *pnE += SHA1_Rotl(nA, 5) + ((*pnB & nC) | (~*pnB & nD)) + *pnW + 0x5a827999;
-    *pnB = SHA1_Rotl(*pnB, 30);
+    *pnE += SHA1Rotl(nA, 5) + ((*pnB & nC) | (~*pnB & nD)) + *pnW + 0x5a827999;
+    *pnB = SHA1Rotl(*pnB, 30);
     *pnW = 0;
 }
 
 // @oracle 2026-08-28 pass 5. Oracle: Mac PPC 1.10b Storm.
 // Was SBIG_SHA1_Round2. Confirmed: E += rol(A,5) + (B ^ C ^ D) + 0x6ED9EBA1 + W - Parity with K2, SHA-1 rounds 20..39. See SHA1Round1's plate for provenance.
 inline void __fastcall SHA1Round2(uint32_t nA, uint32_t * pnB, uint32_t nC, uint32_t nD, uint32_t * pnE, uint32_t * pnW) {
-    *pnE += SHA1_Rotl(nA, 5) + (*pnB ^ nC ^ nD) + *pnW + 0x6ed9eba1;
-    *pnB = SHA1_Rotl(*pnB, 30);
+    *pnE += SHA1Rotl(nA, 5) + (*pnB ^ nC ^ nD) + *pnW + 0x6ed9eba1;
+    *pnB = SHA1Rotl(*pnB, 30);
     *pnW = 0;
 }
 
 // @oracle 2026-08-28 pass 5. Oracle: Mac PPC 1.10b Storm.
 // Was SBIG_SHA1_Round3. Confirmed: E += rol(A,5) + ((B & C) | (B & D) | (C & D)) + 0x8F1BBCDC + W - Maj with K3, SHA-1 rounds 40..59. See SHA1Round1's plate.
 inline void __fastcall SHA1Round3(uint32_t nA, uint32_t * pnB, uint32_t nC, uint32_t nD, uint32_t * pnE, uint32_t * pnW) {
-    *pnE += SHA1_Rotl(nA, 5) + ((*pnB & nC) | (*pnB & nD) | (nC & nD)) + *pnW + 0x8f1bbcdc;
-    *pnB = SHA1_Rotl(*pnB, 30);
+    *pnE += SHA1Rotl(nA, 5) + ((*pnB & nC) | (*pnB & nD) | (nC & nD)) + *pnW + 0x8f1bbcdc;
+    *pnB = SHA1Rotl(*pnB, 30);
     *pnW = 0;
 }
 
 // @oracle 2026-08-28 pass 5. Oracle: Mac PPC 1.10b Storm.
 // Was SBIG_SHA1_Round4. Confirmed: E += rol(A,5) + (B ^ C ^ D) + 0xCA62C1D6 + W - Parity with K4, SHA-1 rounds 60..79. See SHA1Round1's plate.
 inline void __fastcall SHA1Round4(uint32_t nA, uint32_t * pnB, uint32_t nC, uint32_t nD, uint32_t * pnE, uint32_t * pnW) {
-    *pnE += SHA1_Rotl(nA, 5) + (*pnB ^ nC ^ nD) + *pnW + 0xca62c1d6;
-    *pnB = SHA1_Rotl(*pnB, 30);
+    *pnE += SHA1Rotl(nA, 5) + (*pnB ^ nC ^ nD) + *pnW + 0xca62c1d6;
+    *pnB = SHA1Rotl(*pnB, 30);
     *pnW = 0;
 }
 
@@ -82,7 +82,7 @@ void __fastcall Sha1Pump(uint32_t * pHashState, uint8_t * pBuffer) {
       pBuffer += sizeof(uint32_t);
     }
     do {
-      aW[i] = SHA1_Rotl(aW[i - 3] ^ aW[i - 8] ^ aW[i - 14] ^ aW[i - 16], 1);
+      aW[i] = SHA1Rotl(aW[i - 3] ^ aW[i - 8] ^ aW[i - 14] ^ aW[i - 16], 1);
     } while (++i < 80);
 
     uint32_t nA = pHashState[0];
@@ -131,7 +131,7 @@ void __fastcall Sha1Pump(uint32_t * pHashState, uint8_t * pBuffer) {
     pHashState[4] += nE;
 }
 
-static void * keep_00425720 = (0 ? (SHA1_Rotl(*(uint32_t *)0, *(int *)0), (void *)0) : (void *)0);
+static void * keep_00425720 = (0 ? (SHA1Rotl(*(uint32_t *)0, *(int *)0), (void *)0) : (void *)0);
 static void * keep_00425730 = (0 ? (SHA1Round1(*(uint32_t *)0, *(uint32_t * *)0, *(uint32_t *)0, *(uint32_t *)0, *(uint32_t * *)0, *(uint32_t * *)0), (void *)0) : (void *)0);
 static void * keep_00425770 = (0 ? (SHA1Round2(*(uint32_t *)0, *(uint32_t * *)0, *(uint32_t *)0, *(uint32_t *)0, *(uint32_t * *)0, *(uint32_t * *)0), (void *)0) : (void *)0);
 static void * keep_004257b0 = (0 ? (SHA1Round3(*(uint32_t *)0, *(uint32_t * *)0, *(uint32_t *)0, *(uint32_t *)0, *(uint32_t * *)0, *(uint32_t * *)0), (void *)0) : (void *)0);

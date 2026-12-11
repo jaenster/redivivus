@@ -407,7 +407,7 @@ static char gbChannelUserCountFormatPadding[50] = {}; D2_STATIC_GUARD(gbChannelU
 
 // Keeps the text of a banner message (type 2). 00446d00 is the out-of-line copy, with no callers;
 // CheckGameJoinability expands it, as the Mac (002d48cc) does.
-static inline BOOL COMCALLBACK_StoreBannerText(char * szText) {
+static inline BOOL StoreBannerText(char * szText) {
     Storm::Source::SSTR::SStrCopy(gbChannelUserCountFormatPadding, szText, 0x32);
     return 1;
 }
@@ -415,7 +415,7 @@ static inline BOOL COMCALLBACK_StoreBannerText(char * szText) {
 // The user's place in the channel list order: operator 4, speaker 3, admin 2, else the squelch bit.
 // 00446d30 is the out-of-line copy, with no callers; UpdateChannelUserList expands it
 // twice, as the Mac (002d4bac) does.
-static inline uint32_t COMCALLBACK_GetUserSortRank(D2ChannelUserStrc * pUser) {
+static inline uint32_t GetUserSortRank(D2ChannelUserStrc * pUser) {
     uint32_t dwFlags = pUser->nStatusFlags;
     if (dwFlags & 2) {
       return 4;
@@ -437,7 +437,7 @@ static inline uint32_t COMCALLBACK_GetUserSortRank(D2ChannelUserStrc * pUser) {
 // 9 for a female class (Amazon, Sorceress, Assassin, and the female ghost portrait itself).
 // 00446d60 is the out-of-line copy, with no callers; sCreateChannelUser expands it, and
 // the Mac (002d71f4) expands it too.
-static D2_INLINE BOOL COMCALLBACK_IsMaleClass(int nClass) {
+static D2_INLINE BOOL IsMaleClass(int nClass) {
     switch (nClass) {
       case CLASS_AMAZON:
       case CLASS_SORCERESS:
@@ -567,7 +567,7 @@ static uint8_t sCreateChannelUser(uint8_t * pbRawData, uint32_t nStatusFlags, D2
           pUser->nLadderFlag = nLadder;
           if (bIsCharacter) {
             if (nHardcore && nDead) {
-              byPortraitId = COMCALLBACK_IsMaleClass(pUser->nCharClassId) ? 8 : 9;
+              byPortraitId = IsMaleClass(pUser->nCharClassId) ? 8 : 9;
             } else {
               byPortraitId = pUser->nCharClassId;
             }
@@ -737,7 +737,7 @@ static inline char* COMCALLBACK_GetAccountName(char* szUserName) {
 // Compares the account parts of two Battle.net user names, as strcmp does.
 // 00447390 is the out-of-line copy, with no callers; CreateChannelUserEntry and
 // RemoveChannelUser expand it.
-static inline int COMCALLBACK_CompareAccountNames(char * szUserName, char * szOtherUserName) {
+static inline int CompareAccountNames(char * szUserName, char * szOtherUserName) {
     char* szAccountName = COMCALLBACK_GetAccountName(szUserName); // steer-ok: the copy strips the first name before the second
     return strcmp(szAccountName, COMCALLBACK_GetAccountName(szOtherUserName));
 }
@@ -997,7 +997,7 @@ BOOL __stdcall CheckGameJoinability() {
         }
       case 2:
         {
-          return COMCALLBACK_StoreBannerText((char*)msgBuffer);
+          return StoreBannerText((char*)msgBuffer);
         }
       case 3:
         {
@@ -1841,7 +1841,7 @@ D2ChannelUserStrc * __stdcall CreateChannelUserEntry(char * szUsername, uint32_t
     D2ChannelUserStrc* pUser = gpChannelUserListHead;
     if (gpChannelUserListHead) {
       while (pUser) {
-        if (!COMCALLBACK_CompareAccountNames(pUser->szUsername, szUsername)) {
+        if (!CompareAccountNames(pUser->szUsername, szUsername)) {
           sAddUserToChannelList(pUser, szUsername, (uint8_t*)pCharDataAndItems, dwStatusFlags);
           return pUser;
         }
@@ -1919,7 +1919,7 @@ D2ChannelUserStrc * __stdcall CreateChannelUserEntry(char * szUsername, uint32_t
 }
 
 // Creates the channel user entry for a joining user, as AddChannelUser does. Unreferenced in 1.14d.
-static D2ChannelUserStrc * COMCALLBACK_AddChannelUserEntry(char * szUsername, uint32_t * pCharData, uint32_t dwStatusFlags) {
+static D2ChannelUserStrc * AddChannelUserEntry(char * szUsername, uint32_t * pCharData, uint32_t dwStatusFlags) {
     return CreateChannelUserEntry(szUsername, pCharData, dwStatusFlags);
 }
 
@@ -1959,7 +1959,7 @@ void __stdcall RemoveChannelUser(char * szUsername) {
     D2ChannelUserStrc* pPreviousUser = nullptr;
     D2ChannelUserStrc* pUser = gpChannelUserListHead;
     while (pUser) {
-      if (!COMCALLBACK_CompareAccountNames(pUser->szUsername, szUsername)) {
+      if (!CompareAccountNames(pUser->szUsername, szUsername)) {
         break;
       }
 
@@ -2084,20 +2084,20 @@ BOOL __fastcall HandleJoinedChannel(uint32_t dwCbArg1, uint32_t dwCbArg2, uint32
 
 // The value of a CD-key character, -1 for a character a key cannot hold.
 // 004497c0 is the out-of-line copy, with no callers; RemoveUserFromList expands it.
-D2_INLINE int __fastcall COMCALLBACK_LookupCDKeyChar(uint8_t chKey) {
+D2_INLINE int __fastcall FindCDKeyChar(uint8_t chKey) {
     return (char)gaBnetCdKeyCharDecodeTable[chKey];
 }
 
 // The value of a hex digit, either case.
 // 004497d0 is the out-of-line copy, with no callers; DetectCDKeyInMessage expands it.
-D2_INLINE int __fastcall COMCALLBACK_HexDigitValue(char cHexDigit) {
+D2_INLINE int __fastcall HexDigitValue(char cHexDigit) {
     char cLower = (char)tolower((int)cHexDigit);
     return cLower >= 'a' ? cLower - 0x57 : cLower - 0x30;
 }
 
 // Whether every character of a string is one a CD key can hold.
 // 00449860 is the out-of-line copy, with no callers; DetectCDKeyInMessage expands it.
-D2_INLINE BOOL __fastcall COMCALLBACK_IsCDKeyText(const uint8_t * pbText) {
+D2_INLINE BOOL __fastcall IsCDKeyText(const uint8_t * pbText) {
     while (*pbText) {
       if (gaBnetCdKeyCharDecodeTable[*pbText++] > 0x17) {
         return 0;
@@ -2109,7 +2109,7 @@ D2_INLINE BOOL __fastcall COMCALLBACK_IsCDKeyText(const uint8_t * pbText) {
 
 // The upper-case hex digit of the low nibble of nValue.
 // 00449840 is the out-of-line copy, with no callers; RemoveUserFromList expands it.
-D2_INLINE uint32_t __fastcall COMCALLBACK_ToHexDigit(uint32_t nValue) {
+D2_INLINE uint32_t __fastcall ToHexDigit(uint32_t nValue) {
     uint32_t nDigit = nValue & 0xf;
     if (nDigit >= 10) {
       nDigit += 0x37;
@@ -2126,14 +2126,14 @@ void __fastcall RemoveUserFromList(char * nStrBase, uint32_t * pnCarryMask) {
     uint8_t* pbHexPair = (uint8_t*)(nStrBase + 1);
     int nByteCount = 8;
     do {
-      uint32_t nSum = COMCALLBACK_LookupCDKeyChar(pbHexPair[-1]) * 0x18 + COMCALLBACK_LookupCDKeyChar(*pbHexPair);
+      uint32_t nSum = FindCDKeyChar(pbHexPair[-1]) * 0x18 + FindCDKeyChar(*pbHexPair);
       if (nSum >= 0x100) {
         nSum -= 0x100;
         *pnCarryMask |= nBitMask;
       }
 
-      pbHexPair[-1] = COMCALLBACK_ToHexDigit(nSum >> 4);
-      *pbHexPair = COMCALLBACK_ToHexDigit(nSum);
+      pbHexPair[-1] = ToHexDigit(nSum >> 4);
+      *pbHexPair = ToHexDigit(nSum);
       pbHexPair += 2;
       nBitMask *= 2;
     } while (--nByteCount);
@@ -2150,7 +2150,7 @@ BOOL __fastcall DetectCDKeyInMessage(char * szChatText, uint32_t * pnKeyHi, uint
     *pnKeyHi = 0;
     *pnKeyLo = 0;
     strcpy((char*)abKeyBuf, szChatText);
-    if (!COMCALLBACK_IsCDKeyText(abKeyBuf)) {
+    if (!IsCDKeyText(abKeyBuf)) {
       return 0;
     }
 
@@ -2158,7 +2158,7 @@ BOOL __fastcall DetectCDKeyInMessage(char * szChatText, uint32_t * pnKeyHi, uint
     uint32_t nHash = 3;
     uint32_t nIdx = 0;
     do {
-      nHash += nHash * 2 ^ COMCALLBACK_HexDigitValue((char)abKeyBuf[nIdx]);
+      nHash += nHash * 2 ^ HexDigitValue((char)abKeyBuf[nIdx]);
       nIdx++;
     } while (nIdx < 0x10);
 
@@ -2209,10 +2209,10 @@ int __fastcall COMCALLBACK_CompareUserNames(char * szName1, char * szName2) {
 }
 #endif
 
-static void * keep_00446d00 = (0 ? (COMCALLBACK_StoreBannerText(*(char * *)0), (void *)0) : (void *)0);
-static void * keep_00446d60 = (0 ? (COMCALLBACK_IsMaleClass(*(int *)0), (void *)0) : (void *)0);
-static void * keep_00446d30 = (0 ? (COMCALLBACK_GetUserSortRank(*(D2ChannelUserStrc * *)0), (void *)0) : (void *)0);
-static void * keep_00449320 = (0 ? (COMCALLBACK_AddChannelUserEntry(*(char * *)0, *(uint32_t * *)0, *(uint32_t *)0), (void *)0) : (void *)0);
-static void * keep_00447390 = (0 ? (COMCALLBACK_CompareAccountNames(*(char * *)0, *(char * *)0), (void *)0) : (void *)0);
-static void * keep_00449840 = (0 ? (COMCALLBACK_ToHexDigit(*(uint32_t *)0), (void *)0) : (void *)0);
+static void * keep_00446d00 = (0 ? (StoreBannerText(*(char * *)0), (void *)0) : (void *)0);
+static void * keep_00446d60 = (0 ? (IsMaleClass(*(int *)0), (void *)0) : (void *)0);
+static void * keep_00446d30 = (0 ? (GetUserSortRank(*(D2ChannelUserStrc * *)0), (void *)0) : (void *)0);
+static void * keep_00449320 = (0 ? (AddChannelUserEntry(*(char * *)0, *(uint32_t * *)0, *(uint32_t *)0), (void *)0) : (void *)0);
+static void * keep_00447390 = (0 ? (CompareAccountNames(*(char * *)0, *(char * *)0), (void *)0) : (void *)0);
+static void * keep_00449840 = (0 ? (ToHexDigit(*(uint32_t *)0), (void *)0) : (void *)0);
 } // namespace D2Multi::ComCallback

@@ -230,7 +230,7 @@
       ]
     },
     {
-      "name": "Unreferenced_006031e0",
+      "name": "InitArray",
       "address": "006031e0",
       "lines": [
         {
@@ -357,7 +357,7 @@
       "dh": "54f5aba7"
     },
     {
-      "name": "Unreferenced_006032c0",
+      "name": "UnlinkAndDestroy",
       "address": "006032c0",
       "lines": [
         {
@@ -426,7 +426,7 @@
       "dh": "3ae18c40"
     },
     {
-      "name": "Unreferenced_00603500",
+      "name": "InitTerminator5",
       "address": "00603500",
       "lines": [
         {
@@ -814,7 +814,7 @@
       ]
     },
     {
-      "name": "Unreferenced_006043a0",
+      "name": "InitArray2",
       "address": "006043a0",
       "lines": [
         {
@@ -892,7 +892,7 @@
       "dh": "567130ca"
     },
     {
-      "name": "Unreferenced_00604470",
+      "name": "Unknown10",
       "address": "00604470",
       "lines": [
         {

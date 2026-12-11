@@ -126,7 +126,7 @@
       "dh": "50a246a5"
     },
     {
-      "name": "Unreferenced_0044fd60",
+      "name": "PlacementCopyConstructor",
       "address": "0044fd60",
       "lines": [
         {
@@ -861,7 +861,7 @@
       "dh": "f1c51e19"
     },
     {
-      "name": "Unreferenced_00450800",
+      "name": "Unknown3",
       "address": "00450800",
       "lines": [
         {
@@ -925,7 +925,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00450880",
+      "name": "Unknown4",
       "address": "00450880",
       "lines": [
         {
@@ -992,7 +992,7 @@
       "dh": "0b154dd7"
     },
     {
-      "name": "Unreferenced_00450d30",
+      "name": "Unknown5",
       "address": "00450d30",
       "lines": [
         {

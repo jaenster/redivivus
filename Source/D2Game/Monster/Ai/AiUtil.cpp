@@ -249,7 +249,7 @@ using ::D2Common::Units::GetAnimModeInline;
 
 // The spawn room's coord list MonsterSetSpawnCoordList stored on a monster, or null.
 // 005dc360 is the out-of-line copy, with no callers; FindBestTarget expands it.
-D2_INLINE D2RoomCoordListStrc * __fastcall MONSTER_GetSpawnCoordList(D2UnitStrc * pUnit) {
+D2_INLINE D2RoomCoordListStrc * __fastcall GetSpawnCoordList(D2UnitStrc * pUnit) {
     if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
       return (D2RoomCoordListStrc*)pUnit->pUnitData.pUnitDataMonster->pVision;
     }
@@ -1498,7 +1498,7 @@ D2UnitStrc * __fastcall FindBestTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
     } else {
       bNeedLOS = ((uint8_t)pMonsterAiGeneral->nAiFlags >> 3 & 1) == 0;
       if (GetTypeInline(pUnit) == UNIT_MONSTER) {
-        pSpawnCoords = MONSTER_GetSpawnCoordList(pUnit);
+        pSpawnCoords = GetSpawnCoordList(pUnit);
         if (bNeedLOS && pSpawnCoords) {
           bRoomActive = pSpawnCoords->nRoomActive;
           bNeedLOS = !bRoomActive;

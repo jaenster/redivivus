@@ -3705,22 +3705,22 @@ void __stdcall RandomizeAllNpcDialogs() {
 }
 
 // Sets the NPC interface state.
-static void NPCMENU_SetUiState(eD2NpcUiState eState) {
+static void SetUiState(eD2NpcUiState eState) {
     gNpcMenuState.eNpcUiState = eState;
 }
 
 // Sets the unit whose inventory the shop screen trades against.
-static inline void NPCMENU_SetShopOwnerUnit(D2UnitStrc * pUnit) {
+static inline void SetShopOwnerUnit(D2UnitStrc * pUnit) {
     gpNpcShopOwnerUnit = pUnit;
 }
 
 // Sets whether the shop screen has been opened.
-static inline void NPCMENU_SetShopOpened(short bOpened) {
+static inline void SetShopOpened(short bOpened) {
     gbNpcMenuShopOpened = bOpened;
 }
 
 // The message is not among those already shown in this conversation.
-static inline bool NPCMENU_IsMessageUnhandled(uint16_t nMsgType) {
+static inline bool IsMessageUnhandled(uint16_t nMsgType) {
     for (int i = 0; i < gNpcMenuState.nScrollMessageHead; i++) {
       if ((uint16_t)gNpcMenuState.aHandledMessageIds[i] == nMsgType) {
         return false;
@@ -3748,7 +3748,7 @@ uint16_t __fastcall FindNextUnhandledMessage(int16_t nMsgTypeToFind) {
       if (nMsgType == 0xffff) {
         return 0xffff;
       }
-      if (nMsgType != (uint16_t)nMsgTypeToFind && NPCMENU_IsMessageUnhandled(nMsgType)) {
+      if (nMsgType != (uint16_t)nMsgTypeToFind && IsMessageUnhandled(nMsgType)) {
         return nMsgType;
       }
     }
@@ -5146,8 +5146,8 @@ int __stdcall OpenNpcShop() {
       gNpcMenuState.nShopMode = 1;
       ui::SetUIFlag(UI_NPCSHOP, UI_SET, 0);
       GAME::Msg::D2GSSendIntIntInt(0x38, 2, gNpcMenuState.nCurrentInteractedNpcGUID, 0);
-      NPCMENU_SetShopOwnerUnit(UNIT::Player::GetPlayerUnitUI());
-      NPCMENU_SetShopOpened(0);
+      SetShopOwnerUnit(UNIT::Player::GetPlayerUnitUI());
+      SetShopOpened(0);
     }
 
     return 1;
@@ -5425,8 +5425,8 @@ int __stdcall TradeOptionCallback() {
     gNpcMenuState.nShopMode = 0;
     ui::SetUIFlag(UI_NPCSHOP, UI_SET, 0);
     GAME::Msg::D2GSSendIntIntInt(0x38, 1, gNpcMenuState.nCurrentInteractedNpcGUID, 0);
-    NPCMENU_SetShopOwnerUnit(UNIT::Player::GetPlayerUnitUI());
-    NPCMENU_SetShopOpened(0);
+    SetShopOwnerUnit(UNIT::Player::GetPlayerUnitUI());
+    SetShopOpened(0);
     return 1;
 }
 
@@ -6501,7 +6501,7 @@ int __stdcall BuildMercHireMenu() {
           uint16_t wszDesc[150];
           Fog::File::CONTAINER_InitializeBuffer(wszDesc, 2, 150, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
           uint16_t wszFormat[6] = { 'a', '0', ':', '%', '0', 0 };
-          Inv::wsprintf(wszDesc, wszFormat, D2Common::Merc::GetMercTypeString(nHireDescription), nullptr);
+          Inv::FormatWideString(wszDesc, wszFormat, D2Common::Merc::GetMercTypeString(nHireDescription), nullptr);
           D2Lang::Unicode::UNISYS::toUnicode(wszHover, wszDesc);
         }
 
@@ -7120,10 +7120,10 @@ void StaticInitGNpcMenuConfirmDialogStrings() {
     }
 }
 
-static void * keep_004b17d0 = (0 ? (NPCMENU_SetUiState(*(eD2NpcUiState *)0), (void *)0) : (void *)0);
-static void * keep_004b17e0 = (0 ? (NPCMENU_SetShopOwnerUnit(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
-static void * keep_004b17f0 = (0 ? (NPCMENU_SetShopOpened(*(short *)0), (void *)0) : (void *)0);
-static void * keep_004b1800 = (0 ? (NPCMENU_IsMessageUnhandled(*(uint16_t *)0), (void *)0) : (void *)0);
+static void * keep_004b17d0 = (0 ? (SetUiState(*(eD2NpcUiState *)0), (void *)0) : (void *)0);
+static void * keep_004b17e0 = (0 ? (SetShopOwnerUnit(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
+static void * keep_004b17f0 = (0 ? (SetShopOpened(*(short *)0), (void *)0) : (void *)0);
+static void * keep_004b1800 = (0 ? (IsMessageUnhandled(*(uint16_t *)0), (void *)0) : (void *)0);
 static void * keep_004b1f60 = (0 ? (sIsItemIdentified(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
 static void * keep_004b21c0 = (0 ? (RemoveRowOptionSlot2(*(int *)0), (void *)0) : (void *)0);
 static void * keep_004b21e0 = (0 ? (RemoveRowOptionSlot3(*(int *)0), (void *)0) : (void *)0);

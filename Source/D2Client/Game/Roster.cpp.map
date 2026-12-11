@@ -4,7 +4,7 @@
   "file": "Source/D2Client/Game/Roster.cpp",
   "functions": [
     {
-      "name": "ROSTER_HasLinkedGUID",
+      "name": "HasLinkedGUID",
       "address": "004792c0",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Client::GAME::Roster",
       "calledFunctions": [
-        "ROSTER_HasLinkedGUID"
+        "HasLinkedGUID"
       ]
     },
     {

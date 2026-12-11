@@ -202,7 +202,7 @@ D2UnitStrc * __fastcall GetNextUnit(D2UnitStrc * pUnit) {
 }
 
 // Warp tiles are targetable and carry the GUID CreateUnit picked for them.
-static inline void SUNIT_FillWarpData(D2UnitStrc * pUnit, uint32_t nUnitGUID) {
+static inline void FillWarpData(D2UnitStrc * pUnit, uint32_t nUnitGUID) {
     if (pUnit) {
       pUnit->eUnitFlags |= UNITFLAG_TARGETABLE;
       pUnit->nUnitGUID = nUnitGUID;
@@ -2170,7 +2170,7 @@ D2UnitStrc * __fastcall CreateUnit(eD2UnitType eUnitType, int32_t nClassId, int3
           /* Jump-table branch of CreateUnit for UNIT_WARP (dispatched via
                          UNIT_FillFunctions[eUnitType]). Falls through into the shared tail at
                          UNITS_RestoreUnitInRoom. */ D2Common::Units::AllocStaticPath(pAllocUnit);
-        SUNIT_FillWarpData(pAllocUnit, nUnitGUID);
+        FillWarpData(pAllocUnit, nUnitGUID);
       }
     }
     /* Shared tail of CreateUnit: every UNIT_FillFunctions jump-table branch
@@ -2539,7 +2539,7 @@ void __fastcall FreeInventoryItems(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
               nItemPosX = 0;
             }
 
-            D2Common::INVENTORY::Inventory::Debug(".\\UNIT\\SUnit.cpp", 0xa03, pInventory, nItemPosX, nItemPosY, (eInventoryPage)iVar1, 0, eInvPage);
+            D2Common::INVENTORY::Inventory::CheckDebug(".\\UNIT\\SUnit.cpp", 0xa03, pInventory, nItemPosX, nItemPosY, (eInventoryPage)iVar1, 0, eInvPage);
           }
         }
       }
@@ -2572,7 +2572,7 @@ void StaticInitGnSeedCounter() {
     gnSeedCounter = GetTickCount();
 }
 
-static void * keep_00552de0 = (0 ? (SUNIT_FillWarpData(*(D2UnitStrc * *)0, *(uint32_t *)0), (void *)0) : (void *)0);
+static void * keep_00552de0 = (0 ? (FillWarpData(*(D2UnitStrc * *)0, *(uint32_t *)0), (void *)0) : (void *)0);
 static void * keep_00552f30 = (0 ? (sGetHashTableSlot(*(eD2UnitType *)0, *(::SGAMEDATA * *)0, *(uint32_t *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Game::UNIT::SUnit

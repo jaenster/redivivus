@@ -787,7 +787,7 @@ int32_t __fastcall CltHitFuncHealingBolt(D2UnitStrc * pUnit, D2UnitStrc * pTarge
 }
 
 // The Hellfire spirit speeds up when 35 frames remain and slows down again when eight remain.
-static inline void MISSILE_UpdateHfSpiritSpeed(D2UnitStrc * pUnit, int32_t nRemainingFrames) {
+static inline void UpdateHfSpiritSpeed(D2UnitStrc * pUnit, int32_t nRemainingFrames) {
     switch (nRemainingFrames) {
       case 8:
         Engine::Particle::SetVelocityOffset(pUnit, 0, 0, 0x100, 0);
@@ -7081,7 +7081,7 @@ void __fastcall CltDoFuncDiabloAppears(D2UnitStrc * pUnit) {
 
 // 1.14d mac: 00113050
 void __fastcall CltDoFuncHfSpirit(D2UnitStrc * pUnit) {
-    MISSILE_UpdateHfSpiritSpeed(pUnit, D2Common::Units::Missile::GetRemainingFrames(pUnit));
+    UpdateHfSpiritSpeed(pUnit, D2Common::Units::Missile::GetRemainingFrames(pUnit));
     CltDoFuncBasicMissile(pUnit);
 }
 
@@ -8047,6 +8047,6 @@ void __fastcall CltDoFuncHurricane(D2UnitStrc * pUnit) {
 }
 
 static void * keep_004cc800 = (0 ? (sCheckLineOfSight(*(D2RoomStrc * *)0, *(int32_t *)0, *(int32_t *)0, *(int32_t *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
-static void * keep_004cd290 = (0 ? (MISSILE_UpdateHfSpiritSpeed(*(D2UnitStrc * *)0, *(int32_t *)0), (void *)0) : (void *)0);
+static void * keep_004cd290 = (0 ? (UpdateHfSpiritSpeed(*(D2UnitStrc * *)0, *(int32_t *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Client::UNIT::Missile

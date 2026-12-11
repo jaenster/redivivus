@@ -497,7 +497,7 @@ uint32_t __fastcall LinkedListGetNextOffset(int * pList) {
     return pList[1];
 }
 
-void __fastcall Unreferenced_00426920(StormLinkStrc * pLink) {
+void __fastcall TSLinkConstructor(StormLinkStrc * pLink) {
     pLink->pPrevLink = 0;
     pLink->pNext = 0;
 }
@@ -716,7 +716,7 @@ intptr_t __fastcall LinkedListGetValueAtIndex(StormLinkedListStrc * pListHead, i
     return pListHead->head.pNext;
 }
 
-StormLinkStrc * __fastcall TSLink_Construct_00426ca0(StormLinkStrc * pLink) {
+StormLinkStrc * __fastcall TSLinkConstruct3(StormLinkStrc * pLink) {
     pLink->pPrevLink = 0;
     pLink->pNext = 0;
     return pLink;
@@ -1055,7 +1055,7 @@ uint32_t __fastcall LinkedListGetCount7(int * pList) {
     return pList[2] <= 0 ? 0 : pList[2];
 }
 
-uint32_t __fastcall Head(int * pList) {
+uint32_t __fastcall GetHead(int * pList) {
     return pList[2] <= 0 ? 0 : pList[2];
 }
 
@@ -1157,7 +1157,7 @@ uint32_t __fastcall LinkedListGetCount9(int * pList) {
     return pList[2] <= 0 ? 0 : pList[2];
 }
 
-uint32_t __fastcall Head2(int * pList) {
+uint32_t __fastcall GetHead2(int * pList) {
     return pList[2] <= 0 ? 0 : pList[2];
 }
 
@@ -1203,7 +1203,7 @@ void __fastcall LinkedListUnlinkSelf20(StormLinkStrc * pNode) {
     pNode->pNext = 0;
 }
 
-StormLinkStrc * __fastcall TSLink_Construct_0060e3f0(StormLinkStrc * pLink) {
+StormLinkStrc * __fastcall TSLinkConstruct4(StormLinkStrc * pLink) {
     pLink->pPrevLink = 0;
     pLink->pNext = 0;
     return pLink;

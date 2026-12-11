@@ -25,7 +25,7 @@ namespace D2CMP::SRC::CelDataHash {
 
 // The cel-cache bucket of a file name: its case-folded Storm hash, folded to 9 bits.
 // 0060ae80 is the out-of-line copy, with no callers; AllocEntry expands it (the Mac too).
-static inline uint32_t CELDATAHASH_GetBucketIndex(char * szFileName) {
+static inline uint32_t GetBucketIndex(char * szFileName) {
     uint32_t nRawHash = Storm::Source::SSTR::SStrHash(szFileName, 1, 0);
     return ((nRawHash >> 8 ^ nRawHash) >> 0x10 ^ nRawHash >> 8 ^ nRawHash) & 0x1ff;
 }
@@ -104,7 +104,7 @@ D2CelDataHashEntryStrc * __fastcall FindByFilename(D2CelDataHashTableStrc * pHas
 D2CelDataHashEntryStrc * __fastcall AllocEntry(D2PoolManagerStrc * pPoolManager, D2CelDataHashTableStrc * pHashTable, void * nRefCount, char * szFileName) {
     D2CelDataHashEntryStrc* pNewEntry = D2_NEW_POOL_AT(pPoolManager, D2CelDataHashEntryStrc, ".\\SRC\\CelDataHash.cpp", 0x88);
     pNewEntry->pData = nRefCount;
-    uint32_t nBucketIdx = CELDATAHASH_GetBucketIndex(szFileName);
+    uint32_t nBucketIdx = GetBucketIndex(szFileName);
     pNewEntry->pPrev = 0;
     D2CelDataHashEntryStrc* nPrevHead = pHashTable->apBuckets[nBucketIdx];
     pNewEntry->pNext = nPrevHead;
@@ -143,6 +143,6 @@ void __fastcall IgnorelistInit(D2CelDataHashTableStrc * pHashTable) {
 
 }
 
-static void * keep_0060ae80 = (0 ? (CELDATAHASH_GetBucketIndex(*(char * *)0), (void *)0) : (void *)0);
+static void * keep_0060ae80 = (0 ? (GetBucketIndex(*(char * *)0), (void *)0) : (void *)0);
 
 } // namespace D2CMP::SRC::CelDataHash

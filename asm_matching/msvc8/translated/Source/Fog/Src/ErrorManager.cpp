@@ -411,7 +411,7 @@ void ExitAtExit() {
 }
 
 // A crash-report line sink that writes the line to the module trace log. Nothing in 1.14d calls it.
-void __fastcall ERRORMANAGER_TraceOutputLine(::Report * pReport, char * szLine) {
+void __fastcall TraceOutputLine(::Report * pReport, char * szLine) {
     LogManager::LogManagerTraceToModuleLog("", szLine);
 }
 

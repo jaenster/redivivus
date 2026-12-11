@@ -187,7 +187,7 @@ void __fastcall XSHA1(D2XSHA1Strc * pOutput, char * szInput, uint32_t nInputSize
 // Whether a packet ends in nStrings NUL-terminated strings starting at nOffset, and nothing after them.
 // 00520a80 is the out-of-line copy, with no callers; IncomingAuthInfo and
 // IncomingAuthCheck expand it.
-static inline BOOL NET_SID_CLIENT_IsValidStringTail(const char * pPacket, uint32_t nOffset, uint32_t nPacketSize, uint32_t nStrings) {
+static inline BOOL IsValidStringTail(const char * pPacket, uint32_t nOffset, uint32_t nPacketSize, uint32_t nStrings) {
     if (nPacketSize < nOffset + nStrings) {
       return FALSE;
     }
@@ -641,7 +641,7 @@ BOOL __fastcall IncomingNewsInfo(char * pBytes, uint32_t nSize) {
 // for version verification. Formula string drives the CheckRevision algorithm.
 // 1.14d mac: 00051c15
 BOOL __fastcall IncomingAuthInfo(SID_S2C_AuthInfo * pPacketData, uint32_t nPacketSize) {
-    if (!NET_SID_CLIENT_IsValidStringTail((const char*)pPacketData, offsetof(SID_S2C_AuthInfo, szArchiveFilename), nPacketSize, 2)) {
+    if (!IsValidStringTail((const char*)pPacketData, offsetof(SID_S2C_AuthInfo, szArchiveFilename), nPacketSize, 2)) {
       return 0;
     }
 
@@ -670,7 +670,7 @@ BOOL __fastcall IncomingAuthInfo(SID_S2C_AuthInfo * pPacketData, uint32_t nPacke
 // Initiates MPQ patch download for upgrade paths or sets login state for authentication flow.
 // 1.14d mac: 00051d35
 BOOL __fastcall IncomingAuthCheck(SID_S2C_AuthCheck * pPacketData, uint32_t nPacketSize) {
-    if (!NET_SID_CLIENT_IsValidStringTail((const char*)pPacketData, offsetof(SID_S2C_AuthCheck, szAdditionalInfo), nPacketSize, 1)) {
+    if (!IsValidStringTail((const char*)pPacketData, offsetof(SID_S2C_AuthCheck, szAdditionalInfo), nPacketSize, 1)) {
       Debug::BnclientDebugTrace3("INVALID: AuthCheck");
       return 0;
     }
@@ -1975,6 +1975,6 @@ void __fastcall GenerateRandomString(char * szOutBuf, int32_t nLength) {
 static void * keep_00521b40 = (0 ? (GetTime32(*(__time32_t * *)0), (void *)0) : (void *)0);
 static void * keep_00522bb0 = (0 ? (GetTime32B(*(__time32_t * *)0), (void *)0) : (void *)0);
 
-static void * keep_00520a80 = (0 ? (NET_SID_CLIENT_IsValidStringTail(*(const char * *)0, *(uint32_t *)0, *(uint32_t *)0, *(uint32_t *)0), (void *)0) : (void *)0);
+static void * keep_00520a80 = (0 ? (IsValidStringTail(*(const char * *)0, *(uint32_t *)0, *(uint32_t *)0, *(uint32_t *)0), (void *)0) : (void *)0);
 
 } // namespace Bnclient::_net_sid

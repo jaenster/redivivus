@@ -5362,7 +5362,7 @@ int __stdcall CheckCharacterName(::D2WinEditBox * pEditBox, int nTextLen, char *
 }
 
 // Counts the '-' and '_' separators in the first nLength characters of a character name. Unreferenced in 1.14d.
-static int32_t MAINMENU_CountNameSeparators(const char * szName, int32_t nLength) {
+static int32_t CountNameSeparators(const char * szName, int32_t nLength) {
     int32_t nCount = 0;
     for (int32_t i = 0; i < nLength; i++) {
       if (szName[i] == '-' || szName[i] == '_') {
@@ -5914,7 +5914,7 @@ BOOL __stdcall InitCreditsScreen(D2ControlMsg * pControlMsg) {
 }
 
 // The cinematics level unlocked by the "Aux Battle.net" version flags. Unreferenced in 1.14d.
-static uint8_t MAINMENU_GetCinematicsLevel(uint8_t nFlags) {
+static uint8_t GetCinematicsLevel(uint8_t nFlags) {
     if (nFlags & 1) {
       return 7;
     }
@@ -9633,7 +9633,7 @@ uint32_t __fastcall GetFlagBits8To12(uint32_t dwFlags) {
 }
 
 // Forwards to QueryAndBuildRealmList. Unreferenced in 1.14d.
-void __stdcall Unreferenced_004379f0() {
+void __stdcall QueryAndBuildRealmListThunk() {
     QueryAndBuildRealmList();
 }
 
@@ -9657,8 +9657,8 @@ int __stdcall PollBNConnectionPump(int nFrameIndex) {
     return 1;
 }
 
-static void * keep_00430600 = (0 ? (MAINMENU_CountNameSeparators(*(const char * *)0, *(int32_t *)0), (void *)0) : (void *)0);
-static void * keep_004313a0 = (0 ? (MAINMENU_GetCinematicsLevel(*(uint8_t *)0), (void *)0) : (void *)0);
+static void * keep_00430600 = (0 ? (CountNameSeparators(*(const char * *)0, *(int32_t *)0), (void *)0) : (void *)0);
+static void * keep_004313a0 = (0 ? (GetCinematicsLevel(*(uint8_t *)0), (void *)0) : (void *)0);
 static void * keep_0042fce0 = (0 ? (CheckFileExists(*(char * *)0), (void *)0) : (void *)0);
 static void * keep_004379c0 = (0 ? (GetTime32(*(__time32_t * *)0), (void *)0) : (void *)0);
 

@@ -979,7 +979,7 @@
       ]
     },
     {
-      "name": "UI_ShowPartyButtonPressed",
+      "name": "ShowPartyButtonPressed",
       "address": "0049bb40",
       "lines": [
         {
@@ -989,7 +989,7 @@
       ],
       "namespace": "D2Client::UI::Party",
       "calledFunctions": [
-        "UI_ShowPartyButtonPressed"
+        "ShowPartyButtonPressed"
       ]
     },
     {

@@ -1126,7 +1126,7 @@ void __stdcall LoadDefaultKeyBindings(DWORD bUseInstallDir) {
 }
 
 // Loads the default key bindings and nothing else.
-static void CMD_LoadDefaultKeyBindingsOnly(DWORD bUseInstallDir) {
+static void LoadDefaultKeyBindingsOnly(DWORD bUseInstallDir) {
     LoadDefaultKeyBindings(bUseInstallDir);
 }
 
@@ -2177,7 +2177,7 @@ void StaticInitGwKeyNameBuffer() {
     gwKeyNameBuffer[3] = L'\0';
 }
 
-static void * keep_00469a50 = (0 ? (CMD_LoadDefaultKeyBindingsOnly(*(DWORD *)0), (void *)0) : (void *)0);
+static void * keep_00469a50 = (0 ? (LoadDefaultKeyBindingsOnly(*(DWORD *)0), (void *)0) : (void *)0);
 
 } // namespace D2Client::UI::CmdTbl
 

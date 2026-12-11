@@ -239,7 +239,7 @@
       ]
     },
     {
-      "name": "CUBE_StripQuotesInline",
+      "name": "StripQuotesInline",
       "address": "00668560",
       "lines": [
         {

@@ -4,7 +4,7 @@
   "file": "Source/D2CMP/Src/CelDataHash.cpp",
   "functions": [
     {
-      "name": "CELDATAHASH_GetBucketIndex",
+      "name": "GetBucketIndex",
       "address": "0060ae80",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2CMP::SRC::CelDataHash",
       "calledFunctions": [
-        "CELDATAHASH_GetBucketIndex"
+        "GetBucketIndex"
       ],
       "paramStorage": [
         [

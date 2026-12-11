@@ -40,7 +40,7 @@ void StrstrThunk(char * szText1, char * szText2) {
     strstr(szText1, szText2);
 }
 
-uint32_t MAINMENU_ShowBnetConnectionError() {
+uint32_t MainMenuShowBnetConnectionError() {
     D2ControlStrc* pDVar1 = MainMenus::FormsCreateAnyFormFromList(0xde);
     D2Win::Src::D2WinMain::FormsSetGlobalFormImage(pDVar1, 1);
     D2Win::Src::D2WinMain::SetUnsetFlag0x08(pDVar1, 1);

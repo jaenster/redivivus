@@ -818,7 +818,7 @@
       ]
     },
     {
-      "name": "SPRITECACHE_AppendToFreeTail",
+      "name": "AppendToFreeTail",
       "address": "005ff0d0",
       "lines": [
         {
@@ -828,7 +828,7 @@
       ],
       "namespace": "D2CMP::SRC::SpriteCache",
       "calledFunctions": [
-        "SPRITECACHE_AppendToFreeTail"
+        "AppendToFreeTail"
       ],
       "usedTypes": [],
       "paramStorage": [
@@ -874,7 +874,7 @@
       ]
     },
     {
-      "name": "SPRITECACHE_PopFreeHead",
+      "name": "PopFreeHead",
       "address": "005ff170",
       "lines": [
         {
@@ -884,7 +884,7 @@
       ],
       "namespace": "D2CMP::SRC::SpriteCache",
       "calledFunctions": [
-        "SPRITECACHE_PopFreeHead"
+        "PopFreeHead"
       ],
       "usedTypes": [],
       "paramStorage": [

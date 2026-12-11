@@ -191,7 +191,7 @@
       ]
     },
     {
-      "name": "CLIENT_HandleConnectionRefusedPacket",
+      "name": "HandleConnectionRefusedPacket",
       "address": "0045c6d0",
       "lines": [
         {
@@ -201,7 +201,7 @@
       ],
       "namespace": "D2Client::GAME::SCmd",
       "calledFunctions": [
-        "CLIENT_HandleConnectionRefusedPacket"
+        "HandleConnectionRefusedPacket"
       ]
     },
     {
@@ -1285,7 +1285,7 @@
         "CheckIfMonsterIsDead",
         "ChangeCollisionType",
         "GetPlayerUnitUI",
-        "Return0",
+        "Unknown1",
         "ExtendTimeout"
       ],
       "usedTypes": [

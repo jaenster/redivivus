@@ -108,7 +108,7 @@
       ]
     },
     {
-      "name": "D3DFLOOR_AppendNodeToFreeTail",
+      "name": "AppendNodeToFreeTail",
       "address": "006bb170",
       "lines": [
         {
@@ -118,7 +118,7 @@
       ],
       "namespace": "D2Direct3D::d3dFloorCache",
       "calledFunctions": [
-        "D3DFLOOR_AppendNodeToFreeTail"
+        "AppendNodeToFreeTail"
       ],
       "usedTypes": [],
       "paramStorage": [
@@ -133,7 +133,7 @@
       ]
     },
     {
-      "name": "D3DFLOOR_PopUsedHead",
+      "name": "PopUsedHead",
       "address": "006bb190",
       "lines": [
         {
@@ -143,7 +143,7 @@
       ],
       "namespace": "D2Direct3D::d3dFloorCache",
       "calledFunctions": [
-        "D3DFLOOR_PopUsedHead"
+        "PopUsedHead"
       ],
       "usedTypes": [],
       "paramStorage": [
@@ -154,7 +154,7 @@
       ]
     },
     {
-      "name": "D3DFLOOR_PopFreeHeadInline",
+      "name": "PopFreeHeadInline",
       "address": "006bb1c0",
       "lines": [
         {
@@ -164,7 +164,7 @@
       ],
       "namespace": "D2Direct3D::d3dFloorCache",
       "calledFunctions": [
-        "D3DFLOOR_PopFreeHeadInline"
+        "PopFreeHeadInline"
       ],
       "usedTypes": [],
       "paramStorage": [

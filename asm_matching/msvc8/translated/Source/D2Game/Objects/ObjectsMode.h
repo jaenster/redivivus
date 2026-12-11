@@ -168,14 +168,14 @@ uint32_t __fastcall ObjmodeShrineHealthRefill(::SGAMEDATA * pGame, struct D2Unit
 uint32_t __fastcall ObjmodeShrineSkillPointBoost(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nBoostAmount);
 // Server-side handler for the 0x44 object-interaction packet (well/Horadric-orifice/quest container). Resolves the player, object and item units by GUID. For nParam==2 sends the 0x58 OpenUI response (result 1) and clears interaction. For nParam==3 it tries to consume an item: special-cases the Horadric Orifice object (classId 0x98) requiring the "tsh " (Horadric Staff) item code, otherwise moves the item to the player's cursor; on success dispatches the object's operate function (or the orifice's OnStaffUsedInOrifice for A2Q7), sends OpenUI result 5 and schedules the object anim event; on failure sends result 4. Returns 1.
 // @sourcefile .\OBJECTS\ObjMode.cpp
-int __fastcall _x44PacketHandler(::SGAMEDATA * pGame, DWORD dwPlayerGUID, DWORD dwObjectGUID, DWORD dwItemGUID, uint16_t nParam);
+int __fastcall ReceiveItemToObject(::SGAMEDATA * pGame, DWORD dwPlayerGUID, DWORD dwObjectGUID, DWORD dwItemGUID, uint16_t nParam);
 void __fastcall ObjmodeHandleObjectDeactivation(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pObject);
 // NOTE: Register param types inferred (medium confidence): pGameStrc (ECX): SGAMEDATA *, pUnit (EDX): D2UnitStrc *
 void __fastcall ObjmodeOnWaypointFinish(::SGAMEDATA * pGameStrc, struct D2UnitStrc * pUnit);
 // Completes the two-phase town-portal link: given the GUID of a blue portal stub and the destination level, locates the stub object (classId 0x3b), verifies it is unlinked and has an owner unit, then stores the destination level in the portal's component data, sets the linked flag, frees the owner stub unit, and calls LinkPortal to establish the bidirectional connection. Halts with an internal error if preconditions fail.
 // Registers: pGame in ECX; pOwner in EDX is forwarded to LinkPortal.
 void __fastcall ObjmodeFinalizePortalLink(::SGAMEDATA * pGame, struct D2UnitStrc * pOwner, DWORD dwBluePortalGUID, eD2LevelId eLevel);
-void __stdcall OBJMODE_FinalizePortalLink_HaltTail(int nLine);
+void __stdcall ObjmodeFinalizePortalLinkHaltTail(int nLine);
 void __fastcall HandleUnitRevival(::SGAMEDATA * pGame, struct D2UnitStrc * pOwner, struct D2UnitStrc * pUnit, bool * pbRevived);
 BOOL __fastcall ObjOpActivateHealingWell(struct D2ObjectOperateFnArg * pOperation);
 // Spawns a single item drop near a unit. Converts a 4-char item code to a class ID, finds the best nearby open spawn tile via FindBestSpotToSpawnItem, and calls CreateItemInstance with the given quality and a level derived from the source unit. No-ops silently if the item code is invalid or no spawn tile is found.

@@ -29,7 +29,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0044ddc0",
+      "name": "LinkGetNext",
       "address": "0044ddc0",
       "lines": [
         {
@@ -90,7 +90,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0044de30",
+      "name": "LinkGetNext2",
       "address": "0044de30",
       "lines": [
         {
@@ -146,7 +146,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0044ded0",
+      "name": "Unknown1",
       "address": "0044ded0",
       "lines": [
         {
@@ -157,7 +157,7 @@
       "namespace": ""
     },
     {
-      "name": "Unreferenced_0044def0",
+      "name": "Unknown2",
       "address": "0044def0",
       "lines": [
         {
@@ -168,7 +168,7 @@
       "namespace": ""
     },
     {
-      "name": "Unreferenced_0044df00",
+      "name": "InitTerminator",
       "address": "0044df00",
       "lines": [
         {
@@ -179,7 +179,7 @@
       "namespace": ""
     },
     {
-      "name": "Unreferenced_0044df20",
+      "name": "InitTerminator2",
       "address": "0044df20",
       "lines": [
         {
@@ -622,7 +622,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0044f9b0",
+      "name": "TSListConstructor2",
       "address": "0044f9b0",
       "lines": [
         {
@@ -755,7 +755,7 @@
       "dh": "4d47f8c4"
     },
     {
-      "name": "Unreferenced_0044fb10",
+      "name": "TSExplicitListConstructor",
       "address": "0044fb10",
       "lines": [
         {
@@ -924,7 +924,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00450ec0",
+      "name": "Unknown6",
       "address": "00450ec0",
       "lines": [
         {
@@ -1002,7 +1002,7 @@
       "dh": "1063c1da"
     },
     {
-      "name": "Unreferenced_00450f80",
+      "name": "Unknown7",
       "address": "00450f80",
       "lines": [
         {

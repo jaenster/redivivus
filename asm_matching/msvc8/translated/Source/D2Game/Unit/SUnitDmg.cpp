@@ -110,7 +110,7 @@ static uint32_t __stdcall sDamageRollElementalDamageWithBonus(eD2UnitStat eUnitS
 }
 
 // Takes nDamage off pUnit's hitpoints; anything below one point (256) leaves it at zero.
-static D2_FORCEINLINE void DAMAGE_ApplyLifeDamage(D2UnitStrc * pUnit, int32_t nDamage) {
+static D2_FORCEINLINE void DamageApplyLifeDamage(D2UnitStrc * pUnit, int32_t nDamage) {
     if (nDamage > 0) {
       int32_t nHitpoints = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_hitpoints, 0) - nDamage;
       if (nHitpoints < 0x100) {
@@ -317,7 +317,7 @@ static void __stdcall sDamageApplyBurning(D2UnitStrc * pUnit, D2UnitStrc * pUnit
 
 // Whether a cold hit may shatter pUnit: a monster whose MonStats2 deadCol flag is clear. Unreferenced in 1.14d;
 // sDamageApplyCold spells out the same check before setting STATE_shatter.
-static inline BOOL DAMAGE_CanShatter_Unref_0057af00(D2UnitStrc * pUnit) {
+static inline BOOL DamageCanShatter(D2UnitStrc * pUnit) {
     if (GetTypeInline(pUnit) != UNIT_MONSTER) {
       return FALSE;
     }
@@ -661,7 +661,7 @@ static void __stdcall sDamageApplyMonsterTypeBonusDamage(D2UnitStrc * pUnit, D2D
 }
 
 // Lowers pTarget's armor class by pUnit's item_damagetargetac, never below zero.
-static D2_FORCEINLINE void DAMAGE_ApplyTargetArmorClassReduction(D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
+static D2_FORCEINLINE void DamageApplyTargetArmorClassReduction(D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
     int32_t nTargetAcReduction = D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_damagetargetac, 0);
     if (nTargetAcReduction) {
       int32_t nArmorClass = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, UNITSTAT_armorclass, 0) + nTargetAcReduction;
@@ -687,7 +687,7 @@ void __fastcall DamageCalcOffensiveDamage(::SGAMEDATA * pGame, D2UnitStrc * pUni
     eD2UnitType eTargetType = UnitGetType(pTarget);
     pDmgStrc->dwHitFlags |= 0x20;
     if ((eAttackerType == UNIT_PLAYER || D2Common::Stats::StatsEx::StatsGetAlignment(pUnit) == 2) && eTargetType == UNIT_MONSTER) {
-      DAMAGE_ApplyTargetArmorClassReduction(pUnit, pTarget);
+      DamageApplyTargetArmorClassReduction(pUnit, pTarget);
       if (D2Common::Monsters::MONSTERS::IsDemon(pTarget)) {
         int32_t nDemonDamagePct = D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_demondamage_percent, 0);
         if (nDemonDamagePct > 0) {
@@ -836,7 +836,7 @@ void __fastcall DamageCalcOffensiveDamage(::SGAMEDATA * pGame, D2UnitStrc * pUni
 
 // Takes the attacker's pierce stat for pEntry off nResist. No pierce applies when the entry has no pierce stat or
 // when a monster defender is immune (resist 100 or more).
-static inline int32_t DAMAGE_ApplyResistPierce(D2ResistTableEntry * pEntry, D2DamageContext * pCtx, int32_t nResist) {
+static inline int32_t DamageApplyResistPierce(D2ResistTableEntry * pEntry, D2DamageContext * pCtx, int32_t nResist) {
     if (pEntry->ePierceStat == ~UNITSTAT_strength) {
       return nResist;
     }
@@ -860,7 +860,7 @@ static int32_t sDamageCalcResistance(D2ResistTableEntry * pEntry, D2DamageContex
       nResist = D2Common::Stats::StatsEx::StatsGetCurrentStat(pCtx->pDefender, pEntry->eResistStat, 0);
     }
 
-    nResist = DAMAGE_ApplyResistPierce(pEntry, pCtx, nResist);
+    nResist = DamageApplyResistPierce(pEntry, pCtx, nResist);
 
     if (!pCtx->bDefenderIsMonster && pEntry->eResistStat != UNITSTAT_damageresist && pEntry->eResistStat != UNITSTAT_magicresist) {
       if (pCtx->pGame->bExpansion) {
@@ -1530,7 +1530,7 @@ void __fastcall DamageApplyDamageToUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
     }
 
     sDamageApplyHealingToUnit(pDamage->dwAbsLife, pVictim);
-    DAMAGE_ApplyLifeDamage(pVictim, pDamage->dwDmgTotal);
+    DamageApplyLifeDamage(pVictim, pDamage->dwDmgTotal);
     sDamageDrainManaFromUnit(pVictim, pDamage->dwManaLeech);
     sDamageDrainStaminaFromUnit(pDamage->dwStamLeech, pVictim);
     sDamageApplyStun(pUnit, pDamage->dwStunLen, pVictim);
@@ -1912,14 +1912,14 @@ static uint32_t sDamageGetElementalDamageTypeFlags(uint32_t dwHitClass, D2Damage
 }
 
 // Gives pDamage the attacker's base hit class when no hit class was set yet.
-static inline void DAMAGE_SetDefaultHitClass(D2UnitStrc * pUnit, D2DamageStrc * pDamage) {
+static inline void DamageSetDefaultHitClass(D2UnitStrc * pUnit, D2DamageStrc * pDamage) {
     if (!pDamage->nHitClassActiveSet && !(pDamage->dwHitClass & 0xfU)) {
       pDamage->dwHitClass |= D2Common::Units::GetHitClassForPlayerOrMonster(pUnit);
     }
 }
 
 // Adds the elemental damage type to pDamage's hit class when no hit class or elemental type was set yet.
-static inline void DAMAGE_SetElementalHitClass(D2DamageStrc * pDamage) {
+static inline void DamageSetElementalHitClass(D2DamageStrc * pDamage) {
     if (!pDamage->nHitClassActiveSet && !(pDamage->dwHitClass & 0xf0U)) {
       pDamage->dwHitClass = sDamageGetElementalDamageTypeFlags(pDamage->dwHitClass, pDamage);
     }
@@ -1941,7 +1941,7 @@ void __fastcall GetHitCalculation(::SGAMEDATA * pGameIn, D2UnitStrc * pUnit, D2U
     }
 
     if (pDamage->wResultFlags & 1) {
-      DAMAGE_SetElementalHitClass(pDamage);
+      DamageSetElementalHitClass(pDamage);
       pVictim->dwLastHitClass = pDamage->dwHitClass;
     }
 
@@ -2283,7 +2283,7 @@ void __fastcall DamageProcessCombatQueueEntry(::SGAMEDATA * pGame, D2UnitStrc * 
         if (sDamage.nOverlay > 0) {
           D2Common::Units::SetOverlay(pVictim, sDamage.nOverlay, 0);
         }
-        DAMAGE_SetDefaultHitClass(pUnit, &sDamage);
+        DamageSetDefaultHitClass(pUnit, &sDamage);
 
         sDamageReduceEquipmentDurability(pGame, pVictim, pUnit);
       }
@@ -2354,7 +2354,7 @@ D2DamageStrc * __fastcall DamageFindCombatEntry(D2UnitStrc * pUnit, D2UnitStrc *
 
 // The low byte of the result flags of pUnit's queued combat entry against pUnit2, or 0 when
 // there is none. Unreferenced in 1.14d.
-uint16_t __fastcall Unreferenced_0057d700(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
+uint16_t __fastcall Unknown1(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
     if (!pUnit2 || !pUnit) {
       return 0;
     }
@@ -3376,11 +3376,11 @@ uint16_t __fastcall DamageCalcHitCheck(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
 }
 
 static void * keep_0057b630 = (0 ? (sDamageApplyDemonBonus(*(D2UnitStrc * *)0, *(D2UnitStrc * *)0, *(D2DamageStrc * *)0), (void *)0) : (void *)0);
-static void * keep_0057a950 = (0 ? (DAMAGE_ApplyLifeDamage(*(D2UnitStrc * *)0, *(int32_t *)0), (void *)0) : (void *)0);
-static void * keep_0057b7a0 = (0 ? (DAMAGE_ApplyTargetArmorClassReduction(*(D2UnitStrc * *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
-static void * keep_0057cea0 = (0 ? (DAMAGE_SetDefaultHitClass(*(D2UnitStrc * *)0, *(D2DamageStrc * *)0), (void *)0) : (void *)0);
-static void * keep_0057cec0 = (0 ? (DAMAGE_SetElementalHitClass(*(D2DamageStrc * *)0), (void *)0) : (void *)0);
-static void * keep_0057af00 = (0 ? (DAMAGE_CanShatter_Unref_0057af00(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
-static void * keep_0057bdd0 = (0 ? (DAMAGE_ApplyResistPierce(*(D2ResistTableEntry * *)0, *(D2DamageContext * *)0, *(int32_t *)0), (void *)0) : (void *)0);
+static void * keep_0057a950 = (0 ? (DamageApplyLifeDamage(*(D2UnitStrc * *)0, *(int32_t *)0), (void *)0) : (void *)0);
+static void * keep_0057b7a0 = (0 ? (DamageApplyTargetArmorClassReduction(*(D2UnitStrc * *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
+static void * keep_0057cea0 = (0 ? (DamageSetDefaultHitClass(*(D2UnitStrc * *)0, *(D2DamageStrc * *)0), (void *)0) : (void *)0);
+static void * keep_0057cec0 = (0 ? (DamageSetElementalHitClass(*(D2DamageStrc * *)0), (void *)0) : (void *)0);
+static void * keep_0057af00 = (0 ? (DamageCanShatter(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
+static void * keep_0057bdd0 = (0 ? (DamageApplyResistPierce(*(D2ResistTableEntry * *)0, *(D2DamageContext * *)0, *(int32_t *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Game::UNIT::SUnitDmg

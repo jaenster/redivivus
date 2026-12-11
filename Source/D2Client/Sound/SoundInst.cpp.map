@@ -48,7 +48,7 @@
       ]
     },
     {
-      "name": "SOUND_FreeChannelUnitList",
+      "name": "FreeChannelUnitList",
       "address": "004b9470",
       "lines": [
         {
@@ -58,7 +58,7 @@
       ],
       "namespace": "D2Client::Sound",
       "calledFunctions": [
-        "SOUND_FreeChannelUnitList"
+        "FreeChannelUnitList"
       ]
     },
     {
@@ -638,7 +638,7 @@
       ]
     },
     {
-      "name": "Unreferenced_004b9bb0",
+      "name": "IsChannelFading",
       "address": "004b9bb0",
       "lines": [
         {

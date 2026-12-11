@@ -852,7 +852,7 @@ void __stdcall DrawAfterDraw() {
 }
 
 // The version flag of a Battle.net build number: its highest-ranked flag bit.
-static inline uint8_t SOUNDHDR_GetVersionFlag(uint8_t nBuild) {
+static inline uint8_t GetVersionFlag(uint8_t nBuild) {
     if (nBuild & 1) {
       return 7;
     }
@@ -888,7 +888,7 @@ void __fastcall UpdateRegistryVersion(int32_t nSoundHeaderIndex) {
     if (bReadOk) {
       int nVersionMajor;
       sscanf(szVersionString, "%d.%d.%d.%d", &nVersionMajor, &nVersionMinor, &nVersionRevision, (int*)&dwVersionBuild);
-      byCurrentVersionFlag = SOUNDHDR_GetVersionFlag((uint8_t)dwVersionBuild);
+      byCurrentVersionFlag = GetVersionFlag((uint8_t)dwVersionBuild);
     } else {
       byCurrentVersionFlag = 0x22;
     }
@@ -1192,6 +1192,6 @@ void __stdcall Shutdown3() {
     Bnclient::_net_sid::ShaDestroy();
 }
 
-static void * keep_00482c70 = (0 ? (SOUNDHDR_GetVersionFlag(*(uint8_t *)0), (void *)0) : (void *)0);
+static void * keep_00482c70 = (0 ? (GetVersionFlag(*(uint8_t *)0), (void *)0) : (void *)0);
 
 } // namespace D2Client::Sound::SoundHdr

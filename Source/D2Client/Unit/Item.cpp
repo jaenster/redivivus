@@ -1607,7 +1607,7 @@ void __fastcall HandleItemPutInContainer(uint8_t * pBytes) {
         if (D2Common::INVENTORY::Inventory::RemoveItem(pPlayerUnit_lcl->pInventory, pItem)) {
           eInventoryPage eInvPage = D2Common::ITEMS::Items::GetContainingInventoryPage(pItem);
           int32_t nRecordId = D2Common::Units::GetInventoryRecordId(pPlayerUnit_lcl, eInvPage, GAME::Game::CheckExpansion());
-          D2Common::INVENTORY::Inventory::Debug(".\\UNIT\\Item.cpp", 0x456, pPlayerUnit_lcl->pInventory, D2Common::Units::GetXPosFromDynamicPathUnit(pItem), D2Common::Units::GetYPosFromDynamicPathUnit(pItem), (eInventoryPage)nRecordId, 1, eInvPage);
+          D2Common::INVENTORY::Inventory::CheckDebug(".\\UNIT\\Item.cpp", 0x456, pPlayerUnit_lcl->pInventory, D2Common::Units::GetXPosFromDynamicPathUnit(pItem), D2Common::Units::GetYPosFromDynamicPathUnit(pItem), (eInventoryPage)nRecordId, 1, eInvPage);
           UI::Inv::ResetHoverAndContextState();
           ItemRemoveItemStatsFromOwner(pItem, pPlayerUnit_lcl, 0, 0);
         }
@@ -1697,7 +1697,7 @@ void __fastcall HandleItemRemoveFromContainer(uint8_t * pBytes) {
     uint8_t nInvPage = D2Common::ITEMS::Items::GetContainingInventoryPage(pItem);
     BOOL bIsExpansion = GAME::Game::CheckExpansion();
     int32_t nInventoryRecordId = D2Common::Units::GetInventoryRecordId(pOwnerUnit, nInvPage, bIsExpansion);
-    D2Common::INVENTORY::Inventory::Debug(".\\UNIT\\Item.cpp", 0x4cf, pInventory, stItemDetails.x, stItemDetails.y, (eInventoryPage)nInventoryRecordId, 1, nInvPage);
+    D2Common::INVENTORY::Inventory::CheckDebug(".\\UNIT\\Item.cpp", 0x4cf, pInventory, stItemDetails.x, stItemDetails.y, (eInventoryPage)nInventoryRecordId, 1, nInvPage);
     UI::Inv::ResetHoverAndContextState();
     ItemRemoveItemStatsFromOwner(pItem, pOwnerUnit, 0, 0);
 
@@ -2336,7 +2336,7 @@ void __fastcall HandleItemInShop(uint8_t * pPacket) {
       }
 
       int32_t nRecordId = D2Common::Units::GetInventoryRecordId(pNpcUnit, nPage, GAME::Game::CheckExpansion());
-      D2Common::INVENTORY::Inventory::Debug(".\\UNIT\\Item.cpp", 0x81b, pInventory, stItemDetails.x, stItemDetails.y, (eInventoryPage)nRecordId, 1, nPage);
+      D2Common::INVENTORY::Inventory::CheckDebug(".\\UNIT\\Item.cpp", 0x81b, pInventory, stItemDetails.x, stItemDetails.y, (eInventoryPage)nRecordId, 1, nPage);
       UI::ui::SendMouseMoveMessage();
       CUnit::RemoveObjectFromServerObjectTable(*(uint32_t*)(pPacket + 4), UNIT_ITEM);
       UI::npcmenu::OnItemInShop(*(int32_t*)(pPacket + 4));
@@ -2460,7 +2460,7 @@ static void __stdcall sItemHandleSwapContainerOldItem(uint8_t * pPacketData, D2U
     }
 
     int nRecordId = D2Common::Units::GetInventoryRecordId(pPlayer, nInvPage, GAME::Game::CheckExpansion());
-    D2Common::INVENTORY::Inventory::Debug(".\\UNIT\\Item.cpp", 0x8b4, pInventory, (uint32_t)pUnitDataItemDetails->x, (uint32_t)pUnitDataItemDetails->y, (eInventoryPage)nRecordId, 1, nInvPage);
+    D2Common::INVENTORY::Inventory::CheckDebug(".\\UNIT\\Item.cpp", 0x8b4, pInventory, (uint32_t)pUnitDataItemDetails->x, (uint32_t)pUnitDataItemDetails->y, (eInventoryPage)nRecordId, 1, nInvPage);
     UI::Inv::ResetHoverAndContextState();
     if (D2Common::ITEMS::Items::CheckFlag(pUnitDataItemDetails->flags, ITEMFLAG_RELOAD)) {
       CUnit::RemoveObjectFromServerObjectTable(*(uint32_t*)(pPacketData + 4), UNIT_ITEM);
@@ -2947,7 +2947,7 @@ void __fastcall ItemHandleItemMoveToBodyLoc(uint8_t * pPacket) {
 
       bAnyItemChanged = GAME::Game::CheckExpansion();
       nLine = D2Common::Units::GetInventoryRecordId(pUnit, '\0', bAnyItemChanged);
-      D2Common::INVENTORY::Inventory::Debug(".\\UNIT\\Item.cpp", 0xb85, pUnitInventory, (uint32_t)stItemDetails.x, (uint32_t)stItemDetails.y, (eInventoryPage)nLine, 1, '\0');
+      D2Common::INVENTORY::Inventory::CheckDebug(".\\UNIT\\Item.cpp", 0xb85, pUnitInventory, (uint32_t)stItemDetails.x, (uint32_t)stItemDetails.y, (eInventoryPage)nLine, 1, '\0');
       UI::Inv::ResetHoverAndContextState();
       UI::ui::SendMouseMoveMessage();
     }
@@ -3037,7 +3037,7 @@ D2UnitStrc * __fastcall HandleItemUpdateStats(uint8_t * pbPacket) {
 
       UI::Inv::ResetHoverAndContextState();
       const int32_t nInventoryRecord = D2Common::Units::GetInventoryRecordId(pUnit, stItemDetails.nInvPage, GAME::Game::CheckExpansion());
-      D2Common::INVENTORY::Inventory::Debug(".\\UNIT\\Item.cpp", 0xbfc, pInventory, stItemDetails.x, stItemDetails.y, (eInventoryPage)nInventoryRecord, 1, stItemDetails.nInvPage);
+      D2Common::INVENTORY::Inventory::CheckDebug(".\\UNIT\\Item.cpp", 0xbfc, pInventory, stItemDetails.x, stItemDetails.y, (eInventoryPage)nInventoryRecord, 1, stItemDetails.nInvPage);
       if (stItemDetails.nInvPage == 0xff) {
         return nullptr;
       }

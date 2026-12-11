@@ -25,7 +25,7 @@
       ]
     },
     {
-      "name": "LOGGING_OpenFile",
+      "name": "LoggingOpenFile",
       "address": "00624720",
       "lines": [
         {
@@ -35,7 +35,7 @@
       ],
       "namespace": "D2Common::Logging",
       "calledFunctions": [
-        "LOGGING_OpenFile"
+        "LoggingOpenFile"
       ],
       "paramStorage": [
         [
@@ -45,7 +45,7 @@
       ]
     },
     {
-      "name": "LOGGING_CloseFile",
+      "name": "CloseFile",
       "address": "00624730",
       "lines": [
         {
@@ -55,7 +55,7 @@
       ],
       "namespace": "D2Common::Logging",
       "calledFunctions": [
-        "LOGGING_CloseFile"
+        "CloseFile"
       ],
       "paramStorage": [
         [

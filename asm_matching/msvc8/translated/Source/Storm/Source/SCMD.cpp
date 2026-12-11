@@ -216,7 +216,7 @@ intptr_t __fastcall SourceNext(StormLinkStrc * pLink) {
     return pLink->pNext <= 0 ? 0 : pLink->pNext;
 }
 
-uintptr_t __fastcall TSLink_RawNext_006c4020(StormLinkStrc * pLink) {
+uintptr_t __fastcall TSLinkRawNext(StormLinkStrc * pLink) {
     return pLink->pNext;
 }
 
@@ -231,17 +231,17 @@ intptr_t __fastcall SourceNext2(StormLinkStrc * pLink) {
     return pLink->pNext <= 0 ? 0 : pLink->pNext;
 }
 
-uintptr_t __fastcall TSList_Head_006c40e0(StormLinkedListStrc * pList) {
+uintptr_t __fastcall TSListHead(StormLinkedListStrc * pList) {
     return (intptr_t)pList->head.pNext > 0 ? pList->head.pNext : 0;
 }
 
-StormLinkStrc * __fastcall TSLink_Construct_006c40f0(StormLinkStrc * pLink) {
+StormLinkStrc * __fastcall TSLinkConstruct(StormLinkStrc * pLink) {
     pLink->pPrevLink = 0;
     pLink->pNext = 0;
     return pLink;
 }
 
-void __fastcall LINKEDLIST_UnlinkSelf_Unref_006c4100(StormLinkStrc * pNode) {
+void __fastcall LinkedListUnlinkSelf(StormLinkStrc * pNode) {
     StormLinkStrc** ppPrevSlot;
     StormLinkStrc* pPrev = pNode->pPrevLink;
     if (!pPrev) {
@@ -255,7 +255,7 @@ void __fastcall LINKEDLIST_UnlinkSelf_Unref_006c4100(StormLinkStrc * pNode) {
     pNode->pNext = 0;
 }
 
-void __fastcall LINKEDLIST_UnlinkSelf_Unref_006c4250(StormLinkStrc * pNode) {
+void __fastcall LinkedListUnlinkSelf2(StormLinkStrc * pNode) {
     StormLinkStrc** ppPrevSlot;
     StormLinkStrc* pPrev = pNode->pPrevLink;
     if (!pPrev) {
@@ -302,13 +302,13 @@ StormLinkedListStrc * __fastcall Constructor(StormLinkedListStrc * pList) {
     return pList;
 }
 
-StormLinkStrc * __fastcall TSLink_Construct_006c43a0(StormLinkStrc * pLink) {
+StormLinkStrc * __fastcall TSLinkConstruct2(StormLinkStrc * pLink) {
     pLink->pPrevLink = 0;
     pLink->pNext = 0;
     return pLink;
 }
 
-void __fastcall LINKEDLIST_UnlinkSelf_Unref_006c43b0(StormLinkStrc * pNode) {
+void __fastcall LinkedListUnlinkSelf3(StormLinkStrc * pNode) {
     StormLinkStrc** ppPrevSlot;
     StormLinkStrc* pPrev = pNode->pPrevLink;
     if (!pPrev) {
@@ -328,7 +328,7 @@ StormLinkStrc * __fastcall Constructor2(StormLinkStrc * pLink) {
     return pLink;
 }
 
-void __fastcall LINKEDLIST_UnlinkSelf_Unref_006c4480(StormLinkStrc * pNode) {
+void __fastcall LinkedListUnlinkSelf4(StormLinkStrc * pNode) {
     StormLinkStrc** ppPrevSlot;
     StormLinkStrc* pPrev = pNode->pPrevLink;
     if (!pPrev) {

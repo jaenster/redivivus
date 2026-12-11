@@ -128,7 +128,7 @@
       ]
     },
     {
-      "name": "D2COMP_FindCOFCacheEntry",
+      "name": "FindCOFCacheEntry",
       "address": "00503310",
       "lines": [
         {
@@ -138,7 +138,7 @@
       ],
       "namespace": "D2Win::Src::D2Comp",
       "calledFunctions": [
-        "D2COMP_FindCOFCacheEntry"
+        "FindCOFCacheEntry"
       ],
       "usedTypes": [],
       "paramStorage": [
@@ -683,7 +683,7 @@
       ]
     },
     {
-      "name": "D2COMP_IsMaleTitleClass",
+      "name": "IsMaleTitleClass",
       "address": "00503f70",
       "lines": [
         {
@@ -693,7 +693,7 @@
       ],
       "namespace": "D2Win::Src::D2Comp",
       "calledFunctions": [
-        "D2COMP_IsMaleTitleClass"
+        "IsMaleTitleClass"
       ],
       "usedTypes": [],
       "paramStorage": [

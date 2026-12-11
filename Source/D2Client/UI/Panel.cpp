@@ -1518,7 +1518,7 @@ static void __stdcall sClickBeltRight(uint32_t nBeltSlot, D2UnitStrc * pUnit, D2
 // Uses the potion in belt slot nSlot, if the game is not exiting, the player is alive and the slot
 // holds an item; SHIFT gives it to the hireling. 00498c10 is the out-of-line copy, with no callers;
 // CmdUseBeltSlot1-4 expand it, and the Mac calls it.
-static inline void CMD_UseBeltSlot(int nSlot) {
+static inline void CmdUseBeltSlot(int nSlot) {
     BOOL bIsExiting = GAME::Game::GetExitFlag3();
     if (bIsExiting) {
       return;
@@ -1539,7 +1539,7 @@ static inline void CMD_UseBeltSlot(int nSlot) {
 // The gbPanelStat*Color globals it tests are likewise misnamed belt-slot flags.
 // 1.14d mac: 000d2df9
 void __stdcall CmdUseBeltSlot1() {
-    CMD_UseBeltSlot(0);
+    CmdUseBeltSlot(0);
 }
 
 // Key-command handler for belt slot 2. If not exiting and the player is alive and
@@ -1548,7 +1548,7 @@ void __stdcall CmdUseBeltSlot1() {
 // The gbPanelStat*Color globals it tests are likewise misnamed belt-slot flags.
 // 1.14d mac: 000d2e60
 void __stdcall CmdUseBeltSlot2() {
-    CMD_UseBeltSlot(1);
+    CmdUseBeltSlot(1);
 }
 
 // Key-command handler for belt slot 3. If not exiting and the player is alive and
@@ -1557,7 +1557,7 @@ void __stdcall CmdUseBeltSlot2() {
 // The gbPanelStat*Color globals it tests are likewise misnamed belt-slot flags.
 // 1.14d mac: 000d2e6e
 void __stdcall CmdUseBeltSlot3() {
-    CMD_UseBeltSlot(2);
+    CmdUseBeltSlot(2);
 }
 
 // Key-command handler for belt slot 4. If not exiting and the player is alive and
@@ -1566,7 +1566,7 @@ void __stdcall CmdUseBeltSlot3() {
 // The gbPanelStat*Color globals it tests are likewise misnamed belt-slot flags.
 // 1.14d mac: 000d2e7c
 void __stdcall CmdUseBeltSlot4() {
-    CMD_UseBeltSlot(3);
+    CmdUseBeltSlot(3);
 }
 
 // 1.14d mac: 000d2e8a
@@ -2171,6 +2171,6 @@ D2UiPartyStrc * __fastcall FindUiParty(int32_t nRosterGUID) {
     return pDVar1;
 }
 
-static void * keep_00498c10 = (0 ? (CMD_UseBeltSlot(*(int *)0), (void *)0) : (void *)0);
+static void * keep_00498c10 = (0 ? (CmdUseBeltSlot(*(int *)0), (void *)0) : (void *)0);
 
 } // namespace D2Client::UI::Panel

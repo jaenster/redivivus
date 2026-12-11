@@ -290,7 +290,7 @@ void __fastcall PixelDataFreeCallbackClearCacheNodes(int * pCacheIndices) {
 }
 
 // Rounds a sprite dimension up to the Glide texture size that holds it, 8 to 256. Unreferenced in 1.14d.
-static int32_t RENDERER_GLIDE_RoundUpToTextureSize(int32_t nSize) {
+static int32_t RoundUpToTextureSize(int32_t nSize) {
     if (nSize > 0x80) {
       return 0x100;
     }
@@ -746,7 +746,7 @@ static void sSetDrawMode(int32_t nDrawMode) {
 
 // TRUE when a sprite at (nPosX, nPosY) lies wholly outside the window. Expanded inline by the draw
 // functions; 1.14d also keeps an unreferenced out-of-line copy (keep_ below).
-static inline BOOL RENDERER_GLIDE_IsSpriteOffscreen(GlideTexInfoStrc * pTexInfo, int32_t nPosX, int32_t nPosY) {
+static inline BOOL IsSpriteOffscreen(GlideTexInfoStrc * pTexInfo, int32_t nPosX, int32_t nPosY) {
     nPosX += pTexInfo->nLeft;
     if (nPosX > RENDERER_nWindowWidth || nPosX + pTexInfo->nWidth < 0) {
         return TRUE;
@@ -866,7 +866,7 @@ BOOL __fastcall DrawImage(D2GfxDataStrc * pData, int32_t nPosX, int32_t nPosY, D
         return 0;
     }
 
-    if (RENDERER_GLIDE_IsSpriteOffscreen(&texInfo, nPosX, nPosY)) {
+    if (IsSpriteOffscreen(&texInfo, nPosX, nPosY)) {
         return 0;
     }
 
@@ -890,7 +890,7 @@ BOOL __fastcall DrawShiftedImage(D2GfxDataStrc * pData, int32_t nPosX, int32_t n
         return FALSE;
     }
 
-    if (RENDERER_GLIDE_IsSpriteOffscreen(&texInfo, nPosX, nPosY)) {
+    if (IsSpriteOffscreen(&texInfo, nPosX, nPosY)) {
         return FALSE;
     }
 
@@ -1146,8 +1146,8 @@ void __stdcall InitSpriteCache() {
     }
 }
 
-static void * keep_0050ac90 = (0 ? (RENDERER_GLIDE_IsSpriteOffscreen(*(GlideTexInfoStrc * *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
+static void * keep_0050ac90 = (0 ? (IsSpriteOffscreen(*(GlideTexInfoStrc * *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_0050a220 = (0 ? (CalcLodLog2(*(int32_t *)0), (void *)0) : (void *)0);
 
-static void * keep_0050a1e0 = (0 ? (RENDERER_GLIDE_RoundUpToTextureSize(*(int32_t *)0), (void *)0) : (void *)0);
+static void * keep_0050a1e0 = (0 ? (RoundUpToTextureSize(*(int32_t *)0), (void *)0) : (void *)0);
 }}} // namespace D2Glide::Renderer::Glide

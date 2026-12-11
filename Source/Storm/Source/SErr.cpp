@@ -390,7 +390,7 @@ intptr_t __thiscall SSystemListGetData(StormLinkedListStrc * pList, StormLinkStr
     return pList->head.pNext;
 }
 
-StormLinkStrc * __fastcall TSLink_Construct_0041c720(StormLinkStrc * pLink) {
+StormLinkStrc * __fastcall TSLinkConstruct(StormLinkStrc * pLink) {
     TSLink_Construct(pLink);
     return pLink;
 }

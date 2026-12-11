@@ -482,7 +482,7 @@
       "dh": "f8cc3d1e"
     },
     {
-      "name": "ERRORMANAGER_TraceOutputLine",
+      "name": "TraceOutputLine",
       "address": "00407f70",
       "lines": [
         {

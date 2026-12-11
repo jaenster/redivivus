@@ -322,7 +322,7 @@ void __fastcall SetPriority(D2AsyncData_Line0x128 * pAsyncData, int nPriority) {
 #if !D2_MAC_CARBON
 // Shared halt tail of SetPriority: UnrecoverableInternalErrorHalt("", GetInstructionPointer(), nLine) then exit(-1). nLine is the word the caller pushed last (AsyncData.cpp line 0x1da/0x1db/0x1dc).
 // Split out because the NULL path reaches it at ESP-4 but the other two after PUSH ESI at ESP-8; the two JMPs carry CALL_RETURN and nLine sits at Stack[0x0] (no return address). 1.14d: 0040a859
-void ASYNCDATA_HaltSetPriorityAtLine(int nLine) {
+void HaltSetPriorityAtLine(int nLine) {
     ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), nLine);
     exit(-1);
 }

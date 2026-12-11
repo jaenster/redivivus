@@ -196,7 +196,7 @@
       ]
     },
     {
-      "name": "ROSTER_GetPetOwnerRelation",
+      "name": "GetPetOwnerRelation",
       "address": "00478d10",
       "lines": [
         {
@@ -206,7 +206,7 @@
       ],
       "namespace": "D2Client::GAME::RosterPets",
       "calledFunctions": [
-        "ROSTER_GetPetOwnerRelation"
+        "GetPetOwnerRelation"
       ]
     },
     {

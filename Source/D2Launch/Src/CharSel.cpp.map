@@ -54,7 +54,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00437a60",
+      "name": "FreeRealmListThunk",
       "address": "00437a60",
       "lines": [
         {
@@ -64,7 +64,7 @@
       ],
       "namespace": "D2Launch::CharSel",
       "calledFunctions": [
-        "Unreferenced_00437a60"
+        "FreeRealmListThunk"
       ],
       "paramStorage": []
     },
@@ -172,7 +172,7 @@
       "dh": "df88b297"
     },
     {
-      "name": "CHARSEL_ResetRealmLineColors",
+      "name": "ResetRealmLineColors",
       "address": "00437c90",
       "lines": [
         {
@@ -182,7 +182,7 @@
       ],
       "namespace": "D2Launch::CharSel",
       "calledFunctions": [
-        "CHARSEL_ResetRealmLineColors",
+        "ResetRealmLineColors",
         "SetLineColor"
       ]
     },

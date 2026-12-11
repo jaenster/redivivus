@@ -1994,7 +1994,7 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "DRLGROOM_RemoveClientFromRoom_HaltTail",
+        "DrlgRoomRemoveClientFromRoomHaltTail",
         "DrlgRoomCheckClientList",
         "sDrlgRoomSortClientList"
       ],
@@ -2017,7 +2017,7 @@
       ]
     },
     {
-      "name": "DRLGROOM_RemoveClientFromRoom_HaltTail",
+      "name": "DrlgRoomRemoveClientFromRoomHaltTail",
       "address": "0061a710",
       "lines": [
         {
@@ -2027,7 +2027,7 @@
       ],
       "namespace": "D2Common::DUNGEON::Dungeon",
       "calledFunctions": [
-        "DRLGROOM_RemoveClientFromRoom_HaltTail",
+        "DrlgRoomRemoveClientFromRoomHaltTail",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -2437,7 +2437,7 @@
       ]
     },
     {
-      "name": "Return0",
+      "name": "Unknown1",
       "address": "0061ab30",
       "lines": [
         {
@@ -2447,7 +2447,7 @@
       ],
       "namespace": "D2Common::DUNGEON::Dungeon",
       "calledFunctions": [
-        "Return0",
+        "Unknown1",
         "Unknown1",
         "GetLevelId"
       ],

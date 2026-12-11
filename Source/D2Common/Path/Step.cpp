@@ -63,7 +63,7 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_21(D2UnitStrc * p) 
 // Moves the path's owner from its current room to pRoom: unlinks it from the old room (kept in
 // pRoomNext), flags the room change and links it into pRoom. Unreferenced out-of-line copy at
 // 0064faa0; sDrlgPathUpdateUnitRoom expands it.
-static D2_INLINE void DRLGPATH_MoveUnitToRoom(D2DynamicPathStrc * pDynamicPath, D2RoomStrc * pRoom) {
+static D2_INLINE void DrlgPathMoveUnitToRoom(D2DynamicPathStrc * pDynamicPath, D2RoomStrc * pRoom) {
     D2UnitStrc* pUnit = pDynamicPath->pOwner;
     pDynamicPath->pRoomNext = pDynamicPath->pRoom;
     if (pDynamicPath->pRoom) {
@@ -100,7 +100,7 @@ static void __stdcall sDrlgPathUpdateUnitRoom(D2RoomStrc * pRoom, D2DynamicPathS
       return;
     }
 
-    DRLGPATH_MoveUnitToRoom(pDynamicPath, pBetterRoom);
+    DrlgPathMoveUnitToRoom(pDynamicPath, pBetterRoom);
 }
 
 // sDrlgPathSetPathPosition - Sets the world position of a dynamic path, converts to screen coordinates via MapWorldToScreenCoords, and triggers room transfer if the unit has moved to a different room.
@@ -1077,6 +1077,6 @@ BOOL __stdcall IsAllyOf(D2UnitStrc * pUnit, D2UnitStrc * pRosterUnit) {
     return 0;
 }
 
-static void * keep_0064faa0 = (0 ? (DRLGPATH_MoveUnitToRoom(*(D2DynamicPathStrc * *)0, *(D2RoomStrc * *)0), (void *)0) : (void *)0);
+static void * keep_0064faa0 = (0 ? (DrlgPathMoveUnitToRoom(*(D2DynamicPathStrc * *)0, *(D2RoomStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Common::PATH::Path

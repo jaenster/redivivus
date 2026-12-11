@@ -2250,7 +2250,7 @@ void __fastcall FreePendingDrlgDeletes(::SGAMEDATA * pGame) {
 
 // Clears a player's or monster's target when it is pUnit.
 // 0053aa70 is the out-of-line copy, with no callers; MovementUpdateForClient expands it.
-static inline void CLIENTS_ClearTargetIfMatch(::SGAMEDATA * pGame, D2UnitStrc * pRoomUnit, D2UnitStrc * pUnit) {
+static inline void ClearTargetIfMatch(::SGAMEDATA * pGame, D2UnitStrc * pRoomUnit, D2UnitStrc * pUnit) {
     switch (D2Common::Units::GetTypeInline(pRoomUnit)) {
       case UNIT_PLAYER:
         {
@@ -2273,7 +2273,7 @@ void __fastcall MovementUpdateForClient(::SGAMEDATA * pGame, D2RoomStrc * * ppRo
     }
 
     for (pRoomUnit = ((D2RoomStrc*)ppRoom)->pUnitList; pRoomUnit; pRoomUnit = pRoomUnit->pRoomNext) {
-      CLIENTS_ClearTargetIfMatch(pGame, pRoomUnit, pUnit);
+      ClearTargetIfMatch(pGame, pRoomUnit, pUnit);
     }
 }
 
@@ -2304,6 +2304,6 @@ static void * keep_00537ab0 = (0 ? (SwapRooms(*(D2RoomStrc * *)0, *(D2RoomStrc *
 static void * keep_00537b00 = (0 ? (UpdatePortalFlags(*(D2ClientStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0053a6a0 = (0 ? (SendRoomUnitUpdates(*(D2RoomStrc * *)0, *(D2ClientStrc * *)0), (void *)0) : (void *)0);
 
-static void * keep_0053aa70 = (0 ? (CLIENTS_ClearTargetIfMatch(*(::SGAMEDATA * *)0, *(D2UnitStrc * *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
+static void * keep_0053aa70 = (0 ? (ClearTargetIfMatch(*(::SGAMEDATA * *)0, *(D2UnitStrc * *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Game::GAME::Clients

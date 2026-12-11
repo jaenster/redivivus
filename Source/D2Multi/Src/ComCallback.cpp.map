@@ -105,7 +105,7 @@
       ]
     },
     {
-      "name": "COMCALLBACK_GetUserSortRank",
+      "name": "GetUserSortRank",
       "address": "00446d30",
       "lines": [
         {
@@ -115,7 +115,7 @@
       ],
       "namespace": "D2Multi::ComCallback",
       "calledFunctions": [
-        "COMCALLBACK_GetUserSortRank"
+        "GetUserSortRank"
       ],
       "usedTypes": [],
       "paramStorage": [
@@ -1461,7 +1461,7 @@
       ]
     },
     {
-      "name": "COMCALLBACK_AddChannelUserEntry",
+      "name": "AddChannelUserEntry",
       "address": "00449320",
       "lines": [
         {
@@ -1471,7 +1471,7 @@
       ],
       "namespace": "D2Multi::ComCallback",
       "calledFunctions": [
-        "COMCALLBACK_AddChannelUserEntry"
+        "AddChannelUserEntry"
       ],
       "usedTypes": [],
       "paramStorage": [
@@ -1747,7 +1747,7 @@
       ]
     },
     {
-      "name": "COMCALLBACK_ToHexDigit",
+      "name": "ToHexDigit",
       "address": "00449840",
       "lines": [
         {

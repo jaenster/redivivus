@@ -162,7 +162,7 @@
       "dh": "86fb3be3"
     },
     {
-      "name": "NPCMENU_SetUiState",
+      "name": "SetUiState",
       "address": "004b17d0",
       "lines": [
         {
@@ -172,11 +172,11 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_SetUiState"
+        "SetUiState"
       ]
     },
     {
-      "name": "NPCMENU_SetShopOwnerUnit",
+      "name": "SetShopOwnerUnit",
       "address": "004b17e0",
       "lines": [
         {
@@ -186,11 +186,11 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_SetShopOwnerUnit"
+        "SetShopOwnerUnit"
       ]
     },
     {
-      "name": "NPCMENU_SetShopOpened",
+      "name": "SetShopOpened",
       "address": "004b17f0",
       "lines": [
         {
@@ -200,11 +200,11 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_SetShopOpened"
+        "SetShopOpened"
       ]
     },
     {
-      "name": "NPCMENU_IsMessageUnhandled",
+      "name": "IsMessageUnhandled",
       "address": "004b1800",
       "lines": [
         {
@@ -214,7 +214,7 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_IsMessageUnhandled"
+        "IsMessageUnhandled"
       ]
     },
     {
@@ -2841,7 +2841,7 @@
         "win2Unicode",
         "GetMercTypeString",
         "CONTAINER_InitializeBuffer",
-        "wsprintf",
+        "FormatWideString",
         "SetSelectedLine"
       ],
       "usedTypes": [

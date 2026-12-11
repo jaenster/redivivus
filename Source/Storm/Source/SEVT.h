@@ -188,7 +188,7 @@ BOOL __stdcall SEvtDispatch(uint32_t dwEventId, uintptr_t dwSubId, uint32_t dwKe
 void __fastcall LinkedListUnlinkSelf10(struct StormLinkStrc * pNode);
 void __fastcall LinkedListUnlinkSelf11(struct StormLinkStrc * pNode);
 uint32_t __fastcall LinkedListGetCount7(int * pList);
-uint32_t __fastcall Head(int * pList);
+uint32_t __fastcall GetHead(int * pList);
 void __fastcall LinkedListUnlinkSelf12(struct StormLinkStrc * pNode);
 void __fastcall LinkedListUnlinkSelf13(struct StormLinkStrc * pNode);
 void __fastcall LinkedListUnlinkSelf14(struct StormLinkStrc * pNode);
@@ -198,7 +198,7 @@ uint32_t * __fastcall InitLink(uint32_t * pData);
 void __fastcall LinkedListUnlinkSelf16(struct StormLinkStrc * pNode);
 void __fastcall LinkedListUnlinkSelf17(struct StormLinkStrc * pNode);
 uint32_t __fastcall LinkedListGetCount9(int * pList);
-uint32_t __fastcall Head2(int * pList);
+uint32_t __fastcall GetHead2(int * pList);
 void __fastcall LinkedListUnlinkSelf18(struct StormLinkStrc * pNode);
 void __fastcall LinkedListUnlinkSelf19(struct StormLinkStrc * pNode);
 void __fastcall LinkedListUnlinkSelf20(struct StormLinkStrc * pNode);

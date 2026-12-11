@@ -4,7 +4,7 @@
   "file": "Source/D2Client/Unit/MonUnique.cpp",
   "functions": [
     {
-      "name": "MONUNIQUE_GetMonsterData",
+      "name": "GetMonsterData",
       "address": "004ac730",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Client::UNIT::MonUnique",
       "calledFunctions": [
-        "MONUNIQUE_GetMonsterData"
+        "GetMonsterData"
       ],
       "paramStorage": [
         [
@@ -266,7 +266,7 @@
         "GetLocaleString",
         "SetSuperUniqueName",
         "IsMonsterChampion",
-        "wsprintf",
+        "FormatWideString",
         "InitSeedParam666",
         "GetRandomUniqueSuffix",
         "GetRandomUniquePrefix2",

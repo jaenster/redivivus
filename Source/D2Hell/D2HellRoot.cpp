@@ -205,7 +205,7 @@ DWORD __fastcall D2FileSeekFile(D2PoolManagerStrc * pMemory, D2MPQFileStrc * pFi
     exit(-1);
 }
 
-// Reads nBytesToRead from an open MPQ file into pBuffer and halts if the handle is null or the read is short. ESI is callee-saved scratch (00516f98 PUSH ESI, 00516f99 MOV ESI,EDX), not an argument. Each halt pushes its __LINE__ (0x87 at 00516fa5, 0x8f at 00516fef, 0x92 at 00517000) and enters the shared tail D2FILE_ReadFile_HaltTail at 00516faa.
+// Reads nBytesToRead from an open MPQ file into pBuffer and halts if the handle is null or the read is short. ESI is callee-saved scratch (00516f98 PUSH ESI, 00516f99 MOV ESI,EDX), not an argument. Each halt pushes its __LINE__ (0x87 at 00516fa5, 0x8f at 00516fef, 0x92 at 00517000) and enters the shared tail D2FileReadFileHaltTail at 00516faa.
 // 1.14d mac: 002b678f
 void __fastcall D2FileReadFile(D2PoolManagerStrc * pMemory, D2MPQFileStrc * pFile, void * pBuffer, uint32_t nBytesToRead) {
     uint32_t nBytesRead;
@@ -227,12 +227,12 @@ void __fastcall D2FileReadFile(D2PoolManagerStrc * pMemory, D2MPQFileStrc * pFil
     }
 }
 
-void __stdcall D2FILE_ReadFile_HaltTail(int nLine) {
+void __stdcall D2FileReadFileHaltTail(int nLine) {
     Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), nLine);
     exit(-1);
 }
 
-uint32_t __fastcall D2FILE_OpenAndReadFile(D2PoolManagerStrc * pMemory, char * szText, void * pBuffer, uint32_t nBufSize) {
+uint32_t __fastcall D2FileOpenAndReadFile(D2PoolManagerStrc * pMemory, char * szText, void * pBuffer, uint32_t nBufSize) {
     D2MPQFileStrc* pFile;
     CheckIfFileExists(pMemory, szText, &pFile, 0);
     DWORD dwFileSize = D2FileGetFileSize(pMemory, pFile, (LPDWORD)0x0);
@@ -408,7 +408,7 @@ pfnFaultError __fastcall RegisterExitFunc(pfnFaultError pfnNewCallback) {
 }
 
 #if defined(_WIN32) || !D2_MAC_CARBON
-void __stdcall FAULT_TerminateCurrentProcess() {
+void __stdcall FaultTerminateCurrentProcess() {
     UINT uExitCode = -1;
     HANDLE hProcess = GetCurrentProcess();
     /* HANDLE hProcess for TerminateProcess */ TerminateProcess(hProcess, uExitCode);
@@ -416,9 +416,9 @@ void __stdcall FAULT_TerminateCurrentProcess() {
 #endif
 
 #if defined(_WIN32) || !D2_MAC_CARBON
-void __fastcall FAULT_ShowErrorAndTerminate(LPCSTR szText) {
+void __fastcall FaultShowErrorAndTerminate(LPCSTR szText) {
     /* UINT uType for MessageBoxA */ /* LPCSTR lpCaption for MessageBoxA */ /* LPCSTR lpText for MessageBoxA */ /* HWND hWnd for MessageBoxA */ MessageBoxA((HWND)0x0, szText, "Diablo 2.EXE", 0x2010);
-    FAULT_TerminateCurrentProcess();
+    FaultTerminateCurrentProcess();
 }
 #endif
 
@@ -430,7 +430,7 @@ int __fastcall FaultShowErrorMessageBox(LPCSTR szText) {
 #endif
 
 #if defined(_WIN32) || !D2_MAC_CARBON
-void __fastcall FAULT_FormatAndShowError(LPCSTR szFile, int nLine, LPCSTR szExpression) {
+void __fastcall FaultFormatAndShowError(LPCSTR szFile, int nLine, LPCSTR szExpression) {
     char szBuffer[512];
     if (g_pfnFaultErrorCallback) {
       (*g_pfnFaultErrorCallback)(szFile, nLine, szExpression);
@@ -439,7 +439,7 @@ void __fastcall FAULT_FormatAndShowError(LPCSTR szFile, int nLine, LPCSTR szExpr
     /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szBuffer, "An assertion has failed.\n\nFile:\t\t%s\nLine:\t\t%d\nExpression:\t%s\n\nAbort to exit, Retry to break, Ignore to continue", szFile, nLine, szExpression);
     int nMsgBoxResult = MessageBoxA((HWND)0x0, szBuffer, "Diablo 2.EXE", 0x52212);
     if (nMsgBoxResult == 3) {
-      FAULT_TerminateCurrentProcess();
+      FaultTerminateCurrentProcess();
     }
 }
 #endif
@@ -479,7 +479,7 @@ D2_INLINE StormLinkStrc * __thiscall LinkedListGetOffset(StormLinkedListStrc * p
     return pItem ? (StormLinkStrc*)(pList->nLinkOffset + (char*)pItem) : &pList->head;
 }
 
-void __thiscall LINKEDLIST_SetNodeValue(StormLinkedListStrc * pNode, int32_t dwValue) {
+void __thiscall LinkedListSetNodeValue(StormLinkedListStrc * pNode, int32_t dwValue) {
     pNode->nLinkOffset = dwValue;
     StormLinkStrc* pSVar1 = &pNode->head;
     pSVar1->pPrevLink = pSVar1;
@@ -520,7 +520,7 @@ void __thiscall LinkedListInsertNode(StormLinkedListStrc * pList, void * pNewIte
     }
 }
 
-intptr_t __thiscall LINKEDLIST_GetNodeAt(int * pList, void * nOffset) {
+intptr_t __thiscall LinkedListGetNodeAt(int * pList, void * nOffset) {
     StormLinkStrc* pListNode = LinkedListGetOffset((StormLinkedListStrc*)pList, nOffset);
     intptr_t nNodeValue = pListNode->pNext;
     if (nNodeValue > 0) {
@@ -540,7 +540,7 @@ void __thiscall LinkedListRemoveNode(int * pList, StormFaultHandlerNodeStrc * pI
 // @evidence Calls LinkedListGetOffset(nOffset,p) then returns node[+4].
 // It counts nothing. 00426a60 is the real count (returns max(pList[+8],0)).
 // @caveat no xrefs - an inlined Storm TS-list template instance. Name is body-derived, not recovered.
-intptr_t __thiscall LINKEDLIST_GetNodeLinkAtOffset(int * pList, void * nOffset) {
+intptr_t __thiscall LinkedListGetNodeLinkAtOffset(int * pList, void * nOffset) {
     StormLinkStrc* pListNode = LinkedListGetOffset((StormLinkedListStrc*)pList, nOffset);
     return pListNode->pNext;
 }
@@ -565,7 +565,7 @@ void __fastcall TSListTMessageSourceUnlinkAll(StormLinkedListStrc * pList) {
 
 // TSList<TMESSAGESOURCE>::~TSList: UnlinkAll, then unlinks the terminator link. No direct callers; byte-identical to 005176d3.
 // Named per redivivus issue #35; T from the UnlinkAll it calls.
-void __fastcall TSList_TMESSAGESOURCE_Destructor(StormLinkedListStrc * pList) {
+void __fastcall TSListTMessageSourceDestructor(StormLinkedListStrc * pList) {
     TSListTMessageSourceUnlinkAll(pList);
     TSLinkTMessageSourceUnlink(&pList->head);
 }
@@ -598,7 +598,7 @@ FILE * __thiscall LinkedListDetachNode(FILE * pFile, uint8_t bFree) {
 
 // Second out-of-line copy of TSList<TMESSAGESOURCE>::~TSList, byte-identical to 00517658. No direct callers; the address suffix keeps the two apart.
 // Named per redivivus issue #35; T from the UnlinkAll it calls.
-void __fastcall TSList_TMESSAGESOURCE_Destructor_5176d3(StormLinkedListStrc * pList) {
+void __fastcall TSListTMessageSourceDestructor2(StormLinkedListStrc * pList) {
     TSListTMessageSourceUnlinkAll(pList);
     TSLinkTMessageSourceUnlink(&pList->head);
 }
@@ -617,8 +617,8 @@ void __fastcall TSListTMessageSourceClear(StormLinkedListStrc * pListHead) {
     }
 }
 
-intptr_t __thiscall LINKEDLIST_FindNode(int * pList, void * pNode) {
-    intptr_t nNodeValue = LINKEDLIST_GetNodeAt(pList, pNode);
+intptr_t __thiscall LinkedListFindNode(int * pList, void * pNode) {
+    intptr_t nNodeValue = LinkedListGetNodeAt(pList, pNode);
     LinkedListDetachNode((FILE*)pNode, 0);
     Storm::Source::SMem::SMemFree(pNode, s___AUTMESSAGESOURCE___0072f9fc, -2, 0);
     return nNodeValue;
@@ -663,7 +663,7 @@ void __fastcall FaultFindErrorString(uint32_t nErrorCode, char * szText, int32_t
 }
 
 #if defined(_WIN32) || !D2_MAC_CARBON
-void FAULT_ShowFormattedError(uint32_t nErrorCode, ...) {
+void FaultShowFormattedError(uint32_t nErrorCode, ...) {
     va_list __va;
     va_start(__va, nErrorCode);
     char szFormattedMsg[512];
@@ -672,20 +672,20 @@ void FAULT_ShowFormattedError(uint32_t nErrorCode, ...) {
     /* va_list arglist for wvsprintfA */ /* LPCSTR param_2 for wvsprintfA */ /* LPSTR param_1 for wvsprintfA */ wvsprintfA(szFormattedMsg, szErrorMsg, __va);
     int nMsgBoxResult = MessageBoxA((HWND)0x0, szFormattedMsg, "Diablo 2.EXE", 0x2215);
     if (nMsgBoxResult != 4) {
-      FAULT_TerminateCurrentProcess();
+      FaultTerminateCurrentProcess();
     }
 }
 #endif
 
 #if defined(_WIN32) || !D2_MAC_CARBON
-void FAULT_ShowFormattedErrorAndTerminate(uint32_t nErrorCode, ...) {
+void FaultShowFormattedErrorAndTerminate(uint32_t nErrorCode, ...) {
     va_list __va;
     va_start(__va, nErrorCode);
     char szFormattedMsg[512];
     char szErrorMsg[512];
     FaultFindErrorString(nErrorCode, szErrorMsg, 0x200);
     /* va_list arglist for wvsprintfA */ /* LPCSTR param_2 for wvsprintfA */ /* LPSTR param_1 for wvsprintfA */ wvsprintfA(szFormattedMsg, szErrorMsg, __va);
-    FAULT_ShowErrorAndTerminate(szFormattedMsg);
+    FaultShowErrorAndTerminate(szFormattedMsg);
 }
 #endif
 
@@ -807,7 +807,7 @@ void __fastcall D2MemCopyRows(char * pCharSelComp, uint8_t * pSrc, int32_t nDstS
 #endif
 }
 
-BOOL __fastcall D2MEM_CompareBytes(uint8_t * pBuf1, uint8_t * pBuf2, uint32_t nByteCount) {
+BOOL __fastcall D2MemCompareBytes(uint8_t * pBuf1, uint8_t * pBuf2, uint32_t nByteCount) {
     uint32_t nRemainder = nByteCount & 3;
     if (nRemainder) {
       switch (nRemainder) {
@@ -3156,7 +3156,7 @@ int __fastcall StringLength(char * szText) {
     return nLength;
 }
 
-uint32_t __fastcall FOG_ParseFieldValue(char * szText, char * * ppszCursor, int * pnOut) {
+uint32_t __fastcall FogParseFieldValue(char * szText, char * * ppszCursor, int * pnOut) {
     // Static local variables (originally global data)
     static uint8_t gaCharTypeFlags[256] = {
     '\x00',
@@ -3415,7 +3415,7 @@ uint32_t __fastcall FOG_ParseFieldValue(char * szText, char * * ppszCursor, int 
     '\x00',
     '\x00',
     '\x00'
-}; D2_STATIC_GUARD(gaCharTypeFlags, "D2Hell::FOG_ParseFieldValue::gaCharTypeFlags");
+}; D2_STATIC_GUARD(gaCharTypeFlags, "D2Hell::FogParseFieldValue::gaCharTypeFlags");
 
     bool uResult;
     uint32_t bParsed;
@@ -3439,7 +3439,7 @@ uint32_t __fastcall FOG_ParseFieldValue(char * szText, char * * ppszCursor, int 
     return bParsed;
 }
 
-char * __fastcall FOG_FindCharInString(char * szText, char cSearchChar) {
+char * __fastcall FogFindCharInString(char * szText, char cSearchChar) {
     char* pLastMatch = 0;
     char cChar = *szText;
     while (cChar != '\0') {

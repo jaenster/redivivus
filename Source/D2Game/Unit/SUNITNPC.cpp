@@ -352,7 +352,7 @@ void __fastcall SetItemForNpc(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, ::SGAMEDA
 }
 
 // The store page (ItemTypes.txt StorePage) an NPC files pItem under.
-static inline uint8_t SUNITNPC_GetItemStorePage(D2UnitStrc * pItem) {
+static inline uint8_t GetItemStorePage(D2UnitStrc * pItem) {
     return D2Common::ITEMS::Items::GetTxtItemTypesStorepage(pItem);
 }
 
@@ -434,7 +434,7 @@ D2UnitStrc * __fastcall GenerateNpcItems(D2UnitStrc * pUnit, uint32_t dwItemCode
     }
 
     if (pItem) {
-      const eInventoryPage eStorePage = SUNITNPC_GetItemStorePage(pItem);
+      const eInventoryPage eStorePage = GetItemStorePage(pItem);
       if (eStorePage == INVPAGE_None) {
         ITEMS::Items::Drop::DeleteItemAndFreeUnit(pGame, pItem);
         return nullptr;
@@ -2317,7 +2317,7 @@ eD2ServerIncomingStatus __fastcall SellItem(::SGAMEDATA * pGame, D2UnitStrc * pP
             }
 
             D2Common::Units::ChangeAnimMode(pResaleItem, 4);
-            const uint8_t nStorePage = SUNITNPC_GetItemStorePage(pResaleItem);
+            const uint8_t nStorePage = GetItemStorePage(pResaleItem);
             if (nStorePage == INVPAGE_None) {
               ITEMS::Items::Drop::DeleteItemAndFreeUnit(pGame, pResaleItem);
               pResaleItem = nullptr;
@@ -2875,6 +2875,6 @@ int __fastcall UseMenu(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2QuestState pQ
     return 0;
 }
 
-static void * keep_00576320 = (0 ? (SUNITNPC_GetItemStorePage(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
+static void * keep_00576320 = (0 ? (GetItemStorePage(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Game::UNIT::SUNITNPC

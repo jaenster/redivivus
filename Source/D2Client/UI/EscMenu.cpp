@@ -15102,7 +15102,7 @@ static D2EscMenuItemStrc gaEscMenuSaveExitTable[8] = {
             '\x00'
         },
         /* .fpVisibilityCheck = */ &D2Client::Sound::IsDirectSoundAvailableFor3DSoundItem,
-        /* .fpClickCallback = */ &D2Client::Sound::SOUND_ToggleSoundMixerBinary_For3DSoundItem,
+        /* .fpClickCallback = */ &D2Client::Sound::ToggleSoundMixerBinaryFor3DSoundItem,
         /* .fpInitCallback = */ &D2Client::UI::EscMenu::Init3DSoundItem,
         /* .fpDrawCallback = */ &D2Client::UI::EscMenu::Init3DSoundItem,
         /* .nSubImageCount = */ 0x2,
@@ -16428,7 +16428,7 @@ static D2EscMenuItemStrc gaEscMenuSaveExitTable[8] = {
             '\x00'
         },
         /* .fpVisibilityCheck = */ &D2Client::Sound::IsEaxAvailableForEaxItem,
-        /* .fpClickCallback = */ &D2Client::Sound::SOUND_CycleSoundMixerMode_ForEaxItem,
+        /* .fpClickCallback = */ &D2Client::Sound::CycleSoundMixerModeForEaxItem,
         /* .fpInitCallback = */ &D2Client::UI::EscMenu::InitEaxSoundItem,
         /* .fpDrawCallback = */ &D2Client::UI::EscMenu::InitEaxSoundItem,
         /* .nSubImageCount = */ 0x2,
@@ -59305,7 +59305,7 @@ void __fastcall LoadLocalizedImages(int * pMenuHeader, D2EscMenuItemStrc * pMenu
 // Shared fatal tail of LoadLocalizedImages: every failing check pushes its source line and enters here; reports UnrecoverableInternalErrorHalt("", ip, nLine) and exits.
 // Provenance: 1.14d asm 0047dbce (entered by fall-through from the first check and by JMP from 0047dbf1,0047dd56,0047dd60).
 // 1.14d mac: 000d9aa9
-void __stdcall ESCMENU_LoadLocalizedImages_HaltTail(int nLine) {
+void __stdcall LoadLocalizedImagesHaltTail(int nLine) {
     Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), nLine);
     exit(-1);
 }
@@ -59401,7 +59401,7 @@ void __fastcall FreeLoadedImages(int * pnItemCount, D2EscMenuItemStrc * pMenuTab
 
 // Shared fatal tail of FreeLoadedImages: every failing check pushes its source line and enters here; reports UnrecoverableInternalErrorHalt("", ip, nLine) and exits.
 // Provenance: 1.14d asm 0047df15 (entered by fall-through from the first check and by JMP from 0047df38,0047dfc2).
-void __stdcall ESCMENU_FreeLoadedImages_HaltTail(int nLine) {
+void __stdcall FreeLoadedImagesHaltTail(int nLine) {
     Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), nLine);
     exit(-1);
 }

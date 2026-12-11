@@ -1445,7 +1445,7 @@ BOOL __fastcall AlreadyHoldingItem(D2UnitStrc * punit, D2UnitStrc * pItem, D2Inv
 }
 
 // Returns the unique item with the given unique-file index that pUnit holds in its hand or carries outside the trade grid, or NULL.
-D2UnitStrc * __fastcall ITEM_FindUniqueItemByFileIndex(D2UnitStrc * pUnit, int nFileIndex) {
+D2UnitStrc * __fastcall FindUniqueItemByFileIndex(D2UnitStrc * pUnit, int nFileIndex) {
     if (!pUnit) {
       return nullptr;
     }
@@ -2044,7 +2044,7 @@ void __fastcall DropItem(::SGAMEDATA * pGame, D2UnitStrc * pSourceUnit, D2UnitSt
 }
 
 // Takes a ground item out of its room, out of every unit's inventory, and frees it.
-inline void __fastcall ITEM_FreeGroundItem(::SGAMEDATA * pGame, D2UnitStrc * pItem) {
+inline void __fastcall FreeGroundItem(::SGAMEDATA * pGame, D2UnitStrc * pItem) {
     if (!pItem) {
       return;
     }
@@ -2079,7 +2079,7 @@ void __fastcall FreeUnusedItems(::SGAMEDATA * pGame, int32_t nAct) {
         if (UnitGetType(pUnit) == UNIT_ITEM) {
           nExpireFrame = pUnit->pUnitData.pUnitDataItem->nActionStamp;
           if (nExpireFrame && nExpireFrame <= nGameFrame) {
-            ITEM_FreeGroundItem(pGame, pUnit);
+            FreeGroundItem(pGame, pUnit);
           }
         }
       }
@@ -3322,6 +3322,6 @@ void __fastcall GiveGoldOrDrop(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t 
 static void * keep_00555d00 = (0 ? (sGetDropListEntry(*(int32_t *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_00557a70 = (0 ? (sRollVariantGraphic(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
 static void * keep_00557fc0 = (0 ? (sIterateAllUnitsThunk(*(::SGAMEDATA * *)0, *(uint32_t * *)0), (void *)0) : (void *)0);
-static void * keep_00558b40 = (0 ? (ITEM_FreeGroundItem(*(::SGAMEDATA * *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
+static void * keep_00558b40 = (0 ? (FreeGroundItem(*(::SGAMEDATA * *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Game::ITEMS::Items::Drop

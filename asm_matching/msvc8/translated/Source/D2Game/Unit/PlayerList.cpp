@@ -37,7 +37,7 @@ typedef void (__fastcall *fpSUnitIterateCallback)(::SGAMEDATA * pGame, D2UnitStr
 namespace D2Game { namespace UNIT { namespace PlayerList {
 
 // 1.14d mac: 00277500
-static DWORD * PLAYERLIST_FindEntry(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
+static DWORD * FindEntry(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
     D2UnitPlayerListStrc* pDVar1;
     int nTargetGUID;
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
@@ -61,7 +61,7 @@ static DWORD * PLAYERLIST_FindEntry(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
 
 // @wasnamed AllocPlayerList - one name on two different functions.
 // @evidence Allocates a 0x14-byte D2UnitPlayerListStrc (PlayerList.cpp:0x6d),
-// guards with PLAYERLIST_FindEntry and links it into pPlayerData->pPlayerList. 004dc270 allocates the
+// guards with FindEntry and links it into pPlayerData->pPlayerList. 004dc270 allocates the
 // 4-byte list head (line 0x25). Two different allocations, one name.
 // 1.14d mac: 00277419
 void __fastcall AddPlayerEntry(::SGAMEDATA * pGame, D2UnitStrc * pUnit1, D2UnitStrc * pUnit2) {
@@ -81,7 +81,7 @@ void __fastcall AddPlayerEntry(::SGAMEDATA * pGame, D2UnitStrc * pUnit1, D2UnitS
       return;
     }
 
-    DWORD* pExistingEntry = PLAYERLIST_FindEntry(pUnit1, pUnit2);
+    DWORD* pExistingEntry = FindEntry(pUnit1, pUnit2);
     if (pExistingEntry) {
       return;
     }

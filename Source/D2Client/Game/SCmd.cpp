@@ -1268,7 +1268,7 @@ static void sDownloadSave(char * pBytes) {
 }
 
 // Maps the server's connection-refused reason (0xB4 packet, dword at +1) to the client error code.
-static void CLIENT_HandleConnectionRefusedPacket(uint8_t * pBytes) {
+static void HandleConnectionRefusedPacket(uint8_t * pBytes) {
     switch (*(uint32_t*)(pBytes + 1)) {
       case 1:
         Game::ConnectionRefused(0);
@@ -1372,7 +1372,7 @@ void __fastcall SCmdConnectionState(uint8_t * pBytes, uint32_t nSize) {
         sDownloadSave((char*)pBytes);
         return;
       case 0xb4:
-        CLIENT_HandleConnectionRefusedPacket(pBytes);
+        HandleConnectionRefusedPacket(pBytes);
         return;
     }
 }
@@ -1851,7 +1851,7 @@ void __fastcall SCmdWarpXY(D2GSPacketSrv0x15 * pBytes) {
       }
 
       pRoom = D2Common::Units::UnitGetRoom(pUnit);
-      int32_t nResult = D2Common::DUNGEON::Dungeon::Return0(pRoom);
+      int32_t nResult = D2Common::DUNGEON::Dungeon::Unknown1(pRoom);
       if (nResult) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x81e);
         exit(-1);

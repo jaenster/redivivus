@@ -471,7 +471,7 @@
       ]
     },
     {
-      "name": "TILECMP_MoveNodeToSubTile",
+      "name": "MoveNodeToSubTile",
       "address": "00609bf0",
       "lines": [
         {
@@ -481,7 +481,7 @@
       ],
       "namespace": "D2CMP::SRC::Tilecmp",
       "calledFunctions": [
-        "TILECMP_MoveNodeToSubTile"
+        "MoveNodeToSubTile"
       ],
       "usedTypes": [],
       "paramStorage": [
@@ -721,7 +721,7 @@
       ]
     },
     {
-      "name": "TILECMP_RelocateBlockPixelData",
+      "name": "RelocateBlockPixelData",
       "address": "0060a260",
       "lines": [
         {
@@ -731,7 +731,7 @@
       ],
       "namespace": "D2CMP::SRC::Tilecmp",
       "calledFunctions": [
-        "TILECMP_RelocateBlockPixelData"
+        "RelocateBlockPixelData"
       ],
       "usedTypes": [],
       "paramStorage": [
@@ -798,7 +798,7 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "TILECMP_FixupMinimalPointers_HaltTail"
+        "FixupMinimalPointersHaltTail"
       ],
       "usedTypes": [
         "D2TileLibraryHeaderStrc",
@@ -821,7 +821,7 @@
       ]
     },
     {
-      "name": "TILECMP_FixupMinimalPointers_HaltTail",
+      "name": "FixupMinimalPointersHaltTail",
       "address": "0060a3a0",
       "lines": [
         {
@@ -831,7 +831,7 @@
       ],
       "namespace": "D2CMP::SRC::Tilecmp",
       "calledFunctions": [
-        "TILECMP_FixupMinimalPointers_HaltTail",
+        "FixupMinimalPointersHaltTail",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -973,7 +973,7 @@
       ]
     },
     {
-      "name": "TILECMP_IsSubTileBlank",
+      "name": "IsSubTileBlank",
       "address": "0060a620",
       "lines": [
         {
@@ -983,7 +983,7 @@
       ],
       "namespace": "D2CMP::SRC::Tilecmp",
       "calledFunctions": [
-        "TILECMP_IsSubTileBlank"
+        "IsSubTileBlank"
       ],
       "paramStorage": [
         [

@@ -4,7 +4,7 @@
   "file": "Source/D2Game/Player/PlayerIntro.cpp",
   "functions": [
     {
-      "name": "PLAYERINTRO_GetNPCBitIndex",
+      "name": "GetNPCBitIndex",
       "address": "00572330",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerIntro",
       "calledFunctions": [
-        "PLAYERINTRO_GetNPCBitIndex"
+        "GetNPCBitIndex"
       ],
       "paramStorage": [
         [

@@ -131,9 +131,9 @@ void __fastcall UnlinkNode(StormLinkedListStrc * pThis, int, int * pNode) {
     ((StormLinkStrc*)pNode)->pNext = 0;
 }
 
-// The TSList constructor: an empty list with link offset 0; same code as SFile's TSList_Construct_00418640.
+// The TSList constructor: an empty list with link offset 0; same code as SFile's TSListConstruct4.
 // 0045bbc0 is an out-of-line COMDAT copy with no callers.
-StormLinkedListStrc * __fastcall Unreferenced_0045bbc0(StormLinkedListStrc * pList) {
+StormLinkedListStrc * __fastcall InitList(StormLinkedListStrc * pList) {
     StormLinkStrc* pSVar1 = &pList->head;
     pSVar1->pPrevLink = 0;
     pSVar1->pNext = 0;

@@ -76,7 +76,7 @@
       "dh": "2d82e495"
     },
     {
-      "name": "SOUNDSTRM_PlayMusicFile",
+      "name": "PlayMusicFile",
       "address": "005147d0",
       "lines": [
         {
@@ -86,7 +86,7 @@
       ],
       "namespace": "D2Sound::Src::D2SoundFast",
       "calledFunctions": [
-        "SOUNDSTRM_PlayMusicFile",
+        "PlayMusicFile",
         "GetEffectiveVolume",
         "IsStreaming",
         "D2SoundSmpReset",

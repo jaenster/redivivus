@@ -37,7 +37,7 @@ namespace D2Game { namespace UNIT { namespace PlayerList {
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
 // @wasnamed AllocPlayerList - one name on two different functions.
 // @evidence Allocates a 0x14-byte D2UnitPlayerListStrc (PlayerList.cpp:0x6d),
-// guards with PLAYERLIST_FindEntry and links it into pPlayerData->pPlayerList. 004dc270 allocates the
+// guards with FindEntry and links it into pPlayerData->pPlayerList. 004dc270 allocates the
 // 4-byte list head (line 0x25). Two different allocations, one name.
 void __fastcall AddPlayerEntry(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit1, struct D2UnitStrc * pUnit2);
 // @sourcefile .\UNIT\PlayerList.cpp

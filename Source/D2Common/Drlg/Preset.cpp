@@ -562,7 +562,7 @@ D2DrlgPresetTypeTablesStrc gPresetTypeTables = {
 namespace D2Common::Drlg::Preset {
 static D2DrlgFileCacheNodeStrc * gpDrlgFileCache = 0; D2_STATIC_GUARD(gpDrlgFileCache, "D2Common::Drlg::Preset::gpDrlgFileCache");
 #if !defined(_MSC_VER) || _MSC_VER >= 1900
-// The cache head is file-static, as in the original: DRLGPRESET_FindCachedFile loads it ahead of the store through
+// The cache head is file-static, as in the original: FindCachedFile loads it ahead of the store through
 // ppPrevious, which VC8 only does for a static whose address never escapes. The host's diagnostics read it here; the
 // VC8 build never sees this.
 D2DrlgFileCacheNodeStrc * DRLGPRESET_GetFileCacheHead() {
@@ -582,7 +582,7 @@ void PresetLeaveCriticalSection() {
     LeaveCriticalSection(&lpCriticalSection_0096d610);
 }
 
-static inline void DRLGPRESET_PadItemCode(char * pCode, const char * szText) {
+static inline void PadItemCode(char * pCode, const char * szText) {
     if (!szText[0]) {
       pCode[0] = ' ';
       pCode[1] = ' ';
@@ -622,7 +622,7 @@ static inline BOOL DRLGPRESET_HasSubstGroups(D2DrlgFileStrc * pFile) {
 
 // Maps nCount pre-version-7 tile types in place through MapTileType. Unreferenced
 // out-of-line copy at 00665900; ParsePresetsOfDrlgFile expands it.
-static D2_INLINE void DRLGPRESET_MapTileTypes(int * pTileType, int nCount) {
+static D2_INLINE void MapTileTypes(int * pTileType, int nCount) {
     for (int i = 0; i < nCount; ++i) {
       *pTileType = DrlgAnim::MapTileType(*pTileType);
       ++pTileType;
@@ -699,7 +699,7 @@ void __fastcall ParsePresetsOfDrlgFile(D2DrlgFileStrc * pFile, D2PoolManagerStrc
 
     if (nVersion < 7) {
       for (int i = 0; i < pFile->nWallLayers; ++i) {
-        DRLGPRESET_MapTileTypes((int*)pFile->pTileTypeLayer[i], nCells);
+        MapTileTypes((int*)pFile->pTileTypeLayer[i], nCells);
       }
     }
 
@@ -794,7 +794,7 @@ void __fastcall ParsePresetsOfDrlgFile(D2DrlgFileStrc * pFile, D2PoolManagerStrc
               }
 
               uint32_t dwCode = 0;
-              DRLGPRESET_PadItemCode((char*)&dwCode, szCode);
+              PadItemCode((char*)&dwCode, szCode);
               DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(dwCode, &nIndex);
             }
 
@@ -911,7 +911,7 @@ void __fastcall AllocDrlgFile(D2DrlgFileStrc * * ppDrlgFile, D2PoolManagerStrc *
 
 // Finds the file cache's node of a loaded preset file, and the node before it (nullptr when it is the first).
 // *ppCurrent is nullptr when the file is not in the cache.
-static D2_FORCEINLINE void DRLGPRESET_FindCachedFile(D2DrlgFileStrc * * ppDrlgFile, D2DrlgFileCacheNodeStrc * * ppPrevious, D2DrlgFileCacheNodeStrc * * ppCurrent) {
+static D2_FORCEINLINE void FindCachedFile(D2DrlgFileStrc * * ppDrlgFile, D2DrlgFileCacheNodeStrc * * ppPrevious, D2DrlgFileCacheNodeStrc * * ppCurrent) {
     *ppPrevious = nullptr;
     for (*ppCurrent = gpDrlgFileCache; *ppCurrent; *ppCurrent = (*ppCurrent)->pNext) {
       if ((*ppCurrent)->pDrlgFile == *ppDrlgFile) {
@@ -2140,7 +2140,7 @@ void __fastcall ReleaseDrlgFile(D2DrlgFileStrc * * ppDrlgFile) {
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_0096d610);
     D2DrlgFileCacheNodeStrc* pPrev;
     D2DrlgFileCacheNodeStrc* pCacheEntry;
-    DRLGPRESET_FindCachedFile(ppDrlgFile, &pPrev, &pCacheEntry);
+    FindCachedFile(ppDrlgFile, &pPrev, &pCacheEntry);
     /* LONG * lpAddend for InterlockedDecrement */ InterlockedDecrement((LONG*)&pCacheEntry->nRefCount);
     if (pCacheEntry && (int)pCacheEntry->nRefCount <= 0) {
       if (pPrev) {
@@ -2230,8 +2230,8 @@ void StaticFiniDrlgFileCriticalSection() {
     DeleteCriticalSection(&lpCriticalSection_0096d610);
 }
 
-static void * keep_00665900 = (0 ? (DRLGPRESET_MapTileTypes(*(int * *)0, *(int *)0), (void *)0) : (void *)0);
-static void * keep_00666070 = (0 ? (DRLGPRESET_FindCachedFile(*(D2DrlgFileStrc * * *)0, *(D2DrlgFileCacheNodeStrc * * *)0, *(D2DrlgFileCacheNodeStrc * * *)0), (void *)0) : (void *)0);
+static void * keep_00665900 = (0 ? (MapTileTypes(*(int * *)0, *(int *)0), (void *)0) : (void *)0);
+static void * keep_00666070 = (0 ? (FindCachedFile(*(D2DrlgFileStrc * * *)0, *(D2DrlgFileCacheNodeStrc * * *)0, *(D2DrlgFileCacheNodeStrc * * *)0), (void *)0) : (void *)0);
 static void * keep_00666170 = (0 ? (sCreatePresetObject(*(int32_t *)0, *(int32_t *)0, *(D2PoolManagerStrc * *)0, *(int32_t *)0, *(D2DrlgMapStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Common::Drlg::Preset

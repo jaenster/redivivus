@@ -136,7 +136,7 @@
       ]
     },
     {
-      "name": "DRLGROOMEX_InitAndGetRoomInline",
+      "name": "InitAndGetRoomInline",
       "address": "0066ac30",
       "lines": [
         {

@@ -567,7 +567,7 @@ void __fastcall GregorianCalendarFromJulian(int32_t nJulianDay, int * pYear, int
 }
 
 // Puts the executable's folder and a trailing '\' into szPath (ESI, nSize bytes in EDI) and creates it. Nothing in 1.14d calls it.
-static void SFILE_CreateExecutableFolder(char * szPath, DWORD nSize) {
+static void CreateExecutableFolder(char * szPath, DWORD nSize) {
     *szPath = '\0';
     if (Debug::FileToolsGetExecutableFolderPath(szPath, nSize)) {
       Storm::Source::SSTR::SStrPack(szPath, "\\", nSize);
@@ -673,6 +673,6 @@ void __fastcall FileToolsSetLogFilePathWithoutDateAndExtension2(char * szSuffix)
     ::Fog::Src::LogManager::FileToolsSetLogFilePathWithoutDateAndExtension2(szSuffix);
 }
 
-static void * keep_00407540 = (0 ? (SFILE_CreateExecutableFolder(*(char * *)0, *(DWORD *)0), (void *)0) : (void *)0);
+static void * keep_00407540 = (0 ? (CreateExecutableFolder(*(char * *)0, *(DWORD *)0), (void *)0) : (void *)0);
 
 } // namespace Fog::Source::SFile

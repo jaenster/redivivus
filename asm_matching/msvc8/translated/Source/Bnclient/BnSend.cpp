@@ -510,7 +510,7 @@ DWORD __stdcall SendKeepAlive() {
     return 1;
 }
 
-uint32_t __fastcall thunk_NET_SID_CLIENT_Send(uint8_t nPacketId, char * szText) {
+uint32_t __fastcall SIDSendThunk(uint8_t nPacketId, char * szText) {
     uint32_t nPayloadSize;
     SIDSend(nPacketId, szText, nPayloadSize);
     return 1;
@@ -1879,7 +1879,7 @@ static void __stdcall sBNNewsTransformCDKeyCharacter(int nKeyIndex, uint32_t * p
 }
 
 // Returns the upper-case hex digit for the low nibble of nValue. Unreferenced in 1.14d.
-static int32_t BNSEND_NibbleToHexDigit(uint32_t nValue) {
+static int32_t NibbleToHexDigit(uint32_t nValue) {
     const uint32_t nNibble = nValue & 0xf;
     if (nNibble >= 10) {
       return nNibble + 'A' - 10;
@@ -1900,7 +1900,7 @@ static int32_t __stdcall HexDigitToNibble(char cHexDigit) {
 
 // The value of a CD-key character, -1 for a character a key cannot hold.
 // 0051dd40 is the out-of-line copy, with no callers; sCalcCDKeyChecksum expands it.
-static inline int BNSEND_LookupCDKeyChar(uint8_t chKey) {
+static inline int FindCDKeyChar(uint8_t chKey) {
     // Static local variables (originally global data)
     static uint8_t gaCDKeyCharLookup[256] = {
     0xff,
@@ -2159,7 +2159,7 @@ static inline int BNSEND_LookupCDKeyChar(uint8_t chKey) {
     0xff,
     0xff,
     0xff
-}; D2_STATIC_GUARD(gaCDKeyCharLookup, "Bnclient::BnSend::BNSEND_LookupCDKeyChar::gaCDKeyCharLookup");
+}; D2_STATIC_GUARD(gaCDKeyCharLookup, "Bnclient::BnSend::FindCDKeyChar::gaCDKeyCharLookup");
 
     return (char)gaCDKeyCharLookup[chKey];
 }
@@ -2171,7 +2171,7 @@ static void sCalcCDKeyChecksum(char * szCDKey, uint32_t * pOutChecksum) {
     uint8_t* pKeyPair = (uint8_t*)(szCDKey + 1);
     int nPairCount = 8;
     do {
-      uint32_t nByteVal = BNSEND_LookupCDKeyChar(pKeyPair[-1]) * 0x18 + BNSEND_LookupCDKeyChar(*pKeyPair);
+      uint32_t nByteVal = FindCDKeyChar(pKeyPair[-1]) * 0x18 + FindCDKeyChar(*pKeyPair);
       if (nByteVal >= 0x100) {
         nByteVal -= 0x100;
         *pOutChecksum |= nBitFlag;
@@ -2450,9 +2450,9 @@ void StaticFiniGpBNetNewsCache() {
 
 static void * keep_0051dc70 = (0 ? (GetTime32(*(__time32_t * *)0), (void *)0) : (void *)0);
 static void * keep_0051dcd0 = (0 ? (sBNNewsTransformCDKeyCharacter(*(int *)0, *(uint32_t * *)0, *(uint8_t * *)0), (void *)0) : (void *)0);
-static void * keep_0051dd10 = (0 ? (BNSEND_NibbleToHexDigit(*(uint32_t *)0), (void *)0) : (void *)0);
+static void * keep_0051dd10 = (0 ? (NibbleToHexDigit(*(uint32_t *)0), (void *)0) : (void *)0);
 static void * keep_0051dd20 = (0 ? (HexDigitToNibble(*(char *)0), (void *)0) : (void *)0);
 
-static void * keep_0051dd40 = (0 ? (BNSEND_LookupCDKeyChar(*(uint8_t *)0), (void *)0) : (void *)0);
+static void * keep_0051dd40 = (0 ? (FindCDKeyChar(*(uint8_t *)0), (void *)0) : (void *)0);
 
 }} // namespace Bnclient::BnSend

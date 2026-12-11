@@ -496,7 +496,7 @@
       ]
     },
     {
-      "name": "CMD_LoadDefaultKeyBindingsOnly",
+      "name": "LoadDefaultKeyBindingsOnly",
       "address": "00469a50",
       "lines": [
         {
@@ -506,7 +506,7 @@
       ],
       "namespace": "D2Client::UI::CmdTbl",
       "calledFunctions": [
-        "CMD_LoadDefaultKeyBindingsOnly"
+        "LoadDefaultKeyBindingsOnly"
       ]
     },
     {

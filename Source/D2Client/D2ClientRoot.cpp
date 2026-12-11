@@ -111,7 +111,7 @@ void TriggerEndGameCongratsExit() {
 
 // Sends the leave-game packet and raises the three exit flags: the four calls the trade
 // throttle and packet 0x17 paths below, and npcmenu, write out in place.
-void Unreferenced_004c0d00() {
+void LeaveGame() {
     GAME::Msg::SendLeaveGame();
     ClientModeInGame::SetExitVar1(0);
     GAME::Game::SetExitVar2(1);
@@ -1054,7 +1054,7 @@ void __fastcall SCmdQuestEventTrigger(char * pBytes) {
 }
 
 // The item on the local player's cursor, or NULL without a player. Unreferenced in 1.14d.
-D2UnitStrc * __stdcall Unreferenced_004bf990() {
+D2UnitStrc * __stdcall GetPlayerCursorItem() {
     D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
     if (pPlayer) {
       return D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pPlayer->pInventory);
@@ -3095,7 +3095,7 @@ leave_try:;
 
 // Swaps two S-box bytes; the key schedule expands it in place (its temporary is re-read from the
 // S-box and kept in a stack byte, not reused from the j update).
-static inline void WARDEN_SwapBytes(uint8_t * pA, uint8_t * pB) {
+static inline void SwapBytes(uint8_t * pA, uint8_t * pB) {
     uint8_t nTemp = *pA;
     *pA = *pB;
     *pB = nTemp;
@@ -3115,7 +3115,7 @@ void __thiscall WardenRC4Init(D2RC4StateStrc * pRc4State, uint8_t * pKey, uint32
     pRc4State->nIndexJ = 0;
     for (i = 0; i < 0x100; i++) {
       nSwapIdx += pKey[nKeyIdx] + pRc4State->sbox[i];
-      WARDEN_SwapBytes(&pRc4State->sbox[i], &pRc4State->sbox[nSwapIdx]);
+      SwapBytes(&pRc4State->sbox[i], &pRc4State->sbox[nSwapIdx]);
       nKeyIdx = (nKeyIdx + 1) % nKeyLength;
     }
 }

@@ -20,7 +20,7 @@ template<> uint32_t __stdcall TSGrowableArray<TSExplicitList<MappingEntryNode, -
 
 // A base pointer plus a byte offset, as the list templates address a node's link.
 // 0060e360 is an out-of-line COMDAT copy with no callers.
-uint8_t * __fastcall Unreferenced_0060e360(uint8_t * pBase, intptr_t nOffset) {
+uint8_t * __fastcall Unknown14(uint8_t * pBase, intptr_t nOffset) {
     return pBase + nOffset;
 }
 
@@ -50,7 +50,7 @@ template<> ::MappingEntryNode * TSExplicitList<MappingEntryNode, -572662307>::Ne
 
 // The list constructor: an empty list with link offset 0.
 // 0060e800 is an out-of-line COMDAT copy with no callers.
-StormLinkedListStrc * __fastcall Unreferenced_0060e800(StormLinkedListStrc * pList) {
+StormLinkedListStrc * __fastcall Constructor2(StormLinkedListStrc * pList) {
     StormLinkStrc* pSVar1 = &pList->head;
     pSVar1->pPrevLink = 0;
     pSVar1->pNext = 0;

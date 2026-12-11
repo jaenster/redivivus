@@ -126,7 +126,7 @@ static BOOL sFindRealmByName(char * szText) {
 
 // Forwards to FreeRealmList. 00437a60 is a lone jump to it with no callers; the Mac has
 // no counterpart.
-void Unreferenced_00437a60() {
+void FreeRealmListThunk() {
     MainMenus::FreeRealmList();
 }
 
@@ -215,7 +215,7 @@ void __stdcall UIMenuItsLikeRealmSelectionMenuButOffsetToRightSide() {
 
 // Clears the realm list's highlight. Windows expands it in its callers; the out-of-line copy at
 // 00437c90 has none.
-static inline void CHARSEL_ResetRealmLineColors() {
+static inline void ResetRealmLineColors() {
     if (gnCharSelSelectedIndex) {
       D2Win::Src::D2WinTextBox::SetLineColor(gpWinTextBoxRealmSelect, -1, 4);
     }
@@ -1482,7 +1482,7 @@ static void sSetStatusMessage(int32_t nStatusCode) {
     D2Win::Src::D2WinTextBox::ClearAllLines(gpCharSelStatusTextBox);
     D2Win::Src::D2WinTextBox::SetText(gpCharSelStatusTextBox, D2Lang::StrTable::strtable::GetLocaleString(wLocaleStrId), 4, false, 0);
     D2Win::Src::D2WinMain::SetControlVisible(gpControlCharSelArrows, 0);
-    CHARSEL_ResetRealmLineColors();
+    ResetRealmLineColors();
 }
 
 // 1.14d mac: 002c0961
@@ -1821,7 +1821,7 @@ BOOL __stdcall OnPressPumpRealmCharListLoad(D2ControlMsg * pControlMsg) {
     char* szText;
     switch (gnCharSelBNetLoadState) {
       case 1:
-        CHARSEL_ResetRealmLineColors();
+        ResetRealmLineColors();
 
         sSelectRealmInDropdown(gszPendingRealmName);
         MainMenus::ConnectToRealm((uint8_t*)gszPendingRealmName, 1);
@@ -1849,7 +1849,7 @@ BOOL __stdcall OnPressPumpRealmCharListLoad(D2ControlMsg * pControlMsg) {
         szText = (char*)D2MCPClient::McpConnect::GetCharListPacket();
         if (szText) {
           gnCharSelBNetLoadState = 0;
-          CHARSEL_ResetRealmLineColors();
+          ResetRealmLineColors();
 
           ParseRealmCharList(gszPendingRealmName, szText, 1);
         }
@@ -2313,6 +2313,6 @@ void __stdcall CHARSEL_ClearSelectionScreen() {
 #endif
 
 static void * keep_00437a00 = (0 ? (MainMenuGetRealmNameIfValid(*(int *)0), (void *)0) : (void *)0);
-static void * keep_00437c90 = (0 ? (CHARSEL_ResetRealmLineColors(), (void *)0) : (void *)0);
+static void * keep_00437c90 = (0 ? (ResetRealmLineColors(), (void *)0) : (void *)0);
 
 }} // namespace D2Launch::CharSel

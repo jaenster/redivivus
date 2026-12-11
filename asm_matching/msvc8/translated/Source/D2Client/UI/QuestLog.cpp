@@ -1028,7 +1028,7 @@ D2QuestLogStrc gQuestLog = {0}; D2_GLOBAL_GUARD(gQuestLog, "gQuestLog");
 namespace D2Client { namespace UI { namespace QuestLog {
 
 // Sets the quest log's active act (its argument arrives in eax). Unreferenced in 1.14d.
-static void Unreferenced_004a18e0(uint32_t nActiveAct) {
+static void SetQuestLogActiveAct(uint32_t nActiveAct) {
     gQuestLog.nQuestLogActiveAct = nActiveAct;
 }
 
@@ -1051,7 +1051,7 @@ static int32_t __fastcall FindQuestIndexById(int32_t nQuestId) {
 }
 
 // The quest table row of a quest, or -1.
-static inline int32_t QUESTLOG_FindQuestIndexByQuestId(int32_t nQuestId) {
+static inline int32_t FindQuestIndexByQuestId(int32_t nQuestId) {
     for (int nIndex = 0; nIndex < 41; nIndex++) {
       if (gaQuestInfoTable[nIndex].nQuestId == nQuestId) {
         return nIndex;
@@ -1078,7 +1078,7 @@ static void sPopulateQuestEntry(D2QuestLogEntryStrc * pEntry) {
     pEntry->bStepAdvanced = 0;
     pEntry->bHasDescription = 0;
 
-    int nIndex = QUESTLOG_FindQuestIndexByQuestId(pEntry->eQuestId);
+    int nIndex = FindQuestIndexByQuestId(pEntry->eQuestId);
 
     if (nIndex == -1) {
       pEntry->nDisplayState = 2;
@@ -2063,7 +2063,7 @@ void __stdcall ResetQuestSelections2() {
 }
 
 // The quest behind a quest-log icon, or QUEST_ActIntroduced for none.
-static eD2Quests QUESTLOG_GetQuestIdByIcon(int32_t nQuestIconIndex) {
+static eD2Quests GetQuestIdByIcon(int32_t nQuestIconIndex) {
     for (uint32_t i = 0; i < 0x29; ++i) {
       if (gaQuestInfoTable[i].nStringIndex == nQuestIconIndex) {
         return (eD2Quests)gaQuestInfoTable[i].nQuestId;
@@ -2870,8 +2870,8 @@ void __stdcall QUESTLOG_ClearOpenState1() {
 }
 #endif
 
-static void * keep_004a18e0 = (0 ? (Unreferenced_004a18e0(*(uint32_t *)0), (void *)0) : (void *)0);
-static void * keep_004a1930 = (0 ? (QUESTLOG_FindQuestIndexByQuestId(*(int32_t *)0), (void *)0) : (void *)0);
-static void * keep_004a3070 = (0 ? (QUESTLOG_GetQuestIdByIcon(*(int32_t *)0), (void *)0) : (void *)0);
+static void * keep_004a18e0 = (0 ? (SetQuestLogActiveAct(*(uint32_t *)0), (void *)0) : (void *)0);
+static void * keep_004a1930 = (0 ? (FindQuestIndexByQuestId(*(int32_t *)0), (void *)0) : (void *)0);
+static void * keep_004a3070 = (0 ? (GetQuestIdByIcon(*(int32_t *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Client::UI::QuestLog

@@ -174,7 +174,7 @@ static int32_t sUIGetCursorMaxFrames(int32_t nCursorIndex) {
 }
 
 // Switches the cursor to another entry of the cursor table, from its first frame.
-static void CURSOR_SetCursorDataIndex(int32_t nIndex) {
+static void SetCursorDataIndex(int32_t nIndex) {
     nCursorDataIndex = nIndex;
     gCursorAnimationFrame = 0;
 }
@@ -608,7 +608,7 @@ void __stdcall UIHandleMousePositionUpdate(D2UIMouseMsgStrc * pMsg) {
     pMsg->dwResult = 0;
 }
 
-static void * keep_00467ee0 = (0 ? (CURSOR_SetCursorDataIndex(*(int32_t *)0), (void *)0) : (void *)0);
+static void * keep_00467ee0 = (0 ? (SetCursorDataIndex(*(int32_t *)0), (void *)0) : (void *)0);
 
 } // namespace D2Client::Cursor
 

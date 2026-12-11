@@ -4,7 +4,7 @@
   "file": "Source/D2Common/Drlg/Preset.cpp",
   "functions": [
     {
-      "name": "DRLGPRESET_MapTileTypes",
+      "name": "MapTileTypes",
       "address": "00665900",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Common::Drlg::Preset",
       "calledFunctions": [
-        "DRLGPRESET_MapTileTypes"
+        "MapTileTypes"
       ],
       "paramStorage": [
         [

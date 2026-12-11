@@ -456,7 +456,7 @@ void __stdcall InputHandlePrimaryClickUp(D2UIMouseMsgStrc * pMsg) {
 }
 
 // The point lies on the open left panel (the border type says one is open), above the control panel.
-static inline BOOL INPUT_IsPointInLeftPanel(int32_t nX, int32_t nY) {
+static inline BOOL InputIsPointInLeftPanel(int32_t nX, int32_t nY) {
     BOOL bInPanel = FALSE;
     if (UI::Path::DrawGetTypeOfBorder() == 2 && nX > 0 && nX < UI::ui::ScreenSizeX / 2 && nY > 0 && nY < UI::Inv::ScreenSizeY - 0x2f) {
       bInPanel = TRUE;
@@ -466,7 +466,7 @@ static inline BOOL INPUT_IsPointInLeftPanel(int32_t nX, int32_t nY) {
 }
 
 // The point lies on the open right panel.
-static inline BOOL INPUT_IsPointInRightPanel(int32_t nX, int32_t nY) {
+static inline BOOL InputIsPointInRightPanel(int32_t nX, int32_t nY) {
     BOOL bInPanel = FALSE;
     if (UI::Path::DrawGetTypeOfBorder() == 1 && nX > UI::ui::ScreenSizeX / 2 && nX < UI::ui::ScreenSizeX && nY > 0 && nY < UI::ui::WindowSizeY) {
       bInPanel = TRUE;
@@ -486,8 +486,8 @@ void __stdcall InputHandleRightClick(D2UIMouseMsgStrc * pMsg) {
 
     int32_t nMouseY = (int32_t)pMsg->uLParam.sMousePos.nMouseY;
     int32_t nMouseX = (int32_t)pMsg->uLParam.sMousePos.nMouseX;
-    BOOL bInLeftPanel = INPUT_IsPointInLeftPanel(nMouseX, nMouseY);
-    BOOL bInRightPanel = INPUT_IsPointInRightPanel(nMouseX, nMouseY);
+    BOOL bInLeftPanel = InputIsPointInLeftPanel(nMouseX, nMouseY);
+    BOOL bInRightPanel = InputIsPointInRightPanel(nMouseX, nMouseY);
     if (bInLeftPanel || bInRightPanel) {
       pMsg->bHandled = 0;
       pMsg->dwResult = 0;
@@ -933,7 +933,7 @@ void __fastcall InGameDraw(int32_t bSkipCursor) {
       View::ViewDraw2(D2GameView);
     }
 
-    UI::Draw::UI(D2GameView);
+    UI::Draw::DrawUI(D2GameView);
     D2Win::Src::D2WinMain::RendererDrawOutOfGameScene();
     UI::ui::Unknown4(10, 10);
     if (!bSkipCursor) {
@@ -1577,7 +1577,7 @@ void __fastcall InitInvincible(D2IniConfigStrc * pIni) {
 // Body continues at 0044d76b, the JZ target of 0044d764 - a branch, not a call. Ghidra had a CALL_RETURN flow override there and a separate function named 'GAMEDATA_Noop1'; that made EBP look like a parameter and turned this frame's locals into wild pointers.
 // Retired notes from 'GAMEDATA_Noop1':
 // 1.14d mac: 000718a4
-void __fastcall Fullscreen(D2IniConfigStrc * pIni) {
+void __fastcall InitFullscreen(D2IniConfigStrc * pIni) {
     if (!pIni->bWINDOW) {
       return;
     }
@@ -1642,7 +1642,7 @@ void __fastcall Unknown5(D2IniConfigStrc * pIni) {
 
 // Apply gamma setting from config.
 // 1.14d mac: 00071921
-void __fastcall Gamma(D2IniConfigStrc * pIniConfig) {
+void __fastcall InitGamma(D2IniConfigStrc * pIniConfig) {
     if (!pIniConfig->nGAMMA) {
       return;
     }
@@ -1654,7 +1654,7 @@ void __fastcall Gamma(D2IniConfigStrc * pIniConfig) {
 // Body continues at 0044d7eb, the JZ target of 0044d7e4 - a branch, not a call. Ghidra had a CALL_RETURN flow override there and a separate function named 'GAMEDATA_Noop2'; that made EBP look like a parameter and turned this frame's locals into wild pointers.
 // Retired notes from 'GAMEDATA_Noop2':
 // 1.14d mac: 0007193e
-void __fastcall Vsync(D2IniConfigStrc * pIniConfig) {
+void __fastcall InitVsync(D2IniConfigStrc * pIniConfig) {
     if (!pIniConfig->bVSYNC) {
       return;
     }
@@ -1689,7 +1689,7 @@ void __fastcall Unknown9(D2IniConfigStrc * pIni) {
 
 // Enable/init logging from config.
 // 1.14d mac: 00071c53
-void __fastcall Log(D2IniConfigStrc * pIniConfig) {
+void __fastcall InitLog(D2IniConfigStrc * pIniConfig) {
     if (!pIniConfig->bLOG) {
       return;
     }
@@ -1809,17 +1809,17 @@ BOOL __fastcall LoadDataForGame(D2IniConfigStrc * pIni) {
     // Static local variables (originally global data)
     static uint32_t gClientInitOk = 0x1; D2_STATIC_GUARD(gClientInitOk, "D2Client::GAME::Game::LoadDataForGame::gClientInitOk");
     static fpServerInitFunctions ClientInitFunctions[52] = {
-    &D2Client::GAME::Game::Fullscreen,
-    &D2Client::GAME::Game::Fullscreen,
-    &D2Client::GAME::Game::Fullscreen,
+    &D2Client::GAME::Game::InitFullscreen,
+    &D2Client::GAME::Game::InitFullscreen,
+    &D2Client::GAME::Game::InitFullscreen,
     &D2Client::GAME::Game::AspectRatio,
     &D2Client::GAME::Game::Renderer3DFX,
     &D2Client::GAME::Game::RendererOpenGL,
     &D2Client::GAME::Game::RendererD3D,
     &D2Client::GAME::Game::RendererRave,
     &D2Client::GAME::Game::Unknown5,
-    &D2Client::GAME::Game::Gamma,
-    &D2Client::GAME::Game::Vsync,
+    &D2Client::GAME::Game::InitGamma,
+    &D2Client::GAME::Game::InitVsync,
     &D2Client::GAME::Game::InitFrameRate,
     &D2Client::GAME::Game::JoinTcpIpServer,
     &D2Client::GAME::Game::JoinTcpIpServer,
@@ -1843,7 +1843,7 @@ BOOL __fastcall LoadDataForGame(D2IniConfigStrc * pIni) {
     &D2Client::GAME::Game::Unknown6,
     &D2Client::GAME::Game::Unknown9,
     &D2Client::GAME::Game::StartingAct,
-    &D2Client::GAME::Game::Log,
+    &D2Client::GAME::Game::InitLog,
     &D2Client::GAME::Game::Unknown8,
     &D2Client::GAME::Game::NoSaveFlag,
     &D2Client::GAME::Game::CustomSeed,
@@ -3126,8 +3126,8 @@ void __fastcall TSIntrusiveListClear15(StormLinkedListStrc * pListHead) {
     pListHead->head.pNext = ~(uintptr_t)pSVar1;
 }
 
-static void * keep_0044c100 = (0 ? (INPUT_IsPointInLeftPanel(*(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
-static void * keep_0044c140 = (0 ? (INPUT_IsPointInRightPanel(*(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
+static void * keep_0044c100 = (0 ? (InputIsPointInLeftPanel(*(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
+static void * keep_0044c140 = (0 ? (InputIsPointInRightPanel(*(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_0044d320 = (0 ? (sIsMouseInRect(*(int32_t *)0, *(int32_t *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Client::GAME::Game

@@ -955,7 +955,7 @@ static char * __stdcall StripQuotes(char * szText) {
 }
 
 // Cuts the field at the next cSeparator and moves the cursor past it (nullptr when there is none); returns the token.
-static inline char * TC_SplitNextToken(char cSeparator, char * * ppCursor) {
+static inline char * TcSplitNextToken(char cSeparator, char * * ppCursor) {
     char* pToken = *ppCursor;
     *ppCursor = strchr(pToken, cSeparator);
     if (*ppCursor) {
@@ -968,7 +968,7 @@ static inline char * TC_SplitNextToken(char cSeparator, char * * ppCursor) {
 
 // 1.14d mac: 0014ab27
 static int32_t sTcExtractNextIntModifier(char * * ppCursor, char cSeparator) {
-    return atoi(TC_SplitNextToken(cSeparator, ppCursor));
+    return atoi(TcSplitNextToken(cSeparator, ppCursor));
 }
 
 // Parses one TreasureClasses.txt drop entry (item code + probability) into a parsed-TC node and appends it to pParsedTC. Strips quotes, splits the field on ',', and resolves the code: a <5-char item code becomes an item-class entry (tagging TC_Expansion by items.txt version); otherwise it tries the monster-TC, unique-items, then set-items link tables (tagging TC_Monster/TC_Unique/TC_Set and the link node id). Calls AddOneParsedTCEntry then AdjustRarities with the probability and expansion flag. After the base entry it parses optional trailing modifiers ("mul","cu","cs","cr","cm","ce","cg","ma","mg") via _atol / sTcExtractNextIntModifier, storing them into the entry's nUniqueMod/nSetMod/nRareMod/nMagicMod/etc fields. Returns 1 on success, 0 if prob<1 or no code resolves. Custom convention: szItemCode in EAX, pParsedTC/nProb on stack.
@@ -2636,7 +2636,7 @@ void __fastcall AllocMonsterTables(D2PoolManagerStrc * pMemory) {
 }
 
 static void * keep_006543c0 = (0 ? (StripQuotes(*(char * *)0), (void *)0) : (void *)0);
-static void * keep_006543f0 = (0 ? (TC_SplitNextToken(*(char *)0, *(char * * *)0), (void *)0) : (void *)0);
+static void * keep_006543f0 = (0 ? (TcSplitNextToken(*(char *)0, *(char * * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Common::DATATBLS::MonsterTbls
 

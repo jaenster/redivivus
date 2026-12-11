@@ -1470,7 +1470,7 @@
       ]
     },
     {
-      "name": "MAINMENU_CountNameSeparators",
+      "name": "CountNameSeparators",
       "address": "00430600",
       "lines": [
         {
@@ -1480,7 +1480,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_CountNameSeparators"
+        "CountNameSeparators"
       ],
       "usedTypes": [],
       "paramStorage": [
@@ -2242,7 +2242,7 @@
       ]
     },
     {
-      "name": "MAINMENU_GetCinematicsLevel",
+      "name": "GetCinematicsLevel",
       "address": "004313a0",
       "lines": [
         {
@@ -2252,7 +2252,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_GetCinematicsLevel"
+        "GetCinematicsLevel"
       ],
       "usedTypes": [],
       "paramStorage": [
@@ -6325,7 +6325,7 @@
       ]
     },
     {
-      "name": "Unreferenced_004379f0",
+      "name": "QueryAndBuildRealmListThunk",
       "address": "004379f0",
       "lines": [
         {

@@ -45,7 +45,7 @@ namespace D2Game::SKILLS::SkillEMonst {
 
 // The attacker's thorns percent against pUnit, an eighth of it against players and mercenaries.
 // 005d1080 is the out-of-line copy, with no callers; ApplyReflectedDamage expands it (the Mac too).
-static inline int SKILLEMONST_GetThornsPercent(D2UnitStrc * pAttacker, D2UnitStrc * pUnit) {
+static inline int GetThornsPercent(D2UnitStrc * pAttacker, D2UnitStrc * pUnit) {
     const int nThornsPercent = D2Common::Stats::StatsEx::StatsGetCurrentStat(pAttacker, UNITSTAT_thorns_percent, 0);
     if (nThornsPercent <= 0) {
       return 0;
@@ -58,7 +58,7 @@ static inline int SKILLEMONST_GetThornsPercent(D2UnitStrc * pAttacker, D2UnitStr
 
 // 1.14d mac: 00276383
 void __fastcall ApplyReflectedDamage(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pAttacker, D2DamageStrc * pCombatEntry) {
-    const int nPercent = SKILLEMONST_GetThornsPercent(pAttacker, pUnit);
+    const int nPercent = GetThornsPercent(pAttacker, pUnit);
     if (nPercent <= 0) {
       return;
     }
@@ -141,7 +141,7 @@ BOOL __fastcall SrvStFuncImpInferno(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2
 }
 
 // Ends an inferno channel: drops the pending mode change and lets the AI think again thirteen frames on.
-static D2_FORCEINLINE void SKILLEMONST_EndInfernoChannel(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+static D2_FORCEINLINE void EndInfernoChannel(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_MODECHANGE, 0);
     GAME::Event::SetEvent(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, pGame->dwGameFrame + 0xd, 0, 0);
 }
@@ -203,7 +203,7 @@ BOOL __fastcall SrvDoFuncImpInferno(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2
       GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_ENDANIM, 0);
       GAME::Event::SetEvent(pGame, pUnit, 0, pGame->dwGameFrame + 3, 0, 0);
     } else {
-      SKILLEMONST_EndInfernoChannel(pGame, pUnit);
+      EndInfernoChannel(pGame, pUnit);
     }
 
     return 1;
@@ -1276,9 +1276,9 @@ D2UnitStrc * __fastcall FindNearbyCorpse(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     return nullptr;
 }
 
-static void * keep_005d1320 = (0 ? (SKILLEMONST_EndInfernoChannel(*(::SGAMEDATA * *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
+static void * keep_005d1320 = (0 ? (EndInfernoChannel(*(::SGAMEDATA * *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
 static void * keep_005d2b40 = (0 ? (RemoveBloodManaStatList(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
 
-static void * keep_005d1080 = (0 ? (SKILLEMONST_GetThornsPercent(*(D2UnitStrc * *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
+static void * keep_005d1080 = (0 ? (GetThornsPercent(*(D2UnitStrc * *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Game::SKILLS::SkillEMonst

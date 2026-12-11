@@ -1077,7 +1077,7 @@ BOOL __stdcall PlaceItemAtCoords(D2InventoryStrc * pInventory, D2UnitStrc * pUni
 }
 
 // 1.14d mac: 0016831a
-void __stdcall Debug(char * szFilename, uint32_t nLine, D2InventoryStrc * pInventory, int32_t nX, int32_t nY, eInventoryPage eDebugPage, uint32_t dwParam, uint8_t nInvPage) {
+void __stdcall CheckDebug(char * szFilename, uint32_t nLine, D2InventoryStrc * pInventory, int32_t nX, int32_t nY, eInventoryPage eDebugPage, uint32_t dwParam, uint8_t nInvPage) {
 
 }
 

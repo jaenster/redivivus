@@ -262,7 +262,7 @@ intptr_t __thiscall WndGetNodeData(StormLinkedListStrc * pThis, StormLinkStrc * 
     return pThis->head.pNext;
 }
 
-StormLinkStrc * __fastcall TSLink_Construct_00420700(StormLinkStrc * pLink) {
+StormLinkStrc * __fastcall TSLinkConstruct(StormLinkStrc * pLink) {
     pLink->pPrevLink = 0;
     pLink->pNext = 0;
     return pLink;

@@ -113,7 +113,7 @@ void __fastcall Unknown1(int32_t nScreenMode) {
 }
 
 // The absolute value of nValue. Unreferenced in 1.14d.
-int __fastcall Unreferenced_00457450(int nValue) {
+int __fastcall GetAbsoluteValue(int nValue) {
     if (nValue < 0) {
       nValue = -nValue;
     }

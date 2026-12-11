@@ -7427,7 +7427,7 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 0074c4a8	216	216	.data	D2Gdi	WindowedFunctionTable	?WindowedFunctionTable@Windowed@Renderer@D2Gdi@@3UD2RendererFunctionsStrc@@A	Source/globals/D2Gdi	data	name	D2RendererFunctionsStrc	MATCH		-1	0	216	
 0074c5a0	32	32	.data	D2Gdi	gdwWindowedRendererState	?gdwWindowedRendererState@?1??GetPalettePointer@Windowed@Renderer@D2Gdi@@YIPAEHPAI@Z@4PAIA	Source/D2Gdi/Src/gdiSprite	data	name	uint[8]	MATCH		-1	0	32	
 0074c5c0	4	4	.data	D2Gdi	gGlideDebugCharGfxHandle	?gGlideDebugCharGfxHandle@?1??DrawString@Windowed@Renderer@D2Gdi@@YIXHHPAD0@Z@4IA	Source/D2Gdi/Renderer/Windowed	data	name	undefined4	MATCH		-1	0	4	
-0074c5c8	256	256	.data	D2Hell	gaCharTypeFlags	?gaCharTypeFlags@?1??FOG_ParseFieldValue@D2Hell@@YIIPADPAPADPAH@Z@4PAEA	Source/D2Hell/D2HellRoot	data	name	uint8_t[256]	MATCH		-1	0	256	
+0074c5c8	256	256	.data	D2Hell	gaCharTypeFlags	?gaCharTypeFlags@?1??FogParseFieldValue@D2Hell@@YIIPADPAPADPAH@Z@4PAEA	Source/D2Hell/D2HellRoot	data	name	uint8_t[256]	MATCH		-1	0	256	
 0074c6f0	4	4	.data	Fog	ghCurrentProcessHandle	_ghCurrentProcessHandle	Source/Fog/Debug	data	name	HANDLE	MATCH		-1	0	4	
 0074c700	4	4	.data	Game	CurrentApplication	?CurrentApplication@Main@Game@@3PAP6IHPAUD2IniConfigStrc@@@ZA	Source/Game/Main	data	name	fnAppModeRun * *	MATCH		-1	0	4	
 0074c704	4	4	.data	Game	geModState	?geModState@Main@Game@@3IA	Source/Game/Main	data	name	eD2ApplicationMode	MATCH		-1	0	4	

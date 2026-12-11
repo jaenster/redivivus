@@ -137,7 +137,7 @@ int __fastcall OnMouseWheel(::ListBoxWrapper * pThis, int, D2UIMouseMsgStrc * pM
 
 // Zeroes six consecutive 0x200-dword blocks. One loop over all 0xc00 dwords would compile
 // to a single rep stosd; the original has one per block.
-uint32_t * __fastcall Unreferenced_004bee30(uint32_t * pObject) {
+uint32_t * __fastcall Unknown1(uint32_t * pObject) {
     for (int i = 0; i < 0x200; i++) {
         pObject[i] = 0;
     }

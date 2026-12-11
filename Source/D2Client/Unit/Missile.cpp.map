@@ -816,7 +816,7 @@
       ]
     },
     {
-      "name": "MISSILE_UpdateHfSpiritSpeed",
+      "name": "UpdateHfSpiritSpeed",
       "address": "004cd290",
       "lines": [
         {
@@ -826,7 +826,7 @@
       ],
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
-        "MISSILE_UpdateHfSpiritSpeed"
+        "UpdateHfSpiritSpeed"
       ]
     },
     {

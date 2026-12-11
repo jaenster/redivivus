@@ -360,7 +360,7 @@ static D2RendererFunctionsStrc * RENDERER_RenderedFunctionsSelector[7] = { nullp
 // The renderer selection: log and fail on an empty slot, else make it current. The original
 // expands it into Init and also keeps it as a __fastcall function of its own over the
 // file-scope table (004f4ff0, no callers). codegen-chosen: forced-inline __fastcall selection step
-static D2_FORCEINLINE BOOL __fastcall D2GFX_SelectRendererInline(eD2RendererMode eMode) {
+static D2_FORCEINLINE BOOL __fastcall SelectRendererInline(eD2RendererMode eMode) {
     if (!RENDERER_RenderedFunctionsSelector[eMode]) {
       Fog::Src::LogManager::LogFileWriteStringToFile("Unsupported video mode - %d", eMode);
       return 0;
@@ -430,7 +430,7 @@ BOOL __stdcall Init(HINSTANCE hInstance, WNDPROC pfWndProc, eD2RendererMode eRen
     atexit(ResetViewportThunk);
     eRendererMode = eRenderedMode;
     bD2GFX_Windowed = bWindowed;
-    if (!D2GFX_SelectRendererInline(eRenderedMode)) {
+    if (!SelectRendererInline(eRenderedMode)) {
       return 0;
     }
 

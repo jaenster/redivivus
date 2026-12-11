@@ -113,7 +113,7 @@ static int32_t __stdcall sBinarySearchStatInfoArray(int32_t nStatKey, D2StatInfo
 }
 
 // The stat-array entry with this packed stat key, or nullptr.
-static inline D2StatStrc * STATLIST_FindStatByKeyInline(int32_t nStatKey, D2StatInfoStrc * pStatInfo) {
+static inline D2StatStrc * FindStatByKeyInline(int32_t nStatKey, D2StatInfoStrc * pStatInfo) {
     long nStatIdx = sBinarySearchStatById(pStatInfo, nStatKey);
     if (nStatIdx < 0) {
       return nullptr;
@@ -238,7 +238,7 @@ static void __stdcall sTrackChangedStat(int32_t nShiftedStat, D2StatListExStrc *
 // Binary-searches the base stat array of pStatList for a packed stat key (wStatIndex:wSubIndex = nParam). If found and the ItemStatCost entry has FMIN flag set, the stat list is owned by a player/monster unit, and the raw value is below the minaccr threshold, returns minaccr left-shifted by valshift instead. Otherwise returns the raw stat value, or 0 if not found. Uses a custom calling convention (pStatList in EBX, nParam in EDI).
 static int32_t __stdcall sFindBaseStatWithMinAccr(D2StatListExStrc * pStatList, int32_t nStatKey, D2ItemStatCostTxt * pItemStatCostLine) {
     D2StatInfoStrc* pStatInfo = &pStatList->sStatList.sBaseStats;
-    D2StatStrc* pDVar1 = STATLIST_FindStatByKeyInline(nStatKey, pStatInfo);
+    D2StatStrc* pDVar1 = FindStatByKeyInline(nStatKey, pStatInfo);
     if (!pDVar1) {
       return 0;
     }
@@ -268,7 +268,7 @@ static int32_t __stdcall sGetStatValueByKey(D2StatListExStrc * pStatEx, int32_t 
     const uint32_t nListFlags = pStatEx->sStatList.nFlags;
     D2StatInfoStrc* pStatInfoArray = (nListFlags & 0x80000000) ? &pStatEx->sFullStats : &pStatEx->sStatList.sBaseStats;
 
-    D2StatStrc* pStatInfoRecord = STATLIST_FindStatByKeyInline(nStatKey, pStatInfoArray);
+    D2StatStrc* pStatInfoRecord = FindStatByKeyInline(nStatKey, pStatInfoArray);
     if (!pStatInfoRecord) {
       return 0;
     }
@@ -804,7 +804,7 @@ void __stdcall DispatchUnchangedStatToCallback(D2UnitStrc * pUnit, D2UnitStrc * 
     }
 
     D2StatInfoStrc* pBaseStats = &pDVar2->sStatList.sBaseStats;
-    D2StatStrc* pDVar1 = STATLIST_FindStatByKeyInline(eUnitStat << 0x10, pBaseStats);
+    D2StatStrc* pDVar1 = FindStatByKeyInline(eUnitStat << 0x10, pBaseStats);
     if (!pDVar1) {
       return;
     }
@@ -826,7 +826,7 @@ void __stdcall IterateChangedStats(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, pfnS
 
     for (int nChangedIdx = 0; nChangedIdx < pStatsEx->sChangedStats.wCount; nChangedIdx++) {
       int32_t nStatKey = pStatsEx->sChangedStats.pChangedStatIds[nChangedIdx];
-      D2StatStrc* pStat = STATLIST_FindStatByKeyInline(nStatKey, &pStatsEx->sStatList.sBaseStats);
+      D2StatStrc* pStat = FindStatByKeyInline(nStatKey, &pStatsEx->sStatList.sBaseStats);
       if (!pStat) {
         (*pfnCallback)(pUnit, (nStatKey >> 0x10) & 0xffff, 0, pUnit2);
       } else {
@@ -2582,6 +2582,6 @@ int32_t __fastcall UnitsGetStatValueByType(eD2UnitStat eUnitStat, int32_t nQuery
     return 0;
 }
 
-static void * keep_00624c60 = (0 ? (STATLIST_FindStatByKeyInline(*(int32_t *)0, *(D2StatInfoStrc * *)0), (void *)0) : (void *)0);
+static void * keep_00624c60 = (0 ? (FindStatByKeyInline(*(int32_t *)0, *(D2StatInfoStrc * *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Common::Stats::StatsEx

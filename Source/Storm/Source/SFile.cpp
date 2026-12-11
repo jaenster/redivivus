@@ -414,14 +414,14 @@ void __fastcall AddRefArchiveRecord(D2ArchiveStrc * pArchive) {
 }
 
 // Takes one reference on an MPQ file record (EAX); nothing in 1.14d calls it.
-static void SFILE_AddRefFileRecord(D2MPQFileStrc * pFile) {
+static void AddRefFileRecord(D2MPQFileStrc * pFile) {
     if (pFile) {
       pFile->nRefCount++;
     }
 }
 
 // Takes one reference on an audio-stream record (EAX); nothing in 1.14d calls it.
-static void SFILE_AddRefAudioStream(D2StormAudioStreamRec * pAudioStream) {
+static void AddRefAudioStream(D2StormAudioStreamRec * pAudioStream) {
     if (pAudioStream) {
       pAudioStream->nRefCount++;
     }
@@ -2410,7 +2410,7 @@ static D2_FORCEINLINE uint32_t * SFILE_ListFirstNode(StormLinkStrc * pHead) {
 
 // Whether a record's key at +0x24 is unset or differs from the key of the first node of the list
 // its first field leads to. Unreferenced in 1.14d (keep_ below).
-static BOOL Unreferenced_00417ee0(uint32_t * pRecord) {
+static BOOL Unknown7(uint32_t * pRecord) {
     // codegen-chosen: the first node is fetched twice through the helper, as the test and as the key source
     if (pRecord[9] && SFILE_ListFirstNode(**(StormLinkStrc***)pRecord) && pRecord[9] == SFILE_ListFirstNode(**(StormLinkStrc***)pRecord)[9]) {
       return 0;
@@ -2755,7 +2755,7 @@ void __thiscall TSListUnlinkNode3(StormLinkedListStrc * pThis, StormLinkStrc * p
     pLink->pNext = 0;
 }
 
-StormLinkedListStrc * __fastcall TSList_Construct_00418640(StormLinkedListStrc * pList) {
+StormLinkedListStrc * __fastcall TSListConstruct4(StormLinkedListStrc * pList) {
     TSLink_Construct(&pList->head);
     pList->head.pPrevLink = &pList->head;
     pList->nLinkOffset = 0;
@@ -2781,7 +2781,7 @@ void __thiscall TSListUnlinkNode4(StormLinkedListStrc * pThis, StormLinkStrc * p
     pLink->pNext = 0;
 }
 
-StormLinkedListStrc * __fastcall TSList_Construct_004186b0(StormLinkedListStrc * pList) {
+StormLinkedListStrc * __fastcall TSListConstruct5(StormLinkedListStrc * pList) {
     TSLink_Construct(&pList->head);
     pList->head.pPrevLink = &pList->head;
     pList->nLinkOffset = 0;
@@ -2823,7 +2823,7 @@ void __thiscall TSListUnlinkNode5(StormLinkedListStrc * pThis, StormLinkStrc * p
     pNode->pNext = 0;
 }
 
-StormLinkStrc * __fastcall TSLink_Construct_00418760(StormLinkStrc * pLink) {
+StormLinkStrc * __fastcall TSLinkConstruct6(StormLinkStrc * pLink) {
     TSLink_Construct(pLink);
     return pLink;
 }
@@ -3238,7 +3238,7 @@ void __fastcall CloseStream1(StormLinkedListStrc * pListHead) {
     pSVar1->pNext = 0;
 }
 
-StormLinkedListStrc * __fastcall TSList_Construct_00418ca0(StormLinkedListStrc * pList) {
+StormLinkedListStrc * __fastcall TSListConstruct6(StormLinkedListStrc * pList) {
     TSLink_Construct(&pList->head);
     pList->head.pPrevLink = &pList->head;
     pList->nLinkOffset = 0;
@@ -3788,7 +3788,7 @@ D2MPQFileStrc * * __thiscall AllocFileRecord4(int * * ppArchive, int32_t nInsert
 }
 
 // Drops one reference on an MPQ file record (ESI); at zero frees it. Nothing in 1.14d calls it.
-static void SFILE_ReleaseFileRecord(D2MPQFileStrc * pFile) {
+static void ReleaseFileRecord(D2MPQFileStrc * pFile) {
     if (pFile && !--pFile->nRefCount) {
       FreeFileRecord(pFile);
       SMem::SMemFree(pFile, "delete", -1, 0);
@@ -5350,9 +5350,9 @@ void StaticFiniGSFileStreamRecordList() {
 }
 
 static void * keep_00419bd0 = (0 ? (ReleaseAudioStream(*(D2StormAudioStreamRec * *)0), (void *)0) : (void *)0);
-static void * keep_00415740 = (0 ? (SFILE_AddRefFileRecord(*(D2MPQFileStrc * *)0), (void *)0) : (void *)0);
-static void * keep_00415750 = (0 ? (SFILE_AddRefAudioStream(*(D2StormAudioStreamRec * *)0), (void *)0) : (void *)0);
-static void * keep_00419760 = (0 ? (SFILE_ReleaseFileRecord(*(D2MPQFileStrc * *)0), (void *)0) : (void *)0);
-static void * keep_00417ee0 = (0 ? (Unreferenced_00417ee0(*(uint32_t * *)0), (void *)0) : (void *)0);
+static void * keep_00415740 = (0 ? (AddRefFileRecord(*(D2MPQFileStrc * *)0), (void *)0) : (void *)0);
+static void * keep_00415750 = (0 ? (AddRefAudioStream(*(D2StormAudioStreamRec * *)0), (void *)0) : (void *)0);
+static void * keep_00419760 = (0 ? (ReleaseFileRecord(*(D2MPQFileStrc * *)0), (void *)0) : (void *)0);
+static void * keep_00417ee0 = (0 ? (Unknown7(*(uint32_t * *)0), (void *)0) : (void *)0);
 
 } // namespace Storm::Source::SFile

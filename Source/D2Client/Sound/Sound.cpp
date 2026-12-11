@@ -46,7 +46,7 @@ BOOL __stdcall IsDirectSoundAvailableFor3DSoundItem() {
 
 // JMP thunk: the 3D sound item's click callback. 0047ce40 is referenced only by the item's entry
 // in the escape menu table.
-void __fastcall SOUND_ToggleSoundMixerBinary_For3DSoundItem(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
+void __fastcall ToggleSoundMixerBinaryFor3DSoundItem(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
     ToggleSoundMixerBinary();
 }
 
@@ -58,7 +58,7 @@ BOOL __stdcall IsEaxAvailableForEaxItem() {
 
 // JMP thunk: the EAX item's click callback. 0047cec0 is referenced only by the item's entry in
 // the escape menu table.
-void __fastcall SOUND_CycleSoundMixerMode_ForEaxItem(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
+void __fastcall CycleSoundMixerModeForEaxItem(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
     CycleSoundMixerMode();
 }
 

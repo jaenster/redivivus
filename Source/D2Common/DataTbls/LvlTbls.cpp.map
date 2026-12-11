@@ -4,7 +4,7 @@
   "file": "Source/D2Common/DataTbls/LvlTbls.cpp",
   "functions": [
     {
-      "name": "Unreferenced_0061c530",
+      "name": "GetLvlPrestTxtCount",
       "address": "0061c530",
       "lines": [
         {

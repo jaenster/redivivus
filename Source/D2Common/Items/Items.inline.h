@@ -91,7 +91,7 @@ static D2_FORCEINLINE D2ItemStatCostTxt * ITEMS_GetItemStatCostTxtInline(eD2Unit
 }
 
 // The bit reader of the original's item code, a thin wrapper over Fog's.
-static inline uint32_t BITMANIP_ReadInline(D2BitBufferStrc * pBitBuffer, int32_t nBits) {
+static inline uint32_t BitManipReadInline(D2BitBufferStrc * pBitBuffer, int32_t nBits) {
     return Fog::BitBuffer::ReadUnsigned(pBitBuffer, nBits);
 }
 

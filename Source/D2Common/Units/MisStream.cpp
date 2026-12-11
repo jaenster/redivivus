@@ -93,7 +93,7 @@ void __stdcall FreeMissileStream(D2UnitStrc * pUnit) {
     D2_FREE_POOL_AT(pMemoryPool, pMemoryToFree, ".\\UNITS\\MisStream.cpp", 0x3c);
 }
 
-int32_t __fastcall Return1(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
+int32_t __fastcall CanHitUnit(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
     return 1;
 }
 
@@ -116,7 +116,7 @@ void __stdcall ExecuteHit(D2UnitStrc * pUnit, int32_t eCollisionFlag, uint32_t n
       wY = pPathPoints[nPathIdx].nY;
       eCollision = Collision::CheckCollisionBlockAllWidth(pRoom, wX, wY, nWidth, eCollisionFlag);
       if (eCollision != COLBIT_NONE) {
-        pHitUnit = Collision::CallCollisionFunc(pRoom, wX, wY, (fpMissileSrvDoFuncData)Return1, nullptr, nWidth);
+        pHitUnit = Collision::CallCollisionFunc(pRoom, wX, wY, (fpMissileSrvDoFuncData)CanHitUnit, nullptr, nWidth);
         if (pHitUnit) {
           /* FARPROC lpfn for IsBadCodePtr */ bBadPtr = IsBadCodePtr((FARPROC)nfpHit);
           if (bBadPtr) {

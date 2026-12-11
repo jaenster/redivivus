@@ -82,7 +82,7 @@
       ]
     },
     {
-      "name": "CURSOR_SetCursorDataIndex",
+      "name": "SetCursorDataIndex",
       "address": "00467ee0",
       "lines": [
         {
@@ -92,7 +92,7 @@
       ],
       "namespace": "D2Client::Cursor",
       "calledFunctions": [
-        "CURSOR_SetCursorDataIndex"
+        "SetCursorDataIndex"
       ]
     },
     {

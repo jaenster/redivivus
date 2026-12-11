@@ -154,7 +154,7 @@ D2_INLINE int32_t __fastcall GetGridDivisionSize(D2DrlgLevelStrc * pLevel) {
     return pLevel->eD2LevelId == LEVEL_FrozenTundra ? 5 : 4;
 }
 
-static inline void DRLGOUTROOM_MarkFrigidHighlandsExitInline(D2DrlgLevelStrc * pLevel) {
+static inline void MarkFrigidHighlandsExitInline(D2DrlgLevelStrc * pLevel) {
     D2DrlgLevelDataWildernessLevel* pWildData = pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData;
     int nX = pWildData->nGridCoordsWidth - 2;
     int nY = pWildData->nGridCoordsHeight - 3;
@@ -212,7 +212,7 @@ void __stdcall PlaceAct5RoadPath(D2DrlgLevelStrc * pLevel) {
     } while (pVertex != pWildData->pVertices);
 
     if (pLevel->eD2LevelId == LEVEL_FrigidHighlands) {
-      DRLGOUTROOM_MarkFrigidHighlandsExitInline(pLevel);
+      MarkFrigidHighlandsExitInline(pLevel);
     }
 }
 
@@ -392,7 +392,7 @@ void __stdcall PlaceAct5SceneryPresets(D2DrlgLevelStrc * pLevel) {
 }
 
 // Swaps the grid cell's Bloody Foothills preset (0x393..0x39a) for its variant 0x10 further on; TRUE when it did.
-static inline BOOL DRLGOUTROOM_SpawnFoothillsVariantInline(D2DrlgLevelStrc * pLevel, int nGridX, int nGridY) {
+static inline BOOL SpawnFoothillsVariantInline(D2DrlgLevelStrc * pLevel, int nGridX, int nGridY) {
     int nPresetId = Outdoors::GetPresetCoordFromGrid(pLevel, nGridX, nGridY);
     if (nPresetId >= 0x393 && nPresetId <= 0x39a) {
       Outdoors::SpawnOutdoorLevelPresetEx(pLevel, nGridX, nGridY, nPresetId + 0x10, -1, 0);
@@ -433,7 +433,7 @@ static void sPlaceAct5BloodyFoothillsRandomPresets(D2DrlgLevelStrc * pLevel) {
 
       nGridX = Seed::UnitGetModuloFromSeed(&pLevel->sSeed, pLevelData->nGridCoordsWidth / 2) * 2;
       nGridY = Seed::UnitGetModuloFromSeed(&pLevel->sSeed, pLevelData->nGridCoordsHeight / 2) * 2;
-      if (DRLGOUTROOM_SpawnFoothillsVariantInline(pLevel, nGridX, nGridY)) {
+      if (SpawnFoothillsVariantInline(pLevel, nGridX, nGridY)) {
         nPlacedCount++;
       }
 
@@ -452,7 +452,7 @@ static void sPlaceAct5BloodyFoothillsRandomPresets(D2DrlgLevelStrc * pLevel) {
       for (nXIter = 0; nXIter < pLevelData->nGridCoordsWidth && nPlacedCount < 3; nXIter++) {
         nGridWidth = (int)(nXIter + nStartX * 2) % pLevelData->nGridCoordsWidth;
         nY = (int)(nAttempts + nStartY * 2) % pLevelData->nGridCoordsHeight;
-        if (DRLGOUTROOM_SpawnFoothillsVariantInline(pLevel, nGridWidth, nY)) {
+        if (SpawnFoothillsVariantInline(pLevel, nGridWidth, nY)) {
           nPlacedCount++;
         }
       }
@@ -558,7 +558,7 @@ void __fastcall InitAct5OutdoorLevel(D2DrlgLevelStrc * pLevel) {
 }
 
 static void * keep_0067db00 = (0 ? (sSpawnPresetIfGridFlagged(*(D2DrlgLevelStrc * *)0, *(D2DrlgLevelDataWildernessLevel * *)0, *(int *)0, *(int *)0, *(int *)0), (void *)0) : (void *)0);
-static void * keep_0067dca0 = (0 ? (DRLGOUTROOM_MarkFrigidHighlandsExitInline(*(D2DrlgLevelStrc * *)0), (void *)0) : (void *)0);
-static void * keep_0067e210 = (0 ? (DRLGOUTROOM_SpawnFoothillsVariantInline(*(D2DrlgLevelStrc * *)0, *(int *)0, *(int *)0), (void *)0) : (void *)0);
+static void * keep_0067dca0 = (0 ? (MarkFrigidHighlandsExitInline(*(D2DrlgLevelStrc * *)0), (void *)0) : (void *)0);
+static void * keep_0067e210 = (0 ? (SpawnFoothillsVariantInline(*(D2DrlgLevelStrc * *)0, *(int *)0, *(int *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Common::Drlg::OutSiege

@@ -54,7 +54,7 @@
       ]
     },
     {
-      "name": "CUNIT_GetServerSideHashTable",
+      "name": "GetServerSideHashTable",
       "address": "00463920",
       "lines": [
         {
@@ -64,7 +64,7 @@
       ],
       "namespace": "D2Client::UNIT::CUnit",
       "calledFunctions": [
-        "CUNIT_GetServerSideHashTable"
+        "GetServerSideHashTable"
       ],
       "paramStorage": [
         [
@@ -74,7 +74,7 @@
       ]
     },
     {
-      "name": "CUNIT_GetClientSideHashTable",
+      "name": "GetClientSideHashTable",
       "address": "00463930",
       "lines": [
         {
@@ -84,7 +84,7 @@
       ],
       "namespace": "D2Client::UNIT::CUnit",
       "calledFunctions": [
-        "CUNIT_GetClientSideHashTable"
+        "GetClientSideHashTable"
       ],
       "paramStorage": [
         [
@@ -367,7 +367,7 @@
       ]
     },
     {
-      "name": "CUNIT_RemoveWarpFromRoom",
+      "name": "RemoveWarpFromRoom",
       "address": "00463c60",
       "lines": [
         {
@@ -377,7 +377,7 @@
       ],
       "namespace": "D2Client::UNIT::CUnit",
       "calledFunctions": [
-        "CUNIT_RemoveWarpFromRoom"
+        "RemoveWarpFromRoom"
       ]
     },
     {
@@ -1867,7 +1867,7 @@
       ]
     },
     {
-      "name": "CUNIT_PlayOverlaySound",
+      "name": "PlayOverlaySound",
       "address": "00464e20",
       "lines": [
         {
@@ -1877,7 +1877,7 @@
       ],
       "namespace": "D2Client::UNIT::CUnit",
       "calledFunctions": [
-        "CUNIT_PlayOverlaySound"
+        "PlayOverlaySound"
       ]
     },
     {

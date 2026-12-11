@@ -46,7 +46,7 @@ TSLink<::CELLIST>* __fastcall NextLink2(TSLink<::CELLIST>* pThis, int, intptr_t 
 
 // TSLink<CELLIST>::Next: the next node, or NULL at the list terminator.
 // 00601c60 is an out-of-line COMDAT copy with no callers.
-::CELLIST * __fastcall Unreferenced_00601c60(TSLink<::CELLIST> * pLink) {
+::CELLIST * __fastcall GameNext(TSLink<::CELLIST> * pLink) {
     return pLink->m_next <= 0 ? 0 : (::CELLIST*)pLink->m_next;
 }
 
@@ -74,7 +74,7 @@ template<> TSExplicitList<::CELLIST, -572662307>* TSGrowableArray<TSExplicitList
 
 // TSLink<CELLIST>::Next: the next node, or NULL at the list terminator.
 // 00601ce0 is an out-of-line COMDAT copy with no callers.
-::CELLIST * __fastcall Unreferenced_00601ce0(TSLink<::CELLIST> * pLink) {
+::CELLIST * __fastcall GameNext2(TSLink<::CELLIST> * pLink) {
     return pLink->m_next <= 0 ? 0 : (::CELLIST*)pLink->m_next;
 }
 
@@ -87,7 +87,7 @@ template<> uint32_t TSHashTable<CELLIST, HASHKEY_NONE>::CalcSlot(uint32_t dwHash
 }
 
 // Returns 4. Unreferenced in 1.14d.
-int Unreferenced_00601d10() {
+int Unknown8() {
     return 4;
 }
 
@@ -106,24 +106,24 @@ TSLink<::CELLIST>* __fastcall NextLink3(TSLink<::CELLIST>* pThis, int, intptr_t 
 
 // A base pointer plus a byte offset, as the list templates address a node's link.
 // 00601da0 and 00601de0 are out-of-line COMDAT copies with no callers.
-uint8_t * __fastcall Unreferenced_00601da0(uint8_t * pBase, intptr_t nOffset) {
+uint8_t * __fastcall ApplyLinkOffset(uint8_t * pBase, intptr_t nOffset) {
     return pBase + nOffset;
 }
 
-uint8_t * __fastcall Unreferenced_00601de0(uint8_t * pBase, intptr_t nOffset) {
+uint8_t * __fastcall ApplyLinkOffset2(uint8_t * pBase, intptr_t nOffset) {
     return pBase + nOffset;
 }
 
 // Points an empty list's terminator at itself; same code as LogManager's TSListInitTerminator.
 // 00601df0 and 00601e10 are out-of-line COMDAT copies with no callers.
-intptr_t __fastcall Unreferenced_00601df0(StormLinkedListStrc * pList) {
+intptr_t __fastcall InitTerminator3(StormLinkedListStrc * pList) {
     StormLinkStrc* pSVar1 = &pList->head;
     pSVar1->pPrevLink = pSVar1;
     pList->head.pNext = ~(uintptr_t)pSVar1;
     return ~(uintptr_t)pSVar1;
 }
 
-intptr_t __fastcall Unreferenced_00601e10(StormLinkedListStrc * pList) {
+intptr_t __fastcall InitTerminator4(StormLinkedListStrc * pList) {
     StormLinkStrc* pSVar1 = &pList->head;
     pSVar1->pPrevLink = pSVar1;
     pList->head.pNext = ~(uintptr_t)pSVar1;
@@ -175,7 +175,7 @@ template<> TSLink<::CELLIST>* TSExplicitList<CELLIST, -572662307>::Link(::CELLIS
 
 // The TSLink constructor: an unlinked link; same code as LogManager's TSLinkConstruct.
 // 00602130 is an out-of-line COMDAT copy with no callers.
-uint32_t * __fastcall Unreferenced_00602130(uint32_t * pData) {
+uint32_t * __fastcall InitLink(uint32_t * pData) {
     *pData = 0;
     pData[1] = 0;
     return pData;
@@ -197,7 +197,7 @@ template<> void __fastcall TSExplicitList<CELLIST, -572662307>::LinkedListUnlink
 
 // The TSLink constructor: an unlinked link; same code as LogManager's TSLinkConstruct.
 // 00602180 is an out-of-line COMDAT copy with no callers.
-uint32_t * __fastcall Unreferenced_00602180(uint32_t * pData) {
+uint32_t * __fastcall InitLink2(uint32_t * pData) {
     *pData = 0;
     pData[1] = 0;
     return pData;
@@ -290,7 +290,7 @@ template<> void TSExportTableSync<CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCrit
 
 // The TSLink constructor: an unlinked link; same code as LogManager's TSLinkConstruct.
 // 00602420 is an out-of-line COMDAT copy with no callers.
-uint32_t * __fastcall Unreferenced_00602420(uint32_t * pData) {
+uint32_t * __fastcall InitLink3(uint32_t * pData) {
     *pData = 0;
     pData[1] = 0;
     return pData;
@@ -436,7 +436,7 @@ template void TSExplicitList<CELLIST, -572662307>::ChangeLinkOffset(int32_t nLin
 
 // The list constructor: an empty list with link offset 0.
 // 00602710 is an out-of-line COMDAT copy with no callers.
-StormLinkedListStrc * __fastcall Unreferenced_00602710(StormLinkedListStrc * pList) {
+StormLinkedListStrc * __fastcall InitList3(StormLinkedListStrc * pList) {
     StormLinkStrc* pSVar1 = &pList->head;
     pSVar1->pPrevLink = 0;
     pSVar1->pNext = 0;
@@ -867,14 +867,14 @@ template<> void* __fastcall TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NO
 
 // Zeroes the four words after the first; same code as TSExplicitList<SGAMEDATA>::Unknown1.
 // 00603530 is an out-of-line COMDAT copy with no callers.
-uint32_t * __fastcall Unreferenced_00603530(uint32_t * param_1) {
+uint32_t * __fastcall Unknown9(uint32_t * param_1) {
     memset(param_1 + 1, 0, sizeof(uint32_t[4]));
     return param_1;
 }
 
 // The list constructor: an empty list with link offset 0.
 // 00603550 is an out-of-line COMDAT copy with no callers.
-StormLinkedListStrc * __fastcall Unreferenced_00603550(StormLinkedListStrc * pList) {
+StormLinkedListStrc * __fastcall InitList2(StormLinkedListStrc * pList) {
     StormLinkStrc* pSVar1 = &pList->head;
     pSVar1->pPrevLink = 0;
     pSVar1->pNext = 0;

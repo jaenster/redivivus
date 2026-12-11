@@ -163,7 +163,7 @@ static void sScrollNpcMenuList(D2DialogStrc * pDialog, int32_t nScrollDelta) {
 }
 
 // Selects the dialog's first line that can be clicked.
-static D2_FORCEINLINE void DIALOG_SelectFirstClickableLine(D2DialogStrc * pDialog) {
+static D2_FORCEINLINE void SelectFirstClickableLine(D2DialogStrc * pDialog) {
     for (int nLine = 0; nLine < pDialog->nSubCounter; nLine++) {
       if (pDialog->aStringData[nLine].nCallbackParam) {
         pDialog->nSelectedLine = nLine;
@@ -673,7 +673,7 @@ void __stdcall InputDialogEnterKey(D2UIMouseMsgStrc * pMsg) {
 
     iSelectedLine = pDialog->nSelectedLine;
     if (iSelectedLine < 0 || iSelectedLine >= pDialog->nSubCounter) {
-      DIALOG_SelectFirstClickableLine(pDialog);
+      SelectFirstClickableLine(pDialog);
     } else {
       pfnCallback = pDialog->aStringData[iSelectedLine].fpOnClick;
       if (pfnCallback) {
@@ -1269,7 +1269,7 @@ void __stdcall ClearReceivedQuestAvailabilityPacket() {
     bReceivedQuestAvailabilityPacket = 0;
 }
 
-static void * keep_004b7150 = (0 ? (DIALOG_SelectFirstClickableLine(*(D2DialogStrc * *)0), (void *)0) : (void *)0);
+static void * keep_004b7150 = (0 ? (SelectFirstClickableLine(*(D2DialogStrc * *)0), (void *)0) : (void *)0);
 static void * keep_004b7bc0 = (0 ? (InitDialog(*(D2DialogStrc * *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Client::UI::Dialog

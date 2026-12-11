@@ -381,7 +381,7 @@
       ]
     },
     {
-      "name": "AUTOMAP_SubtractScroll",
+      "name": "SubtractScroll",
       "address": "00457810",
       "lines": [
         {
@@ -391,11 +391,11 @@
       ],
       "namespace": "D2Client::UI::Automap",
       "calledFunctions": [
-        "AUTOMAP_SubtractScroll"
+        "SubtractScroll"
       ]
     },
     {
-      "name": "Unreferenced_00457830",
+      "name": "ApplyScaleAndScroll",
       "address": "00457830",
       "lines": [
         {

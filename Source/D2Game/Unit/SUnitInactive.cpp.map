@@ -962,7 +962,7 @@
       ]
     },
     {
-      "name": "SUNITINACTIVE_ShouldRestoreItem_Unref_00541970",
+      "name": "ShouldRestoreItem",
       "address": "00541970",
       "lines": [
         {

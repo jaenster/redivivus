@@ -1388,7 +1388,7 @@
         "D2CheckExpansionGame",
         "sprintf",
         "ImageLoadDC6Ex",
-        "ESCMENU_LoadLocalizedImages_HaltTail"
+        "LoadLocalizedImagesHaltTail"
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
@@ -1408,7 +1408,7 @@
       ]
     },
     {
-      "name": "ESCMENU_LoadLocalizedImages_HaltTail",
+      "name": "LoadLocalizedImagesHaltTail",
       "address": "0047dbce",
       "lines": [
         {
@@ -1419,7 +1419,7 @@
       "namespace": "D2Client::UI::EscMenu",
       "calledFunctions": [
         "UnrecoverableInternalErrorHalt",
-        "ESCMENU_LoadLocalizedImages_HaltTail",
+        "LoadLocalizedImagesHaltTail",
         "GetInstructionPointer",
         "exit"
       ],
@@ -1479,7 +1479,7 @@
         "UnrecoverableInternalErrorHalt",
         "exit",
         "DC6FreeAndDelete",
-        "ESCMENU_FreeLoadedImages_HaltTail"
+        "FreeLoadedImagesHaltTail"
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
@@ -1499,7 +1499,7 @@
       ]
     },
     {
-      "name": "ESCMENU_FreeLoadedImages_HaltTail",
+      "name": "FreeLoadedImagesHaltTail",
       "address": "0047df15",
       "lines": [
         {
@@ -1510,7 +1510,7 @@
       "namespace": "D2Client::UI::EscMenu",
       "calledFunctions": [
         "UnrecoverableInternalErrorHalt",
-        "ESCMENU_FreeLoadedImages_HaltTail",
+        "FreeLoadedImagesHaltTail",
         "GetInstructionPointer",
         "exit"
       ],

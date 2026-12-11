@@ -175,7 +175,7 @@
       ]
     },
     {
-      "name": "NET_SID_CLIENT_IsValidStringTail",
+      "name": "IsValidStringTail",
       "address": "00520a80",
       "lines": [
         {
@@ -185,7 +185,7 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_IsValidStringTail"
+        "IsValidStringTail"
       ],
       "paramStorage": [
         [

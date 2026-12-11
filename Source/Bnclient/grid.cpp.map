@@ -200,7 +200,7 @@
       ]
     },
     {
-      "name": "NET_SID_CLIENT_FreeKeyStrings",
+      "name": "FreeKeyStrings",
       "address": "00523420",
       "lines": [
         {
@@ -210,7 +210,7 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_FreeKeyStrings"
+        "FreeKeyStrings"
       ],
       "usedTypes": [],
       "paramStorage": [

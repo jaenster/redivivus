@@ -820,7 +820,7 @@ static void __stdcall ReleaseTempBuffer(int32_t bShared, void * pBuf) {
 }
 
 // Two byte ranges of the same length overlap.
-static inline BOOL SCOMP_RangesOverlap(uint8_t* pA, uint8_t* pB, uint32_t nSize) {
+static inline BOOL RangesOverlap(uint8_t* pA, uint8_t* pB, uint32_t nSize) {
     return pA + nSize > pB && pB + nSize > pA;
 }
 
@@ -877,7 +877,7 @@ BOOL __stdcall SCompCompress(uint8_t * pDst, uint32_t * pnDstLen, uint32_t * pSr
 
     int32_t bTempBufShared = 0;
     uint8_t* pWorkBuf = nullptr;
-    if (nPasses >= 2 || SCOMP_RangesOverlap(pDst, (uint8_t*)pSrc, nSrcLen) && nPasses) {
+    if (nPasses >= 2 || RangesOverlap(pDst, (uint8_t*)pSrc, nSrcLen) && nPasses) {
       pWorkBuf = (uint8_t*)AllocDecompressBuffer(nSrcLen, &bTempBufShared);
     }
 
@@ -888,8 +888,8 @@ BOOL __stdcall SCompCompress(uint8_t * pDst, uint32_t * pnDstLen, uint32_t * pSr
       if (paSCompCompressCodecTable[i].dwMethodMask & nMethodMask) {
         nPasses--;
         uint8_t* pOut = (nPasses & 1) ? pWorkBuf : pDst + 1;
-        if (SCOMP_RangesOverlap(pOut, pIn, nInSize)) {
-          pOut = SCOMP_RangesOverlap(pOut, pWorkBuf, nInSize) ? pDst + 1 : pWorkBuf;
+        if (RangesOverlap(pOut, pIn, nInSize)) {
+          pOut = RangesOverlap(pOut, pWorkBuf, nInSize) ? pDst + 1 : pWorkBuf;
         }
         uint32_t nOutSize = nInSize - 1;
         paSCompCompressCodecTable[i].pfnCodec((short*)pOut, &nOutSize, (short*)pIn, nInSize, &nLevel, dwUserData);
@@ -965,7 +965,7 @@ BOOL __stdcall SCompDecompress(uint32_t * pDst, uint32_t * pnDstSize, uint32_t *
 
     int32_t bTempBufShared = 0;
     uint32_t* pWorkBuf = nullptr;
-    if (nOperations >= 2 || (SCOMP_RangesOverlap((uint8_t*)pDst, (uint8_t*)pSrc, nSrcSizeIn) && nOperations)) {
+    if (nOperations >= 2 || (RangesOverlap((uint8_t*)pDst, (uint8_t*)pSrc, nSrcSizeIn) && nOperations)) {
       pWorkBuf = AllocDecompressBuffer(nDestSize, &bTempBufShared);
     }
 
@@ -976,8 +976,8 @@ BOOL __stdcall SCompDecompress(uint32_t * pDst, uint32_t * pnDstSize, uint32_t *
       if (dwMethods & paSCompDecompressCodecTable[i].dwMethodMask) {
         --nOperations;
         uint8_t* pTarget = (nOperations & 1) ? (uint8_t*)pWorkBuf : (uint8_t*)pDst;
-        if (SCOMP_RangesOverlap(pTarget, pCurrent, nCurrentSize)) {
-          pTarget = SCOMP_RangesOverlap(pTarget, (uint8_t*)pWorkBuf, nCurrentSize) ? (uint8_t*)pDst : (uint8_t*)pWorkBuf;
+        if (RangesOverlap(pTarget, pCurrent, nCurrentSize)) {
+          pTarget = RangesOverlap(pTarget, (uint8_t*)pWorkBuf, nCurrentSize) ? (uint8_t*)pDst : (uint8_t*)pWorkBuf;
         }
 
         uint32_t nTargetSize = nDestSize;
@@ -1005,7 +1005,7 @@ BOOL __stdcall FreeTempBuffer() {
     return 1;
 }
 
-void __fastcall Unreferenced_0041e8f0(StormLinkStrc * pLink) {
+void __fastcall Unknown1(StormLinkStrc * pLink) {
     pLink->pPrevLink = 0;
     pLink->pNext = 0;
 }

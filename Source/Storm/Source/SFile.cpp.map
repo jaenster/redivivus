@@ -523,7 +523,7 @@
       ]
     },
     {
-      "name": "SFILE_AddRefFileRecord",
+      "name": "AddRefFileRecord",
       "address": "00415740",
       "lines": [
         {
@@ -534,7 +534,7 @@
       "namespace": "Storm::Source::SFile"
     },
     {
-      "name": "SFILE_AddRefAudioStream",
+      "name": "AddRefAudioStream",
       "address": "00415750",
       "lines": [
         {
@@ -3182,7 +3182,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00417ee0",
+      "name": "Unknown7",
       "address": "00417ee0",
       "lines": [
         {
@@ -3647,7 +3647,7 @@
       ]
     },
     {
-      "name": "TSList_Construct_00418640",
+      "name": "TSListConstruct4",
       "address": "00418640",
       "lines": [
         {
@@ -3689,7 +3689,7 @@
       ]
     },
     {
-      "name": "TSList_Construct_004186b0",
+      "name": "TSListConstruct5",
       "address": "004186b0",
       "lines": [
         {
@@ -3791,7 +3791,7 @@
       ]
     },
     {
-      "name": "TSLink_Construct_00418760",
+      "name": "TSLinkConstruct6",
       "address": "00418760",
       "lines": [
         {
@@ -4308,7 +4308,7 @@
       ]
     },
     {
-      "name": "TSList_Construct_00418ca0",
+      "name": "TSListConstruct6",
       "address": "00418ca0",
       "lines": [
         {
@@ -5097,7 +5097,7 @@
       ]
     },
     {
-      "name": "SFILE_ReleaseFileRecord",
+      "name": "ReleaseFileRecord",
       "address": "00419760",
       "lines": [
         {

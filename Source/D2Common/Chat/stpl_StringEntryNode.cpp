@@ -15,11 +15,11 @@ template<> TSExplicitList<::StringEntryNode, -572662307>* TSGrowableArray<TSExpl
 
 // Returns 4; same code as TSGrowableArray<TSExplicitList<SGAMEDATA>>::Unknown1.
 // 0060e0d0 and 0060e100 are out-of-line COMDAT copies with no callers.
-int __fastcall Unreferenced_0060e0d0() {
+int __fastcall Unknown11() {
     return 4;
 }
 
-int __fastcall Unreferenced_0060e100() {
+int __fastcall Unknown12() {
     return 4;
 }
 
@@ -38,7 +38,7 @@ template<> TSLink<::StringEntryNode>* TSLink<StringEntryNode>::NextLink(intptr_t
 
 // TSLink<StringEntryNode>::Next: the next node, or NULL at the list terminator.
 // 0060e1a0 is an out-of-line COMDAT copy with no callers.
-::StringEntryNode * __fastcall Unreferenced_0060e1a0(TSLink<::StringEntryNode> * pLink) {
+::StringEntryNode * __fastcall GameNext3(TSLink<::StringEntryNode> * pLink) {
     return pLink->m_next <= 0 ? 0 : (::StringEntryNode*)pLink->m_next;
 }
 
@@ -52,20 +52,20 @@ template<> uint32_t TSHashTable<StringEntryNode, HASHKEY_STRI>::CalcSlot(uint32_
 
 // TSLink<StringEntryNode>::Next: the next node, or NULL at the list terminator.
 // 0060e240 is an out-of-line COMDAT copy with no callers.
-::StringEntryNode * __fastcall Unreferenced_0060e240(TSLink<::StringEntryNode> * pLink) {
+::StringEntryNode * __fastcall GameNext4(TSLink<::StringEntryNode> * pLink) {
     return pLink->m_next <= 0 ? 0 : (::StringEntryNode*)pLink->m_next;
 }
 
 // Points an empty list's terminator at itself; same code as LogManager's TSListInitTerminator.
 // 0060e260 and 0060e270 are out-of-line COMDAT copies with no callers.
-intptr_t __fastcall Unreferenced_0060e260(TSExplicitList<::StringEntryNode, -572662307> * pList) {
+intptr_t __fastcall InitTerminator6(TSExplicitList<::StringEntryNode, -572662307> * pList) {
     TSLink<::StringEntryNode>* pLink = &pList->m_terminator;
     pLink->m_prevlink = pLink;
     pList->m_terminator.m_next = ~(uintptr_t)pLink;
     return ~(uintptr_t)pLink;
 }
 
-intptr_t __fastcall Unreferenced_0060e270(TSExplicitList<::StringEntryNode, -572662307> * pList) {
+intptr_t __fastcall InitTerminator7(TSExplicitList<::StringEntryNode, -572662307> * pList) {
     TSLink<::StringEntryNode>* pLink = &pList->m_terminator;
     pLink->m_prevlink = pLink;
     pList->m_terminator.m_next = ~(uintptr_t)pLink;
@@ -74,7 +74,7 @@ intptr_t __fastcall Unreferenced_0060e270(TSExplicitList<::StringEntryNode, -572
 
 // A base pointer plus a byte offset, as the list templates address a node's link.
 // 0060e280 is an out-of-line COMDAT copy with no callers.
-uint8_t * __fastcall Unreferenced_0060e280(uint8_t * pBase, intptr_t nOffset) {
+uint8_t * __fastcall Unknown13(uint8_t * pBase, intptr_t nOffset) {
     return pBase + nOffset;
 }
 

@@ -4,7 +4,7 @@
   "file": "Source/D2Game/Skills/SkillEMonst.cpp",
   "functions": [
     {
-      "name": "SKILLEMONST_GetThornsPercent",
+      "name": "GetThornsPercent",
       "address": "005d1080",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillEMonst",
       "calledFunctions": [
-        "SKILLEMONST_GetThornsPercent"
+        "GetThornsPercent"
       ],
       "paramStorage": [
         [
@@ -170,7 +170,7 @@
       ]
     },
     {
-      "name": "SKILLEMONST_EndInfernoChannel",
+      "name": "EndInfernoChannel",
       "address": "005d1320",
       "lines": [
         {
@@ -180,7 +180,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillEMonst",
       "calledFunctions": [
-        "SKILLEMONST_EndInfernoChannel"
+        "EndInfernoChannel"
       ],
       "paramStorage": [
         [

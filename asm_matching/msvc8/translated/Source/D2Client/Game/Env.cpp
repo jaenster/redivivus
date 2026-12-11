@@ -155,7 +155,7 @@ void __stdcall LoadCustomSettingsPerAreaAct5() {
 }
 
 // Act V: the blizzard state; turning it on starts the transition into the storm.
-static inline void WEATHER_SetBlizzardState(int bBlizzard) {
+static inline void SetBlizzardState(int bBlizzard) {
     gnWeatherStateAct5 = bBlizzard;
     if (bBlizzard) {
       TransitionState(2);
@@ -262,7 +262,7 @@ static int __stdcall UpdateStateAct5(int bForceDisable) {
       return 0;
     }
 
-    WEATHER_SetBlizzardState(bBlizzardWeather);
+    SetBlizzardState(bBlizzardWeather);
     sSetEnabledState(bForceDisable, 1);
     return 0;
 }
@@ -822,7 +822,7 @@ void __stdcall DrawParticles() {
 
 // The blizzard whiteout: a solid rect in colour 0xff over the play area above the control panel,
 // clear of an open side panel.
-static void WEATHER_DrawBlizzardWhiteout() {
+static void DrawBlizzardWhiteout() {
     int nRight = UI::ui::ScreenSizeX;
     int nLeft = 0;
     int nBottom = UI::Inv::ScreenSizeY - 0x2f;
@@ -948,7 +948,7 @@ void __stdcall OverlayWeather() {
       }
 
       if (GAME::Rendering::fps >= 10) {
-        WEATHER_DrawBlizzardWhiteout();
+        DrawBlizzardWhiteout();
         return;
       }
     }
@@ -1250,7 +1250,7 @@ int __fastcall ApproximateDistance(int nDeltaX, int nDeltaY) {
     return (uint32_t)(nAbsY * 0x3d7 + nAbsX * 0x197) >> 10;
 }
 
-static void * keep_00472530 = (0 ? (WEATHER_SetBlizzardState(*(int *)0), (void *)0) : (void *)0);
+static void * keep_00472530 = (0 ? (SetBlizzardState(*(int *)0), (void *)0) : (void *)0);
 static void * keep_00473720 = (0 ? (GetCurrentLevelRainMud(*(BOOL * *)0, *(BOOL * *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Client::Draw::Weather

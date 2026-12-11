@@ -251,7 +251,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0060e6d0",
+      "name": "GameNext5",
       "address": "0060e6d0",
       "lines": [
         {
@@ -337,7 +337,7 @@
       "dh": "a6a623c9"
     },
     {
-      "name": "Unreferenced_0060e870",
+      "name": "Constructor3",
       "address": "0060e870",
       "lines": [
         {

@@ -85,7 +85,7 @@ void __fastcall UpdateTileVisibilityBounds(D2DrawFloorStrc * pDrawFloor, int, D2
 }
 
 // Lights every cell of an 8x8 floor light grid at full white.
-static D2_FORCEINLINE void DRAW_SetFloorLightGridFullBright(D2GfxLightExStrc * pLightGrid) {
+static D2_FORCEINLINE void SetFloorLightGridFullBright(D2GfxLightExStrc * pLightGrid) {
     for (int nRow = 0; nRow < 8; nRow++) {
       for (int nCol = 0; nCol < 8; nCol++) {
         pLightGrid->sLight.nIntensity = 0xff;
@@ -308,7 +308,7 @@ void __fastcall DrawFloorTile(D2DrawFloorStrc * pFloor, int, D2DrlgTileDataStrc 
     D2GfxLightExStrc aFloorLightGrid6x6[36];
     if (Rendering::GetCurrentEngine() < 4) {
       if (pTile->nFlags & 0x100U) {
-        DRAW_SetFloorLightGridFullBright(aFloorLightGrid8x8);
+        SetFloorLightGridFullBright(aFloorLightGrid8x8);
       } else {
         sGetIntensityFlagsForTile(nWorldX, nWorldY, 0, aFloorLightGrid8x8);
       }
@@ -584,6 +584,6 @@ void __fastcall DRoofDraw(D2GameViewStrc * pGameView) {
     }
 }
 
-static void * keep_004ddec0 = (0 ? (DRAW_SetFloorLightGridFullBright(*(D2GfxLightExStrc * *)0), (void *)0) : (void *)0);
+static void * keep_004ddec0 = (0 ? (SetFloorLightGridFullBright(*(D2GfxLightExStrc * *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Client::GAME::Draw

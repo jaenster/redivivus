@@ -4,7 +4,7 @@
   "file": "Source/D2Game/Monster/Ai/AiUtil.cpp",
   "functions": [
     {
-      "name": "MONSTER_GetSpawnCoordList",
+      "name": "GetSpawnCoordList",
       "address": "005dc360",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "MONSTER_GetSpawnCoordList"
+        "GetSpawnCoordList"
       ],
       "paramStorage": [
         [

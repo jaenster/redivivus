@@ -2444,7 +2444,7 @@ void __stdcall FreeLobbyChatForms() {
 
 // Converts a Unix time (seconds since 1970) to a FILETIME (100 ns ticks since 1601). 0043e180 is
 // the out-of-line copy, with no callers; DisplayTimestampedMessage expands it.
-static inline void CHATDLG_UnixTimeToFileTime(uint32_t nUnixTime, FILETIME * pFileTime) {
+static inline void UnixTimeToFileTime(uint32_t nUnixTime, FILETIME * pFileTime) {
     *pFileTime = d2_bits_as<FILETIME>(((uint64_t)nUnixTime + 11644473600ULL) * 10000000);
 }
 
@@ -2621,7 +2621,7 @@ int __fastcall DisplayTimestampedMessage(uint32_t nUnixTime, char * pszMessage) 
       exit(-1);
     }
     if (nUnixTime) {
-      CHATDLG_UnixTimeToFileTime(nUnixTime, &utcFileTime);
+      UnixTimeToFileTime(nUnixTime, &utcFileTime);
       FileTimeToLocalFileTime(&utcFileTime, &localFileTime);
       sFormatFileTimeToDate(szDateStr, 0x40, &localFileTime);
       sStoreData(szDateStr, 0, 0);
@@ -5355,7 +5355,7 @@ void StaticInitGbChatLobbyInitialize() {
     gbChatLobbyInitialize = Storm::Source::SSTR::SStrHash("Game Time", 0, 0);
 }
 
-static void * keep_0043e180 = (0 ? (CHATDLG_UnixTimeToFileTime(*(uint32_t *)0, *(FILETIME * *)0), (void *)0) : (void *)0);
+static void * keep_0043e180 = (0 ? (UnixTimeToFileTime(*(uint32_t *)0, *(FILETIME * *)0), (void *)0) : (void *)0);
 static void * keep_0043e2e0 = (0 ? (sFreeChatMsgNode(*(void * * *)0), (void *)0) : (void *)0);
 static void * keep_0043f8a0 = (0 ? (SafeDefaultChannel(*(char * *)0), (void *)0) : (void *)0);
 

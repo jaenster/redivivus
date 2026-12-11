@@ -63,7 +63,7 @@
       ]
     },
     {
-      "name": "SUNIT_FillWarpData",
+      "name": "FillWarpData",
       "address": "00552de0",
       "lines": [
         {
@@ -73,7 +73,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnit",
       "calledFunctions": [
-        "SUNIT_FillWarpData"
+        "FillWarpData"
       ],
       "paramStorage": [
         [
@@ -2794,7 +2794,7 @@
         "GetInventoryRecordId",
         "GetYPos",
         "GetXPos",
-        "Debug",
+        "CheckDebug",
         "RemoveItem",
         "FreeServerUnit",
         "INVENTORYGetHandItem"

@@ -96,7 +96,7 @@ static void __fastcall InsertNodeAtTail(D3DSubtileCacheNodeStrc * pNode, D3DSubt
 }
 
 // Appends a node to the tail of the free list. Unreferenced in 1.14d.
-static void D3DSUBTILE_AppendNodeToFreeTail(D3DSubtileCacheStrc * pCache, D3DSubtileCacheNodeStrc * pNode) {
+static void AppendNodeToFreeTail(D3DSubtileCacheStrc * pCache, D3DSubtileCacheNodeStrc * pNode) {
     if (!pCache->pFreeHead) {
       pCache->pFreeHead = pNode;
     } else {
@@ -108,7 +108,7 @@ static void D3DSUBTILE_AppendNodeToFreeTail(D3DSubtileCacheStrc * pCache, D3DSub
 }
 
 // Expanded inline by its callers; 1.14d also keeps an unreferenced out-of-line copy (keep_ below).
-static inline D3DSubtileCacheNodeStrc* D3DSUBTILE_PopFreeHeadInline(D3DSubtileCacheStrc * pCache) {
+static inline D3DSubtileCacheNodeStrc* PopFreeHeadInline(D3DSubtileCacheStrc * pCache) {
     D3DSubtileCacheNodeStrc* pNode = pCache->pFreeHead;
     if (!pNode) {
       return 0;
@@ -254,7 +254,7 @@ void __fastcall InvalidateByIndex(D3DSubtileCacheStrc * pCache, int nTileIndex) 
     pCache->nUsedCount--;
 }
 
-static inline D3DSubtileCacheNodeStrc* __fastcall D3DSUBTILE_PopUsedHead(D3DSubtileCacheStrc * pCache) {
+static inline D3DSubtileCacheNodeStrc* __fastcall PopUsedHead(D3DSubtileCacheStrc * pCache) {
     D3DSubtileCacheNodeStrc* pNode = pCache->pUsedHead;
     if (!pNode) {
       return 0;
@@ -273,13 +273,13 @@ static inline D3DSubtileCacheNodeStrc* __fastcall D3DSUBTILE_PopUsedHead(D3DSubt
     return pNode;
 }
 
-static inline void __fastcall D3DSUBTILE_EvictLRU(D3DSubtileCacheStrc * pCache) {
+static inline void __fastcall EvictLRU(D3DSubtileCacheStrc * pCache) {
     D3DSubtileCacheNodeStrc* pNode;
     if (!pCache->nUsedCount) {
       return;
     }
 
-    pNode = D3DSUBTILE_PopUsedHead(pCache);
+    pNode = PopUsedHead(pCache);
     if (pNode) {
       if (pNode->pSubTile) {
         pNode->pSubTile->nTextureCacheIndex = 0;
@@ -330,7 +330,7 @@ void __fastcall Free(D3DSubtileCacheStrc * pCache, BOOL bInvalidateAll) {
       }
       if (bInvalidateAll) {
         while (pCache->nUsedCount) {
-          D3DSUBTILE_EvictLRU(pCache);
+          EvictLRU(pCache);
         }
       }
       if (pCache->pNodeBuffer) {
@@ -347,7 +347,7 @@ static inline int D3DSUBTILE_AllocateNodeInline(D3DSubtileCacheStrc * pCache) {
       return 0;
     }
 
-    D3DSubtileCacheNodeStrc* pNode = D3DSUBTILE_PopFreeHeadInline(pCache);
+    D3DSubtileCacheNodeStrc* pNode = PopFreeHeadInline(pCache);
     if (!pCache->pUsedHead) {
       pCache->pUsedHead = pNode;
     } else {
@@ -363,13 +363,13 @@ static inline int D3DSUBTILE_AllocateNodeInline(D3DSubtileCacheStrc * pCache) {
 int32_t __fastcall EnsureAvailableNode(D3DSubtileCacheStrc * pCache) {
     int nAllocResult = AllocNodeFromFreeList(pCache);
     while (!nAllocResult) {
-      D3DSUBTILE_EvictLRU(pCache);
+      EvictLRU(pCache);
       nAllocResult = D3DSUBTILE_AllocateNodeInline(pCache);
     }
 
     return nAllocResult;
 }
 
-static void * keep_006baba0 = (0 ? (D3DSUBTILE_PopFreeHeadInline(*(D3DSubtileCacheStrc * *)0), (void *)0) : (void *)0);
-static void * keep_006bab50 = (0 ? (D3DSUBTILE_AppendNodeToFreeTail(*(D3DSubtileCacheStrc * *)0, *(D3DSubtileCacheNodeStrc * *)0), (void *)0) : (void *)0);
+static void * keep_006baba0 = (0 ? (PopFreeHeadInline(*(D3DSubtileCacheStrc * *)0), (void *)0) : (void *)0);
+static void * keep_006bab50 = (0 ? (AppendNodeToFreeTail(*(D3DSubtileCacheStrc * *)0, *(D3DSubtileCacheNodeStrc * *)0), (void *)0) : (void *)0);
 }} // namespace D2Direct3D::d3dSubtileCache

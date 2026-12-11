@@ -4,7 +4,7 @@
   "file": "Source/D2Game/Unit/PlayerList.cpp",
   "functions": [
     {
-      "name": "PLAYERLIST_FindEntry",
+      "name": "FindEntry",
       "address": "0055b110",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Game::UNIT::PlayerList",
       "calledFunctions": [
-        "PLAYERLIST_FindEntry",
+        "FindEntry",
         "GetPlayerData"
       ],
       "usedTypes": [
@@ -47,7 +47,7 @@
         "AddPlayerEntry",
         "GetPlayerData",
         "StatsGetState",
-        "PLAYERLIST_FindEntry",
+        "FindEntry",
         "AllocServerMemory",
         "GetPartyId"
       ],

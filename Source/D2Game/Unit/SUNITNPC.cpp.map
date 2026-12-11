@@ -225,7 +225,7 @@
       ]
     },
     {
-      "name": "SUNITNPC_GetItemStorePage",
+      "name": "GetItemStorePage",
       "address": "00576320",
       "lines": [
         {
@@ -235,7 +235,7 @@
       ],
       "namespace": "D2Game::UNIT::SUNITNPC",
       "calledFunctions": [
-        "SUNITNPC_GetItemStorePage"
+        "GetItemStorePage"
       ],
       "paramStorage": [
         [

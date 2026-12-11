@@ -1264,7 +1264,7 @@ addr	name	bytes	orig_file	file_evidence	redivivus	class	status	body_file	at_path
 000a597c	EditBoxWrapper::~EditBoxWrapper	9	D2Client/UI/editbox.cpp	file-map	-	compiler	missing		-			
 000a59b6	D2Client::UI::Editbox::EDITBOX_ConstructWrapper	9	D2Client/UI/editbox.cpp	file-map	Source/D2Client/UI/editbox.cpp	blizzard-mac	nonmatch	Source/D2Client/UI/editbox.cpp	yes		pic-ref	
 000a8b3d	D2Client::HELP_IsMouseOverScrollButton	64	?	unpaired	?	shared-unpaired	missing		-	004952b0		
-000a9df8	D2Client::UI::Hireables::HIREABLES_IsMouseOverMercIcon	77	D2Client/UI/Hireables.cpp	file-map	Source/D2Client/UI/Hireables.cpp	shared-unpaired	missing		-			
+000a9df8	D2Client::UI::Hireables::IsMouseOverMercIcon	77	D2Client/UI/Hireables.cpp	file-map	Source/D2Client/UI/Hireables.cpp	shared-unpaired	missing		-			
 000aa68a	D2Client::Engine::LOADER_InsertDiscGameLoopCallback	92	?	unpaired	?	blizzard-mac	nonmatch	Source/D2Client/Engine.cpp	yes		sched	the tree file of its paired neighbours: Source/D2Client/Engine.cpp
 000aaadd	D2Client::FUN_000aaadd	149	?	unpaired	?	shared-unpaired	missing		-	00460500		
 000ab26f	D2Client::LOADER_IsNamedVolumeMounted	270	?	unpaired	?	blizzard-mac	nonmatch	Source/D2Client/Engine.cpp	range		stack-layout	the tree file of its paired neighbours: Source/D2Client/Engine.cpp|Source/D2Client/UI/Inv.cpp
@@ -1280,7 +1280,7 @@ addr	name	bytes	orig_file	file_evidence	redivivus	class	status	body_file	at_path
 000c86f2	D2Client::UI::npcmenu::FUN_000c86f2	9	D2Client/UI/npcmenu.cpp	file-map	Source/D2Client/UI/npcmenu.cpp	shared-unpaired	missing		-	004b2a40		
 000cc460	D2Client::FUN_000cc460	211	?	unpaired	-	compiler	missing		-			
 000ce970	D2Client::FUN_000ce970	46	?	unpaired	-	compiler	missing		-			
-000d2e04	D2Client::UI::Panel::CMD_UseBeltSlot	92	D2Client/UI/panel.cpp	file-map	Source/D2Client/UI/panel.cpp	shared-unpaired	missing		-	00498c50		
+000d2e04	D2Client::UI::Panel::CmdUseBeltSlot	92	D2Client/UI/panel.cpp	file-map	Source/D2Client/UI/panel.cpp	shared-unpaired	missing		-	00498c50		
 000d8bd0	D2Client::UI::QuestLog::QUESTLOG_ClearOpenState1	33	?	unpaired	?	blizzard-mac	match	Source/D2Client/UI/QuestLog.cpp	yes			the tree file of its paired neighbours: Source/D2Client/UI/QuestLog.cpp
 000d8f40	D2Client::FUN_000d8f40	285	?	unpaired	-	compiler	missing		-			
 000d9060	D2Client::UI::EscMenu::ESCMENU_ShowConfirmMenuSave	65	?	unpaired	?	blizzard-mac	match	Source/D2Client/UI/EscMenu.cpp	range			the tree file of its paired neighbours: Source/D2Client/UI/QuestLog.cpp|Source/D2Client/UI/EscMenu.cpp
@@ -1318,7 +1318,7 @@ addr	name	bytes	orig_file	file_evidence	redivivus	class	status	body_file	at_path
 000fbd68	D2Client::FUN_000fbd68	9	?	unpaired	?	shared-unpaired	nonmatch	Source/D2Client/UI/Waypoint.cpp	yes	0049c6c0	wrong	the tree file of its paired neighbours: Source/D2Client/UI/Waypoint.cpp
 00104360	D2Client::UNIT::Item::FUN_00104360	14	D2Client/UNIT/Item.cpp	file-map	-	compiler	missing		-			
 0011e970	D2Client::FUN_0011e970	21	?	unpaired	-	compiler	missing		-	006cad00		
-00124756	D2Client::UNIT::PlayerList::PLAYERLIST_FindEntry	54	?	unpaired	?	shared-unpaired	missing		-	0055b110		
+00124756	D2Client::UNIT::PlayerList::FindEntry	54	?	unpaired	?	shared-unpaired	missing		-	0055b110		
 00128831	D2Client::UNIT::UnitMode::UNITMODE_ExecuteAttackAndQueueSkill	129	?	unpaired	?	blizzard-mac	match	Source/D2Client/Unit/UnitMode.cpp	range			the tree file of its paired neighbours: Source/D2Client/Unit/UnitMode.cpp|Source/D2Client/D2ClientRoot.cpp
 0012b628	FUN_0012b628	5	?	unpaired	?	blizzard-mac	match	Source/D2Client/Warden/WardenMac.cpp	exception			no __FILE__; the four empty Warden hooks sit between D2Client's CUnitEvent and D2CMP's CelCmp functions, where the Windows build calls WardenClient.cpp, which the Mac binary does not have and the Mac target leaves out (cmake/mac.cmake); the file is ours
 0012b62d	FUN_0012b62d	5	?	unpaired	?	blizzard-mac	match	Source/D2Client/Warden/WardenMac.cpp	exception			no __FILE__; the four empty Warden hooks sit between D2Client's CUnitEvent and D2CMP's CelCmp functions, where the Windows build calls WardenClient.cpp, which the Mac binary does not have and the Mac target leaves out (cmake/mac.cmake); the file is ours
@@ -1351,7 +1351,7 @@ addr	name	bytes	orig_file	file_evidence	redivivus	class	status	body_file	at_path
 0014c083	D2Common::DUNGEON::Dungeon::DrlgRoomExRecalcPriority2	12	D2Common/DUNGEON/Dungeon.cpp	file-map	-	compiler	missing		-			
 0014c08f	D2Common::DUNGEON::Dungeon::DrlgRoomExRecalcPriority3	12	D2Common/DUNGEON/Dungeon.cpp	file-map	-	compiler	missing		-			
 0014f2d3	D2Common::Drlg::DrlgLogic::DRLGLOGIC_GetCoordListFromTilePos	109	?	unpaired	?	shared-unpaired	missing		-	0066ceb0		
-0015c10a	D2Common::Drlg::OutRoom::DRLGOUTROOM_FreeOutdoorGridsAndVertices	91	D2Common/DRLG/OutRoom.cpp	file-map	Source/D2Common/DRLG/OutRoom.cpp	shared-unpaired	missing		-	0067d680		
+0015c10a	D2Common::Drlg::OutRoom::FreeOutdoorGridsAndVertices	91	D2Common/DRLG/OutRoom.cpp	file-map	Source/D2Common/DRLG/OutRoom.cpp	shared-unpaired	missing		-	0067d680		
 00161490	D2Common::FUN_00161490	63	?	unpaired	-	compiler	missing		-			
 0016f440	D2Common::ITEMS::ItemMods::ITEMMOD_RollRangeWithItemSeed	114	D2Common/ITEMS/ItemMods.cpp	file-map	Source/D2Common/ITEMS/ItemMods.cpp	shared-unpaired	missing		-	0065e9e0		
 0017b8bd	D2Common::Src::LogManager::LOGGING_CloseLogFile	59	?	unpaired	?	shared-unpaired	missing		-	00624b20		
@@ -1483,18 +1483,18 @@ addr	name	bytes	orig_file	file_evidence	redivivus	class	status	body_file	at_path
 001dd3f3	D2Game::Monster::MonsterMode::MONMODE_EnterSkill1AndThink	117	?	unpaired	?	blizzard-mac	nonmatch	Source/D2Game/Monster/MonsterMode.cpp	range		stack-layout	the tree file of its paired neighbours: Source/D2Game/Monster/MonsterMode.cpp|Source/D2Game/Unit/Item.cpp
 001dd468	D2Game::Monster::MonsterMode::MONMODE_EnterSkill1AndThink2	117	?	unpaired	?	blizzard-mac	nonmatch	Source/D2Game/Monster/MonsterMode.cpp	range		stack-layout	the tree file of its paired neighbours: Source/D2Game/Monster/MonsterMode.cpp|Source/D2Game/Unit/Item.cpp
 001f82b8	D2Game::PLAYER::Player::SERVER_GAME_SetMinimumPlayerCount	25	D2Game/PLAYER/Player.cpp	file-map	Source/D2Game/PLAYER/Player.cpp	blizzard-mac	match	Source/D2Game/Player/Player.cpp	yes		unverified-ref	the tree file of its paired neighbours: Source/D2Game/Player/Player.cpp
-001fb18b	D2Game::PLAYER_SpendStatPointsOnStrength	91	?	unpaired	?	shared-unpaired	missing		-	00570d60		
-001fb32c	D2Game::PLAYER_SpendStatPointsOnDexterity	91	?	unpaired	?	shared-unpaired	missing		-	00570d60		
+001fb18b	D2Game::PlayerSpendStatPointsOnStrength	91	?	unpaired	?	shared-unpaired	missing		-	00570d60		
+001fb32c	D2Game::PlayerSpendStatPointsOnDexterity	91	?	unpaired	?	shared-unpaired	missing		-	00570d60		
 00205604	D2Game::PLAYER::PlayerMsg::PLRMSG_ClearStateOnExpire	37	D2Game/PLAYER/PlrMsg.cpp	file-map	Source/D2Game/PLAYER/PlrMsg.cpp	blizzard-mac	match	Source/D2Game/Player/PlayerMsg.cpp	yes			the tree file of its paired neighbours: Source/D2Game/Player/PlayerMsg.cpp
 002056d0	D2Game::PLAYER::PlayerMsg::PLRMSG_ValidateNpcInteract	406	D2Game/PLAYER/PlrMsg.cpp	file-map	Source/D2Game/PLAYER/PlrMsg.cpp	shared-unpaired	missing		-	0054b930		
 002267e4	D2Game::Quests::a2q4::FUN_002267e4	5	D2Game/Quests/a2q4.cpp	file-map	-	compiler	missing		-			
 002267e9	D2Game::Quests::a2q4::FUN_002267e9	5	D2Game/Quests/a2q4.cpp	file-map	-	compiler	missing		-			
-00245256	D2Game::Quests::QUESTS::A5Q2::Q32_IncrementBarricadeGroupKills	62	?	unpaired	?	shared-unpaired	missing		-	00588880		
+00245256	D2Game::Quests::QUESTS::A5Q2::IncrementBarricadeGroupKills	62	?	unpaired	?	shared-unpaired	missing		-	00588880		
 00248873	D2Game::SKILLS::SkillAss::SKILLASS_OnChargeUpStateExpire	37	D2Game/SKILLS/SkillAss.cpp	file-map	Source/D2Game/SKILLS/SkillAss.cpp	blizzard-mac	match	Source/D2Game/Skills/SkillAss.cpp	yes			the tree file of its paired neighbours: Source/D2Game/Skills/SkillAss.cpp
 002584aa	D2Game::SKILLEMONST_RemoveBloodManaStatList	59	?	unpaired	?	shared-unpaired	missing		-	005d2b60		
 0026ed6e	FUN_0026ed6e	45	?	unpaired	?	shared-unpaired	missing		-	0056f550		
 0027b570	D2Game::FUN_0027b570	28	?	unpaired	-	compiler	missing		-	006caf60		
-00284da0	D2Game::UNIT::SUnitMsg::SUNITMSG_AppendMessage	52	D2Game/UNIT/SUnitMsg.cpp	file-map	Source/D2Game/UNIT/SUnitMsg.cpp	shared-unpaired	missing		-	005718c0		
+00284da0	D2Game::UNIT::SUnitMsg::AppendMessage	52	D2Game/UNIT/SUnitMsg.cpp	file-map	Source/D2Game/UNIT/SUnitMsg.cpp	shared-unpaired	missing		-	005718c0		
 002b0e04	D2OpenGL::CD2Textures::CD2TEXTURES_Construct	305	MacSpecific/Source/CD2Textures/CD2Textures.cpp	__FILE__	Source/MacSpecific/Source/CD2Textures/CD2Textures.cpp	blizzard-mac	nonmatch	Source/MacSpecific/Source/CD2Textures/CD2Textures.cpp	yes		pic-ref	
 002b0f36	D2OpenGL::CD2Textures::CD2TEXTURES_Init	209	MacSpecific/Source/CD2Textures/CD2Textures.cpp	__FILE__	Source/MacSpecific/Source/CD2Textures/CD2Textures.cpp	blizzard-mac	nonmatch	Source/MacSpecific/Source/CD2Textures/CD2Textures.cpp	yes		pic-ref	
 002b1008	D2OpenGL::CD2Textures::CD2TEXTURES_Flush	9	MacSpecific/Source/CD2Textures/CD2Textures.cpp	file-map	Source/MacSpecific/Source/CD2Textures/CD2Textures.cpp	blizzard-mac	match	Source/MacSpecific/Source/CD2Textures/CD2Textures.cpp	yes			
@@ -1806,7 +1806,7 @@ addr	name	bytes	orig_file	file_evidence	redivivus	class	status	body_file	at_path
 002e76e9	D2Sound::GetHardwareAccelerationFlag	21	?	unpaired	?	blizzard-mac	nonmatch	Source/D2Sound/D2SoundRoot.cpp	yes		data-guess	the tree file of its paired neighbours: Source/D2Sound/D2SoundRoot.cpp
 002e9470	D2Sound::Src::D2SoundSmp::Set3DPosition	62	D2Sound/Src/D2SoundSmp.cpp	file-map	Source/D2Sound/Src/D2SoundSmp.cpp	blizzard-mac	nonmatch	Source/D2Sound/Src/D2SoundSmp.cpp	yes		semantic-guess	
 002e95bc	D2Sound::Src::D2SoundSmp::SetEaxRoomLevel	56	D2Sound/Src/D2SoundSmp.cpp	file-map	Source/D2Sound/Src/D2SoundSmp.cpp	blizzard-mac	nonmatch	Source/D2Sound/Src/D2SoundSmp.cpp	yes		semantic-guess	
-002e9952	D2Sound::D2SoundStrm::SOUNDSTRM_PlayMusicFile	151	D2Sound/Src/D2SoundStrm.cpp	file-map	Source/D2Sound/Src/D2SoundStrm.cpp	blizzard-mac	nonmatch	Source/D2Sound/Src/D2SoundStrm.cpp	yes		pic-ref	
+002e9952	D2Sound::D2SoundStrm::PlayMusicFile	151	D2Sound/Src/D2SoundStrm.cpp	file-map	Source/D2Sound/Src/D2SoundStrm.cpp	blizzard-mac	nonmatch	Source/D2Sound/Src/D2SoundStrm.cpp	yes		pic-ref	
 002ea0da	D2Sound::D2SoundUtil::SOUND_FreeAllSoundSmps	38	D2Sound/Src/D2SoundUtil.cpp	file-map	Source/D2Sound/Src/D2SoundUtil.cpp	blizzard-mac	match	Source/D2Sound/D2SoundUntil.cpp	yes			the tree file of its paired neighbours: Source/D2Sound/D2SoundUntil.cpp
 002eed78	Fog::ErrorManager::FOG_InitErrorManager	737	Fog/Src/ErrorManager.cpp	file-map	Source/Fog/Src/ErrorManager.cpp	blizzard-mac	nonmatch	Source/Fog/Src/ErrorManager.cpp	yes		stack-layout	
 002ef085	Fog::ErrorManager::FOG_GetFramePointer	7	Fog/Src/ErrorManager.cpp	file-map	Source/Fog/Src/ErrorManager.cpp	blizzard-mac	nonmatch	Source/Fog/Src/ErrorManager.cpp	yes		crt-idiom	

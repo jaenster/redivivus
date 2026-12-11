@@ -88,7 +88,7 @@
       ]
     },
     {
-      "name": "thunk_NET_D2GS_SERVER_SendPacketToClient",
+      "name": "SendPacketToClientThunk",
       "address": "0053b1a3",
       "lines": [
         {
@@ -98,7 +98,7 @@
       ],
       "namespace": "D2Game::GAME::Server::ServerCmd",
       "calledFunctions": [
-        "thunk_NET_D2GS_SERVER_SendPacketToClient",
+        "SendPacketToClientThunk",
         "SendPacketToClient"
       ],
       "usedTypes": [

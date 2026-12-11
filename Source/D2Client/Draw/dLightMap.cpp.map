@@ -32,7 +32,7 @@
       ]
     },
     {
-      "name": "LIGHTMAP_GetLightUnit",
+      "name": "GetLightUnit",
       "address": "00474120",
       "lines": [
         {
@@ -42,7 +42,7 @@
       ],
       "namespace": "D2Client::Draw::LightMap",
       "calledFunctions": [
-        "LIGHTMAP_GetLightUnit"
+        "GetLightUnit"
       ]
     },
     {
@@ -550,7 +550,7 @@
       ]
     },
     {
-      "name": "LIGHTMAP_GetCellCollision",
+      "name": "GetCellCollision",
       "address": "00474a30",
       "lines": [
         {
@@ -560,7 +560,7 @@
       ],
       "namespace": "D2Client::Draw::LightMap",
       "calledFunctions": [
-        "LIGHTMAP_GetCellCollision"
+        "GetCellCollision"
       ]
     },
     {

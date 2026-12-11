@@ -1076,7 +1076,7 @@ void __fastcall CopyWorkerTelemetrySnapshot(D2QServerStrc * pQServer, D2QServerW
     }
 }
 
-void __cdecl _NullSub_Unref_006bf740() {
+void __cdecl Unknown5() {
 }
 
 void __stdcall Unknown7() {

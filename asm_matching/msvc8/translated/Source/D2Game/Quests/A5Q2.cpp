@@ -405,7 +405,7 @@ int32_t __fastcall FindBarricadeGroup(D2QuestDataStrc * pQuestData, D2UnitStrc *
 
 // Bumps the kill count of the barricade group holding pUnit; five kills mark the group's prisoners dead.
 // 00588010 is the out-of-line copy, with no callers; MonsterKilledCallback expands it (Mac 0023b67e calls it).
-static inline void Q32_IncrementBarricadeGroupKills(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit) {
+static inline void IncrementBarricadeGroupKills(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit) {
     const int32_t nGroupIndex = FindBarricadeGroup(pQuestData, pUnit);
     if (nGroupIndex >= 0) {
       D2QuestDataA5Q2Strc* pGroupData = pQuestData->pQuestSpecificData.pA5Q2;
@@ -451,7 +451,7 @@ void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     } else {
       for (int i = 0; i < pA5Q2Data->nWussieMonsterCount; ++i) {
         if (D2Common::Units::GetGUIDInline(pQuestArgs->pTarget) == pA5Q2Data->anWussieMonsterGUIDs[i]) {
-          Q32_IncrementBarricadeGroupKills(pQuestData, pQuestArgs->pTarget);
+          IncrementBarricadeGroupKills(pQuestData, pQuestArgs->pTarget);
           return;
         }
       }
@@ -466,7 +466,7 @@ void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
       UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, pQuestArgs->pPlayer, (::fpExecuteOnUnitFunction)SetCannotComplete);
     }
 
-    Q32_IncrementBarricadeGroupKills(pQuestData, pQuestArgs->pTarget);
+    IncrementBarricadeGroupKills(pQuestData, pQuestArgs->pTarget);
 }
 
 // Q32_Callback_03 (A5Q2 Rescue on Mount Arreat) -- state-handler slot[3], travel/dialog trigger.
@@ -1043,6 +1043,6 @@ void __fastcall OnWussieAllPrisonersFreed(::SGAMEDATA * pGame, D2UnitStrc * pUni
     SetStateAndBroadcast(pQuestData, 5, nullptr, (::fpExecuteOnUnitFunction)NotifyQuestState, 1);
 }
 
-static void * keep_00588010 = (0 ? (Q32_IncrementBarricadeGroupKills(*(D2QuestDataStrc * *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
+static void * keep_00588010 = (0 ? (IncrementBarricadeGroupKills(*(D2QuestDataStrc * *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
 
 }}}} // namespace D2Game::Quests::QUESTS::A5Q2

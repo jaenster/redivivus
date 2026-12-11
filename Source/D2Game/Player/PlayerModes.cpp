@@ -151,7 +151,7 @@ namespace D2Game::PLAYER::PlayerModes {
 
 // Sets the skill a player starts once it reaches its target.
 // 0057ed50 is the out-of-line copy, with no callers; StartModeID expands it (the Mac too).
-D2_INLINE void __fastcall PLRMODES_SetQueuedSkill(D2UnitStrc * pUnit, uint32_t eSkill) {
+D2_INLINE void __fastcall PlrModesSetQueuedSkill(D2UnitStrc * pUnit, uint32_t eSkill) {
     if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer) {
       pUnit->pUnitData.pUnitDataPlayer->eQueuedSkillId = eSkill;
     }
@@ -841,7 +841,7 @@ void __fastcall PlrModesPickupCorpse(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
 }
 
 // Whether pVictim, a player, died to another player: pKiller itself, or a monster that player owns (a summon or hireling).
-static D2_FORCEINLINE BOOL PLRMODES_IsPvpKill(D2UnitStrc * pVictim, D2UnitStrc * pKiller) {
+static D2_FORCEINLINE BOOL PlrModesIsPvpKill(D2UnitStrc * pVictim, D2UnitStrc * pKiller) {
     if (!pVictim || !pKiller || UnitGetType(pVictim) != UNIT_PLAYER || pVictim == pKiller) {
       return 0;
     }
@@ -1578,7 +1578,7 @@ void __fastcall StartModeID(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2SkillStrc
     if (!(_bCanInterrupt && (bSkipCancelAttempt || (nCancelResult = PlrModesTryCancelModeAndMoveToLocation(pGame, pUnit, nModeIndex, 1, pSkill) , nCancelResult != 0)))) {
       return;
     }
-    PLRMODES_SetQueuedSkill(pUnit, 0);
+    PlrModesSetQueuedSkill(pUnit, 0);
     if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer) {
       pUnit->pUnitData.pUnitDataPlayer->bHasPendingInteract = 0;
     }
@@ -1817,7 +1817,7 @@ void __fastcall PlrModesDeath(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nMo
         if (!pTargetUnit) {
           goto end_player_interaction;
         }
-        if (PLRMODES_IsPvpKill(pUnit, pTargetUnit)) {
+        if (PlrModesIsPvpKill(pUnit, pTargetUnit)) {
           ITEMS::Items::Drop::DropEarOnPvpDeath(pGame, pUnit);
         }
       }
@@ -1983,6 +1983,6 @@ void __fastcall DefaultCallback(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Time
     }
 }
 
-static void * keep_0057fc60 = (0 ? (PLRMODES_IsPvpKill(*(D2UnitStrc * *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
+static void * keep_0057fc60 = (0 ? (PlrModesIsPvpKill(*(D2UnitStrc * *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Game::PLAYER::PlayerModes

@@ -117,7 +117,7 @@ void __stdcall ClearGlobalFlagThunk() {
 
 // Empties the string at szText and returns it; the first register argument is not read.
 // Unreferenced in 1.14d.
-char * __fastcall Unreferenced_005347a0(void * pUnused, char * szText) {
+char * __fastcall Unknown1(void * pUnused, char * szText) {
     *szText = 0;
     return szText;
 }
@@ -150,7 +150,7 @@ void __fastcall DebugTraceElementalAbsorb(::SGAMEDATA * pGame, D2UnitStrc * pAtt
 
 }
 
-void __fastcall Unreferenced_005347f0(uint8_t * pObject, uint32_t dwValue) {
+void __fastcall Unknown2(uint8_t * pObject, uint32_t dwValue) {
     if (pObject) {
         *(uint32_t*)(pObject + 0xc) = dwValue;
     }

@@ -351,7 +351,7 @@
       ]
     },
     {
-      "name": "SKILLPAL_IsUnitOutsideTown",
+      "name": "IsUnitOutsideTown",
       "address": "005cf280",
       "lines": [
         {
@@ -361,7 +361,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillPal",
       "calledFunctions": [
-        "SKILLPAL_IsUnitOutsideTown"
+        "IsUnitOutsideTown"
       ],
       "paramStorage": [
         [
@@ -536,7 +536,7 @@
       ]
     },
     {
-      "name": "SKILLPAL_FindChargeTarget",
+      "name": "FindChargeTarget",
       "address": "005cf8a0",
       "lines": [
         {
@@ -546,7 +546,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillPal",
       "calledFunctions": [
-        "SKILLPAL_FindChargeTarget"
+        "FindChargeTarget"
       ],
       "paramStorage": [
         [

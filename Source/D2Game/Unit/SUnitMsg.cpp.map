@@ -112,7 +112,7 @@
       ]
     },
     {
-      "name": "PLAYER_BroadcastPartyInfo",
+      "name": "PlayerBroadcastPartyInfo",
       "address": "00570870",
       "lines": [
         {
@@ -122,7 +122,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnitMsg",
       "calledFunctions": [
-        "PLAYER_BroadcastPartyInfo"
+        "PlayerBroadcastPartyInfo"
       ],
       "paramStorage": [
         [
@@ -185,7 +185,7 @@
       ]
     },
     {
-      "name": "PLAYER_SpendStatPointsOnStrength",
+      "name": "PlayerSpendStatPointsOnStrength",
       "address": "00570a50",
       "lines": [
         {
@@ -195,7 +195,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnitMsg",
       "calledFunctions": [
-        "PLAYER_SpendStatPointsOnStrength"
+        "PlayerSpendStatPointsOnStrength"
       ],
       "paramStorage": [
         [
@@ -242,7 +242,7 @@
       ]
     },
     {
-      "name": "PLAYER_SpendStatPointsOnDexterity",
+      "name": "PlayerSpendStatPointsOnDexterity",
       "address": "00570b30",
       "lines": [
         {
@@ -252,7 +252,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnitMsg",
       "calledFunctions": [
-        "PLAYER_SpendStatPointsOnDexterity"
+        "PlayerSpendStatPointsOnDexterity"
       ],
       "paramStorage": [
         [
@@ -369,7 +369,7 @@
       ]
     },
     {
-      "name": "SUNITMSG_GetStateFlagWordCount",
+      "name": "GetStateFlagWordCount",
       "address": "00570e10",
       "lines": [
         {
@@ -379,7 +379,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnitMsg",
       "calledFunctions": [
-        "SUNITMSG_GetStateFlagWordCount"
+        "GetStateFlagWordCount"
       ]
     },
     {
@@ -660,7 +660,7 @@
       ]
     },
     {
-      "name": "SUNITMSG_AppendMessage",
+      "name": "AppendMessage",
       "address": "00571790",
       "lines": [
         {
@@ -670,7 +670,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnitMsg",
       "calledFunctions": [
-        "SUNITMSG_AppendMessage"
+        "AppendMessage"
       ],
       "paramStorage": [
         [

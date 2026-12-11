@@ -131,7 +131,7 @@ void __fastcall UpdateWarpRoomExSelect(D2RoomExStrc * pRoomEx, eD2LevelId eLevel
 
 // 1.14d mac: 00150f0a
 // Initializes the room's runtime data and returns its room.
-static inline D2RoomStrc * DRLGROOMEX_InitAndGetRoomInline(D2RoomExStrc * pRoomEx) {
+static inline D2RoomStrc * InitAndGetRoomInline(D2RoomExStrc * pRoomEx) {
     DUNGEON::Dungeon::InitRoomEx(pRoomEx);
     return pRoomEx->pRoom;
 }
@@ -383,11 +383,11 @@ D2RoomStrc * __fastcall FindSpawnLocationInLevel(D2DrlgStrc * pDrlg, eD2LevelId 
     if (pLevelDefs->Position) {
       if (nSpawnTypeOrMode == 0xd) {
         pFoundRoomEx = sFindWaypointRoomAndCoords(pX, pY, pLevel);
-        return DRLGROOMEX_InitAndGetRoomInline(pFoundRoomEx);
+        return InitAndGetRoomInline(pFoundRoomEx);
       }
 
       pFoundRoomEx = GetRandomPresetSpawnPoint(pLevel, nSpawnTypeOrMode, pX, pY);
-      return DRLGROOMEX_InitAndGetRoomInline(pFoundRoomEx);
+      return InitAndGetRoomInline(pFoundRoomEx);
     }
 
     pFoundRoomEx = sFindWaypointRoomAndCoords(pX, pY, pLevel);
@@ -408,7 +408,7 @@ D2RoomStrc * __fastcall FindSpawnLocationInLevel(D2DrlgStrc * pDrlg, eD2LevelId 
         *pY = pFoundRoomEx->sCoords.WorldSize.y / 2 + pFoundRoomEx->sCoords.WorldPosition.y;
       }
 
-      return DRLGROOMEX_InitAndGetRoomInline(pFoundRoomEx);
+      return InitAndGetRoomInline(pFoundRoomEx);
     }
 
     return nullptr;
@@ -1272,6 +1272,6 @@ void __fastcall InitNearRoomsAndVisTiles(D2PoolManagerStrc * pMemory, D2RoomExSt
     sFlagRoomExBorderingTown(pRoomEx);
 }
 
-static void * keep_0066ac30 = (0 ? (DRLGROOMEX_InitAndGetRoomInline(*(D2RoomExStrc * *)0), (void *)0) : (void *)0);
+static void * keep_0066ac30 = (0 ? (InitAndGetRoomInline(*(D2RoomExStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Common::Drlg::DrlgRoom

@@ -222,7 +222,7 @@
       ]
     },
     {
-      "name": "TSLink_RawNext_006c4020",
+      "name": "TSLinkRawNext",
       "address": "006c4020",
       "lines": [
         {
@@ -282,7 +282,7 @@
       ]
     },
     {
-      "name": "TSList_Head_006c40e0",
+      "name": "TSListHead",
       "address": "006c40e0",
       "lines": [
         {
@@ -293,7 +293,7 @@
       "namespace": "Storm::Source"
     },
     {
-      "name": "TSLink_Construct_006c40f0",
+      "name": "TSLinkConstruct",
       "address": "006c40f0",
       "lines": [
         {
@@ -304,7 +304,7 @@
       "namespace": "Storm::Source"
     },
     {
-      "name": "LINKEDLIST_UnlinkSelf_Unref_006c4100",
+      "name": "LinkedListUnlinkSelf",
       "address": "006c4100",
       "lines": [
         {
@@ -315,7 +315,7 @@
       "namespace": "Storm::Source"
     },
     {
-      "name": "LINKEDLIST_UnlinkSelf_Unref_006c4250",
+      "name": "LinkedListUnlinkSelf2",
       "address": "006c4250",
       "lines": [
         {
@@ -386,7 +386,7 @@
       ]
     },
     {
-      "name": "TSLink_Construct_006c43a0",
+      "name": "TSLinkConstruct2",
       "address": "006c43a0",
       "lines": [
         {
@@ -397,7 +397,7 @@
       "namespace": "Storm::Source"
     },
     {
-      "name": "LINKEDLIST_UnlinkSelf_Unref_006c43b0",
+      "name": "LinkedListUnlinkSelf3",
       "address": "006c43b0",
       "lines": [
         {
@@ -432,7 +432,7 @@
       ]
     },
     {
-      "name": "LINKEDLIST_UnlinkSelf_Unref_006c4480",
+      "name": "LinkedListUnlinkSelf4",
       "address": "006c4480",
       "lines": [
         {

@@ -87,7 +87,7 @@ static void sAppendNodeToTail(GlSubtileCacheStrc * pCache, GlSubtileCacheNodeStr
 }
 
 // Appends a node to the tail of the free list. Unreferenced in 1.14d.
-static void GLSUBTILE_AppendNodeToFreeTail(GlSubtileCacheStrc * pCache, GlSubtileCacheNodeStrc * pNode) {
+static void AppendNodeToFreeTail(GlSubtileCacheStrc * pCache, GlSubtileCacheNodeStrc * pNode) {
     if (!pCache->pFreeHead) {
       pCache->pFreeHead = pNode;
     } else {
@@ -119,7 +119,7 @@ GlSubtileCacheNodeStrc * __fastcall RemoveNodeFromHead(GlSubtileCacheNodeStrc * 
 }
 
 // Unlinks and returns the head of the free list, or NULL when it is empty. Unreferenced in 1.14d.
-static GlSubtileCacheNodeStrc * GLSUBTILE_PopFreeHead(GlSubtileCacheStrc * pCache) {
+static GlSubtileCacheNodeStrc * PopFreeHead(GlSubtileCacheStrc * pCache) {
     GlSubtileCacheNodeStrc* pNode = pCache->pFreeHead;
     if (!pNode) {
       return nullptr;
@@ -251,7 +251,7 @@ static inline GlSubtileCacheNodeStrc* GLSUBTILE_RemoveNodeFromHeadInline(GlSubti
 }
 
 // Expanded inline by its callers; 1.14d also keeps an unreferenced out-of-line copy (keep_ below).
-static inline void GLSUBTILE_EvictLRUInline(GlSubtileCacheStrc* pCache) {
+static inline void EvictLRUInline(GlSubtileCacheStrc* pCache) {
     if (!pCache->nUsedCount) {
       return;
     }
@@ -311,7 +311,7 @@ void __fastcall InvalidateByIndex(GlSubtileCacheStrc * pCache, int nNodeIndex) {
 void __fastcall Destroy(GlSubtileCacheStrc * pCacheData, int pCache) {
     if (pCache) {
       while (pCacheData->nUsedCount) {
-        GLSUBTILE_EvictLRUInline(pCacheData);
+        EvictLRUInline(pCacheData);
       }
     }
     if (pCacheData->pNodes) {
@@ -326,14 +326,14 @@ void __fastcall Destroy(GlSubtileCacheStrc * pCacheData, int pCache) {
 int __fastcall EnsureCapacity(GlSubtileCacheStrc * pCache) {
     int nNodeIndex = sAllocNode(pCache);
     while (!nNodeIndex) {
-      GLSUBTILE_EvictLRUInline(pCache);
+      EvictLRUInline(pCache);
       nNodeIndex = sAllocNode(pCache);
     }
 
     return nNodeIndex;
 }
 
-static void * keep_0050f150 = (0 ? (GLSUBTILE_EvictLRUInline(*(GlSubtileCacheStrc * *)0), (void *)0) : (void *)0);
-static void * keep_0050ef60 = (0 ? (GLSUBTILE_AppendNodeToFreeTail(*(GlSubtileCacheStrc * *)0, *(GlSubtileCacheNodeStrc * *)0), (void *)0) : (void *)0);
-static void * keep_0050efb0 = (0 ? (GLSUBTILE_PopFreeHead(*(GlSubtileCacheStrc * *)0), (void *)0) : (void *)0);
+static void * keep_0050f150 = (0 ? (EvictLRUInline(*(GlSubtileCacheStrc * *)0), (void *)0) : (void *)0);
+static void * keep_0050ef60 = (0 ? (AppendNodeToFreeTail(*(GlSubtileCacheStrc * *)0, *(GlSubtileCacheNodeStrc * *)0), (void *)0) : (void *)0);
+static void * keep_0050efb0 = (0 ? (PopFreeHead(*(GlSubtileCacheStrc * *)0), (void *)0) : (void *)0);
 }} // namespace D2Glide::glSubtileCache

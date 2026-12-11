@@ -52,7 +52,7 @@ start	name	tu	kind	live_in	foreign_callers	sourcefile	caller_sourcefiles
 00451100	TSHashTableReuse<>::Constructor	D2Client/GAME/stpl_SGAMEDATA	convention	ecx	Storm/_unnamespaced:1		
 004526c0	D2Client::UI::ui::sBuildUberBossImmunityString	D2Client/UI/ui	object	ebx	D2Client/UI/Draw:2	.\UI\ui.cpp	
 00453640	D2Client::UI::ui::sSetMultipleButtonKeyBindings	D2Client/UI/ui	object	esi	D2Client/UI/Draw:6		
-00456ee0	D2Client::UI::Draw::UI	D2Client/UI/Draw	convention	ecx	D2Client/GAME/Game/Game:1		
+00456ee0	D2Client::UI::Draw::DrawUI	D2Client/UI/Draw	convention	ecx	D2Client/GAME/Game/Game:1		
 00463940	D2Client::UNIT::Player::FindUnit	D2Client/UNIT/Player	object	eax+ecx+edx	D2Client/UNIT/CUnit:3		
 00463a50	D2Client::UNIT::Player::InsertIntoHashTable	D2Client/UNIT/Player	object	esi	D2Client/UNIT/CUnit:2		
 00465400	D2Client::UNIT::CUnit::GetPlayerUnitPartyId	D2Client/UNIT/CUnit	object	eax	D2Client/GAME/Roster:2, D2Client/UI/Automap:6, D2Client/UI/Hireables:1		.\UI\automap.cpp
@@ -105,7 +105,7 @@ start	name	tu	kind	live_in	foreign_callers	sourcefile	caller_sourcefiles
 004db7b0	D2Client::Engine::GfxUtil::sBuildCofParams	D2Client/Engine/GfxUtil	object	eax+ecx+edx	D2Client/D2Client:5	.\ENGINE\GfxUtil.cpp	
 004f5570	D2gfx::D2GFX::GetWindowSizeByResolutionMode	D2gfx/D2GFX	object	ebx+edi	D2Win/Src/D2WinMain:2		
 00515950	D2Sound::Src::D2SoundSmp::Set3DPosition	D2Sound/Src/D2SoundSmp	convention	ecx	D2Client/GAME/Sound:1		
-00517df5	D2FILE_CleanupCryptHandles	Storm/_unnamespaced	object	ebx	Bnclient/Bnclient:1		
+00517df5	D2FileFreeCryptHandles	Storm/_unnamespaced	object	ebx	Bnclient/Bnclient:1		
 00517fd0	Bnclient::BNGatewayAccess::Nth	Bnclient/BNGatewayAccess	convention	ecx			
 00518190	Bnclient::BNGatewayAccess::GetGatewayList	Bnclient/BNGatewayAccess	convention	ecx		.\BNetGW.cpp	
 005183f0	Bnclient::BNGatewayAccess::FindSection	Bnclient/BNGatewayAccess	convention	ecx			

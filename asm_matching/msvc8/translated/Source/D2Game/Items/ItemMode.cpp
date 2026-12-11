@@ -1979,7 +1979,7 @@ void __fastcall DeleteItemFromInventory(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
 
       eInvPage = D2Common::ITEMS::Items::GetContainingInventoryPage(pItem);
       nPageResult = D2Common::Units::GetInventoryRecordId(pUnit, eInvPage, pGame->bExpansion);
-      D2Common::INVENTORY::Inventory::Debug(".\\ITEMS\\ItemMode.cpp", 0xf7b, pInventory, D2Common::Units::GetXPosFromDynamicPathUnit(pItem), D2Common::Units::GetYPosFromDynamicPathUnit(pItem), (eInventoryPage)nPageResult, 0, eInvPage);
+      D2Common::INVENTORY::Inventory::CheckDebug(".\\ITEMS\\ItemMode.cpp", 0xf7b, pInventory, D2Common::Units::GetXPosFromDynamicPathUnit(pItem), D2Common::Units::GetYPosFromDynamicPathUnit(pItem), (eInventoryPage)nPageResult, 0, eInvPage);
       D2Common::ITEMS::Items::SetItemDataPage(pItem, INVPAGE_None);
       if (bSendRemovePacket) {
         pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0xf7e);
@@ -3789,7 +3789,7 @@ BOOL __fastcall TakeItemToCursor(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD 
         bCopyInv = false;
       }
 
-      D2Common::INVENTORY::Inventory::Debug(".\\ITEMS\\ItemMode.cpp", 0x965, pTargetInventory, D2Common::Units::GetXPosFromDynamicPathUnit(pItem), D2Common::Units::GetYPosFromDynamicPathUnit(pItem), (eInventoryPage)nPageResult, 0, eSrcPage);
+      D2Common::INVENTORY::Inventory::CheckDebug(".\\ITEMS\\ItemMode.cpp", 0x965, pTargetInventory, D2Common::Units::GetXPosFromDynamicPathUnit(pItem), D2Common::Units::GetYPosFromDynamicPathUnit(pItem), (eInventoryPage)nPageResult, 0, eSrcPage);
       D2Common::ITEMS::Items::SetItemDataPreviousPage(pItem, eSrcPage);
       D2Common::ITEMS::Items::SetItemDataPage(pItem, INVPAGE_None);
       if (bCopyInv) {
@@ -4614,7 +4614,7 @@ int __fastcall ExchangeInventoryItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DW
     }
 
     UnequipItemStats(pGame, pDestItem, pUnit, 0, 1);
-    D2Common::INVENTORY::Inventory::Debug(".\\ITEMS\\ItemMode.cpp", 0xf15, pInventory, D2Common::Units::GetXPosFromDynamicPathUnit(pDestItem), D2Common::Units::GetYPosFromDynamicPathUnit(pDestItem), (eInventoryPage)D2Common::Units::GetInventoryRecordId(pUnit, eSrcInvPage, pGame->bExpansion), 0, eSrcInvPage);
+    D2Common::INVENTORY::Inventory::CheckDebug(".\\ITEMS\\ItemMode.cpp", 0xf15, pInventory, D2Common::Units::GetXPosFromDynamicPathUnit(pDestItem), D2Common::Units::GetYPosFromDynamicPathUnit(pDestItem), (eInventoryPage)D2Common::Units::GetInventoryRecordId(pUnit, eSrcInvPage, pGame->bExpansion), 0, eSrcInvPage);
 
     D2Common::ITEMS::Items::SetItemDataPage(pDestItem, INVPAGE_None);
     D2Common::INVENTORY::Inventory::SetCursorItem(pInventory, pDestItem);
@@ -5192,7 +5192,7 @@ BOOL __fastcall EquipStoredItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t
       exit(-1);
     } else {
       nPageResult = D2Common::Units::GetInventoryRecordId(pUnit, '\0', pGame->bExpansion);
-      D2Common::INVENTORY::Inventory::Debug(".\\ITEMS\\ItemMode.cpp", 0x1515, pInventory, D2Common::Units::GetXPosFromDynamicPathUnit(pItem), D2Common::Units::GetYPosFromDynamicPathUnit(pItem), (eInventoryPage)nPageResult, 0, '\0');
+      D2Common::INVENTORY::Inventory::CheckDebug(".\\ITEMS\\ItemMode.cpp", 0x1515, pInventory, D2Common::Units::GetXPosFromDynamicPathUnit(pItem), D2Common::Units::GetYPosFromDynamicPathUnit(pItem), (eInventoryPage)nPageResult, 0, '\0');
       D2Common::ITEMS::Items::SetItemDataPage(pItem, INVPAGE_None);
       nEquipResult = D2Common::INVENTORY::Inventory::GetItemAtBodyLoc(pInventory, pItem, (uint32_t)eBodyLoc);
       if (nEquipResult) {
@@ -5768,7 +5768,7 @@ static void __stdcall sRemoveItemsFromCube(::SGAMEDATA * pGame, D2UnitStrc * pCu
 
         eInventoryPage ePage = D2Common::ITEMS::Items::GetContainingInventoryPage(pItem);
         int32_t nInvRecord = D2Common::Units::GetInventoryRecordId(pPlayer, ePage, pGame->bExpansion);
-        D2Common::INVENTORY::Inventory::Debug(".\\ITEMS\\ItemMode.cpp", 0x813, pInventory, D2Common::Units::GetXPosFromDynamicPathUnitInline(pItem), D2Common::Units::GetYPosFromDynamicPathUnitInline(pItem), (eInventoryPage)nInvRecord, 0, ePage);
+        D2Common::INVENTORY::Inventory::CheckDebug(".\\ITEMS\\ItemMode.cpp", 0x813, pInventory, D2Common::Units::GetXPosFromDynamicPathUnitInline(pItem), D2Common::Units::GetYPosFromDynamicPathUnitInline(pItem), (eInventoryPage)nInvRecord, 0, ePage);
         D2Common::Units::ChangeAnimMode(pRemoved, 4);
         D2Common::ITEMS::Items::SetItemDataPage(pItem, INVPAGE_INVENTORY);
         if (!ITEMMODE_ItemToInventoryInline(".\\ITEMS\\ItemMode.cpp", 0x817, pGame, pPlayer, UnitGetId(pItem), 0, 0, 1, 1, nullptr)) {
@@ -5790,7 +5790,7 @@ static void __stdcall sRemoveItemsFromCube(::SGAMEDATA * pGame, D2UnitStrc * pCu
 }
 
 // 1.14d mac: 001b8e66
-void __stdcall ITEMMODE_RemoveItemsFromCube_HaltTail(int nLine) {
+void __stdcall RemoveItemsFromCubeHaltTail(int nLine) {
     Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), nLine);
     exit(-1);
 }

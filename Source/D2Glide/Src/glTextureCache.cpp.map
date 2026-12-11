@@ -73,7 +73,7 @@
       ]
     },
     {
-      "name": "GLTEXCACHE_AppendNodeToFreeTail",
+      "name": "GlTexCacheAppendNodeToFreeTail",
       "address": "0050ea60",
       "lines": [
         {
@@ -83,7 +83,7 @@
       ],
       "namespace": "D2Glide::glTextureCache",
       "calledFunctions": [
-        "GLTEXCACHE_AppendNodeToFreeTail"
+        "GlTexCacheAppendNodeToFreeTail"
       ],
       "usedTypes": [],
       "paramStorage": [
@@ -98,7 +98,7 @@
       ]
     },
     {
-      "name": "GLTEXCACHE_PopActiveHead",
+      "name": "GlTexCachePopActiveHead",
       "address": "0050ea80",
       "lines": [
         {
@@ -108,7 +108,7 @@
       ],
       "namespace": "D2Glide::glTextureCache",
       "calledFunctions": [
-        "GLTEXCACHE_PopActiveHead"
+        "GlTexCachePopActiveHead"
       ],
       "usedTypes": [],
       "paramStorage": [
@@ -119,7 +119,7 @@
       ]
     },
     {
-      "name": "GLTEXCACHE_PopFreeHead",
+      "name": "GlTexCachePopFreeHead",
       "address": "0050eab0",
       "lines": [
         {
@@ -129,7 +129,7 @@
       ],
       "namespace": "D2Glide::glTextureCache",
       "calledFunctions": [
-        "GLTEXCACHE_PopFreeHead"
+        "GlTexCachePopFreeHead"
       ],
       "usedTypes": [],
       "paramStorage": [

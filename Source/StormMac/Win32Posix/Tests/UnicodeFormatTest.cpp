@@ -67,7 +67,7 @@ namespace Fog::Memory {
 BOOL __fastcall FreeClientMemory(void *, char *, int32_t, int32_t) { Unreached("FreeClientMemory"); }
 }  // namespace Fog::Memory
 namespace Storm::Source::SMem {
-void * __stdcall SMemAlloc(uint32_t, char *, uint32_t, uint32_t) { Unreached("SMemAlloc"); }
+extern "C" void * __stdcall SMemAlloc(uint32_t, char *, uint32_t, uint32_t) { Unreached("SMemAlloc"); }
 }  // namespace Storm::Source::SMem
 extern "C" BOOL __stdcall SMemFree(void *, char *, int32_t, DWORD) { Unreached("SMemFree"); }
 namespace Storm::Source::SSTR {

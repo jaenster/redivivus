@@ -883,7 +883,7 @@ D2DrlgPathNodeStrc * __stdcall CheckCLOSED(D2DrlgPathSearchCtxStrc * nOpenListBa
 }
 
 // Links the node into its bucket of the closed list hash table.
-static inline void DRLGPATH_AddNodeToClosedListInline(D2DrlgPathSearchCtxStrc * pSearchCtx, D2DrlgPathNodeStrc * pNode) {
+static inline void AddNodeToClosedListInline(D2DrlgPathSearchCtxStrc * pSearchCtx, D2DrlgPathNodeStrc * pNode) {
     uint32_t nHashIdx = gnPathNodeMax[(uint8_t)pNode->tPoint.nY & 0x7f] + gnPathSearchMax[(uint8_t)pNode->tPoint.nX & 0x7f] & 0x7f;
     pNode->pHashNext = pSearchCtx->apClosedBuckets[nHashIdx];
     pSearchCtx->apClosedBuckets[nHashIdx] = pNode;
@@ -937,7 +937,7 @@ static D2DrlgPathNodeStrc * ReturnBestNode(D2DrlgPathSearchCtxStrc * pCtx) {
     }
 
     pNode->pHashNext = 0;
-    DRLGPATH_AddNodeToClosedListInline(pCtx, pNode);
+    AddNodeToClosedListInline(pCtx, pNode);
     return pNode;
 }
 
@@ -1270,6 +1270,6 @@ int32_t __fastcall FindPathAStarLocalPool(D2PathTypeArg * pPathTypeArg) {
     return nResult;
 }
 
-static void * keep_0067aea0 = (0 ? (DRLGPATH_AddNodeToClosedListInline(*(D2DrlgPathSearchCtxStrc * *)0, *(D2DrlgPathNodeStrc * *)0), (void *)0) : (void *)0);
+static void * keep_0067aea0 = (0 ? (AddNodeToClosedListInline(*(D2DrlgPathSearchCtxStrc * *)0, *(D2DrlgPathNodeStrc * *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Common::Drlg::Path

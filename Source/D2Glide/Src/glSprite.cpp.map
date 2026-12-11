@@ -41,7 +41,7 @@
       ]
     },
     {
-      "name": "RENDERER_GLIDE_RoundUpToTextureSize",
+      "name": "RoundUpToTextureSize",
       "address": "0050a1e0",
       "lines": [
         {
@@ -51,7 +51,7 @@
       ],
       "namespace": "D2Glide::Renderer::Glide",
       "calledFunctions": [
-        "RENDERER_GLIDE_RoundUpToTextureSize"
+        "RoundUpToTextureSize"
       ],
       "usedTypes": [],
       "paramStorage": [
@@ -308,7 +308,7 @@
       ]
     },
     {
-      "name": "RENDERER_GLIDE_IsSpriteOffscreen",
+      "name": "IsSpriteOffscreen",
       "address": "0050ac90",
       "lines": [
         {
@@ -318,7 +318,7 @@
       ],
       "namespace": "D2Glide::Renderer::Glide",
       "calledFunctions": [
-        "RENDERER_GLIDE_IsSpriteOffscreen"
+        "IsSpriteOffscreen"
       ],
       "usedTypes": [],
       "paramStorage": [

@@ -134,14 +134,14 @@ void __stdcall InputEscMenuExecuteSelection(struct D2UIMouseMsgStrc * pMsg);
 void __fastcall LoadLocalizedImages(int * pMenuHeader, struct D2EscMenuItemStrc * pMenuTable);
 // Shared fatal tail of LoadLocalizedImages: every failing check pushes its source line and enters here; reports UnrecoverableInternalErrorHalt("", ip, nLine) and exits.
 // Provenance: 1.14d asm 0047dbce (entered by fall-through from the first check and by JMP from 0047dbf1,0047dd56,0047dd60).
-void __stdcall ESCMENU_LoadLocalizedImages_HaltTail(int nLine);
+void __stdcall LoadLocalizedImagesHaltTail(int nLine);
 // Initializes escape menu system. Loads all DC6 images for 5 menu tables (main, options, help, and two save/exit variants for classic vs expansion). Loads widget decorations (OptBar progress bar, OptBarC colored bar, OptSkull slider marker). Measures rotating star cursor icon to determine maximum frame width for centering calculations. Sets gpEscMenuItemCount and gpEscMenuCurrentTable to main menu.
 void __stdcall Init();
 // Frees all DC6 images loaded for an escape menu table. Iterates through menu items and calls DC6FreeAndDelete on main image and all sub-images, zeroing the pointers after freeing.
 void __fastcall FreeLoadedImages(int * pnItemCount, struct D2EscMenuItemStrc * pMenuTable);
 // Shared fatal tail of FreeLoadedImages: every failing check pushes its source line and enters here; reports UnrecoverableInternalErrorHalt("", ip, nLine) and exits.
 // Provenance: 1.14d asm 0047df15 (entered by fall-through from the first check and by JMP from 0047df38,0047dfc2).
-void __stdcall ESCMENU_FreeLoadedImages_HaltTail(int nLine);
+void __stdcall FreeLoadedImagesHaltTail(int nLine);
 // Shuts down escape menu system. Clears gpEscMenuItemCount and gpEscMenuCurrentTable pointers, frees all loaded DC6 images from all menu tables (main, options, save/exit variants), releases skull and bar decoration images.
 void __stdcall Shutdown();
 // Shows escape menu by table index (0=main, 1=options, 2=help, 3=save/exit). Hides UI panels based on menu config flags, sets UI_ESCMENU mode, switches gpEscMenuCurrentTable and gpEscMenuItemCount to selected table. Sets selected item to last or item 1 for exit confirm.

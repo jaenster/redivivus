@@ -4,7 +4,7 @@
   "file": "Source/D2Client/UI/QuestLog.cpp",
   "functions": [
     {
-      "name": "Unreferenced_004a18e0",
+      "name": "SetQuestLogActiveAct",
       "address": "004a18e0",
       "lines": [
         {
@@ -55,7 +55,7 @@
       ]
     },
     {
-      "name": "QUESTLOG_FindQuestIndexByQuestId",
+      "name": "FindQuestIndexByQuestId",
       "address": "004a1930",
       "lines": [
         {
@@ -65,7 +65,7 @@
       ],
       "namespace": "D2Client::UI::QuestLog",
       "calledFunctions": [
-        "QUESTLOG_FindQuestIndexByQuestId"
+        "FindQuestIndexByQuestId"
       ]
     },
     {
@@ -823,7 +823,7 @@
       "dh": "ad161e99"
     },
     {
-      "name": "QUESTLOG_GetQuestIdByIcon",
+      "name": "GetQuestIdByIcon",
       "address": "004a3070",
       "lines": [
         {
@@ -833,7 +833,7 @@
       ],
       "namespace": "D2Client::UI::QuestLog",
       "calledFunctions": [
-        "QUESTLOG_GetQuestIdByIcon"
+        "GetQuestIdByIcon"
       ]
     },
     {

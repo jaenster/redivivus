@@ -4,7 +4,7 @@
   "file": "Source/D2Client/UI/Hireables.cpp",
   "functions": [
     {
-      "name": "HIREABLES_GetPetTypeTxtCount",
+      "name": "GetPetTypeTxtCount",
       "address": "00492bc0",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Client::UI::Hireables",
       "calledFunctions": [
-        "HIREABLES_GetPetTypeTxtCount"
+        "GetPetTypeTxtCount"
       ]
     },
     {
@@ -271,7 +271,7 @@
       ]
     },
     {
-      "name": "HIRELING_ToggleNameRow",
+      "name": "HirelingToggleNameRow",
       "address": "00493220",
       "lines": [
         {
@@ -281,7 +281,7 @@
       ],
       "namespace": "D2Client::UI::Hireables",
       "calledFunctions": [
-        "HIRELING_ToggleNameRow"
+        "HirelingToggleNameRow"
       ]
     },
     {

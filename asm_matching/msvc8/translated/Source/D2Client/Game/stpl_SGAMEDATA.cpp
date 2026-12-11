@@ -24,7 +24,7 @@ template<> TSLink<::SGAMEDATA>* TSLink<SGAMEDATA>::NextLink(intptr_t nLinkOffset
 
 // TSLink<SGAMEDATA>::Next: the next node, or NULL at the list terminator.
 // 0044ddc0 is an out-of-line COMDAT copy with no callers.
-::SGAMEDATA * __fastcall Unreferenced_0044ddc0(TSLink<::SGAMEDATA> * pLink) {
+::SGAMEDATA * __fastcall LinkGetNext(TSLink<::SGAMEDATA> * pLink) {
     return pLink->m_next <= 0 ? 0 : (::SGAMEDATA*)pLink->m_next;
 }
 
@@ -50,7 +50,7 @@ template<> TSExplicitList<::SGAMEDATA, -572662307>* TSGrowableArray<TSExplicitLi
 
 // TSLink<SGAMEDATA>::Next: the next node, or NULL at the list terminator.
 // 0044de30 is an out-of-line COMDAT copy with no callers.
-::SGAMEDATA * __fastcall Unreferenced_0044de30(TSLink<::SGAMEDATA> * pLink) {
+::SGAMEDATA * __fastcall LinkGetNext2(TSLink<::SGAMEDATA> * pLink) {
     return pLink->m_next <= 0 ? 0 : (::SGAMEDATA*)pLink->m_next;
 }
 
@@ -75,24 +75,24 @@ TSLink<::SGAMEDATA>* __fastcall NextLink2(TSLink<::SGAMEDATA>* pThis, int, intpt
 
 // A base pointer plus a byte offset, as the list templates address a node's link.
 // 0044ded0 and 0044def0 are out-of-line COMDAT copies with no callers.
-uint8_t * __fastcall Unreferenced_0044ded0(uint8_t * pBase, intptr_t nOffset) {
+uint8_t * __fastcall Unknown1(uint8_t * pBase, intptr_t nOffset) {
     return pBase + nOffset;
 }
 
-uint8_t * __fastcall Unreferenced_0044def0(uint8_t * pBase, intptr_t nOffset) {
+uint8_t * __fastcall Unknown2(uint8_t * pBase, intptr_t nOffset) {
     return pBase + nOffset;
 }
 
 // Points an empty list's terminator at itself; same code as LogManager's TSListInitTerminator.
 // 0044df00 and 0044df20 are out-of-line COMDAT copies with no callers.
-intptr_t __fastcall Unreferenced_0044df00(StormLinkedListStrc * pList) {
+intptr_t __fastcall InitTerminator(StormLinkedListStrc * pList) {
     StormLinkStrc* pSVar1 = &pList->head;
     pSVar1->pPrevLink = pSVar1;
     pList->head.pNext = ~(uintptr_t)pSVar1;
     return ~(uintptr_t)pSVar1;
 }
 
-intptr_t __fastcall Unreferenced_0044df20(StormLinkedListStrc * pList) {
+intptr_t __fastcall InitTerminator2(StormLinkedListStrc * pList) {
     StormLinkStrc* pSVar1 = &pList->head;
     pSVar1->pPrevLink = pSVar1;
     pList->head.pNext = ~(uintptr_t)pSVar1;
@@ -237,7 +237,7 @@ template void TSExplicitList<SGAMEDATA, -572662307>::ChangeLinkOffset(int32_t nL
 
 // The list constructor: an empty list with link offset 0; same code as TSListConstructor.
 // 0044f9b0 is an out-of-line COMDAT copy with no callers.
-StormLinkedListStrc * __fastcall Unreferenced_0044f9b0(StormLinkedListStrc * pList) {
+StormLinkedListStrc * __fastcall TSListConstructor2(StormLinkedListStrc * pList) {
     StormLinkStrc* pSVar1 = &pList->head;
     pSVar1->pPrevLink = 0;
     pSVar1->pNext = 0;
@@ -286,7 +286,7 @@ template void TSExplicitList<TSHashObjectChunk<SGAMEDATA, HASHKEY_NONE>, 16>::De
 
 // The TSExplicitList<SGAMEDATA, -572662307> constructor: an empty list with its template link offset.
 // 0044fb10 is an out-of-line COMDAT copy with no callers.
-StormLinkedListStrc * __fastcall Unreferenced_0044fb10(StormLinkedListStrc * pList) {
+StormLinkedListStrc * __fastcall TSExplicitListConstructor(StormLinkedListStrc * pList) {
     StormLinkStrc* pSVar1 = &pList->head;
     pSVar1->pPrevLink = 0;
     pSVar1->pNext = 0;
@@ -385,7 +385,7 @@ template<> void TSGrowableArray<SGAMEDATA>::Reserve(uint32_t nCount, int32_t bRo
 
 // The TSGrowableArray constructor: an empty array.
 // 00450ec0 is an out-of-line COMDAT copy with no callers.
-TSGrowableArray<::SGAMEDATA> * __fastcall Unreferenced_00450ec0(TSGrowableArray<::SGAMEDATA> * pArray) {
+TSGrowableArray<::SGAMEDATA> * __fastcall Unknown6(TSGrowableArray<::SGAMEDATA> * pArray) {
     memset(pArray, 0, sizeof(*pArray));
     return pArray;
 }
@@ -431,7 +431,7 @@ template<> void TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>::Destruct
 
 // The TSHashObjectChunk<SGAMEDATA> constructor: an empty array and an unlinked chunk link.
 // 00450f80 is an out-of-line COMDAT copy with no callers.
-TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE> * __fastcall Unreferenced_00450f80(TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE> * pChunk) {
+TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE> * __fastcall Unknown7(TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE> * pChunk) {
     memset(pChunk, 0, sizeof(*pChunk));
     return pChunk;
 }

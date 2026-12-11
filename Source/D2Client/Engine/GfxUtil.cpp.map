@@ -427,7 +427,7 @@
       ]
     },
     {
-      "name": "GFXUTIL_SetOverlayGfxFile",
+      "name": "SetOverlayGfxFile",
       "address": "004dad20",
       "lines": [
         {
@@ -437,7 +437,7 @@
       ],
       "namespace": "D2Client::Engine::GfxUtil",
       "calledFunctions": [
-        "GFXUTIL_SetOverlayGfxFile"
+        "SetOverlayGfxFile"
       ]
     },
     {
@@ -589,7 +589,7 @@
       ]
     },
     {
-      "name": "Identity",
+      "name": "GetCofHeader",
       "address": "004db040",
       "lines": [
         {
@@ -599,7 +599,7 @@
       ],
       "namespace": "D2Client::Engine::GfxUtil",
       "calledFunctions": [
-        "Identity"
+        "GetCofHeader"
       ],
       "dh": "a297cc66",
       "paramStorage": [
@@ -1575,7 +1575,7 @@
       ]
     },
     {
-      "name": "Identity2",
+      "name": "Unknown1",
       "address": "005641e0",
       "lines": [
         {
@@ -1585,7 +1585,7 @@
       ],
       "namespace": "D2Client::Engine::GfxUtil",
       "calledFunctions": [
-        "Identity2"
+        "Unknown1"
       ],
       "dh": "ba45788a",
       "paramStorage": [
@@ -1596,7 +1596,7 @@
       ]
     },
     {
-      "name": "Identity3",
+      "name": "Unknown2",
       "address": "006c40c0",
       "lines": [
         {
@@ -1606,7 +1606,7 @@
       ],
       "namespace": "D2Client::Engine::GfxUtil",
       "calledFunctions": [
-        "Identity3"
+        "Unknown2"
       ],
       "dh": "c3605a72",
       "paramStorage": [

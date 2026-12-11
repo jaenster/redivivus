@@ -52,7 +52,7 @@
       ]
     },
     {
-      "name": "DIALOG_SelectFirstClickableLine",
+      "name": "SelectFirstClickableLine",
       "address": "004b7150",
       "lines": [
         {
@@ -62,7 +62,7 @@
       ],
       "namespace": "D2Client::UI::Dialog",
       "calledFunctions": [
-        "DIALOG_SelectFirstClickableLine"
+        "SelectFirstClickableLine"
       ]
     },
     {

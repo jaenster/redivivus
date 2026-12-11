@@ -57,7 +57,7 @@ namespace D2Game { namespace PLAYER { namespace PlayerTrade {
 
 // Sets a cube output item's class id when the item exists.
 // 00564cc0 is the out-of-line copy, with no callers; CubeGenerateOutput expands it.
-D2_INLINE void __fastcall PLAYERTRADE_SetItemClassId(D2UnitStrc * pItem, int nClassId) {
+D2_INLINE void __fastcall SetItemClassId(D2UnitStrc * pItem, int nClassId) {
     if (pItem) {
       pItem->nClassId = nClassId;
     }
@@ -819,7 +819,7 @@ D2UnitStrc * __fastcall CubeGenerateOutput(::SGAMEDATA * pGame, D2UnitStrc * pUn
         } else if (pOutput->nType == 0xfd) {
           nClassId = ItemSelectRandomItemClassByType(pGame, nItemLevel, (eD2ItemTypes)pOutput->nItemClassId);
         }
-        PLAYERTRADE_SetItemClassId(pItem, nClassId);
+        SetItemClassId(pItem, nClassId);
 
         ITEMS::Items::Drop::InitItemBaseStats(pGame, &pItem, nullptr, 0);
         apOutputItems[nOutput] = pItem;
@@ -1616,7 +1616,7 @@ static void __stdcall sCreateStructure0xc(::SGAMEDATA * pGame, int nUID, uint32_
 }
 
 // Walks pUnit's trade copy item-pair list to its end without acting on any entry.
-static D2_FORCEINLINE void PLAYERTRADE_WalkUidPairs(D2UnitStrc * pUnit) {
+static D2_FORCEINLINE void WalkUidPairs(D2UnitStrc * pUnit) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     if (pPlayerData && pPlayerData->pTradeCopyInventory) {
       for (D2TradeItemUidPairStrc* pUidPair = pPlayerData->pTradeCopyInventory->pUidPairList; pUidPair; pUidPair = pUidPair->pNext) {}
@@ -1678,7 +1678,7 @@ void __fastcall TradeTransferItemToCursor(::SGAMEDATA * pGame, D2UnitStrc * pUni
       uint32_t nTransferredItem;
       bHasInteract = ITEMS::ItemMode::TakeItemToCursor(pGame, pOtherUnit, nInteractGUID, &nTransferredItem, 1, 1, nullptr, 1);
       if (bHasInteract) {
-        PLAYERTRADE_WalkUidPairs(pUnit);
+        WalkUidPairs(pUnit);
       }
     }
 
@@ -2474,7 +2474,7 @@ void __fastcall PlrTradeProcessTradeStateTick(::SGAMEDATA * pGame, D2UnitStrc * 
 // Copies pUnit's inventory for a trade, refreshes it, runs RemoveTradeItemMabye, frees the
 // copy again, rebuilds the book and scroll quantities and schedules a vendor refresh for the
 // next frame. Unreferenced in 1.14d.
-void __fastcall Unreferenced_00568d10(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+void __fastcall RestoreInventoryAfterTrade(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     sInitCopyInventoryForTrade(pGame, pUnit);
     D2Common::Units::RefreshInventory(pUnit, 1);
     RemoveTradeItemMabye(pGame, pUnit, 1);
@@ -2483,6 +2483,6 @@ void __fastcall Unreferenced_00568d10(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     GAME::Event::SetEvent(pGame, pUnit, UNITEVENTCALLBACK_REFRESHVENDOR, pGame->dwGameFrame + 1, 0, 0);
 }
 
-static void * keep_005673a0 = (0 ? (PLAYERTRADE_WalkUidPairs(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
+static void * keep_005673a0 = (0 ? (WalkUidPairs(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Game::PLAYER::PlayerTrade

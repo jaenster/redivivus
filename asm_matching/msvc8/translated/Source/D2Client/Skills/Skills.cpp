@@ -477,7 +477,7 @@ static int SKILLCLTDOFUNCS_SIZE = 0x82; D2_STATIC_GUARD(SKILLCLTDOFUNCS_SIZE, "S
 namespace D2Client { namespace SKILLS { namespace Skills {
 
 // The number of States.txt records. Unreferenced in 1.14d.
-int Unreferenced_004c51d0() {
+int GetStatesTxtRecordCount() {
     return D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize;
 }
 
@@ -2413,7 +2413,7 @@ D2CUnitEventStrc * __fastcall AttachClientStateHandler(D2UnitStrc * pUnit, int n
 }
 
 // The number of Missiles.txt records. Unreferenced in 1.14d.
-int Unreferenced_004c7c80() {
+int GetMissilesTxtRecordCount() {
     return D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize;
 }
 

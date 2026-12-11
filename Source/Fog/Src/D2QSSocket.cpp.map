@@ -266,7 +266,7 @@
       ]
     },
     {
-      "name": "QSSOCKET_FreeSafesock",
+      "name": "FreeSafesock",
       "address": "006bc370",
       "lines": [
         {

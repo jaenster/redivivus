@@ -1927,7 +1927,7 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 0006a99f	0006aa25	134	D2Client::Engine::GfxUtil::IsDC6BlockOnScreen		004dab40		D2Client/ENGINE/GfxUtil.cpp
 0006aa25	0006ab64	319	D2Client::Units::UnitHasAnimMode	D2Client/ENGINE/GfxUtil.cpp	004dae60		D2Client/ENGINE/GfxUtil.cpp
 0006ab78	0006ae26	686	D2Client::InitAndBuildMonsterCofParams		004dbcf0		D2Client/ENGINE/GfxUtil.cpp
-0006ae26	0006ae2e	8	D2Client::Engine::GfxUtil::Identity		004db040		D2Client/ENGINE/GfxUtil.cpp
+0006ae26	0006ae2e	8	D2Client::Engine::GfxUtil::GetCofHeader		004db040		D2Client/ENGINE/GfxUtil.cpp
 0006ae2e	0006ae6b	61	D2Client::Engine::GfxUtil::GFXUTIL_GetCofLayerTransparent		004db050		D2Client/ENGINE/GfxUtil.cpp
 0006ae6b	0006aea8	61	D2Client::Engine::GfxUtil::GetCofAnimSpeed		004db090		D2Client/ENGINE/GfxUtil.cpp
 0006aea8	0006aee5	61	D2Client::Engine::GfxUtil::GetCofDirection		004db0d0		D2Client/ENGINE/GfxUtil.cpp
@@ -2073,15 +2073,15 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 000717a8	000717e5	61	D2Client::GAME::Game::InputHandleScrollDown		0044c470		D2Client/GAME/Game.cpp
 000717e5	00071822	61	D2Client::GAME::Game::InputHandleScrollUp		0044c4a0		D2Client/GAME/Game.cpp
 00071822	000718a4	130	D2Client::GAME::Game::GAME_OnMouseWheel		0044c400		D2Client/GAME/Game.cpp
-000718a4	000718b8	20	D2Client::GAME::Game::Fullscreen		0044d760		D2Client/GAME/Game.cpp
+000718a4	000718b8	20	D2Client::GAME::Game::InitFullscreen		0044d760		D2Client/GAME/Game.cpp
 000718b8	000718cc	20	D2Client::GAME::Game::AspectRatio		0044d770		D2Client/GAME/Game.cpp
 000718cc	000718e0	20	D2Client::GAME::Game::Renderer3DFX		0044d780		D2Client/GAME/Game.cpp
 000718e0	000718f4	20	D2Client::GAME::Game::RendererOpenGL		0044d790		D2Client/GAME/Game.cpp
 000718f4	00071908	20	D2Client::GAME::Game::RendererD3D		0044d7a0		D2Client/GAME/Game.cpp
 00071908	0007191c	20	D2Client::GAME::Game::RendererRave		0044d7b0		D2Client/GAME/Game.cpp
 0007191c	00071921	5	D2Client::GAME::Game::Unknown5		0044d7c0		D2Client/GAME/Game.cpp
-00071921	0007193e	29	D2Client::GAME::Game::Gamma		0044d7d0		D2Client/GAME/Game.cpp
-0007193e	00071952	20	D2Client::GAME::Game::Vsync		0044d7e0		D2Client/GAME/Game.cpp
+00071921	0007193e	29	D2Client::GAME::Game::InitGamma		0044d7d0		D2Client/GAME/Game.cpp
+0007193e	00071952	20	D2Client::GAME::Game::InitVsync		0044d7e0		D2Client/GAME/Game.cpp
 00071952	00071957	5	D2Client::GAME::Game::InitFrameRate		0044d810		D2Client/GAME/Game.cpp
 00071957	000719e1	138	D2Client::GAME::Game::JoinTcpIpServer		0044d5f0		D2Client/GAME/Game.cpp
 000719e1	00071a2f	78	D2Client::GAME::Game::JoinBNetServer		0044d650		D2Client/GAME/Game.cpp
@@ -2097,7 +2097,7 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 00071bcb	00071bd0	5	D2Client::GAME::Game::Unknown6		0044d820		D2Client/GAME/Game.cpp
 00071bd0	00071bd5	5	D2Client::GAME::Game::Unknown9		0044d830		D2Client/GAME/Game.cpp
 00071bd5	00071c53	126	D2Client::GAME::Game::StartingAct		0044d5a0		D2Client/GAME/Game.cpp
-00071c53	00071c76	35	D2Client::GAME::Game::Log		0044d840		D2Client/GAME/Game.cpp
+00071c53	00071c76	35	D2Client::GAME::Game::InitLog		0044d840		D2Client/GAME/Game.cpp
 00071c76	00071c7b	5	D2Client::GAME::Game::Unknown8		0044d880		D2Client/GAME/Game.cpp
 00071c7b	00071c9e	35	D2Client::GAME::Game::NoSaveFlag		0044d580		D2Client/GAME/Game.cpp
 00071c9e	00071cbe	32	D2Client::GAME::Game::CustomSeed		0044d860		D2Client/GAME/Game.cpp
@@ -3132,7 +3132,7 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 000a9ba4	000a9cd6	306	D2Client::UI::Hireables::DrawOverlayPetsAndPartyMembers		00493340		D2Client/UI/Hireables.cpp
 000a9cd6	000a9d80	170	D2Client::UI::Hireables::InputHireableInteract		00493430		D2Client/UI/Hireables.cpp
 000a9d80	000a9df8	120	D2Client::UI::Hireables::InputHireableHireClick		004936e0		D2Client/UI/Hireables.cpp
-000a9df8	000a9e45	77	D2Client::UI::Hireables::HIREABLES_IsMouseOverMercIcon			0	D2Client/UI/Hireables.cpp
+000a9df8	000a9e45	77	D2Client::UI::Hireables::IsMouseOverMercIcon			0	D2Client/UI/Hireables.cpp
 000a9e45	000aa133	750	D2Client::UI::Hireables::CheckItemCanEquipToHireling	D2Client/UI/Hireables.cpp	004934d0		D2Client/UI/Hireables.cpp
 000aa133	000aa1f4	193	D2Client::UI::Hireables::HandleHirelingTooltipHoverTimer		00493760		
 000aa1f4	000aa217	35	D2Client::UI::Hireables::HIREABLES_GetPlayerCursorItem		004934b0		
@@ -3142,7 +3142,7 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 000aa3fb	000aa4e2	231	D2Client::UI::Hireables::HIREABLES_DrawHealthBar		00493a00		
 000aa4e2	000aa589	167	HIREABLES_DrawIconStringLabel		00493020		
 000aa589	000aa61b	146	HIREABLES_DrawTruncatedIconLabel		00492fa0		
-000aa61b	000aa68a	111	D2Client::Engine::LOADER_LoadPopupImages		00460500		
+000aa61b	000aa68a	111	D2Client::Engine::LoaderLoadPopupImages		00460500		
 000aa68a	000aa6e6	92	D2Client::Engine::LOADER_InsertDiscGameLoopCallback			0	
 000aa6e6	000aa908	546	D2Client::Engine::LoaderDrawInsertDiscScreen		0045fde0		
 000aa908	000aa9df	215	D2Client::Engine::DrawPopupOk		0045fbc0		
@@ -3166,7 +3166,7 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 000ab380	000ab474	244	D2Client::UI::Inv::ExtractTextBetweenBrackets		0048be00		D2Client/UI/inv.cpp
 000ab474	000ab4ba	70	D2Client::_SkillHelpers::InvSkipColorCodeSuffix		004834a0		D2Client/UI/inv.cpp
 000ab4ba	000ab59e	228	D2Client::_SkillHelpers::InvSubstituteFormatToken		004834e0		D2Client/UI/inv.cpp
-000ab59e	000ab875	727	D2Client::UI::Inv::wsprintf		0048be80		D2Client/UI/inv.cpp
+000ab59e	000ab875	727	D2Client::UI::Inv::FormatWideString		0048be80		D2Client/UI/inv.cpp
 000ab875	000ab932	189	D2Client::UI::Inv::INV_InitPaletteColors		00483960		D2Client/UI/inv.cpp
 000ab935	000acb1f	4586	D2Client::UI::Inv::GetItemName	D2Client/UI/inv.cpp	0048c060		D2Client/UI/inv.cpp
 000acb60	000acc27	199	D2Client::UI::Inv::sFormatPlayerNameWithBase	D2Client/UI/inv.cpp	00484d30		D2Client/UI/inv.cpp
@@ -3547,7 +3547,7 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 000d2bb1	000d2dda	553	D2Client::UI::Panel::sClickBeltRight		00498a90		D2Client/UI/panel.cpp
 000d2dda	000d2df9	31	D2Client::UI::Draw::PfHandlerCallbackCloseActivePanels		00498c00		D2Client/UI/panel.cpp
 000d2df9	000d2e04	11	D2Client::UI::Panel::CmdUseBeltSlot1		00498c50		D2Client/UI/panel.cpp
-000d2e04	000d2e60	92	D2Client::UI::Panel::CMD_UseBeltSlot			0	D2Client/UI/panel.cpp
+000d2e04	000d2e60	92	D2Client::UI::Panel::CmdUseBeltSlot			0	D2Client/UI/panel.cpp
 000d2e60	000d2e6e	14	D2Client::UI::Panel::CmdUseBeltSlot2		00498c90		D2Client/UI/panel.cpp
 000d2e6e	000d2e7c	14	D2Client::UI::Panel::CmdUseBeltSlot3		00498cd0		D2Client/UI/panel.cpp
 000d2e7c	000d2e8a	14	D2Client::UI::Panel::CmdUseBeltSlot4		00498d10		D2Client/UI/panel.cpp
@@ -4497,7 +4497,7 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 001245ed	0012465f	114	D2Client::UNIT::PlayerList::AllocPlayerList	D2Client/UNIT/PlayerList.cpp	004dc270		D2Client/UNIT/PlayerList.cpp
 0012465f	001246d3	116	D2Client::UNIT::PlayerList::FreePlayerList	D2Client/UNIT/PlayerList.cpp	004dc2b0		D2Client/UNIT/PlayerList.cpp
 001246d3	00124756	131	D2Client::UNIT::PlayerList::AllocPlayerListSub	D2Client/UNIT/PlayerList.cpp	004dc320		D2Client/UNIT/PlayerList.cpp
-00124756	0012478c	54	D2Client::UNIT::PlayerList::PLAYERLIST_FindEntry			0	
+00124756	0012478c	54	D2Client::UNIT::PlayerList::FindEntry			0	
 0012478c	001247ba	46	D2Client::UNIT::PlayerList::SetUnsetFlags		004dc3e0		
 001247ba	001247e0	38	D2Client::UNIT::PlayerList::GetFlag		004dc440		
 001247e0	0012480a	42	D2Client::UNIT::PlayerList::SetFlag		004dc4c0		
@@ -5321,7 +5321,7 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 0015bd24	0015bfcd	681	D2Common::Drlg::AllocAndInitRoomGrids		0067d2d0		
 0015bffc	0015c09e	162	D2Common::Drlg::OutRoom::CreateOutdoorRoomEx		0067d540		
 0015c09e	0015c10a	108	D2Common::Drlg::OutRoom::FreeDrlgOutdoorRoomData	D2Common/DRLG/OutRoom.cpp	0067d610		D2Common/DRLG/OutRoom.cpp
-0015c10a	0015c165	91	D2Common::Drlg::OutRoom::DRLGOUTROOM_FreeOutdoorGridsAndVertices			0	D2Common/DRLG/OutRoom.cpp
+0015c10a	0015c165	91	D2Common::Drlg::OutRoom::FreeOutdoorGridsAndVertices			0	D2Common/DRLG/OutRoom.cpp
 0015c165	0015c189	36	D2Common::Drlg::OutRoom::FreeOutRoomEx		0067d680		D2Common/DRLG/OutRoom.cpp
 0015c189	0015c1ef	102	D2Common::Drlg::OutRoom::AllocOutdoorRoomData	D2Common/DRLG/OutRoom.cpp	0067d6d0		D2Common/DRLG/OutRoom.cpp
 0015c1ef	0015c2f7	264	D2Common::Drlg::InitOutdoorRoom		0067d710		
@@ -5465,7 +5465,7 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 001662c7	001662d2	11	D2Common::DUNGEON::Dungeon::GetRoomExFromRoom		0061aae0		D2Common/DUNGEON/Dungeon.cpp
 001662d2	001662db	9	D2Common::DUNGEON::Dungeon::IsTownLevelId		0061aaf0		D2Common/DUNGEON/Dungeon.cpp
 001662db	00166304	41	D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown		0061ab00		D2Common/DUNGEON/Dungeon.cpp
-00166304	0016632d	41	D2Common::DUNGEON::Dungeon::Return0		0061ab30		D2Common/DUNGEON/Dungeon.cpp
+00166304	0016632d	41	D2Common::DUNGEON::Dungeon::Unknown1		0061ab30		D2Common/DUNGEON/Dungeon.cpp
 0016632d	0016633b	14	D2Common::DUNGEON::Dungeon::DrlgRoomIsUpdateLocked		0061ab60		D2Common/DUNGEON/Dungeon.cpp
 0016633b	0016637f	68	D2Common::DUNGEON::Dungeon::GetTownLevelIdFromActNo		0061ab70		D2Common/DUNGEON/Dungeon.cpp
 0016637f	001663c5	70	D2Common::DUNGEON::Dungeon::DrlgRoomHasOutdoorBorder		0061abb0		D2Common/DUNGEON/Dungeon.cpp
@@ -5522,7 +5522,7 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 00167fd0	00168123	339	D2Common::INVENTORY::Inventory::CheckGridCollisions	D2Common/INVENTORY/Inventory.cpp	0063b9d0		D2Common/INVENTORY/Inventory.cpp
 00168123	001682d5	434	D2Common::INVENTORY::Inventory::CheckGridOccupancy	D2Common/INVENTORY/Inventory.cpp	0063bb20		D2Common/INVENTORY/Inventory.cpp
 001682d5	0016831a	69	D2Common::INVENTORY::Inventory::PlaceItemAtCoords		0063bcc0		D2Common/INVENTORY/Inventory.cpp
-0016831a	0016831f	5	D2Common::INVENTORY::Inventory::Debug		0063bcf0		D2Common/INVENTORY/Inventory.cpp
+0016831a	0016831f	5	D2Common::INVENTORY::Inventory::CheckDebug		0063bcf0		D2Common/INVENTORY/Inventory.cpp
 0016831f	00168324	5	D2Common::INVENTORY::Inventory::GetResurrectLevelOverride		0063bd00		D2Common/INVENTORY/Inventory.cpp
 00168324	00168414	240	D2Common::INVENTORY::Inventory::GetUnitAndXAndY		0063bd10		D2Common/INVENTORY/Inventory.cpp
 00168414	00168455	65	D2Common::INVENTORY::Inventory::GetItemAtBodyLoc		0063bdb0		D2Common/INVENTORY/Inventory.cpp
@@ -7904,9 +7904,9 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 001faa79	001fad5a	737	D2Game::UNIT::SUnitMsg::PlayerInitBaseStats		005706d0		
 001fad5a	001fb076	796	D2Game::UNIT::SUnitMsg::UpdateGameInfo		00570880		
 001fb076	001fb18b	277	D2Game::UNIT::SUnitMsg::ClearStats		00570c80		
-001fb18b	001fb1e6	91	D2Game::PLAYER_SpendStatPointsOnStrength			0	
+001fb18b	001fb1e6	91	D2Game::PlayerSpendStatPointsOnStrength			0	
 001fb1e6	001fb32c	326	D2Game::UNIT::SUnitMsg::sPlayerAddEnergyStatPoints		00570a80		
-001fb32c	001fb387	91	D2Game::PLAYER_SpendStatPointsOnDexterity			0	
+001fb32c	001fb387	91	D2Game::PlayerSpendStatPointsOnDexterity			0	
 001fb387	001fb585	510	D2Game::UNIT::SUnitMsg::sPlayerAddVitalityStatPoints		00570b60		
 001fb585	001fb61a	149	D2Game::UNIT::SUnitMsg::PlayerAssignStatPoint		00570d60		
 001fb62c	001fb649	29	D2Game::UNIT::SUnitMsg::SendPlayerPartyInfoThunk		00570850		
@@ -9059,7 +9059,7 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 00244f66	00245156	496	D2Game::Quests::QUESTS::A5Q3::sCleanupQuestMonsters		005893e0		D2Game/Quests/a5q3.cpp
 00245156	002451b1	91	D2Game::Quests::QUESTS::A5Q3::SendQuestStatePacket	D2Game/Quests/a5q3.cpp	00589070		D2Game/Quests/a5q3.cpp
 002451b1	00245256	165	D2Game::Quests::QUESTS::A5Q2::UpdateQuestStep		00587a90		
-00245256	00245294	62	D2Game::Quests::QUESTS::A5Q2::Q32_IncrementBarricadeGroupKills			0	
+00245256	00245294	62	D2Game::Quests::QUESTS::A5Q2::IncrementBarricadeGroupKills			0	
 00245294	0024534e	186	D2Game::Quests::QUESTS::A5Q1::SyncQuestProgress		00586de0		
 0024534e	0024543e	240	D2Game::Quests::QUESTS::A5Q1::CheckNearShenk		00587100		D2Game/Quests/a5q1.cpp
 0024543e	002454bb	125	D2Game::Quests::QUESTS::A5Q1::PropagateCompleteToParty		00587240		D2Game/Quests/a5q1.cpp
@@ -9550,7 +9550,7 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 0027738d	00277410	131	D2Game::UNIT::PlayerList::PlayerDataFreePlayerList	D2Game/UNIT/PlayerList.cpp	0055b790		D2Game/UNIT/PlayerList.cpp
 00277410	00277419	9	D2Game::UNIT::PlayerList::RemoveFromListCallback		0055b780		D2Game/UNIT/PlayerList.cpp
 00277419	00277500	231	D2Game::UNIT::PlayerList::AddPlayerEntry	D2Game/UNIT/PlayerList.cpp	0055b140		D2Game/UNIT/PlayerList.cpp
-00277500	00277541	65	D2Game::UNIT::PlayerList::PLAYERLIST_FindEntry		0055b110		D2Game/UNIT/PlayerList.cpp
+00277500	00277541	65	D2Game::UNIT::PlayerList::FindEntry		0055b110		D2Game/UNIT/PlayerList.cpp
 00277541	002775cb	138	D2Game::UNIT::PlayerList::RemoveFromList	D2Game/UNIT/PlayerList.cpp	0055b1e0		D2Game/UNIT/PlayerList.cpp
 002775cb	0027763c	113	D2Game::UNIT::PlayerList::PLAYERLIST_SetRelationFlags		0055b260		D2Game/UNIT/PlayerList.cpp
 0027763c	00277666	42	D2Game::UNIT::PlayerList::PLAYERLIST_TestRelationFlags		0055b300		D2Game/UNIT/PlayerList.cpp
@@ -9681,7 +9681,7 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 00284c80	00284caf	47	D2Game::UNIT::SUnitMsg::SendRemoveObject		00571600		D2Game/UNIT/SUnitMsg.cpp
 00284caf	00284d1a	107	D2Game::UNIT::SUnitMsg::SendSoundPacketToClient		00571740		
 00284d1a	00284da0	134	D2Game::UNIT::SUnitMsg::QueueUseSkillOnTarget	D2Game/UNIT/SUnitMsg.cpp	005717c0		D2Game/UNIT/SUnitMsg.cpp
-00284da0	00284dd4	52	D2Game::UNIT::SUnitMsg::SUNITMSG_AppendMessage			0	D2Game/UNIT/SUnitMsg.cpp
+00284da0	00284dd4	52	D2Game::UNIT::SUnitMsg::AppendMessage			0	D2Game/UNIT/SUnitMsg.cpp
 00284dd4	00284e66	146	D2Game::UNIT::SUnitMsg::QueueUseSkillOnPoint	D2Game/UNIT/SUnitMsg.cpp	00571840		D2Game/UNIT/SUnitMsg.cpp
 00284e66	00284f07	161	D2Game::UNIT::SUnitMsg::QueueUnitStat	D2Game/UNIT/SUnitMsg.cpp	005718c0		D2Game/UNIT/SUnitMsg.cpp
 00284f08	00284fa1	153	D2Game::UNIT::SUnitMsg::QueueUnitLifePercent	D2Game/UNIT/SUnitMsg.cpp	00571a10		D2Game/UNIT/SUnitMsg.cpp
@@ -10345,7 +10345,7 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 002c3a2b	002c3a6e	67	D2Launch::MainMenus::SetDruidDescription		004308e0		
 002c3a6e	002c3a9f	49	D2Launch::MainMenus::OnPressToggleExpansionFlag		00430770		
 002c3a9f	002c3ac1	34	D2Launch::MainMenus::OnPressInvokeCurrentMenuInstance		00432060		D2Launch/Src/MainMenus.cpp
-002c3ac1	002c3b66	165	D2Launch::MAINMENU_ShowBnetConnectionError		0042f790		
+002c3ac1	002c3b66	165	D2Launch::MainMenuShowBnetConnectionError		0042f790		
 002c3b66	002c3b93	45	D2Launch::MainMenus::OnPressCancelTermsOfServiceDownload		00435200		
 002c3b93	002c3bb8	37	D2Launch::MainMenus::OnPressSelectOpenBattleNet		00435d10		D2Launch/Src/MainMenus.cpp
 002c3bb8	002c3bdd	37	D2Launch::MainMenus::OnPressTcpIpOptions		00431a40		D2Launch/Src/MainMenus.cpp
@@ -10999,7 +10999,7 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 002e97f7	002e98dc	229	D2Sound::Src::D2SoundSmp::OpenAndStreamFile		00515d70		
 002e98dc	002e9921	69	D2Sound::Sound::InitMusicBuffer		00514780		
 002e9921	002e9952	49	D2Sound::Sound::FreeMusicBuffer		005147b0		D2Sound/Src/D2SoundStrm.cpp
-002e9952	002e99e9	151	D2Sound::D2SoundStrm::SOUNDSTRM_PlayMusicFile			0	D2Sound/Src/D2SoundStrm.cpp
+002e9952	002e99e9	151	D2Sound::D2SoundStrm::PlayMusicFile			0	D2Sound/Src/D2SoundStrm.cpp
 002e99e9	002e9a28	63	D2Sound::Src::D2SoundFast::StopMusic		00514930		
 002e9a28	002e9a73	75	D2Sound::Src::D2SoundFast::SetMusicEnabled		005148f0		
 002e9a73	002e9ac4	81	D2Sound::Src::D2SoundFast::FadeOutMusic		00514960		

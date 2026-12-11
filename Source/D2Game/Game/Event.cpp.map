@@ -4,7 +4,7 @@
   "file": "Source/D2Game/Game/Event.cpp",
   "functions": [
     {
-      "name": "EVENT_GetTimerQueue",
+      "name": "GetTimerQueue",
       "address": "00540b20",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Game::GAME::Event",
       "calledFunctions": [
-        "EVENT_GetTimerQueue"
+        "GetTimerQueue"
       ],
       "paramStorage": [
         [
@@ -24,7 +24,7 @@
       ]
     },
     {
-      "name": "EVENT_GetTimerListBucket",
+      "name": "GetTimerListBucket",
       "address": "00540b30",
       "lines": [
         {
@@ -34,7 +34,7 @@
       ],
       "namespace": "D2Game::GAME::Event",
       "calledFunctions": [
-        "EVENT_GetTimerListBucket"
+        "GetTimerListBucket"
       ],
       "paramStorage": [
         [
@@ -115,7 +115,7 @@
       ]
     },
     {
-      "name": "EVENT_LinkTimerAtHead",
+      "name": "LinkTimerAtHead",
       "address": "00540c10",
       "lines": [
         {
@@ -125,7 +125,7 @@
       ],
       "namespace": "D2Game::GAME::Event",
       "calledFunctions": [
-        "EVENT_LinkTimerAtHead"
+        "LinkTimerAtHead"
       ],
       "paramStorage": [
         [
@@ -172,7 +172,7 @@
       ]
     },
     {
-      "name": "EVENT_ReturnTimerToPool",
+      "name": "ReturnTimerToPool",
       "address": "00540ca0",
       "lines": [
         {
@@ -182,7 +182,7 @@
       ],
       "namespace": "D2Game::GAME::Event",
       "calledFunctions": [
-        "EVENT_ReturnTimerToPool"
+        "ReturnTimerToPool"
       ],
       "paramStorage": [
         [

@@ -45,20 +45,20 @@ static _RTL_CRITICAL_SECTION lpCriticalSection_0088caa8 = {0}; D2_STATIC_GUARD(l
 namespace D2Game { namespace GAME { namespace Task {
 
 // Whether the list at pHead is empty (its last node is the head itself). Unreferenced in 1.14d.
-BOOL __fastcall Unreferenced_005641d0(D2LinkNodeStrc * pHead) {
+BOOL __fastcall TaskIsListEmpty(D2LinkNodeStrc * pHead) {
     return pHead->pPrev == pHead;
 }
 
 // Returns the node before pHead (the list's last node), or NULL when the list is empty.
 // Unreferenced out-of-line copy at 005641f0; the queue readers expand it.
-D2_INLINE D2LinkNodeStrc * __fastcall LINKLIST_GetLast(D2LinkNodeStrc * pHead) {
+D2_INLINE D2LinkNodeStrc * __fastcall LinkListGetLast(D2LinkNodeStrc * pHead) {
     D2LinkNodeStrc* pLast = pHead->pPrev;
     return pLast != pHead ? pLast : nullptr;
 }
 
 // Returns the node after pHead (the list's first node), or NULL when the list is empty.
 // Unreferenced out-of-line copy at 00564200.
-D2_INLINE D2LinkNodeStrc * __fastcall LINKLIST_GetFirst(D2LinkNodeStrc * pHead) {
+D2_INLINE D2LinkNodeStrc * __fastcall LinkListGetFirst(D2LinkNodeStrc * pHead) {
     if (pHead->pPrev == pHead) {
       return nullptr;
     }
@@ -371,7 +371,7 @@ io_timeout:
     // codegen-chosen: the slot's count is read once, and both arms hand one link to a shared relink, as the original lays it out
     pDVar1 = gaTaskQueueHeadArray[nParam & 0x1f];
     if (pDVar1) {
-      PD2TaskQueueSlotLink pTailLink = LINKLIST_GetFirst(&gsTaskQueueListHead);
+      PD2TaskQueueSlotLink pTailLink = LinkListGetFirst(&gsTaskQueueListHead);
       if (!pTailLink) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2ec);
         exit(-1);
@@ -382,7 +382,7 @@ io_timeout:
       PD2TaskQueueSlotLink pRelink = nullptr;
       if (pFirstSlot->nTaskCount == nSlotCount + 1) {
         /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(aTaskQueueCriticalSections + pFirstSlot->nSlotIndex);
-        pFreeNode = LINKLIST_GetFirst(&pFirstSlot->sTaskList);
+        pFreeNode = LinkListGetFirst(&pFirstSlot->sTaskList);
         if (!pFreeNode) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2f5);
           exit(-1);
@@ -453,7 +453,7 @@ void __fastcall Unknown1(D2UnitStrc * pItem) {
 }
 
 // Clears the dword at pValue; the first register argument is not read. Unreferenced in 1.14d.
-void __fastcall Unreferenced_00564950(void * pUnused, uint32_t * pValue) {
+void __fastcall Unknown2(void * pUnused, uint32_t * pValue) {
     *pValue = 0;
 }
 
@@ -632,8 +632,8 @@ void StaticFiniTaskQueueCriticalSections() {
 }
 #endif
 
-static void * keep_005641f0 = (0 ? (LINKLIST_GetLast(*(D2LinkNodeStrc * *)0), (void *)0) : (void *)0);
-static void * keep_00564200 = (0 ? (LINKLIST_GetFirst(*(D2LinkNodeStrc * *)0), (void *)0) : (void *)0);
+static void * keep_005641f0 = (0 ? (LinkListGetLast(*(D2LinkNodeStrc * *)0), (void *)0) : (void *)0);
+static void * keep_00564200 = (0 ? (LinkListGetFirst(*(D2LinkNodeStrc * *)0), (void *)0) : (void *)0);
 static void * keep_00564390 = (0 ? (EnterQueueCriticalSection(*(uint32_t *)0), (void *)0) : (void *)0);
 static void * keep_005643c0 = (0 ? (LeaveQueueCriticalSection(*(D2TaskQueueSlotStrc * *)0), (void *)0) : (void *)0);
 

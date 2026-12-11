@@ -83,7 +83,7 @@ static void sGlTexCacheAppendNodeToTail(GlTextureCacheStrc * pCache, GlTextureCa
 }
 
 // Appends a node to the tail of the free list. Unreferenced in 1.14d.
-static void GLTEXCACHE_AppendNodeToFreeTail(GlTextureCacheStrc * pCache, GlTextureCacheNodeStrc * pNode) {
+static void GlTexCacheAppendNodeToFreeTail(GlTextureCacheStrc * pCache, GlTextureCacheNodeStrc * pNode) {
     if (!pCache->pFreeHead) {
       pCache->pFreeHead = pNode;
     } else {
@@ -95,7 +95,7 @@ static void GLTEXCACHE_AppendNodeToFreeTail(GlTextureCacheStrc * pCache, GlTextu
 }
 
 // Unlinks and returns the head of the active list, or NULL when it is empty. Unreferenced in 1.14d.
-static GlTextureCacheNodeStrc * GLTEXCACHE_PopActiveHead(GlTextureCacheStrc * pCache) {
+static GlTextureCacheNodeStrc * GlTexCachePopActiveHead(GlTextureCacheStrc * pCache) {
     GlTextureCacheNodeStrc* pNode = pCache->pActiveHead;
     if (!pNode) {
       return nullptr;
@@ -115,7 +115,7 @@ static GlTextureCacheNodeStrc * GLTEXCACHE_PopActiveHead(GlTextureCacheStrc * pC
 }
 
 // Unlinks and returns the head of the free list, or NULL when it is empty. Unreferenced in 1.14d.
-static GlTextureCacheNodeStrc * GLTEXCACHE_PopFreeHead(GlTextureCacheStrc * pCache) {
+static GlTextureCacheNodeStrc * GlTexCachePopFreeHead(GlTextureCacheStrc * pCache) {
     GlTextureCacheNodeStrc* pNode = pCache->pFreeHead;
     if (!pNode) {
       return nullptr;
@@ -335,7 +335,7 @@ int __fastcall GlTexCacheEnsureCapacity(GlTextureCacheStrc * pCache) {
     return nAllocResult;
 }
 
-static void * keep_0050ea60 = (0 ? (GLTEXCACHE_AppendNodeToFreeTail(*(GlTextureCacheStrc * *)0, *(GlTextureCacheNodeStrc * *)0), (void *)0) : (void *)0);
-static void * keep_0050ea80 = (0 ? (GLTEXCACHE_PopActiveHead(*(GlTextureCacheStrc * *)0), (void *)0) : (void *)0);
-static void * keep_0050eab0 = (0 ? (GLTEXCACHE_PopFreeHead(*(GlTextureCacheStrc * *)0), (void *)0) : (void *)0);
+static void * keep_0050ea60 = (0 ? (GlTexCacheAppendNodeToFreeTail(*(GlTextureCacheStrc * *)0, *(GlTextureCacheNodeStrc * *)0), (void *)0) : (void *)0);
+static void * keep_0050ea80 = (0 ? (GlTexCachePopActiveHead(*(GlTextureCacheStrc * *)0), (void *)0) : (void *)0);
+static void * keep_0050eab0 = (0 ? (GlTexCachePopFreeHead(*(GlTextureCacheStrc * *)0), (void *)0) : (void *)0);
 } // namespace D2Glide::glTextureCache

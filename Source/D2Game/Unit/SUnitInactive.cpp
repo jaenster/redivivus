@@ -251,7 +251,7 @@ static D2UnitStrc * __stdcall sRestoreInactiveItem(::SGAMEDATA * pGame, D2RoomSt
 // Unreferenced: true when the item record has no despawn frame (0) or that frame has not
 // passed yet. sRestoreInactiveItemList writes the same test inline, in a
 // branching form this helper does not inline to.
-static inline BOOL SUNITINACTIVE_ShouldRestoreItem_Unref_00541970(::SGAMEDATA * pGame, D2InactiveItemRecordStrc * pItemRecord) {
+static inline BOOL ShouldRestoreItem(::SGAMEDATA * pGame, D2InactiveItemRecordStrc * pItemRecord) {
     if (!pItemRecord->nDespawnTimer) {
       return TRUE;
     }
@@ -1398,6 +1398,6 @@ void __fastcall SaveOrFreeUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 
 static void * keep_00541890 = (0 ? (sFreeInactiveMonster(*(::SGAMEDATA * *)0, *(D2InactiveMonsterRecordStrc * *)0), (void *)0) : (void *)0);
 static void * keep_00541de0 = (0 ? (sAllocInactiveListForRoom(*(::SGAMEDATA * *)0, *(int32_t *)0, *(D2RoomStrc * *)0), (void *)0) : (void *)0);
-static void * keep_00541970 = (0 ? (SUNITINACTIVE_ShouldRestoreItem_Unref_00541970(*(::SGAMEDATA * *)0, *(D2InactiveItemRecordStrc * *)0), (void *)0) : (void *)0);
+static void * keep_00541970 = (0 ? (ShouldRestoreItem(*(::SGAMEDATA * *)0, *(D2InactiveItemRecordStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Game::UNIT::SUnitInactive

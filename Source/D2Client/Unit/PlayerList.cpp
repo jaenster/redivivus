@@ -60,7 +60,7 @@ void __fastcall FreePlayerList(D2PlayerListStrc * pPlayerList) {
 }
 
 // The unit's entry for another player, or null.
-static inline D2PlayerListSubStrc * PLAYERLIST_FindEntry(int32_t nUnitGUID, int32_t nRosterGUID) {
+static inline D2PlayerListSubStrc * FindEntry(int32_t nUnitGUID, int32_t nRosterGUID) {
     D2PlayerListStrc* pPlayerList = GAME::Roster::GetPlayerList(nUnitGUID);
     if (!(pPlayerList && nUnitGUID != nRosterGUID)) {
       return nullptr;
@@ -133,7 +133,7 @@ void __fastcall FreePlayerListSub(int32_t nUnitGUID, int32_t nRosterGUID) {
 
 // 1.14d mac: 0012478c
 void __fastcall SetUnsetFlags(int32_t nUnitGUID, int32_t nRosterGUID, uint32_t nFlag, BOOL bSetUnset) {
-    D2PlayerListSubStrc* pEntry = PLAYERLIST_FindEntry(nUnitGUID, nRosterGUID);
+    D2PlayerListSubStrc* pEntry = FindEntry(nUnitGUID, nRosterGUID);
     if (!pEntry) {
       return;
     }
@@ -147,7 +147,7 @@ void __fastcall SetUnsetFlags(int32_t nUnitGUID, int32_t nRosterGUID, uint32_t n
 
 // 1.14d mac: 001247ba
 uint32_t __fastcall GetFlag(int32_t nUnitGUID, int32_t nRosterGUID, uint32_t nFlag) {
-    D2PlayerListSubStrc* pEntry = PLAYERLIST_FindEntry(nUnitGUID, nRosterGUID);
+    D2PlayerListSubStrc* pEntry = FindEntry(nUnitGUID, nRosterGUID);
     if (!pEntry) {
       return 0;
     }
@@ -156,7 +156,7 @@ uint32_t __fastcall GetFlag(int32_t nUnitGUID, int32_t nRosterGUID, uint32_t nFl
 }
 
 uint16_t __fastcall GetRosterFlags(int nUnitGUID, int nRosterGUID) {
-    D2PlayerListSubStrc* pEntry = PLAYERLIST_FindEntry(nUnitGUID, nRosterGUID);
+    D2PlayerListSubStrc* pEntry = FindEntry(nUnitGUID, nRosterGUID);
     if (!pEntry) {
       return 0;
     }
@@ -189,6 +189,6 @@ void __fastcall SetFlag(int32_t nUnitGUID, int32_t nRosterGUID, uint32_t nFlag) 
     pEntry->nFlags |= nFlag;
 }
 
-static void * keep_004dc2f0 = (0 ? (PLAYERLIST_FindEntry(*(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
+static void * keep_004dc2f0 = (0 ? (FindEntry(*(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
 
 } // namespace D2Client::UNIT::PlayerList

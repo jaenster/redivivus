@@ -2433,7 +2433,7 @@ static void sFormatSocketFillerDesc(uint16_t * wszText) {
 }
 
 // Appends the charm's keep-in-inventory line.
-static inline void INV_FormatCharmDesc(uint16_t * wszText) {
+static inline void FormatCharmDesc(uint16_t * wszText) {
     uint16_t* pwszNewLine = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0x4fd6));
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pwszNewLine);
@@ -3478,7 +3478,7 @@ void __stdcall ExitIdentifyMode() {
 }
 
 // Makes the button Repair All.
-static inline void INV_SetNpcButtonRepairAll(int32_t nButtonIndex) {
+static inline void SetNpcButtonRepairAll(int32_t nButtonIndex) {
     gaNpcShopButtons[nButtonIndex].wStringId = 0x276f;
     gaNpcShopButtons[nButtonIndex].nActionType = 1;
     gaNpcShopButtons[nButtonIndex].nIconId = 8;
@@ -3487,7 +3487,7 @@ static inline void INV_SetNpcButtonRepairAll(int32_t nButtonIndex) {
 }
 
 // Makes the button Repair.
-static inline void INV_SetNpcButtonRepair(int32_t nButtonIndex) {
+static inline void SetNpcButtonRepair(int32_t nButtonIndex) {
     gaNpcShopButtons[nButtonIndex].wStringId = 0xd0a;
     gaNpcShopButtons[nButtonIndex].nActionType = 4;
     gaNpcShopButtons[nButtonIndex].nIconId = 1;
@@ -6033,7 +6033,7 @@ void __fastcall ExtractTextBetweenBrackets(uint16_t * wszText, short * wszDelimS
     D2Lang::Unicode::UNISYS::strcpy(wszText, wszExtracted);
 }
 
-void wsprintf(uint16_t * wszDest, uint16_t * wszFormat, ...) {
+void FormatWideString(uint16_t * wszDest, uint16_t * wszFormat, ...) {
     // codegen-chosen: the character to find passed as a two-byte record, as the original's string
     // class passes it: a word stored into a dword slot and pushed whole
     struct WideCharArg {
@@ -6179,7 +6179,7 @@ void __fastcall GetItemName(D2UnitStrc * pUnit, uint16_t * wBuffer, int nSize) {
         case QUALITY_LOW: {
           D2LowQualityItemsTxt* pLowQualityItemsTxt = D2Common::DATATBLS::ItemTbls::LowQualityItemsGetLine(D2Common::ITEMS::Items::GetItemDataFileIndex(pUnit));
           if (pLowQualityItemsTxt) {
-            wsprintf(wBuffer, D2Lang::StrTable::strtable::GetLocaleString(0x6b0), D2Lang::StrTable::strtable::GetLocaleString(pLowQualityItemsTxt->wNameStringId), D2Lang::StrTable::strtable::GetLocaleString(pItemsTxt->wNameStr), nullptr);
+            FormatWideString(wBuffer, D2Lang::StrTable::strtable::GetLocaleString(0x6b0), D2Lang::StrTable::strtable::GetLocaleString(pLowQualityItemsTxt->wNameStringId), D2Lang::StrTable::strtable::GetLocaleString(pItemsTxt->wNameStr), nullptr);
           }
           break;
         }
@@ -6222,11 +6222,11 @@ void __fastcall GetItemName(D2UnitStrc * pUnit, uint16_t * wBuffer, int nSize) {
               D2Lang::Unicode::UNISYS::toUnicode(wBuffer, wszEarName);
             } else if (D2Common::ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_BodyPart)) {
               D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(D2Common::ITEMS::Items::GetItemDataFileIndex(pUnit));
-              wsprintf(wBuffer, D2Lang::StrTable::strtable::GetLocaleString(0x6b4), D2Lang::StrTable::strtable::GetLocaleString(pMonStatsTxt->NameStr), D2Lang::StrTable::strtable::GetLocaleString(pItemsTxt->wNameStr), nullptr);
+              FormatWideString(wBuffer, D2Lang::StrTable::strtable::GetLocaleString(0x6b4), D2Lang::StrTable::strtable::GetLocaleString(pMonStatsTxt->NameStr), D2Lang::StrTable::strtable::GetLocaleString(pItemsTxt->wNameStr), nullptr);
             } else {
               D2InventoryStrc* pInventory = pUnit->pInventory;
               if (D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEMFLAG_SOCKETED, 0x799, ".\\UI\\inv.cpp") && pInventory && D2Common::INVENTORY::Inventory::ItemItemsInItem(pInventory)) {
-                wsprintf(wBuffer, D2Lang::StrTable::strtable::GetLocaleString(0x6b3), D2Lang::StrTable::strtable::GetLocaleString(0x6c0), D2Lang::StrTable::strtable::GetLocaleString(pItemsTxt->wNameStr), nullptr);
+                FormatWideString(wBuffer, D2Lang::StrTable::strtable::GetLocaleString(0x6b3), D2Lang::StrTable::strtable::GetLocaleString(0x6c0), D2Lang::StrTable::strtable::GetLocaleString(pItemsTxt->wNameStr), nullptr);
               } else {
                 uint16_t wszName[0x200];
                 Fog::File::CONTAINER_InitializeBuffer(wszName, sizeof(wszName[0]), _countof(wszName), D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
@@ -6257,7 +6257,7 @@ void __fastcall GetItemName(D2UnitStrc * pUnit, uint16_t * wBuffer, int nSize) {
           break;
         }
         case QUALITY_SUPERIOR:
-          wsprintf(wBuffer, D2Lang::StrTable::strtable::GetLocaleString(0x6af), D2Lang::StrTable::strtable::GetLocaleString(0x6bf), D2Lang::StrTable::strtable::GetLocaleString(pItemsTxt->wNameStr), nullptr);
+          FormatWideString(wBuffer, D2Lang::StrTable::strtable::GetLocaleString(0x6af), D2Lang::StrTable::strtable::GetLocaleString(0x6bf), D2Lang::StrTable::strtable::GetLocaleString(pItemsTxt->wNameStr), nullptr);
           break;
         case QUALITY_RARE:
         case QUALITY_CRAFTED:
@@ -6326,7 +6326,7 @@ void __fastcall GetItemName(D2UnitStrc * pUnit, uint16_t * wBuffer, int nSize) {
           uint16_t wszRareName[200];
           wszRareName[0] = L'\0';
           Fog::File::CONTAINER_InitializeBuffer(wszRareName + 1, sizeof(wszRareName[0]), _countof(wszRareName) - 1, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
-          wsprintf(wszRareName, D2Lang::StrTable::strtable::GetLocaleString(0x6b6), wszPrefix, wszSuffix, nullptr);
+          FormatWideString(wszRareName, D2Lang::StrTable::strtable::GetLocaleString(0x6b6), wszPrefix, wszSuffix, nullptr);
           uint16_t wszOwnedName[0x200];
           Fog::File::CONTAINER_InitializeBuffer(wszOwnedName, sizeof(wszOwnedName[0]), _countof(wszOwnedName), D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
           if (sFormatPlayerNameWithBase(pUnit, wszOwnedName, wszRareName)) {
@@ -6383,7 +6383,7 @@ void __fastcall GetItemName(D2UnitStrc * pUnit, uint16_t * wBuffer, int nSize) {
                 uint16_t wszSetText[100];
                 wszSetText[0] = L'\0';
                 Fog::File::CONTAINER_InitializeBuffer(wszSetText + 1, sizeof(wszSetText[0]), _countof(wszSetText) - 1, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
-                wsprintf(wszSetText, D2Lang::StrTable::strtable::GetLocaleString(0x2769), wszSetName, nullptr);
+                FormatWideString(wszSetText, D2Lang::StrTable::strtable::GetLocaleString(0x2769), wszSetName, nullptr);
                 D2Lang::Unicode::UNISYS::toUnicode(wBuffer, wszSetText);
               }
             }
@@ -6438,7 +6438,7 @@ void __fastcall GetItemName(D2UnitStrc * pUnit, uint16_t * wBuffer, int nSize) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8c5);
             exit(-1);
           }
-          wsprintf(wBuffer, D2Lang::StrTable::strtable::GetLocaleString(0x6b2), wszPrefix, D2Lang::StrTable::strtable::GetLocaleString(pItemsTxt->wNameStr), wszSuffix, nullptr);
+          FormatWideString(wBuffer, D2Lang::StrTable::strtable::GetLocaleString(0x6b2), wszPrefix, D2Lang::StrTable::strtable::GetLocaleString(pItemsTxt->wNameStr), wszSuffix, nullptr);
           break;
         }
         default:
@@ -6822,7 +6822,7 @@ void __fastcall ItemBuildSetItemTooltip(D2UnitStrc * pUnit) {
 
       D2UnitStrc* pFoundItem = sGetSetItem((int)pSetItem->nId, pInventory);
       if (pSetItem->stringId) {
-        wsprintf(wszText, D2Lang::StrTable::strtable::GetLocaleString(0x2769), D2Lang::StrTable::strtable::GetLocaleString(pSetItem->stringId), nullptr);
+        FormatWideString(wszText, D2Lang::StrTable::strtable::GetLocaleString(0x2769), D2Lang::StrTable::strtable::GetLocaleString(pSetItem->stringId), nullptr);
         D2Lang::Unicode::UNISYS::toUnicode(wszText, pwszNewLine);
       }
 
@@ -7272,7 +7272,7 @@ void __stdcall LoadItemDesc(D2UnitStrc * pUnit, int32_t bUsePlayer) {
           sFormatRunewordName(wszRunewordName, pItemToDescribe);
         }
         if (D2Common::ITEMS::Items::ITEMSIsA(pItemToDescribe, ITEMTYPE_Charm)) {
-          INV_FormatCharmDesc(wszCharmDesc);
+          FormatCharmDesc(wszCharmDesc);
         }
 
         if (D2Common::ITEMS::Items::ITEMSIsA(pItemToDescribe, ITEMTYPE_Weapon) || D2Common::ITEMS::Items::ITEMSIsA(pItemToDescribe, ITEMTYPE_AnyArmor)) {
@@ -9253,11 +9253,11 @@ void StaticInitGpInvRecipeScrollImage() {
 }
 
 static void * keep_00483c20 = (0 ? (IsInTransmogrifyBoxScreenRange(*(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
-static void * keep_00486640 = (0 ? (INV_FormatCharmDesc(*(uint16_t * *)0), (void *)0) : (void *)0);
+static void * keep_00486640 = (0 ? (FormatCharmDesc(*(uint16_t * *)0), (void *)0) : (void *)0);
 static void * keep_00487ba0 = (0 ? (sHandleShopAction(*(DWORD *)0, *(D2UnitStrc * *)0, *(D2UnitStrc * *)0, *(DWORD *)0, *(DWORD *)0, *(DWORD *)0, *(DWORD *)0), (void *)0) : (void *)0);
 static void * keep_0048b640 = (0 ? (GetMercenaryUnit(), (void *)0) : (void *)0);
-static void * keep_00487da0 = (0 ? (INV_SetNpcButtonRepairAll(*(int32_t *)0), (void *)0) : (void *)0);
-static void * keep_00487de0 = (0 ? (INV_SetNpcButtonRepair(*(int32_t *)0), (void *)0) : (void *)0);
+static void * keep_00487da0 = (0 ? (SetNpcButtonRepairAll(*(int32_t *)0), (void *)0) : (void *)0);
+static void * keep_00487de0 = (0 ? (SetNpcButtonRepair(*(int32_t *)0), (void *)0) : (void *)0);
 
 } // namespace D2Client::UI::Inv
 

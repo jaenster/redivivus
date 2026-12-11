@@ -1707,7 +1707,7 @@
       ]
     },
     {
-      "name": "Unreferenced_004bf990",
+      "name": "GetPlayerCursorItem",
       "address": "004bf990",
       "lines": [
         {
@@ -2104,7 +2104,7 @@
       ]
     },
     {
-      "name": "Unreferenced_004c0d00",
+      "name": "LeaveGame",
       "address": "004c0d00",
       "lines": [
         {

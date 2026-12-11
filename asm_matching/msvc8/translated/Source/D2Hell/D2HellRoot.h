@@ -155,7 +155,7 @@ BOOL __fastcall CheckIfFileExists(struct D2PoolManagerStrc * pMemory, char * szF
 // Provenance: 1.14d asm 00516e84..00516ea6.
 void __fastcall D2FileCloseFile(struct D2PoolManagerStrc * pMemory, struct D2MPQFileStrc * pFile);
 DWORD __fastcall D2FileSeekFile(struct D2PoolManagerStrc * pMemory, struct D2MPQFileStrc * pFile, int32_t nDistanceToMove, int * pnNewPos, DWORD dwMoveMethod);
-// Reads nBytesToRead from an open MPQ file into pBuffer and halts if the handle is null or the read is short. ESI is callee-saved scratch (00516f98 PUSH ESI, 00516f99 MOV ESI,EDX), not an argument. Each halt pushes its __LINE__ (0x87 at 00516fa5, 0x8f at 00516fef, 0x92 at 00517000) and enters the shared tail D2FILE_ReadFile_HaltTail at 00516faa.
+// Reads nBytesToRead from an open MPQ file into pBuffer and halts if the handle is null or the read is short. ESI is callee-saved scratch (00516f98 PUSH ESI, 00516f99 MOV ESI,EDX), not an argument. Each halt pushes its __LINE__ (0x87 at 00516fa5, 0x8f at 00516fef, 0x92 at 00517000) and enters the shared tail D2FileReadFileHaltTail at 00516faa.
 void __fastcall D2FileReadFile(struct D2PoolManagerStrc * pMemory, struct D2MPQFileStrc * pFile, void * pBuffer, uint32_t nBytesToRead);
 // @sourcefile .\SRC\Archive.cpp
 void * __fastcall D2FileAllocAndLoadD2File(struct D2PoolManagerStrc * pMemory, char * szFilename, uint32_t * pSize, char * szFile, int32_t nLine);
@@ -177,50 +177,50 @@ int __fastcall StringLength(char * szText);
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Hell)
 // Gets a file size from a Storm handle. Returns the size in EAX via its GuardStack tail; D2FileAllocAndLoadD2File reads it with MOV ESI,EAX at 005170a0 and uses it as the allocation size. Typed void, that caller allocated from an unassigned register and malloc failed.
 DWORD __fastcall D2FileGetFileSize(struct D2PoolManagerStrc * pMemory, struct D2MPQFileStrc * pFile, LPDWORD pFileSizeOut);
-void __stdcall D2FILE_ReadFile_HaltTail(int nLine);
-uint32_t __fastcall D2FILE_OpenAndReadFile(struct D2PoolManagerStrc * pMemory, char * szText, void * pBuffer, uint32_t nBufSize);
-void __stdcall FAULT_TerminateCurrentProcess();
-void __fastcall FAULT_ShowErrorAndTerminate(LPCSTR szText);
-void __fastcall FAULT_FormatAndShowError(LPCSTR szFile, int nLine, LPCSTR szExpression);
+void __stdcall D2FileReadFileHaltTail(int nLine);
+uint32_t __fastcall D2FileOpenAndReadFile(struct D2PoolManagerStrc * pMemory, char * szText, void * pBuffer, uint32_t nBufSize);
+void __stdcall FaultTerminateCurrentProcess();
+void __fastcall FaultShowErrorAndTerminate(LPCSTR szText);
+void __fastcall FaultFormatAndShowError(LPCSTR szFile, int nLine, LPCSTR szExpression);
 struct StormLinkStrc * __fastcall LinkedListGetNodePointer(struct StormLinkStrc * pLink, int, intptr_t nLinkOffset);
 // TSLink<TMESSAGESOURCE>::Unlink: removes one link from its list and clears it.
 // Named per redivivus issue #35; a TSLink member used by every TSList<TMESSAGESOURCE> operation.
 void __fastcall TSLinkTMessageSourceUnlink(struct StormLinkStrc * pLink);
 struct StormLinkStrc * __fastcall LinkedListGetOffset(struct StormLinkedListStrc * pList, int, void * pItem);
-void __fastcall LINKEDLIST_SetNodeValue(struct StormLinkedListStrc * pNode, int, int32_t dwValue);
+void __fastcall LinkedListSetNodeValue(struct StormLinkedListStrc * pNode, int, int32_t dwValue);
 void __fastcall LinkedListInsertNode(struct StormLinkedListStrc * pList, int, void * pNewItem, int32_t nInsertMode, void * pRefItem);
-intptr_t __fastcall LINKEDLIST_GetNodeAt(int * pList, int, void * nOffset);
+intptr_t __fastcall LinkedListGetNodeAt(int * pList, int, void * nOffset);
 void __fastcall LinkedListRemoveNode(int * pList, int, struct StormFaultHandlerNodeStrc * pItem);
 // @wasnamed LinkedListGetCount6 - one name on two different functions.
 // @evidence Calls LinkedListGetOffset(nOffset,p) then returns node[+4].
 // It counts nothing. 00426a60 is the real count (returns max(pList[+8],0)).
 // @caveat no xrefs - an inlined Storm TS-list template instance. Name is body-derived, not recovered.
-intptr_t __fastcall LINKEDLIST_GetNodeLinkAtOffset(int * pList, int, void * nOffset);
+intptr_t __fastcall LinkedListGetNodeLinkAtOffset(int * pList, int, void * nOffset);
 // TSList<TMESSAGESOURCE>::UnlinkAll: unlinks every node without freeing it.
 // Named per redivivus issue #35; T from gFaultHandlerList, whose nodes are allocated with .?AUTMESSAGESOURCE@@ (0072f9fc).
 void __fastcall TSListTMessageSourceUnlinkAll(struct StormLinkedListStrc * pList);
 // TSList<TMESSAGESOURCE>::~TSList: UnlinkAll, then unlinks the terminator link. No direct callers; byte-identical to 005176d3.
 // Named per redivivus issue #35; T from the UnlinkAll it calls.
-void __fastcall TSList_TMESSAGESOURCE_Destructor(struct StormLinkedListStrc * pList);
+void __fastcall TSListTMessageSourceDestructor(struct StormLinkedListStrc * pList);
 void * __fastcall LinkedListAllocAndInsertNode(struct StormLinkedListStrc * pList, int, int32_t nInsertMode, int32_t nExtraSize, uint32_t dwFlags);
 FILE * __fastcall LinkedListDetachNode(FILE * pFile, int, uint8_t bFree);
 // Second out-of-line copy of TSList<TMESSAGESOURCE>::~TSList, byte-identical to 00517658. No direct callers; the address suffix keeps the two apart.
 // Named per redivivus issue #35; T from the UnlinkAll it calls.
-void __fastcall TSList_TMESSAGESOURCE_Destructor_5176d3(struct StormLinkedListStrc * pList);
+void __fastcall TSListTMessageSourceDestructor2(struct StormLinkedListStrc * pList);
 // TSList<TMESSAGESOURCE>::Clear: unlinks and SMemFrees every node.
 // Named per redivivus issue #35; T from the delete tag .?AUTMESSAGESOURCE@@ (0072f9fc).
 void __fastcall TSListTMessageSourceClear(struct StormLinkedListStrc * pListHead);
-intptr_t __fastcall LINKEDLIST_FindNode(int * pList, int, void * pNode);
+intptr_t __fastcall LinkedListFindNode(int * pList, int, void * pNode);
 void AtexitCleanupFreeLinkedListAndCritSec();
 void __fastcall FaultFindErrorString(uint32_t nErrorCode, char * szText, int32_t nMaxLen);
-void FAULT_ShowFormattedError(uint32_t nErrorCode, ...);
-void FAULT_ShowFormattedErrorAndTerminate(uint32_t nErrorCode, ...);
-BOOL __fastcall D2MEM_CompareBytes(uint8_t * pBuf1, uint8_t * pBuf2, uint32_t nByteCount);
+void FaultShowFormattedError(uint32_t nErrorCode, ...);
+void FaultShowFormattedErrorAndTerminate(uint32_t nErrorCode, ...);
+BOOL __fastcall D2MemCompareBytes(uint8_t * pBuf1, uint8_t * pBuf2, uint32_t nByteCount);
 int32_t __fastcall D2FileVerifySignatureWinTrust(LPCSTR szText);
 // Extracts signer organization from signed file's certificate. Converts file path to wide char, queries certificate store, retrieves X.509 certificate, extracts organization field (OID 2.5.4.10), converts back to ANSI.
 bool __fastcall D2FileGetSignerOrganization(LPCSTR szFilePath, LPSTR szOrgOut, int32_t nOrgMaxLen);
-uint32_t __fastcall FOG_ParseFieldValue(char * szText, char * * ppszCursor, int * pnOut);
-char * __fastcall FOG_FindCharInString(char * szText, char cSearchChar);
+uint32_t __fastcall FogParseFieldValue(char * szText, char * * ppszCursor, int * pnOut);
+char * __fastcall FogFindCharInString(char * szText, char cSearchChar);
 // @evidence MOV EAX,0x72fa18 / NOT EAX / MOV [0x72fa1c],EAX - writes the
 // end-of-list terminator into gFaultHandlerList.head.pNext. The .data image
 // already carries head.pPrevLink = &gFaultHandlerList.head (0x0072fa18); only

@@ -307,7 +307,7 @@
       ]
     },
     {
-      "name": "MONSTER_GetDurielUnk",
+      "name": "GetDurielUnk",
       "address": "005a0220",
       "lines": [
         {
@@ -317,7 +317,7 @@
       ],
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
-        "MONSTER_GetDurielUnk"
+        "GetDurielUnk"
       ],
       "paramStorage": [
         [
@@ -327,7 +327,7 @@
       ]
     },
     {
-      "name": "MONSTER_SetDurielUnk",
+      "name": "SetDurielUnk",
       "address": "005a0240",
       "lines": [
         {
@@ -337,7 +337,7 @@
       ],
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
-        "MONSTER_SetDurielUnk"
+        "SetDurielUnk"
       ],
       "paramStorage": [
         [
@@ -376,7 +376,7 @@
       ]
     },
     {
-      "name": "MONSTER_GetChampionUMod",
+      "name": "GetChampionUMod",
       "address": "005a0280",
       "lines": [
         {
@@ -386,7 +386,7 @@
       ],
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
-        "MONSTER_GetChampionUMod"
+        "GetChampionUMod"
       ],
       "paramStorage": [
         [

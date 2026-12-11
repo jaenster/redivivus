@@ -540,7 +540,7 @@ static uint8_t __stdcall SetDrawModeAndGetAlpha(int nDrawMode) {
 
 // TRUE when a sprite at (nPosX, nPosY) lies wholly outside the window. Expanded inline by the draw
 // functions; 1.14d also keeps an unreferenced out-of-line copy (keep_ below).
-static inline BOOL RENDERER_D3D_IsSpriteOffscreen(D2D3DSpriteInfoStrc * pSpriteInfo, int nPosX, int nPosY) {
+static inline BOOL IsSpriteOffscreen(D2D3DSpriteInfoStrc * pSpriteInfo, int nPosX, int nPosY) {
     nPosX += pSpriteInfo->nOffsetX;
     if (nPosX > RENDERER_nWindowWidth || nPosX + pSpriteInfo->nWidth < 0) {
       return TRUE;
@@ -666,7 +666,7 @@ BOOL __fastcall DrawImage(D2GfxDataStrc * pData, int nPosX, int nPosY, DWORD dwG
       return 0;
     }
 
-    if (RENDERER_D3D_IsSpriteOffscreen(&aSpriteInfo, nPosX, nPosY)) {
+    if (IsSpriteOffscreen(&aSpriteInfo, nPosX, nPosY)) {
       return 0;
     }
 
@@ -691,7 +691,7 @@ BOOL __fastcall DrawShiftedImage(D2GfxDataStrc * pData, int nPosX, int nPosY, DW
       return 0;
     }
 
-    if (RENDERER_D3D_IsSpriteOffscreen(&aSpriteInfo, nPosX, nPosY)) {
+    if (IsSpriteOffscreen(&aSpriteInfo, nPosX, nPosY)) {
       return 0;
     }
 
@@ -941,6 +941,6 @@ void __stdcall InitTexturePools() {
     }
 }
 
-static void * keep_006b6700 = (0 ? (RENDERER_D3D_IsSpriteOffscreen(*(D2D3DSpriteInfoStrc * *)0, *(int *)0, *(int *)0), (void *)0) : (void *)0);
+static void * keep_006b6700 = (0 ? (IsSpriteOffscreen(*(D2D3DSpriteInfoStrc * *)0, *(int *)0, *(int *)0), (void *)0) : (void *)0);
 
 }} // namespace D2Direct3D::Renderer

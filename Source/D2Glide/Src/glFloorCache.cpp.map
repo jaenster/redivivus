@@ -77,7 +77,7 @@
       ]
     },
     {
-      "name": "GLFLOOR_AppendNodeToFreeTail",
+      "name": "AppendNodeToFreeTail",
       "address": "0050f4f0",
       "lines": [
         {
@@ -87,7 +87,7 @@
       ],
       "namespace": "D2Glide::glFloorCache",
       "calledFunctions": [
-        "GLFLOOR_AppendNodeToFreeTail"
+        "AppendNodeToFreeTail"
       ],
       "usedTypes": [],
       "paramStorage": [
@@ -102,7 +102,7 @@
       ]
     },
     {
-      "name": "GLFLOOR_PopActiveHead",
+      "name": "PopActiveHead",
       "address": "0050f510",
       "lines": [
         {
@@ -112,7 +112,7 @@
       ],
       "namespace": "D2Glide::glFloorCache",
       "calledFunctions": [
-        "GLFLOOR_PopActiveHead"
+        "PopActiveHead"
       ],
       "usedTypes": [],
       "paramStorage": [
@@ -123,7 +123,7 @@
       ]
     },
     {
-      "name": "GLFLOOR_PopFreeHead",
+      "name": "PopFreeHead",
       "address": "0050f540",
       "lines": [
         {
@@ -133,7 +133,7 @@
       ],
       "namespace": "D2Glide::glFloorCache",
       "calledFunctions": [
-        "GLFLOOR_PopFreeHead"
+        "PopFreeHead"
       ],
       "usedTypes": [],
       "paramStorage": [

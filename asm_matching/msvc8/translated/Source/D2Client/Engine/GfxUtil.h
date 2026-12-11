@@ -133,7 +133,7 @@ uint32_t __fastcall IsDC6BlockOnScreen(struct DC6Block * pDC6Block, int32_t nDra
 // Returns 1 if the unit supports animation mode nMode (0–15), 0 otherwise. Accounts for shape-shift/transform GFX overrides via GetStateTransformGfx. For players, always accepts modes 0–4, 8, 9. For monsters, checks the MonStats2 bitmask (HD/TR/LG/RA/LA/RH/LH/SH flags). For objects, checks ObjectsTxt->Mode[nMode+0x12]. Items accept mode 1 only.
 // @sourcefile .\ENGINE\GfxUtil.cpp
 BOOL __fastcall UnitHasAnimMode(struct D2UnitStrc * pUnit, uint32_t nMode);
-void * __fastcall Identity(void * pData);
+void * __fastcall GetCofHeader(void * pData);
 uint32_t __fastcall GetCofFrameCount(uint8_t * pbCof, uint32_t nComponent);
 uint32_t __fastcall GetCofAnimSpeed(uint8_t * pbCof, uint32_t nComponent);
 uint32_t __fastcall GetCofDirection(uint8_t * pbCof, uint32_t nComponent);
@@ -154,8 +154,8 @@ int32_t __fastcall CalcMaxSpriteHeight(struct D2UnitStrc * pUnit, uint8_t * pbyL
 int32_t __fastcall GetOverlayFrameDelay(struct D2UnitStrc * pUnit, struct D2GfxUnknown_0xa8 * pOverlayEntry);
 void __fastcall GetOverlayDimensions(struct D2UnitStrc * pUnit, int nPaletteShift, uint32_t nAnimMode, uint32_t * pOutWidth, uint32_t * pOutHeight);
 uint32_t __fastcall IsUnitSpriteOnScreen(struct D2UnitStrc * pUnit, int32_t nWorldX, int32_t nWorldY);
-void * __fastcall Identity2(void * pData);
-void * __fastcall Identity3(void * pData);
+void * __fastcall Unknown1(void * pData);
+void * __fastcall Unknown2(void * pData);
 #endif // D2_MODULE_D2Client
 // 10 internal functions (defined in .cpp)
 

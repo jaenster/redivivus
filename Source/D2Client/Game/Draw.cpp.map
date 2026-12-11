@@ -245,7 +245,7 @@
       ]
     },
     {
-      "name": "DRAW_DrawShadowNode",
+      "name": "DrawShadowNode",
       "address": "004df4b0",
       "lines": [
         {
@@ -255,7 +255,7 @@
       ],
       "namespace": "D2Client::GAME::Draw",
       "calledFunctions": [
-        "DRAW_DrawShadowNode"
+        "DrawShadowNode"
       ]
     },
     {

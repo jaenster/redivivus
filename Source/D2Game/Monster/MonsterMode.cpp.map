@@ -381,7 +381,7 @@
       ]
     },
     {
-      "name": "MONSTERMODE_IsActionFrame",
+      "name": "IsActionFrame",
       "address": "005a64f0",
       "lines": [
         {
@@ -391,7 +391,7 @@
       ],
       "namespace": "D2Game::Monster::MonsterMode",
       "calledFunctions": [
-        "MONSTERMODE_IsActionFrame"
+        "IsActionFrame"
       ],
       "paramStorage": [
         [

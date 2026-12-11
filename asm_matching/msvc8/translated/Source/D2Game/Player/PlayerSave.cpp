@@ -1318,7 +1318,7 @@ int __fastcall OldSaveGameLoadingPart4(D2UnitStrc * pUnit, uint32_t * pdwSaveCur
 
 // Consumes nothing: clears the byte count at pnBytesConsumed (in eax) and returns 0.
 // Unreferenced in 1.14d.
-static int Unreferenced_00532d90(uint32_t * pnBytesConsumed) {
+static int Unknown1(uint32_t * pnBytesConsumed) {
     *pnBytesConsumed = 0;
     return 0;
 }
@@ -2381,6 +2381,6 @@ void __stdcall WapperSaveGameAllGameTypes(::SGAMEDATA * pGame, D2UnitStrc * pUni
 }
 
 static void * keep_00531d30 = (0 ? (sPlrSaveCreateSaveFileReturnBuffer(*(int32_t *)0, *(int32_t *)0, *(::SGAMEDATA * *)0, *(D2UnitStrc * *)0, *(D2SaveFileHeaderStrc * *)0, *(int32_t *)0), (void *)0) : (void *)0);
-static void * keep_00532d90 = (0 ? (Unreferenced_00532d90(*(uint32_t * *)0), (void *)0) : (void *)0);
+static void * keep_00532d90 = (0 ? (Unknown1(*(uint32_t * *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Game::PLAYER::PlayerSave

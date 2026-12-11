@@ -62,7 +62,7 @@
       ]
     },
     {
-      "name": "ANIMDATA_HashName",
+      "name": "AnimDataHashName",
       "address": "0066a870",
       "lines": [
         {
@@ -72,7 +72,7 @@
       ],
       "namespace": "D2Common::DATATBLS::AnimTbls",
       "calledFunctions": [
-        "ANIMDATA_HashName"
+        "AnimDataHashName"
       ],
       "paramStorage": [
         [

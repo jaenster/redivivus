@@ -439,9 +439,9 @@ static int32_t __stdcall sApplyRandomStatValue(int32_t nType, D2UnitStrc * pUnit
     // ITEMMOD_RollRangeWithItemSeed from the other, and Windows expands both.
     int32_t nValue;
     if (bMaximize) {
-      nValue = ITEMMODS_RollPropertyValueInline(pItem, pProperty->fmin, pProperty->fmax);
+      nValue = RollPropertyValueInline(pItem, pProperty->fmin, pProperty->fmax);
     } else {
-      nValue = ITEMMODS_RollPropertyValueInline(pItem, pProperty->fmin, pProperty->fmax);
+      nValue = RollPropertyValueInline(pItem, pProperty->fmin, pProperty->fmax);
     }
     if (bMaximize || nType == 1) {
       sMaximizeStatForEnhanced(eUnitStat, pItem);
@@ -660,7 +660,7 @@ int32_t __fastcall PropertyFuncAllResistances(int32_t nType, D2UnitStrc * pUnit,
         exit(-1);
       }
 
-      int32_t nValue = ITEMMODS_RollPropertyValueInline(pItemUnit, pProperty->fmin, pProperty->fmax);
+      int32_t nValue = RollPropertyValueInline(pItemUnit, pProperty->fmin, pProperty->fmax);
       sPropertyFuncSimpleStat(nType, pUnit, nValue, bClearStat, 0, nState, pItemUnit, UNITSTAT_fireresist, dwStatListFlags);
       sPropertyFuncSimpleStat(nType, pUnit, nValue, bClearStat, 0, nState, pItemUnit, UNITSTAT_lightresist, dwStatListFlags);
       sPropertyFuncSimpleStat(nType, pUnit, nValue, bClearStat, 0, nState, pItemUnit, UNITSTAT_coldresist, dwStatListFlags);
@@ -684,7 +684,7 @@ int32_t __fastcall PropertyFuncAllMaxResistances(int32_t nType, D2UnitStrc * pUn
         exit(-1);
       }
 
-      int32_t nValue = ITEMMODS_RollPropertyValueInline(pItemUnit, pProperty->fmin, pProperty->fmax);
+      int32_t nValue = RollPropertyValueInline(pItemUnit, pProperty->fmin, pProperty->fmax);
       sPropertyFuncSimpleStat(nType, pUnit, nValue, bClearStat, 0, nState, pItemUnit, UNITSTAT_maxfireresist, dwStatListFlags);
       sPropertyFuncSimpleStat(nType, pUnit, nValue, bClearStat, 0, nState, pItemUnit, UNITSTAT_maxlightresist, dwStatListFlags);
       sPropertyFuncSimpleStat(nType, pUnit, nValue, bClearStat, 0, nState, pItemUnit, UNITSTAT_maxcoldresist, dwStatListFlags);
@@ -844,7 +844,7 @@ int32_t __fastcall PropertyFuncEnhancedDamage(int32_t nType, D2UnitStrc * pUnit,
         exit(-1);
       }
 
-      int32_t nValue = ITEMMODS_RollPropertyValueInline(pItemUnit, pProperty->fmin, pProperty->fmax);
+      int32_t nValue = RollPropertyValueInline(pItemUnit, pProperty->fmin, pProperty->fmax);
       D2ItemsTxt* pItemsTxt = GetItemsTxtLineWithFallback(pUnit, pItemUnit);
       if (!pItemsTxt) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 960);
@@ -1122,7 +1122,7 @@ int32_t __fastcall PropertyFuncSingleSkillBonus(int32_t nType, D2UnitStrc * pUni
       return 0;
     }
 
-    int32_t nValue = ITEMMODS_RollPropertyValueInline(pItemUnit, pProperty->fmin, pProperty->fmax);
+    int32_t nValue = RollPropertyValueInline(pItemUnit, pProperty->fmin, pProperty->fmax);
 
     int32_t nSkillId = pProperty->fparam;
     if (nSkillId < 0 || nSkillId >= Items::sgptDataTable->nTxtSkillsCount) {
@@ -1309,7 +1309,7 @@ void __stdcall ApplyEtherealBonus(D2UnitStrc * pUnit) {
 }
 
 // The number of a set's pieces worn, from the mask of equipped set pieces (one bit per piece, at most six).
-static inline int ITEMMOD_CountEquippedSetPieces(uint32_t nEquipMask) {
+static inline int CountEquippedSetPieces(uint32_t nEquipMask) {
     static int gnSetPieceCountByMask[64] = {
       0x0,
       0x1,
@@ -1375,7 +1375,7 @@ static inline int ITEMMOD_CountEquippedSetPieces(uint32_t nEquipMask) {
       0x5,
       0x5,
       0x6
-    }; D2_STATIC_GUARD(gnSetPieceCountByMask, "D2Common::ITEMS::ItemMods::ITEMMOD_CountEquippedSetPieces::gnSetPieceCountByMask");
+    }; D2_STATIC_GUARD(gnSetPieceCountByMask, "D2Common::ITEMS::ItemMods::CountEquippedSetPieces::gnSetPieceCountByMask");
 
     if (nEquipMask >= _countof(gnSetPieceCountByMask)) {
       return 0;
@@ -3461,7 +3461,7 @@ int __stdcall RollRunewordMostlikely(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, ui
     return 1;
 }
 
-// Applies set-item partial and full set bonus properties to pUnit when equipping set item pUnit2 (nApplyFlags nonzero). Only acts on UNIT_ITEM of quality 5 (set). Resolves the item's SetItems/Sets txt lines, computes how many set pieces are equipped (GetEquippedSetItemsMask -> count via ITEMMOD_CountEquippedSetPieces), then iterates the set's partial-bonus property list up to that piece count and, if the full set is worn, its full-set property block, applying each valid property via sApplyPropertyToUnitStats(type 4). No return.
+// Applies set-item partial and full set bonus properties to pUnit when equipping set item pUnit2 (nApplyFlags nonzero). Only acts on UNIT_ITEM of quality 5 (set). Resolves the item's SetItems/Sets txt lines, computes how many set pieces are equipped (GetEquippedSetItemsMask -> count via CountEquippedSetPieces), then iterates the set's partial-bonus property list up to that piece count and, if the full set is worn, its full-set property block, applying each valid property via sApplyPropertyToUnitStats(type 4). No return.
 // 1.14d mac: 0016b81f
 void __fastcall ApplySetBonuses(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, int32_t nApplyFlags) {
     if (!(nApplyFlags && (pUnit2 ? UnitGetType(pUnit2) : UNIT_COUNT) == UNIT_ITEM)) {
@@ -3485,7 +3485,7 @@ void __fastcall ApplySetBonuses(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, int32_t
     }
 
     uint32_t nEquipMask = Items::GetEquippedSetItemsMask(pUnit, pUnit2, 1);
-    int nMaxBonusCount = ITEMMOD_CountEquippedSetPieces(nEquipMask);
+    int nMaxBonusCount = CountEquippedSetPieces(nEquipMask);
 
     nFileIndex = nMaxBonusCount < pSetsLine->nTxtSetItemsCount - 1 ? nMaxBonusCount : pSetsLine->nTxtSetItemsCount - 1;
 
@@ -3536,15 +3536,15 @@ void __stdcall ApplyRunewordProperties(D2UnitStrc * pUnit, D2SetsTxtFStrc * pPro
 }
 
 // The number of Properties.txt records. 0065c5d0 has no callers.
-int Unreferenced_0065c5d0() {
+int GetPropertiesTxtCount() {
     return Items::sgptDataTable->nTxtPropertiesSize;
 }
 
-static void * keep_0065c5e0 = (0 ? (ITEMMODS_RollPropertyValueInline(*(D2UnitStrc * *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
+static void * keep_0065c5e0 = (0 ? (RollPropertyValueInline(*(D2UnitStrc * *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_0065c6a0 = (0 ? (UniqueItemsGetModEntry(*(void * *)0, *(uint32_t *)0), (void *)0) : (void *)0);
 static void * keep_0065cca0 = (0 ? (IsEnhancedPercentStat(*(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_0065d1f0 = (0 ? (sPropertyFuncSimpleStatThunk1(*(int32_t *)0, *(int32_t *)0, *(int32_t *)0, *(D2UnitStrc * *)0, *(int32_t *)0, *(eD2UnitStat *)0, *(D2UnitStrc * *)0, *(uint32_t *)0), (void *)0) : (void *)0);
 static void * keep_0065d2e0 = (0 ? (sPropertyFuncSimpleStatThunk2(*(int32_t *)0, *(int32_t *)0, *(int32_t *)0, *(D2UnitStrc * *)0, *(int32_t *)0, *(eD2UnitStat *)0, *(D2UnitStrc * *)0, *(uint32_t *)0), (void *)0) : (void *)0);
-static void * keep_0065e600 = (0 ? (ITEMMOD_CountEquippedSetPieces(*(uint32_t *)0), (void *)0) : (void *)0);
+static void * keep_0065e600 = (0 ? (CountEquippedSetPieces(*(uint32_t *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Common::ITEMS::ItemMods

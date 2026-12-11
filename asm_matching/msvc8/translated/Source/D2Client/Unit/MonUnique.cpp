@@ -37,13 +37,13 @@ namespace D2Client { namespace UNIT { namespace MonUnique {
 // A unit's monster data, null when it is not a monster.
 // 004ac730 is the out-of-line copy, with no callers; GetMonUModList and the name-seed and boss-id
 // getters and setters expand it.
-D2_INLINE D2UnitDataMonsterStrc * __fastcall MONUNIQUE_GetMonsterData(D2UnitStrc * pUnit) {
+D2_INLINE D2UnitDataMonsterStrc * __fastcall GetMonsterData(D2UnitStrc * pUnit) {
     return pUnit && UnitGetType(pUnit) == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : nullptr;
 }
 
 // 1.14d mac: 0011c888 D2Client::UNIT::MonUnique::GetMonUModList
 uint8_t * __fastcall GetMonUModList(D2UnitStrc * pUnit) {
-    if (!MONUNIQUE_GetMonsterData(pUnit)) {
+    if (!GetMonsterData(pUnit)) {
       return nullptr;
     }
 
@@ -52,7 +52,7 @@ uint8_t * __fastcall GetMonUModList(D2UnitStrc * pUnit) {
 
 // GetNameSeed as its callers expand it: the monster's name seed, 0 without monster data.
 static inline uint16_t MONUNIQUE_GetNameSeedInline(D2UnitStrc * pUnit) {
-    if (!MONUNIQUE_GetMonsterData(pUnit)) {
+    if (!GetMonsterData(pUnit)) {
       return 0;
     }
 
@@ -61,7 +61,7 @@ static inline uint16_t MONUNIQUE_GetNameSeedInline(D2UnitStrc * pUnit) {
 
 // GetBossId as its callers expand it.
 static inline int16_t MONUNIQUE_GetBossIdInline(D2UnitStrc * pUnit) {
-    if (!MONUNIQUE_GetMonsterData(pUnit)) {
+    if (!GetMonsterData(pUnit)) {
       return 0;
     }
 
@@ -69,7 +69,7 @@ static inline int16_t MONUNIQUE_GetBossIdInline(D2UnitStrc * pUnit) {
 }
 
 uint16_t __fastcall GetNameSeed(D2UnitStrc * pUnit) {
-    if (!MONUNIQUE_GetMonsterData(pUnit)) {
+    if (!GetMonsterData(pUnit)) {
       return 0;
     }
 
@@ -96,7 +96,7 @@ void __fastcall SetBossId(D2UnitStrc * pUnit, int16_t nBossId) {
 
 // 1.14d mac: 0011c8e7
 int16_t __fastcall GetBossId(D2UnitStrc * pUnit) {
-    if (!MONUNIQUE_GetMonsterData(pUnit)) {
+    if (!GetMonsterData(pUnit)) {
       return 0;
     }
 
@@ -106,7 +106,7 @@ int16_t __fastcall GetBossId(D2UnitStrc * pUnit) {
 // Registers: pUnit in ECX; nTypeFlagMask in DX is tested against the monster's type flags (callers pass 2, 8, 0x80).
 // 1.14d mac: 0011c908
 BOOL __fastcall CheckMonTypeForMonster(D2UnitStrc * pUnit, uint16_t nTypeFlagMask) {
-    if (!MONUNIQUE_GetMonsterData(pUnit)) {
+    if (!GetMonsterData(pUnit)) {
       return 0;
     }
 
@@ -204,7 +204,7 @@ void __fastcall DefineSuperMonster(D2UnitStrc * pUnit, int32_t eModifier, int32_
       }
 
       D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nClassId);
-      UI::Inv::wsprintf(wszName, D2Lang::StrTable::strtable::GetLocaleString(0x2b40), D2Lang::StrTable::strtable::GetLocaleString((uint16_t)gaChampionModifierTitles[nChampTitleIdx * 2 + 1]), D2Lang::StrTable::strtable::GetLocaleString(pMonStatsTxt->NameStr), nullptr);
+      UI::Inv::FormatWideString(wszName, D2Lang::StrTable::strtable::GetLocaleString(0x2b40), D2Lang::StrTable::strtable::GetLocaleString((uint16_t)gaChampionModifierTitles[nChampTitleIdx * 2 + 1]), D2Lang::StrTable::strtable::GetLocaleString(pMonStatsTxt->NameStr), nullptr);
       D2Common::Monsters::MONSTERS::SetSuperUniqueName(pUnit, wszName);
       return;
     }
@@ -254,9 +254,9 @@ void __fastcall DefineSuperMonster(D2UnitStrc * pUnit, int32_t eModifier, int32_
         D2Common::Monsters::MONSTERS::SetSuperUniqueName(pUnit, D2Lang::StrTable::strtable::GetLocaleString(0xbf5));
         return;
       default:
-        UI::Inv::wsprintf(wszName, D2Lang::StrTable::strtable::GetLocaleString(0x6b9), D2Common::DATATBLS::MonsterTbls::GetRandomUniquePrefix2(pUnit), D2Common::DATATBLS::MonsterTbls::GetRandomUniqueSuffix(pUnit), nullptr);
+        UI::Inv::FormatWideString(wszName, D2Lang::StrTable::strtable::GetLocaleString(0x6b9), D2Common::DATATBLS::MonsterTbls::GetRandomUniquePrefix2(pUnit), D2Common::DATATBLS::MonsterTbls::GetRandomUniqueSuffix(pUnit), nullptr);
         if ((int)D2Common::Seed::UnitGetModuloFromSeed(pSeed, 100) < 50) {
-          UI::Inv::wsprintf(wszName, D2Lang::StrTable::strtable::GetLocaleString(0x6ba), D2Common::DATATBLS::MonsterTbls::GetRandomUniquePrefix2(pUnit), D2Common::DATATBLS::MonsterTbls::GetRandomUniqueSuffix(pUnit), D2Common::DATATBLS::MonsterTbls::GetRandomUniqueAppelation(pUnit), nullptr);
+          UI::Inv::FormatWideString(wszName, D2Lang::StrTable::strtable::GetLocaleString(0x6ba), D2Common::DATATBLS::MonsterTbls::GetRandomUniquePrefix2(pUnit), D2Common::DATATBLS::MonsterTbls::GetRandomUniqueSuffix(pUnit), D2Common::DATATBLS::MonsterTbls::GetRandomUniqueAppelation(pUnit), nullptr);
         }
         D2Common::Monsters::MONSTERS::SetSuperUniqueName(pUnit, wszName);
         return;

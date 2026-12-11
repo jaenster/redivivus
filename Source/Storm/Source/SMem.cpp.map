@@ -72,7 +72,7 @@
       "namespace": "Storm::Source::SMem"
     },
     {
-      "name": "SMEM_HeapHashFromBlock",
+      "name": "HeapHashFromBlock",
       "address": "00411660",
       "lines": [
         {
@@ -372,7 +372,7 @@
       ]
     },
     {
-      "name": "SMEM_FreeBinIndex",
+      "name": "FreeBinIndex",
       "address": "004119a0",
       "lines": [
         {

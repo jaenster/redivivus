@@ -154,7 +154,7 @@
       ]
     },
     {
-      "name": "TEXT_ResetScrollRate",
+      "name": "ResetScrollRate",
       "address": "0049d3b0",
       "lines": [
         {
@@ -164,7 +164,7 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "TEXT_ResetScrollRate"
+        "ResetScrollRate"
       ]
     },
     {
@@ -743,7 +743,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0049e250",
+      "name": "IsLanguageCompatible",
       "address": "0049e250",
       "lines": [
         {

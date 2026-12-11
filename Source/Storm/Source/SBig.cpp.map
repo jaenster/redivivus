@@ -4,7 +4,7 @@
   "file": "Source/Storm/Source/SBig.cpp",
   "functions": [
     {
-      "name": "Unreferenced_00420e60",
+      "name": "Unknown1",
       "address": "00420e60",
       "lines": [
         {
@@ -15,7 +15,7 @@
       "namespace": "Storm::Source::SBig"
     },
     {
-      "name": "Unreferenced_00420e70",
+      "name": "Unknown2",
       "address": "00420e70",
       "lines": [
         {
@@ -26,7 +26,7 @@
       "namespace": "Storm::Source::SBig"
     },
     {
-      "name": "Unreferenced_00420e80",
+      "name": "Unknown3",
       "address": "00420e80",
       "lines": [
         {
@@ -68,7 +68,7 @@
       ]
     },
     {
-      "name": "SBIG_ExtractLowPartSigned",
+      "name": "ExtractLowPartSigned",
       "address": "00420f00",
       "lines": [
         {
@@ -78,7 +78,7 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "SBIG_ExtractLowPartSigned"
+        "ExtractLowPartSigned"
       ],
       "paramStorage": [
         [

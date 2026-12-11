@@ -7298,7 +7298,7 @@ BOOL __fastcall HasOverlayOfType(struct D2UnitStrc * pUnit, int32_t nOverlayType
 void __fastcall SetOverlayFrame(struct D2UnitStrc * pUnit, int32_t nOverlayId, int32_t nFrame);
 void __fastcall DrawOverlayOnUnit(struct D2UnitStrc * pUnit, int32_t nOverlayId, int32_t nScreenX, int32_t nScreenY);
 void __stdcall DrawUnitStates(struct D2UnitStrc * pUnit, int32_t nBlendMode, int32_t bSecondPass, int32_t nScreenX, int32_t nScreenY, int32_t bRaiseY);
-void __stdcall DRAW_UNIT_States_HaltTail(int nLine);
+void __stdcall DrawUnitStatesHaltTail(int nLine);
 uint8_t * __fastcall GetGfxInfoCofData(struct D2UnitStrc * pUnit, int32_t pAnimMode);
 struct D2GfxInfoUnkStrc * __fastcall FindGfxInfoByModeAndWeapon(struct D2UnitStrc * pUnit, int32_t nWeaponParam, int nAnimMode);
 // @sourcefile .\ENGINE\Gfx.cpp

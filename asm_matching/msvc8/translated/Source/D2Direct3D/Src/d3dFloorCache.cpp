@@ -40,7 +40,7 @@ static uint32_t gbBinkVideoShouldStop = 0; D2_STATIC_GUARD(gbBinkVideoShouldStop
 
 namespace D2Direct3D { namespace d3dFloorCache {
 
-static inline D3DFloorCacheNodeStrc* __fastcall D3DFLOOR_PopUsedHead(D3DFloorCacheStrc * pCache) {
+static inline D3DFloorCacheNodeStrc* __fastcall PopUsedHead(D3DFloorCacheStrc * pCache) {
     D3DFloorCacheNodeStrc* pNode = pCache->pUsedHead;
     if (!pNode) {
       return 0;
@@ -135,7 +135,7 @@ static void __fastcall InsertNodeAtTail(D3DFloorCacheNodeStrc * pNode, D3DFloorC
 }
 
 // Appends a node to the tail of the free list. Unreferenced in 1.14d.
-static void D3DFLOOR_AppendNodeToFreeTail(D3DFloorCacheStrc * pCache, D3DFloorCacheNodeStrc * pNode) {
+static void AppendNodeToFreeTail(D3DFloorCacheStrc * pCache, D3DFloorCacheNodeStrc * pNode) {
     if (!pCache->pFreeHead) {
       pCache->pFreeHead = pNode;
     } else {
@@ -147,7 +147,7 @@ static void D3DFLOOR_AppendNodeToFreeTail(D3DFloorCacheStrc * pCache, D3DFloorCa
 }
 
 // Expanded inline by its callers; 1.14d also keeps an unreferenced out-of-line copy (keep_ below).
-static inline D3DFloorCacheNodeStrc* D3DFLOOR_PopFreeHeadInline(D3DFloorCacheStrc * pCache) {
+static inline D3DFloorCacheNodeStrc* PopFreeHeadInline(D3DFloorCacheStrc * pCache) {
     D3DFloorCacheNodeStrc* pNode = pCache->pFreeHead;
     if (!pNode) {
       return 0;
@@ -271,7 +271,7 @@ inline void __fastcall EvictLRU(D3DFloorCacheStrc * pCache) {
       return;
     }
 
-    pEvictNode = D3DFLOOR_PopUsedHead(pCache);
+    pEvictNode = PopUsedHead(pCache);
     if (pEvictNode) {
       if (pEvictNode->pTile) {
         pEvictNode->pTile->nTextureCacheIndex = 0;
@@ -370,7 +370,7 @@ static inline int D3DFLOOR_AllocateNodeInline(D3DFloorCacheStrc * pCache) {
       return 0;
     }
 
-    D3DFloorCacheNodeStrc* pNode = D3DFLOOR_PopFreeHeadInline(pCache);
+    D3DFloorCacheNodeStrc* pNode = PopFreeHeadInline(pCache);
     if (!pCache->pUsedHead) {
       pCache->pUsedHead = pNode;
     } else {
@@ -550,6 +550,6 @@ void __fastcall PlayBinkVideo(char * szVideoPath, int nAudioMode, fnBinkFrameCal
     gpBinkVideoD3D = 0;
 }
 
-static void * keep_006bb1c0 = (0 ? (D3DFLOOR_PopFreeHeadInline(*(D3DFloorCacheStrc * *)0), (void *)0) : (void *)0);
-static void * keep_006bb170 = (0 ? (D3DFLOOR_AppendNodeToFreeTail(*(D3DFloorCacheStrc * *)0, *(D3DFloorCacheNodeStrc * *)0), (void *)0) : (void *)0);
+static void * keep_006bb1c0 = (0 ? (PopFreeHeadInline(*(D3DFloorCacheStrc * *)0), (void *)0) : (void *)0);
+static void * keep_006bb170 = (0 ? (AppendNodeToFreeTail(*(D3DFloorCacheStrc * *)0, *(D3DFloorCacheNodeStrc * *)0), (void *)0) : (void *)0);
 }} // namespace D2Direct3D::d3dFloorCache

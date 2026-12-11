@@ -69,7 +69,7 @@ uint32_t __stdcall GetStateGfxFlag(D2UnitStrc * pUnit, eD2States eState) {
 }
 
 // The number of 32-bit words a unit's state flag arrays hold, one bit per States.txt row.
-inline int STATES_GetFlagWordCount() {
+inline int StatesGetFlagWordCount() {
     return (ITEMS::Items::sgptDataTable->nTxtStatesSize + 0x1f) / 32;
 }
 
@@ -90,7 +90,7 @@ BOOL __stdcall StatesHasAnyGfxFlag(D2UnitStrc * pUnit) {
       return 0;
     }
 
-    for (int i = 0; i < STATES_GetFlagWordCount(); i++) {
+    for (int i = 0; i < StatesGetFlagWordCount(); i++) {
       if (pGfxFlags[i]) {
         return 1;
       }
@@ -118,7 +118,7 @@ void __stdcall StatesFilterStatesByContext(D2UnitStrc * pUnit, int32_t bIsBoss) 
       return;
     }
 
-    const int nDwordCount = STATES_GetFlagWordCount();
+    const int nDwordCount = StatesGetFlagWordCount();
     if (bIsBoss) {
       for (int i = 0; i < nDwordCount; ++i) {
         pGfxFlags[i] |= ~ITEMS::Items::sgptDataTable->pSingleStateDataTbl[0xf]->nStateBitmask[i] & pStateFlags[i];
@@ -155,7 +155,7 @@ static BOOL sStatesHasMatchingStateFlag(D2UnitStrc * pUnit, D2StatesDataTbls * p
       return 0;
     }
 
-    for (i = 0; i < STATES_GetFlagWordCount(); i++) {
+    for (i = 0; i < StatesGetFlagWordCount(); i++) {
       if (pStatesData->nStateBitmask[i] & nStateFlags[i]) {
         return 1;
       }
@@ -172,7 +172,7 @@ void __stdcall StatesMoveToGfxFlags(D2UnitStrc * pUnit, uint32_t * pMaskWords) {
       return;
     }
 
-    for (i = 0; i < STATES_GetFlagWordCount(); i++) {
+    for (i = 0; i < StatesGetFlagWordCount(); i++) {
       ((uint32_t*)pGfxFlags)[i] |= pMaskWords[i] & ((uint32_t*)nStateOffset)[i];
       ((uint32_t*)nStateOffset)[i] &= ~pMaskWords[i];
     }
@@ -427,6 +427,6 @@ BOOL __stdcall CheckUnitHasStateFlagIndex(D2UnitStrc * pUnit, uint32_t nFlagArra
     return 0;
 }
 
-static void * keep_0063a110 = (0 ? (STATES_GetFlagWordCount(), (void *)0) : (void *)0);
+static void * keep_0063a110 = (0 ? (StatesGetFlagWordCount(), (void *)0) : (void *)0);
 
 } // namespace D2Common::DATATBLS::ItemStats

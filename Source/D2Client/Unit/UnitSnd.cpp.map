@@ -4,7 +4,7 @@
   "file": "Source/D2Client/Unit/UnitSnd.cpp",
   "functions": [
     {
-      "name": "UNITSND_GetLevelsTxtCount",
+      "name": "GetLevelsTxtCount",
       "address": "004ca270",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Client::UNIT::UnitSnd",
       "calledFunctions": [
-        "UNITSND_GetLevelsTxtCount"
+        "GetLevelsTxtCount"
       ],
       "paramStorage": []
     },
@@ -1664,7 +1664,7 @@
       ]
     },
     {
-      "name": "UNITSND_IsLevelInMusicSet",
+      "name": "IsLevelInMusicSet",
       "address": "004cc250",
       "lines": [
         {
@@ -1674,7 +1674,7 @@
       ],
       "namespace": "D2Client::UNIT::UnitSnd",
       "calledFunctions": [
-        "UNITSND_IsLevelInMusicSet"
+        "IsLevelInMusicSet"
       ]
     },
     {

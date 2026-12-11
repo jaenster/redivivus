@@ -364,7 +364,7 @@ void __fastcall SendMissilePacket(D2ClientStrc * pClient, ::SGAMEDATA * pGame, D
 }
 
 // Returns the low word of its register argument. Unreferenced in 1.14d.
-uint16_t __fastcall Unreferenced_0059fff0(uint16_t nValue) {
+uint16_t __fastcall Unknown1(uint16_t nValue) {
     return nValue;
 }
 

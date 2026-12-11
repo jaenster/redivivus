@@ -3500,7 +3500,7 @@
       ]
     },
     {
-      "name": "CLIENTS_ClearTargetIfMatch",
+      "name": "ClearTargetIfMatch",
       "address": "0053aa70",
       "lines": [
         {
@@ -3510,7 +3510,7 @@
       ],
       "namespace": "D2Game::GAME::Clients",
       "calledFunctions": [
-        "CLIENTS_ClearTargetIfMatch"
+        "ClearTargetIfMatch"
       ],
       "paramStorage": [
         [

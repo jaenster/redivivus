@@ -4,7 +4,7 @@
   "file": "Source/D2Game/Player/PlayerModes.cpp",
   "functions": [
     {
-      "name": "PLRMODES_SetQueuedSkill",
+      "name": "PlrModesSetQueuedSkill",
       "address": "0057ed50",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerModes",
       "calledFunctions": [
-        "PLRMODES_SetQueuedSkill"
+        "PlrModesSetQueuedSkill"
       ],
       "paramStorage": [
         [
@@ -987,7 +987,7 @@
       ]
     },
     {
-      "name": "PLRMODES_IsPvpKill",
+      "name": "PlrModesIsPvpKill",
       "address": "0057fc60",
       "lines": [
         {
@@ -997,7 +997,7 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerModes",
       "calledFunctions": [
-        "PLRMODES_IsPvpKill"
+        "PlrModesIsPvpKill"
       ],
       "paramStorage": [
         [

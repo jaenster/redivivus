@@ -29,7 +29,7 @@
       ]
     },
     {
-      "name": "MISC_GetD2IniPath",
+      "name": "GetD2IniPath",
       "address": "00405430",
       "lines": [
         {
@@ -39,7 +39,7 @@
       ],
       "namespace": "Game::Main",
       "calledFunctions": [
-        "MISC_GetD2IniPath"
+        "GetD2IniPath"
       ],
       "usedTypes": [],
       "paramStorage": [
@@ -671,7 +671,7 @@
       ]
     },
     {
-      "name": "Main",
+      "name": "ServiceMainCallback",
       "address": "004065e0",
       "lines": [
         {
@@ -682,7 +682,7 @@
       "namespace": "Game::Main",
       "calledFunctions": [
         "PreInitApplication",
-        "Main"
+        "ServiceMainCallback"
       ],
       "dh": "945acd54",
       "paramStorage": [

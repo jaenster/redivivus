@@ -123,7 +123,7 @@ void * __fastcall QServerGetTaskQueuePointer4(uint8_t * pObject) {
     return *(void**)(pObject + 4);
 }
 
-void * __fastcall Unreferenced_0044bde0(uint32_t * pObject) {
+void * __fastcall Unknown1(uint32_t * pObject) {
     pObject[0] = 0;
     pObject[1] = 0;
     return pObject;
@@ -672,7 +672,7 @@ BOOL __fastcall IsValidChecks(int32_t nClientID, uint16_t nGameToken, uint8_t ch
 }
 
 // Clears every slot of the game token table that holds nGameToken, under the game list lock.
-static inline void GAME_ClearGameToken(uint32_t nGameToken) {
+static inline void ClearGameToken(uint32_t nGameToken) {
     EnterCriticalSection(&gQServerGameListCs);
     for (int nToken = 0; nToken < (int)_countof(gaQServerGameTokens); nToken++) {
       if (gaQServerGameTokens[nToken] == nGameToken) {
@@ -687,7 +687,7 @@ static inline void GAME_ClearGameToken(uint32_t nGameToken) {
 // @sourcefile .\GAME\Game.cpp
 // 1.14d mac: 001acf33
 void __fastcall DestroyGame(uint32_t nGameToken, ::SGAMEDATA * pGame) {
-    GAME_ClearGameToken(nGameToken);
+    ClearGameToken(nGameToken);
     Monster::MonsterRegion::FreeMonsterRegion(pGame->pMemoryPool, pGame->pMonsterRegion);
     Objects::ObjectsRgn::FreeObjectControl(pGame);
     Quests::QUESTS::FreeQuestControl(pGame);
@@ -1091,7 +1091,7 @@ void __stdcall FreeIdleRooms(::SGAMEDATA * pGame) {
 }
 
 // Frees the dungeon data of each of the game's acts that exists.
-static D2_FORCEINLINE void GAME_FreeActDungeons(::SGAMEDATA * pGame) {
+static D2_FORCEINLINE void FreeActDungeons(::SGAMEDATA * pGame) {
     for (int nAct = 0; nAct < (int)_countof(pGame->pAct); nAct++) {
       if (pGame->pAct[nAct]) {
         D2Common::DUNGEON::Dungeon::FreeDungeons(pGame->pAct[nAct]);
@@ -1339,7 +1339,7 @@ void __fastcall ServerGameLoop(::SGAMEDATA * pGame) {
       FreeIdleRooms(pGame);
     }
     /* Every 11 frames */ if (!(pGame->dwGameFrame % 0xb)) {
-      GAME_FreeActDungeons(pGame);
+      FreeActDungeons(pGame);
     }
 
     /* Every 1500 frames (60 seconds) */ sFreeUnusedItemsPeriodic(pGame);
@@ -1451,7 +1451,7 @@ BOOL __fastcall ReceiveUploadedSave(uint32_t nClientId, D2GSMsg6CUploadSaveStrc 
 
 // Counts the game token slots that hold a live token (neither free nor reserved). Same body as
 // GetActiveGameCount; unreferenced in 1.14d.
-int Unreferenced_0052db30() {
+int GetActiveGameTokenCount() {
     int nCount = 0;
     for (int nToken = 0; nToken < (int)(sizeof(gaQServerGameTokens) / sizeof(gaQServerGameTokens[0])); nToken++) {
       if (gaQServerGameTokens[nToken] && gaQServerGameTokens[nToken] != 0xffffffff) {
@@ -1782,7 +1782,7 @@ static void __stdcall SendSendSaveFile(::SGAMEDATA * pGame, D2ClientStrc * pClie
 }
 
 // Sends the client's pending save file chunk by chunk, on the host game types that keep one.
-static inline void GAME_SendPendingSaveFile(::SGAMEDATA * pGame, D2ClientStrc * pClient) {
+static inline void SendPendingSaveFile(::SGAMEDATA * pGame, D2ClientStrc * pClient) {
     if (pGame->nGameType == SGAMETYPE_OBNET_HOST || pGame->nGameType == SGAMETYPE_LAN_HOST) {
       while (Clients::HasSaveData(pClient)) {
         SendSendSaveFile(pGame, pClient);
@@ -1804,7 +1804,7 @@ void __fastcall SendSaveFileToClient(::SGAMEDATA * pGame) {
       pUnit = Clients::ClientGetControlUnit(pClient, 0);
       if (pUnit) {
         PLAYER::PlayerSave::SaveGameAllGameTypes(pGame, pUnit, Clients::GetCharName(pClient), 0);
-        GAME_SendPendingSaveFile(pGame, pClient);
+        SendPendingSaveFile(pGame, pClient);
       }
     }
 }
@@ -1990,7 +1990,7 @@ void __stdcall QServerShutdownAllGames() {
           ServerCmd::SendConnectionTerminated(pClient->nClientNo);
           pUnit = Clients::ClientGetControlUnit(pClient, 0);
           PLAYER::PlayerSave::SaveGameAllGameTypes(pGame, pUnit, Clients::GetCharName(pClient), 1);
-          GAME_SendPendingSaveFile(pGame, pClient);
+          SendPendingSaveFile(pGame, pClient);
 
           ServerCmd::SendSingleBytePacket(pClient->nClientNo);
           Clients::CleanUpClient(pGame, pClient->nClientNo, 0);
@@ -2980,7 +2980,7 @@ void __fastcall LeaveServer2(uint32_t nClientId, int32_t bBroadcastLeave) {
       if (pClient) {
         while (true) {
           SCmd::SendStateCommand(pClient, 5);
-          GAME_SendPendingSaveFile(pGame, pClient);
+          SendPendingSaveFile(pGame, pClient);
 
           SCmd::SendStateCommand(pClient, 6);
           ServerCmd::SendConnectionTerminated(nClientId);
@@ -3352,7 +3352,7 @@ void * __fastcall QServerGetTaskQueuePointer7(uint8_t * pObject) {
     return *(void**)(pObject + 4);
 }
 
-void * __fastcall Unreferenced_0060e0b0(uint8_t * pObject) {
+void * __fastcall Unknown25(uint8_t * pObject) {
     return *(void**)(pObject + 0x14);
 }
 
@@ -3380,9 +3380,9 @@ void StaticInitFramesTimeBetweenFrames() {
     Frames_TimeBetweenFrames = (int)(1000 / Frames_PerSecond);
 }
 
-static void * keep_0052c7c0 = (0 ? (GAME_ClearGameToken(*(uint32_t *)0), (void *)0) : (void *)0);
-static void * keep_0052e260 = (0 ? (GAME_SendPendingSaveFile(*(::SGAMEDATA * *)0, *(D2ClientStrc * *)0), (void *)0) : (void *)0);
-static void * keep_0052d2e0 = (0 ? (GAME_FreeActDungeons(*(::SGAMEDATA * *)0), (void *)0) : (void *)0);
+static void * keep_0052c7c0 = (0 ? (ClearGameToken(*(uint32_t *)0), (void *)0) : (void *)0);
+static void * keep_0052e260 = (0 ? (SendPendingSaveFile(*(::SGAMEDATA * *)0, *(D2ClientStrc * *)0), (void *)0) : (void *)0);
+static void * keep_0052d2e0 = (0 ? (FreeActDungeons(*(::SGAMEDATA * *)0), (void *)0) : (void *)0);
 static void * keep_0052d090 = (0 ? (QServerCleanupUnitChain(*(D2UnitStrc * * *)0, *(::SGAMEDATA * *)0), (void *)0) : (void *)0);
 static void * keep_0052d0c0 = (0 ? (PopulateRoom(*(::SGAMEDATA * *)0, *(D2RoomStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0052f160 = (0 ? (GetUnitList(*(uint16_t *)0, *(D2Game_Line0x13af * *)0, *(uint32_t *)0), (void *)0) : (void *)0);

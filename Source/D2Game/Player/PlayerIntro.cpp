@@ -72,7 +72,7 @@ namespace D2Game::PLAYER::PlayerIntro {
 
 // Maps an NPC's MonStats id to its bit in the spoken-with-NPC buffers, 0 when it has none.
 // 00572330 is the out-of-line copy, with no callers; the spoken-with-NPC accessors expand it (the Mac too).
-D2_INLINE int __fastcall PLAYERINTRO_GetNPCBitIndex(int32_t nMonStatsId) {
+D2_INLINE int __fastcall GetNPCBitIndex(int32_t nMonStatsId) {
     for (int i = 0; i < gnNPCSpokenBitIndexMapCount; i++) {
       if (gaNPCSpokenBitIndexMap[i][0] == nMonStatsId) {
         return gaNPCSpokenBitIndexMap[i][1];
@@ -85,29 +85,29 @@ D2_INLINE int __fastcall PLAYERINTRO_GetNPCBitIndex(int32_t nMonStatsId) {
 // 1.14d mac: 001fb649
 void __fastcall SetSpokenWithNPC(D2UnitStrc * pUnit, ::SGAMEDATA * pGame, int32_t nMonStatsId) {
     D2UnitDataPlayerInteractedNPCStrc* pInteractedNPCs = D2Common::Units::GetPlayerData(pUnit)->pInteractedNPCs[pGame->nDifficulty];
-    Fog::BitBuffer::SetBitAtOffset((char*)pInteractedNPCs->pIntro->pBuffer, PLAYERINTRO_GetNPCBitIndex(nMonStatsId));
+    Fog::BitBuffer::SetBitAtOffset((char*)pInteractedNPCs->pIntro->pBuffer, GetNPCBitIndex(nMonStatsId));
 }
 
 // 1.14d mac: 001fb6a1
 BOOL __fastcall CheckIfSpokenWithNPC(D2UnitStrc * pUnit, ::SGAMEDATA * pGame, int32_t nMonStatsId) {
     D2UnitDataPlayerInteractedNPCStrc* pInteractedNPCs = D2Common::Units::GetPlayerData(pUnit)->pInteractedNPCs[pGame->nDifficulty];
-    return Fog::BitBuffer::CheckBitAtOffset((char*)pInteractedNPCs->pIntro->pBuffer, PLAYERINTRO_GetNPCBitIndex(nMonStatsId));
+    return Fog::BitBuffer::CheckBitAtOffset((char*)pInteractedNPCs->pIntro->pBuffer, GetNPCBitIndex(nMonStatsId));
 }
 
 // 1.14d mac: 001fb6f9
 void __fastcall IntroNPCSetSpokenWithNPCIntro2(D2UnitDataPlayerInteractedNPCStrc * pInteractedNPCs, int32_t nMonStatsId) {
-    Fog::BitBuffer::SetBitAtOffset((char*)pInteractedNPCs->pIntro2->pBuffer, PLAYERINTRO_GetNPCBitIndex(nMonStatsId));
+    Fog::BitBuffer::SetBitAtOffset((char*)pInteractedNPCs->pIntro2->pBuffer, GetNPCBitIndex(nMonStatsId));
 }
 
 // 1.14d mac: 001fb73f
 BOOL __fastcall IntroNPCCheckIfSpokenWithNPCIntro2(D2UnitDataPlayerInteractedNPCStrc * pInteractedNPCs, int32_t nMonStatsId) {
-    return Fog::BitBuffer::CheckBitAtOffset((char*)pInteractedNPCs->pIntro2->pBuffer, PLAYERINTRO_GetNPCBitIndex(nMonStatsId));
+    return Fog::BitBuffer::CheckBitAtOffset((char*)pInteractedNPCs->pIntro2->pBuffer, GetNPCBitIndex(nMonStatsId));
 }
 
 // 1.14d mac: 001fb785
 void __fastcall UnsetSpokenWithNPCIntro2(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nMonStatsId) {
     D2UnitDataPlayerInteractedNPCStrc* pInteractedNPCs = D2Common::Units::GetPlayerData(pUnit)->pInteractedNPCs[pGame->nDifficulty];
-    Fog::BitBuffer::UnsetBitAtOffset((char*)pInteractedNPCs->pIntro2->pBuffer, PLAYERINTRO_GetNPCBitIndex(nMonStatsId));
+    Fog::BitBuffer::UnsetBitAtOffset((char*)pInteractedNPCs->pIntro2->pBuffer, GetNPCBitIndex(nMonStatsId));
 }
 
 // 1.14d mac: 001fb7de

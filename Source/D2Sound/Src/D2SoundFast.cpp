@@ -164,7 +164,7 @@ namespace D2Sound::Src::D2SoundFast {
 #if defined(_WIN32) || !D2_OS_MAC
 // The music stream's play step. The Mac keeps it out of line in D2SoundStrm.cpp (002e9952);
 // Windows expands it in PlayNextAmbientSound, and 005147d0 is its uncalled out-of-line copy.
-inline BOOL __fastcall SOUNDSTRM_PlayMusicFile(char * szFile, int32_t bIsLooping) {
+inline BOOL __fastcall PlayMusicFile(char * szFile, int32_t bIsLooping) {
     if (gpMusicStreamBuffer && D2SoundSmp::GetEffectiveVolume() && !D2SoundSmp::IsStreaming(gpMusicStreamBuffer) && szFile) {
       D2SoundSmp::D2SoundSmpReset(gpMusicStreamBuffer);
       D2SoundSmp::SetVolume(gpMusicStreamBuffer, 0x6e);
@@ -283,13 +283,13 @@ void __stdcall FadeOutMusic() {
 // The Mac binary's play step, D2SoundStrm.cpp (Windows inlines it into PlayNextAmbientSound).
 } // namespace D2Sound::Src::D2SoundFast
 namespace D2Sound::Src::D2SoundStrm {
-BOOL SOUNDSTRM_PlayMusicFile(char * szFile, int32_t bIsLooping);
+BOOL PlayMusicFile(char * szFile, int32_t bIsLooping);
 } // namespace D2Sound::Src::D2SoundStrm
 namespace D2Sound::Src::D2SoundFast {
-using D2SoundStrm::SOUNDSTRM_PlayMusicFile;
+using D2SoundStrm::PlayMusicFile;
 
 // 1.14d mac: 002e9af1
-// The ambient count is the compile-time 8 and the play step is SOUNDSTRM_PlayMusicFile.
+// The ambient count is the compile-time 8 and the play step is PlayMusicFile.
 int __stdcall PlayNextAmbientSound() {
     D2AmbientSoundEntryStrc* pAmbientEntry;
     int32_t nAmbientIdx;
@@ -332,7 +332,7 @@ int __stdcall PlayNextAmbientSound() {
       }
 
       pAmbientEntry->bPlayed = 1;
-      if (SOUNDSTRM_PlayMusicFile(pAmbientEntry->szFilename, 0)) {
+      if (PlayMusicFile(pAmbientEntry->szFilename, 0)) {
         LeaveCriticalSection(&gSoundSmpCs);
         return 1;
       }
@@ -398,7 +398,7 @@ int __stdcall PlayNextAmbientSound() {
       }
 
       pAmbientEntry->bPlayed = 1;
-      if (SOUNDSTRM_PlayMusicFile(pAmbientEntry->szFilename, 0)) {
+      if (PlayMusicFile(pAmbientEntry->szFilename, 0)) {
         LeaveCriticalSection(&gSoundSmpCs);
         return 1;
       }
@@ -696,7 +696,7 @@ void Unknown1() {
 }
 
 #if defined(_WIN32) || !D2_OS_MAC
-static void * keep_005147d0 = (0 ? (SOUNDSTRM_PlayMusicFile(*(char * *)0, *(int32_t *)0), (void *)0) : (void *)0);
+static void * keep_005147d0 = (0 ? (PlayMusicFile(*(char * *)0, *(int32_t *)0), (void *)0) : (void *)0);
 #endif
 
 } // namespace D2Sound::Src::D2SoundFast

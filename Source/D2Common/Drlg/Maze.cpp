@@ -156,14 +156,14 @@ static int __stdcall PlaceRoomAdjacent(D2RoomExStrc * pRoomExStrc, int nDirectio
 }
 
 // Gives a maze room the room size of its level's LvlMaze.txt record.
-static inline void DRLGMAZE_SetRoomSizeFromMazeTxtInline(D2RoomExStrc * pRoomEx) {
+static inline void SetRoomSizeFromMazeTxtInline(D2RoomExStrc * pRoomEx) {
     D2LvlMazeTxt* pMaze = pRoomEx->pLevel->pDrlgLevelData.pTxtLvlMaze;
     pRoomEx->sCoords.WorldSize.x = pMaze->SizeX;
     pRoomEx->sCoords.WorldSize.y = pMaze->SizeY;
 }
 
 // Whether the maze room has no preset picked yet.
-static inline BOOL DRLGMAZE_IsPresetUnsetInline(D2RoomExStrc * pRoomEx) {
+static inline BOOL IsPresetUnsetInline(D2RoomExStrc * pRoomEx) {
     return ~(pRoomEx->pRoomExData.pRoomExDataPreset->nFlags >> 1) & 1;
 }
 
@@ -182,7 +182,7 @@ static D2_INLINE D2RoomExStrc * __stdcall sSetRoomPresetDirect(D2RoomExStrc * pR
 }
 
 // Sets the maze room's preset file. No callers.
-static void DRLGMAZE_SetPickedFile(D2RoomExStrc * pRoomEx, int nPickedFile) {
+static void SetPickedFile(D2RoomExStrc * pRoomEx, int nPickedFile) {
     pRoomEx->pRoomExData.pRoomExDataPreset->nPickedFile = nPickedFile;
 }
 
@@ -345,7 +345,7 @@ static D2RoomExStrc * __stdcall sPickRoomPreset(D2RoomExStrc * pRoomEx, int dwPa
 // 1.14d mac: 001532ed
 static D2_INLINE D2RoomExStrc * __stdcall sFindAndReplacePreset(D2DrlgLevelStrc * pCtx, int nPresetId, int nNewPresetId, int nNewArg1, int nEnableFlag) {
     for (D2RoomExStrc* pRoomEx = pCtx->pRoomExFirst; pRoomEx; pRoomEx = pRoomEx->pRoomExNext) {
-      if (DRLGMAZE_IsPresetUnsetInline(pRoomEx) && pRoomEx->pRoomExData.pRoomExDataPreset->nLevelPrest == nPresetId) {
+      if (IsPresetUnsetInline(pRoomEx) && pRoomEx->pRoomExData.pRoomExDataPreset->nLevelPrest == nPresetId) {
         return sSetRoomPresetDirect(pRoomEx, nNewPresetId, nNewArg1, nEnableFlag);
       }
     }
@@ -363,14 +363,14 @@ void __stdcall PickRoomPresets(D2RoomExStrc * pRoomEx) {
     D2RoomExStrc* pNeighbor;
     D2DrlgOrthStrc* pOrth;
     uint32_t sNewSeed;
-    if (!DRLGMAZE_IsPresetUnsetInline(pRoomEx)) {
+    if (!IsPresetUnsetInline(pRoomEx)) {
       return;
     }
 
     D2LvlMazeTxt* pMazeTxt;
     pMazeTxt = pRoomEx->pLevel->pDrlgLevelData.pTxtLvlMaze;
     for (pNeighbor = pRoomEx->pLevel->pRoomExFirst; pNeighbor; pNeighbor = pNeighbor->pRoomExNext) {
-      if (pNeighbor != pRoomEx && DRLGMAZE_IsPresetUnsetInline(pNeighbor)) {
+      if (pNeighbor != pRoomEx && IsPresetUnsetInline(pNeighbor)) {
         nDeltaX = 0;
         nDeltaY = 0;
         _bWithinDistance = DrlgRoom::IsWithinDistance(&pRoomEx->sCoords, &pNeighbor->sCoords, 1, &nDeltaX, &nDeltaY);
@@ -401,7 +401,7 @@ void __stdcall PickRoomPresets(D2RoomExStrc * pRoomEx) {
 // 1.14d mac: 001535f2
 static D2_INLINE D2RoomExStrc * __stdcall sAllocRoomEx(D2RoomExStrc * pSourceRoom, eDrlgDirection eNeighborDir, int bPickPresets) {
     D2RoomExStrc* pDrlgRoomExAllocated = DrlgRoom::AllocRoomEx(pSourceRoom->pLevel, 2);
-    DRLGMAZE_SetRoomSizeFromMazeTxtInline(pDrlgRoomExAllocated);
+    SetRoomSizeFromMazeTxtInline(pDrlgRoomExAllocated);
     int bReplaced = PlaceRoomAdjacent(pSourceRoom, eNeighborDir, pDrlgRoomExAllocated);
     if (!bReplaced) {
       DrlgRoom::FreeDrlgRoomEx2(pDrlgRoomExAllocated);
@@ -486,7 +486,7 @@ static D2RoomExStrc * __stdcall sAddSpecialPreset(int32_t nDirection, int32_t nP
     D2RoomExStrc* pRoomEx = pLevel->pRoomExFirst;
     D2RoomExStrc* pNewRoom = 0;
     while (pRoomEx) {
-      if (DRLGMAZE_IsPresetUnsetInline(pRoomEx)) {
+      if (IsPresetUnsetInline(pRoomEx)) {
         pNewRoom = DRLGMAZE_AllocSpecialPresetRoom(pRoomEx, nDirection, nPresetIndex, nVariant);
         if (pNewRoom) {
           break;
@@ -571,7 +571,7 @@ void __stdcall ActualLevelGeneration(D2DrlgLevelStrc * pLevel) {
       pRoomEx = GetRandomRoomExFromLevel(pLevel);
       nRandDirection = D2_SeedRoll(&pRoomEx->sSeed);
       nRandDirection &= 3;
-      if (DRLGMAZE_IsPresetUnsetInline(pRoomEx)) {
+      if (IsPresetUnsetInline(pRoomEx)) {
         pRoomExNew = DrlgRoom::AllocRoomEx(pRoomEx->pLevel, 2);
         pMazeTxt = pRoomExNew->pLevel->pDrlgLevelData.pTxtLvlMaze;
         pRoomExNew->sCoords.WorldSize.x = pMazeTxt->SizeX;
@@ -801,7 +801,7 @@ void __fastcall RollArcaneTypePath(D2DrlgLevelStrc * pLevel) {
 // Tests whether a new maze room can be placed adjacent to pRoomEx in the given direction. Allocates a temporary RoomEx, calls ReplaceRoomWithNewRoom to check placement; on failure frees the temp and returns 0. On success links nodes, registers the room in the level, picks a preset, then immediately frees the room — this is a probe-only check, not a commit. Returns 1 if placement would succeed, 0 otherwise.
 // 1.14d mac: 00153572
 static BOOL sCanPlaceRoomInDirection(D2RoomExStrc * pRoomEx, eDrlgDirection eDirection) {
-    if (!DRLGMAZE_IsPresetUnsetInline(pRoomEx)) {
+    if (!IsPresetUnsetInline(pRoomEx)) {
       return 0;
     }
 
@@ -2842,7 +2842,7 @@ static void __stdcall sInitAllRoomsEx(D2RoomExStrc * pRoomEx, D2DrlgLevelStrc * 
 }
 
 // Initializes every room of the maze level.
-static inline void DRLGMAZE_InitLevelRoomsInline(D2DrlgLevelStrc * pLevel) {
+static inline void InitLevelRoomsInline(D2DrlgLevelStrc * pLevel) {
     D2RoomExStrc* pNextRoomEx = pLevel->pRoomExFirst;
     while (pNextRoomEx) {
       D2RoomExStrc* pCurrentRoomEx = pNextRoomEx;
@@ -2880,7 +2880,7 @@ static D2_FORCEINLINE D2RoomExStrc * DRLGMAZE_ReplaceRoomPreset(D2DrlgLevelStrc 
 // 1.14d mac: 00151497
 void __fastcall GenerateLevel(D2DrlgLevelStrc * pLevel) {
     D2RoomExStrc* pRoomEx = DrlgRoom::AllocRoomEx(pLevel, 2);
-    DRLGMAZE_SetRoomSizeFromMazeTxtInline(pRoomEx);
+    SetRoomSizeFromMazeTxtInline(pRoomEx);
     pRoomEx->sCoords.WorldPosition.x = pLevel->sCoordinatesAndSize.WorldPosition.x + (pLevel->sCoordinatesAndSize.WorldSize.x - pRoomEx->sCoords.WorldSize.x) / 2;
     pRoomEx->sCoords.WorldPosition.y = pLevel->sCoordinatesAndSize.WorldPosition.y + (pLevel->sCoordinatesAndSize.WorldSize.y - pRoomEx->sCoords.WorldSize.y) / 2;
     DrlgRoom::AddRoomExToLevel(pLevel, pRoomEx);
@@ -3032,7 +3032,7 @@ void __fastcall GenerateLevel(D2DrlgLevelStrc * pLevel) {
     }
 
     ForAllButDenOfEvil(pLevel);
-    DRLGMAZE_InitLevelRoomsInline(pLevel);
+    InitLevelRoomsInline(pLevel);
 }
 
 void __fastcall ResetMazeRecord(D2DrlgLevelStrc * pLevel, BOOL bKeepRecord) {
@@ -3043,12 +3043,12 @@ void __fastcall ResetMazeRecord(D2DrlgLevelStrc * pLevel, BOOL bKeepRecord) {
     pLevel->pDrlgLevelData.pTxtLvlMaze = 0;
 }
 
-static void * keep_00670860 = (0 ? (DRLGMAZE_SetRoomSizeFromMazeTxtInline(*(D2RoomExStrc * *)0), (void *)0) : (void *)0);
-static void * keep_00670960 = (0 ? (DRLGMAZE_IsPresetUnsetInline(*(D2RoomExStrc * *)0), (void *)0) : (void *)0);
+static void * keep_00670860 = (0 ? (SetRoomSizeFromMazeTxtInline(*(D2RoomExStrc * *)0), (void *)0) : (void *)0);
+static void * keep_00670960 = (0 ? (IsPresetUnsetInline(*(D2RoomExStrc * *)0), (void *)0) : (void *)0);
 static void * keep_00670970 = (0 ? (sSetRoomPresetDirect(*(D2RoomExStrc * *)0, *(int *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
-static void * keep_006709a0 = (0 ? (DRLGMAZE_SetPickedFile(*(D2RoomExStrc * *)0, *(int *)0), (void *)0) : (void *)0);
+static void * keep_006709a0 = (0 ? (SetPickedFile(*(D2RoomExStrc * *)0, *(int *)0), (void *)0) : (void *)0);
 static void * keep_00670c10 = (0 ? (sFindAndReplacePreset(*(D2DrlgLevelStrc * *)0, *(int *)0, *(int *)0, *(int *)0, *(int *)0), (void *)0) : (void *)0);
 static void * keep_00670e70 = (0 ? (sAllocRoomAndPickPreset(*(D2RoomExStrc * *)0, *(int *)0, *(eDrlgDirection *)0), (void *)0) : (void *)0);
-static void * keep_00673af0 = (0 ? (DRLGMAZE_InitLevelRoomsInline(*(D2DrlgLevelStrc * *)0), (void *)0) : (void *)0);
+static void * keep_00673af0 = (0 ? (InitLevelRoomsInline(*(D2DrlgLevelStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Common::Drlg::Maze

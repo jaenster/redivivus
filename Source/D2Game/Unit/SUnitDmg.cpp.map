@@ -134,7 +134,7 @@
       ]
     },
     {
-      "name": "DAMAGE_ApplyLifeDamage",
+      "name": "DamageApplyLifeDamage",
       "address": "0057a950",
       "lines": [
         {
@@ -144,7 +144,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
-        "DAMAGE_ApplyLifeDamage"
+        "DamageApplyLifeDamage"
       ],
       "paramStorage": [
         [
@@ -846,7 +846,7 @@
       ]
     },
     {
-      "name": "DAMAGE_ApplyTargetArmorClassReduction",
+      "name": "DamageApplyTargetArmorClassReduction",
       "address": "0057b7a0",
       "lines": [
         {
@@ -856,7 +856,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
-        "DAMAGE_ApplyTargetArmorClassReduction"
+        "DamageApplyTargetArmorClassReduction"
       ],
       "paramStorage": [
         [
@@ -1581,7 +1581,7 @@
       ]
     },
     {
-      "name": "DAMAGE_SetDefaultHitClass",
+      "name": "DamageSetDefaultHitClass",
       "address": "0057cea0",
       "lines": [
         {
@@ -1591,7 +1591,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
-        "DAMAGE_SetDefaultHitClass"
+        "DamageSetDefaultHitClass"
       ],
       "paramStorage": [
         [
@@ -1605,7 +1605,7 @@
       ]
     },
     {
-      "name": "DAMAGE_SetElementalHitClass",
+      "name": "DamageSetElementalHitClass",
       "address": "0057cec0",
       "lines": [
         {
@@ -1615,7 +1615,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
-        "DAMAGE_SetElementalHitClass"
+        "DamageSetElementalHitClass"
       ],
       "paramStorage": [
         [
@@ -1829,7 +1829,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0057d700",
+      "name": "Unknown1",
       "address": "0057d700",
       "lines": [
         {
@@ -2967,7 +2967,7 @@
       ]
     },
     {
-      "name": "DAMAGE_CanShatter_Unref_0057af00",
+      "name": "DamageCanShatter",
       "address": "0057af00",
       "lines": [
         {
@@ -2978,7 +2978,7 @@
       "namespace": "D2Game::UNIT::SUnitDmg"
     },
     {
-      "name": "DAMAGE_ApplyResistPierce",
+      "name": "DamageApplyResistPierce",
       "address": "0057bdd0",
       "lines": [
         {

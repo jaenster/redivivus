@@ -280,7 +280,7 @@ void __stdcall DrawRecipeScroll();
 void __stdcall HandleRecipeScrollClick(struct D2UIMouseMsgStrc * pMsg);
 void __stdcall PanelKeyNoOp2(struct D2UIMouseMsgStrc * pMsg);
 void __fastcall ExtractTextBetweenBrackets(uint16_t * wszText, short * wszDelimStart);
-void wsprintf(uint16_t * wszDest, uint16_t * wszFormat, ...);
+void FormatWideString(uint16_t * wszDest, uint16_t * wszFormat, ...);
 void __fastcall GetItemName(struct D2UnitStrc * pUnit, uint16_t * wBuffer, int nSize);
 void __stdcall ShowBookTooltip();
 void __fastcall ItemBuildSetItemTooltip(struct D2UnitStrc * pUnit);

@@ -1700,7 +1700,7 @@ static uint8_t * __stdcall sCheckCOFLayerData(int32_t nLayerIndex, int32_t nFram
 // The cached COF entry for this class, mode and weapon class, with one more reference taken, or NULL.
 // Expanded inline by sFindOrAllocCOFCacheEntry; 1.14d also keeps an unreferenced out-of-line
 // copy (keep_ below).
-static inline D2CompCofCacheEntryStrc * D2COMP_FindCOFCacheEntry(int32_t nPlayerClassId, int32_t nAnimMode, uint32_t dwWeaponClassToken) {
+static inline D2CompCofCacheEntryStrc * FindCOFCacheEntry(int32_t nPlayerClassId, int32_t nAnimMode, uint32_t dwWeaponClassToken) {
     for (D2CompCofCacheEntryStrc* pEntry = gpCOFCacheHead; pEntry; pEntry = pEntry->pNext) {
       if (pEntry->nAnimMode == nAnimMode && pEntry->nPlayerClassId == nPlayerClassId && pEntry->dwWeaponClassToken == dwWeaponClassToken) {
         pEntry->nRefCount++;
@@ -1712,7 +1712,7 @@ static inline D2CompCofCacheEntryStrc * D2COMP_FindCOFCacheEntry(int32_t nPlayer
 }
 
 static D2CompCofCacheEntryStrc * __stdcall sFindOrAllocCOFCacheEntry(int32_t nPlayerClassId, int32_t nAnimMode, uint32_t dwWeaponClassToken, char * szText) {
-    D2CompCofCacheEntryStrc* pEntry = D2COMP_FindCOFCacheEntry(nPlayerClassId, nAnimMode, dwWeaponClassToken);
+    D2CompCofCacheEntryStrc* pEntry = FindCOFCacheEntry(nPlayerClassId, nAnimMode, dwWeaponClassToken);
     if (pEntry) {
       return pEntry;
     }
@@ -3681,7 +3681,7 @@ void __stdcall InitEmblemColorTables() {
 // Whether the class takes the male form of the hardcore and expansion titles: every class but the
 // Amazon, the Sorceress, the Assassin and class 9. Expanded inline by GetTitlePrefix; 1.14d
 // also keeps an unreferenced out-of-line copy (keep_ below).
-static inline BOOL D2COMP_IsMaleTitleClass(uint32_t nCharClass) {
+static inline BOOL IsMaleTitleClass(uint32_t nCharClass) {
     switch (nCharClass) {
       case CLASS_AMAZON:
       case CLASS_SORCERESS:
@@ -3696,7 +3696,7 @@ static inline BOOL D2COMP_IsMaleTitleClass(uint32_t nCharClass) {
 // 1.14d mac: 0003fe26
 char * __stdcall GetTitlePrefix(uint32_t nCharClass, uint32_t nTitleRank, int32_t bExpansion) {
     if (bExpansion) {
-      if (D2COMP_IsMaleTitleClass(nCharClass)) {
+      if (IsMaleTitleClass(nCharClass)) {
         switch (nTitleRank) {
           case 1:
             return "Slayer ";
@@ -3732,7 +3732,7 @@ char * __stdcall GetTitlePrefix(uint32_t nCharClass, uint32_t nTitleRank, int32_
         }
       }
     } else {
-      if (D2COMP_IsMaleTitleClass(nCharClass)) {
+      if (IsMaleTitleClass(nCharClass)) {
         switch (nTitleRank) {
           case 1:
             return "Sir ";
@@ -4232,7 +4232,7 @@ D2CharSelCompStrc * __stdcall AllocCharSelectComponent(uint32_t nPlayerClassId, 
     }
 }
 
-static void * keep_00503310 = (0 ? (D2COMP_FindCOFCacheEntry(*(int32_t *)0, *(int32_t *)0, *(uint32_t *)0), (void *)0) : (void *)0);
-static void * keep_00503f70 = (0 ? (D2COMP_IsMaleTitleClass(*(uint32_t *)0), (void *)0) : (void *)0);
+static void * keep_00503310 = (0 ? (FindCOFCacheEntry(*(int32_t *)0, *(int32_t *)0, *(uint32_t *)0), (void *)0) : (void *)0);
+static void * keep_00503f70 = (0 ? (IsMaleTitleClass(*(uint32_t *)0), (void *)0) : (void *)0);
 }}} // namespace D2Win::Src::D2Comp
 

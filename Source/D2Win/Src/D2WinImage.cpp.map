@@ -350,7 +350,7 @@
       ]
     },
     {
-      "name": "D2WINIMAGE_IsPointInHitArea",
+      "name": "IsPointInHitArea",
       "address": "004fd5a0",
       "lines": [
         {
@@ -360,7 +360,7 @@
       ],
       "namespace": "D2Win::Src::D2WinImage",
       "calledFunctions": [
-        "D2WINIMAGE_IsPointInHitArea"
+        "IsPointInHitArea"
       ],
       "paramStorage": [
         [

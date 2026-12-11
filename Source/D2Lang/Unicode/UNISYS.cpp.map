@@ -550,7 +550,7 @@
       ]
     },
     {
-      "name": "UNICODE_GetBidiClass",
+      "name": "GetBidiClass",
       "address": "00526fb0",
       "lines": [
         {
@@ -560,7 +560,7 @@
       ],
       "namespace": "D2Lang::Unicode::UNISYS",
       "calledFunctions": [
-        "UNICODE_GetBidiClass"
+        "GetBidiClass"
       ],
       "usedTypes": [],
       "paramStorage": [

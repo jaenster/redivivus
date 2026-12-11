@@ -66,7 +66,7 @@ static D2BNetClientCallbacksStrc * sgpUnknownSequence = 0; D2_STATIC_GUARD(sgpUn
 namespace D2Client::Warden {
 
 // Swaps two bytes. 0047f8b0 is the out-of-line copy, with no callers; RC4Decrypt expands it.
-D2_INLINE void __fastcall WARDEN_SwapBytes(uint8_t * pA, uint8_t * pB) {
+D2_INLINE void __fastcall SwapBytes(uint8_t * pA, uint8_t * pB) {
     uint8_t bySwapTmp = *pA;
     *pA = *pB;
     *pB = bySwapTmp;
@@ -76,7 +76,7 @@ void __thiscall RC4Decrypt(D2RC4StateStrc * pState, uint8_t * pData, uint32_t nL
     for (uint32_t nByteIndex = 0; nByteIndex < nLen; nByteIndex++) {
       pState->nIndexI++;
       pState->nIndexJ += pState->sbox[pState->nIndexI];
-      WARDEN_SwapBytes(&pState->sbox[pState->nIndexI], &pState->sbox[pState->nIndexJ]);
+      SwapBytes(&pState->sbox[pState->nIndexI], &pState->sbox[pState->nIndexJ]);
       pData[nByteIndex] ^= pState->sbox[(uint8_t)(pState->sbox[pState->nIndexJ] + pState->sbox[pState->nIndexI])];
     }
 }

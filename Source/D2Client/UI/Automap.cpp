@@ -502,14 +502,14 @@ int32_t __fastcall SetPartyNames(int32_t nAutoMapPartyNames) {
 }
 
 // Takes the automap scroll off a point.
-static void AUTOMAP_SubtractScroll(int * pX, int * pY) {
+static void SubtractScroll(int * pX, int * pY) {
     *pX -= nAutoMapScrollX;
     *pY -= nAutoMapScrollY;
 }
 
 // Scales a point down by the zoom, moves it eight pixels right and up, and takes the scroll off.
 // Unreferenced in 1.14d (keep_ below).
-static void Unreferenced_00457830(int * pX, int * pY) {
+static void ApplyScaleAndScroll(int * pX, int * pY) {
     const int nDivisor = nAutoMapZoomDivisor;
     *pX /= nDivisor;
     *pY /= nDivisor;
@@ -1676,7 +1676,7 @@ void __stdcall AutoMapAddTown(eD2LevelId eLevel, uint32_t nCellNo, int32_t nX, i
 }
 
 // The absolute value. Unreferenced in 1.14d: DrawCellTree expands it.
-static inline int Unreferenced_00457450(int nValue) {
+static inline int GetAbsoluteValue(int nValue) {
     return nValue < 0 ? -nValue : nValue;
 }
 
@@ -1721,8 +1721,8 @@ void __fastcall DrawCellTree(D2AutomapCellStrc * pCell, D2AutomapDrawCtxStrc * a
             int nCenterY = nHalfHeight - 10;
             int nHalfWidth = SpellSel::WindowSizeX / 2;
             if (nScreenX >= nHalfWidth + nBorderOffsetX - 0x8c && nScreenX <= nHalfWidth + nBorderOffsetX + 0x8c && nScreenY >= nHalfHeight - 0x96 && nScreenY <= nHalfHeight + 0x82) {
-              int nDistX = Unreferenced_00457450(nHalfWidth - nScreenX + nBorderOffsetX);
-              int nDistY = Unreferenced_00457450(nCenterY - nScreenY);
+              int nDistX = GetAbsoluteValue(nHalfWidth - nScreenX + nBorderOffsetX);
+              int nDistY = GetAbsoluteValue(nCenterY - nScreenY);
               int nDist = (nDistX > nDistY ? nDistY + 2 * nDistX : nDistX + 2 * nDistY) / 2;
               if (nDist < 0x96) {
                 nDrawMode = GetFade() == 2 ? 1 : 2;
@@ -2791,9 +2791,9 @@ BOOL __stdcall GetPartyForEscMenuItem() {
 }
 
 static void * keep_00457e40 = (0 ? (AddCellByCoords(*(int16_t *)0, *(int16_t *)0, *(int16_t *)0, *(D2AutomapCellStrc * * *)0, *(BOOL *)0), (void *)0) : (void *)0);
-static void * keep_00457450 = (0 ? (Unreferenced_00457450(*(int *)0), (void *)0) : (void *)0);
-static void * keep_00457810 = (0 ? (AUTOMAP_SubtractScroll(*(int * *)0, *(int * *)0), (void *)0) : (void *)0);
-static void * keep_00457830 = (0 ? (Unreferenced_00457830(*(int * *)0, *(int * *)0), (void *)0) : (void *)0);
+static void * keep_00457450 = (0 ? (GetAbsoluteValue(*(int *)0), (void *)0) : (void *)0);
+static void * keep_00457810 = (0 ? (SubtractScroll(*(int * *)0, *(int * *)0), (void *)0) : (void *)0);
+static void * keep_00457830 = (0 ? (ApplyScaleAndScroll(*(int * *)0, *(int * *)0), (void *)0) : (void *)0);
 
 // Not in 1.14d: the scroll for the control channel, which cannot name the file-static.
 int AUTOMAP_GetScrollY() {

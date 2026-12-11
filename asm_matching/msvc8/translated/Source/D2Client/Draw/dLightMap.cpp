@@ -211,7 +211,7 @@ static D2_INLINE uint32_t LIGHTMAP_ApproximateDistance(uint32_t nDeltaX, uint32_
 }
 
 // The unit the light follows, or none for a light without one.
-static inline D2UnitStrc* LIGHTMAP_GetLightUnit(D2LightMapStrc * pLightMap) {
+static inline D2UnitStrc* GetLightUnit(D2LightMapStrc * pLightMap) {
     eD2UnitType eUnitType = pLightMap->eUnitType;
     if (eUnitType == UNIT_COUNT) {
       return nullptr;
@@ -625,7 +625,7 @@ static void __stdcall sApplyPointLight(int nQuality, D2LightMapStrc * pLightMap)
 }
 
 // The collision value of the cell under a world point; outside the grid counts as blocked.
-static inline uint8_t LIGHTMAP_GetCellCollision(int nX, int nY) {
+static inline uint8_t GetCellCollision(int nX, int nY) {
     int nCellX = (nX >> 3) - gnLightmapWorldRefreshFlag;
     if (nCellX < 0) {
       return 1;
@@ -655,7 +655,7 @@ static void __fastcall SampleGridToBuffer(D2LightMapStrc * pLightMap) {
       uint32_t* pBufferCell = &gaLightmapInterpBuffer[(nOffset + nRow) * 0x40 + nOffset];
       int nCurX = nStartX;
       for (int nColumn = 0; nColumn <= nCellSpan; ++nColumn) {
-        *pBufferCell++ = LIGHTMAP_GetCellCollision(nCurX, nCurY) << 4;
+        *pBufferCell++ = GetCellCollision(nCurX, nCurY) << 4;
         nCurX += 8;
       }
     }
@@ -1222,8 +1222,8 @@ namespace D2Client { namespace Draw { namespace LightMap {
 
 D2LightMapCellStrc gaLightMapCells[2304] = {0}; D2_GLOBAL_GUARD(gaLightMapCells, "D2Client::Draw::LightMap::gaLightMapCells");
 
-static void * keep_00474120 = (0 ? (LIGHTMAP_GetLightUnit(*(D2LightMapStrc * *)0), (void *)0) : (void *)0);
-static void * keep_00474a30 = (0 ? (LIGHTMAP_GetCellCollision(*(int *)0, *(int *)0), (void *)0) : (void *)0);
+static void * keep_00474120 = (0 ? (GetLightUnit(*(D2LightMapStrc * *)0), (void *)0) : (void *)0);
+static void * keep_00474a30 = (0 ? (GetCellCollision(*(int *)0, *(int *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Client::Draw::LightMap
 

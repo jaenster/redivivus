@@ -21,7 +21,7 @@
 namespace Bnclient::_net_sid {
 
 // The out-of-line copy; unreferenced in 1.14d.
-D2_INLINE uint32_t __fastcall NET_SID_CLIENT_IDEAMul(uint32_t nA, uint32_t nB) {
+D2_INLINE uint32_t __fastcall IDEAMul(uint32_t nA, uint32_t nB) {
     if (nA) {
       if (nB) {
         const uint32_t nProduct = nA * nB;
@@ -137,14 +137,14 @@ void __fastcall IDEACrypt(uint16_t * pPlaintext, short * pCiphertext, uint16_t *
     uint32_t t2;
     int nRounds = 8;
     do {
-      x1 = NET_SID_CLIENT_IDEAMul(x1 & 0xffff, *pSubkeys++);
+      x1 = IDEAMul(x1 & 0xffff, *pSubkeys++);
       x2 += *pSubkeys++;
       x3 += *pSubkeys++;
-      x4 = NET_SID_CLIENT_IDEAMul(x4 & 0xffff, *pSubkeys++);
+      x4 = IDEAMul(x4 & 0xffff, *pSubkeys++);
       t2 = x1 ^ x3;
-      t2 = NET_SID_CLIENT_IDEAMul(t2 & 0xffff, *pSubkeys++);
+      t2 = IDEAMul(t2 & 0xffff, *pSubkeys++);
       t1 = t2 + (x2 ^ x4);
-      t1 = NET_SID_CLIENT_IDEAMul(t1 & 0xffff, *pSubkeys++);
+      t1 = IDEAMul(t1 & 0xffff, *pSubkeys++);
       t2 = t1 + t2;
       x1 ^= t1;
       x4 ^= t2;
@@ -153,11 +153,11 @@ void __fastcall IDEACrypt(uint16_t * pPlaintext, short * pCiphertext, uint16_t *
       x3 = t2;
     } while (--nRounds);
 
-    x1 = NET_SID_CLIENT_IDEAMul(x1 & 0xffff, *pSubkeys++);
+    x1 = IDEAMul(x1 & 0xffff, *pSubkeys++);
     *pCiphertext++ = x1;
     *pCiphertext++ = x3 + *pSubkeys++;
     *pCiphertext++ = x2 + *pSubkeys++;
-    x4 = NET_SID_CLIENT_IDEAMul(x4 & 0xffff, *pSubkeys);
+    x4 = IDEAMul(x4 & 0xffff, *pSubkeys);
     *pCiphertext = x4;
 }
 

@@ -769,7 +769,7 @@ void __fastcall SendQuestUpdateToPlayer(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
 }
 
 // 1.14d mac: 00214550
-void __stdcall QUEST_SendQuestUpdateToPlayer_HaltTail(int nLine) {
+void __stdcall SendQuestUpdateToPlayerHaltTail(int nLine) {
     Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), nLine);
     exit(-1);
 }

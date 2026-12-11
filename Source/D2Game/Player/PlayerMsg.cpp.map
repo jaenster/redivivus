@@ -945,7 +945,7 @@
       ]
     },
     {
-      "name": "PLRMSG_CheckLeftSkill",
+      "name": "PlrMsgCheckLeftSkill",
       "address": "00549080",
       "lines": [
         {
@@ -955,7 +955,7 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerMsg",
       "calledFunctions": [
-        "PLRMSG_CheckLeftSkill"
+        "PlrMsgCheckLeftSkill"
       ],
       "paramStorage": [
         [
@@ -965,7 +965,7 @@
       ]
     },
     {
-      "name": "PLRMSG_CheckRightSkill",
+      "name": "PlrMsgCheckRightSkill",
       "address": "005490a0",
       "lines": [
         {
@@ -975,7 +975,7 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerMsg",
       "calledFunctions": [
-        "PLRMSG_CheckRightSkill"
+        "PlrMsgCheckRightSkill"
       ],
       "paramStorage": [
         [
@@ -985,7 +985,7 @@
       ]
     },
     {
-      "name": "PLRMSG_CheckChatText",
+      "name": "PlrMsgCheckChatText",
       "address": "005490c0",
       "lines": [
         {
@@ -995,7 +995,7 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerMsg",
       "calledFunctions": [
-        "PLRMSG_CheckChatText"
+        "PlrMsgCheckChatText"
       ],
       "paramStorage": [
         [
@@ -1170,7 +1170,7 @@
       ]
     },
     {
-      "name": "PLRMSG_CheckBodyLoc",
+      "name": "PlrMsgCheckBodyLoc",
       "address": "00549290",
       "lines": [
         {
@@ -1180,7 +1180,7 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerMsg",
       "calledFunctions": [
-        "PLRMSG_CheckBodyLoc"
+        "PlrMsgCheckBodyLoc"
       ],
       "paramStorage": [
         [
@@ -1416,7 +1416,7 @@
       ]
     },
     {
-      "name": "PLRMSG_CheckOwnedSkill",
+      "name": "PlrMsgCheckOwnedSkill",
       "address": "005494e0",
       "lines": [
         {
@@ -1426,7 +1426,7 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerMsg",
       "calledFunctions": [
-        "PLRMSG_CheckOwnedSkill"
+        "PlrMsgCheckOwnedSkill"
       ],
       "paramStorage": [
         [
@@ -6497,7 +6497,7 @@
         "GetInventoryRecordId",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
-        "Debug",
+        "CheckDebug",
         "SetItemDataPreviousPage",
         "SetItemDataPage",
         "UnitGetClient",

@@ -220,7 +220,7 @@
       ]
     },
     {
-      "name": "MONSTER_GetNecroPetGUID",
+      "name": "GetNecroPetGUID",
       "address": "004ae1b0",
       "lines": [
         {
@@ -230,7 +230,7 @@
       ],
       "namespace": "D2Client::UNIT::Monster",
       "calledFunctions": [
-        "MONSTER_GetNecroPetGUID"
+        "GetNecroPetGUID"
       ]
     },
     {

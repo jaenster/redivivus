@@ -91,7 +91,7 @@ static D2AutoMapLvlTbls * pAutoMapLvlTbls = 0; D2_STATIC_GUARD(pAutoMapLvlTbls, 
 namespace D2Common { namespace DATATBLS { namespace LvlTbls {
 
 // The number of LvlPrest.txt records. 0061c530 has no callers.
-int Unreferenced_0061c530() {
+int GetLvlPrestTxtCount() {
     return ITEMS::Items::sgptDataTable->nTxtLvlPrestSize;
 }
 

@@ -233,14 +233,14 @@ namespace D2Client { namespace UNIT { namespace CUnit {
 // The hash table of server-side units of one unit type.
 // 00463920 is the out-of-line copy, with no callers; UnitGetFromId and MissileGetOwnerUnit
 // expand it (the Mac too).
-static inline D2UnitStrc * * CUNIT_GetServerSideHashTable(eD2UnitType eUnitType) {
+static inline D2UnitStrc * * GetServerSideHashTable(eD2UnitType eUnitType) {
     return ServerSideUnitHashTables[eUnitType];
 }
 
 // The hash table of client-side units of one unit type.
 // 00463930 is the out-of-line copy, with no callers; FindServerSideUnit and MissileGetOwnerUnit
 // expand it (the Mac too).
-static inline D2UnitStrc * * CUNIT_GetClientSideHashTable(eD2UnitType eUnitType) {
+static inline D2UnitStrc * * GetClientSideHashTable(eD2UnitType eUnitType) {
     return ClientSideUnitHashTables[eUnitType];
 }
 
@@ -268,13 +268,13 @@ static D2_INLINE D2UnitStrc * __stdcall UnitGetFromClientId(D2UnitStrc * * ppUni
 
 // 1.14d mac: 000fc5ec
 D2UnitStrc * __fastcall UnitGetFromId(int32_t nUnitGUID, eD2UnitType eUnitType) {
-    D2UnitStrc* pUnit = UnitGetFromClientId(CUNIT_GetServerSideHashTable(eUnitType), nUnitGUID & 0x7f, eUnitType, nUnitGUID);
+    D2UnitStrc* pUnit = UnitGetFromClientId(GetServerSideHashTable(eUnitType), nUnitGUID & 0x7f, eUnitType, nUnitGUID);
     return pUnit;
 }
 
 // 1.14d mac: 000fc668
 D2UnitStrc * __fastcall FindServerSideUnit(int32_t nUnitGUID, eD2UnitType eUnitType) {
-    D2UnitStrc* pUnit = UnitGetFromClientId(CUNIT_GetClientSideHashTable(eUnitType), nUnitGUID & 0x7f, eUnitType, nUnitGUID);
+    D2UnitStrc* pUnit = UnitGetFromClientId(GetClientSideHashTable(eUnitType), nUnitGUID & 0x7f, eUnitType, nUnitGUID);
     return pUnit;
 }
 
@@ -300,11 +300,11 @@ D2UnitStrc * __fastcall MissileGetOwnerUnit(D2UnitStrc * pUnit) {
       eUnitType = pUnit->eOwnerType;
       nUnitGUID = pUnit->nOwnerGUID;
       if (eUnitType == UNIT_MISSILE) {
-        pOwnerUnit = UnitGetFromClientId(CUNIT_GetClientSideHashTable(UNIT_MISSILE), nUnitGUID & 0x7f, UNIT_MISSILE, nUnitGUID);
+        pOwnerUnit = UnitGetFromClientId(GetClientSideHashTable(UNIT_MISSILE), nUnitGUID & 0x7f, UNIT_MISSILE, nUnitGUID);
         return pOwnerUnit;
       }
 
-      pOwnerUnit = UnitGetFromClientId(CUNIT_GetServerSideHashTable(eUnitType), nUnitGUID & 0x7f, eUnitType, nUnitGUID);
+      pOwnerUnit = UnitGetFromClientId(GetServerSideHashTable(eUnitType), nUnitGUID & 0x7f, eUnitType, nUnitGUID);
       return pOwnerUnit;
     }
 
@@ -557,8 +557,8 @@ static uint32_t __stdcall sCalcSpriteBounds(D2UnitStrc * pUnit, uint32_t nAnimMo
     return 0;
 }
 
-static void * keep_00463920 = (0 ? (CUNIT_GetServerSideHashTable(*(eD2UnitType *)0), (void *)0) : (void *)0);
-static void * keep_00463930 = (0 ? (CUNIT_GetClientSideHashTable(*(eD2UnitType *)0), (void *)0) : (void *)0);
+static void * keep_00463920 = (0 ? (GetServerSideHashTable(*(eD2UnitType *)0), (void *)0) : (void *)0);
+static void * keep_00463930 = (0 ? (GetClientSideHashTable(*(eD2UnitType *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Client::UNIT::CUnit
 
@@ -1238,7 +1238,7 @@ static uint32_t __stdcall sIsItemInAnyInventory(D2UnitStrc * pExcludeUnit, D2Uni
 }
 
 // The life and mana steal overlays come with their own sound.
-static inline void CUNIT_PlayOverlaySound(D2UnitStrc * pUnit, eOverlayId eOverlay) {
+static inline void PlayOverlaySound(D2UnitStrc * pUnit, eOverlayId eOverlay) {
     switch (eOverlay) {
       case OVERLAY_steallife:
         Sound::SoundPlaySound(SOUND_EXPLOSION_MEDIUM_3, pUnit, 0, 0, 0);
@@ -1264,7 +1264,7 @@ void __fastcall UnitDoOverlay(D2UnitStrc * pUnit, eOverlayId eOverlay, uint32_t 
       Engine::Gfx::AddOverlayToUnit(pUnit, eOverlay, 2, 0, nDuration, 0, 0, 0);
     }
 
-    CUNIT_PlayOverlaySound(pUnit, eOverlay);
+    PlayOverlaySound(pUnit, eOverlay);
 }
 
 using ::D2Common::Units::GetGUIDInline;
@@ -1749,7 +1749,7 @@ static void sPlaySkillVisualEffect(D2UnitStrc * pUnit, int32_t nEffectId) {
 }
 
 // Takes a warp unit out of its room while an act is loaded.
-static inline void CUNIT_RemoveWarpFromRoom(D2UnitStrc * pUnit) {
+static inline void RemoveWarpFromRoom(D2UnitStrc * pUnit) {
     if (GAME::Game::sgpDrlgAct) {
       D2Common::Unit::RemoveUnitFromRoom(pUnit);
     }
@@ -1806,7 +1806,7 @@ static void sFreeAny(D2UnitStrc * pUnit) {
         Missile::FreeClientMissile(pUnit);
       break;
       case UNIT_WARP:
-        CUNIT_RemoveWarpFromRoom(pUnit);
+        RemoveWarpFromRoom(pUnit);
       D2Common::Units::FreeStaticPath(pUnit);
     }
 
@@ -2653,7 +2653,7 @@ uint32_t __fastcall HitTestScreen(D2UnitStrc * pUnit, int32_t nClickX, int32_t n
 
 // codegen-chosen: a forced-inline twin of UnitGetFromId, which CleanupInventory expands
 static D2_FORCEINLINE D2UnitStrc * UNITS_FindClientSideUnitInline(int32_t nUnitGUID, eD2UnitType eUnitType) {
-    D2UnitStrc* pCurUnit = CUNIT_GetServerSideHashTable(eUnitType)[nUnitGUID & 0x7f];
+    D2UnitStrc* pCurUnit = GetServerSideHashTable(eUnitType)[nUnitGUID & 0x7f];
     while (true) {
       if (!pCurUnit) {
         return nullptr;
@@ -2716,8 +2716,8 @@ void __fastcall FreeInventory(D2UnitStrc * pUnit, int32_t bCheckInventory) {
     }
 }
 
-static void * keep_00463c60 = (0 ? (CUNIT_RemoveWarpFromRoom(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
-static void * keep_00464e20 = (0 ? (CUNIT_PlayOverlaySound(*(D2UnitStrc * *)0, *(eOverlayId *)0), (void *)0) : (void *)0);
+static void * keep_00463c60 = (0 ? (RemoveWarpFromRoom(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
+static void * keep_00464e20 = (0 ? (PlayOverlaySound(*(D2UnitStrc * *)0, *(eOverlayId *)0), (void *)0) : (void *)0);
 static void * keep_004667f0 = (0 ? (sRoomSpawnPresetUnitAtCoords(*(D2RoomStrc * *)0, *(int * *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Client::UNIT::CUnit

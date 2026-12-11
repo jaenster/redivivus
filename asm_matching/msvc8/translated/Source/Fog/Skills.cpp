@@ -431,7 +431,7 @@ static int __fastcall GetOpcodePrecedence(uint8_t opcode, CalcGetFunctionParamet
 }
 
 // Whether the pending operator bPrevToken binds at least as tightly as bToken, so it is emitted first.
-static inline int SKILLS_PendingOpPrecedesInline(uint8_t bPrevToken, uint8_t bToken) {
+static inline int PendingOpPrecedesInline(uint8_t bPrevToken, uint8_t bToken) {
     static uint8_t gaCalcOpcodePrecedence[24] = {
     0x17,
     0x1,
@@ -457,7 +457,7 @@ static inline int SKILLS_PendingOpPrecedesInline(uint8_t bPrevToken, uint8_t bTo
     0x15,
     0x16,
     0x0
-}; D2_STATIC_GUARD(gaCalcOpcodePrecedence, "Fog::Skills::SKILLS_PendingOpPrecedesInline::gaCalcOpcodePrecedence");
+}; D2_STATIC_GUARD(gaCalcOpcodePrecedence, "Fog::Skills::PendingOpPrecedesInline::gaCalcOpcodePrecedence");
 
 
     if (bPrevToken == 1 || bToken == 1 || bPrevToken >= 0x17) {
@@ -471,7 +471,7 @@ static inline int SKILLS_PendingOpPrecedesInline(uint8_t bPrevToken, uint8_t bTo
 static uint8_t * __stdcall EmitFormulaBytecode(uint8_t * pWritePtr, D2SkillCalcOperandStackStrc * pOperatorStack, uint8_t * pBuffer, int nBufferSize, uint8_t bToken, CalcGetFunctionParameterCount_t pFunction, uint32_t nFunctionArg) {
     while (pOperatorStack->nTop > 0) {
       uint8_t bPrevToken = pOperatorStack->abTokenTypes[pOperatorStack->nTop - 1];
-      if (!SKILLS_PendingOpPrecedesInline(bPrevToken, bToken)) {
+      if (!PendingOpPrecedesInline(bPrevToken, bToken)) {
         break;
       }
 

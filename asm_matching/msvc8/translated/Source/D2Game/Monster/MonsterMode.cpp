@@ -349,7 +349,7 @@ void __fastcall FreeMonsterMode(::SGAMEDATA * pGame, D2MonsterPathParamStrc * pP
 }
 
 // Inline: the game expands it in MonmodeProcessSkillCast; the copy at 005a64f0 has no callers.
-static inline BOOL __fastcall MONSTERMODE_IsActionFrame(D2UnitStrc * pUnit) {
+static inline BOOL __fastcall IsActionFrame(D2UnitStrc * pUnit) {
     if (pUnit && pUnit->eAnimMode.eMonsterMode == eD2MonsterAnimMode_ns::Sequence) {
       return ::D2Common::Units::CheckFlagsInline(pUnit, UNITFLAG_SKSRVDOFUNC);
     }
@@ -1218,7 +1218,7 @@ BOOL __fastcall MonmodeProcessSkillCast(::SGAMEDATA * pGame, D2UnitStrc * pUnit)
         if (UNIT::SUnit::ProcessUnitMovement(pGame, pUnit) == 2) {
           D2Common::Skills::SetFlags(pSkill, dwSkillFlags | 2);
           SKILLS::SkillsServer::PeriodicSkillSpawnAndTimer(pGame, pUnit);
-          if (MONSTERMODE_IsActionFrame(pUnit)) {
+          if (IsActionFrame(pUnit)) {
             SKILLS::SkillsServer::PeriodicSkillSpawnAndTimer(pGame, pUnit);
           }
 
@@ -1239,7 +1239,7 @@ BOOL __fastcall MonmodeProcessSkillCast(::SGAMEDATA * pGame, D2UnitStrc * pUnit)
       if (D2Common::Units::IsAtEndOfFrameCycle(pUnit)) {
         return 2;
       }
-      if (!MONSTERMODE_IsActionFrame(pUnit)) {
+      if (!IsActionFrame(pUnit)) {
         return 1;
       }
     }
@@ -1683,7 +1683,7 @@ void __stdcall MonmodeInitModeChange(D2UnitStrc * pUnit, eD2MonsterAnimMode nUni
 }
 
 static void * keep_005a61b0 = (0 ? (sConsumeStoredPosition(*(int * *)0, *(int * *)0, *(char * *)0, *(D2MonsterPathParamStrc * *)0), (void *)0) : (void *)0);
-static void * keep_005a64f0 = (0 ? (MONSTERMODE_IsActionFrame(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
+static void * keep_005a64f0 = (0 ? (IsActionFrame(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
 
 #if !defined(_WIN32) && D2_OS_MAC
 // Puts the monster into its first skill mode against its current target, runs the lifecycle

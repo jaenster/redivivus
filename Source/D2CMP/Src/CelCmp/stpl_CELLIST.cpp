@@ -148,7 +148,7 @@ template<> __attribute__((noinline)) inline ::CELLIST * TSHashTable<CELLIST, HAS
 
 // The TSGrowableArray constructor: an empty array.
 // 006031e0 is an out-of-line COMDAT copy with no callers.
-TSGrowableArray<TSExplicitList<::CELLIST, -572662307>> * __fastcall Unreferenced_006031e0(TSGrowableArray<TSExplicitList<::CELLIST, -572662307>> * pArray) {
+TSGrowableArray<TSExplicitList<::CELLIST, -572662307>> * __fastcall InitArray(TSGrowableArray<TSExplicitList<::CELLIST, -572662307>> * pArray) {
     memset(pArray, 0, sizeof(*pArray));
     return pArray;
 }
@@ -214,7 +214,7 @@ template<> __attribute__((noinline)) inline uint32_t TSExportTableSimple<CELLIST
 
 // The TSHashObjectChunk<CELLIST> destructor: unlinks the chunk, then destroys its array;
 // ScalarDeletingDestructor without the free. 006032c0 is an out-of-line COMDAT copy with no callers.
-void __fastcall Unreferenced_006032c0(TSHashObjectChunk<::CELLIST, HASHKEY_NONE> * pChunk) {
+void __fastcall UnlinkAndDestroy(TSHashObjectChunk<::CELLIST, HASHKEY_NONE> * pChunk) {
     TSLink<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>>* pLink = &pChunk->m_link;
     TSLink<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>>* pPrev = pLink->m_prevlink;
     if (pPrev) {
@@ -248,7 +248,7 @@ template<> TSHashTable<CELLIST, HASHKEY_NONE>::~TSHashTable() {
 
 // Points an empty list's terminator at itself; same code as LogManager's TSListInitTerminator.
 // 00603500 is an out-of-line COMDAT copy with no callers.
-intptr_t __fastcall Unreferenced_00603500(StormLinkedListStrc * pList) {
+intptr_t __fastcall InitTerminator5(StormLinkedListStrc * pList) {
     StormLinkStrc* pSVar1 = &pList->head;
     pSVar1->pPrevLink = pSVar1;
     pList->head.pNext = ~(uintptr_t)pSVar1;
@@ -415,7 +415,7 @@ template<> void TSGrowableArray<CELLIST>::Reserve(uint32_t nCount, int32_t bRoun
 
 // The TSGrowableArray constructor: an empty array.
 // 006043a0 is an out-of-line COMDAT copy with no callers.
-TSGrowableArray<::CELLIST> * __fastcall Unreferenced_006043a0(TSGrowableArray<::CELLIST> * pArray) {
+TSGrowableArray<::CELLIST> * __fastcall InitArray2(TSGrowableArray<::CELLIST> * pArray) {
     memset(pArray, 0, sizeof(*pArray));
     return pArray;
 }
@@ -465,7 +465,7 @@ template<> void TSGrowableArray<TSExplicitList<CELLIST, -572662307>>::Destructor
 
 // The TSHashObjectChunk<CELLIST> constructor: an empty array and an unlinked chunk link.
 // 00604470 is an out-of-line COMDAT copy with no callers.
-TSHashObjectChunk<::CELLIST, HASHKEY_NONE> * __fastcall Unreferenced_00604470(TSHashObjectChunk<::CELLIST, HASHKEY_NONE> * pChunk) {
+TSHashObjectChunk<::CELLIST, HASHKEY_NONE> * __fastcall Unknown10(TSHashObjectChunk<::CELLIST, HASHKEY_NONE> * pChunk) {
     memset(pChunk, 0, sizeof(*pChunk));
     return pChunk;
 }

@@ -57,7 +57,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0060e360",
+      "name": "Unknown14",
       "address": "0060e360",
       "lines": [
         {
@@ -172,7 +172,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0060e800",
+      "name": "Constructor2",
       "address": "0060e800",
       "lines": [
         {

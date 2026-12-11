@@ -21,7 +21,7 @@ namespace D2Common {
 
 // The number of set pieces an equipped-pieces bitmask holds (0 for an out-of-range mask).
 // 00663a10 is the out-of-line copy, with no callers; ItemUpdateSetItemStates expands it (the Mac too).
-static inline int ITEM_CountSetPieces(uint32_t nEquippedMask) {
+static inline int ItemCountSetPieces(uint32_t nEquippedMask) {
     // Static local variables (originally global data)
     static int gnItemQualityByBaseId[64] = {
     0x0,
@@ -88,7 +88,7 @@ static inline int ITEM_CountSetPieces(uint32_t nEquippedMask) {
     0x5,
     0x5,
     0x6
-}; D2_STATIC_GUARD(gnItemQualityByBaseId, "D2Common::ITEM_CountSetPieces::gnItemQualityByBaseId");
+}; D2_STATIC_GUARD(gnItemQualityByBaseId, "D2Common::ItemCountSetPieces::gnItemQualityByBaseId");
 
     return nEquippedMask >= 0x40 ? 0 : gnItemQualityByBaseId[nEquippedMask];
 }
@@ -129,7 +129,7 @@ BOOL __fastcall ItemUpdateSetItemStates(D2UnitStrc * pUnit, uint32_t nEquippedMa
         break;
       }
       case 2: {
-        int nCount = ITEM_CountSetPieces(nEquippedMask) - 1;
+        int nCount = ItemCountSetPieces(nEquippedMask) - 1;
         for (int i = 0; i < nCount; i++) {
           Stats::StatsEx::ToggleStateDisabled(pUnit, (eD2States)gaSetItemBonusStates[i], 0);
         }
@@ -250,6 +250,6 @@ BOOL __stdcall ItemProcessSetItemEquip(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, 
     return 1;
 }
 
-static void * keep_00663a10 = (0 ? (ITEM_CountSetPieces(*(uint32_t *)0), (void *)0) : (void *)0);
+static void * keep_00663a10 = (0 ? (ItemCountSetPieces(*(uint32_t *)0), (void *)0) : (void *)0);
 
 } // namespace D2Common

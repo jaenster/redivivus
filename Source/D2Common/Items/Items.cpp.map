@@ -3887,7 +3887,7 @@
       ]
     },
     {
-      "name": "BITMANIP_ReadInline",
+      "name": "BitManipReadInline",
       "address": "0062a960",
       "lines": [
         {

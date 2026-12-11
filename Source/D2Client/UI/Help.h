@@ -53,7 +53,7 @@ void __stdcall DrawHelpClassic();
 void __stdcall DrawBackgroundHelpMenu();
 void __stdcall InputHelpCloseButtonUp(struct D2UIMouseMsgStrc * pMsg);
 void __stdcall OnEscapeOrSpace(struct D2UIMouseMsgStrc * pMsg);
-void __fastcall HELP_SetUIVarW(eD2UIvars eUIVar, eD2UIvarsSetType eUIVarSetType, uint32_t dwArg1);
+void __fastcall SetUIVarW(eD2UIvars eUIVar, eD2UIvarsSetType eUIVarSetType, uint32_t dwArg1);
 void __stdcall MiniPanelKeyNoOp2(struct D2UIMouseMsgStrc * pMsg);
 #endif // D2_MODULE_D2Client
 // 2 internal functions (defined in .cpp)

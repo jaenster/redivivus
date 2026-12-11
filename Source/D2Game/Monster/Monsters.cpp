@@ -715,7 +715,7 @@ void __fastcall SetMonsterDataField0x26(D2UnitStrc * pUnit, int16_t nBossNo) {
     MONSTER_SetBossNoInline(pUnit, nBossNo);
 }
 
-static int __fastcall MONSTER_GetDurielUnk(D2UnitStrc * pUnit) {
+static int __fastcall GetDurielUnk(D2UnitStrc * pUnit) {
     if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : 0)) {
       return 0;
     }
@@ -723,7 +723,7 @@ static int __fastcall MONSTER_GetDurielUnk(D2UnitStrc * pUnit) {
     return pUnit->pUnitData.pUnitDataMonster->nDurielUnk;
 }
 
-static void __fastcall MONSTER_SetDurielUnk(D2UnitStrc * pUnit, int nValue) {
+static void __fastcall SetDurielUnk(D2UnitStrc * pUnit, int nValue) {
     if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster)) {
       return;
     }
@@ -745,7 +745,7 @@ int32_t __fastcall CountActiveUMods(uint8_t * pUModList) {
     return 9;
 }
 
-int32_t __fastcall MONSTER_GetChampionUMod(D2UnitStrc * pUnit) {
+int32_t __fastcall GetChampionUMod(D2UnitStrc * pUnit) {
     if (!(::D2Common::Units::GetTypeInline(pUnit) == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : nullptr)) {
       return 0;
     }
@@ -1223,8 +1223,8 @@ static void __stdcall sSpawnMinionsForBoss(D2RoomCoordListStrc * pCoordList, int
     }
 }
 
-static void * keep_005a0220 = (0 ? (MONSTER_GetDurielUnk(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
-static void * keep_005a0240 = (0 ? (MONSTER_SetDurielUnk(*(D2UnitStrc * *)0, *(int *)0), (void *)0) : (void *)0);
+static void * keep_005a0220 = (0 ? (GetDurielUnk(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
+static void * keep_005a0240 = (0 ? (SetDurielUnk(*(D2UnitStrc * *)0, *(int *)0), (void *)0) : (void *)0);
 
 } // namespace D2Game::Monsters
 

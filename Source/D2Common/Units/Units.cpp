@@ -1335,7 +1335,7 @@ static inline uint8_t * __stdcall sGetAnimTableEntry(int32_t nClassId, int32_t n
 }
 
 // The monster modes an npc may speed up: walking and running.
-static inline BOOL UNITS_IsWalkOrRunMode(int32_t nAnimMode) {
+static inline BOOL IsWalkOrRunMode(int32_t nAnimMode) {
     switch (nAnimMode) {
       case eD2MonsterAnimMode_ns::Walk:
       case eD2MonsterAnimMode_ns::Run:
@@ -1354,7 +1354,7 @@ static BOOL __stdcall sCanAnimModeUseVelocityModifier(eD2UnitType eUnitType, int
         break;
       case UNIT_MONSTER:
         if (DATATBLS::MonsterTbls::MONSTATS_TestFlagInline(DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nClassId), npc)) {
-          return UNITS_IsWalkOrRunMode(nAnimMode);
+          return IsWalkOrRunMode(nAnimMode);
         }
 
         pAnimModeEntry = (int*)sGetAnimTableEntry(nClassId, nAnimMode);
@@ -3621,7 +3621,7 @@ void __stdcall AdvanceAnimFrame(D2UnitStrc * pUnit) {
 
 // The block, get-hit and knockback modes of a player or monster: the mode tests UpdateAnimSpeed
 // expands inline.
-static inline BOOL UNITS_IsBlockMode(eD2UnitType eUnitType, int32_t nAnimMode) {
+static inline BOOL IsBlockMode(eD2UnitType eUnitType, int32_t nAnimMode) {
     switch (eUnitType) {
       case UNIT_PLAYER:
         if (nAnimMode == eD2PlayerAnimMode_ns::Block) {
@@ -3637,7 +3637,7 @@ static inline BOOL UNITS_IsBlockMode(eD2UnitType eUnitType, int32_t nAnimMode) {
     return FALSE;
 }
 
-static inline BOOL UNITS_IsGetHitMode(eD2UnitType eUnitType, int32_t nAnimMode) {
+static inline BOOL IsGetHitMode(eD2UnitType eUnitType, int32_t nAnimMode) {
     switch (eUnitType) {
       case UNIT_PLAYER:
         if (nAnimMode == eD2PlayerAnimMode_ns::GetHit) {
@@ -3653,7 +3653,7 @@ static inline BOOL UNITS_IsGetHitMode(eD2UnitType eUnitType, int32_t nAnimMode) 
     return FALSE;
 }
 
-static inline BOOL UNITS_IsKnockbackMode(eD2UnitType eUnitType, int32_t nAnimMode) {
+static inline BOOL IsKnockbackMode(eD2UnitType eUnitType, int32_t nAnimMode) {
     switch (eUnitType) {
       case UNIT_PLAYER:
         if (nAnimMode == eD2PlayerAnimMode_ns::KnockBack) {
@@ -3701,7 +3701,7 @@ void __stdcall UpdateAnimSpeed(D2UnitStrc * pUnit, char * szFile, int32_t nLine)
       return;
     }
 
-    if (UNITS_IsBlockMode(eUnitType, nAnimMode)) {
+    if (IsBlockMode(eUnitType, nAnimMode)) {
       int32_t nFasterBlockRate = sGetDiminishedStat(pUnit, 3);
       int32_t nBlockRate = 50;
       if (DATATBLS::ItemStats::StatsGetState(pUnit, STATE_holyshield)) {
@@ -3713,13 +3713,13 @@ void __stdcall UpdateAnimSpeed(D2UnitStrc * pUnit, char * szFile, int32_t nLine)
       return;
     }
 
-    if (UNITS_IsGetHitMode(eUnitType, nAnimMode)) {
+    if (IsGetHitMode(eUnitType, nAnimMode)) {
       int32_t nRate = sGetDiminishedStat(pUnit, 1) + 50;
       SetAnimationSpeed(pUnit, nRate * pAnimData->nAnimSpeed / 100);
       return;
     }
 
-    if (UNITS_IsKnockbackMode(eUnitType, nAnimMode)) {
+    if (IsKnockbackMode(eUnitType, nAnimMode)) {
       SetAnimationSpeed(pUnit, sGetAnimFrameTime(eUnitType, nClassId, nAnimMode));
       PATH::DynamicPath::SetVelocities(pUnit->pPath.pDynamicPath, 0x1000, ".\\UNITS\\Units.cpp", 0xce9);
       return;
@@ -3926,6 +3926,6 @@ int32_t __stdcall ChangeAnimMode(D2UnitStrc * pUnit, int32_t nMode) {
     return 0;
 }
 
-static void * keep_00621480 = (0 ? (UNITS_IsWalkOrRunMode(*(int32_t *)0), (void *)0) : (void *)0);
+static void * keep_00621480 = (0 ? (IsWalkOrRunMode(*(int32_t *)0), (void *)0) : (void *)0);
 
 } // namespace D2Common::Units

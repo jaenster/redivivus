@@ -136,7 +136,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_ApplyAiCurseDivisor",
+      "name": "ApplyAiCurseDivisor",
       "address": "004e6e80",
       "lines": [
         {
@@ -146,7 +146,7 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_ApplyAiCurseDivisor"
+        "ApplyAiCurseDivisor"
       ]
     },
     {
@@ -676,7 +676,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_AppendStringLine",
+      "name": "AppendStringLine",
       "address": "004e7900",
       "lines": [
         {
@@ -686,7 +686,7 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_AppendStringLine"
+        "AppendStringLine"
       ]
     },
     {
@@ -1281,7 +1281,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_AppendLongDescription",
+      "name": "AppendLongDescription",
       "address": "004e83b0",
       "lines": [
         {
@@ -1291,7 +1291,7 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_AppendLongDescription"
+        "AppendLongDescription"
       ]
     },
     {
@@ -5110,7 +5110,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_IsSkillGrantedOnly",
+      "name": "IsSkillGrantedOnly",
       "address": "004ed530",
       "lines": [
         {
@@ -5120,7 +5120,7 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_IsSkillGrantedOnly"
+        "IsSkillGrantedOnly"
       ]
     },
     {
@@ -5289,7 +5289,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_FormatValueWithPlusSign",
+      "name": "FormatValueWithPlusSign",
       "address": "004edc30",
       "lines": [
         {
@@ -5299,7 +5299,7 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_FormatValueWithPlusSign"
+        "FormatValueWithPlusSign"
       ]
     },
     {

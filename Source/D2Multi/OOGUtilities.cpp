@@ -773,7 +773,7 @@ BOOL __stdcall OnPressWaitInLineCancel(D2ControlMsg * pControlMsg) {
 // True when the character's progress bits (0x1f00) open Nightmare: 0x500 for an expansion
 // character, 0x400 for a classic one. 00442a80 is the out-of-line copy, with no callers; the
 // game-list filters expand it, as the Mac does. Not file-static: the copy takes the status in ECX.
-D2_INLINE BOOL __fastcall OOGUTIL_CanJoinNightmare(eD2PlayerStatus wPlayerStatus) {
+D2_INLINE BOOL __fastcall CanJoinNightmare(eD2PlayerStatus wPlayerStatus) {
     if (wPlayerStatus & PLAYERSTATUS_Expansion) {
       return (wPlayerStatus & 0x1f00u) >= 0x500;
     }
@@ -782,7 +782,7 @@ D2_INLINE BOOL __fastcall OOGUTIL_CanJoinNightmare(eD2PlayerStatus wPlayerStatus
 
 // True when the character's progress bits (0x1f00) open Hell: 0xa00 for an expansion character,
 // 0x800 for a classic one. 00442ab0 is the out-of-line copy, with no callers.
-D2_INLINE BOOL __fastcall OOGUTIL_CanJoinHell(eD2PlayerStatus wPlayerStatus) {
+D2_INLINE BOOL __fastcall CanJoinHell(eD2PlayerStatus wPlayerStatus) {
     if (wPlayerStatus & PLAYERSTATUS_Expansion) {
       return (wPlayerStatus & 0x1f00u) >= 0xa00;
     }
@@ -801,8 +801,8 @@ int32_t __fastcall HandleGameListEntry(char * szText1, char * szText2, D2LanGame
       dwFilterMin |= 8;
       dwFilterMax |= 8;
     }
-    if (!OOGUTIL_CanJoinHell(D2IniData_multiplayer->eCTEMP_eD2PlayerStatus)) {
-      if (OOGUTIL_CanJoinNightmare(D2IniData_multiplayer->eCTEMP_eD2PlayerStatus)) {
+    if (!CanJoinHell(D2IniData_multiplayer->eCTEMP_eD2PlayerStatus)) {
+      if (CanJoinNightmare(D2IniData_multiplayer->eCTEMP_eD2PlayerStatus)) {
         dwFilterMax |= 2;
       } else {
         dwFilterMax |= 3;
@@ -1483,8 +1483,8 @@ void __stdcall RequestGameListFromServer() {
       dwFilterMin |= 8;
       dwFilterMax |= 8;
     }
-    if (!OOGUTIL_CanJoinHell(D2IniData_multiplayer->eCTEMP_eD2PlayerStatus)) {
-      if (OOGUTIL_CanJoinNightmare(D2IniData_multiplayer->eCTEMP_eD2PlayerStatus)) {
+    if (!CanJoinHell(D2IniData_multiplayer->eCTEMP_eD2PlayerStatus)) {
+      if (CanJoinNightmare(D2IniData_multiplayer->eCTEMP_eD2PlayerStatus)) {
         dwFilterMax |= 2;
       } else {
         dwFilterMax |= 3;

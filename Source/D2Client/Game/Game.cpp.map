@@ -633,7 +633,7 @@
       ]
     },
     {
-      "name": "INPUT_IsPointInLeftPanel",
+      "name": "InputIsPointInLeftPanel",
       "address": "0044c100",
       "lines": [
         {
@@ -643,11 +643,11 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "INPUT_IsPointInLeftPanel"
+        "InputIsPointInLeftPanel"
       ]
     },
     {
-      "name": "INPUT_IsPointInRightPanel",
+      "name": "InputIsPointInRightPanel",
       "address": "0044c140",
       "lines": [
         {
@@ -657,7 +657,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "INPUT_IsPointInRightPanel"
+        "InputIsPointInRightPanel"
       ]
     },
     {
@@ -1302,7 +1302,7 @@
         "DrawUpdateMouseWorldOffsets",
         "DrawGetTypeOfBorder",
         "ViewDraw2",
-        "UI",
+        "DrawUI",
         "RendererDrawOutOfGameScene",
         "Unknown4",
         "DrawCursor",
@@ -2121,7 +2121,7 @@
       ]
     },
     {
-      "name": "Fullscreen",
+      "name": "InitFullscreen",
       "address": "0044d760",
       "lines": [
         {
@@ -2131,7 +2131,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "Fullscreen",
+        "InitFullscreen",
         "SetCurrentEngineToOne"
       ],
       "usedTypes": [
@@ -2295,7 +2295,7 @@
       ]
     },
     {
-      "name": "Gamma",
+      "name": "InitGamma",
       "address": "0044d7d0",
       "lines": [
         {
@@ -2305,7 +2305,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "Gamma",
+        "InitGamma",
         "InitGamma"
       ],
       "usedTypes": [
@@ -2320,7 +2320,7 @@
       ]
     },
     {
-      "name": "Vsync",
+      "name": "InitVsync",
       "address": "0044d7e0",
       "lines": [
         {
@@ -2330,7 +2330,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "Vsync",
+        "InitVsync",
         "EnableVSync"
       ],
       "usedTypes": [
@@ -2465,7 +2465,7 @@
       ]
     },
     {
-      "name": "Log",
+      "name": "InitLog",
       "address": "0044d840",
       "lines": [
         {
@@ -2475,7 +2475,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "Log",
+        "InitLog",
         "LoggingEnableLogFile"
       ],
       "usedTypes": [

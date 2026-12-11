@@ -4,7 +4,7 @@
   "file": "Source/Bnclient/Idea.cpp",
   "functions": [
     {
-      "name": "NET_SID_CLIENT_IDEAMul",
+      "name": "IDEAMul",
       "address": "005242c0",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_IDEAMul"
+        "IDEAMul"
       ],
       "usedTypes": [],
       "paramStorage": [

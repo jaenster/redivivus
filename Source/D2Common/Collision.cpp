@@ -279,7 +279,7 @@ static BOOL sCoordIsInRoom(D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t n
 }
 
 // Whether a unit can be hit by a proximity scan: living players and monsters, and every missile.
-static inline BOOL COLLISION_IsUnitTargetable(D2UnitStrc * pUnit) {
+static inline BOOL IsUnitTargetable(D2UnitStrc * pUnit) {
     switch (Units::GetTypeInline(pUnit)) {
       case UNIT_PLAYER:
         return pUnit->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::Death && pUnit->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::Dead;
@@ -342,7 +342,7 @@ D2UnitStrc * __stdcall FindNearbyUnitByCallback(D2UnitStrc * pUnit, pfnUnitProxi
       }
 
       for (D2UnitStrc* pCandidate = ppAdjacentRooms[nRoom]->pUnitList; pCandidate; pCandidate = pCandidate->pRoomNext) {
-        if (!COLLISION_IsUnitTargetable(pCandidate)) {
+        if (!IsUnitTargetable(pCandidate)) {
           continue;
         }
 
@@ -445,7 +445,7 @@ D2UnitStrc * __stdcall CallCollisionFunc(D2RoomStrc * pRoom, int32_t nX, int32_t
       }
 
       for (D2UnitStrc* pUnit = ppAdjRooms[nRoom]->pUnitList; pUnit; pUnit = pUnit->pRoomNext) {
-        if (COLLISION_IsUnitTargetable(pUnit)) {
+        if (IsUnitTargetable(pUnit)) {
           int32_t nUnitSize = Units::GetUnitSizeX(pUnit);
           if (nUnitSize >= 3) {
             nUnitSize = 3;
@@ -523,6 +523,6 @@ uint32_t Unknown1() {
     return 0;
 }
 
-static void * keep_006419a0 = (0 ? (COLLISION_IsUnitTargetable(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
+static void * keep_006419a0 = (0 ? (IsUnitTargetable(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Common::Collision

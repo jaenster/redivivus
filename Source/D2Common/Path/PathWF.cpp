@@ -193,7 +193,7 @@ static BOOL sTryStepWithFallbackDirections(D2PathTypeArg * pPathTypeArg, D2DrlgP
 }
 
 // Exchanges two path points. No callers.
-static void DRLGPATH_SwapPoints(D2PathPointStrc * pPointA, D2PathPointStrc * pPointB) {
+static void SwapPoints(D2PathPointStrc * pPointA, D2PathPointStrc * pPointB) {
     D2PathPointStrc tPoint = *pPointA;
     *pPointA = *pPointB;
     *pPointB = tPoint;
@@ -521,6 +521,6 @@ int32_t __fastcall FindPathTowardFallback(D2PathTypeArg * pPathTypeArg) {
     return SimplifyCollinearWaypoints(tStart, pDynamicPath->PathPoints, aPathPoints, nPoints);
 }
 
-static void * keep_0067bd70 = (0 ? (DRLGPATH_SwapPoints(*(D2PathPointStrc * *)0, *(D2PathPointStrc * *)0), (void *)0) : (void *)0);
+static void * keep_0067bd70 = (0 ? (SwapPoints(*(D2PathPointStrc * *)0, *(D2PathPointStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Common::Drlg::Path

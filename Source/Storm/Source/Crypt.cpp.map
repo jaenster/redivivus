@@ -4,7 +4,7 @@
   "file": "Source/Storm/Source/Crypt.cpp",
   "functions": [
     {
-      "name": "SHA1_Rotl",
+      "name": "SHA1Rotl",
       "address": "00425720",
       "lines": [
         {

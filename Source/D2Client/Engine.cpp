@@ -106,7 +106,7 @@ void __fastcall LoaderSetScreenResolutionMode(BOOL bConnectionLost) {
 
 // Loads the popup and OK/cancel button images and the act palette; LoaderFreePopupImages undoes it.
 // 0045fb40 is the out-of-line copy, with no callers; the three popup loops expand it, and the Mac calls it.
-D2_INLINE void __stdcall LOADER_LoadPopupImages() {
+D2_INLINE void __stdcall LoaderLoadPopupImages() {
     IMG_popupok_DiscPrompt = (D2ArchiveStrc*)Core::Archive::ImageLoadDC6Ex("Data\\Global\\UI\\Bigmenu\\popupok", 0);
     IMG_popupok_ConnLost = (D2ArchiveStrc*)Core::Archive::ImageLoadDC6Ex("Data\\Global\\UI\\Bigmenu\\popupok", 0);
     IMG_okcancelbtn = (D2ArchiveStrc*)Core::Archive::ImageLoadDC6Ex("Data\\Global\\UI\\Menu\\okcancelbtn", 0);
@@ -491,7 +491,7 @@ BOOL RequiredUserAction() {
     uint32_t dwActPalIdx;
     gbCharScreenOkPressed = 0;
     D2Win::Src::D2WinPalette::SetPaletteIndex(0);
-    LOADER_LoadPopupImages();
+    LoaderLoadPopupImages();
     GAME::Game::SetDrawFunc(1);
     _Message::RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsUIEngineFlagInit, 4);
     _Message::MessageGameLoop((::fpGameLoopFunction)GameLoopFunc);
@@ -505,7 +505,7 @@ BOOL RequiredUserAction() {
 BOOL __stdcall LoaderRunInsertDiscPopup() {
     gbCharScreenOkPressed = 0;
     D2Win::Src::D2WinPalette::SetPaletteIndex(0);
-    LOADER_LoadPopupImages();
+    LoaderLoadPopupImages();
     GAME::Game::SetDrawFunc(1);
     _Message::RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsUIEngineFlagInit, 4);
     _Message::MessageGameLoop((::fpGameLoopFunction)GameLoopFunc);
@@ -532,7 +532,7 @@ BOOL __stdcall UIShowPopupDialog() {
     gbCharScreenCancelPressed = 0;
     gbCharScreenOkButtonConfirmed = 0;
     D2Win::Src::D2WinPalette::SetPaletteIndex(0);
-    LOADER_LoadPopupImages();
+    LoaderLoadPopupImages();
     GAME::Game::SetDrawFunc(2);
     _Message::RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsUIEngineFlagInit2, 4);
     _Message::MessageGameLoop((::fpGameLoopFunction)LoaderPopupGameLoopCallback);
@@ -547,7 +547,7 @@ BOOL __stdcall UIShowPopupDialog() {
 }
 
 // Sets draw function mode, registers event handlers, runs game loop with custom fpGameLoopFunction, then cleans up
-BOOL __fastcall ENGINE_RunDrawModeGameLoop(int32_t nDrawMode) {
+BOOL __fastcall RunDrawModeGameLoop(int32_t nDrawMode) {
     GAME::Game::SetDrawFunc(nDrawMode);
     _Message::RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsUIEngineFlagInit, 4);
     _Message::MessageGameLoop((::fpGameLoopFunction)GameLoopFunc);
@@ -559,7 +559,7 @@ BOOL __fastcall ENGINE_RunDrawModeGameLoop(int32_t nDrawMode) {
 
 // Alternate draw mode game loop with different event handler table and loop function
 // 1.14d mac: 000aaffc
-static uint32_t ENGINE_RunDrawModeGameLoopAlt(int32_t nDrawMode, uint32_t dwRetVal) {
+static uint32_t RunDrawModeGameLoopAlt(int32_t nDrawMode, uint32_t dwRetVal) {
     GAME::Game::SetDrawFunc(nDrawMode);
     _Message::RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsUIEngineFlagInit2, 4);
     _Message::MessageGameLoop((::fpGameLoopFunction)LoaderPopupGameLoopCallback);
@@ -601,7 +601,7 @@ int __fastcall GetPlayerQueuedSkill(D2UnitStrc * pUnit) {
     return 0;
 }
 
-int __fastcall Unreferenced_00480400(D2UnitStrc * pUnit) {
+int __fastcall Unknown1(D2UnitStrc * pUnit) {
     if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer) {
       return pUnit->pUnitData.pUnitDataPlayer->bHasPendingInteract;
     }
@@ -720,6 +720,6 @@ void __fastcall CursorSetInitialized(BOOL bConnectionLost) {
 }
 
 static void * keep_0045fb80 = (0 ? (sUIIsMouseInRect(*(int32_t *)0, *(int32_t *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
-static void * keep_004606de = (0 ? (ENGINE_RunDrawModeGameLoopAlt(*(int32_t *)0, *(uint32_t *)0), (void *)0) : (void *)0);
+static void * keep_004606de = (0 ? (RunDrawModeGameLoopAlt(*(int32_t *)0, *(uint32_t *)0), (void *)0) : (void *)0);
 
 } // namespace D2Client::Engine

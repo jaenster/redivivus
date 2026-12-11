@@ -211,7 +211,7 @@ void __fastcall RemoveRosterPet(int32_t nRosterGUID) {
 
 // The roster pet's owner relative to the local player, whatever the pet type: 0 = not found or
 // another party, 1 = the local player's own pet, 2 = a pet of the local player's party.
-int __fastcall ROSTER_GetPetOwnerRelation(int32_t nRosterGUID) {
+int __fastcall GetPetOwnerRelation(int32_t nRosterGUID) {
     D2RosterPetStrc* pPet = pRosterPet;
     while (pPet && pPet->nRosterGUID != nRosterGUID) {
       pPet = pPet->pNext;

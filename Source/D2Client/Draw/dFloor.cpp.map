@@ -108,7 +108,7 @@
       ]
     },
     {
-      "name": "DRAW_SetFloorLightGridFullBright",
+      "name": "SetFloorLightGridFullBright",
       "address": "004ddec0",
       "lines": [
         {
@@ -118,7 +118,7 @@
       ],
       "namespace": "D2Client::GAME::Draw",
       "calledFunctions": [
-        "DRAW_SetFloorLightGridFullBright"
+        "SetFloorLightGridFullBright"
       ]
     },
     {

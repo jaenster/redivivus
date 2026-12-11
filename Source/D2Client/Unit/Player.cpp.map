@@ -127,7 +127,7 @@
         "SetUnitCollisionPattern",
         "ChangeCollisionType",
         "GetPlayerUnitUI",
-        "Return0",
+        "Unknown1",
         "AllocLightMap",
         "GetRadiusX",
         "SetLightRadius",
@@ -313,7 +313,7 @@
       ]
     },
     {
-      "name": "PLAYER_FreeUnitLightMap",
+      "name": "FreeUnitLightMap",
       "address": "00460ff0",
       "lines": [
         {
@@ -323,7 +323,7 @@
       ],
       "namespace": "D2Client::UNIT::Player",
       "calledFunctions": [
-        "PLAYER_FreeUnitLightMap"
+        "FreeUnitLightMap"
       ]
     },
     {

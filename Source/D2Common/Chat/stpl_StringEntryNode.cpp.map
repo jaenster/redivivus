@@ -4,7 +4,7 @@
   "file": "Source/D2Common/Chat/stpl_StringEntryNode.cpp",
   "functions": [
     {
-      "name": "Unreferenced_0060e0d0",
+      "name": "Unknown11",
       "address": "0060e0d0",
       "lines": [
         {
@@ -41,7 +41,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0060e100",
+      "name": "Unknown12",
       "address": "0060e100",
       "lines": [
         {
@@ -77,7 +77,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0060e1a0",
+      "name": "GameNext3",
       "address": "0060e1a0",
       "lines": [
         {
@@ -131,7 +131,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0060e240",
+      "name": "GameNext4",
       "address": "0060e240",
       "lines": [
         {
@@ -142,7 +142,7 @@
       "namespace": ""
     },
     {
-      "name": "Unreferenced_0060e260",
+      "name": "InitTerminator6",
       "address": "0060e260",
       "lines": [
         {
@@ -153,7 +153,7 @@
       "namespace": ""
     },
     {
-      "name": "Unreferenced_0060e270",
+      "name": "InitTerminator7",
       "address": "0060e270",
       "lines": [
         {
@@ -164,7 +164,7 @@
       "namespace": ""
     },
     {
-      "name": "Unreferenced_0060e280",
+      "name": "Unknown13",
       "address": "0060e280",
       "lines": [
         {

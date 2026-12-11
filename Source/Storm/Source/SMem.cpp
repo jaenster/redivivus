@@ -62,7 +62,7 @@ static inline D2FogHeapDescStrc * SMEM_HeapFromBlock(D2FogHeapBlockHdrStrc * pBl
 #endif
 
 // The name hash of the heap pBlock (EAX) belongs to. Nothing in 1.14d calls it.
-static uint32_t SMEM_HeapHashFromBlock(D2FogHeapBlockHdrStrc * pBlock) {
+static uint32_t HeapHashFromBlock(D2FogHeapBlockHdrStrc * pBlock) {
 #if D2_ARCH_X64 || D2_ARCH_ARM64
     return SMEM_HeapFromBlock(pBlock)->nHash;
 #else
@@ -323,7 +323,7 @@ static BOOL CheckValidBlock(void * pObject, int32_t bReportError, char * szSourc
 }
 
 // The free bin a block of nSize bytes (EAX) goes in: one per 32 bytes, the last for everything larger. Nothing in 1.14d calls it.
-static uint32_t SMEM_FreeBinIndex(uint32_t nSize) {
+static uint32_t FreeBinIndex(uint32_t nSize) {
     uint32_t nBinIndex = nSize >> 5;
     if (nBinIndex >= 8) {
       nBinIndex = 8;
@@ -1631,7 +1631,7 @@ void * __stdcall SMemReAlloc(void * pBlock, uint32_t nSize, char * szSourceFile,
 
 static void * keep_00411740 = (0 ? (SMemFindHeapByHash(*(int * *)0, *(int32_t *)0, *(uint32_t *)0), (void *)0) : (void *)0);
 static void * keep_00411640 = (0 ? (BlockFromObject(*(void * *)0), (void *)0) : (void *)0);
-static void * keep_00411660 = (0 ? (SMEM_HeapHashFromBlock(*(D2FogHeapBlockHdrStrc * *)0), (void *)0) : (void *)0);
-static void * keep_004119a0 = (0 ? (SMEM_FreeBinIndex(*(uint32_t *)0), (void *)0) : (void *)0);
+static void * keep_00411660 = (0 ? (HeapHashFromBlock(*(D2FogHeapBlockHdrStrc * *)0), (void *)0) : (void *)0);
+static void * keep_004119a0 = (0 ? (FreeBinIndex(*(uint32_t *)0), (void *)0) : (void *)0);
 
 } // namespace Storm::Source::SMem

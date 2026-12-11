@@ -238,7 +238,7 @@ static int16_t sGetAltSkillDescription(eD2Skills eSkillId) {
 }
 
 // The value divided by the current difficulty's AiCurseDivisor, when that is positive.
-static int SKILLDESC_ApplyAiCurseDivisor(int nValue) {
+static int ApplyAiCurseDivisor(int nValue) {
     D2DifficultyLevelsTxt* pDifficultyTxt = D2Common::DATATBLS::DataTbls::GetDifficultyLevels(GAME::Game::GetDificulity());
     int nDivisor = pDifficultyTxt->AiCurseDivisor;
     return nDivisor > 0 ? nValue / nDivisor : nValue;
@@ -475,7 +475,7 @@ static int __stdcall sFormatDecimalValue(uint16_t * wszText, int32_t bPrefixSign
 }
 
 // Formats nValue, or nValue.nFraction when there is a fraction; nothing when both are zero.
-static D2_INLINE int SKILLDESC_FormatIntOrDecimal(uint16_t * wszText, int32_t bPrefixSign, int32_t nValue, int32_t nFraction) {
+static D2_INLINE int FormatIntOrDecimal(uint16_t * wszText, int32_t bPrefixSign, int32_t nValue, int32_t nFraction) {
     if (!nValue && !nFraction) {
       return 0;
     }
@@ -625,7 +625,7 @@ static int __stdcall sFormatRangeDivided(uint16_t * wszText, uint16_t nMinLabel,
 }
 
 // Appends the string and a line break.
-static int SKILLDESC_AppendStringLine(uint16_t nStringId, uint16_t * wszText) {
+static int AppendStringLine(uint16_t nStringId, uint16_t * wszText) {
     D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(nStringId));
     D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
     return 1;
@@ -686,7 +686,7 @@ static BOOL __stdcall sFormatDecimalWithStrings(uint16_t * wszText, int32_t bPre
     uint32_t nFracRem = (int)nRawValue % 256;
     int nFracPart = (int)(nFracRem * nDivisor) / 256;
     int nIntPart = (int)nRawValue / 256;
-    SKILLDESC_FormatIntOrDecimal(wszNumBuf, bPrefixSign, nIntPart, nFracPart);
+    FormatIntOrDecimal(wszNumBuf, bPrefixSign, nIntPart, nFracPart);
     if (nPrefixLabelId != 0x1506) {
       D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(nPrefixLabelId));
     }
@@ -713,7 +713,7 @@ static BOOL __stdcall sFormatDecimalWithLabel(uint16_t nLabelId, uint16_t * wszT
       return 0;
     }
 
-    SKILLDESC_FormatIntOrDecimal(wszNumBuf, bPrefixSign, nIntPart, nDecimalPart);
+    FormatIntOrDecimal(wszNumBuf, bPrefixSign, nIntPart, nDecimalPart);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(nLabelId));
     D2Lang::Unicode::UNISYS::toUnicode(wszText, wszNumBuf);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
@@ -973,7 +973,7 @@ static int __stdcall sFormatDecimalSigned(uint16_t * wszText, uint16_t nLabelId,
 }
 
 // Appends the skill's long description and a line break.
-static int SKILLDESC_AppendLongDescription(eD2Skills eSkill, uint16_t * wszText) {
+static int AppendLongDescription(eD2Skills eSkill, uint16_t * wszText) {
     D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(sGetSkillLongDescription(eSkill)));
     D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
     return 1;
@@ -3366,7 +3366,7 @@ int __stdcall HasAnyClassSkill(D2UnitStrc * pUnit) {
 }
 
 // The unit has the skill only through bonuses: a level with them and none of its own.
-static BOOL SKILLDESC_IsSkillGrantedOnly(D2UnitStrc * pUnit, eD2Skills eSkill) {
+static BOOL IsSkillGrantedOnly(D2UnitStrc * pUnit, eD2Skills eSkill) {
     D2SkillStrc* pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, eSkill, -1);
     if (pSkill && D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1) && !D2Common::Skills::GetSkillLevel(pUnit, pSkill, 0)) {
       return TRUE;
@@ -3585,7 +3585,7 @@ static uint32_t __stdcall sFormatValueWithSign(uint16_t * wszText, uint16_t wStr
     return 1;
 }
 
-static uint32_t SKILLDESC_FormatValueWithPlusSign(int32_t nValue, uint16_t wStrId, uint16_t * wszText) {
+static uint32_t FormatValueWithPlusSign(int32_t nValue, uint16_t wStrId, uint16_t * wszText) {
     return sFormatValueWithSign(wszText, wStrId, nValue, 1);
 }
 
@@ -4536,17 +4536,17 @@ void __fastcall BuildSkillShortTooltip(D2UnitStrc * pUnit, eD2Skills eSkill, int
     D2Win::Src::D2WinFont::TextTooltipSetAttributes(wszTooltipBuf, nScreenX, nTooltipHeight + 3 + nScreenY, nParam1, 0);
 }
 
-static void * keep_004e7480 = (0 ? (SKILLDESC_FormatIntOrDecimal(*(uint16_t * *)0, *(int32_t *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
+static void * keep_004e7480 = (0 ? (FormatIntOrDecimal(*(uint16_t * *)0, *(int32_t *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_004e7610 = (0 ? (FormatDecimalRange(*(uint16_t * *)0, *(int32_t *)0, *(int32_t *)0, *(int32_t *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_004e6d40 = (0 ? (GetSkillNameDescription(*(eD2Skills *)0), (void *)0) : (void *)0);
 static void * keep_004e6d90 = (0 ? (GetSkillShortDescription(*(eD2Skills *)0), (void *)0) : (void *)0);
 static void * keep_004e6de0 = (0 ? (sGetSkillLongDescription(*(eD2Skills *)0), (void *)0) : (void *)0);
-static void * keep_004e6e80 = (0 ? (SKILLDESC_ApplyAiCurseDivisor(*(int *)0), (void *)0) : (void *)0);
+static void * keep_004e6e80 = (0 ? (ApplyAiCurseDivisor(*(int *)0), (void *)0) : (void *)0);
 static void * keep_004e75b0 = (0 ? (sFormatDamageRangeWithCalc(*(int32_t *)0, *(int32_t *)0, *(int32_t *)0, *(uint16_t * *)0), (void *)0) : (void *)0);
-static void * keep_004e7900 = (0 ? (SKILLDESC_AppendStringLine(*(uint16_t *)0, *(uint16_t * *)0), (void *)0) : (void *)0);
-static void * keep_004e83b0 = (0 ? (SKILLDESC_AppendLongDescription(*(eD2Skills *)0, *(uint16_t * *)0), (void *)0) : (void *)0);
+static void * keep_004e7900 = (0 ? (AppendStringLine(*(uint16_t *)0, *(uint16_t * *)0), (void *)0) : (void *)0);
+static void * keep_004e83b0 = (0 ? (AppendLongDescription(*(eD2Skills *)0, *(uint16_t * *)0), (void *)0) : (void *)0);
 static void * keep_004e94e0 = (0 ? (sCalcDualWieldDmg(*(D2SkillStrc * *)0, *(int32_t * *)0, *(D2UnitStrc * *)0, *(int32_t * *)0, *(int32_t * *)0, *(int32_t * *)0, *(int32_t *)0), (void *)0) : (void *)0);
-static void * keep_004ed530 = (0 ? (SKILLDESC_IsSkillGrantedOnly(*(D2UnitStrc * *)0, *(eD2Skills *)0), (void *)0) : (void *)0);
-static void * keep_004edc30 = (0 ? (SKILLDESC_FormatValueWithPlusSign(*(int32_t *)0, *(uint16_t *)0, *(uint16_t * *)0), (void *)0) : (void *)0);
+static void * keep_004ed530 = (0 ? (IsSkillGrantedOnly(*(D2UnitStrc * *)0, *(eD2Skills *)0), (void *)0) : (void *)0);
+static void * keep_004edc30 = (0 ? (FormatValueWithPlusSign(*(int32_t *)0, *(uint16_t *)0, *(uint16_t * *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Client::UI::SkillDesc

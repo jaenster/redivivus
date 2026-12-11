@@ -63,7 +63,7 @@ void __fastcall Init(D2LRUCacheStrc * pCache, D2PoolManagerStrc * pMemory, uint3
 }
 
 // Appends a node to the tail of the LRU list. Unreferenced in 1.14d.
-static void LRUCACHE_AppendToLRUTail(D2LRUCacheStrc * pCache, D2LRUCacheNodeStrc * pNode) {
+static void AppendToLRUTail(D2LRUCacheStrc * pCache, D2LRUCacheNodeStrc * pNode) {
     if (!pCache->pLRUTail) {
       pCache->pLRUHead = pNode;
     } else {
@@ -75,7 +75,7 @@ static void LRUCACHE_AppendToLRUTail(D2LRUCacheStrc * pCache, D2LRUCacheNodeStrc
 }
 
 // Appends a node to the tail of the free list. Unreferenced in 1.14d.
-static void LRUCACHE_AppendToFreeTail(D2LRUCacheStrc * pCache, D2LRUCacheNodeStrc * pNode) {
+static void AppendToFreeTail(D2LRUCacheStrc * pCache, D2LRUCacheNodeStrc * pNode) {
     if (!pCache->pFreeTail) {
       pCache->pFreeHead = pNode;
     } else {
@@ -106,7 +106,7 @@ static D2_INLINE D2LRUCacheNodeStrc * PopOldest(D2LRUCacheStrc * pCache) {
 }
 
 // Unlinks and returns the head of the free list, or NULL when it is empty. Unreferenced in 1.14d.
-static D2LRUCacheNodeStrc * LRUCACHE_PopFreeHead(D2LRUCacheStrc * pCache) {
+static D2LRUCacheNodeStrc * PopFreeHead(D2LRUCacheStrc * pCache) {
     D2LRUCacheNodeStrc* pNode = pCache->pFreeHead;
     if (!pNode) {
       return nullptr;
@@ -319,7 +319,7 @@ D2LRUCacheNodeStrc * __fastcall GetOrAlloc(D2LRUCacheStrc * pCache, uint32_t nEn
     }
 }
 
-static void * keep_006090e0 = (0 ? (LRUCACHE_AppendToLRUTail(*(D2LRUCacheStrc * *)0, *(D2LRUCacheNodeStrc * *)0), (void *)0) : (void *)0);
-static void * keep_00609100 = (0 ? (LRUCACHE_AppendToFreeTail(*(D2LRUCacheStrc * *)0, *(D2LRUCacheNodeStrc * *)0), (void *)0) : (void *)0);
-static void * keep_00609150 = (0 ? (LRUCACHE_PopFreeHead(*(D2LRUCacheStrc * *)0), (void *)0) : (void *)0);
+static void * keep_006090e0 = (0 ? (AppendToLRUTail(*(D2LRUCacheStrc * *)0, *(D2LRUCacheNodeStrc * *)0), (void *)0) : (void *)0);
+static void * keep_00609100 = (0 ? (AppendToFreeTail(*(D2LRUCacheStrc * *)0, *(D2LRUCacheNodeStrc * *)0), (void *)0) : (void *)0);
+static void * keep_00609150 = (0 ? (PopFreeHead(*(D2LRUCacheStrc * *)0), (void *)0) : (void *)0);
 }}} // namespace D2CMP::SRC::LRUCache

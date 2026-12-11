@@ -548,7 +548,7 @@ void __fastcall UnderFloor(D2GameViewStrc * pGameView) {
 }
 
 // Draws a shadow-pass node that is not a unit: a wall tile's shadow, or a unit's shadows.
-static inline void DRAW_DrawShadowNode(D2GameViewStrc * pGameView, D2Wall2DrawEntryStrc * pShadowNode, uint32_t nScreenPanels) {
+static inline void DrawShadowNode(D2GameViewStrc * pGameView, D2Wall2DrawEntryStrc * pShadowNode, uint32_t nScreenPanels) {
     uint32_t bIsPerspective = D2gfx::D2GFX::IsPerspectiveActive();
     if (pShadowNode->dwType & 1) {
       if (bIsPerspective) {
@@ -588,7 +588,7 @@ void __fastcall DShadowPass(D2GameViewStrc * pGameView) {
           View::DrawCoordIsInCoord(pShadowNode->nX, pShadowNode->nY, &byIntensity, &byRed, &byGreen, &byBlue);
           Wall2::DrawWorldUnit((D2UnitStrc*)pShadowNode->pData, (uint32_t)((uint32_t)((uint32_t)((uint32_t)(uint16_t)((uint16_t)(uint8_t)byBlue << 8 | (uint16_t)(uint8_t)byGreen) << 8 | (uint32_t)(uint8_t)byRed) & 0xffffffu) << 8 | (uint32_t)(uint8_t)byIntensity), 0);
         } else {
-          DRAW_DrawShadowNode(pGameView, pShadowNode, nScreenPanels);
+          DrawShadowNode(pGameView, pShadowNode, nScreenPanels);
         }
       }
 
@@ -600,6 +600,6 @@ void __fastcall DShadowPass(D2GameViewStrc * pGameView) {
     }
 }
 
-static void * keep_004df4b0 = (0 ? (DRAW_DrawShadowNode(*(D2GameViewStrc * *)0, *(D2Wall2DrawEntryStrc * *)0, *(uint32_t *)0), (void *)0) : (void *)0);
+static void * keep_004df4b0 = (0 ? (DrawShadowNode(*(D2GameViewStrc * *)0, *(D2Wall2DrawEntryStrc * *)0, *(uint32_t *)0), (void *)0) : (void *)0);
 
 } // namespace D2Client::GAME::Draw

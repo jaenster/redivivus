@@ -620,7 +620,7 @@
       ]
     },
     {
-      "name": "HELP_SetUIVarW",
+      "name": "SetUIVarW",
       "address": "004967aa",
       "lines": [
         {
@@ -630,7 +630,7 @@
       ],
       "namespace": "D2Client::UI::Help",
       "calledFunctions": [
-        "HELP_SetUIVarW",
+        "SetUIVarW",
         "SetUIFlag"
       ],
       "usedTypes": [

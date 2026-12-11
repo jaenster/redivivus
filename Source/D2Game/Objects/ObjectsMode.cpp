@@ -3159,7 +3159,7 @@ static uint32_t __stdcall sObjmodeDispatchOperateFunc(::SGAMEDATA * pGame, uint8
 
 // Server-side handler for the 0x44 object-interaction packet (well/Horadric-orifice/quest container). Resolves the player, object and item units by GUID. For nParam==2 sends the 0x58 OpenUI response (result 1) and clears interaction. For nParam==3 it tries to consume an item: special-cases the Horadric Orifice object (classId 0x98) requiring the "tsh " (Horadric Staff) item code, otherwise moves the item to the player's cursor; on success dispatches the object's operate function (or the orifice's OnStaffUsedInOrifice for A2Q7), sends OpenUI result 5 and schedules the object anim event; on failure sends result 4. Returns 1.
 // @sourcefile .\OBJECTS\ObjMode.cpp
-int __fastcall _x44PacketHandler(::SGAMEDATA * pGame, DWORD dwPlayerGUID, DWORD dwObjectGUID, DWORD dwItemGUID, uint16_t nParam) {
+int __fastcall ReceiveItemToObject(::SGAMEDATA * pGame, DWORD dwPlayerGUID, DWORD dwObjectGUID, DWORD dwItemGUID, uint16_t nParam) {
     D2GSPacketSrv0x58 sPacket;
     D2UnitStrc* pObject = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_OBJECT, dwObjectGUID);
     D2UnitStrc* pPlayer = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, dwPlayerGUID);
@@ -3246,7 +3246,7 @@ void __fastcall ObjmodeHandleObjectDeactivation(::SGAMEDATA * pGame, D2UnitStrc 
       int nClassId = UnitGetClass(pObject);
       if ((short)nClassId == 0x50 || (short)nClassId == 0x5a) {
         DWORD dwObjectGUID = UnitGetId(pObject); // steer-ok: the original reads the object GUID before testing pUnit
-        _x44PacketHandler(pGame, !pUnit ? -1 : UnitGetId(pUnit), dwObjectGUID, 0, 2);
+        ReceiveItemToObject(pGame, !pUnit ? -1 : UnitGetId(pUnit), dwObjectGUID, 0, 2);
       } else if ((short)nClassId == 0x151) {
         ObjmodeClearObjectUnitLink(pGame, pUnit, pObject);
       } else if ((short)nClassId == 0x98) {
@@ -3318,7 +3318,7 @@ void __fastcall ObjmodeFinalizePortalLink(::SGAMEDATA * pGame, D2UnitStrc * pOwn
     D2Common::Units::SetObjectPortalFlags(pBluePortal, byPortalFlags);
 }
 
-void __stdcall OBJMODE_FinalizePortalLink_HaltTail(int nLine) {
+void __stdcall ObjmodeFinalizePortalLinkHaltTail(int nLine) {
     Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), nLine);
     exit(-1);
 }

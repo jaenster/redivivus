@@ -17,7 +17,7 @@ namespace D2Sound::Src::D2SoundStrm {
 using D2SoundFast::gpMusicStreamBuffer;
 
 // 1.14d mac: 002e9952
-BOOL SOUNDSTRM_PlayMusicFile(char * szFile, int32_t bIsLooping) {
+BOOL PlayMusicFile(char * szFile, int32_t bIsLooping) {
     if (gpMusicStreamBuffer && D2SoundSmp::GetEffectiveVolume() && !D2SoundSmp::IsStreaming(gpMusicStreamBuffer) && szFile) {
       D2SoundSmp::D2SoundSmpReset(gpMusicStreamBuffer);
       D2SoundSmp::SetVolume(gpMusicStreamBuffer, 0x6e);

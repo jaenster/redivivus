@@ -33,7 +33,7 @@ void __stdcall AppModeLauncherShutdown();
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Launch)
 void StrstrThunk(char * szText1, char * szText2);
-uint32_t MAINMENU_ShowBnetConnectionError();
+uint32_t MainMenuShowBnetConnectionError();
 BOOL __stdcall UIMenuToggleHardcoreMode(struct D2ControlMsg * pControlMsg);
 BOOL __stdcall UIMenuDisconnectAndReturnToMainMenu(struct D2ControlMsg * pControlMsg);
 BOOL __stdcall MainMenuConnectViaTCPIPAndSelectChar(struct D2ControlMsg * pControlMsg);

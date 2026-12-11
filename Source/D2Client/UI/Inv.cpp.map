@@ -1392,7 +1392,7 @@
       ]
     },
     {
-      "name": "INV_FormatCharmDesc",
+      "name": "FormatCharmDesc",
       "address": "00486640",
       "lines": [
         {
@@ -1402,7 +1402,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_FormatCharmDesc"
+        "FormatCharmDesc"
       ]
     },
     {
@@ -2434,7 +2434,7 @@
       "dh": "7a10bbc7"
     },
     {
-      "name": "INV_SetNpcButtonRepairAll",
+      "name": "SetNpcButtonRepairAll",
       "address": "00487da0",
       "lines": [
         {
@@ -2444,11 +2444,11 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_SetNpcButtonRepairAll"
+        "SetNpcButtonRepairAll"
       ]
     },
     {
-      "name": "INV_SetNpcButtonRepair",
+      "name": "SetNpcButtonRepair",
       "address": "00487de0",
       "lines": [
         {
@@ -2458,7 +2458,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_SetNpcButtonRepair"
+        "SetNpcButtonRepair"
       ]
     },
     {
@@ -4799,7 +4799,7 @@
       ]
     },
     {
-      "name": "wsprintf",
+      "name": "FormatWideString",
       "address": "0048be80",
       "lines": [
         {
@@ -4809,7 +4809,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "wsprintf",
+        "FormatWideString",
         "strcpy",
         "FindWideChar",
         "ExtractTextBetweenBrackets",
@@ -4858,7 +4858,7 @@
         "GetLanguageCode",
         "Personalize",
         "ItemItemsInItem",
-        "wsprintf",
+        "FormatWideString",
         "MonStatsGetLine",
         "MagicaffixesGetLine",
         "toUnicode",
@@ -5037,7 +5037,7 @@
         "AppendItemBuffText",
         "AppendSetBonusTextByStateValue",
         "sGetSetItem",
-        "wsprintf",
+        "FormatWideString",
         "CalcItemTransactionCost",
         "MoveArgumentToEAX",
         "TextCalcTextDimensions",

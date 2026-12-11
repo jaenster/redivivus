@@ -256,7 +256,7 @@ void __fastcall InitInvincible(struct D2IniConfigStrc * pIni);
 // Set fullscreen rendering mode.
 // Body continues at 0044d76b, the JZ target of 0044d764 - a branch, not a call. Ghidra had a CALL_RETURN flow override there and a separate function named 'GAMEDATA_Noop1'; that made EBP look like a parameter and turned this frame's locals into wild pointers.
 // Retired notes from 'GAMEDATA_Noop1':
-void __fastcall Fullscreen(struct D2IniConfigStrc * pIni);
+void __fastcall InitFullscreen(struct D2IniConfigStrc * pIni);
 // Adjust fixed aspect ratio setting based on config.
 void __fastcall AspectRatio(struct D2IniConfigStrc * pIniConfig);
 // Select 3DFX renderer.
@@ -269,18 +269,18 @@ void __fastcall RendererD3D(struct D2IniConfigStrc * pIniConfig);
 void __fastcall RendererRave(struct D2IniConfigStrc * pIniConfig);
 void __fastcall Unknown5(struct D2IniConfigStrc * pIni);
 // Apply gamma setting from config.
-void __fastcall Gamma(struct D2IniConfigStrc * pIniConfig);
+void __fastcall InitGamma(struct D2IniConfigStrc * pIniConfig);
 // Apply vsync setting from config.
 // Body continues at 0044d7eb, the JZ target of 0044d7e4 - a branch, not a call. Ghidra had a CALL_RETURN flow override there and a separate function named 'GAMEDATA_Noop2'; that made EBP look like a parameter and turned this frame's locals into wild pointers.
 // Retired notes from 'GAMEDATA_Noop2':
-void __fastcall Vsync(struct D2IniConfigStrc * pIniConfig);
+void __fastcall InitVsync(struct D2IniConfigStrc * pIniConfig);
 void __fastcall Unknown7(struct D2IniConfigStrc * pIni);
 void __fastcall InitNoSound(struct D2IniConfigStrc * pIni);
 void __fastcall InitFrameRate(struct D2IniConfigStrc * pIni);
 void __fastcall Unknown6(struct D2IniConfigStrc * pIni);
 void __fastcall Unknown9(struct D2IniConfigStrc * pIni);
 // Enable/init logging from config.
-void __fastcall Log(struct D2IniConfigStrc * pIniConfig);
+void __fastcall InitLog(struct D2IniConfigStrc * pIniConfig);
 // Apply forced game seed from config.
 void __fastcall CustomSeed(struct D2IniConfigStrc * pIniConfig);
 void __fastcall Unknown8(struct D2IniConfigStrc * pIni);

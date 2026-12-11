@@ -156,7 +156,7 @@ int32_t __stdcall GetSimpleDistancePacked(uint32_t nPackedPosA, uint32_t nPacked
 
 // Returns a pointer into the direction delta lookup table based on the difference between two direction indices. Each entry in the table provides directional offsets for path exploration. Trivial helper function.
 // Takes the next node of the search's pool, cleared; nullptr once every node is in use.
-static inline D2DrlgRoomAStarNodeStrc * DRLGPATH_AllocAStarNodeInline(D2DrlgAStarContextStrc * pAStarCtx) {
+static inline D2DrlgRoomAStarNodeStrc * AllocAStarNodeInline(D2DrlgAStarContextStrc * pAStarCtx) {
     int32_t nNodeIndex = pAStarCtx->nNodeCount;
     if (nNodeIndex == sizeof(pAStarCtx->aNodes) / sizeof(pAStarCtx->aNodes[0])) {
       return nullptr;
@@ -274,7 +274,7 @@ static D2DrlgRoomAStarNodeStrc * __stdcall sAStarExpandNode(int32_t nMaxCost, D2
           const short nFCost = nHCost + nGCost;
           if (nFCost <= nMaxCost) {
             if (!pCurNode->pNext) {
-              D2DrlgRoomAStarNodeStrc* pNewNode = DRLGPATH_AllocAStarNodeInline(pAStarCtx);
+              D2DrlgRoomAStarNodeStrc* pNewNode = AllocAStarNodeInline(pAStarCtx);
               pCurNode->pNext = pNewNode;
               if (!pNewNode) {
                 return nullptr;
@@ -440,7 +440,7 @@ int32_t __thiscall FindPathAStar(D2DrlgRoomCoordsStrc * pRoomCoords, D2PathTypeA
 
 namespace D2Common::Drlg::Path {
 
-static void * keep_0067a590 = (0 ? (DRLGPATH_AllocAStarNodeInline(*(D2DrlgAStarContextStrc * *)0), (void *)0) : (void *)0);
+static void * keep_0067a590 = (0 ? (AllocAStarNodeInline(*(D2DrlgAStarContextStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0067a5d0 = (0 ? (sGetDirectionDeltaTable(*(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
 
 } // namespace D2Common::Drlg::Path

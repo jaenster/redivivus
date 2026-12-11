@@ -228,7 +228,7 @@ void __fastcall EncodeFile(uint32_t * pdwData, uint32_t nDataSize, int32_t nBuff
 
 // Length of the NUL-terminated string at szText including its terminator, scanning at most
 // nSize bytes and never more than nMax; 0 when no terminator is found in that range.
-static inline uint32_t NET_SID_CLIENT_GetTerminatedLength(const char* szText, uint32_t nSize, uint32_t nMax) {
+static inline uint32_t GetTerminatedLength(const char* szText, uint32_t nSize, uint32_t nMax) {
     uint32_t nLength = 0;
     if (nMax >= nSize) {
       nMax = nSize;
@@ -264,7 +264,7 @@ static int32_t sDecodeAndCheckBuffer(int * pnData, uint32_t nDataSize) {
 
     ((char*)pnData)[nDecodedLen] = '\0';
     ++nDecodedLen;
-    if (!NET_SID_CLIENT_GetTerminatedLength((const char*)pnData, nDecodedLen, 0x80)) {
+    if (!GetTerminatedLength((const char*)pnData, nDecodedLen, 0x80)) {
       return 0;
     }
 
@@ -273,8 +273,8 @@ static int32_t sDecodeAndCheckBuffer(int * pnData, uint32_t nDataSize) {
 
 // Copies the classic and owner keys into fresh buffers, either out pointer may be NULL; a copy
 // that does not decode is freed and its pointer cleared. 00523350 is the out-of-line copy, with
-// no callers; NET_SID_CLIENT_HashKeyClassic expands it.
-static inline void NET_SID_CLIENT_CopyKeys(char * * ppKeyClassic, char * * ppKeyOwner) {
+// no callers; HashKeyClassic expands it.
+static inline void CopyKeys(char * * ppKeyClassic, char * * ppKeyOwner) {
     if (ppKeyClassic) {
       *ppKeyClassic = (char*)Storm::Source::SMem::SMemAlloc(g_dwCdKeyClassicSize, ".\\grid.cpp", 0x199, 0);
       memcpy(*ppKeyClassic, KeyClassic, g_dwCdKeyClassicSize);
@@ -294,8 +294,8 @@ static inline void NET_SID_CLIENT_CopyKeys(char * * ppKeyClassic, char * * ppKey
 }
 
 // Wipes and frees two key strings, either of which may be NULL. 00523420 is the out-of-line
-// copy, with no callers; NET_SID_CLIENT_HashKeyClassic expands it.
-static inline void NET_SID_CLIENT_FreeKeyStrings(char * szFirstKey, char * szSecondKey) {
+// copy, with no callers; HashKeyClassic expands it.
+static inline void FreeKeyStrings(char * szFirstKey, char * szSecondKey) {
     if (szFirstKey) {
       memset(szFirstKey, 0, Storm::Source::SSTR::SStrLen(szFirstKey));
       Storm::Source::SMem::SMemFree(szFirstKey, ".\\grid.cpp", 0x1b8, 0);
@@ -452,11 +452,11 @@ uint32_t __stdcall GetProductId() {
 }
 
 // Hashes a decoded copy of the classic key, then wipes and frees the copy. 00523a10, with no callers.
-uint32_t __stdcall NET_SID_CLIENT_HashKeyClassic() {
+uint32_t __stdcall HashKeyClassic() {
     char* szKeyClassic;
-    NET_SID_CLIENT_CopyKeys(&szKeyClassic, nullptr);
+    CopyKeys(&szKeyClassic, nullptr);
     uint32_t nHash = Storm::Source::SSTR::SStrHash(szKeyClassic, 0, 0);
-    NET_SID_CLIENT_FreeKeyStrings(szKeyClassic, nullptr);
+    FreeKeyStrings(szKeyClassic, nullptr);
     return nHash;
 }
 
@@ -476,6 +476,6 @@ char * __fastcall GetCdKeyByType(int32_t nProductType) {
     return pKey;
 }
 
-static void * keep_00523350 = (0 ? (NET_SID_CLIENT_CopyKeys(*(char * * *)0, *(char * * *)0), (void *)0) : (void *)0);
-static void * keep_00523420 = (0 ? (NET_SID_CLIENT_FreeKeyStrings(*(char * *)0, *(char * *)0), (void *)0) : (void *)0);
+static void * keep_00523350 = (0 ? (CopyKeys(*(char * * *)0, *(char * * *)0), (void *)0) : (void *)0);
+static void * keep_00523420 = (0 ? (FreeKeyStrings(*(char * *)0, *(char * *)0), (void *)0) : (void *)0);
 } // namespace Bnclient::_net_sid
