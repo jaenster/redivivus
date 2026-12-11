@@ -715,7 +715,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     BOOL bScrollRead = FALSE;
     switch (pQuestArgs->sQuestArgs.sNpcMessage.nMessageIndex) {
       case 0x15c:
-        if (pQuestData->bIsNotIntroduction && pQuestArgs->sQuestArgs.sNpcActivate.pTextControl == (D2SCmdPresetTalkMessageListStrc*)0xb1) {
+        if (pQuestData->bIsNotIntroduction && pQuestArgs->sQuestArgs.sNpcGossip.nNpcClassId == 0xb1) {
           if (pQuestData->nStateFlagPrev == 1) {
             pQuestData->nQuestPacketFlags = 0;
             SetStateAndBroadcast(pQuestData, 2, nullptr, (::fpExecuteOnUnitFunction)NotifyTaintedSunComplete, 0);

@@ -1280,6 +1280,9 @@ union uD2QuestArgStrcUnion {
     /* 0x00 */ D2QuestArgStrcUnion1 sNpcActivate;
     /* 0x00 */ D2QuestArgStrcUnion2 sNpcMessage;
     /* 0x00 */ D2QuestArgStrcUnion3 sLevelChange;
+    // Event 0xB (OnNpcGossip): the npc class is a dword compared whole ([EDI+0x14] == 0xb1) and the
+    // message index the next dword, so the index never lands in a pointer's high half.
+    /* 0x00 */ struct { int32_t nNpcClassId; int32_t nMessageIndex; } sNpcGossip;
 };
 #endif // D2_DEFINED_uD2QuestArgStrcUnion
 #ifndef D2_DEFINED_D2QuestArgStrc

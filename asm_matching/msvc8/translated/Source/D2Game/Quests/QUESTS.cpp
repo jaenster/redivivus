@@ -805,19 +805,19 @@ void __fastcall OnNpcGossip(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, uint32_t 
     questArg.pGame = pGame;
     questArg.nEvent = 0xb;
     questArg.pPlayer = pPlayer;
-    questArg.sQuestArgs.sNpcActivate.pTextControl = 0;
+    questArg.sQuestArgs.sNpcGossip.nNpcClassId = 0;
     if (nNpcGUID == -1) {
       questArg.pTarget = 0;
     } else {
       questArg.pTarget = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, nNpcGUID);
       if (questArg.pTarget) {
-        questArg.sQuestArgs.sNpcActivate.pTextControl = (D2SCmdPresetTalkMessageListStrc*)(intptr_t)UnitGetClass(questArg.pTarget); // the slot carries the npc class id here, like the 1 / 0x28 sentinels
+        questArg.sQuestArgs.sNpcGossip.nNpcClassId = UnitGetClass(questArg.pTarget);
       }
     }
 
     // The message index is the second dword of the argument, which the event 0xB handlers read as
     // sNpcMessage.nMessageIndex. sNpcActivate.nIndex follows a pointer, so on x64 it is a different slot.
-    questArg.sQuestArgs.sLevelChange.nNewLevel = (int)nGossipIndex;
+    questArg.sQuestArgs.sNpcGossip.nMessageIndex = (int)nGossipIndex;
     sDispatchBroadcast(true, '\x01', &questArg);
 }
 
