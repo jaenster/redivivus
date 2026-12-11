@@ -1406,10 +1406,7 @@ struct D2QuestDataA1Q4SubStrc {
     /* 0x62 */ uint8_t field_0x62;
     /* 0x63 */ uint8_t field_0x63;
     /* 0x64 */ int nRewardRetryCount; // Anchor of a 4-byte counter (0x64-0x67). Q04_Callback_11 (0x592250) decrements *(int*)&field_0x64 when ItemRewardItemInInventory fails to grant the Deciphered scroll. Type left as byte; only the anchor is named.
-    /* 0x68 */ uint8_t field_0x68;
-    /* 0x69 */ uint8_t field_0x69;
-    /* 0x6A */ uint8_t field_0x6A;
-    /* 0x6B */ uint8_t field_0x6B;
+    /* 0x68 */ int32_t nCainPortalUpdateCount; // UpdateCainPortalInTown: updates of the open portal in the Rogue Encampment; past 5 the town side goes to SPECIAL1
     /* 0x6C */ int nCainStartX;
     /* 0x70 */ int nCainStartY;
     /* 0x74 */ int32_t nShieldsRemaining; // 10-20 shields to drop from Griswold

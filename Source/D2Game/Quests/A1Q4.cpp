@@ -45,6 +45,7 @@ struct D2QuestDataA1Q4StonesStrc {
 };
 static_assert(sizeof(D2QuestDataA1Q4StonesStrc) == 0x24 && offsetof(D2QuestDataA1Q4StonesStrc, nStoneIndex) == 0x0c && offsetof(D2QuestDataA1Q4StonesStrc, nStoneGUIDs) == 0x10, "D2QuestDataA1Q4StonesStrc: the 1.14d offsets");
 static_assert(offsetof(::D2QuestDataA1Q4Strc, sSub) == 0x18, "D2QuestDataA1Q4Strc: no pointer before sSub, so it sits at 0x18 on every target");
+static_assert(sizeof(void*) != 4 || (offsetof(::D2QuestDataA1Q4Strc, sSub) == 0x18 && offsetof(::D2QuestDataA1Q4Strc, sSub.pUnit) == 0x74 && offsetof(::D2QuestDataA1Q4Strc, sSub.nCainPortalUpdateCount) == 0x80 && offsetof(::D2QuestDataA1Q4Strc, sSub.bCainTristramPortalClosing) == 0x91 && offsetof(::D2QuestDataA1Q4Strc, sSub.bCainTownPortalClosing) == 0x92), "D2QuestDataA1Q4Strc: the 1.14d offsets UpdateCainPortalInTown uses");
 
 
 #ifndef RECON_FPTD_fpExecuteOnUnitFunction
@@ -1715,10 +1716,9 @@ void __fastcall InitFuncCainPortal(D2ObjectInitFnArg * pInitArg) {
     GAME::Event::SetEvent(pInitArg->pGame, pInitArg->pObject, 7, pInitArg->pGame->dwGameFrame + 0x19, 0, 0);
 }
 
-// NOTE: this is A5Q3 (Prison of Ice / frozen Anya), not A1Q4 — co-located in the
-// binary. Q33_UpdateFrozenAnyaNpcState: drives the frozen-Anya NPC animation state in
-// Rogue Encampment (counts arrivals, flips to thawed anim once enough players present).
-// No A1Q4 quest-state transitions.
+// A1Q4 — UpdateCainPortalInTown: object update for Cain's portal (class 0xbd, in Act I).
+// Open in the Rogue Encampment it counts its updates and past 5 switches the town side to
+// SPECIAL1; elsewhere it follows the Tristram side's closing flag.
 void __fastcall UpdateCainPortalInTown(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit) {
     eD2MonsterAnimMode eUnitAnimMode;
     if (!pUnit) {
@@ -1733,17 +1733,16 @@ void __fastcall UpdateCainPortalInTown(D2QuestDataStrc * pQuestData, D2UnitStrc 
         break;
       case Walk:
         {
-          D2QuestDataA5Q3Strc* pA5Q3Data = pQuestData->pQuestSpecificData.pA5Q3;
+          D2QuestDataA1Q4Strc* pA1Q4Data = pQuestData->pQuestSpecificData.pA1Q4;
           if (D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(D2Common::Units::UnitGetRoom(pUnit)) == LEVEL_RogueEncampment) {
-            int* pnPlayerArrivalCount = (int*)&pA5Q3Data->sQuestGUID.nPlayerCount;
-            (*pnPlayerArrivalCount)++;
-            if (*pnPlayerArrivalCount > 5) {
-              pA5Q3Data->bNihlathakSpawned = 1;
+            pA1Q4Data->sSub.nCainPortalUpdateCount++;
+            if (pA1Q4Data->sSub.nCainPortalUpdateCount > 5) {
+              pA1Q4Data->sSub.bCainTownPortalClosing = 1;
             }
-            if (pA5Q3Data->bNihlathakSpawned) {
+            if (pA1Q4Data->sSub.bCainTownPortalClosing) {
               D2Common::Units::ChangeAnimMode(pUnit, 3);
             }
-          } else if (pA5Q3Data->bFrozenAnyaSpawned) {
+          } else if (pA1Q4Data->sSub.bCainTristramPortalClosing) {
             D2Common::Units::ChangeAnimMode(pUnit, 3);
           }
 
